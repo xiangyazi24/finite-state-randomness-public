@@ -1,0 +1,144 @@
+import Agafonov.Relabel
+import Agafonov.StateVisits
+import Agafonov.FiniteOutput
+
+namespace Agafonov
+open scoped BigOperators Classical
+noncomputable section
+
+/-- A fair finite-state weight model allowing zero multipliers. -/
+structure NonnegativeGambler (α : Type u) (Q : Type v) [Fintype α] where
+  step : Q → α → Q
+  start : Q
+  factor : Q → α → ℝ
+  factor_nonneg : ∀ q a, 0 ≤ factor q a
+  fair : ∀ q, ∑ a, factor q a = Fintype.card α
+
+namespace NonnegativeGambler
+variable {α : Type u} {Q : Type v} [Fintype α]
+
+def run (G : NonnegativeGambler α Q) (q : Q) (u : List α) : Q := List.foldl G.step q u
+
+def capital (G : NonnegativeGambler α Q) (q : Q) : List α → ℝ
+  | [] => 1
+  | a :: u => G.factor q a * G.capital (G.step q a) u
+
+theorem capital_nonneg (G : NonnegativeGambler α Q) (q : Q) (u : List α) :
+    0 ≤ G.capital q u := by
+  induction u generalizing q with
+  | nil => exact zero_le_one
+  | cons a u ih => exact mul_nonneg (G.factor_nonneg q a) (ih _)
+
+theorem capital_append (G : NonnegativeGambler α Q) (q : Q) (u v : List α) :
+    G.capital q (u ++ v) = G.capital q u * G.capital (G.run q u) v := by
+  induction u generalizing q with
+  | nil => simp [capital, run]
+  | cons a u ih => simp [capital, run, ih, mul_assoc]
+
+/-- The all-state fairness field gives the induced capital's exact martingale identity. -/
+theorem sum_capital_next (G : NonnegativeGambler α Q) (q : Q) (u : List α) :
+    (∑ a, G.capital q (u ++ [a])) = (Fintype.card α : ℝ) * G.capital q u := by
+  simp only [capital_append, capital, mul_one, ← Finset.mul_sum, G.fair]
+  exact mul_comm _ _
+
+theorem capital_prefix_succ (G : NonnegativeGambler α Q) (x : ℕ → α) (n : ℕ) :
+    G.capital G.start (prefixList x (n + 1)) = G.capital G.start (prefixList x n) *
+      G.factor (G.run G.start (prefixList x n)) (x n) := by
+  rw [prefix_add, capital_append]
+  simp [prefixList, capital]
+
+def PositiveState (G : NonnegativeGambler α Q) (q : Q) : Prop := ∀ a, 0 < G.factor q a
+
+/-- Neutralize every state that has a zero multiplier; the transition graph is unchanged. -/
+def positiveVersion (G : NonnegativeGambler α Q) : PositiveGambler α Q where
+  step := G.step
+  start := G.start
+  factor q a := if G.PositiveState q then G.factor q a else 1
+  factor_pos q a := by split <;> [exact ‹G.PositiveState q› a; exact zero_lt_one]
+  fair q := by by_cases h : G.PositiveState q <;> simp [h, G.fair]
+
+theorem positiveVersion_run (G : NonnegativeGambler α Q) (q : Q) (u : List α) :
+    G.positiveVersion.run q u = G.run q u := rfl
+
+/-- Positive capital on a finite input forces positive raw weights on its state-selected letters. -/
+theorem selected_factor_pos_of_capital_pos (G : NonnegativeGambler α Q) (t p : Q)
+    (u : List α) (hcap : 0 < G.capital p u) :
+    ∀ a ∈ (G.positiveVersion.visitSelector t).select p u, 0 < G.factor t a := by
+  induction u generalizing p with
+  | nil => simp [Selector.select]
+  | cons z u ih =>
+    change 0 < G.factor p z * G.capital (G.step p z) u at hcap
+    have hboth : 0 < G.factor p z ∧ 0 < G.capital (G.step p z) u := by
+      rcases mul_pos_iff.mp hcap with hp | hn
+      · exact hp
+      · exact False.elim ((not_lt_of_ge (G.factor_nonneg p z)) hn.1)
+    rw [PositiveGambler.visitSelector_select_cons]
+    by_cases hp : p = t
+    · rw [if_pos hp]
+      intro a ha
+      rcases List.mem_cons.mp ha with ha | ha
+      · subst a
+        simpa only [hp] using hboth.1
+      · exact ih (G.step p z) hboth.2 a ha
+    · rw [if_neg hp]
+      exact ih (G.step p z) hboth.2
+
+/-- On a normal input with capital never zero, every infinitely visited state has positive weights. -/
+theorem positiveState_of_infinite_visit {b : ℕ} [Fintype Q]
+    (G : NonnegativeGambler (Fin b) Q) (hb : 2 ≤ b) (x : ℕ → Fin b)
+    (hx : IsNormal x) (hcap : ∀ n, 0 < G.capital G.start (prefixList x n))
+    (q : Q) (hI : (G.positiveVersion.visitSelector q).InfiniteOutput x) : G.PositiveState q := by
+  let M := G.positiveVersion.visitSelector q
+  obtain ⟨y, hy⟩ := hI.exists_produces
+  have hyn := M.normal_output_of_finite hb hx hI hy
+  intro a
+  obtain ⟨k, hk⟩ := hyn.block_occurs [a]
+  have hka : y k = a := by simpa [prefixList] using hk
+  obtain ⟨n, hn⟩ := hI.exists_exact_length (k + 1)
+  have hmem : a ∈ prefixList y (k + 1) := by
+    rw [← hka]
+    exact List.mem_ofFn.mpr ⟨⟨k, by omega⟩, rfl⟩
+  have hsel : a ∈ M.select M.start (prefixList x n) := by
+    rw [hy n, hn]
+    exact hmem
+  exact G.selected_factor_pos_of_capital_pos q G.start (prefixList x n) (hcap n) a hsel
+
+/-- All sufficiently late visited states agree with the positive neutralization. -/
+theorem eventually_positiveState {b : ℕ} [Fintype Q]
+    (G : NonnegativeGambler (Fin b) Q) (hb : 2 ≤ b) (x : ℕ → Fin b)
+    (hx : IsNormal x) (hcap : ∀ n, 0 < G.capital G.start (prefixList x n)) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → G.PositiveState (G.run G.start (prefixList x n)) := by
+  let H := G.positiveVersion
+  have hstate (q : Q) : ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      G.run G.start (prefixList x n) = q → G.PositiveState q := by
+    by_cases hq : G.PositiveState q
+    · exact ⟨0, fun _ _ _ => hq⟩
+    · have hI : ¬ (H.visitSelector q).InfiniteOutput x :=
+        fun hI => hq (G.positiveState_of_infinite_visit hb x hx hcap q hI)
+      obtain ⟨N, hN⟩ := (H.visitSelector q).eventually_not_keep_of_not_infiniteOutput x hI
+      refine ⟨N, fun n hn he => ?_⟩
+      have hf := hN n hn
+      have ht : (H.visitSelector q).keep ((H.visitSelector q).run (H.visitSelector q).start
+          (prefixList x n)) = true := by
+        change decide ((H.visitSelector q).run H.start (prefixList x n) = q) = true
+        rw [H.visitSelector_run]
+        change decide (G.run G.start (prefixList x n) = q) = true
+        rw [he]
+        simp
+      cases hf.symm.trans ht
+  choose N hN using hstate
+  refine ⟨∑ q, N q, fun n hn => ?_⟩
+  let q := G.run G.start (prefixList x n)
+  exact hN q n (le_trans
+    (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ q)) hn) rfl
+
+theorem eventual_zero_of_zero_prefix (G : NonnegativeGambler α Q) (x : ℕ → α)
+    (N : ℕ) (hN : G.capital G.start (prefixList x N) = 0) :
+    ∀ n : ℕ, N ≤ n → G.capital G.start (prefixList x n) = 0 := by
+  intro n hn
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hn
+  rw [prefix_add, capital_append, hN, zero_mul]
+
+end NonnegativeGambler
+end
+end Agafonov

@@ -1,0 +1,608 @@
+import Agafonov.Algthermo.FiniteTurnControl
+import Agafonov.Algthermo.AlignedEntropyDimension
+import Mathlib.Data.Fintype.Prod
+
+/-!
+# Causal output and local decoding for pushdown compressors
+
+A defined local computation can be placed above an arbitrary untouched
+stack tail. At a block boundary the snapshot convention is preserved.
+Consequently information-losslessness on whole words implies uniqueness
+of local block decoding above any tail reached by an actual computation.
+-/
+
+namespace Agafonov.Algthermo.Storage
+
+open scoped BigOperators Classical
+noncomputable section
+
+namespace Control
+
+variable {A : Type}
+
+/-- Appending a word does not change snapshot candidates at a rank
+already covered by the original word. -/
+theorem atSnapshot_append_iff (M : Control A) (τ : Timing)
+    (u v : Word) (r t : ℕ) (hr : r ≤ u.length) :
+    M.atSnapshot τ (u ++ v) r t ↔ M.atSnapshot τ u r t := by
+  have ha : ∀ j < r, (u ++ v)[j]? = u[j]? := by
+    intro j hj
+    exact List.getElem?_append_left (hj.trans_le hr)
+  constructor
+  · rintro ⟨c,hc,hs⟩
+    exact ⟨c,trace_transfer_of_rank M _ _ t c r hc ha,hs⟩
+  · rintro ⟨c,hc,hs⟩
+    exact ⟨c,trace_transfer_of_rank M _ _ t c r hc
+      (fun j hj => (ha j hj).symm),hs⟩
+
+/-- Earliest snapshot times are unchanged at every covered read rank. -/
+theorem time_append_left (M : Control A) (τ : Timing)
+    (u v : Word) (r : ℕ) (hr : r ≤ u.length) :
+    M.time τ (u ++ v) r = M.time τ u r := by
+  have H : M.atSnapshot τ (u ++ v) r = M.atSnapshot τ u r := by
+    funext t
+    exact propext (atSnapshot_append_iff M τ u v r t hr)
+  unfold Control.time
+  rw [H]
+
+/-- A selected snapshot time is no later than any other candidate. -/
+theorem time_le_candidate (M : Control A) (τ : Timing)
+    (w : Word) (r : ℕ) {t z : ℕ}
+    (ht : M.time τ w r = some t) (hz : M.atSnapshot τ w r z) :
+    t ≤ z := by
+  have he : ∃ j, M.atSnapshot τ w r j := ⟨z,hz⟩
+  have E : Nat.find he = t := by
+    simpa [Control.time,he] using ht
+  rw [← E]
+  exact Nat.find_min' he hz
+
+end Control
+
+namespace Compressor
+
+/-- The compressor's storage geometry is also the geometry of a
+uniformly wagering gambler. This construction does not restrict its
+silent transitions or its initial stack. -/
+def storageGambler (C : Compressor) : PushdownGambler where
+  toPushdown := C.toPushdown
+  timing := C.timing
+  start_late := C.start_late
+  bet := fun _ _ => {
+    weight := fun _ => (1/2 : ℚ)
+    nonneg := fun _ => by norm_num
+    total := by norm_num [Fin.sum_univ_two] }
+
+/-- The storage computation associated to a total compressor is defined
+on every finite word. -/
+theorem storageGambler_defined (C : Compressor) (w : Word) :
+    C.storageGambler.toPushdown.control.Defined C.storageGambler.timing w :=
+  C.total w
+
+/-- Appending letters leaves the configuration at every old snapshot
+unchanged, in either timing convention. -/
+theorem atRead_append_left (C : Compressor) (u v : Word) (r : ℕ)
+    (hr : r ≤ u.length) :
+    C.atRead (u ++ v) r = C.atRead u r := by
+  let M := C.toPushdown.control
+  obtain ⟨t,ht,c,hc,_⟩ := Control.time_spec_of_snapshot_some
+    M C.timing u r (C.total u r hr)
+  have ht' : M.time C.timing (u ++ v) r = some t :=
+    (Control.time_append_left M C.timing u v r hr).trans ht
+  have hc' : M.trace (u ++ v) t = some (c,r) :=
+    Control.trace_transfer_of_rank M u (u ++ v) t c r hc
+      (fun j hj => (List.getElem?_append_left (hj.trans_le hr)).symm)
+  change (M.snapshot C.timing (u ++ v) r).getD C.start =
+    (M.snapshot C.timing u r).getD C.start
+  simp [Control.snapshot,ht,ht',hc,hc']
+
+/-- Output attributed to a read rank, with a total convention outside
+the input word. Only ranks inside the word will be summed. -/
+def readEmission (C : Compressor) (w : Word) (r : ℕ) : Word :=
+  let c := C.atRead w r
+  C.emit c.state c.top ((w[r]?).getD 0)
+
+/-- The emission of an old read is unaffected by a following word. -/
+theorem readEmission_append_left (C : Compressor) (u v : Word)
+    (r : ℕ) (hr : r < u.length) :
+    C.readEmission (u ++ v) r = C.readEmission u r := by
+  unfold readEmission
+  rw [C.atRead_append_left u v r hr.le,List.getElem?_append_left hr]
+
+/-- The literal output is the concatenation of emissions in read order. -/
+theorem output_eq_readEmissions (C : Compressor) (w : Word) :
+    C.output w = (List.ofFn fun r : Fin w.length =>
+      C.readEmission w r.val).flatten := by
+  unfold Compressor.output
+  apply congrArg List.flatten
+  apply congrArg List.ofFn
+  funext r
+  change C.emit (C.atRead w r.val).state (C.atRead w r.val).top (w.get r) =
+    C.emit (C.atRead w r.val).state (C.atRead w r.val).top ((w[r.val]?).getD 0)
+  rw [List.getElem?_eq_getElem r.isLt]; rfl
+
+private theorem ofFn_split_nat {A : Type} {m n l : ℕ}
+    (h : l = m+n) (f : ℕ → A) :
+    (List.ofFn fun i : Fin l => f i.val) =
+      (List.ofFn fun i : Fin m => f i.val) ++
+      (List.ofFn fun i : Fin n => f (m+i.val)) := by
+  subst l
+  exact List.ofFn_add
+
+/-- The output generated by the second part of a concatenated word.
+Its decision snapshots are those of the actual concatenated run. -/
+def suffixEmission (C : Compressor) (u v : Word) : Word :=
+  (List.ofFn fun i : Fin v.length =>
+    C.readEmission (u ++ v) (u.length+i.val)).flatten
+
+/-- Causal factorization of the literal compressor output. -/
+theorem output_append_factor (C : Compressor) (u v : Word) :
+    C.output (u ++ v) = C.output u ++ C.suffixEmission u v := by
+  have H : (List.ofFn fun i : Fin u.length =>
+      C.readEmission (u ++ v) i.val) =
+      (List.ofFn fun i : Fin u.length => C.readEmission u i.val) := by
+    apply congrArg List.ofFn
+    funext i
+    exact C.readEmission_append_left u v i.val i.isLt
+  calc
+    C.output (u ++ v) =
+        ((List.ofFn fun i : Fin u.length =>
+          C.readEmission (u ++ v) i.val) ++
+        (List.ofFn fun i : Fin v.length =>
+          C.readEmission (u ++ v) (u.length+i.val))).flatten := by
+      rw [C.output_eq_readEmissions]
+      exact congrArg List.flatten
+        (ofFn_split_nat (List.length_append (as := u) (bs := v))
+          (C.readEmission (u ++ v)))
+    _ = C.output u ++ C.suffixEmission u v := by
+      rw [List.flatten_append,H,C.output_eq_readEmissions u]
+      rfl
+
+/-- Maximum length of a single read emission over the finite table. -/
+def emissionBound (C : Compressor) : ℕ :=
+  (Finset.univ : Finset ((Fin C.states × Fin C.symbols) × Bit)).sup
+    (fun p => (C.emit p.1.1 p.1.2 p.2).length)
+
+/-- Every read-table entry is bounded by the table maximum. -/
+theorem emit_length_le_bound (C : Compressor) (q : Fin C.states)
+    (a : Fin C.symbols) (b : Bit) :
+    (C.emit q a b).length ≤ C.emissionBound := by
+  unfold emissionBound
+  exact Finset.le_sup
+    (f := fun p : (Fin C.states × Fin C.symbols) × Bit =>
+      (C.emit p.1.1 p.1.2 p.2).length)
+    (Finset.mem_univ ((q,a),b))
+
+/-- A single rank contributes at most the table maximum. -/
+theorem readEmission_length_le_bound (C : Compressor)
+    (w : Word) (r : ℕ) :
+    (C.readEmission w r).length ≤ C.emissionBound := by
+  change (C.emit (C.atRead w r).state (C.atRead w r).top
+    ((w[r]?).getD 0)).length ≤ C.emissionBound
+  exact C.emit_length_le_bound _ _ _
+
+private theorem flatten_ofFn_length_le {n m : ℕ}
+    (f : Fin n → Word) (hf : ∀ i, (f i).length ≤ m) :
+    (List.ofFn f).flatten.length ≤ n*m := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.ofFn_succ,List.flatten_cons,List.length_append,Nat.succ_mul,
+      Nat.add_comm (n*m) m]
+    exact Nat.add_le_add (hf 0) (ih (fun i => f i.succ) (fun i => hf i.succ))
+
+/-- Total output is bounded by the number of reads times the maximum
+emission length. -/
+theorem output_length_le_bound (C : Compressor) (w : Word) :
+    (C.output w).length ≤ w.length*C.emissionBound := by
+  rw [C.output_eq_readEmissions]
+  exact flatten_ofFn_length_le _ (fun i =>
+    C.readEmission_length_le_bound w i.val)
+
+/-- A block of reads contributes at most its length times the maximum
+emission length, regardless of its physical running time. -/
+theorem suffixEmission_length_le_bound (C : Compressor) (u v : Word) :
+    (C.suffixEmission u v).length ≤ v.length*C.emissionBound := by
+  unfold suffixEmission
+  exact flatten_ofFn_length_le _ (fun i =>
+    C.readEmission_length_le_bound (u ++ v) (u.length+i.val))
+
+/-- The output length is monotone under extension and its increment is
+bounded solely by the number of additional reads. -/
+theorem output_length_growth (C : Compressor) (u v : Word) :
+    (C.output u).length ≤ (C.output (u ++ v)).length ∧
+    (C.output (u ++ v)).length ≤
+      (C.output u).length+v.length*C.emissionBound := by
+  rw [C.output_append_factor u v,List.length_append]
+  exact ⟨Nat.le_add_right _ _,
+    Nat.add_le_add_left (C.suffixEmission_length_le_bound u v) _⟩
+
+/-- Whole-word losslessness gives injectivity of the extension output
+and end state whenever the preceding word is held constant. -/
+theorem suffix_decoding (C : Compressor) (hC : C.Lossless)
+    (u v z : Word)
+    (he : C.suffixEmission u v = C.suffixEmission u z)
+    (hs : (C.atRead (u ++ v) (u ++ v).length).state =
+      (C.atRead (u ++ z) (u ++ z).length).state) :
+    v = z := by
+  have ho : C.output (u ++ v) = C.output (u ++ z) := by
+    rw [C.output_append_factor u v,C.output_append_factor u z,he]
+  exact List.append_cancel_left (hC (Prod.ext ho hs))
+
+end Compressor
+
+namespace Pushdown
+
+/-- A control with the same transition rules and a specified initial
+configuration. -/
+def rebasedControl (M : Pushdown) (c : M.Config) : Control M.Config :=
+  { M.control with initial := c }
+
+/-- Place a nonempty local stack above a fixed bottom portion.
+Stacks are stored top first. -/
+def addStackTail (M : Pushdown) (c : M.Config)
+    (s : List (Fin M.symbols)) : M.Config :=
+  { c with tail := c.tail ++ s }
+
+/-- Every successful transition on a nonempty local stack is reproduced
+above any untouched bottom portion. -/
+theorem advance_addStackTail (M : Pushdown) (c d : M.Config)
+    (s : List (Fin M.symbols)) (e : Option Bit)
+    (h : M.control.advance c e = some d) :
+    M.control.advance (M.addStackTail c s) e =
+      some (M.addStackTail d s) := by
+  cases ht : M.table c.state c.top e with
+  | none => simp [Pushdown.control,ht] at h
+  | some out =>
+    rcases out with ⟨q,l⟩
+    cases hl : l ++ c.tail with
+    | nil => simp [Pushdown.control,ht,hl] at h
+    | cons a ls =>
+      have H : (⟨q,a,ls⟩ : M.Config) = d := by
+        simpa [Pushdown.control,ht,hl] using h
+      subst d
+      have E : l ++ (c.tail ++ s) = a :: (ls ++ s) := by
+        rw [← List.append_assoc,hl]
+        rfl
+      simp [Pushdown.control,addStackTail,ht,E]
+
+/-- Conversely, a transition above a designated bottom portion can be
+performed without that portion whenever the result still has a cell
+above it. -/
+theorem advance_stripStackTail (M : Pushdown) (c d : M.Config)
+    (s : List (Fin M.symbols)) (e : Option Bit)
+    (h : M.control.advance (M.addStackTail c s) e = some d)
+    (hh : s.length ≤ d.tail.length) :
+    ∃ a, M.control.advance c e = some a ∧ d = M.addStackTail a s := by
+  cases ht : M.table c.state c.top e with
+  | none => simp [Pushdown.control,addStackTail,ht] at h
+  | some out =>
+    rcases out with ⟨q,l⟩
+    have H : (match l ++ (c.tail ++ s) with
+      | [] => none
+      | b :: bs => some (⟨q,b,bs⟩ : M.Config)) = some d := by
+      simp only [Pushdown.control,addStackTail,ht] at h
+      change (match l ++ (c.tail ++ s) with
+        | [] => none
+        | b :: bs => some (⟨q,b,bs⟩ : M.Config)) = some d at h
+      exact h
+    cases hl : l ++ c.tail with
+    | nil =>
+      have E : l ++ (c.tail ++ s) = s := by
+        rw [← List.append_assoc,hl,List.nil_append]
+      rw [E] at H
+      cases s with
+      | nil => cases H
+      | cons b bs =>
+        have hd : (⟨q,b,bs⟩ : M.Config) = d := Option.some.inj H
+        subst d
+        simp at hh
+    | cons b bs =>
+      have E : l ++ (c.tail ++ s) = b :: (bs ++ s) := by
+        rw [← List.append_assoc,hl]
+        rfl
+      rw [E] at H
+      refine ⟨⟨q,b,bs⟩, ?_, ?_⟩
+      · simp [Pushdown.control,ht,hl]
+      · exact (Option.some.inj H).symm
+
+/-- A local defined trace can be appended to a global trace ending
+above an arbitrary untouched bottom portion. The physical time and
+read rank are both shifted, by their respective starting values. -/
+theorem trace_append_lift (M : Pushdown) (c : M.Config)
+    (s : List (Fin M.symbols)) (u v : Word) (t : ℕ)
+    (hstart : M.control.trace (u ++ v) t =
+      some (M.addStackTail c s,u.length)) :
+    ∀ j d r, (M.rebasedControl c).trace v j = some (d,r) →
+      M.control.trace (u ++ v) (t+j) =
+        some (M.addStackTail d s,u.length+r) := by
+  intro j
+  induction j with
+  | zero =>
+    intro d r h
+    change some (c,0) = some (d,r) at h
+    cases h
+    simpa only [Nat.add_zero] using hstart
+  | succ j ih =>
+    intro d r h
+    obtain ⟨a,p,hp⟩ := Control.trace_exists_before
+      (M.rebasedControl c) v (Nat.le_succ j) h
+    have hg := ih a p hp
+    rcases Control.trace_adjacent_cases (M.rebasedControl c) v
+      j a d p r hp h with ⟨hs,ha,hr⟩ | ⟨hs,b,hb,ha,hr⟩
+    · subst r
+      have hsil : M.control.silent (M.addStackTail a s) = true := hs
+      have hstep := M.advance_addStackTail a d s none ha
+      rw [Nat.add_succ,Control.trace,hg]
+      simp [hsil,hstep]
+    · subst r
+      have hsil : M.control.silent (M.addStackTail a s) = false := hs
+      have hstep := M.advance_addStackTail a d s (some b) ha
+      have hletter : (u ++ v)[u.length+p]? = some b := by
+        rw [List.getElem?_append_right (Nat.le_add_right _ _)]
+        simpa using hb
+      rw [Nat.add_succ,Control.trace,hg]
+      simp [hsil,hletter,hstep,Nat.add_assoc]
+
+/-- Stripping the untouched bottom portion reproduces every earlier
+step whenever the global trace always retains a cell above that
+portion. No bound on the number of silent steps is used. -/
+theorem trace_append_strip (M : Pushdown) (c : M.Config)
+    (s : List (Fin M.symbols)) (u v : Word) (t : ℕ)
+    (hstart : M.control.trace (u ++ v) t =
+      some (M.addStackTail c s,u.length)) (j : ℕ) :
+    (∀ l ≤ j, ∀ d r, M.control.trace (u ++ v) (t+l) = some (d,r) →
+      s.length ≤ d.tail.length) →
+    ∀ d r, M.control.trace (u ++ v) (t+j) = some (d,u.length+r) →
+      ∃ a, (M.rebasedControl c).trace v j = some (a,r) ∧
+        d = M.addStackTail a s := by
+  induction j with
+  | zero =>
+    intro _ d r h
+    rw [Nat.add_zero] at h
+    have E := Option.some.inj (hstart.symm.trans h)
+    have er : r = 0 := by
+      have H := congrArg Prod.snd E
+      omega
+    subst r
+    exact ⟨c,rfl,(congrArg Prod.fst E).symm⟩
+  | succ j ih =>
+    intro hh d r h
+    obtain ⟨b,p,hp⟩ := Control.trace_exists_before M.control (u ++ v)
+      (show t+j ≤ t+(j+1) by omega) h
+    have hpbound : u.length ≤ p :=
+      Control.trace_rank_order M.control (u ++ v)
+        (Nat.le_add_right t j) hstart hp
+    obtain ⟨q,hq⟩ := Nat.exists_eq_add_of_le hpbound
+    subst p
+    obtain ⟨a,ha,eb⟩ := ih
+      (fun l hl e n hn => hh l (hl.trans (Nat.le_succ j)) e n hn)
+      b q hp
+    have hdheight := hh (j+1) le_rfl d (u.length+r) h
+    have hstep := Control.trace_adjacent_cases M.control (u ++ v)
+      (t+j) b d (u.length+q) (u.length+r) hp
+      (by simpa only [Nat.add_succ] using h)
+    subst b
+    rcases hstep with ⟨hs,he,hr⟩ | ⟨hs,b,hb,he,hr⟩
+    · obtain ⟨a',ha',ed⟩ :=
+        M.advance_stripStackTail a d s none he hdheight
+      have er : r = q := by omega
+      subst r
+      refine ⟨a',?_,ed⟩
+      have hsil : (M.rebasedControl c).silent a = true := hs
+      have hadv : (M.rebasedControl c).advance a none = some a' := ha'
+      rw [Control.trace,ha]
+      simp [hsil,hadv]
+    · obtain ⟨a',ha',ed⟩ :=
+        M.advance_stripStackTail a d s (some b) he hdheight
+      have er : r = q+1 := by omega
+      subst r
+      refine ⟨a',?_,ed⟩
+      have hsil : (M.rebasedControl c).silent a = false := hs
+      have hadv : (M.rebasedControl c).advance a (some b) = some a' := ha'
+      have hletter : v[q]? = some b := by
+        rw [List.getElem?_append_right (Nat.le_add_right _ _)] at hb
+        simpa using hb
+      rw [Control.trace,ha]
+      simp [hsil,hadv,hletter]
+
+/-- A selected local snapshot lifts to the selected global snapshot
+when the local computation starts at a selected global snapshot.
+In particular an earlier eligible global time cannot be introduced
+by adjoining the bottom portion. -/
+theorem snapshot_append_lift (M : Pushdown) (τ : Timing)
+    (c : M.Config) (s : List (Fin M.symbols))
+    (u v : Word) (t r : ℕ)
+    (hstart : M.control.trace (u ++ v) t =
+      some (M.addStackTail c s,u.length))
+    (ht : M.control.time τ (u ++ v) u.length = some t)
+    (hlocal : ((M.rebasedControl c).snapshot τ v r).isSome = true) :
+    M.control.snapshot τ (u ++ v) (u.length+r) =
+      ((M.rebasedControl c).snapshot τ v r).map
+        (fun d => M.addStackTail d s) := by
+  let L := M.rebasedControl c
+  obtain ⟨j,hj,d,hd,hs⟩ :=
+    Control.time_spec_of_snapshot_some L τ v r hlocal
+  have hl : L.snapshot τ v r = some d := by
+    simp [Control.snapshot,hj,hd]
+  have hg := M.trace_append_lift c s u v t hstart j d r hd
+  have hstable : τ = .late →
+      M.control.silent (M.addStackTail d s) = false := hs
+  have hmin (z : ℕ) (hz : M.control.atSnapshot τ (u ++ v)
+      (u.length+r) z) : t+j ≤ z := by
+    obtain ⟨e,he,hse⟩ := hz
+    have htz : t ≤ z := by
+      by_cases hh : t ≤ z
+      · exact hh
+      · have hb := Control.trace_rank_order M.control (u ++ v)
+          (show z ≤ t by omega) he hstart
+        have er : r = 0 := by omega
+        exact Control.time_le_candidate M.control τ (u ++ v) u.length ht
+          ⟨e,by simpa only [er,Nat.add_zero] using he,hse⟩
+    obtain ⟨a,ea⟩ := Nat.exists_eq_add_of_le htz
+    by_cases hh : j ≤ a
+    · omega
+    · obtain ⟨d',r',hd'⟩ := Control.trace_exists_before L v
+        (show a ≤ j by omega) hd
+      have hg' := M.trace_append_lift c s u v t hstart a d' r' hd'
+      rw [ea,hg'] at he
+      have E := Option.some.inj he
+      have er : r' = r := by
+        have H := congrArg Prod.snd E
+        omega
+      have ed : M.addStackTail d' s = e := congrArg Prod.fst E
+      have hsd : τ = .late → L.silent d' = false := by
+        rw [← ed] at hse
+        exact hse
+      exact False.elim (hh (Control.time_le_candidate L τ v r hj
+        ⟨d',by simpa only [er] using hd',hsd⟩))
+  change M.control.snapshot τ (u ++ v) (u.length+r) =
+    (L.snapshot τ v r).map (fun e => M.addStackTail e s)
+  rw [Control.snapshot_eq_first_candidate M.control τ (u ++ v)
+    (u.length+r) (t+j) (M.addStackTail d s) hg hstable hmin,hl]
+  rfl
+
+end Pushdown
+
+namespace Compressor
+
+/-- The actual computation after an old snapshot agrees with the
+rebased local computation on every defined local snapshot. Totality
+provides the actual starting snapshot, not a default configuration. -/
+theorem snapshot_append_rebased (C : Compressor)
+    (u v : Word) (c : C.toPushdown.Config)
+    (s : List (Fin C.symbols))
+    (hstart : C.atRead u u.length = C.toPushdown.addStackTail c s)
+    (r : ℕ)
+    (hlocal : ((C.toPushdown.rebasedControl c).snapshot C.timing v r).isSome =
+      true) :
+    C.toPushdown.control.snapshot C.timing (u ++ v) (u.length+r) =
+      ((C.toPushdown.rebasedControl c).snapshot C.timing v r).map
+        (fun d => C.toPushdown.addStackTail d s) := by
+  let M := C.toPushdown.control
+  obtain ⟨t,ht,d,hd,_⟩ := Control.time_spec_of_snapshot_some
+    M C.timing u u.length (C.total u u.length le_rfl)
+  have hcfg : C.atRead u u.length = d := by
+    change (M.snapshot C.timing u u.length).getD C.start = d
+    simp [Control.snapshot,ht,hd]
+  have E : d = C.toPushdown.addStackTail c s := hcfg.symm.trans hstart
+  rw [E] at hd
+  have ht' : M.time C.timing (u ++ v) u.length = some t :=
+    (Control.time_append_left M C.timing u v u.length le_rfl).trans ht
+  have hd' : M.trace (u ++ v) t =
+      some (C.toPushdown.addStackTail c s,u.length) :=
+    Control.trace_transfer_of_rank M u (u ++ v) t _ _ hd
+      (fun j hj => (List.getElem?_append_left hj).symm)
+  exact C.toPushdown.snapshot_append_lift C.timing c s u v t r hd' ht' hlocal
+
+/-- A read emission in the control rebased to a local block stack.
+The timing convention is exactly the original compressor convention. -/
+def localEmission (C : Compressor) (c : C.toPushdown.Config)
+    (v : Word) (r : ℕ) : Word :=
+  let d := ((C.toPushdown.rebasedControl c).snapshot C.timing v r).getD c
+  C.emit d.state d.top ((v[r]?).getD 0)
+
+/-- Concatenated output of the rebased block computation. -/
+def localOutput (C : Compressor) (c : C.toPushdown.Config)
+    (v : Word) : Word :=
+  (List.ofFn fun i : Fin v.length => C.localEmission c v i.val).flatten
+
+/-- End control state of the rebased block computation; its stack
+is deliberately not returned. -/
+def localEndState (C : Compressor) (c : C.toPushdown.Config)
+    (v : Word) : Fin C.states :=
+  (((C.toPushdown.rebasedControl c).snapshot C.timing v v.length).getD c).state
+
+/-- All local block emissions agree with the corresponding global
+emissions, since adding a bottom portion changes neither the state
+nor the top symbol. -/
+theorem suffixEmission_eq_localOutput (C : Compressor)
+    (u v : Word) (c : C.toPushdown.Config)
+    (s : List (Fin C.symbols))
+    (hstart : C.atRead u u.length = C.toPushdown.addStackTail c s)
+    (hv : (C.toPushdown.rebasedControl c).Defined C.timing v) :
+    C.suffixEmission u v = C.localOutput c v := by
+  unfold suffixEmission localOutput
+  apply congrArg List.flatten
+  apply congrArg List.ofFn
+  funext i
+  have hsome := hv i.val i.isLt.le
+  have H := C.snapshot_append_rebased u v c s hstart i.val hsome
+  cases he : (C.toPushdown.rebasedControl c).snapshot C.timing v i.val with
+  | none => simp [he] at hsome
+  | some d =>
+    have hc : C.atRead (u ++ v) (u.length+i.val) =
+        C.toPushdown.addStackTail d s := by
+      unfold Compressor.atRead
+      rw [H,he]
+      rfl
+    have hb : (u ++ v)[u.length+i.val]? = v[i.val]? := by
+      rw [List.getElem?_append_right (Nat.le_add_right _ _)]
+      simp
+    unfold readEmission localEmission
+    rw [hc,he,hb]; rfl
+
+/-- The end control state of a defined local block is the end state
+of its global continuation. -/
+theorem endState_eq_localEndState (C : Compressor)
+    (u v : Word) (c : C.toPushdown.Config)
+    (s : List (Fin C.symbols))
+    (hstart : C.atRead u u.length = C.toPushdown.addStackTail c s)
+    (hv : (C.toPushdown.rebasedControl c).Defined C.timing v) :
+    (C.atRead (u ++ v) (u ++ v).length).state = C.localEndState c v := by
+  have hsome := hv v.length le_rfl
+  have H := C.snapshot_append_rebased u v c s hstart v.length hsome
+  rw [List.length_append]
+  unfold Compressor.atRead localEndState
+  rw [H]
+  cases he : (C.toPushdown.rebasedControl c).snapshot C.timing v v.length with
+  | none => simp [he] at hsome
+  | some d => rfl
+
+/-- Local decoding is unique above any bottom portion reached by an
+actual preceding word. The decoder uses only the local initial state
+and stack, the emitted word, and the local end control state. -/
+theorem local_decoding_unique (C : Compressor) (hC : C.Lossless)
+    (u v z : Word) (c : C.toPushdown.Config)
+    (s : List (Fin C.symbols))
+    (hstart : C.atRead u u.length = C.toPushdown.addStackTail c s)
+    (hv : (C.toPushdown.rebasedControl c).Defined C.timing v)
+    (hz : (C.toPushdown.rebasedControl c).Defined C.timing z)
+    (he : C.localOutput c v = C.localOutput c z)
+    (hs : C.localEndState c v = C.localEndState c z) :
+    v = z := by
+  apply C.suffix_decoding hC u v z
+  · rw [C.suffixEmission_eq_localOutput u v c s hstart hv,
+      C.suffixEmission_eq_localOutput u z c s hstart hz]
+    exact he
+  · rw [C.endState_eq_localEndState u v c s hstart hv,
+      C.endState_eq_localEndState u z c s hstart hz]
+    exact hs
+
+end Compressor
+
+end
+end Agafonov.Algthermo.Storage
+
+#print axioms Agafonov.Algthermo.Storage.Control.atSnapshot_append_iff
+#print axioms Agafonov.Algthermo.Storage.Control.time_append_left
+#print axioms Agafonov.Algthermo.Storage.Control.time_le_candidate
+#print axioms Agafonov.Algthermo.Storage.Compressor.storageGambler_defined
+#print axioms Agafonov.Algthermo.Storage.Compressor.atRead_append_left
+#print axioms Agafonov.Algthermo.Storage.Compressor.readEmission_append_left
+#print axioms Agafonov.Algthermo.Storage.Compressor.output_eq_readEmissions
+#print axioms Agafonov.Algthermo.Storage.Compressor.output_append_factor
+#print axioms Agafonov.Algthermo.Storage.Compressor.emit_length_le_bound
+#print axioms Agafonov.Algthermo.Storage.Compressor.readEmission_length_le_bound
+#print axioms Agafonov.Algthermo.Storage.Compressor.output_length_le_bound
+#print axioms Agafonov.Algthermo.Storage.Compressor.suffixEmission_length_le_bound
+#print axioms Agafonov.Algthermo.Storage.Compressor.output_length_growth
+#print axioms Agafonov.Algthermo.Storage.Compressor.suffix_decoding
+#print axioms Agafonov.Algthermo.Storage.Pushdown.advance_addStackTail
+#print axioms Agafonov.Algthermo.Storage.Pushdown.advance_stripStackTail
+#print axioms Agafonov.Algthermo.Storage.Pushdown.trace_append_lift
+#print axioms Agafonov.Algthermo.Storage.Pushdown.trace_append_strip
+#print axioms Agafonov.Algthermo.Storage.Pushdown.snapshot_append_lift
+#print axioms Agafonov.Algthermo.Storage.Compressor.snapshot_append_rebased
+#print axioms Agafonov.Algthermo.Storage.Compressor.suffixEmission_eq_localOutput
+#print axioms Agafonov.Algthermo.Storage.Compressor.endState_eq_localEndState
+#print axioms Agafonov.Algthermo.Storage.Compressor.local_decoding_unique
