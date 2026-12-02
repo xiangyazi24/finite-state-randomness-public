@@ -19,8 +19,8 @@ namespace Agafonov.Becher.A3
 open Filter Topology
 open scoped ENNReal BigOperators
 
-private theorem cursor_left_mono {a : ℕ} {Q : Type}
-    (M : CompleteDriver a a Q) (x y : ℕ → Fin a) :
+private theorem cursor_left_mono {a b : ℕ} {Q : Type}
+    (M : CompleteDriver a b Q) (x : ℕ → Fin a) (y : ℕ → Fin b) :
     Monotone (fun t => (M.run x y t).left) := by
   apply monotone_nat_of_le_succ
   intro t
@@ -28,8 +28,8 @@ private theorem cursor_left_mono {a : ℕ} {Q : Type}
   cases ht : M.table (M.run x y t).state <;>
     simp [CompleteDriver.next,ht]
 
-private theorem cursor_right_mono {a : ℕ} {Q : Type}
-    (M : CompleteDriver a a Q) (x y : ℕ → Fin a) :
+private theorem cursor_right_mono {a b : ℕ} {Q : Type}
+    (M : CompleteDriver a b Q) (x : ℕ → Fin a) (y : ℕ → Fin b) :
     Monotone (fun t => (M.run x y t).right) := by
   apply monotone_nat_of_le_succ
   intro t
@@ -59,8 +59,8 @@ private theorem bounded_cursor_const (f : ℕ → ℕ) (hf : Monotone f) :
         omega
 
 /-- Nonproductive complete schedules eventually use only one tape. -/
-theorem complete_starves {a : ℕ} {Q : Type} (M : CompleteDriver a a Q)
-    (x y : ℕ → Fin a) (h : ¬ M.toSerial.Productive x y) :
+theorem complete_starves {a b : ℕ} {Q : Type} (M : CompleteDriver a b Q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (h : ¬ M.toSerial.Productive x y) :
     (∃ T, ∀ t ≥ T, (M.run x y t).left = (M.run x y T).left) ∨
       (∃ T, ∀ t ≥ T, (M.run x y t).right = (M.run x y T).right) := by
   classical

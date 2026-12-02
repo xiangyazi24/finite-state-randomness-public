@@ -95,11 +95,13 @@ private theorem record_charge {a d q N H : ℕ}
       (record_word_weight_pos hd hH r.2.2).ne']
   linarith only [record_word_charge ha hN r.2.1,record_word_charge hd hH r.2.2]
 
-private def recordHeader (q n B : ℕ) : ℝ :=
+/-- Negative log charge for the endpoint and the two word lengths. -/
+def recordHeader (q n B : ℕ) : ℝ :=
   Real.log (q : ℝ) + Real.log ((n+1 : ℕ) : ℝ) +
     Real.log ((n*B+1 : ℕ) : ℝ)
 
-private theorem record_average_bound {a d q n B : ℕ}
+/-- An injective finite record charges its two words in their own units. -/
+theorem record_average_bound {a d q n B : ℕ}
     (ha : 2 ≤ a) (hd : 2 ≤ d) (hq : 0 < q)
     (F : (Fin n → Fin a) → Fin q × (ShortWords a (n+1) × ShortWords d (n*B+1)))
     (hF : Function.Injective F) (P W : (Fin n → Fin a) → ℝ)
@@ -160,7 +162,8 @@ private theorem record_average_bound {a d q n B : ℕ}
       field_simp [hp.ne',hl.ne']
       ring
 
-private theorem record_header_small {a q B : ℕ}
+/-- The endpoint and word length charges grow sublinearly in the horizon. -/
+theorem record_header_small {a q B : ℕ}
     (ha : 2 ≤ a) (hq : 0 < q) {ε : ℝ} (hε : 0 < ε) :
     ∃ n : ℕ, 0 < n ∧ recordHeader q n B / Real.log (a : ℝ) ≤ ε*(n : ℝ) := by
   have hl : 0 < Real.log (a : ℝ) :=
@@ -227,17 +230,21 @@ theorem UniformSliceRecordBoundStatement_holds : UniformSliceRecordBoundStatemen
   refine ⟨n,hn,?_⟩
   intro p hp
   have hex (w : Fin n → Fin a) :
-      ∃ r u v o, r ∈ K ∧ RecordPath C r p (List.ofFn w) u v o :=
+      ∃ r g u v o, r ∈ K ∧ RecordPath C r p g u v o ∧ g.map (Sum.elim id id) = List.ofFn w :=
     record_class_word C K hK henabled p hp (List.ofFn w)
-  choose r u v o hmem hpath using hex
+  choose r g u v o hmem hpath hword using hex
   have hlength (w : Fin n → Fin a) : n = (u w).length+(v w).length := by
-    simpa using record_path_length (hpath w)
+    have hg := congrArg List.length (hword w)
+    simp only [List.length_map, List.length_ofFn] at hg
+    exact hg.symm.trans (record_path_length (hpath w))
   have hv (w : Fin n → Fin a) : (v w).length < n+1 := by
     have h := hlength w
     omega
   have ho (w : Fin n → Fin a) : (o w).length < n*B+1 := by
     have h : (o w).length ≤ n*B := by
-      simpa [B] using record_output_bound (hpath w)
+      have hg := congrArg List.length (hword w)
+      simp only [List.length_map, List.length_ofFn] at hg
+      simpa only [hg, B] using record_output_bound (hpath w)
     omega
   let F (w : Fin n → Fin a) :
       Fin q × (ShortWords a (n+1) × ShortWords d (n*B+1)) :=
@@ -255,10 +262,17 @@ theorem UniformSliceRecordBoundStatement_holds : UniformSliceRecordBoundStatemen
       simpa [F] using h
     have hpeer := hpath w'
     rw [← hr,← hv',← ho'] at hpeer
-    have hword := record_collision C hC x y hacc K hK hentry henabled hp (hmem w)
-      (hpath w) hpeer (by simp)
+    have hg := record_collision C hC x y hacc K hK hentry henabled hp (hmem w)
+      (hpath w) hpeer (by
+        have h := congrArg List.length (hword w)
+        have h' := congrArg List.length (hword w')
+        simp only [List.length_map, List.length_ofFn] at h h'
+        exact h.trans h'.symm)
+    have hw' := hword w'
+    rw [← hg.1] at hw'
+    have hw : List.ofFn w = List.ofFn w' := (hword w).symm.trans hw'
     funext i
-    have h := congrArg (fun l : List (Fin a) => l[i.val]?) hword
+    have h := congrArg (fun l : List (Fin a) => l[i.val]?) hw
     simpa [i.isLt] using h
   let P (w : Fin n → Fin a) :=
     codingFiniteScore C.driver.completeTable codingPrimaryScore p (List.ofFn w)
@@ -268,9 +282,14 @@ theorem UniformSliceRecordBoundStatement_holds : UniformSliceRecordBoundStatemen
       P w + ((F w).2.1.1.val : ℝ) = (n : ℝ) := by
     change codingFiniteScore C.driver.completeTable codingPrimaryScore p (List.ofFn w) +
       ((v w).length : ℝ) = (n : ℝ)
-    rw [(record_path_scores (hpath w)).1,← Nat.cast_add,← hlength w]
+    have hs := (record_path_scores (hpath w)).1
+    rw [hword w] at hs
+    rw [hs, ← Nat.cast_add, ← hlength w]
   have hW (w : Fin n → Fin a) : W w = ((F w).2.2.1.val : ℝ) :=
-    (record_path_scores (hpath w)).2
+    by
+      have hs := (record_path_scores (hpath w)).2
+      rw [hword w] at hs
+      exact hs
   have h := record_average_bound ha hd hq F hinj P W hP hW
   change (∑ w, P w)/(a : ℝ)^n ≤
     codingUnits a d*((∑ w,W w)/(a : ℝ)^n)+ε*(n : ℝ)
@@ -287,3 +306,6 @@ end Agafonov.Becher.A3
 
 #print axioms Agafonov.Becher.A3.UniformSliceRecordBoundStatement_holds
 #print axioms Agafonov.Becher.A3.BalancedCodingStatement_holds
+
+#print axioms Agafonov.Becher.A3.record_average_bound
+#print axioms Agafonov.Becher.A3.record_header_small

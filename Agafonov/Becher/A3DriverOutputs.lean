@@ -53,19 +53,19 @@ theorem emissionSelector_select_succ (M : CompleteDriver a a Q) (keep : Q → Bo
     _ = _ := rfl
 
 /-- Exchanging the tapes exchanges the table tags, not the symbols. -/
-def exchange (M : CompleteDriver a a Q) : CompleteDriver a a Q where
+def exchange {b : ℕ} (M : CompleteDriver a b Q) : CompleteDriver b a Q where
   start := M.start
   table p := (M.table p).swap
 
 private def exchangeCursor (c : Cursors Q) : Cursors Q :=
   ⟨c.state,c.right,c.left⟩
 
-private theorem exchange_next (M : CompleteDriver a a Q)
-    (x y : ℕ → Fin a) (c : Cursors Q) :
+private theorem exchange_next {b : ℕ} (M : CompleteDriver a b Q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (c : Cursors Q) :
     M.exchange.next y x (exchangeCursor c) = exchangeCursor (M.next x y c) := by
   cases h : M.table c.state <;> simp [exchange,exchangeCursor,next,h,Sum.swap]
 
-theorem exchange_run (M : CompleteDriver a a Q) (x y : ℕ → Fin a) (t : ℕ) :
+theorem exchange_run {b : ℕ} (M : CompleteDriver a b Q) (x : ℕ → Fin a) (y : ℕ → Fin b) (t : ℕ) :
     M.exchange.run y x t = exchangeCursor (M.run x y t) := by
   induction t with
   | zero => rfl
@@ -82,12 +82,14 @@ theorem exchange_emission (M : CompleteDriver a a Q) (x y : ℕ → Fin a) :
   cases h : M.table (M.run x y t).state <;>
     simp [exchange,exchangeCursor,readLabel,h,Sum.swap]
 
-theorem exchange_localBalance (M : CompleteDriver a a Q) (x y : ℕ → Fin a)
-    (h : M.exchange.LocalBalanced y x) : M.LocalBalanced x y := by
+/-- Swapping the tapes preserves the label and state count discrepancy
+when the edge tag is also swapped. -/
+theorem exchange_discrepancy {b : ℕ} (M : CompleteDriver a b Q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (p : Q) (c : Fin a ⊕ Fin b) (t : ℕ) :
+    M.exchange.edgeFrequency y x p c.swap t -
+        M.exchange.stateFrequency y x p t / (M.exchange.degree p : ℝ) =
+      M.edgeFrequency x y p c t - M.stateFrequency x y p t / (M.degree p : ℝ) := by
   classical
-  intro p c hc
-  have hc' : M.exchange.allowed p c.swap := by
-    cases ht : M.table p <;> cases c <;> simp_all [allowed,exchange,Sum.swap]
   have hdegree : M.exchange.degree p = M.degree p := by
     cases ht : M.table p <;> simp [degree,exchange,ht,Sum.swap]
   have hs (t : ℕ) : M.exchange.stateFrequency y x p t = M.stateFrequency x y p t := by
@@ -104,8 +106,15 @@ theorem exchange_localBalance (M : CompleteDriver a a Q) (x y : ℕ → Fin a)
     simp only [Finset.mem_filter,exchange_run,exchangeCursor]
     cases ht : M.table (M.run x y i).state <;> cases c <;>
       simp [readLabel,exchange,ht,Sum.swap]
-  have H := h p c.swap hc'
-  exact H.congr (fun t => by rw [hs t,he t,hdegree])
+  rw [hs, he, hdegree]
+
+theorem exchange_localBalance {b : ℕ} (M : CompleteDriver a b Q) (x : ℕ → Fin a) (y : ℕ → Fin b)
+    (h : M.exchange.LocalBalanced y x) : M.LocalBalanced x y := by
+  classical
+  intro p c hc
+  have hc' : M.exchange.allowed p c.swap := by
+    cases ht : M.table p <;> cases c <;> simp_all [allowed,exchange,Sum.swap]
+  exact (h p c.swap hc').congr (fun t => M.exchange_discrepancy x y p c t)
 
 end CompleteDriver
 
@@ -116,7 +125,7 @@ theorem totalEmissions_exchange {a : ℕ} {x y : ℕ → Fin a}
   rw [CompleteDriver.exchange_emission] at hn
   exact hn
 
-theorem localBalance_exchange {a : ℕ} {x y : ℕ → Fin a}
+theorem localBalance_exchange {a b : ℕ} {x : ℕ → Fin a} {y : ℕ → Fin b}
     (h : UniversalLocalBalance x y) : UniversalLocalBalance y x := by
   intro q M
   exact M.exchange_localBalance y x (h q M.exchange)
@@ -401,3 +410,5 @@ end Agafonov.Becher.A3
 #print axioms Agafonov.Becher.A3.shuffles_of_totalEmissions
 #print axioms Agafonov.Becher.A3.copying_run
 #print axioms Agafonov.Becher.A3.copying_computes_of_productive
+
+#print axioms Agafonov.Becher.A3.CompleteDriver.exchange_discrepancy

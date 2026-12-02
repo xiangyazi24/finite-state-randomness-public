@@ -89,7 +89,7 @@ private theorem bounded_rank_frequency (P : ℕ → Prop) (B : ℕ)
 /-- A normal unbounded selection has vanishing physical discrepancy.
 If the selection rank is bounded, both normalized counts vanish.
 This does not require positive selection density. -/
-private theorem rank_balance {a : ℕ} (ha : 0 < a) (w : ℕ → Fin a)
+theorem rank_balance {a : ℕ} (ha : 0 < a) (w : ℕ → Fin a)
     (P : ℕ → Prop) (v : Fin a)
     (hnormal : (∀ N : ℕ, ∃ t, N ≤ Algthermo.retained P t) →
       IsNormal (Algthermo.output w P)) :
@@ -158,8 +158,8 @@ private theorem rank_balance {a : ℕ} (ha : 0 < a) (w : ℕ → Fin a)
       ((bounded_rank_frequency P B hR).div_const (a : ℝ))
     simpa only [zero_div, sub_zero] using h
 
-private def visits {a : ℕ} {Q : Type} (M : CompleteDriver a a Q)
-    (x y : ℕ → Fin a) (p : Q) (t : ℕ) : Prop :=
+private def visits {a b : ℕ} {Q : Type} (M : CompleteDriver a b Q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (p : Q) (t : ℕ) : Prop :=
   (M.run x y t).state = p
 
 private theorem state_degree {a : ℕ} {Q : Type}
@@ -211,28 +211,28 @@ private theorem state_balance {a : ℕ} {Q : Type}
     simp only [Finset.mem_filter, visits]
   rw [he, hs]
 
-private theorem left_mono {a : ℕ} {Q : Type} (M : CompleteDriver a a Q)
-    (x y : ℕ → Fin a) : Monotone (fun t => (M.run x y t).left) := by
+private theorem left_mono {a b : ℕ} {Q : Type} (M : CompleteDriver a b Q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) : Monotone (fun t => (M.run x y t).left) := by
   apply monotone_nat_of_le_succ
   intro t
   change (M.run x y t).left ≤ (M.next x y (M.run x y t)).left
   cases ht : M.table (M.run x y t).state <;> simp [CompleteDriver.next,ht]
 
-private theorem right_mono {a : ℕ} {Q : Type} (M : CompleteDriver a a Q)
-    (x y : ℕ → Fin a) : Monotone (fun t => (M.run x y t).right) := by
+private theorem right_mono {a b : ℕ} {Q : Type} (M : CompleteDriver a b Q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) : Monotone (fun t => (M.run x y t).right) := by
   apply monotone_nat_of_le_succ
   intro t
   change (M.run x y t).right ≤ (M.next x y (M.run x y t)).right
   cases ht : M.table (M.run x y t).state <;> simp [CompleteDriver.next,ht]
 
-private def stateSelection {a q : ℕ} (M : CompleteDriver a a (Fin q)) (p : Fin q) :
-    SerialTransducer a a a (Fin q) where
+private def stateSelection {a b q : ℕ} (M : CompleteDriver a b (Fin q)) (p : Fin q) :
+    SerialTransducer a b a (Fin q) where
   driver := M.toSerial
   emit s c := match c with
     | .inl v => if s = p then [v] else []
     | .inr _ => []
 
-private theorem stateSelection_oblivious {a q : ℕ} (M : CompleteDriver a a (Fin q))
+private theorem stateSelection_oblivious {a b q : ℕ} (M : CompleteDriver a b (Fin q))
     (p : Fin q) (hp : M.leftSide p) : (stateSelection M p).IsObliviousSelector := by
   refine ⟨fun s => decide (s = p), ?_, ?_⟩
   · intro s hs
@@ -243,10 +243,12 @@ private theorem stateSelection_oblivious {a q : ℕ} (M : CompleteDriver a a (Fi
   · intro s c _hc
     cases c <;> simp [stateSelection]
 
-private theorem stateSelection_run {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (hp : M.leftSide p) (x y : ℕ → Fin a) (t : ℕ) :
+private theorem stateSelection_run_of_digit {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (hp : M.leftSide p) (x : ℕ → Fin a) (y : ℕ → Fin b)
+    (digit : ℕ → Fin a)
+    (hd : ∀ t, (M.run x y t).state = p → digit t = x (M.run x y t).left) (t : ℕ) :
     (stateSelection M p).run x y t =
-      some ⟨M.run x y t, Algthermo.selectedWord (M.emission x y) (visits M x y p) t⟩ := by
+      some ⟨M.run x y t, Algthermo.selectedWord digit (visits M x y p) t⟩ := by
   classical
   induction t with
   | zero =>
@@ -260,30 +262,33 @@ private theorem stateSelection_run {a q : ℕ} (M : CompleteDriver a a (Fin q))
         simp [CompleteDriver.toSerial, SerialDriver.next, CompleteDriver.run, CompleteDriver.next,ht]
     have hemit : (stateSelection M p).emit (M.run x y t).state
         (M.toSerial.readLabel x y (M.run x y t)) =
-        (if visits M x y p t then [M.emission x y t] else []) := by
+        (if visits M x y p t then [digit t] else []) := by
       by_cases hs : (M.run x y t).state = p
-      · cases ht : M.table p <;>
+      · have he := hd t hs
+        cases ht : M.table p <;>
           simp_all [visits, stateSelection, CompleteDriver.leftSide, CompleteDriver.toSerial,
-            SerialDriver.readLabel, CompleteDriver.emission, CompleteDriver.readLabel]
+            SerialDriver.readLabel]
       · cases ht : M.table (M.run x y t).state <;>
           simp [visits, stateSelection, CompleteDriver.toSerial, SerialDriver.readLabel,ht,hs]
     change (M.toSerial.next x y (M.run x y t)).map
-      (fun v => (⟨v, Algthermo.selectedWord (M.emission x y) (visits M x y p) t ++
+      (fun v => (⟨v, Algthermo.selectedWord digit (visits M x y p) t ++
         (stateSelection M p).emit (M.run x y t).state
           (M.toSerial.readLabel x y (M.run x y t))⟩ : WordConfig (Fin q) a)) = _
     rw [hnext, Option.map_some, hemit, Algthermo.selectedWord_succ]
 
 /-- A productive driver which visits a left-reading state infinitely often
 can keep exactly those letters and compute their rank-enumerated stream. -/
-private theorem stateSelection_computes {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (hp : M.leftSide p) (x y : ℕ → Fin a)
+private theorem stateSelection_computes_of_digit {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (hp : M.leftSide p) (x : ℕ → Fin a) (y : ℕ → Fin b)
+    (digit : ℕ → Fin a)
+    (hd : ∀ t, (M.run x y t).state = p → digit t = x (M.run x y t).left)
     (hprod : M.toSerial.Productive x y)
     (hi : ∀ N : ℕ, ∃ t, N ≤ Algthermo.retained (visits M x y p) t) :
     (stateSelection M p).Computes x y
-      (Algthermo.output (M.emission x y) (visits M x y p)) := by
+      (Algthermo.output digit (visits M x y p)) := by
   refine ⟨⟨?_,?_⟩,?_⟩
   · intro t
-    rw [stateSelection_run M p hp x y t]
+    rw [stateSelection_run_of_digit M p hp x y digit hd t]
     rfl
   · intro N
     obtain ⟨s,c,hc,hl,hr⟩ := hprod.2 N
@@ -291,25 +296,93 @@ private theorem stateSelection_computes {a q : ℕ} (M : CompleteDriver a a (Fin
     have he := Option.some.inj hc
     obtain ⟨t,ht⟩ := hi N
     let T := max s t
-    refine ⟨T,⟨M.run x y T, Algthermo.selectedWord (M.emission x y) (visits M x y p) T⟩,
-      stateSelection_run M p hp x y T, ?_, ?_, ?_⟩
+    refine ⟨T,⟨M.run x y T, Algthermo.selectedWord digit (visits M x y p) T⟩,
+      stateSelection_run_of_digit M p hp x y digit hd T, ?_, ?_, ?_⟩
     · change N ≤ (M.run x y T).left
       rw [← he] at hl
       exact hl.trans (left_mono M x y (le_max_left s t))
     · change N ≤ (M.run x y T).right
       rw [← he] at hr
       exact hr.trans (right_mono M x y (le_max_left s t))
-    · change N ≤ (Algthermo.selectedWord (M.emission x y) (visits M x y p) T).length
+    · change N ≤ (Algthermo.selectedWord digit (visits M x y p) T).length
       rw [Algthermo.selectedWord_length]
       exact ht.trans (rank_mono _ (le_max_right s t))
   · intro t c hc
-    rw [stateSelection_run M p hp x y t] at hc
+    rw [stateSelection_run_of_digit M p hp x y digit hd t] at hc
     have he := Option.some.inj hc
     rw [← he]
-    change Algthermo.selectedWord (M.emission x y) (visits M x y p) t =
-      prefixList (Algthermo.output (M.emission x y) (visits M x y p))
-        (Algthermo.selectedWord (M.emission x y) (visits M x y p) t).length
+    change Algthermo.selectedWord digit (visits M x y p) t =
+      prefixList (Algthermo.output digit (visits M x y p))
+        (Algthermo.selectedWord digit (visits M x y p) t).length
     rw [Algthermo.selectedWord_length, Algthermo.selectedWord_eq_output]
+
+private theorem stateSelection_computes {a q : ℕ} (M : CompleteDriver a a (Fin q))
+    (p : Fin q) (hp : M.leftSide p) (x y : ℕ → Fin a)
+    (hprod : M.toSerial.Productive x y)
+    (hi : ∀ N : ℕ, ∃ t, N ≤ Algthermo.retained (visits M x y p) t) :
+    (stateSelection M p).Computes x y
+      (Algthermo.output (M.emission x y) (visits M x y p)) := by
+  apply stateSelection_computes_of_digit M p hp x y (M.emission x y) _ hprod hi
+  intro t ht
+  cases h : M.table p <;>
+    simp_all [CompleteDriver.leftSide, CompleteDriver.emission, CompleteDriver.readLabel]
+
+/-- Normality of the primary state sample makes its tagged edge discrepancy
+vanish. The normality premise is needed only for an infinite sample. -/
+theorem primary_state_balance {a b : ℕ} {Q : Type} (ha : 0 < a)
+    (M : CompleteDriver a b Q) (x : ℕ → Fin a) (y : ℕ → Fin b)
+    (p : Q) (c : Fin a) (hp : M.leftSide p)
+    (hn : (∀ N : ℕ, ∃ t, N ≤ Algthermo.retained
+        (fun t => (M.run x y t).state = p) t) →
+      IsNormal (Algthermo.output (fun t => x (M.run x y t).left)
+        (fun t => (M.run x y t).state = p))) :
+    Tendsto (fun t => M.edgeFrequency x y p (.inl c) t -
+      M.stateFrequency x y p t / (M.degree p : ℝ)) atTop (𝓝 0) := by
+  classical
+  cases h : M.table p with
+  | inr f => simp [CompleteDriver.leftSide, h] at hp
+  | inl f =>
+    have H := rank_balance ha (fun t => x (M.run x y t).left) (visits M x y p) c hn
+    apply H.congr
+    intro t
+    have he : (fun i => visits M x y p i ∧ x (M.run x y i).left = c) =
+        (fun i => (M.run x y i).state = p ∧ M.readLabel x y (M.run x y i) = .inl c) := by
+      funext i
+      apply propext
+      by_cases hs : (M.run x y i).state = p
+      · simp [visits, hs, CompleteDriver.readLabel, h]
+      · simp [visits, hs]
+    rw [he]
+    have hc :
+        Algthermo.retained (fun i => (M.run x y i).state = p ∧
+          M.readLabel x y (M.run x y i) = .inl c) t =
+        ((Finset.range t).filter (fun i => (M.run x y i).state = p ∧
+          M.readLabel x y (M.run x y i) = .inl c)).card := by
+      unfold Algthermo.retained
+      apply congrArg Finset.card
+      ext i
+      simp only [Finset.mem_filter]
+    have hs : Algthermo.retained (visits M x y p) t =
+        ((Finset.range t).filter (fun i => (M.run x y i).state = p)).card := by
+      unfold Algthermo.retained
+      apply congrArg Finset.card
+      ext i
+      simp only [Finset.mem_filter, visits]
+    rw [hc, hs]
+    simp only [CompleteDriver.edgeFrequency, CompleteDriver.stateFrequency,
+      CompleteDriver.degree, h]
+
+/-- Keeping one primary-reading state gives an accepted oblivious selector
+when the driver is productive and the state's sample is infinite. -/
+theorem primary_state_selection {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
+    (p : Fin q) (hp : M.leftSide p) (hprod : M.toSerial.Productive x y)
+    (hi : ∀ N : ℕ, ∃ t, N ≤ Algthermo.retained (fun t => (M.run x y t).state = p) t) :
+    ∃ S : SerialTransducer a b a (Fin q), S.IsObliviousSelector ∧
+      S.Computes x y (Algthermo.output (fun t => x (M.run x y t).left)
+        (fun t => (M.run x y t).state = p)) :=
+  ⟨stateSelection M p, stateSelection_oblivious M p hp,
+    stateSelection_computes_of_digit M p hp x y _ (fun _ _ => rfl) hprod hi⟩
 
 private theorem exchange_visits {a : ℕ} {Q : Type}
     (M : CompleteDriver a a Q) (x y : ℕ → Fin a) (p : Q) :
@@ -319,8 +392,9 @@ private theorem exchange_visits {a : ℕ} {Q : Type}
   rw [CompleteDriver.exchange_run]
   rfl
 
-private theorem exchange_productive {a : ℕ} {Q : Type}
-    (M : CompleteDriver a a Q) (x y : ℕ → Fin a)
+/-- Productivity is invariant under switching the two input tapes. -/
+theorem exchange_productive {a b : ℕ} {Q : Type}
+    (M : CompleteDriver a b Q) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (h : M.toSerial.Productive x y) : M.exchange.toSerial.Productive y x := by
   refine ⟨?_,?_⟩
   · intro t
@@ -611,3 +685,8 @@ end Agafonov.Becher.A3
 #print axioms Agafonov.Becher.A3.ProductiveSelectionDefectStatement_holds
 #print axioms Agafonov.Becher.A3.EmissionBalanceStatement_holds
 #print axioms Agafonov.Becher.A3.SelectionTransportStatement_holds
+
+#print axioms Agafonov.Becher.A3.rank_balance
+#print axioms Agafonov.Becher.A3.primary_state_balance
+#print axioms Agafonov.Becher.A3.primary_state_selection
+#print axioms Agafonov.Becher.A3.exchange_productive

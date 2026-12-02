@@ -28,8 +28,8 @@ structure RowBlock (a q : ℕ) where
   primary : List (Fin a)
 
 /-- Theorem 1: follow the serial schedule from arbitrary cursors. -/
-def rowBlock {a q : ℕ} (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (x y : ℕ → Fin a) (c : Cursors (Fin q)) : ℕ → RowBlock a q
+def rowBlock {a b q : ℕ} (M : CompleteDriver a b (Fin q)) (p : Fin q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (c : Cursors (Fin q)) : ℕ → RowBlock a q
   | 0 => ⟨c, [], [], []⟩
   | n+1 =>
       let v := rowBlock M p x y (M.next x y c) n
@@ -43,9 +43,9 @@ def rowBlock {a q : ℕ} (M : CompleteDriver a a (Fin q)) (p : Fin q)
                      primary := x c.left :: v.primary }
       | .inr _ => v
 
-private theorem row_block_cursor_succ {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (x y : ℕ → Fin a) (c : Cursors (Fin q)) (n : ℕ) :
+private theorem row_block_cursor_succ {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (p : Fin q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (c : Cursors (Fin q)) (n : ℕ) :
     (rowBlock M p x y c (n+1)).cursor =
       (rowBlock M p x y (M.next x y c) n).cursor := by
   cases ht : M.table c.state with
@@ -56,8 +56,8 @@ private theorem row_block_cursor_succ {a q : ℕ}
   | inr f => simp only [rowBlock, ht]
 
 /-- Theorem 1: the segment endpoint is the actual driver endpoint. -/
-theorem row_block_cursor {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x y : ℕ → Fin a) (T n : ℕ) :
+theorem row_block_cursor {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin b) (T n : ℕ) :
     (rowBlock M p x y (M.run x y T) n).cursor = M.run x y (T+n) := by
   induction n generalizing T with
   | zero => rfl
@@ -67,8 +67,8 @@ theorem row_block_cursor {a q : ℕ} (M : CompleteDriver a a (Fin q))
       rw [ih, show T+1+n = T+(n+1) by omega]
 
 /-- Theorem 1: precisely the primary letters are partitioned. -/
-theorem row_block_lengths {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x y : ℕ → Fin a) (c : Cursors (Fin q)) (n : ℕ) :
+theorem row_block_lengths {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin b) (c : Cursors (Fin q)) (n : ℕ) :
     (rowBlock M p x y c n).selected.length +
       (rowBlock M p x y c n).skipped.length =
         (rowBlock M p x y c n).primary.length ∧
@@ -94,8 +94,8 @@ private theorem row_prefix_cons {a : ℕ} (x : ℕ → Fin a) (n : ℕ) :
   rw [List.ofFn_succ]
   rfl
 
-private theorem row_primary_succ_left {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (x y : ℕ → Fin a)
+private theorem row_primary_succ_left {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (c : Cursors (Fin q)) (n : ℕ) (f : Fin a → Fin q)
     (ht : M.table c.state = Sum.inl f) :
     (rowBlock M p x y c (n+1)).primary =
@@ -105,8 +105,8 @@ private theorem row_primary_succ_left {a q : ℕ}
   · simp only [rowBlock,ht,if_neg hp]
 
 /-- Theorem 1: recover the exact consumed primary segment. -/
-theorem row_block_primary {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x y : ℕ → Fin a) (c : Cursors (Fin q)) (n : ℕ) :
+theorem row_block_primary {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin b) (c : Cursors (Fin q)) (n : ℕ) :
     (rowBlock M p x y c n).cursor.left =
       c.left + (rowBlock M p x y c n).primary.length ∧
     (rowBlock M p x y c n).primary =
@@ -140,8 +140,8 @@ theorem row_block_primary {a q : ℕ} (M : CompleteDriver a a (Fin q))
 
 /-- Theorem 1: no interleaving mask is needed. The next tape and
 the choice of primary word are known before the next read. -/
-theorem row_block_replay {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x x' y : ℕ → Fin a) (c : Cursors (Fin q)) (n : ℕ)
+theorem row_block_replay {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (x x' : ℕ → Fin a) (y : ℕ → Fin b) (c : Cursors (Fin q)) (n : ℕ)
     (hs : (rowBlock M p x y c n).selected = (rowBlock M p x' y c n).selected)
     (hu : (rowBlock M p x y c n).skipped = (rowBlock M p x' y c n).skipped) :
     (rowBlock M p x y c n).cursor = (rowBlock M p x' y c n).cursor ∧
@@ -181,23 +181,23 @@ private theorem row_word_score_cons {a : ℕ} (r : LetterDistribution a)
     (c : Fin a) (u : List (Fin a)) :
     rowWordScore r (c::u) = Real.log ((a : ℝ)*r.prob c) + rowWordScore r u := rfl
 
-theorem row_score_succ {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (r : LetterDistribution a) (x y : ℕ → Fin a) (T : ℕ) :
-    codingRowScore M x y p r (T+1) =
-      codingRowScore M x y p r T +
+theorem row_score_succ {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (r : LetterDistribution a) (x : ℕ → Fin a) (y : ℕ → Fin b) (T : ℕ) :
+    codingPrimaryRowScore M x y p r (T+1) =
+      codingPrimaryRowScore M x y p r T +
         (if (M.run x y T).state = p then
-          Real.log ((a : ℝ)*r.prob (M.emission x y T)) else 0) := by
+          Real.log ((a : ℝ)*r.prob (x (M.run x y T).left)) else 0) := by
   classical
-  unfold codingRowScore
+  unfold codingPrimaryRowScore
   rw [Finset.sum_range_succ]
 
 /-- Theorem 1: the selected-word score is the physical-time score
 increment; the marked state must be a primary-reading state. -/
-theorem row_block_score {a q : ℕ} (M : CompleteDriver a a (Fin q))
+theorem row_block_score {a b q : ℕ} (M : CompleteDriver a b (Fin q))
     (p : Fin q) (hleft : M.leftSide p) (r : LetterDistribution a)
-    (x y : ℕ → Fin a) (T n : ℕ) :
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (T n : ℕ) :
     rowWordScore r (rowBlock M p x y (M.run x y T) n).selected =
-      codingRowScore M x y p r (T+n) - codingRowScore M x y p r T := by
+      codingPrimaryRowScore M x y p r (T+n) - codingPrimaryRowScore M x y p r T := by
   classical
   induction n generalizing T with
   | zero => simp [rowBlock,rowWordScore]
@@ -208,9 +208,7 @@ theorem row_block_score {a q : ℕ} (M : CompleteDriver a a (Fin q))
       cases ht : M.table (M.run x y T).state with
       | inl f =>
           by_cases hp : (M.run x y T).state = p
-          · have he : M.emission x y T = x (M.run x y T).left := by
-              simp [CompleteDriver.emission,CompleteDriver.readLabel,ht]
-            rw [if_pos hp,he] at hstep
+          · rw [if_pos hp] at hstep
             simp only [rowBlock,ht,if_pos hp,row_word_score_cons]
             rw [hn,ih,htime]
             linarith only [hstep]
@@ -407,8 +405,8 @@ theorem row_header_small (a : ℕ) (g : ℝ) (hg : 0 < g) :
   nlinarith only [hl,hb']
 
 /-- Theorem 1: enumerate the two words of the actual j-th block. -/
-def rowRecordAt {a q : ℕ} (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (x y : ℕ → Fin a) (k j : ℕ) : RowRecord a k := by
+def rowRecordAt {a b q : ℕ} (M : CompleteDriver a b (Fin q)) (p : Fin q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (k j : ℕ) : RowRecord a k := by
   let B := rowBlock M p x y (M.run x y (j*k)) k
   have h : B.selected.length+B.skipped.length=B.primary.length ∧ B.primary.length≤k :=
     row_block_lengths M p x y (M.run x y (j*k)) k
@@ -416,8 +414,8 @@ def rowRecordAt {a q : ℕ} (M : CompleteDriver a a (Fin q)) (p : Fin q)
     (by have he := h.1; have hb := h.2; omega)
     (by have he := h.1; have hb := h.2; omega)
 
-theorem row_record_at_decode {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x y : ℕ → Fin a) (k j : ℕ) :
+theorem row_record_at_decode {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin b) (k j : ℕ) :
     rowDecode (rowRecordAt M p x y k j) =
       ((rowBlock M p x y (M.run x y (j*k)) k).selected,
         (rowBlock M p x y (M.run x y (j*k)) k).skipped) := by
@@ -425,27 +423,27 @@ theorem row_record_at_decode {a q : ℕ} (M : CompleteDriver a a (Fin q))
   exact row_decode_encode _ _ _ _
 
 /-- Theorem 1: history of complete physical blocks. -/
-def rowRecords {a q : ℕ} (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (x y : ℕ → Fin a) (k : ℕ) : ℕ → List (RowRecord a k)
+def rowRecords {a b q : ℕ} (M : CompleteDriver a b (Fin q)) (p : Fin q)
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (k : ℕ) : ℕ → List (RowRecord a k)
   | 0 => []
   | n+1 => rowRecords M p x y k n ++ [rowRecordAt M p x y k n]
 
-@[simp] theorem row_records_length {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x y : ℕ → Fin a) (k n : ℕ) :
+@[simp] theorem row_records_length {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin b) (k n : ℕ) :
     (rowRecords M p x y k n).length = n := by
   induction n with
   | zero => rfl
   | succ n ih => simp only [rowRecords,List.length_append,List.length_singleton,ih]
 
-theorem row_records_encoded_succ {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (x y : ℕ → Fin a)
+theorem row_records_encoded_succ {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (k n : ℕ) (code : RowRecord a k → List (Fin a)) :
     (rowRecords M p x y k (n+1)).flatMap code =
       (rowRecords M p x y k n).flatMap code ++ code (rowRecordAt M p x y k n) := by
   simp [rowRecords,List.flatMap_append]
 
-theorem row_records_output_ge {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x y : ℕ → Fin a) (k n : ℕ)
+theorem row_records_output_ge {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin b) (k n : ℕ)
     (code : RowRecord a k → List (Fin a)) (hne : ∀ e, code e ≠ []) :
     n ≤ ((rowRecords M p x y k n).flatMap code).length := by
   induction n with
@@ -456,18 +454,18 @@ theorem row_records_output_ge {a q : ℕ} (M : CompleteDriver a a (Fin q))
       omega
 
 /-- Theorem 1: sum complete-block costs and telescope the score. -/
-theorem row_records_charge {a q : ℕ} (M : CompleteDriver a a (Fin q))
+theorem row_records_charge {a b q : ℕ} (M : CompleteDriver a b (Fin q))
     (p : Fin q) (hp : M.leftSide p) (r : LetterDistribution a)
-    (x y : ℕ → Fin a) (k n : ℕ) (code : RowRecord a k → List (Fin a))
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (k n : ℕ) (code : RowRecord a k → List (Fin a))
     (hcode : ∀ e, ((code e).length : ℝ)*Real.log (a : ℝ) ≤
       (((rowDecode e).1.length : ℝ)+((rowDecode e).2.length : ℝ))*Real.log (a : ℝ) +
         rowHeader a k - rowWordScore r (rowDecode e).1) :
     (((rowRecords M p x y k n).flatMap code).length : ℝ)*Real.log (a : ℝ) ≤
       ((M.run x y (n*k)).left : ℝ)*Real.log (a : ℝ) +
-        (n : ℝ)*rowHeader a k - codingRowScore M x y p r (n*k) := by
+        (n : ℝ)*rowHeader a k - codingPrimaryRowScore M x y p r (n*k) := by
   classical
   induction n with
-  | zero => simp [rowRecords,CompleteDriver.run,codingRowScore]
+  | zero => simp [rowRecords,CompleteDriver.run,codingPrimaryRowScore]
   | succ n ih =>
       let B := rowBlock M p x y (M.run x y (n*k)) k
       have hlen : B.selected.length+B.skipped.length=B.primary.length :=
@@ -475,7 +473,7 @@ theorem row_records_charge {a q : ℕ} (M : CompleteDriver a a (Fin q))
       have hlenR : (B.selected.length : ℝ)+(B.skipped.length : ℝ) =
           (B.primary.length : ℝ) := by exact_mod_cast hlen
       have hs : rowWordScore r B.selected =
-          codingRowScore M x y p r (n*k+k)-codingRowScore M x y p r (n*k) :=
+          codingPrimaryRowScore M x y p r (n*k+k)-codingPrimaryRowScore M x y p r (n*k) :=
         row_block_score M p hp r x y (n*k) k
       have hleft : (M.run x y (n*k+k)).left =
           (M.run x y (n*k)).left+B.primary.length := by
@@ -524,8 +522,8 @@ theorem row_coded_records_eq {a k : ℕ} (code : RowRecord a k → List (Fin a))
 
 /-- Theorem 1: reconstruct the whole primary prefix from equal
 complete-block histories and the common oracle. -/
-theorem row_records_replay {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x x' y : ℕ → Fin a) (k n : ℕ)
+theorem row_records_replay {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (p : Fin q) (x x' : ℕ → Fin a) (y : ℕ → Fin b) (k n : ℕ)
     (h : rowRecords M p x y k n = rowRecords M p x' y k n) :
     M.run x y (n*k) = M.run x' y (n*k) ∧
       prefixList x (M.run x y (n*k)).left = prefixList x' (M.run x' y (n*k)).left := by

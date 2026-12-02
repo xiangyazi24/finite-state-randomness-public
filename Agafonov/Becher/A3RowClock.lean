@@ -45,13 +45,13 @@ local instance (a k : ℕ) : Fintype (RowBuffer a k) :=
 private def clockEmpty {a k : ℕ} (hk : 0 < k) : RowBuffer a k :=
   ⟨(0,([],[])),hk,Nat.zero_le _⟩
 
-private def clockAppend {a q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin a)
+private def clockAppend {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
     (w : List (Fin a) × List (Fin a)) : List (Fin a) × List (Fin a) :=
   match c with
   | .inl z => if s=p then (w.1++[z],w.2) else (w.1,w.2++[z])
   | .inr _ => w
 
-private theorem clock_append_length {a q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin a)
+private theorem clock_append_length {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
     (w : List (Fin a) × List (Fin a)) :
     (clockAppend p s c w).1.length+(clockAppend p s c w).2.length ≤
       w.1.length+w.2.length+1 := by
@@ -65,29 +65,29 @@ private theorem clock_append_length {a q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin
   | inr z =>
       exact Nat.le_succ _
 
-private def clockAdvance {a q k : ℕ} (hk : 0 < k) (p s : Fin q)
-    (code : RowRecord a k → List (Fin a)) (b : RowBuffer a k)
-    (c : Fin a ⊕ Fin a) : RowBuffer a k × List (Fin a) := by
-  let w := clockAppend p s c b.val.2
-  have hw : w.1.length+w.2.length ≤ b.val.1+1 := by
-    have h := clock_append_length p s c b.val.2
-    have hb := b.property.2
-    change w.1.length+w.2.length ≤ b.val.2.1.length+b.val.2.2.length+1 at h
+private def clockAdvance {a base q k : ℕ} (hk : 0 < k) (p s : Fin q)
+    (code : RowRecord a k → List (Fin a)) (buffer : RowBuffer a k)
+    (c : Fin a ⊕ Fin base) : RowBuffer a k × List (Fin a) := by
+  let w := clockAppend p s c buffer.val.2
+  have hw : w.1.length+w.2.length ≤ buffer.val.1+1 := by
+    have h := clock_append_length p s c buffer.val.2
+    have hb := buffer.property.2
+    change w.1.length+w.2.length ≤ buffer.val.2.1.length+buffer.val.2.2.length+1 at h
     omega
-  if h : b.val.1+1=k then
+  if h : buffer.val.1+1=k then
     exact (clockEmpty hk,code (rowEncode w.1 w.2 (by omega) (by omega)))
   else
-    have hb := b.property.1
-    exact (⟨(b.val.1+1,w),by omega,hw⟩,[])
+    have hb := buffer.property.1
+    exact (⟨(buffer.val.1+1,w),by omega,hw⟩,[])
 
 private def clockEquiv (a q k : ℕ) :
     (Fin q × RowBuffer a k) ≃ Fin (Fintype.card (Fin q × RowBuffer a k)) :=
   Fintype.equivFin _
 
-private def clockMachineView {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
+private def clockMachineView {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
     (code : RowRecord a k → List (Fin a)) :
-    SerialTransducer a a a (Fin (Fintype.card (Fin q × RowBuffer a k))) where
+    SerialTransducer a base a (Fin (Fintype.card (Fin q × RowBuffer a k))) where
   driver :=
     { start := clockEquiv a q k (M.start,clockEmpty hk)
       table := fun s =>
@@ -95,7 +95,7 @@ private def clockMachineView {a q k : ℕ} (hk : 0 < k)
         let z := e.symm s
         match M.table z.1 with
         | .inl f => .inl (fun c =>
-            some (e (f c,(clockAdvance hk p z.1 code z.2 (.inl c)).1)))
+            some (e (f c,(clockAdvance (base := base) hk p z.1 code z.2 (.inl c)).1)))
         | .inr f => .inr (fun c =>
             some (e (f c,(clockAdvance hk p z.1 code z.2 (.inr c)).1))) }
   emit s c :=
@@ -104,8 +104,8 @@ private def clockMachineView {a q k : ℕ} (hk : 0 < k)
 
 /-- The private implementation is retained verbatim up to unfolding
 the local expressions; the same finite enumeration is used. -/
-private theorem clock_machine_view {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
+private theorem clock_machine_view {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
     (code : RowRecord a k → List (Fin a)) :
     rowClockMachine hk M p code = clockMachineView hk M p code := by
   rfl
@@ -117,9 +117,9 @@ private def clockConfig {a q k : ℕ} (c : Cursors (Fin q))
 
 /-- A physical read has precisely the driver's movement and the
 clock's buffer update, with the emitted word appended. -/
-private theorem clock_next {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (code : RowRecord a k → List (Fin a)) (x y : ℕ → Fin a)
+private theorem clock_next {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (code : RowRecord a k → List (Fin a)) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (c : Cursors (Fin q)) (b : RowBuffer a k) (o : List (Fin a)) :
     (rowClockMachine hk M p code).next x y (clockConfig c b o) =
       some (clockConfig (M.next x y c)
@@ -140,19 +140,19 @@ private theorem clock_next {a q k : ℕ} (hk : 0 < k)
 
 /-! The front-recursive block record also admits a last-letter update. -/
 
-private def clockWords {a q : ℕ} (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (x y : ℕ → Fin a) (c : Cursors (Fin q)) (n : ℕ) :
+private def clockWords {a base q : ℕ} (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (x : ℕ → Fin a) (y : ℕ → Fin base) (c : Cursors (Fin q)) (n : ℕ) :
     List (Fin a) × List (Fin a) :=
   ((rowBlock M p x y c n).selected,(rowBlock M p x y c n).skipped)
 
-private def clockPrepend {a q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin a)
+private def clockPrepend {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
     (w : List (Fin a) × List (Fin a)) : List (Fin a) × List (Fin a) :=
   match c with
   | .inl z => if s=p then (z::w.1,w.2) else (w.1,z::w.2)
   | .inr _ => w
 
-private theorem clock_words_front {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (x y : ℕ → Fin a)
+private theorem clock_words_front {a base q : ℕ}
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (c : Cursors (Fin q)) (n : ℕ) :
     clockWords M p x y c (n+1) =
       clockPrepend p c.state (M.readLabel x y c)
@@ -165,8 +165,8 @@ private theorem clock_words_front {a q : ℕ}
   | inr f =>
       simp only [clockWords,rowBlock,CompleteDriver.readLabel,ht,clockPrepend]
 
-private theorem clock_cursor_front {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (x y : ℕ → Fin a)
+private theorem clock_cursor_front {a base q : ℕ}
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (c : Cursors (Fin q)) (n : ℕ) :
     (rowBlock M p x y c (n+1)).cursor =
       (rowBlock M p x y (M.next x y c) n).cursor := by
@@ -177,8 +177,8 @@ private theorem clock_cursor_front {a q : ℕ}
       · simp only [rowBlock,ht,if_neg hp]
   | inr f => simp only [rowBlock,ht]
 
-private theorem clock_prepend_empty {a q : ℕ} (p s : Fin q)
-    (c : Fin a ⊕ Fin a) :
+private theorem clock_prepend_empty {a base q : ℕ} (p s : Fin q)
+    (c : Fin a ⊕ Fin base) :
     clockPrepend p s c ([],[]) = clockAppend p s c ([],[]) := by
   cases c with
   | inl z =>
@@ -189,8 +189,8 @@ private theorem clock_prepend_empty {a q : ℕ} (p s : Fin q)
         rfl
   | inr z => rfl
 
-private theorem clock_prepend_append {a q : ℕ} (p s t : Fin q)
-    (c d : Fin a ⊕ Fin a) (w : List (Fin a) × List (Fin a)) :
+private theorem clock_prepend_append {a base q : ℕ} (p s t : Fin q)
+    (c d : Fin a ⊕ Fin base) (w : List (Fin a) × List (Fin a)) :
     clockPrepend p s c (clockAppend p t d w) =
       clockAppend p t d (clockPrepend p s c w) := by
   cases c with
@@ -209,8 +209,8 @@ private theorem clock_prepend_append {a q : ℕ} (p s t : Fin q)
 
 /-- Appending the next scheduled primary letter gives the exact
 two words of a segment extended by one physical transition. -/
-private theorem clock_words_extend {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (x y : ℕ → Fin a)
+private theorem clock_words_extend {a base q : ℕ}
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (c : Cursors (Fin q)) (n : ℕ) :
     clockWords M p x y c (n+1) =
       clockAppend p (rowBlock M p x y c n).cursor.state
@@ -230,8 +230,8 @@ private theorem clock_words_extend {a q : ℕ}
         (M.readLabel x y (rowBlock M p x y (M.next x y c) n).cursor)
         (clockWords M p x y (M.next x y c) n)
 
-private theorem clock_words_append_at {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (x y : ℕ → Fin a)
+private theorem clock_words_append_at {a base q : ℕ}
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (T h : ℕ) :
     clockAppend p (M.run x y (T+h)).state
         (M.readLabel x y (M.run x y (T+h)))
@@ -241,8 +241,8 @@ private theorem clock_words_append_at {a q : ℕ}
   rw [row_block_cursor M p x y T h] at he
   exact he.symm
 
-private theorem clock_words_bound {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (x y : ℕ → Fin a)
+private theorem clock_words_bound {a base q : ℕ}
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (c : Cursors (Fin q)) (h : ℕ) :
     (clockWords M p x y c h).1.length+(clockWords M p x y c h).2.length ≤ h := by
   obtain ⟨he,hb⟩ := row_block_lengths M p x y c h
@@ -250,15 +250,15 @@ private theorem clock_words_bound {a q : ℕ}
 
 /-! Describe the actual buffer at a block number and phase. -/
 
-private def clockBufferAt {a q k : ℕ}
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (x y : ℕ → Fin a) (j h : ℕ) (hh : h < k) : RowBuffer a k :=
+private def clockBufferAt {a base q k : ℕ}
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (x : ℕ → Fin a) (y : ℕ → Fin base) (j h : ℕ) (hh : h < k) : RowBuffer a k :=
   ⟨(h,clockWords M p x y (M.run x y (j*k)) h),hh,
     clock_words_bound M p x y (M.run x y (j*k)) h⟩
 
-private theorem clock_buffer_zero {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (x y : ℕ → Fin a) (j : ℕ) :
+private theorem clock_buffer_zero {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (x : ℕ → Fin a) (y : ℕ → Fin base) (j : ℕ) :
     clockBufferAt M p x y j 0 hk = clockEmpty hk :=
   Subtype.ext rfl
 
@@ -273,16 +273,16 @@ private theorem clock_record_congr {a k : ℕ}
   subst v
   rfl
 
-private theorem clock_record_at {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (p : Fin q) (x y : ℕ → Fin a) (k j : ℕ) :
+private theorem clock_record_at {a base q : ℕ} (M : CompleteDriver a base (Fin q))
+    (p : Fin q) (x : ℕ → Fin a) (y : ℕ → Fin base) (k j : ℕ) :
     clockRecord (clockWords M p x y (M.run x y (j*k)) k)
         (clock_words_bound M p x y (M.run x y (j*k)) k) =
       rowRecordAt M p x y k j :=
   rfl
 
-private theorem clock_advance_inside {a q k : ℕ} (hk : 0 < k)
+private theorem clock_advance_inside {a base q k : ℕ} (hk : 0 < k)
     (p s : Fin q) (code : RowRecord a k → List (Fin a))
-    (b d : RowBuffer a k) (c : Fin a ⊕ Fin a)
+    (b d : RowBuffer a k) (c : Fin a ⊕ Fin base)
     (hh : b.val.1+1 < k)
     (he : d.val = (b.val.1+1,clockAppend p s c b.val.2)) :
     clockAdvance hk p s code b c = (d,[]) := by
@@ -291,9 +291,9 @@ private theorem clock_advance_inside {a q k : ℕ} (hk : 0 < k)
   apply congrArg (fun z : RowBuffer a k => (z,([] : List (Fin a))))
   exact Subtype.ext he.symm
 
-private theorem clock_advance_carry {a q k : ℕ} (hk : 0 < k)
+private theorem clock_advance_carry {a base q k : ℕ} (hk : 0 < k)
     (p s : Fin q) (code : RowRecord a k → List (Fin a))
-    (b : RowBuffer a k) (c : Fin a ⊕ Fin a)
+    (b : RowBuffer a k) (c : Fin a ⊕ Fin base)
     (hh : b.val.1+1 = k)
     (hb : (clockAppend p s c b.val.2).1.length +
       (clockAppend p s c b.val.2).2.length ≤ k) :
@@ -306,9 +306,9 @@ private theorem clock_advance_carry {a q k : ℕ} (hk : 0 < k)
 
 /-- An interior phase increments the clock, appends the appropriate
 letter, and emits the empty word. -/
-private theorem clock_advance_at_inside {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (code : RowRecord a k → List (Fin a)) (x y : ℕ → Fin a)
+private theorem clock_advance_at_inside {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (code : RowRecord a k → List (Fin a)) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (j h : ℕ) (hh : h < k) (hh' : h+1 < k) :
     clockAdvance hk p (M.run x y (j*k+h)).state code
         (clockBufferAt M p x y j h hh)
@@ -324,9 +324,9 @@ private theorem clock_advance_at_inside {a q k : ℕ} (hk : 0 < k)
 /-- At the boundary the emitted code index is the actual complete
 block record. The following buffer is empty, including when the
 completed block has no primary reads. -/
-private theorem clock_advance_at_carry {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (code : RowRecord a k → List (Fin a)) (x y : ℕ → Fin a)
+private theorem clock_advance_at_carry {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (code : RowRecord a k → List (Fin a)) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (j h : ℕ) (hh : h < k) (he : h+1=k) :
     clockAdvance hk p (M.run x y (j*k+h)).state code
         (clockBufferAt M p x y j h hh)
@@ -356,16 +356,16 @@ private theorem clock_advance_at_carry {a q k : ℕ} (hk : 0 < k)
 /-! The finite run invariant, proved without dividing inside a
 dependent buffer type. -/
 
-private def clockAt {a q k : ℕ} (M : CompleteDriver a a (Fin q))
+private def clockAt {a base q k : ℕ} (M : CompleteDriver a base (Fin q))
     (p : Fin q) (code : RowRecord a k → List (Fin a))
-    (x y : ℕ → Fin a) (j h : ℕ) (hh : h < k) :
+    (x : ℕ → Fin a) (y : ℕ → Fin base) (j h : ℕ) (hh : h < k) :
     WordConfig (Fin (Fintype.card (Fin q × RowBuffer a k))) a :=
   clockConfig (M.run x y (j*k+h)) (clockBufferAt M p x y j h hh)
     ((rowRecords M p x y k j).flatMap code)
 
-private theorem clock_at_start {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (code : RowRecord a k → List (Fin a)) (x y : ℕ → Fin a) :
+private theorem clock_at_start {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (code : RowRecord a k → List (Fin a)) (x : ℕ → Fin a) (y : ℕ → Fin base) :
     (rowClockMachine hk M p code).run x y 0 =
       some (clockAt M p code x y 0 0 hk) := by
   rw [clock_machine_view]
@@ -373,9 +373,9 @@ private theorem clock_at_start {a q k : ℕ} (hk : 0 < k)
   rw [clock_buffer_zero hk M p x y 0,Nat.zero_mul,Nat.zero_add]
   rfl
 
-private theorem clock_at_inside {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (code : RowRecord a k → List (Fin a)) (x y : ℕ → Fin a)
+private theorem clock_at_inside {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (code : RowRecord a k → List (Fin a)) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (j h : ℕ) (hh : h < k) (hh' : h+1 < k) :
     (rowClockMachine hk M p code).next x y (clockAt M p code x y j h hh) =
       some (clockAt M p code x y j (h+1) hh') := by
@@ -384,9 +384,9 @@ private theorem clock_at_inside {a q k : ℕ} (hk : 0 < k)
   simp only [List.append_nil]
   rfl
 
-private theorem clock_at_carry {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (code : RowRecord a k → List (Fin a)) (x y : ℕ → Fin a)
+private theorem clock_at_carry {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (code : RowRecord a k → List (Fin a)) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (j h : ℕ) (hh : h < k) (he : h+1=k) :
     (rowClockMachine hk M p code).next x y (clockAt M p code x y j h hh) =
       some (clockAt M p code x y (j+1) 0 hk) := by
@@ -401,9 +401,9 @@ private theorem clock_at_carry {a q k : ℕ} (hk : 0 < k)
 
 /-- The exact configuration after t physical reads, expressed using
 any decomposition t = j*k+h with h strictly smaller than k. -/
-private theorem clock_run_at {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
-    (code : RowRecord a k → List (Fin a)) (x y : ℕ → Fin a) (t : ℕ) :
+private theorem clock_run_at {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
+    (code : RowRecord a k → List (Fin a)) (x : ℕ → Fin a) (y : ℕ → Fin base) (t : ℕ) :
     ∀ (j h : ℕ) (hh : h < k), t = j*k+h →
       (rowClockMachine hk M p code).run x y t =
         some (clockAt M p code x y j h hh) := by
@@ -448,11 +448,11 @@ private theorem clock_run_at {a q k : ℕ} (hk : 0 < k)
 row clock realizes the complete physical-block history, with
 exactly the original input cursors at every time. -/
 theorem row_clock_run_holds :
-    ∀ (a q k : ℕ) (hk : 0 < k)
-      (M : CompleteDriver a a (Fin q)) (p : Fin q)
+    ∀ (a base q k : ℕ) (hk : 0 < k)
+      (M : CompleteDriver a base (Fin q)) (p : Fin q)
       (code : RowRecord a k → List (Fin a)),
       RowClockRun M p code (rowClockMachine hk M p code) := by
-  intro a q k hk M p code x y t
+  intro a base q k hk M p code x y t
   have hh : t%k<k := Nat.mod_lt t hk
   have ht : (t/k)*k+t%k=t := Nat.div_add_mod' t k
   refine ⟨clockAt M p code x y (t/k) (t%k) hh,

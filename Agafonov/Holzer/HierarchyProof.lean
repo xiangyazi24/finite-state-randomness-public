@@ -167,9 +167,9 @@ private theorem extend_language {α : Type} {k q : ℕ}
     exact ⟨t,extendConfig c,⟨extend_run M w t c hc.1,
       extend_blocked M w t c hc.2⟩,hf⟩
 
-/-- Ordinary deterministic two-way head monotonicity (Theorem 19). -/
-theorem holzerUniform_det_mono {α : Type} {k l : ℕ} (hkl : k ≤ l) :
-    HolzerUniformClass α k true false ⊆ HolzerUniformClass α l true false := by
+/-- Stationary head padding for both ordinary two-way classes (Theorem 17). -/
+theorem holzerUniform_twoWay_mono {α : Type} {k l : ℕ} (det : Bool) (hkl : k ≤ l) :
+    HolzerUniformClass α k det false ⊆ HolzerUniformClass α l det false := by
   induction hkl with
   | refl => exact fun _ h => h
   | @step l hkl ih =>
@@ -177,10 +177,15 @@ theorem holzerUniform_det_mono {α : Type} {k l : ℕ} (hkl : k ≤ l) :
       obtain ⟨hf,hn,hk,q,M,hd,_,hLang⟩ := ih hL
       refine ⟨hf,hn,by omega,q,extendMachine M,?_,?_,
         (extend_language M).trans hLang⟩
-      · intro _
-        exact extend_det M (hd rfl)
+      · intro h
+        exact extend_det M (hd h)
       · intro h
         cases h
+
+/-- Ordinary deterministic two-way head monotonicity (Theorem 19). -/
+theorem holzerUniform_det_mono {α : Type} {k l : ℕ} (hkl : k ≤ l) :
+    HolzerUniformClass α k true false ⊆ HolzerUniformClass α l true false :=
+  holzerUniform_twoWay_mono true hkl
 
 /-- Theorem 19, with precisely the external suppliers of the frozen statement. -/
 theorem HolzerTheoremNineteenStatement_holds : HolzerTheoremNineteenStatement := by
@@ -207,5 +212,6 @@ theorem HolzerTheoremNineteenStatement_holds : HolzerTheoremNineteenStatement :=
 
 end Agafonov.Holzer
 
+#print axioms Agafonov.Holzer.holzerUniform_twoWay_mono
 #print axioms Agafonov.Holzer.holzerUniform_det_mono
 #print axioms Agafonov.Holzer.HolzerTheoremNineteenStatement_holds

@@ -50,13 +50,13 @@ local instance (a k : ℕ) : Fintype (RowBuffer a k) :=
 private def rowEmpty {a k : ℕ} (hk : 0 < k) : RowBuffer a k :=
   ⟨(0,([],[])),hk,Nat.zero_le _⟩
 
-private def rowAdd {a q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin a)
+private def rowAdd {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
     (w : List (Fin a) × List (Fin a)) : List (Fin a) × List (Fin a) :=
   match c with
   | .inl z => if s=p then (w.1++[z],w.2) else (w.1,w.2++[z])
   | .inr _ => w
 
-private theorem row_add_length {a q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin a)
+private theorem row_add_length {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
     (w : List (Fin a) × List (Fin a)) :
     (rowAdd p s c w).1.length+(rowAdd p s c w).2.length ≤ w.1.length+w.2.length+1 := by
   cases c with
@@ -71,27 +71,27 @@ private theorem row_add_length {a q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin a)
 
 /-- Theorem 1: append a primary letter if appropriate; emit one
 complete codeword at a physical boundary, including empty-primary blocks. -/
-private def rowBufferStep {a q k : ℕ} (hk : 0 < k) (p s : Fin q)
-    (code : RowRecord a k → List (Fin a)) (b : RowBuffer a k)
-    (c : Fin a ⊕ Fin a) : RowBuffer a k × List (Fin a) := by
-  let w := rowAdd p s c b.val.2
-  have hw : w.1.length+w.2.length ≤ b.val.1+1 := by
-    have h := row_add_length p s c b.val.2
-    have hb := b.property.2
-    change w.1.length+w.2.length ≤ b.val.2.1.length+b.val.2.2.length+1 at h
+private def rowBufferStep {a base q k : ℕ} (hk : 0 < k) (p s : Fin q)
+    (code : RowRecord a k → List (Fin a)) (buffer : RowBuffer a k)
+    (c : Fin a ⊕ Fin base) : RowBuffer a k × List (Fin a) := by
+  let w := rowAdd p s c buffer.val.2
+  have hw : w.1.length+w.2.length ≤ buffer.val.1+1 := by
+    have h := row_add_length p s c buffer.val.2
+    have hb := buffer.property.2
+    change w.1.length+w.2.length ≤ buffer.val.2.1.length+buffer.val.2.2.length+1 at h
     omega
-  if h : b.val.1+1=k then
+  if h : buffer.val.1+1=k then
     exact (rowEmpty hk,code (rowEncode w.1 w.2 (by omega) (by omega)))
   else
-    have hb := b.property.1
-    exact (⟨(b.val.1+1,w),by omega,hw⟩,[])
+    have hb := buffer.property.1
+    exact (⟨(buffer.val.1+1,w),by omega,hw⟩,[])
 
 /-- Theorem 1: numbered finite control, preserving the scheduled
 tape even at unreachable buffer states. -/
-def rowClockMachine {a q k : ℕ} (hk : 0 < k)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q)
+def rowClockMachine {a base q k : ℕ} (hk : 0 < k)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q)
     (code : RowRecord a k → List (Fin a)) :
-    SerialTransducer a a a (Fin (Fintype.card (Fin q × RowBuffer a k))) where
+    SerialTransducer a base a (Fin (Fintype.card (Fin q × RowBuffer a k))) where
   driver :=
     { start := Fintype.equivFin (Fin q × RowBuffer a k) (M.start,rowEmpty hk)
       table := fun s =>
@@ -99,7 +99,7 @@ def rowClockMachine {a q k : ℕ} (hk : 0 < k)
         let z := e.symm s
         match M.table z.1 with
         | .inl f => .inl (fun c =>
-            some (e (f c,(rowBufferStep hk p z.1 code z.2 (.inl c)).1)))
+            some (e (f c,(rowBufferStep (base := base) hk p z.1 code z.2 (.inl c)).1)))
         | .inr f => .inr (fun c =>
             some (e (f c,(rowBufferStep hk p z.1 code z.2 (.inr c)).1))) }
   emit s c :=
@@ -108,16 +108,16 @@ def rowClockMachine {a q k : ℕ} (hk : 0 < k)
 
 /-- Theorem 1: exact simulation of the original cursors and the
 output of all complete physical blocks. -/
-def RowClockRun {a q s k : ℕ} (M : CompleteDriver a a (Fin q))
+def RowClockRun {a base q s k : ℕ} (M : CompleteDriver a base (Fin q))
     (p : Fin q) (code : RowRecord a k → List (Fin a))
-    (C : SerialTransducer a a a (Fin s)) : Prop :=
-  ∀ (x y : ℕ → Fin a) (t : ℕ), ∃ c,
+    (C : SerialTransducer a base a (Fin s)) : Prop :=
+  ∀ (x : ℕ → Fin a) (y : ℕ → Fin base) (t : ℕ), ∃ c,
     C.run x y t = some c ∧
     c.cursor.left = (M.run x y t).left ∧ c.cursor.right = (M.run x y t).right ∧
     c.out = (rowRecords M p x y k (t/k)).flatMap code
 
-private theorem row_cursors_mono {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (x y : ℕ → Fin a) :
+private theorem row_cursors_mono {a base q : ℕ} (M : CompleteDriver a base (Fin q))
+    (x : ℕ → Fin a) (y : ℕ → Fin base) :
     Monotone (fun t => (M.run x y t).left) ∧ Monotone (fun t => (M.run x y t).right) := by
   constructor
   · apply monotone_nat_of_le_succ
@@ -131,10 +131,10 @@ private theorem row_cursors_mono {a q : ℕ} (M : CompleteDriver a a (Fin q))
 
 /-- Theorem 1: complete nonempty codewords and both unbounded
 driver cursors imply acceptance. -/
-theorem row_clock_accepts {a q s k : ℕ} (M : CompleteDriver a a (Fin q))
+theorem row_clock_accepts {a base q s k : ℕ} (M : CompleteDriver a base (Fin q))
     (p : Fin q) (hk : 0 < k) (code : RowRecord a k → List (Fin a))
-    (hne : ∀ e, code e ≠ []) (C : SerialTransducer a a a (Fin s))
-    (hc : RowClockRun M p code C) (x y : ℕ → Fin a)
+    (hne : ∀ e, code e ≠ []) (C : SerialTransducer a base a (Fin s))
+    (hc : RowClockRun M p code C) (x : ℕ → Fin a) (y : ℕ → Fin base)
     (hp : M.toSerial.Productive x y) : C.Accepts x y := by
   constructor
   · intro t
@@ -162,10 +162,10 @@ theorem row_clock_accepts {a q s k : ℕ} (M : CompleteDriver a a (Fin q))
 
 /-- Theorem 1: equal accepting output streams force equal primary
 streams by common physical boundaries and causal replay. -/
-theorem row_clock_slice {a q s k : ℕ} (M : CompleteDriver a a (Fin q))
+theorem row_clock_slice {a base q s k : ℕ} (M : CompleteDriver a base (Fin q))
     (p : Fin q) (hk : 0 < k) (code : RowRecord a k → List (Fin a))
     (hfree : PrefixFree code) (hne : ∀ e, code e ≠ [])
-    (C : SerialTransducer a a a (Fin s)) (hc : RowClockRun M p code C) :
+    (C : SerialTransducer a base a (Fin s)) (hc : RowClockRun M p code C) :
     C.SliceCompressor := by
   intro x x' y z hx hx'
   funext i
@@ -198,11 +198,11 @@ theorem row_clock_slice {a q s k : ℕ} (M : CompleteDriver a a (Fin q))
   simp only [prefixList,List.getElem?_ofFn,dif_pos hi,dif_pos hi'] at h
   exact Option.some.inj h
 
-private theorem row_score_increment_le {a q : ℕ} (ha : 2 ≤ a)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (r : LetterDistribution a)
-    (hr : ∀ c, 0 < r.prob c) (x y : ℕ → Fin a) (T : ℕ) :
-    codingRowScore M x y p r (T+1) ≤
-      codingRowScore M x y p r T + Real.log (a : ℝ) := by
+private theorem row_score_increment_le {a base q : ℕ} (ha : 2 ≤ a)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (r : LetterDistribution a)
+    (hr : ∀ c, 0 < r.prob c) (x : ℕ → Fin a) (y : ℕ → Fin base) (T : ℕ) :
+    codingPrimaryRowScore M x y p r (T+1) ≤
+      codingPrimaryRowScore M x y p r T + Real.log (a : ℝ) := by
   classical
   have haR : 1 < (a : ℝ) := by exact_mod_cast (show 1 < a by omega)
   have haP := zero_lt_one.trans haR
@@ -217,11 +217,11 @@ private theorem row_score_increment_le {a q : ℕ} (ha : 2 ≤ a)
   · rw [if_neg hp]
     exact add_le_add le_rfl (Real.log_pos haR).le
 
-private theorem row_score_gap {a q : ℕ} (ha : 2 ≤ a)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (r : LetterDistribution a)
-    (hr : ∀ c, 0 < r.prob c) (x y : ℕ → Fin a) (T n : ℕ) :
-    codingRowScore M x y p r (T+n) ≤
-      codingRowScore M x y p r T + (n : ℝ)*Real.log (a : ℝ) := by
+private theorem row_score_gap {a base q : ℕ} (ha : 2 ≤ a)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (r : LetterDistribution a)
+    (hr : ∀ c, 0 < r.prob c) (x : ℕ → Fin a) (y : ℕ → Fin base) (T n : ℕ) :
+    codingPrimaryRowScore M x y p r (T+n) ≤
+      codingPrimaryRowScore M x y p r T + (n : ℝ)*Real.log (a : ℝ) := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -231,15 +231,15 @@ private theorem row_score_gap {a q : ℕ} (ha : 2 ≤ a)
 
 /-- Theorem 1: cofinal physical-time gain beats a fixed residual
 charge and a header budget of one quarter of the gain. -/
-theorem row_rate_of_charge {a q s : ℕ} (ha : 2 ≤ a)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (r : LetterDistribution a)
-    (x y : ℕ → Fin a) (g B : ℝ) (hg : 0 < g)
-    (C : SerialTransducer a a a (Fin s)) (hacc : C.Accepts x y)
-    (hgain : ∀ N : ℕ, ∃ n ≥ N, g*(n : ℝ) ≤ codingRowScore M x y p r n)
+theorem row_rate_of_charge {a base q s : ℕ} (ha : 2 ≤ a)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (r : LetterDistribution a)
+    (x : ℕ → Fin a) (y : ℕ → Fin base) (g B : ℝ) (hg : 0 < g)
+    (C : SerialTransducer a base a (Fin s)) (hacc : C.Accepts x y)
+    (hgain : ∀ N : ℕ, ∃ n ≥ N, g*(n : ℝ) ≤ codingPrimaryRowScore M x y p r n)
     (hcharge : ∀ n : ℕ, ∃ c, C.run x y n = some c ∧ c.cursor.left ≤ n ∧
       (c.out.length : ℝ)*Real.log (a : ℝ) ≤
         (c.cursor.left : ℝ)*Real.log (a : ℝ) + (g/4)*(n : ℝ) -
-          codingRowScore M x y p r n + B) :
+          codingPrimaryRowScore M x y p r n + B) :
     C.normalizedRatio ha ha x y < 1 := by
   classical
   let L := Real.log (a : ℝ)
@@ -269,7 +269,7 @@ theorem row_rate_of_charge {a q s : ℕ} (ha : 2 ≤ a)
   have hmul := mul_le_mul_of_nonneg_right hnTR hg.le
   have hB : B ≤ (g/4)*(n : ℝ) := by nlinarith only [hTB,hmul]
   change (c.out.length : ℝ)*L ≤
-    (c.cursor.left : ℝ)*L+(g/4)*(n : ℝ)-codingRowScore M x y p r n+B at hcost
+    (c.cursor.left : ℝ)*L+(g/4)*(n : ℝ)-codingPrimaryRowScore M x y p r n+B at hcost
   have hnet : (c.out.length : ℝ)*L ≤
       (c.cursor.left : ℝ)*L-(g/2)*(n : ℝ) := by nlinarith only [hcost,hs,hB]
   have hpos : 0 < c.cursor.left := by
@@ -298,17 +298,17 @@ theorem row_rate_of_charge {a q s : ℕ} (ha : 2 ≤ a)
 
 /-- Theorem 1: the exact complete-record invariant implies the
 rate estimate, charging at most k log a for the unfinished block. -/
-theorem row_clock_rate {a q s k : ℕ} (ha : 2 ≤ a)
-    (M : CompleteDriver a a (Fin q)) (p : Fin q) (hp : M.leftSide p)
+theorem row_clock_rate {a base q s k : ℕ} (ha : 2 ≤ a)
+    (M : CompleteDriver a base (Fin q)) (p : Fin q) (hp : M.leftSide p)
     (r : LetterDistribution a) (hr : ∀ c, 0 < r.prob c)
-    (x y : ℕ → Fin a) (g : ℝ) (hg : 0 < g) (hk : 0 < k)
+    (x : ℕ → Fin a) (y : ℕ → Fin base) (g : ℝ) (hg : 0 < g) (hk : 0 < k)
     (hheader : rowHeader a k ≤ (g/4)*(k : ℝ))
-    (hgain : ∀ N : ℕ, ∃ n ≥ N, g*(n : ℝ) ≤ codingRowScore M x y p r n)
+    (hgain : ∀ N : ℕ, ∃ n ≥ N, g*(n : ℝ) ≤ codingPrimaryRowScore M x y p r n)
     (code : RowRecord a k → List (Fin a))
     (hcode : ∀ e, ((code e).length : ℝ)*Real.log (a : ℝ) ≤
       (((rowDecode e).1.length : ℝ)+((rowDecode e).2.length : ℝ))*Real.log (a : ℝ) +
         rowHeader a k - rowWordScore r (rowDecode e).1)
-    (C : SerialTransducer a a a (Fin s)) (hc : RowClockRun M p code C)
+    (C : SerialTransducer a base a (Fin s)) (hc : RowClockRun M p code C)
     (hacc : C.Accepts x y) : C.normalizedRatio ha ha x y < 1 := by
   have haR : 1 < (a : ℝ) := by exact_mod_cast (show 1 < a by omega)
   have hL := Real.log_pos haR
@@ -328,7 +328,7 @@ theorem row_clock_rate {a q s k : ℕ} (ha : 2 ≤ a)
   have hcost := row_records_charge M p hp r x y k j code hcode
   change (((rowRecords M p x y k (n/k)).flatMap code).length : ℝ)*Real.log (a : ℝ) ≤
     ((M.run x y u).left : ℝ)*Real.log (a : ℝ) +
-      (j : ℝ)*rowHeader a k-codingRowScore M x y p r u at hcost
+      (j : ℝ)*rowHeader a k-codingPrimaryRowScore M x y p r u at hcost
   rw [← hout] at hcost
   have hgap := row_score_gap ha M p r hr x y u v
   rw [hsum] at hgap
@@ -347,27 +347,48 @@ theorem row_clock_rate {a q s k : ℕ} (ha : 2 ≤ a)
   refine ⟨c,hc',hcur,?_⟩
   nlinarith only [hcost,hgap,hleftmul,hh,hbudget,hres]
 
-/-- Theorem 1: conditional only on the exact run of the finite
-clock, with no assumption on the score of other input pairs. -/
+/-- A positive primary-row score gives an accepting compressor
+on the two original tape alphabets. -/
+theorem row_gain_of_clock_typed
+    (hclock : ∀ (a base q k : ℕ) (hk : 0 < k)
+      (M : CompleteDriver a base (Fin q)) (p : Fin q)
+      (code : RowRecord a k → List (Fin a)),
+      RowClockRun M p code (rowClockMachine hk M p code))
+    {a base q : ℕ} (ha : 2 ≤ a)
+    (x : ℕ → Fin a) (y : ℕ → Fin base) (M : CompleteDriver a base (Fin q))
+    (p : Fin q) (r : LetterDistribution a) (g : ℝ)
+    (hprod : M.toSerial.Productive x y) (hp : M.leftSide p)
+    (hr : ∀ c, 0 < r.prob c) (hg : 0 < g)
+    (hgain : ∀ N : ℕ, ∃ n ≥ N, g*(n : ℝ) ≤ codingPrimaryRowScore M x y p r n) :
+    ∃ (s : ℕ) (C : SerialTransducer a base a (Fin s)),
+      C.SliceCompressor ∧ C.Accepts x y ∧ C.normalizedRatio ha ha x y < 1 := by
+  obtain ⟨k,hk,hheader⟩ := row_header_small a g hg
+  obtain ⟨code,hfree,hne,hcode⟩ := row_physical_codebook ha hk r hr
+  let C := rowClockMachine hk M p code
+  have hc : RowClockRun M p code C := hclock a base q k hk M p code
+  have hacc := row_clock_accepts M p hk code hne C hc x y hprod
+  exact ⟨_,C,row_clock_slice M p hk code hfree hne C hc,hacc,
+    row_clock_rate ha M p hp r hr x y g hg hk hheader hgain code hcode C hc hacc⟩
+
+/-- The common-alphabet contract uses the untagged score at the marked
+state, which agrees there with the typed primary score. -/
 theorem row_gain_of_clock
-    (hclock : ∀ (a q k : ℕ) (hk : 0 < k)
-      (M : CompleteDriver a a (Fin q)) (p : Fin q)
+    (hclock : ∀ (a base q k : ℕ) (hk : 0 < k)
+      (M : CompleteDriver a base (Fin q)) (p : Fin q)
       (code : RowRecord a k → List (Fin a)),
       RowClockRun M p code (rowClockMachine hk M p code)) :
     RowGainCompilerStatement := by
   intro a ha x y q M p r g hprod hp hr hg hgain
-  obtain ⟨k,hk,hheader⟩ := row_header_small a g hg
-  obtain ⟨code,hfree,hne,hcode⟩ := row_physical_codebook ha hk r hr
-  let C := rowClockMachine hk M p code
-  have hc : RowClockRun M p code C := hclock a q k hk M p code
-  have hacc := row_clock_accepts M p hk code hne C hc x y hprod
-  exact ⟨a,ha,_,C,row_clock_slice M p hk code hfree hne C hc,hacc,
-    row_clock_rate ha M p hp r hr x y g hg hk hheader hgain code hcode C hc hacc⟩
+  have h : ∀ N : ℕ, ∃ n ≥ N, g*(n : ℝ) ≤ codingPrimaryRowScore M x y p r n := by
+    simpa only [codingPrimaryRowScore_common M x y p hp] using hgain
+  obtain ⟨s,C,hC,hacc,hratio⟩ :=
+    row_gain_of_clock_typed hclock ha x y M p r g hprod hp hr hg h
+  exact ⟨a,ha,s,C,hC,hacc,hratio⟩
 
 /-- Theorem 1: apply the repository's orientation reduction. -/
 theorem imbalance_coding_of_clock
-    (hclock : ∀ (a q k : ℕ) (hk : 0 < k)
-      (M : CompleteDriver a a (Fin q)) (p : Fin q)
+    (hclock : ∀ (a base q k : ℕ) (hk : 0 < k)
+      (M : CompleteDriver a base (Fin q)) (p : Fin q)
       (code : RowRecord a k → List (Fin a)),
       RowClockRun M p code (rowClockMachine hk M p code)) :
     ImbalanceCodingStatement :=
@@ -382,3 +403,5 @@ end Agafonov.Becher.A3
 #print axioms Agafonov.Becher.A3.row_clock_rate
 #print axioms Agafonov.Becher.A3.row_gain_of_clock
 #print axioms Agafonov.Becher.A3.imbalance_coding_of_clock
+
+#print axioms Agafonov.Becher.A3.row_gain_of_clock_typed

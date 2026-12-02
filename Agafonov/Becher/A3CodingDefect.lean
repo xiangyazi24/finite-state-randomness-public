@@ -162,14 +162,13 @@ private theorem row_tag_frequency {a q : ℕ} (M : CompleteDriver a a (Fin q))
             rw [CompleteDriver.readLabel,hread] at he ⊢
             exact congrArg Sum.inr he
 
-private theorem row_simplex {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (x y : ℕ → Fin a) (n : ℕ) (hn : 0 < n) :
+private theorem observation_simplex {a q : ℕ} (obs : ℕ → Fin q × Fin a) (n : ℕ) (hn : 0 < n) :
     (fun e : Fin q × Fin a => Algthermo.frequency
-      (fun t => rowObservation M x y t = e) n) ∈ stdSimplex ℝ (Fin q × Fin a) := by
+      (fun t => obs t = e) n) ∈ stdSimplex ℝ (Fin q × Fin a) := by
   constructor
   · intro e
     exact (Algthermo.frequency_mem_unitInterval _ _).1
-  · have h := Algthermo.affineEmpiricalScore_eq (rowObservation M x y) (fun _ => 1) n
+  · have h := Algthermo.affineEmpiricalScore_eq obs (fun _ => 1) n
     have hnR : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
     simpa only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,mul_one,div_self hnR]
       using h.symm
@@ -181,6 +180,74 @@ def codingRowScore {a q : ℕ} (M : CompleteDriver a a (Fin q))
   classical
   exact ∑ t ∈ Finset.range n,
     if (M.run x y t).state=p then Real.log ((a : ℝ)*r.prob (M.emission x y t)) else 0
+
+/-- A nonuniform limiting row gives positive physical-time log gain for
+a full-support coding distribution on the letters of that row. -/
+private theorem gain_of_observation {a q : ℕ} (ha : 2 ≤ a)
+    (obs : ℕ → Fin q × Fin a) (p : Fin q) (c : Fin a)
+    (hnot : ¬ Tendsto (fun n => Algthermo.frequency (fun t => obs t = (p,c)) n -
+      (∑ j : Fin a, Algthermo.frequency (fun t => obs t = (p,j)) n)/(a : ℝ))
+        atTop (𝓝 0)) :
+    ∃ r : LetterDistribution a, (∀ c, 0 < r.prob c) ∧ ∃ g : ℝ, 0 < g ∧
+      ∀ N : ℕ, ∃ n ≥ N, g*(n : ℝ) ≤ ∑ t ∈ Finset.range n,
+        if (obs t).1=p then Real.log ((a : ℝ)*r.prob (obs t).2) else 0 := by
+  classical
+  let D n := Algthermo.frequency (fun t => obs t = (p,c)) n -
+    (∑ j : Fin a, Algthermo.frequency (fun t => obs t = (p,j)) n)/(a : ℝ)
+  have hsimplex (n : ℕ) (hn : 0 < n) :
+      (fun e : Fin q × Fin a => Algthermo.frequency (fun t => obs t = e) n) ∈
+        stdSimplex ℝ (Fin q × Fin a) := observation_simplex obs n hn
+  have hex : ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ, ∃ n ≥ N, ε ≤ dist (D n) 0 := by
+    by_contra hn
+    apply hnot
+    apply Metric.tendsto_atTop.mpr
+    intro ε hε
+    by_contra htail
+    apply hn
+    refine ⟨ε,hε,?_⟩
+    intro N
+    by_contra hN
+    exact htail ⟨N,fun n hn => lt_of_not_ge (fun he => hN ⟨n,hn,he⟩)⟩
+  obtain ⟨ε,hε,hcutexists⟩ := hex
+  let cut (n : ℕ) := Classical.choose (hcutexists (n+1))
+  have hcut (n : ℕ) : n+1 ≤ cut n := (Classical.choose_spec (hcutexists (n+1))).1
+  have hdist (n : ℕ) : ε ≤ dist (D (cut n)) 0 :=
+    (Classical.choose_spec (hcutexists (n+1))).2
+  obtain ⟨v,hv,φ,hφ,hlim⟩ := (isCompact_stdSimplex ℝ (Fin q × Fin a)).tendsto_subseq
+    (fun n => hsimplex (cut n) ((Nat.succ_pos n).trans_le (hcut n)))
+  let f := cut ∘ φ
+  have hcutlim : Tendsto cut atTop atTop := by
+    apply tendsto_atTop.mpr
+    intro N
+    filter_upwards [eventually_ge_atTop N] with n hn
+    exact hn.trans ((Nat.le_succ n).trans (hcut n))
+  have hf : Tendsto f atTop atTop := hcutlim.comp hφ.tendsto_atTop
+  have hcoord (e : Fin q × Fin a) : Tendsto (fun n =>
+      Algthermo.frequency (fun t => obs t=e) (f n))
+      atTop (𝓝 (v e)) := hlim.apply_nhds e
+  have hrow := tendsto_finsetSum Finset.univ (fun j _ => hcoord (p,j))
+  have hD : Tendsto (fun n => D (f n)) atTop
+      (𝓝 (v (p,c)-(∑ j : Fin a, v (p,j))/(a : ℝ))) :=
+    (hcoord (p,c)).sub (hrow.div_const (a : ℝ))
+  have hdef : v (p,c) ≠ (∑ j : Fin a, v (p,j))/(a : ℝ) := by
+    intro h
+    rw [h,sub_self] at hD
+    obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hD ε hε
+    exact (not_lt_of_ge (hdist (φ N))) (hN N le_rfl)
+  obtain ⟨r,hr,hgain⟩ := coding_row_entropy_gain ha
+    (fun j => v (p,j)) (fun j => hv.1 (p,j)) c hdef
+  let score : Fin q × Fin a → ℝ := fun e =>
+    if e.1=p then Real.log ((a : ℝ)*r.prob e.2) else 0
+  have hs : 0 < ∑ e, v e * score e := by
+    rw [Fintype.sum_prod_type,Finset.sum_eq_single p]
+    · simpa only [score,if_pos rfl] using hgain
+    · intro s _ hs
+      simp [score,hs]
+    · intro hp
+      exact (hp (Finset.mem_univ _)).elim
+  obtain ⟨g,hg,hco⟩ := Algthermo.affineEmpiricalScore_cofinal
+    obs score v f hf hcoord hs
+  exact ⟨r,hr,g,hg,hco⟩
 
 /-- Theorem 1: a local discrepancy gives a strictly positive
 physical-time cofinal score. The limiting row may have zeros;
@@ -209,57 +276,78 @@ theorem coding_defect_score {a q : ℕ} (ha : 2 ≤ a)
       (∑ j, rowFrequency M x y p j n)/(a : ℝ) = _
     rw [← row_tag_frequency M x y p tag hallowed n,
       ← row_marginal M x y p n,row_degree]
-  have hex : ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ, ∃ n ≥ N, ε ≤ dist (D n) 0 := by
-    by_contra hn
-    apply hnot
-    apply Metric.tendsto_atTop.mpr
-    intro ε hε
-    by_contra htail
-    apply hn
-    refine ⟨ε,hε,?_⟩
-    intro N
-    by_contra hN
-    exact htail ⟨N,fun n hn => lt_of_not_ge (fun he => hN ⟨n,hn,he⟩)⟩
-  obtain ⟨ε,hε,hcutexists⟩ := hex
-  let cut (n : ℕ) := Classical.choose (hcutexists (n+1))
-  have hcut (n : ℕ) : n+1 ≤ cut n := (Classical.choose_spec (hcutexists (n+1))).1
-  have hdist (n : ℕ) : ε ≤ dist (D (cut n)) 0 :=
-    (Classical.choose_spec (hcutexists (n+1))).2
-  obtain ⟨v,hv,φ,hφ,hlim⟩ := (isCompact_stdSimplex ℝ (Fin q × Fin a)).tendsto_subseq
-    (fun n => row_simplex M x y (cut n) ((Nat.succ_pos n).trans_le (hcut n)))
-  let f := cut ∘ φ
-  have hcutlim : Tendsto cut atTop atTop := by
-    apply tendsto_atTop.mpr
-    intro N
-    filter_upwards [eventually_ge_atTop N] with n hn
-    exact hn.trans ((Nat.le_succ n).trans (hcut n))
-  have hf : Tendsto f atTop atTop := hcutlim.comp hφ.tendsto_atTop
-  have hcoord (e : Fin q × Fin a) : Tendsto (fun n =>
-      Algthermo.frequency (fun t => rowObservation M x y t=e) (f n))
-      atTop (𝓝 (v e)) := hlim.apply_nhds e
-  have hrow := tendsto_finsetSum Finset.univ (fun j _ => hcoord (p,j))
-  have hD : Tendsto (fun n => D (f n)) atTop
-      (𝓝 (v (p,c)-(∑ j : Fin a, v (p,j))/(a : ℝ))) :=
-    (hcoord (p,c)).sub (hrow.div_const (a : ℝ))
-  have hdef : v (p,c) ≠ (∑ j : Fin a, v (p,j))/(a : ℝ) := by
-    intro h
-    rw [h,sub_self] at hD
-    obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hD ε hε
-    exact (not_lt_of_ge (hdist (φ N))) (hN N le_rfl)
-  obtain ⟨r,hr,hgain⟩ := coding_row_entropy_gain ha
-    (fun j => v (p,j)) (fun j => hv.1 (p,j)) c hdef
-  let score : Fin q × Fin a → ℝ := fun e =>
-    if e.1=p then Real.log ((a : ℝ)*r.prob e.2) else 0
-  have hs : 0 < ∑ e, v e * score e := by
-    rw [Fintype.sum_prod_type,Finset.sum_eq_single p]
-    · simpa only [score,if_pos rfl] using hgain
-    · intro s _ hs
-      simp [score,hs]
-    · intro hp
-      exact (hp (Finset.mem_univ _)).elim
-  obtain ⟨g,hg,hco⟩ := Algthermo.affineEmpiricalScore_cofinal
-    (rowObservation M x y) score v f hf hcoord hs
+  obtain ⟨r,hr,g,hg,hco⟩ :=
+    gain_of_observation ha (rowObservation M x y) p c hnot
   exact ⟨p,r,hr,g,hg,hco⟩
+
+/-- Accumulated marked-row score on the primary tape. At a primary
+state, the score uses the digit at the actual primary cursor. -/
+def codingPrimaryRowScore {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (p : Fin q) (r : LetterDistribution a) (n : ℕ) : ℝ := by
+  classical
+  exact ∑ t ∈ Finset.range n, if (M.run x y t).state = p then
+    Real.log ((a : ℝ)*r.prob (x (M.run x y t).left)) else 0
+
+/-- The untagged and primary-row scores agree at a left-reading state. -/
+theorem codingPrimaryRowScore_common {a q : ℕ} (M : CompleteDriver a a (Fin q))
+    (x y : ℕ → Fin a) (p : Fin q) (hp : M.leftSide p)
+    (r : LetterDistribution a) (n : ℕ) :
+    codingPrimaryRowScore M x y p r n = codingRowScore M x y p r n := by
+  classical
+  unfold codingPrimaryRowScore codingRowScore
+  apply Finset.sum_congr rfl
+  intro t _
+  by_cases h : (M.run x y t).state = p
+  · cases ht : M.table p <;>
+      simp_all [CompleteDriver.emission, CompleteDriver.readLabel, CompleteDriver.leftSide]
+  · simp [h]
+
+/-- A primary row with nonvanishing discrepancy admits positive cofinal
+gain using only that row's primary symbols. -/
+theorem coding_primary_defect_score {a b q : ℕ} (ha : 2 ≤ a)
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
+    (p : Fin q) (c : Fin a) (hp : M.leftSide p)
+    (hn : ¬ Tendsto (fun t => M.edgeFrequency x y p (.inl c) t -
+      M.stateFrequency x y p t / (M.degree p : ℝ)) atTop (𝓝 0)) :
+    ∃ r : LetterDistribution a, (∀ c, 0 < r.prob c) ∧ ∃ g : ℝ, 0 < g ∧
+      ∀ N : ℕ, ∃ n ≥ N, g*(n : ℝ) ≤ codingPrimaryRowScore M x y p r n := by
+  classical
+  let obs (t : ℕ) := ((M.run x y t).state, x (M.run x y t).left)
+  have hrow : ∃ f, M.table p = Sum.inl f := by
+    cases h : M.table p with
+    | inl f => exact ⟨f, rfl⟩
+    | inr f => simp [CompleteDriver.leftSide, h] at hp
+  obtain ⟨f, hf⟩ := hrow
+  have he (j : Fin a) (n : ℕ) :
+      Algthermo.frequency (fun t => obs t = (p,j)) n = M.edgeFrequency x y p (.inl j) n := by
+    unfold Algthermo.frequency CompleteDriver.edgeFrequency
+    apply congrArg (fun k : ℕ => (k : ℝ)/(n : ℝ))
+    apply congrArg Finset.card
+    ext t
+    by_cases hs : (M.run x y t).state = p
+    · simp [obs, hs, CompleteDriver.readLabel, hf]
+    · simp [obs, hs]
+  have hz (j : Fin b) (n : ℕ) : M.edgeFrequency x y p (.inr j) n = 0 := by
+    unfold CompleteDriver.edgeFrequency
+    have H (t : ℕ) : ¬ ((M.run x y t).state = p ∧
+        M.readLabel x y (M.run x y t) = .inr j) := by
+      rintro ⟨hs, h⟩
+      simp [CompleteDriver.readLabel, hs, hf] at h
+    simp [H]
+  have hm (n : ℕ) :
+      (∑ j : Fin a, Algthermo.frequency (fun t => obs t = (p,j)) n) =
+        M.stateFrequency x y p n := by
+    simp_rw [he]
+    have H := M.stateFrequency_eq_sum_edges x y p n
+    rwa [Fintype.sum_sum_type, Finset.sum_congr rfl (fun j _ => hz j n),
+      Finset.sum_const_zero, add_zero] at H
+  apply gain_of_observation ha obs p c
+  intro h
+  apply hn
+  apply h.congr
+  intro t
+  rw [he,hm]
+  simp only [CompleteDriver.degree,hf]
 
 private def rowGambler {a q : ℕ} (ha : 2 ≤ a)
     (M : CompleteDriver a a (Fin q)) (p : Fin q)
@@ -419,3 +507,6 @@ end Agafonov.Becher.A3
 #print axioms Agafonov.Becher.A3.coding_defect_score
 #print axioms Agafonov.Becher.A3.coding_defect_productive
 #print axioms Agafonov.Becher.A3.imbalanceCoding_of_row_compiler
+
+#print axioms Agafonov.Becher.A3.codingPrimaryRowScore_common
+#print axioms Agafonov.Becher.A3.coding_primary_defect_score

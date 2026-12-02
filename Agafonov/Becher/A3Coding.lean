@@ -29,13 +29,13 @@ open scoped ENNReal BigOperators
 
 noncomputable section
 
-def codingObservation {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (x y : ℕ → Fin a) (t : ℕ) : Fin q × (Fin a ⊕ Fin a) :=
+def codingObservation {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (t : ℕ) : Fin q × (Fin a ⊕ Fin b) :=
   ((M.run x y t).state, M.readLabel x y (M.run x y t))
 
-private theorem coding_frequency_eq {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a)
-    (p : Fin q) (c : Fin a ⊕ Fin a) (t : ℕ) :
+private theorem coding_frequency_eq {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
+    (p : Fin q) (c : Fin a ⊕ Fin b) (t : ℕ) :
     Algthermo.frequency (fun i => codingObservation M x y i = (p,c)) t =
       M.edgeFrequency x y p c t := by
   classical
@@ -45,9 +45,9 @@ private theorem coding_frequency_eq {a q : ℕ}
   ext i
   simp only [Finset.mem_filter, codingObservation, Prod.mk.injEq]
 
-private theorem coding_edge_unseen {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a)
-    (p : Fin q) (c : Fin a ⊕ Fin a)
+private theorem coding_edge_unseen {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
+    (p : Fin q) (c : Fin a ⊕ Fin b)
     (hn : ¬ ∃ t, codingObservation M x y t = (p,c)) (t : ℕ) :
     M.edgeFrequency x y p c t = 0 := by
   rw [← coding_frequency_eq]
@@ -62,21 +62,21 @@ private theorem coding_edge_unseen {a q : ℕ}
       simp [hi]
     _ = _ := by simp
 
-private theorem coding_observation_allowed {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a) (t : ℕ) :
+private theorem coding_observation_allowed {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b) (t : ℕ) :
     M.allowed (codingObservation M x y t).1 (codingObservation M x y t).2 := by
   change M.allowed (M.run x y t).state (M.readLabel x y (M.run x y t))
   cases h : M.table (M.run x y t).state <;>
     simp [CompleteDriver.allowed, CompleteDriver.readLabel, h]
 
-def codingLaw {a q : ℕ} (M : CompleteDriver a a (Fin q))
-    (π : Fin q → ℝ) (e : Fin q × (Fin a ⊕ Fin a)) : ℝ := by
+def codingLaw {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+    (π : Fin q → ℝ) (e : Fin q × (Fin a ⊕ Fin b)) : ℝ := by
   classical
   exact if M.allowed e.1 e.2 then π e.1 / (M.degree e.1 : ℝ) else 0
 
-private theorem coding_law_nonneg {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (π : Fin q → ℝ)
-    (hπ : ∀ p, 0 ≤ π p) (e : Fin q × (Fin a ⊕ Fin a)) :
+private theorem coding_law_nonneg {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (π : Fin q → ℝ)
+    (hπ : ∀ p, 0 ≤ π p) (e : Fin q × (Fin a ⊕ Fin b)) :
     0 ≤ codingLaw M π e := by
   classical
   unfold codingLaw
@@ -84,20 +84,20 @@ private theorem coding_law_nonneg {a q : ℕ}
   · exact div_nonneg (hπ e.1) (Nat.cast_nonneg _)
   · exact le_rfl
 
-private theorem coding_law_pos {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (ha : 0 < a) (π : Fin q → ℝ)
-    (p : Fin q) (c : Fin a ⊕ Fin a) (hp : 0 < π p)
+private theorem coding_law_pos {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (ha : 0 < a) (hb : 0 < b) (π : Fin q → ℝ)
+    (p : Fin q) (c : Fin a ⊕ Fin b) (hp : 0 < π p)
     (hc : M.allowed p c) : 0 < codingLaw M π (p,c) := by
   classical
   unfold codingLaw
   rw [if_pos hc]
-  exact div_pos hp (Nat.cast_pos.mpr (M.degree_pos ha ha p))
+  exact div_pos hp (Nat.cast_pos.mpr (M.degree_pos ha hb p))
 
-private theorem coding_edge_limit {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a)
+private theorem coding_edge_limit {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hB : M.LocalBalanced x y) (π : Fin q → ℝ)
     (hπ : Tendsto (fun t p => M.stateFrequency x y p t) atTop (𝓝 π))
-    (e : Fin q × (Fin a ⊕ Fin a)) :
+    (e : Fin q × (Fin a ⊕ Fin b)) :
     Tendsto (fun t => Algthermo.frequency
       (fun i => codingObservation M x y i = e) t)
       atTop (𝓝 (codingLaw M π e)) := by
@@ -124,11 +124,11 @@ private theorem coding_edge_limit {a q : ℕ}
 
 /-- Theorem 1: the mean of every finite edge score converges on a
 locally balanced schedule to its scalar product with the class law. -/
-theorem coding_score_limit {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a)
+theorem coding_score_limit {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hB : M.LocalBalanced x y) (π : Fin q → ℝ)
     (hπ : Tendsto (fun t p => M.stateFrequency x y p t) atTop (𝓝 π))
-    (score : Fin q × (Fin a ⊕ Fin a) → ℝ) :
+    (score : Fin q × (Fin a ⊕ Fin b) → ℝ) :
     Tendsto (fun t => (∑ i ∈ Finset.range t, score (codingObservation M x y i)) /
       (t : ℝ)) atTop (𝓝 (∑ e, codingLaw M π e * score e)) := by
   exact Algthermo.affineEmpiricalScore_tendsto (codingObservation M x y)
@@ -136,32 +136,43 @@ theorem coding_score_limit {a q : ℕ}
 
 /-- Theorem 1: the stationary edge law is supported on the reached
 class. There is no assumption that the whole graph is irreducible. -/
-theorem coding_class_limit {a q : ℕ} (ha : 2 ≤ a)
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a)
+theorem coding_class_limit {a b q : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hB : M.LocalBalanced x y) :
     ∃ K : Set (Fin q), ∃ π : Fin q → ℝ, ∃ T : ℕ,
       M.ClosedClass K ∧ M.ComponentLaw K π ∧
       (∀ t ≥ T, (M.run x y t).state ∈ K) ∧
       Tendsto (fun t p => M.stateFrequency x y p t) atTop (𝓝 π) := by
-  have hp : 0 < a := by omega
-  obtain ⟨K,hK,T,hT⟩ := M.localBalanced_enters_class hp hp x y hB
-  obtain ⟨π,hπ⟩ := M.exists_componentLaw hp hp K hK
-  exact ⟨K,π,T,hK,hπ,hT,M.localBalanced_class_tendsto hp hp x y hB K hK T hT π hπ⟩
+  have hpa : 0 < a := by omega
+  have hpb : 0 < b := by omega
+  obtain ⟨K,hK,T,hT⟩ := M.localBalanced_enters_class hpa hpb x y hB
+  obtain ⟨π,hπ⟩ := M.exists_componentLaw hpa hpb K hK
+  exact ⟨K,π,T,hK,hπ,hT,M.localBalanced_class_tendsto hpa hpb x y hB K hK T hT π hπ⟩
 
-private def codingPrimary {a : ℕ} (c : Fin a ⊕ Fin a) : ℕ :=
+private def codingPrimary {a b : ℕ} (c : Fin a ⊕ Fin b) : ℕ :=
   match c with
   | .inl _ => 1
   | .inr _ => 0
 
-def codingPrimaryScore {a q : ℕ}
-    (e : Fin q × (Fin a ⊕ Fin a)) : ℝ := codingPrimary e.2
+def codingPrimaryScore {a b q : ℕ}
+    (e : Fin q × (Fin a ⊕ Fin b)) : ℝ := codingPrimary e.2
 
-def codingOutputScore {a d q : ℕ}
-    (C : SerialTransducer a a d (Fin q))
-    (e : Fin q × (Fin a ⊕ Fin a)) : ℝ := (C.emit e.1 e.2).length
+/-- A left read consumes one primary letter. -/
+@[simp] theorem codingPrimaryScore_inl {a b q : ℕ} (p : Fin q) (c : Fin a) :
+    codingPrimaryScore (b := b) (p, .inl c) = 1 := by
+  simp [codingPrimaryScore, codingPrimary]
 
-def codingOutput {a d q : ℕ} (C : SerialTransducer a a d (Fin q))
-    (x y : ℕ → Fin a) : ℕ → List (Fin d)
+/-- A right read consumes no primary letters. -/
+@[simp] theorem codingPrimaryScore_inr {a b q : ℕ} (p : Fin q) (c : Fin b) :
+    codingPrimaryScore (a := a) (p, .inr c) = 0 := by
+  simp [codingPrimaryScore, codingPrimary]
+
+def codingOutputScore {a b d q : ℕ}
+    (C : SerialTransducer a b d (Fin q))
+    (e : Fin q × (Fin a ⊕ Fin b)) : ℝ := (C.emit e.1 e.2).length
+
+def codingOutput {a b d q : ℕ} (C : SerialTransducer a b d (Fin q))
+    (x : ℕ → Fin a) (y : ℕ → Fin b) : ℕ → List (Fin d)
   | 0 => []
   | t+1 =>
       let e := codingObservation C.driver.completeTable x y t
@@ -169,8 +180,8 @@ def codingOutput {a d q : ℕ} (C : SerialTransducer a a d (Fin q))
 
 /-- Theorem 1: completion of a partial driver preserves the exact
 word-output record on every defined infinite serial run. -/
-theorem coding_run_eq {a d q : ℕ} (C : SerialTransducer a a d (Fin q))
-    (x y : ℕ → Fin a) (h : ∀ t, (C.run x y t).isSome) (t : ℕ) :
+theorem coding_run_eq {a b d q : ℕ} (C : SerialTransducer a b d (Fin q))
+    (x : ℕ → Fin a) (y : ℕ → Fin b) (h : ∀ t, (C.run x y t).isSome) (t : ℕ) :
     C.run x y t = some
       ⟨C.driver.completeTable.run x y t, codingOutput C x y t⟩ := by
   induction t with
@@ -201,8 +212,8 @@ theorem coding_run_eq {a d q : ℕ} (C : SerialTransducer a a d (Fin q))
               v ++ C.emit c.state (C.driver.completeTable.readLabel x y c)⟩
           rw [he,Option.map_some,hl,hm]
 
-private theorem coding_primary_count {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a) (t : ℕ) :
+private theorem coding_primary_count {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b) (t : ℕ) :
     (M.run x y t).left =
       ∑ i ∈ Finset.range t, codingPrimary (codingObservation M x y i).2 := by
   induction t with
@@ -214,8 +225,8 @@ private theorem coding_primary_count {a q : ℕ}
       cases h : M.table (M.run x y t).state <;>
         simp only [CompleteDriver.next,CompleteDriver.readLabel,h,codingPrimary,Nat.add_zero]
 
-private theorem coding_output_count {a d q : ℕ}
-    (C : SerialTransducer a a d (Fin q)) (x y : ℕ → Fin a) (t : ℕ) :
+private theorem coding_output_count {a b d q : ℕ}
+    (C : SerialTransducer a b d (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b) (t : ℕ) :
     (codingOutput C x y t).length =
       ∑ i ∈ Finset.range t, (C.emit
         (codingObservation C.driver.completeTable x y i).1
@@ -225,16 +236,16 @@ private theorem coding_output_count {a d q : ℕ}
   | succ t ih =>
       rw [codingOutput,List.length_append,Finset.sum_range_succ,ih]
 
-def codingReadMean {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (π : Fin q → ℝ) : ℝ :=
+def codingReadMean {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (π : Fin q → ℝ) : ℝ :=
   ∑ e, codingLaw M π e * codingPrimaryScore e
 
-def codingWriteMean {a d q : ℕ}
-    (C : SerialTransducer a a d (Fin q)) (π : Fin q → ℝ) : ℝ :=
+def codingWriteMean {a b d q : ℕ}
+    (C : SerialTransducer a b d (Fin q)) (π : Fin q → ℝ) : ℝ :=
   ∑ e, codingLaw C.driver.completeTable π e * codingOutputScore C e
 
-private theorem coding_read_limit {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a)
+private theorem coding_read_limit {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hB : M.LocalBalanced x y) (π : Fin q → ℝ)
     (hπ : Tendsto (fun t p => M.stateFrequency x y p t) atTop (𝓝 π)) :
     Tendsto (fun t => ((M.run x y t).left : ℝ)/(t : ℝ))
@@ -243,8 +254,8 @@ private theorem coding_read_limit {a q : ℕ}
   intro t
   simp only [codingPrimaryScore,coding_primary_count,Nat.cast_sum]
 
-private theorem coding_write_limit {a d q : ℕ}
-    (C : SerialTransducer a a d (Fin q)) (x y : ℕ → Fin a)
+private theorem coding_write_limit {a b d q : ℕ}
+    (C : SerialTransducer a b d (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hB : C.driver.completeTable.LocalBalanced x y) (π : Fin q → ℝ)
     (hπ : Tendsto (fun t p => C.driver.completeTable.stateFrequency x y p t)
       atTop (𝓝 π)) :
@@ -255,8 +266,8 @@ private theorem coding_write_limit {a d q : ℕ}
   intro t
   simp only [codingOutputScore,coding_output_count,Nat.cast_sum]
 
-private theorem coding_left_mono {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (x y : ℕ → Fin a) :
+private theorem coding_left_mono {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b) :
     Monotone (fun t => (M.run x y t).left) := by
   apply monotone_nat_of_le_succ
   intro t
@@ -264,8 +275,8 @@ private theorem coding_left_mono {a q : ℕ}
   cases h : M.table (M.run x y t).state <;>
     simp [CompleteDriver.next,h]
 
-private theorem coding_class_has_primary {a d q : ℕ}
-    (C : SerialTransducer a a d (Fin q)) (x y : ℕ → Fin a)
+private theorem coding_class_has_primary {a b d q : ℕ}
+    (C : SerialTransducer a b d (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hacc : C.Accepts x y) (K : Set (Fin q)) (T : ℕ)
     (hT : ∀ t ≥ T, (C.driver.completeTable.run x y t).state ∈ K) :
     ∃ p ∈ K, C.driver.completeTable.leftSide p := by
@@ -299,8 +310,8 @@ private theorem coding_class_has_primary {a d q : ℕ}
     rw [hk,hconst] at hlarge
     omega
 
-private theorem coding_read_pos {a q : ℕ}
-    (ha : 2 ≤ a) (M : CompleteDriver a a (Fin q))
+private theorem coding_read_pos {a b q : ℕ}
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (M : CompleteDriver a b (Fin q))
     (K : Set (Fin q)) (π : Fin q → ℝ) (hπ : M.ComponentLaw K π)
     (hleft : ∃ p ∈ K, M.leftSide p) : 0 < codingReadMean M π := by
   classical
@@ -310,16 +321,16 @@ private theorem coding_read_pos {a q : ℕ}
     cases he : M.table p with
     | inl f => simp [CompleteDriver.allowed,he]
     | inr f => simp [CompleteDriver.leftSide,he] at hl
-  have hpos := coding_law_pos M (by omega : 0 < a) π p (.inl c)
+  have hpos := coding_law_pos M (by omega : 0 < a) (by omega : 0 < b) π p (.inl c)
     (hπ.2.1 p hp) hc
-  have hterm (e : Fin q × (Fin a ⊕ Fin a)) :
+  have hterm (e : Fin q × (Fin a ⊕ Fin b)) :
       0 ≤ codingLaw M π e * codingPrimaryScore e :=
     mul_nonneg (coding_law_nonneg M π hπ.1.1.1 e) (Nat.cast_nonneg _)
   have hsingle : codingLaw M π (p,.inl c) * codingPrimaryScore (p,.inl c) ≤
       codingReadMean M π :=
     Finset.single_le_sum (fun e _ => hterm e)
-      (Finset.mem_univ (p,(Sum.inl c : Fin a ⊕ Fin a)))
-  have he : codingPrimaryScore (p,.inl c) = 1 := by simp [codingPrimaryScore,codingPrimary]
+      (Finset.mem_univ (p,(Sum.inl c : Fin a ⊕ Fin b)))
+  have he := codingPrimaryScore_inl (b := b) p c
   rw [he,mul_one] at hsingle
   exact hpos.trans_le hsingle
 
@@ -336,8 +347,8 @@ private theorem coding_units_pos {a d : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d) :
 balanced run is an ordinary limit of stationary means. In
 particular the primary denominator is positive in the reached
 class; no lower bound on oracle density is assumed. -/
-theorem coding_stationary_ratio {a d q : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d)
-    (C : SerialTransducer a a d (Fin q)) (x y : ℕ → Fin a)
+theorem coding_stationary_ratio {a b d q : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hd : 2 ≤ d)
+    (C : SerialTransducer a b d (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hacc : C.Accepts x y) (hB : C.driver.completeTable.LocalBalanced x y)
     (K : Set (Fin q)) (π : Fin q → ℝ) (T : ℕ)
     (hπ : C.driver.completeTable.ComponentLaw K π)
@@ -353,7 +364,7 @@ theorem coding_stationary_ratio {a d q : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d)
   let A := codingReadMean M π
   let B := codingWriteMean C π
   let u := codingUnits a d
-  have hA : 0 < A := coding_read_pos ha M K π hπ
+  have hA : 0 < A := coding_read_pos ha hb M K π hπ
     (coding_class_has_primary C x y hacc K T hT)
   have hread : Tendsto (fun t => ((M.run x y t).left : ℝ)/(t : ℝ))
       atTop (𝓝 A) := coding_read_limit M x y hB π hlim
@@ -401,15 +412,15 @@ theorem coding_stationary_ratio {a d q : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d)
 
 /-- A transition of the original partial table is defined at this
 tagged letter. This is independent of the arbitrary completion. -/
-def codingEnabled {a q : ℕ} (S : SerialDriver a a (Fin q))
-    (p : Fin q) (c : Fin a ⊕ Fin a) : Prop :=
+def codingEnabled {a b q : ℕ} (S : SerialDriver a b (Fin q))
+    (p : Fin q) (c : Fin a ⊕ Fin b) : Prop :=
   match S.table p,c with
   | .inl f,.inl z => (f z).isSome
   | .inr f,.inr z => (f z).isSome
   | _,_ => False
 
-private theorem coding_actual_enabled {a d q : ℕ}
-    (C : SerialTransducer a a d (Fin q)) (x y : ℕ → Fin a)
+private theorem coding_actual_enabled {a b d q : ℕ}
+    (C : SerialTransducer a b d (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hacc : C.Accepts x y) (t : ℕ) :
     codingEnabled C.driver (codingObservation C.driver.completeTable x y t).1
       (codingObservation C.driver.completeTable x y t).2 := by
@@ -439,8 +450,8 @@ private theorem coding_actual_enabled {a d q : ℕ}
 original defined transition, not a replacement edge. Positivity
 of the class edge law forces an actual occurrence on the
 accepting run. This works for completion on the same state set. -/
-theorem coding_class_enabled {a d q : ℕ} (ha : 2 ≤ a)
-    (C : SerialTransducer a a d (Fin q)) (x y : ℕ → Fin a)
+theorem coding_class_enabled {a b d q : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
+    (C : SerialTransducer a b d (Fin q)) (x : ℕ → Fin a) (y : ℕ → Fin b)
     (hacc : C.Accepts x y) (hB : C.driver.completeTable.LocalBalanced x y)
     (K : Set (Fin q)) (π : Fin q → ℝ)
     (hπ : C.driver.completeTable.ComponentLaw K π)
@@ -451,7 +462,7 @@ theorem coding_class_enabled {a d q : ℕ} (ha : 2 ≤ a)
   let M := C.driver.completeTable
   intro p hp c hc
   have hl := coding_edge_limit M x y hB π hlim (p,c)
-  have hpos := coding_law_pos M (by omega : 0 < a) π p c (hπ.2.1 p hp) hc
+  have hpos := coding_law_pos M (by omega : 0 < a) (by omega : 0 < b) π p c (hπ.2.1 p hp) hc
   have hex : ∃ t, codingObservation M x y t = (p,c) := by
     by_contra hn
     have hzero : Tendsto (fun t => Algthermo.frequency
@@ -489,10 +500,10 @@ theorem balancedCoding_of_stationary (hcost : StationarySliceCostStatement) :
   intro a ha x y hB d hd q C hC hacc
   let M := C.driver.completeTable
   have hb : M.LocalBalanced x y := hB q M
-  obtain ⟨K,π,T,hK,hπ,hT,hlim⟩ := coding_class_limit ha M x y hb
-  have henabled := coding_class_enabled ha C x y hacc hb K π hπ hlim
+  obtain ⟨K,π,T,hK,hπ,hT,hlim⟩ := coding_class_limit ha ha M x y hb
+  have henabled := coding_class_enabled ha ha C x y hacc hb K π hπ hlim
   have hle := hcost a d q ha hd C hC x y hacc K π hK hπ ⟨T,hT⟩ henabled
-  obtain ⟨hpos,hr⟩ := coding_stationary_ratio ha hd C x y hacc hb K π T hπ hT hlim
+  obtain ⟨hpos,hr⟩ := coding_stationary_ratio ha ha hd C x y hacc hb K π T hπ hT hlim
   rw [hr]
   have hreal : (1 : ℝ) ≤ codingUnits a d *
       (codingWriteMean C π / codingReadMean C.driver.completeTable π) := by
@@ -585,7 +596,8 @@ private theorem coding_uniform_succ {a q : ℕ} (ha : 0 < a)
         S/(a : ℝ) + (∑ c, H c/(a : ℝ)^n)/(a : ℝ)
       simp only [div_eq_mul_inv,Finset.sum_mul]
 
-private theorem coding_fibre_average {a q : ℕ} (f : Fin a → Fin q)
+/-- Averaging a destination score groups letters by their destination. -/
+theorem coding_fibre_average {a q : ℕ} (f : Fin a → Fin q)
     (v : Fin q → ℝ) :
     (∑ c, v (f c))/(a : ℝ) =
       ∑ p : Fin q, (((Finset.univ.filter (fun c => f c=p)).card : ℝ)/(a : ℝ))*v p := by
@@ -645,8 +657,9 @@ private theorem coding_weighted_row {a q : ℕ}
   unfold codingRowAverage
   ring
 
-private theorem coding_stationary_average {a q : ℕ}
-    (M : CompleteDriver a a (Fin q)) (π : Fin q → ℝ)
+/-- Applying the stationary transition kernel preserves the state average. -/
+theorem coding_stationary_average {a b q : ℕ}
+    (M : CompleteDriver a b (Fin q)) (π : Fin q → ℝ)
     (hπ : FiniteMarkov.IsStationary M.kernel π) (v : Fin q → ℝ) :
     (∑ p, π p*(∑ r, M.kernel p r*v r)) = ∑ r, π r*v r := by
   calc
@@ -777,3 +790,8 @@ end Agafonov.Becher.A3
 #print axioms Agafonov.Becher.A3.coding_uniform_stationary_mean
 #print axioms Agafonov.Becher.A3.stationaryCost_of_uniform_records
 #print axioms Agafonov.Becher.A3.balancedCoding_of_uniform_records
+
+#print axioms Agafonov.Becher.A3.codingPrimaryScore_inl
+#print axioms Agafonov.Becher.A3.codingPrimaryScore_inr
+#print axioms Agafonov.Becher.A3.coding_fibre_average
+#print axioms Agafonov.Becher.A3.coding_stationary_average

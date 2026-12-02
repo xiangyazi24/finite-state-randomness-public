@@ -587,6 +587,7 @@ import Agafonov.MultiheadLanguage.Theorem8Schedule
 import Agafonov.MultiheadLanguage.Theorem9
 import Agafonov.MultiheadLanguage.SepSplice
 import Agafonov.MultiheadLanguage.Theorem17
+import Agafonov.MultiheadLanguage.DefinedTimeCanonical
 import Agafonov.MultiheadLanguage.DefinedTimeStatements
 import Agafonov.MultiheadLanguage.Theorem8Preface
 import Agafonov.MultiheadLanguage.Theorem8Phase
@@ -679,6 +680,13 @@ import Agafonov.Becher.A3GreedyLoss
 import Agafonov.Becher.A3Computable
 import Agafonov.Becher.A3TheoremTwoHolds
 import Agafonov.Becher.A3AlphabetStatements
+import Agafonov.Becher.A3MixedCharacterization
+import Agafonov.Becher.A3MixedDefect
+import Agafonov.Becher.A3MixedRecordCost
+import Agafonov.Becher.A3MixedSelectionNormal
+import Agafonov.Becher.A3PartialRecurrence
+import Agafonov.Becher.A3PreviewLaw
+import Agafonov.Becher.A3UnaryException
 import Agafonov.Becher.A3AnalyticConstruction
 import Agafonov.Becher.A3Serial
 import Agafonov.Becher.A3Statements
@@ -922,10 +930,13 @@ import Agafonov.Holzer.UnaryRMAsg
 import Agafonov.Holzer.UnaryAffPassSigned
 import Agafonov.Holzer.ComplexitySixteenIII
 import Agafonov.Holzer.ArbitraryDagWidth
+import Agafonov.Holzer.DagDistanceWidth
 import Agafonov.Holzer.DefinedTimeAdvice
 import Agafonov.Holzer.LogtimeAccessibility
 import Agafonov.Holzer.ProgramComparisons
+import Agafonov.Holzer.NondeterministicHierarchy
 import Agafonov.Holzer.TrajectoryComparisons
+import Agafonov.Holzer.UniformDefinedTime
 import Agafonov.Becher.A3Records
 import Agafonov.Becher.A3RecordsBound
 import Agafonov.Holzer.UnaryAlgBlockBit

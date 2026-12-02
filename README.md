@@ -12,7 +12,7 @@ The paper catalogue gives each result's Lean declaration, module, and hypotheses
 | Normality and random matrix products | Exponential convergence along normal inputs, the probabilistic betting characterization of normality, and exact classification of strongly connected superfair families with algebraic entries | [MatrixNormality](Agafonov/MatrixNormality) |
 | Multi-head finite-state dimension | The strict head hierarchy, finite-union instability at each fixed head count of at least two, and finite-union stability after taking the infimum over head counts | [Multi-head gamblers](Agafonov/MultiheadGambler.lean) |
 | Multi-head languages and data independence | The Yao–Rivest and Ďuriš–Královič–Pardubská hierarchies, characterizations of L and NL, and the five-head collapse with polynomial advice | [YaoRivest](Agafonov/YaoRivest), [MultiheadLanguage](Agafonov/MultiheadLanguage), [Holzer](Agafonov/Holzer) |
-| Finite-state independence and transducers | Normality via incompressibility, independence via selection and shuffling on a common alphabet, and computable pairs of independent normal streams for alphabets of size at least two | [Becher](Agafonov/Becher) |
+| Finite-state independence and transducers | Normality via incompressibility, independence via selection across alphabet sizes and shuffling on a common alphabet, and computable pairs of independent normal streams for alphabets of size at least two | [Becher](Agafonov/Becher) |
 
 ## Build
 
