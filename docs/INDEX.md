@@ -3,7 +3,6 @@
 - Find a numbered result, its Lean module, and the hypotheses under which it can be cited in the [paper catalogue](PAPERS.md). The catalogue also records which variants remain open.
 - Find source defects, counterexamples, and formal corrections in [Errata](ERRATA.md). Entries name directly checked counterexamples or the Lean statements and theorems for the corresponding corrections.
 - Find alternate arguments and their scope in [Proof deviations](DEVIATIONS.md).
-- Read the [Kamae–Weiss tutorial](tutorial-en/kamae-weiss-tutorial-en.md) for a proof of normality preservation by rules with finitely many accepting residual classes and proper output.
 
 ## Library
 

@@ -16,7 +16,6 @@ The [paper catalogue](docs/PAPERS.md) covers 18 publications and manuscripts, pl
 | Multi-head language hierarchies and data independence | [MultiheadLanguage](Agafonov/MultiheadLanguage), [YaoRivest](Agafonov/YaoRivest), and [Holzer](Agafonov/Holzer) | Yao–Rivest (four numbered theorems and a consequence), Ďuriš–Královič–Pardubská (15 of 17), Holzer (27), and Petersen (two dedicated proofs and one consequence). The catalogue specifies the trajectory conventions and reduction classes. |
 | Finite-state independence and transducers | [Becher](Agafonov/Becher) | Becher–Carton–Heiber (10 of 16), Becher–Heiber (5), and Álvarez–Becher–Carton (16). Coverage includes a computable pair of independent normal streams on each alphabet of size at least two. |
 
-The [English tutorial](docs/tutorial-en/kamae-weiss-tutorial-en.md) develops the Kamae–Weiss theorem. The catalogue gives reasons for the open variants and identifies source results that are outside the formalization.
 
 ## Building
 

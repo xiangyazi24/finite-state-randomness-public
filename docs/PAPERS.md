@@ -36,7 +36,7 @@ Teturo Kamae and Benjamin Weiss, *Normal Numbers and Selection Rules*, Israel Jo
 |---|---|
 | Main theorem, pp. 101–102, proper selection by a rule with finitely many accepting residual classes | `kamae_weiss`, `kamae_weiss_source`, `kamae_weiss_uniform` in [KamaeWeissTheorem](../Agafonov/KamaeWeissTheorem.lean) |
 
-The main theorem has a Lean proof. The properness bound allows unbounded gaps. This snapshot contains the alternative proof of the main theorem. The source-route proofs of Lemmas 1–2 and the three examples are outside this snapshot. See the [tutorial](tutorial-en/kamae-weiss-tutorial-en.md), [errata](ERRATA.md) and [proof deviations](DEVIATIONS.md#normality-and-selection).
+The main theorem has a Lean proof. The properness bound allows unbounded gaps. This snapshot contains the alternative proof of the main theorem. The source-route proofs of Lemmas 1–2 and the three examples are outside this snapshot. See [errata](ERRATA.md) and [proof deviations](DEVIATIONS.md#normality-and-selection).
 
 ### Kamae (1973)
 
