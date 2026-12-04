@@ -339,6 +339,423 @@ theorem fixedLengthMacroFold_reflection (l s : List (MirrorMacroBlock k)) (p : �
   mirrorMacroFold_reflection macroWordReverse (macroWordReverse_involutive k) l s p hs
 
 end
+
+/-- A canonical state before the i-th read of a complete aligned macro. -/
+def alignedMacroState {k : ℕ} (v : MirrorMacroBlock k) (i : Fin k) :
+    MirrorMacroState k :=
+  (i, fun j => if j.val < i.val then v j else 0)
+
+theorem alignedMacroState_update_next {k : ℕ} (v : MirrorMacroBlock k) (i : Fin k)
+    (h : i.val+1 < k) :
+    Function.update (alignedMacroState v i).2 i (v i) =
+      (alignedMacroState v (⟨i.val+1,h⟩ : Fin k)).2 := by
+  classical
+  funext j
+  by_cases e : j = i
+  · subst j
+    simp [alignedMacroState]
+  · have hn : j.val ≠ i.val := fun h => e (Fin.ext h)
+    have hh : (j.val < i.val+1) ↔ (j.val < i.val) := by omega
+    simp only [alignedMacroState, Function.update_of_ne e, hh]
+
+theorem alignedMacroState_update_last {k : ℕ} (v : MirrorMacroBlock k) (i : Fin k)
+    (h : ¬ i.val+1 < k) :
+    Function.update (alignedMacroState v i).2 i (v i) = v := by
+  classical
+  funext j
+  by_cases e : j = i
+  · subst j
+    simp
+  · have hn : j.val ≠ i.val := fun h => e (Fin.ext h)
+    have hh : j.val < i.val := by omega
+    simp only [alignedMacroState, Function.update_of_ne e, if_pos hh]
+
+theorem alignedMacroTransition_next {k : ℕ} (hk : 0<k)
+    (v : MirrorMacroBlock k) (i : Fin k) (a : MirrorMacroSymbol k)
+    (h : i.val+1 < k) :
+    mirrorMacroTransition hk (alignedMacroState v i) a (v i) =
+      (alignedMacroState v ⟨i.val+1,h⟩,[a]) := by
+  have hh : (alignedMacroState v i).1.val+1 < k := h
+  rw [mirrorMacroTransition, dif_pos hh]
+  change (((⟨i.val+1,h⟩ : Fin k) , Function.update (alignedMacroState v i).2 i (v i)),[a]) = _
+  rw [alignedMacroState_update_next v i h]
+  rfl
+
+theorem alignedMacroTransition_last {k : ℕ} (hk : 0<k)
+    (v : MirrorMacroBlock k) (i : Fin k) (a : MirrorMacroSymbol k)
+    (h : ¬ i.val+1 < k) :
+    mirrorMacroTransition hk (alignedMacroState v i) a (v i) =
+      ((⟨0,hk⟩,fun _ => 0),if a=some (macroWordReverse v) then [] else [some v,a]) := by
+  have hh : ¬ (alignedMacroState v i).1.val+1 < k := h
+  rw [mirrorMacroTransition,dif_neg hh]
+  exact congrArg (fun b => (((⟨0,hk⟩ : Fin k),fun _ : Fin k => (0 : Bit)),
+    if a=some (macroWordReverse b) then [] else [some b,a]))
+    (alignedMacroState_update_last v i h)
+
+theorem alignedMacroPrediction {k : ℕ} (v : MirrorMacroBlock k)
+    (i : Fin k) (a : MirrorMacroSymbol k) :
+    mirrorMacroPrediction (alignedMacroState v i) a =
+      (match a with
+      | none => none
+      | some u => if ∀ j : Fin k, j.val < i.val → v j = macroWordReverse u j
+                  then some (macroWordReverse u i) else none) := by
+  classical
+  cases a with
+  | none => rfl
+  | some u =>
+    have h : (∀ j : Fin k, j.val < i.val →
+      (alignedMacroState v i).2 j = macroWordReverse u j) ↔
+        (∀ j : Fin k, j.val < i.val → v j = macroWordReverse u j) := by
+      constructor <;> intro H j hj <;> simpa only [alignedMacroState,if_pos hj] using H j hj
+    change (if ∀ j : Fin k, j.val < i.val → (alignedMacroState v i).2 j = macroWordReverse u j
+      then some (macroWordReverse u i) else none) =
+      (if ∀ j : Fin k, j.val < i.val → v j = macroWordReverse u j
+      then some (macroWordReverse u i) else none)
+    by_cases H : ∀ j : Fin k, j.val < i.val → v j = macroWordReverse u j
+    · rw [if_pos (h.mpr H),if_pos H]
+    · rw [if_neg (fun H' => H (h.mp H')),if_neg H]
+
+
+section
+variable (k : ℕ) (hk : 0<k) (phase : Fin k)
+variable (ε : ℚ) (he : 0<ε) (hle : ε≤1/2) (τ : Timing)
+
+private abbrev bridgeG := mirrorMacroGambler k hk phase ε he hle τ
+
+/-- Real configuration encoding of a finite state and the entire live
+macro stack, with the permanent bottom kept out of the abstract stack. -/
+def mirrorEncodedConfig (q : MirrorMacroState k) (s : List (MirrorMacroBlock k)) :
+    (bridgeG k hk phase ε he hle τ).toPushdown.Config :=
+  match s with
+  | [] => ⟨mirrorStateCode k q,mirrorSymbolCode k none,[]⟩
+  | u::us => ⟨mirrorStateCode k q,mirrorSymbolCode k (some u),
+      us.map (fun v => mirrorSymbolCode k (some v)) ++ [mirrorSymbolCode k none]⟩
+
+theorem mirrorEncodedConfig_wager (q : MirrorMacroState k) (s : List (MirrorMacroBlock k))
+    (b : Bit) :
+    let c := mirrorEncodedConfig k hk phase ε he hle τ q s
+    ((bridgeG k hk phase ε he hle τ).bet c.state c.top).weight b =
+      mirrorWagerWeight ε (mirrorMacroPrediction q s.head?) b := by
+  cases s <;> simp [mirrorEncodedConfig, bridgeG, mirrorMacroGambler, mirrorMacroWager]
+
+theorem mirrorEncodedConfig_advance (v : MirrorMacroBlock k) (i : Fin k)
+    (s : List (MirrorMacroBlock k)) :
+    let G := bridgeG k hk phase ε he hle τ
+    let c := mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v i) s
+    G.toPushdown.control.advance c (some (v i)) =
+      if h : i.val+1 < k then
+        some (mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v ⟨i.val+1,h⟩) s)
+      else some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0)
+        (mirrorMacroStep macroWordReverse v s).1) := by
+  classical
+  let E := mirrorEncodedConfig k hk phase ε he hle τ
+  let M := (bridgeG k hk phase ε he hle τ).toPushdown
+  let q := alignedMacroState v i
+  have tab : M.table (E q s).state (E q s).top (some (v i)) =
+      some (mirrorStateCode k (mirrorMacroTransition hk q s.head? (v i)).1,
+        (mirrorMacroTransition hk q s.head? (v i)).2.map (mirrorSymbolCode k)) := by
+    cases s <;> simp [M,E,mirrorEncodedConfig,bridgeG, mirrorMacroGambler]
+  change M.control.advance (E q s) (some (v i)) = _
+  rw [mirrorAdvance_of_table _ _ _ _ _ tab]
+  by_cases hn : i.val+1 < k
+  · rw [dif_pos hn, show mirrorMacroTransition hk q s.head? (v i) = _ from
+        alignedMacroTransition_next hk v i s.head? hn]
+    cases s <;> rfl
+  · rw [dif_neg hn, show mirrorMacroTransition hk q s.head? (v i) = _ from
+        alignedMacroTransition_last hk v i s.head? hn]
+    cases s with
+    | nil => simp [E,mirrorEncodedConfig,mirrorMacroStep]; rfl
+    | cons u us =>
+      by_cases h : u = macroWordReverse v
+      · simp only [List.head?_cons,Option.some.injEq,if_pos h,mirrorMacroStep,
+          List.tail_cons]
+        cases us <;> rfl
+      · simp only [List.head?_cons,Option.some.injEq,if_neg h,mirrorMacroStep]
+        rfl
+
+/-- Transport a particular literal trace state to the actual betting snapshot,
+not just to an existentially equivalent run. -/
+theorem mirrorMacroGambler_snapshot_of_trace (w : Word) (n : ℕ)
+    (c : (bridgeG k hk phase ε he hle τ).toPushdown.Config)
+    (hc : (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w n=some (c,n)) :
+    (bridgeG k hk phase ε he hle τ).toPushdown.control.snapshot τ w n=some c := by
+  let M := (bridgeG k hk phase ε he hle τ).toPushdown.control
+  have hs : ∀ d, M.silent d=false := mirrorMacroGambler_noSilent k hk phase ε he hle τ
+  refine Control.snapshot_eq_first_candidate M τ w n n c hc (fun _ => hs c) ?_
+  intro t ht
+  obtain ⟨d,hd,_⟩ := ht
+  exact (mirrorClock_rank M hs w t d n hd).le
+
+/-- Advance the actual whole-word trace through one aligned macro read. -/
+theorem mirrorMacroGambler_trace_aligned_succ (w : Word) (n : ℕ)
+    (v : MirrorMacroBlock k) (i : Fin k) (s : List (MirrorMacroBlock k))
+    (hb : w[n]? = some (v i))
+    (hc : (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w n =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v i) s,n)) :
+    (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w (n+1) =
+      some ((if h : i.val+1 < k then
+        mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v ⟨i.val+1,h⟩) s
+      else mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0)
+        (mirrorMacroStep macroWordReverse v s).1),n+1) := by
+  let c := mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v i) s
+  have hs := mirrorMacroGambler_noSilent k hk phase ε he hle τ c
+  have hd := mirrorEncodedConfig_advance k hk phase ε he hle τ v i s
+  by_cases h : i.val+1 < k
+  · rw [dif_pos h] at hd ⊢
+    simp [Control.trace,hc,hs,hb,hd,c]
+  · rw [dif_neg h] at hd ⊢
+    simp [Control.trace,hc,hs,hb,hd,c]
+
+
+theorem mirrorMacroGambler_trace_aligned_block (w : Word) (n : ℕ)
+    (v : MirrorMacroBlock k) (s : List (MirrorMacroBlock k))
+    (hb : ∀ i : Fin k, w[n+i.val]? = some (v i))
+    (hc : (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w n =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0) s,n)) :
+    (∀ i : Fin k, (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w (n+i.val) =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v i) s,n+i.val)) ∧
+    (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w (n+k) =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0)
+        (mirrorMacroStep macroWordReverse v s).1,n+k) := by
+  have inside : ∀ t : ℕ, ∀ ht : t<k,
+      (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w (n+t) =
+        some (mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v ⟨t,ht⟩) s,n+t) := by
+    intro t
+    induction t with
+    | zero =>
+      intro ht
+      simpa [alignedMacroState] using hc
+    | succ t ih =>
+      intro ht
+      have hj : t<k := by omega
+      have H := mirrorMacroGambler_trace_aligned_succ k hk phase ε he hle τ w (n+t)
+        v ⟨t,hj⟩ s (hb ⟨t,hj⟩) (ih hj)
+      rw [dif_pos ht] at H
+      exact H
+  refine ⟨fun i => inside i.val i.isLt,?_⟩
+  let t := k-1
+  have ht : t<k := by omega
+  have hf : ¬ t+1 < k := by omega
+  have heq : n+t+1=n+k := by omega
+  have H := mirrorMacroGambler_trace_aligned_succ k hk phase ε he hle τ w (n+t)
+    v ⟨t,ht⟩ s (hb ⟨t,ht⟩) (inside t ht)
+  rw [dif_neg hf,heq] at H
+  exact H
+
+
+/-- The literal snapshot factor in the product defining word mass, for a read
+inside a known aligned macro. -/
+theorem mirrorMacroGambler_aligned_mass_factor (w : Word) (n : ℕ)
+    (v : MirrorMacroBlock k) (s : List (MirrorMacroBlock k))
+    (hb : ∀ i : Fin k, w[n+i.val]? = some (v i))
+    (hc : (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w n =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0) s,n))
+    (i : Fin k) (hr : n+i.val < w.length) :
+    let G := bridgeG k hk phase ε he hle τ
+    (((G.toPushdown.control.snapshot τ w (n+i.val)).map
+      (fun c => ((G.bet c.state c.top).weight (w.get ⟨n+i.val,hr⟩) : ℝ))).getD 0) =
+    (mirrorWagerWeight ε (mirrorMacroPrediction (alignedMacroState v i) s.head?) (v i) : ℝ) := by
+  let G := bridgeG k hk phase ε he hle τ
+  let c := mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v i) s
+  have H := (mirrorMacroGambler_trace_aligned_block k hk phase ε he hle τ w n v s hb hc).1 i
+  have S : G.toPushdown.control.snapshot τ w (n+i.val) = some c :=
+    mirrorMacroGambler_snapshot_of_trace k hk phase ε he hle τ w (n+i.val) c H
+  have B : w.get ⟨n+i.val,hr⟩ = v i := by
+    have hi := hb i
+    rw [List.getElem?_eq_getElem hr] at hi
+    exact Option.some.inj hi
+  change (((G.toPushdown.control.snapshot τ w (n+i.val)).map
+    (fun c => ((G.bet c.state c.top).weight (w.get ⟨n+i.val,hr⟩) : ℝ))).getD 0) = _
+  rw [S,B]
+  change ((G.bet c.state c.top).weight (v i) : ℝ) = _
+  exact_mod_cast mirrorEncodedConfig_wager k hk phase ε he hle τ (alignedMacroState v i) s (v i)
+
+
+theorem mirrorMacroGambler_trace_aligned_macros (w : Word) (l : List (MirrorMacroBlock k))
+    (n : ℕ) (s : List (MirrorMacroBlock k))
+    (hb : ∀ (j : Fin l.length) (i : Fin k), w[n+j.val*k+i.val]? = some (l.get j i))
+    (hc : (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w n =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0) s,n)) :
+    (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w (n+l.length*k) =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0)
+        (l.foldl (fun st v => (mirrorMacroStep macroWordReverse v st).1) s),n+l.length*k) := by
+  induction l generalizing n s with
+  | nil => simpa using hc
+  | cons v l ih =>
+    have head : ∀ i : Fin k, w[n+i.val]? = some (v i) := by
+      intro i
+      simpa using hb ⟨0,by simp⟩ i
+    have tail : ∀ (j : Fin l.length) (i : Fin k),
+        w[n+k+j.val*k+i.val]? = some (l.get j i) := by
+      intro j i
+      simpa [Nat.succ_mul,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm] using
+        hb ⟨j.val+1,by simp [j.isLt]⟩ i
+    have hc' := (mirrorMacroGambler_trace_aligned_block k hk phase ε he hle τ w n v s head hc).2
+    have hz : n+(v::l).length*k=n+k+l.length*k := by
+      simp only [List.length_cons,Nat.succ_mul]
+      omega
+    rw [hz]
+    exact ih (n+k) (mirrorMacroStep macroWordReverse v s).1 tail hc'
+
+theorem mirrorMacroGambler_trace_reflected_stage (w : Word) (l : List (MirrorMacroBlock k))
+    (n : ℕ) (s : List (MirrorMacroBlock k))
+    (hs : reducedMirrorStack macroWordReverse s)
+    (hb : ∀ (j : Fin (l++reflectedMacros macroWordReverse l).length) (i : Fin k),
+      w[n+j.val*k+i.val]? = some ((l++reflectedMacros macroWordReverse l).get j i))
+    (hc : (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w n =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0) s,n)) :
+    (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w
+        (n+(l++reflectedMacros macroWordReverse l).length*k) =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0) s,
+        n+(l++reflectedMacros macroWordReverse l).length*k) := by
+  have dropCounter (a : List (MirrorMacroBlock k)) (st : List (MirrorMacroBlock k)) (p : ℕ) :
+      (a.foldl (mirrorMacroRead macroWordReverse) (st,p)).1 =
+        a.foldl (fun st v => (mirrorMacroStep macroWordReverse v st).1) st := by
+    induction a generalizing st p with
+    | nil => rfl
+    | cons v a ih =>
+      simp only [List.foldl_cons]
+      simpa [mirrorMacroRead] using ih (mirrorMacroStep macroWordReverse v st).1
+        (mirrorMacroRead macroWordReverse (st,p) v).2
+  have H := congrArg Prod.fst (fixedLengthMacroFold_reflection k l s 0 hs)
+  rw [dropCounter] at H
+  change (l++reflectedMacros macroWordReverse l).foldl
+    (fun st v => (mirrorMacroStep macroWordReverse v st).1) s = s at H
+  have T := mirrorMacroGambler_trace_aligned_macros k hk phase ε he hle τ w
+    (l++reflectedMacros macroWordReverse l) n s hb hc
+  rw [H] at T
+  exact T
+
+/-- An aligned macro can be entered partway through, including at the padded
+initial phase. The traversal still performs the exact abstract stack action. -/
+theorem mirrorMacroGambler_trace_macro_suffix (w : Word) (n : ℕ)
+    (v : MirrorMacroBlock k) (p : Fin k) (s : List (MirrorMacroBlock k))
+    (hb : ∀ (t : ℕ) (ht : p.val+t<k), w[n+t]? = some (v ⟨p.val+t,ht⟩))
+    (hc : (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w n =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (alignedMacroState v p) s,n)) :
+    (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w (n+(k-p.val)) =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0)
+        (mirrorMacroStep macroWordReverse v s).1,n+(k-p.val)) := by
+  have inside : ∀ t : ℕ, ∀ ht : p.val+t<k,
+      (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w (n+t) =
+        some (mirrorEncodedConfig k hk phase ε he hle τ
+          (alignedMacroState v ⟨p.val+t,ht⟩) s,n+t) := by
+    intro t
+    induction t with
+    | zero =>
+      intro ht
+      have hp : (⟨p.val+0,ht⟩ : Fin k) = p := Fin.ext rfl
+      rw [hp]
+      exact hc
+    | succ t ih =>
+      intro ht
+      have hj : p.val+t<k := by omega
+      have T := mirrorMacroGambler_trace_aligned_succ k hk phase ε he hle τ w (n+t)
+        v ⟨p.val+t,hj⟩ s (hb t hj) (ih hj)
+      have hstep : p.val+t+1<k := by omega
+      rw [dif_pos hstep] at T
+      exact T
+  let t := k-p.val-1
+  have hp := p.isLt
+  have ht : p.val+t<k := by omega
+  have hf : ¬ p.val+t+1<k := by omega
+  have heq : n+t+1=n+(k-p.val) := by omega
+  have T := mirrorMacroGambler_trace_aligned_succ k hk phase ε he hle τ w (n+t)
+    v ⟨p.val+t,ht⟩ s (hb t ht) (inside t ht)
+  rw [dif_neg hf,heq] at T
+  exact T
+
+private theorem mirrorFoldStack_reduced (l s : List (MirrorMacroBlock k))
+    (hs : reducedMirrorStack macroWordReverse s) :
+    reducedMirrorStack macroWordReverse
+      (l.foldl (fun st v => (mirrorMacroStep macroWordReverse v st).1) s) := by
+  induction l generalizing s with
+  | nil => exact hs
+  | cons v l ih => exact ih _ (mirrorMacroStep_reduced macroWordReverse v s hs)
+
+/-- Any full-length raw segment can be decoded into consecutive macros, and its
+real trace takes an aligned reduced state to another aligned reduced state. -/
+theorem mirrorMacroGambler_trace_raw_macros (w : Word) (n q : ℕ)
+    (s : List (MirrorMacroBlock k)) (hn : n+q*k≤w.length)
+    (hs : reducedMirrorStack macroWordReverse s)
+    (hc : (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w n =
+      some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0) s,n)) :
+    ∃ s', reducedMirrorStack macroWordReverse s' ∧
+      (bridgeG k hk phase ε he hle τ).toPushdown.control.trace w (n+q*k) =
+        some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0) s',n+q*k) := by
+  let l : List (MirrorMacroBlock k) :=
+    List.ofFn (fun j : Fin q => fun i : Fin k => w[n+j.val*k+i.val]?.getD 0)
+  have hl : l.length=q := by simp [l]
+  have hb (j : Fin l.length) (i : Fin k) :
+      w[n+j.val*k+i.val]? = some (l.get j i) := by
+    have hj : j.val+1≤q := by have := j.isLt; omega
+    have hh := Nat.mul_le_mul_right k hj
+    rw [Nat.succ_mul] at hh
+    have hi := i.isLt
+    have hlt : n+j.val*k+i.val<w.length := by omega
+    have heq : l.get j i = w[n+j.val*k+i.val]?.getD 0 := by simp [l]
+    rw [heq, List.getElem?_eq_getElem hlt]
+    rfl
+  have T := mirrorMacroGambler_trace_aligned_macros k hk phase ε he hle τ w l n s hb hc
+  refine ⟨_,mirrorFoldStack_reduced k l s hs,?_⟩
+  simpa only [hl] using T
+
+
+end
+
+/-- Choose one finite initial phase for an entire horizon, independently of the
+word and of its continuation. At that horizon the real trace is aligned and
+the stack is a genuine reduced macro stack. -/
+theorem mirrorMacroGambler_aligned_start (k : ℕ) (hk : 0<k)
+    (ε : ℚ) (he : 0<ε) (hle : ε≤1/2) (τ : Timing) (H : ℕ) :
+    ∃ phase : Fin k, ∀ w : Word, H≤w.length →
+      ∃ s : List (MirrorMacroBlock k), reducedMirrorStack macroWordReverse s ∧
+        (mirrorMacroGambler k hk phase ε he hle τ).toPushdown.control.trace w H =
+          some (mirrorEncodedConfig k hk phase ε he hle τ (⟨0,hk⟩,fun _ => 0) s,H) := by
+  let r := H%k
+  let q := H/k
+  have hr : r<k := Nat.mod_lt H hk
+  have hH : r+q*k=H := by
+    simpa only [r,q,Nat.mul_comm] using Nat.mod_add_div H k
+  by_cases hz : r=0
+  · let phase : Fin k := ⟨0,hk⟩
+    refine ⟨phase,?_⟩
+    intro w hw
+    have hlen : 0+q*k≤w.length := by omega
+    have T := mirrorMacroGambler_trace_raw_macros k hk phase ε he hle τ
+      w 0 q [] hlen (by trivial) rfl
+    have hq : 0+q*k=H := by omega
+    simpa only [hq] using T
+  · let p : Fin k := ⟨k-r,by omega⟩
+    refine ⟨p,?_⟩
+    intro w hw
+    let v : MirrorMacroBlock k :=
+      fun i => if i.val<p.val then 0 else w[i.val-p.val]?.getD 0
+    have hp : k-p.val=r := by change k-(k-r)=r; omega
+    have hzero : alignedMacroState v p=(p,fun _ => 0) := by
+      apply Prod.ext
+      · rfl
+      · funext j
+        by_cases hj : j.val<p.val
+        · simp only [alignedMacroState,v,if_pos hj]
+        · simp only [alignedMacroState,if_neg hj]
+    have hb (t : ℕ) (ht : p.val+t<k) : w[0+t]? = some (v ⟨p.val+t,ht⟩) := by
+      have hu : ¬ p.val+t < p.val := by omega
+      have hv : p.val+t-p.val=t := by omega
+      have ht' : t<w.length := by omega
+      simp only [Nat.zero_add,v,if_neg hu,hv,List.getElem?_eq_getElem ht',Option.getD_some]
+    have hc : (mirrorMacroGambler k hk p ε he hle τ).toPushdown.control.trace w 0 =
+        some (mirrorEncodedConfig k hk p ε he hle τ (alignedMacroState v p) [],0) := by
+      rw [hzero]
+      rfl
+    have T := mirrorMacroGambler_trace_macro_suffix k hk p ε he hle τ w 0 v p [] hb hc
+    have T' := mirrorMacroGambler_trace_raw_macros k hk p ε he hle τ w r q
+      (mirrorMacroStep macroWordReverse v []).1 (by omega)
+      (mirrorMacroStep_reduced macroWordReverse v [] (by trivial))
+      (by simpa only [Nat.zero_add,hp] using T)
+    simpa only [hH] using T'
+
+
 end
 end Agafonov.Algthermo.Storage
 
@@ -354,3 +771,21 @@ end Agafonov.Algthermo.Storage
 #print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_mass_pos
 #print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_mass_mem
 #print axioms Agafonov.Algthermo.Storage.fixedLengthMacroFold_reflection
+
+#print axioms Agafonov.Algthermo.Storage.alignedMacroState_update_next
+#print axioms Agafonov.Algthermo.Storage.alignedMacroState_update_last
+#print axioms Agafonov.Algthermo.Storage.alignedMacroTransition_next
+#print axioms Agafonov.Algthermo.Storage.alignedMacroTransition_last
+#print axioms Agafonov.Algthermo.Storage.alignedMacroPrediction
+#print axioms Agafonov.Algthermo.Storage.mirrorEncodedConfig_wager
+#print axioms Agafonov.Algthermo.Storage.mirrorEncodedConfig_advance
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_snapshot_of_trace
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_aligned_succ
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_aligned_block
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_aligned_mass_factor
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_aligned_macros
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_reflected_stage
+
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_macro_suffix
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_raw_macros
+#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_aligned_start
