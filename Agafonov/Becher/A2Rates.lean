@@ -259,8 +259,3 @@ theorem incompressible_iff_infimum_eq_of_le {a b : ℕ} (ha : 2 ≤ a) (hb : 2 �
     fun he => by rw [he]; exact lt_irrefl _⟩
 
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.boundedEmissionStatement_holds
-#print axioms Agafonov.Becher.A2.multiplesRateStatement_holds
-#print axioms Agafonov.Becher.A2.compressible_iff_infimum_lt
-#print axioms Agafonov.Becher.A2.incompressible_iff_infimum_eq_of_le

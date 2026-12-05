@@ -298,9 +298,3 @@ theorem affineCycleTable_realization {b t q k m L : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.affineCycleRegister_update
-#print axioms Agafonov.Algthermo.affineCycleRun_factor_trace
-#print axioms Agafonov.Algthermo.affineCycleTableFactor_nonneg
-#print axioms Agafonov.Algthermo.affineCycleTableFactor_sum
-#print axioms Agafonov.Algthermo.affineCycleTable_realization

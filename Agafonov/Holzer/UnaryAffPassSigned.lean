@@ -10,7 +10,6 @@ carry kept in a register with offset `K`.  Registers `L 0 .. L 6` are
 `cnt, d1, d2, e1, e2, c, t`.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer
 

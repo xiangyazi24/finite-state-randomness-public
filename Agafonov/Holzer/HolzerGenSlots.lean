@@ -91,7 +91,3 @@ theorem holzerGenSlotEdge_unique {α : Type} {k q : ℕ} (M : HolzerNonuniformMa
     omega
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerGenSlotReach_iff_run
-#print axioms Agafonov.Holzer.holzerGenSlotAccepts_iff
-#print axioms Agafonov.Holzer.holzerGenSlotEdge_unique

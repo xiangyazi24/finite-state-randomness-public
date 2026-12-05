@@ -86,6 +86,5 @@ theorem encodeTable {B : ℕ} (hB : 2 ≤ B) : EncodeSpec n B := by
   exact ⟨_, rfl, RMExec.seq hx (RMExec.seq hy (finishTable_run y (rm_exec_inv hy (rm_exec_inv hx hs))
     hyp.clean hq hg he.1 hyp.wd hyp.slots hyp.states hyp.unit hrows))⟩
 
-#print axioms encodeTable
 
 end Agafonov.Holzer.Alg

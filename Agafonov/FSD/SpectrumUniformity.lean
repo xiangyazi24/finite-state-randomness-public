@@ -261,5 +261,3 @@ theorem spectrumCircuit_holds : spectrumCircuitStatement := by
     (shortQuery_register r) (wireQuery_register r) literalQuery_register
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.spectrumCircuit_holds

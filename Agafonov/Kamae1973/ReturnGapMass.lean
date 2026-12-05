@@ -481,17 +481,3 @@ theorem returnGapProbability_total (μ : BlockFamily Bool)
   exact div_self (ne_of_gt hρ)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnGapRightTail_step
-#print axioms Agafonov.Kamae1973.returnGapLeftTail_step
-#print axioms Agafonov.Kamae1973.returnGap_forward_finite
-#print axioms Agafonov.Kamae1973.returnGap_backward_finite
-#print axioms Agafonov.Kamae1973.returnGap_forward_summable
-#print axioms Agafonov.Kamae1973.returnGap_backward_summable
-#print axioms Agafonov.Kamae1973.returnGap_forward_tsum
-#print axioms Agafonov.Kamae1973.returnGap_backward_tsum
-#print axioms Agafonov.Kamae1973.returnGapMass_summable
-#print axioms Agafonov.Kamae1973.returnGapMass_total
-#print axioms Agafonov.Kamae1973.returnGapProbability_nonneg
-#print axioms Agafonov.Kamae1973.returnGapProbability_summable
-#print axioms Agafonov.Kamae1973.returnGapProbability_total

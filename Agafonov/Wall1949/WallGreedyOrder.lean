@@ -96,6 +96,3 @@ theorem wallGreedy_predecessor_value (n j : ℕ) (hj : 0 < j) :
       omega
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallGreedy_predecessor_value
-

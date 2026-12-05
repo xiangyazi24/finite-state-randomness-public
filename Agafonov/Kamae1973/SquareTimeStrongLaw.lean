@@ -226,7 +226,5 @@ theorem ae_tendsto_div_sq_of_secondMoment_le
     (tendsto_add_atTop_iff_nat
       (f := fun k : ℕ => S (k * k) ω / ((k * k : ℕ) : ℝ)) 1).1 hshift
 
-#print axioms ae_tendsto_div_sq_of_secondMoment_le
 
 end Agafonov.Kamae1973
-

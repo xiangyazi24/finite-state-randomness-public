@@ -383,25 +383,3 @@ def longTiming {h q : ℕ} (F : Fin q → Action q h) (s : Fin q)
     · exact (orbit_period_succ F s u p z r.val hop r.isLt).1.symm
 
 end Agafonov.MultiheadLanguage.TwelveCertificate
-
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.constant_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.length_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.horizon_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.plus_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.minus_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.scale_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.divide_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.constant_nat_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.plus_nat_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.scale_nat_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.marker_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.value_of_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.integral_of_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.exact_of_integral
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.leGuard_iff
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.eqGuard_iff
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.guardList_iff
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.statusGuard_iff
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.statusVector_iff
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.orbit_period_succ
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.velocity_pos_of_move

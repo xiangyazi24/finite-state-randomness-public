@@ -707,5 +707,3 @@ theorem yrLangMismatch_upper_holds (hI : c1IntersectionRegularStatement)
   exact hmem
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.yrLangMismatch_upper_holds

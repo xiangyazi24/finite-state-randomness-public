@@ -686,12 +686,3 @@ theorem wallConcatStream_consecutive_classII
     wallGrowth_consecutive_growth c hc
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallConcatCycleError_ratio_tendsto
-#print axioms Agafonov.Wall1949.wallConcat_completed_small
-#print axioms Agafonov.Wall1949.wallConcat_seam_small
-#print axioms Agafonov.Wall1949.wallConcatBudget_eventually_small
-#print axioms Agafonov.Wall1949.wallConcatStream_isNormal
-#print axioms Agafonov.Wall1949.wallConcatStream_classII
-#print axioms Agafonov.Wall1949.wallConcatStream_consecutive_isNormal
-#print axioms Agafonov.Wall1949.wallConcatStream_consecutive_classII

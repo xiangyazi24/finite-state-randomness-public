@@ -76,9 +76,5 @@ theorem holzerAdviceCorollarySixteen_holds : HolzerAdviceCorollarySixteenStateme
     HolzerCorollarySixteenStatement_holds.2.1,
     holzerCorollarySixteen_iii_implies_i⟩
 
-#print axioms holzerPolySize_eq_spaceAdvice
-#print axioms holzerAdviceTheoremThirteen_holds
-#print axioms holzerAdviceCorollaryFifteen_holds
-#print axioms holzerAdviceCorollarySixteen_holds
 
 end Agafonov.Holzer

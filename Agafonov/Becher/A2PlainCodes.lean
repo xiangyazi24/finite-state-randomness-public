@@ -401,5 +401,3 @@ theorem plain_code_approximation {a b c q : ℕ}
 end
 
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.plain_code_approximation

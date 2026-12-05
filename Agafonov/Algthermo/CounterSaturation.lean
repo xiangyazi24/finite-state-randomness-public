@@ -146,11 +146,3 @@ theorem counterGambler_bet_agree {m : ℕ}
   rw [counterAgreement_signs D v w h]
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.counterAgreement_clip
-#print axioms Agafonov.Algthermo.Storage.counterAgreement_signs
-#print axioms Agafonov.Algthermo.Storage.counterAgreement_step
-#print axioms Agafonov.Algthermo.Storage.counterAgreement_updates
-#print axioms Agafonov.Algthermo.Storage.counterClip_signs_updates
-#print axioms Agafonov.Algthermo.Storage.counterMachine_table_agree
-#print axioms Agafonov.Algthermo.Storage.counterGambler_bet_agree

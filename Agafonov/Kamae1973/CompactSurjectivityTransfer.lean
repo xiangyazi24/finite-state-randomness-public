@@ -42,5 +42,3 @@ theorem compactConditionFour_implies_conditionThree
     exact ⟨compactRandomFill τ η z, hz, (compactRandomFill_selected τ hτ η z).symm⟩
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.compactConditionFour_implies_conditionThree

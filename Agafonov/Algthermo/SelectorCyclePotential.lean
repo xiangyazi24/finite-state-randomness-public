@@ -253,8 +253,3 @@ theorem allRanks_to_allHeads {q : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectorCycleBalance_iff_potential
-#print axioms Agafonov.Algthermo.selectorCycle_word_discrepancy
-#print axioms Agafonov.Algthermo.selectorCycleBalance_word_discrepancy
-#print axioms Agafonov.Algthermo.allRanks_to_allHeads

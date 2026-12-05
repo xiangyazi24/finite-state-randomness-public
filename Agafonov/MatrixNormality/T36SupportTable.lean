@@ -231,12 +231,3 @@ theorem t36ReachesWithinBool_correct {q m : ℕ}
     exact hrun
 
 end Agafonov
-
-#print axioms Agafonov.t36PositiveTable_correct
-#print axioms Agafonov.supportSelector_decode_eq_table
-#print axioms Agafonov.t36WordsOfLength_mem_iff
-#print axioms Agafonov.t36WordsUpTo_mem_iff
-#print axioms Agafonov.t36WordsUpTo_length_le
-#print axioms Agafonov.t36WordsUpTo_complete
-#print axioms Agafonov.t36ReachesBetweenBool_correct
-#print axioms Agafonov.t36ReachesWithinBool_correct

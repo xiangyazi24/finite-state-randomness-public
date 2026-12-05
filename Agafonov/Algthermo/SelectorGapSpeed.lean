@@ -231,10 +231,3 @@ theorem selectorMotion_positiveCone {q : ℕ}
     (mul_le_mul_of_nonneg_right hεb (Nat.cast_nonneg _)).trans hn'⟩
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trailerHoldRecorder_run
-#print axioms Agafonov.Algthermo.trailerGap_hold_step
-#print axioms Agafonov.Algthermo.trailerGap_eq_holdCount
-#print axioms Agafonov.Algthermo.trailerHold_frequent_of_unboundedGap
-#print axioms Agafonov.Algthermo.trailerGap_positiveSpeed
-#print axioms Agafonov.Algthermo.selectorMotion_positiveCone

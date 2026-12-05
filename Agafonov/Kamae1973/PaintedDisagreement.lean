@@ -278,5 +278,3 @@ theorem painted_disagreement_le
         linarith [hvol, hbadReal]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.painted_disagreement_le

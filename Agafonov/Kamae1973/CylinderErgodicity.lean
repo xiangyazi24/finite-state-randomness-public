@@ -57,6 +57,3 @@ def IsErgodicBlockFamily {C : Type*} [Fintype C]
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.cylinderPairMass
-#print axioms Agafonov.Kamae1973.IsErgodicBlockFamily

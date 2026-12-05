@@ -144,5 +144,3 @@ theorem affineFloor_mem_range_iff_ceil
     exact (affineFloorSelector_mem_range_iff_interval b c hb hc p).2 hinterval
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.affineFloor_mem_range_iff_ceil

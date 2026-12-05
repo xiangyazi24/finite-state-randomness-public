@@ -364,9 +364,3 @@ theorem caseTwo_claimFive_liveTransfer {q m : ℕ}
   nlinarith
 
 end Agafonov
-
-#print axioms Agafonov.caseTwo_riskZero_letter
-#print axioms Agafonov.caseTwo_riskZero_immortal
-#print axioms Agafonov.caseTwo_choosePseudoMixer
-#print axioms Agafonov.caseTwo_live_le_of_stable_domination
-#print axioms Agafonov.caseTwo_claimFive_liveTransfer

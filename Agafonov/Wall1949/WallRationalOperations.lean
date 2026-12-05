@@ -107,8 +107,3 @@ theorem wallClassIII_rat_affine (r : ℕ) (hr : 2 ≤ r)
     (wallClassIII_rat_mul r hr x hx p hp) q
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallClassIII_add_int
-#print axioms Agafonov.Wall1949.wallClassIII_rat_mul
-#print axioms Agafonov.Wall1949.wallClassIII_add_rat
-#print axioms Agafonov.Wall1949.wallClassIII_rat_affine

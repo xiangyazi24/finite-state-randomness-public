@@ -780,18 +780,3 @@ theorem balancedCoding_of_uniform_records (hrecord : UniformSliceRecordBoundStat
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.coding_score_limit
-#print axioms Agafonov.Becher.A3.coding_class_limit
-#print axioms Agafonov.Becher.A3.coding_run_eq
-#print axioms Agafonov.Becher.A3.coding_stationary_ratio
-#print axioms Agafonov.Becher.A3.coding_class_enabled
-#print axioms Agafonov.Becher.A3.balancedCoding_of_stationary
-#print axioms Agafonov.Becher.A3.coding_uniform_stationary_mean
-#print axioms Agafonov.Becher.A3.stationaryCost_of_uniform_records
-#print axioms Agafonov.Becher.A3.balancedCoding_of_uniform_records
-
-#print axioms Agafonov.Becher.A3.codingPrimaryScore_inl
-#print axioms Agafonov.Becher.A3.codingPrimaryScore_inr
-#print axioms Agafonov.Becher.A3.coding_fibre_average
-#print axioms Agafonov.Becher.A3.coding_stationary_average

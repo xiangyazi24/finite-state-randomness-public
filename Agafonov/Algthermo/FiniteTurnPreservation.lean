@@ -383,15 +383,3 @@ theorem finiteTurn : finiteTurnStatement := by
 end
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.successful_mass_eq_topWagers
-#print axioms Agafonov.Algthermo.Storage.wagerControlGambler_wager
-#print axioms Agafonov.Algthermo.Storage.wagerControlGambler_rational
-#print axioms Agafonov.Algthermo.Storage.finiteMass_tape_succ
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_exists_finiteMass
-#print axioms Agafonov.Algthermo.Storage.fsDim_le_of_finiteMass_success
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_fsDim_le
-#print axioms Agafonov.Algthermo.Storage.storage_dimension_le_fsDim
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_class_dimension
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_bestConstant
-#print axioms Agafonov.Algthermo.Storage.finiteTurn

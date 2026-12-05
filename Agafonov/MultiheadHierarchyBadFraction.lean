@@ -205,5 +205,3 @@ theorem badPrefix_fraction_le {h : ℕ} {T Q : Type*}
           (C.length : ℝ))) hcond
 
 end Agafonov
-
-#print axioms Agafonov.badPrefix_fraction_le

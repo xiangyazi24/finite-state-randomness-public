@@ -75,5 +75,3 @@ theorem languageSelection : LanguageSelectionStatement := by
   exact (finiteStateDimension_uniform_eq_one_iff_normal hb y).mp hyOne
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.languageSelection

@@ -293,6 +293,3 @@ theorem selectedRootZero_correct {q m : ℕ} {I : T36InputCode q m}
     exact decide_eq_true_eq.mpr hrat
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.evR_rem_at_packetRoot
-#print axioms Agafonov.T36Exact.selectedRootZero_correct

@@ -216,7 +216,3 @@ theorem HolzerCorollaryTwentySevenStatement_holds
         (hNCL.trans (holzerAdvicePoly_mono holzerLogspaceL_subset_NL)) (habs _ hLN)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerCorollaryNineStatement_holds
-#print axioms Agafonov.Holzer.HolzerCorollaryTwentyFiveStatement_holds
-#print axioms Agafonov.Holzer.HolzerCorollaryTwentySevenStatement_holds

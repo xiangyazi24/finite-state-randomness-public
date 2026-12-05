@@ -396,5 +396,3 @@ theorem stateBalance : StateBalanceStatement := by
     exact (not_lt_of_ge hlow) (hN n ((le_max_left N 1).trans hn))
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.stateBalance

@@ -258,7 +258,3 @@ theorem trailerWindowArrival_positiveDensity {b q : ℕ}
   exact beq_iff_eq.mp hn.2.2
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trailerCandidateCount_lower
-#print axioms Agafonov.Algthermo.trailerWordArrival_positiveDensity
-#print axioms Agafonov.Algthermo.trailerWindowArrival_positiveDensity

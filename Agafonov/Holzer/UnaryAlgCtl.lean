@@ -9,7 +9,6 @@ closed under changing the flag register `d`: the flag register is zero before an
 zero before the branches run.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer
 

@@ -334,13 +334,3 @@ theorem selectionGambler_time {m : ℕ} {Q : Type} [Fintype Q]
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.selectionProject_lift
-#print axioms Agafonov.Algthermo.Storage.selectionLift_project
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_silent
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_advance
-#print axioms Agafonov.Algthermo.Storage.selectionLiftStep_project
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_trace
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_bounded
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_atSnapshot
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_time

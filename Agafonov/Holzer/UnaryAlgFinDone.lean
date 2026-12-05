@@ -21,8 +21,6 @@ theorem mainLoop_at_diagRadix (n : ℕ) (hn : 0 < n) : MainLoopSpec n (diagRadix
 theorem unaryHierarchySupplier : HolzerUnaryHierarchySupplier :=
   unaryHierarchySupplier_of_mainLoop mainLoop_at_diagRadix
 
-#print axioms mainLoop_at_diagRadix
-#print axioms unaryHierarchySupplier
 
 end Agafonov.Holzer.Alg
 
@@ -39,6 +37,5 @@ theorem holzerCorollaryEighteen (α : Type) [Fintype α] [Nonempty α] (k : ℕ)
       (HolzerUniformDiClass α (k + 1) true false .full) :=
   HolzerCorollaryEighteenStatement_holds Alg.unaryHierarchySupplier α inferInstance inferInstance k hk
 
-#print axioms holzerCorollaryEighteen
 
 end Agafonov.Holzer

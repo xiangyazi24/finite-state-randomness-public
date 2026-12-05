@@ -179,10 +179,5 @@ theorem rescaleGale_holds : rescaleGaleStatement := by
       Real.one_le_rpow (by norm_num) (mul_nonneg (sub_nonneg.mpr hst) (by positivity))
     exact le_mul_of_one_le_left (hd.2.1 _) hpow
 
-#print axioms gale_level_sum
-#print axioms prefixKraft_holds
-#print axioms expensiveExtensions_holds
-#print axioms extensionBound_holds
-#print axioms rescaleGale_holds
 
 end Agafonov.FSD

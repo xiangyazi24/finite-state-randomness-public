@@ -111,10 +111,3 @@ theorem counterGambler_clip_bet {m : ℕ}
     (counterAgreement_clip D v) q
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.finiteCounterClip_value
-#print axioms Agafonov.Algthermo.Storage.finiteCounterConfigurations_card
-#print axioms Agafonov.Algthermo.Storage.counterMachine_silent_agree
-#print axioms Agafonov.Algthermo.Storage.counterMachine_advance_agree
-#print axioms Agafonov.Algthermo.Storage.counterMachine_clip_advance
-#print axioms Agafonov.Algthermo.Storage.counterGambler_clip_bet

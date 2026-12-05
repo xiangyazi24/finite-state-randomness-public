@@ -261,6 +261,3 @@ theorem exists_compressedMachine (G : Gambler) (a b : ℕ) (ha : 0 < a) :
     Equiv.refl _, rfl, fun _ => rfl, compressedMachine_block G a b ha⟩
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.exists_paddedMachine
-#print axioms Agafonov.FSD.exists_compressedMachine

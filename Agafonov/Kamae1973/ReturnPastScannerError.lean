@@ -686,8 +686,3 @@ theorem returnFiniteHistory_some_error_le (μ : BlockFamily Bool)
   · linarith [hunfound_nonneg, hunfound_le, homitted.1, homitted.2]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnPastLatestAge_eq_none_iff
-#print axioms Agafonov.Kamae1973.returnFiniteHistory_none_mass
-#print axioms Agafonov.Kamae1973.returnGapRightTail_snoc_mass
-#print axioms Agafonov.Kamae1973.returnFiniteHistory_some_error_le

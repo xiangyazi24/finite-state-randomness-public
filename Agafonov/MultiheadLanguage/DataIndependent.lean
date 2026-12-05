@@ -136,8 +136,5 @@ theorem oneWayPrefixIndependent_monotone {α : Type} {k q : ℕ} {sense : Bool}
         exact hb
       · simp only [f, if_neg ht, if_neg hs, le_rfl]
 
-#print axioms oneWayReachAt_padded
-#print axioms dataIndependent_prefix
-#print axioms oneWayPrefixIndependent_monotone
 
 end Agafonov.MultiheadLanguage

@@ -474,7 +474,3 @@ theorem ImbalanceCodingStatement_holds : ImbalanceCodingStatement :=
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.row_clock_run_holds
-#print axioms Agafonov.Becher.A3.RowGainCompilerStatement_holds
-#print axioms Agafonov.Becher.A3.ImbalanceCodingStatement_holds

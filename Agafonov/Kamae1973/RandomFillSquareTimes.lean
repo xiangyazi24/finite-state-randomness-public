@@ -329,8 +329,3 @@ theorem ae_centeredFillAverage_square_tendsto
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.measurableSet_squareDeviationEvent
-#print axioms Agafonov.Kamae1973.measure_squareDeviationEvent_le
-#print axioms Agafonov.Kamae1973.tsum_squareDeviationEvent_lt_top
-#print axioms Agafonov.Kamae1973.ae_centeredFillAverage_square_tendsto

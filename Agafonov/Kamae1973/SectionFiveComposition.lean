@@ -61,5 +61,3 @@ theorem conditionFour_comp_iff
     exact (hcompTheory.2.1).mp hcompTwo
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.conditionFour_comp_iff

@@ -356,10 +356,3 @@ theorem finiteLawEntropy_empirical_pointwiseAnd_le
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.empiricalPairLaw_nonneg
-#print axioms Agafonov.Kamae1973.empiricalPairLaw_sum_eq_one
-#print axioms Agafonov.Kamae1973.finiteFstMarginal_empiricalPairLaw
-#print axioms Agafonov.Kamae1973.finiteSndMarginal_empiricalPairLaw
-#print axioms Agafonov.Kamae1973.finitePushforward_empiricalPairLaw_andWord
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_empirical_pointwiseAnd_le

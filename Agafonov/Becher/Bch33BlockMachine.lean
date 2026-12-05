@@ -484,9 +484,3 @@ theorem blockTransducer_compressor {b : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 �
   exact H
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.blockTransducer_config
-#print axioms Agafonov.Becher.blockTransducer_accepts
-#print axioms Agafonov.Becher.blockTransducer_ratio
-#print axioms Agafonov.Becher.blockTransducer_oneToOne
-#print axioms Agafonov.Becher.blockTransducer_compressor

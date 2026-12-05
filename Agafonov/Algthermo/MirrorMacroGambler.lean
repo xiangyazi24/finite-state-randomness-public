@@ -758,34 +758,3 @@ theorem mirrorMacroGambler_aligned_start (k : ℕ) (hk : 0<k)
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.macroWordReverse_involutive
-#print axioms Agafonov.Algthermo.Storage.mirrorWagerWeight_pos
-#print axioms Agafonov.Algthermo.Storage.mirrorWagerWeight_sum
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_noSilent
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_read
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_snapshot
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_defined
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_inClass
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_mass_pos
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_mass_mem
-#print axioms Agafonov.Algthermo.Storage.fixedLengthMacroFold_reflection
-
-#print axioms Agafonov.Algthermo.Storage.alignedMacroState_update_next
-#print axioms Agafonov.Algthermo.Storage.alignedMacroState_update_last
-#print axioms Agafonov.Algthermo.Storage.alignedMacroTransition_next
-#print axioms Agafonov.Algthermo.Storage.alignedMacroTransition_last
-#print axioms Agafonov.Algthermo.Storage.alignedMacroPrediction
-#print axioms Agafonov.Algthermo.Storage.mirrorEncodedConfig_wager
-#print axioms Agafonov.Algthermo.Storage.mirrorEncodedConfig_advance
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_snapshot_of_trace
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_aligned_succ
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_aligned_block
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_aligned_mass_factor
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_aligned_macros
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_reflected_stage
-
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_macro_suffix
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_trace_raw_macros
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroGambler_aligned_start

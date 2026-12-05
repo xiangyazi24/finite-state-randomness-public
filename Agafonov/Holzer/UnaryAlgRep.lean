@@ -13,7 +13,6 @@ permutation and the slots hold the positions. `Free` names the registers a block
 without disturbing `Rep`.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

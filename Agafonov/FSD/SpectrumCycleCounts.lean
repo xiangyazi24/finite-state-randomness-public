@@ -229,7 +229,3 @@ theorem spectrum_cycle_error {k : ℕ} (r : ℚ) (hr : 0 ≤ r) (h₁ : r ≤ 1)
     (by nlinarith only [herr, hmass])
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.spectrumHit_nonneg
-#print axioms Agafonov.FSD.spectrumHit_le_one
-#print axioms Agafonov.FSD.spectrum_cycle_error

@@ -107,6 +107,3 @@ theorem HolzerGenPackingStatement_of_forward
     holzerGenPacking_backward α k l hk hl det L⟩
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerGenPacking_backward
-#print axioms Agafonov.Holzer.HolzerGenPackingStatement_of_forward

@@ -92,6 +92,3 @@ theorem adim_lt_one_of_adaptiveExponentialGain {b h q : ℕ}
   exact (adim_le_of_mem hm).trans_lt hs1
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.adaptiveExponentialGain_success_parameter
-#print axioms Agafonov.Algthermo.adim_lt_one_of_adaptiveExponentialGain

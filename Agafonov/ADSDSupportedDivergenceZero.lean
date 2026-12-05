@@ -247,5 +247,3 @@ theorem ADSD_isWeightedNormal_iff_upperDivergence_eq_zero_of_supported
 
 end
 end Agafonov
-
-#print axioms Agafonov.ADSD_isWeightedNormal_iff_upperDivergence_eq_zero_of_supported

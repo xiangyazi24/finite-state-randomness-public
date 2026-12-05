@@ -63,6 +63,5 @@ theorem mainLoop_of_encoder_round {n B : ℕ} (hB : 2 ≤ B)
       startScalar_zero W e 31 (by omega) (by omega) (by omega) (by omega) (by omega)
     simp [SourceLoopExit, hpad, hbit]
 
-#print axioms mainLoop_of_encoder_round
 
 end Agafonov.Holzer.Alg

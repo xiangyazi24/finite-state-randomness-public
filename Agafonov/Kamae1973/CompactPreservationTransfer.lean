@@ -69,6 +69,3 @@ theorem compactConditionFour_implies_conditionTwo
   simpa only [quantizeSequence_selection] using hselected
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.compactConditionTwo_implies_finiteConditionTwo
-#print axioms Agafonov.Kamae1973.compactConditionFour_implies_conditionTwo

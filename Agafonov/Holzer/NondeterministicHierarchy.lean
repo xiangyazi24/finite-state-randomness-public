@@ -110,7 +110,5 @@ theorem holzerNondeterministicHierarchy_of_padding
   obtain ⟨L, hL, hnot⟩ := hexists
   exact lift_nondeterministic_witness α hL hnot
 
-#print axioms holzerNondeterministicHierarchy_one
-#print axioms holzerNondeterministicHierarchy_of_padding
 
 end Agafonov.Holzer

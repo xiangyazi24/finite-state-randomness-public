@@ -93,7 +93,3 @@ theorem prefix_average_le_of_sliding_score (f : ℕ → ℝ) (L C : ℝ)
   exact hdiv
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.prefix_sum_le_shifted_of_bounded_loss
-#print axioms Agafonov.Algthermo.prefix_sum_le_sliding_of_bounded_loss
-#print axioms Agafonov.Algthermo.prefix_average_le_of_sliding_score

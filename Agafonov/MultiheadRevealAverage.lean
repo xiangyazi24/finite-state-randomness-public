@@ -390,20 +390,3 @@ theorem fraction_le_of_stream_conditional (piv : Fin M → Fin N)
   rw [hfiber] at hu
   simpa [conditionalFraction] using hu
 end Agafonov.MultiheadRevealAverage
-#print axioms Agafonov.MultiheadRevealAverage.revealed_card
-#print axioms Agafonov.MultiheadRevealAverage.revealedAssignments_card
-#print axioms Agafonov.MultiheadRevealAverage.combine_split
-#print axioms Agafonov.MultiheadRevealAverage.revealPart_combine
-#print axioms Agafonov.MultiheadRevealAverage.pivotPart_combine
-#print axioms Agafonov.MultiheadRevealAverage.card_eq_sum_fibers
-#print axioms Agafonov.MultiheadRevealAverage.card_eq_sum_fibers_real
-#print axioms Agafonov.MultiheadRevealAverage.fraction_eq_averageConditional
-#print axioms Agafonov.MultiheadRevealAverage.fraction_le_of_conditional_le
-#print axioms Agafonov.MultiheadRevealAverage.fraction_biUnion_le
-#print axioms Agafonov.MultiheadRevealAverage.fraction_biUnion_le_of_conditional_le
-#print axioms Agafonov.MultiheadRevealAverage.fiber_inter_revealEvent
-#print axioms Agafonov.MultiheadRevealAverage.conditionalFraction_inter_revealEvent
-#print axioms Agafonov.MultiheadRevealAverage.fraction_inter_revealEvent_le
-#print axioms Agafonov.MultiheadRevealAverage.pfx_spliceStream
-#print axioms Agafonov.MultiheadRevealAverage.pfx_spliceStream_revealExtension
-#print axioms Agafonov.MultiheadRevealAverage.fraction_le_of_stream_conditional

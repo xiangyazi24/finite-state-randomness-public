@@ -92,9 +92,3 @@ theorem phaseCutAgreement_refined_pullback (P : Finset (ℝ × ℝ))
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.phaseCutAgreement_mono
-#print axioms Agafonov.Algthermo.exactPhaseCuts_subset
-#print axioms Agafonov.Algthermo.exactPhaseCuts_pullback
-#print axioms Agafonov.Algthermo.phaseCutAgreement_pullback
-#print axioms Agafonov.Algthermo.phaseCutAgreement_refined_pullback

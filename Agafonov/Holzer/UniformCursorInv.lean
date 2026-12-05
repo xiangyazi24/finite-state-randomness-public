@@ -29,25 +29,88 @@ theorem lit_ok {M dep k a b c d e f : ℕ} (hk : k ≤ 10) (ha : a ≤ M) (hb : 
     (hab : (k = 8 ∨ k = 9) → b + c ≤ dep) : NumOK M dep ⟨k, a, b, c, d, e, f⟩ :=
   ⟨hk, ha, hb, hc, hd, he, hf, hab⟩
 
-set_option maxHeartbeats 1000000 in
 theorem childN_ok {M : ℕ} {E : CurEnv} (hE : EnvBnd M E) (x : CurN)
     (hx : NumOK M E.dep x) (bt : ℕ) : NumOK M E.dep (childN E x bt) := by
-  obtain ⟨k0, a0, b0, c0, d0, e0, f0, ab0⟩ := hx
-  have h11 := hE.M11
-  have hb := hE.b
-  have hd := hE.dep
-  have hg := hE.hgt
-  have hst := hE.st
-  have hacc := hE.acc x.ua
-  have hab9 : x.kd = 9 → x.ub + x.uc ≤ E.dep := fun h => ab0 (Or.inr h)
-  have hab8 : x.kd = 8 → x.ub + x.uc ≤ E.dep := fun h => ab0 (Or.inl h)
-  unfold childN
-  split_ifs <;> first
-    | exact absent_ok h11
-    | exact lit_ok (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-        (by omega) (by omega)
-    | exact icurN_ok hE _ _ _ _ _ (by omega) (by omega) (by omega) (by omega) (by omega)
-        (by omega)
+  have hz : 0 ≤ M := Nat.zero_le _
+  have short (k a b c : ℕ) (hk : k ≤ 7) (ha : a ≤ M) (hb : b ≤ M) (hc : c ≤ M) :
+      NumOK M E.dep ⟨k, a, b, c, 0, 0, 0⟩ := by
+    refine lit_ok (hk.trans (by decide)) ha hb hc hz hz hz ?_
+    rintro (h | h)
+    · exact (ne_of_lt (lt_of_le_of_lt hk (by decide : (7 : ℕ) < 8)) h).elim
+    · exact (ne_of_lt (lt_of_le_of_lt hk (by decide : (7 : ℕ) < 9)) h).elim
+  have okIf (p : Prop) [Decidable p] {a b : CurN}
+      (ha : p → NumOK M E.dep a) (hb : ¬ p → NumOK M E.dep b) :
+      NumOK M E.dep (if p then a else b) := by
+    by_cases hp : p
+    · rw [if_pos hp]
+      exact ha hp
+    · rw [if_neg hp]
+      exact hb hp
+  have hAbsent : NumOK M E.dep absentN := absent_ok hE.M11
+  have inc_le (u : ℕ) (hu : ¬ E.b ≤ u) : u + 1 ≤ M :=
+    (Nat.succ_le_of_lt (Nat.lt_of_not_ge hu)).trans hE.b
+  have hAcc : E.acc x.ua ≤ M := (hE.acc x.ua).trans ((by decide : (1 : ℕ) ≤ 11).trans hE.M11)
+  have hHalve : x.uc / 2 ≤ x.uc := Nat.div_le_self _ _
+  have hLeft (hk : x.kd = 9) :
+      NumOK M E.dep (icurN E x.ua x.ub (x.uc / 2) x.ud x.uf) := by
+    have hab := hx.ab (Or.inr hk)
+    exact icurN_ok hE _ _ _ _ _ (hx.ua.trans (Nat.le_succ M)) hx.ub
+      (hHalve.trans hx.uc) hx.ud hx.uf ((Nat.add_le_add_left hHalve x.ub).trans hab)
+  have hRight (hk : x.kd = 9) :
+      NumOK M E.dep (icurN E x.ua (x.ub + x.uc / 2) (x.uc - x.uc / 2) x.uf x.ue) := by
+    have hab := hx.ab (Or.inr hk)
+    have hstart := (Nat.add_le_add_left hHalve x.ub).trans hab
+    have hsum : x.ub + x.uc / 2 + (x.uc - x.uc / 2) ≤ E.dep := by
+      rw [Nat.add_assoc, Nat.add_sub_of_le hHalve]
+      exact hab
+    exact icurN_ok hE _ _ _ _ _ (hx.ua.trans (Nat.le_succ M)) (hstart.trans hE.dep)
+      ((Nat.sub_le _ _).trans hx.uc) hx.uf hx.ue hsum
+  have h9 := okIf (x.kd = 9)
+    (fun hk => okIf (bt = 0) (fun _ => hLeft hk) (fun _ => hRight hk))
+    (fun _ => hAbsent)
+  have h8 := okIf (x.kd = 8)
+    (fun hk => okIf (E.b ≤ x.uf)
+      (fun _ => hAbsent)
+      (fun hb => okIf (bt = 0)
+        (fun _ => lit_ok (k := 9) (by decide) hx.ua hx.ub hx.uc hx.ud hx.ue hx.uf
+          (fun _ => hx.ab (Or.inl hk)))
+        (fun _ => lit_ok (k := 8) (by decide) hx.ua hx.ub hx.uc hx.ud hx.ue (inc_le _ hb)
+          (fun _ => hx.ab (Or.inl hk)))))
+    (fun _ => h9)
+  have h7 := okIf (x.kd = 7)
+    (fun _ => okIf (bt = 0)
+      (fun _ => short 0 _ 0 0 (by decide) hAcc hz hz)
+      (fun _ => icurN_ok hE _ 0 _ _ _ (hE.hgt.trans (Nat.le_succ M)) hz hE.dep hE.st hx.ua
+        (by simp)))
+    (fun _ => h8)
+  have h6 := okIf (x.kd = 6)
+    (fun _ => okIf (E.b ≤ x.ua) (fun _ => hAbsent)
+      (fun hb => okIf (bt = 0)
+        (fun _ => short 7 _ 0 0 (by decide) hx.ua hz hz)
+        (fun _ => short 6 _ 0 0 (by decide) (inc_le _ hb) hz hz)))
+    (fun _ => h7)
+  have h5 := okIf (x.kd = 5)
+    (fun _ => okIf (bt = 0)
+      (fun _ => short 3 _ _ 0 (by decide) hx.ua hx.ub hz)
+      (fun _ => short 4 _ _ 0 (by decide) hx.ua hx.uc hz))
+    (fun _ => h6)
+  have h4 := okIf (x.kd = 4)
+    (fun _ => okIf (bt = 0)
+      (fun _ => short 0 _ 0 0 (by decide) hx.ub hz hz)
+      (fun _ => short 1 _ 0 0 (by decide) hx.ua hz hz))
+    (fun _ => h5)
+  have h3 := okIf (x.kd = 3)
+    (fun _ => okIf (bt = 0)
+      (fun _ => short 0 _ 0 0 (by decide) hx.ub hz hz)
+      (fun _ => short 2 _ 0 0 (by decide) hx.ua hz hz))
+    (fun _ => h4)
+  have h2 := okIf (x.kd = 2)
+    (fun _ => okIf (bt = 0)
+      (fun _ => short 1 _ 0 0 (by decide) hx.ua hz hz)
+      (fun _ => hAbsent))
+    (fun _ => h3)
+  have h := okIf (x.kd = 0 ∨ x.kd = 1) (fun _ => hAbsent) (fun _ => h2)
+  exact h
 
 theorem pow2floor_le (p : ℕ) : pow2floor p ≤ p + 1 := by
   by_cases hp : p = 0

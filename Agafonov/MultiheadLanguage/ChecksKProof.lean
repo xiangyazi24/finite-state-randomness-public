@@ -700,7 +700,5 @@ theorem langK_iff_checks : langKChecksStatement := by
     · simpa [Y, m] using htrackY
     · simpa [B, m] using htrackScaled
 
-#print axioms Agafonov.MultiheadLanguage.langK_iff_checks
 
 end Agafonov.MultiheadLanguage
-

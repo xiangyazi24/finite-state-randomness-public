@@ -789,5 +789,3 @@ theorem holzerNu_subset_genBP (α : Type) (k : ℕ) (det : Bool) :
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerNu_subset_genBP

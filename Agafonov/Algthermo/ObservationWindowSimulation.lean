@@ -458,14 +458,3 @@ theorem exists_windowCapital_approximation {b q k : ℕ} {Q : Type}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.observationWindow_run_short
-#print axioms Agafonov.Algthermo.observationWindow_run_full
-#print axioms Agafonov.Algthermo.ObservationBets.virtualCapital_append
-#print axioms Agafonov.Algthermo.ObservationBets.windowPotential_mul_factor
-#print axioms Agafonov.Algthermo.ObservationBets.windowBets_capital_mul
-#print axioms Agafonov.Algthermo.ObservationBets.windowBets_dominates_short
-#print axioms Agafonov.Algthermo.ObservationBets.windowBets_dominates
-#print axioms Agafonov.Algthermo.observationWindowDriver_run
-#print axioms Agafonov.Algthermo.observationWindowDriver_capital
-#print axioms Agafonov.Algthermo.exists_windowCapital_approximation

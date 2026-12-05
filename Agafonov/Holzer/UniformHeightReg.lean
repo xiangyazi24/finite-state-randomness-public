@@ -320,8 +320,5 @@ theorem regComp_barringtonPower (C : ℕ) :
       (by simpa [barringtonPowerCap] using
         uniformBarringtonHeight_polynomial C (a 0))) hcomposed
 
-#print axioms Agafonov.Holzer.regComp_barringtonLog
-#print axioms Agafonov.Holzer.regComp_barringtonHeight
-#print axioms Agafonov.Holzer.regComp_barringtonPower
 
 end Agafonov.Holzer

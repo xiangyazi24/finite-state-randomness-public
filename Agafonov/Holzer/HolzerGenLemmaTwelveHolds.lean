@@ -17,5 +17,3 @@ theorem HolzerGenLemmaTwelveStatement_holds : HolzerGenLemmaTwelveStatement :=
     (fun α _ _ k _ det => holzerNu_subset_genBP α k det)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerGenLemmaTwelveStatement_holds

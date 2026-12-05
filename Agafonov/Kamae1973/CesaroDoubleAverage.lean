@@ -144,5 +144,3 @@ theorem cesaro_double_average_tendsto (c : ℕ → ℝ) (L : ℝ)
   exact tendsto_sub_nhds_zero_iff.mp (squeeze_zero_norm' hbound hlim)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.cesaro_double_average_tendsto

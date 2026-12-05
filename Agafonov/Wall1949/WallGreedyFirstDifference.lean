@@ -393,8 +393,5 @@ theorem wallGreedy_first_difference_wrap
   · simpa [v] using hstateValue
   · simpa [q] using hwindowValue
 
-#print axioms Agafonov.Wall1949.wallGreedy_first_difference_prefix_window
-#print axioms Agafonov.Wall1949.wallGreedy_first_difference_prefix_window_value
-#print axioms Agafonov.Wall1949.wallGreedy_first_difference_wrap
 
 end Agafonov.Wall1949

@@ -229,10 +229,3 @@ theorem caseZero_finite_test_killing_word {q m : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.supportReachability_finite_bound
-#print axioms Agafonov.caseZero_iff_finite_support_test
-#print axioms Agafonov.boundedSupportWord_finite
-#print axioms Agafonov.caseZero_finite_decision_equiv
-#print axioms Agafonov.caseZero_finite_test_killing_word
-

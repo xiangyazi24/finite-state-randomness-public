@@ -293,10 +293,3 @@ theorem finiteLawEntropy_empirical_add_le
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.empiricalSplitLaw_nonneg
-#print axioms Agafonov.Kamae1973.empiricalSplitLaw_sum_eq_one
-#print axioms Agafonov.Kamae1973.finiteFstMarginal_empiricalSplitLaw
-#print axioms Agafonov.Kamae1973.finiteSndMarginal_empiricalSplitLaw
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_empiricalSplitLaw
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_empirical_add_le

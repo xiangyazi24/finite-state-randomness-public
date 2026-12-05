@@ -277,16 +277,3 @@ theorem finiteStateDimensionJump : FiniteStateDimensionJumpStatement := by
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.matrixEntryMass_positiveStep
-#print axioms Agafonov.Algthermo.matrixEntryMass_reaches
-#print axioms Agafonov.Algthermo.matrixMassReaches_tropicalReaches
-#print axioms Agafonov.Algthermo.matrixClassEmbedding_mem_map
-#print axioms Agafonov.Algthermo.matrixEntryMass_class_eq
-#print axioms Agafonov.Algthermo.matrixReturningEntry_cyclic
-#print axioms Agafonov.Algthermo.matrixReturningEntry_le_class
-#print axioms Agafonov.Algthermo.matrixClass_connectedEntries
-#print axioms Agafonov.Algthermo.matrixClass_outgoingEntries
-#print axioms Agafonov.Algthermo.matrixPressure_componentCover
-#print axioms Agafonov.Algthermo.matrixEndpoint_corner
-#print axioms Agafonov.Algthermo.finiteStateDimensionJump

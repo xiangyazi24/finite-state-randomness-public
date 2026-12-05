@@ -309,7 +309,3 @@ theorem avoidEventually
   exact ⟨x, fun i => ⟨cutoff i, fun n hn => hx i n hn⟩⟩
 
 end Agafonov.MultiheadEventualAvoidance
-
-#print axioms Agafonov.MultiheadEventualAvoidance.avoidAll_of_tsum_lt_one
-#print axioms Agafonov.MultiheadEventualAvoidance.avoidBeyondCutoffs
-#print axioms Agafonov.MultiheadEventualAvoidance.avoidEventually

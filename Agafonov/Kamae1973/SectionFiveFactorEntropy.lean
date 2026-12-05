@@ -208,6 +208,3 @@ theorem empiricalLaw_entropy_le_log_factorComplexity
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_le_log_ncard_of_support
-#print axioms Agafonov.Kamae1973.empiricalLaw_entropy_le_log_factorComplexity

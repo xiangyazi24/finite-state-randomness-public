@@ -461,11 +461,3 @@ theorem t36_cases_iff_normal_trajectories {q m : ℕ}
       t36_caseTwoSentence_iff_positive_limit I X hX⟩⟩
 
 end Agafonov
-
-#print axioms Agafonov.t36_caseZeroSentence_iff_normal_extinction
-#print axioms Agafonov.t36_caseOne_normal_decay
-#print axioms Agafonov.t36_caseOne_exists_surviving_decaying_row
-#print axioms Agafonov.t36_caseTwo_positive_limit_of_nonextinct
-#print axioms Agafonov.t36_caseOneSentence_iff_normal_trajectory
-#print axioms Agafonov.t36_caseTwoSentence_iff_positive_limit
-#print axioms Agafonov.t36_cases_iff_normal_trajectories

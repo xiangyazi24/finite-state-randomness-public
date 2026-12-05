@@ -434,23 +434,5 @@ theorem drainedRow_spec {W Z e s : ℕ} (ρ : Fin (Rn n) → ℕ) (v : Fin (n + 
     exact hrest.2
 
 
-#print axioms Agafonov.Holzer.Alg.DfsRows.branchLt_true
-#print axioms Agafonov.Holzer.Alg.DfsRows.branchLt_false
-#print axioms Agafonov.Holzer.Alg.DfsRows.branchLt_safe_true
-#print axioms Agafonov.Holzer.Alg.DfsRows.branchLt_safe_false
-#print axioms Agafonov.Holzer.Alg.DfsRows.branchEq_test
-#print axioms Agafonov.Holzer.Alg.DfsRows.branchEq_yes
-#print axioms Agafonov.Holzer.Alg.DfsRows.branchEq_no
-#print axioms Agafonov.Holzer.Alg.DfsRows.tryDrain_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.lookup_keeps_scalar
-#print axioms Agafonov.Holzer.Alg.DfsRows.drain_keeps_scalar
-#print axioms Agafonov.Holzer.Alg.DfsRows.checkMoves_frame
-#print axioms Agafonov.Holzer.Alg.DfsRows.drainMove_write
-#print axioms Agafonov.Holzer.Alg.DfsRows.drained_within
-#print axioms Agafonov.Holzer.Alg.DfsRows.drained_frame
-#print axioms Agafonov.Holzer.Alg.DfsRows.flipEnterDrain
-#print axioms Agafonov.Holzer.Alg.DfsRows.ordinaryMoves_ok
-#print axioms Agafonov.Holzer.Alg.DfsRows.sweepMoves_run
-#print axioms Agafonov.Holzer.Alg.DfsRows.drainedRow_spec
 
 end Agafonov.Holzer.Alg.DfsRows

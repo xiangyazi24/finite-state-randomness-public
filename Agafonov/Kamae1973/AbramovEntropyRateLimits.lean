@@ -115,5 +115,3 @@ theorem entropyRate_tendsto_increments
     exact lt_of_le_of_lt (hanti hn) hsmall
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.entropyRate_tendsto_increments

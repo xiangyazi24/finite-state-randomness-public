@@ -199,9 +199,3 @@ theorem extendedFiniteStateStrongDimension_le_one_of_null_occurrence
 
 end
 end Agafonov
-
-#print axioms Agafonov.exists_rational_positive_factor_gambler
-#print axioms
-  Agafonov.extendedFiniteStateStrongSuccessExponents_contains_above_one_of_null_occurrence
-#print axioms
-  Agafonov.extendedFiniteStateStrongDimension_le_one_of_null_occurrence

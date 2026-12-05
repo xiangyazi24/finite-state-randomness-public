@@ -543,15 +543,3 @@ theorem highActual_fraction_le {h : ℕ}
         weight hnonneg hfair C.rank_le_length threshold ht
 
 end Agafonov.MultiheadHierarchyBlockBets
-
-#print axioms Agafonov.MultiheadHierarchyBlockBets.guess_card
-#print axioms Agafonov.MultiheadHierarchyBlockBets.terminal_nonneg
-#print axioms Agafonov.MultiheadHierarchyBlockBets.terminal_fair
-#print axioms Agafonov.MultiheadHierarchyBlockBets.streamFactor_product
-#print axioms Agafonov.MultiheadHierarchyBlockBets.normalizedCapital_block
-#print axioms Agafonov.MultiheadHierarchyBlockBets.finiteCapital_block
-#print axioms Agafonov.MultiheadHierarchyBlockBets.terminal_matches_guess
-#print axioms Agafonov.MultiheadHierarchyBlockBets.terminal_matches
-#print axioms Agafonov.MultiheadHierarchyBlockBets.terminal_exists
-#print axioms Agafonov.MultiheadHierarchyBlockBets.conditional_weighted_capital
-#print axioms Agafonov.MultiheadHierarchyBlockBets.highActual_fraction_le

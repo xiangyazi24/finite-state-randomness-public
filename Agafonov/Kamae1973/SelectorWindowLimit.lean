@@ -547,7 +547,3 @@ theorem density_sub_le_eligibleMass
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.windowCount_ratio_tendsto
-#print axioms Agafonov.Kamae1973.eligibleMass_le_density
-#print axioms Agafonov.Kamae1973.density_sub_le_eligibleMass

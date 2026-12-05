@@ -699,26 +699,3 @@ theorem twelve_theorem_of_simulator (hS : twelveSimulatorStatement) :
     exact decide_eq_true_iff
 end
 end Agafonov.MultiheadLanguage
-#print axioms Agafonov.MultiheadLanguage.twelve_accepts_horizon
-#print axioms Agafonov.MultiheadLanguage.twelve_canonical_positions
-#print axioms Agafonov.MultiheadLanguage.twelve_phase_address
-#print axioms Agafonov.MultiheadLanguage.twelve_phase_address_bound
-#print axioms Agafonov.MultiheadLanguage.twelve_read_symbol_succ
-#print axioms Agafonov.MultiheadLanguage.twelve_phase_view_eq
-#print axioms Agafonov.MultiheadLanguage.twelve_source_tick_trace
-#print axioms Agafonov.MultiheadLanguage.twelve_phase_run_correct
-#print axioms Agafonov.MultiheadLanguage.twelve_run_phases_correct
-#print axioms Agafonov.MultiheadLanguage.twelve_descriptor_decision
-#print axioms Agafonov.MultiheadLanguage.twelve_guard_selector
-#print axioms Agafonov.MultiheadLanguage.twelve_select_valid
-#print axioms Agafonov.MultiheadLanguage.twelve_phase_probe_call
-#print axioms Agafonov.MultiheadLanguage.twelve_horizon_capacity
-#print axioms Agafonov.MultiheadLanguage.twelve_compare_calls
-#print axioms Agafonov.MultiheadLanguage.twelve_step_events_effect
-#print axioms Agafonov.MultiheadLanguage.twelve_phase_events_effect
-#print axioms Agafonov.MultiheadLanguage.twelve_descriptor_events_effect
-#print axioms Agafonov.MultiheadLanguage.twelve_descriptor_events_decision
-#print axioms Agafonov.MultiheadLanguage.twelve_padded_unique
-#print axioms Agafonov.MultiheadLanguage.twelve_theorem_of_simulator
-#print axioms Agafonov.MultiheadLanguage.twelve_event_filter_effect
-#print axioms Agafonov.MultiheadLanguage.twelve_terminal_unique

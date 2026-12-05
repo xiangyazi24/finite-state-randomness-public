@@ -150,5 +150,3 @@ theorem partitionProduct : PartitionProductStatement := by
         (wordPartition_append_sum A β n m).symm
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.partitionProduct

@@ -137,7 +137,3 @@ theorem signedTruncation_sublevel (h s L : ℕ) (σ : ℕ → ℤ) (hs : 1 ≤ s
     exact hord hy hx hyx
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.signedTruncation_abs_deriv_lower
-#print axioms Agafonov.Wall1949.signedTruncation_sub_le
-#print axioms Agafonov.Wall1949.signedTruncation_sublevel

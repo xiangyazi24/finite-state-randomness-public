@@ -421,22 +421,3 @@ theorem finiteInverseTraceStatement_holds : finiteInverseTraceStatement := by
 end
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.alignedCount_prefix_blocks
-#print axioms Agafonov.Becher.A3.alignedNormalStatement_holds
-#print axioms Agafonov.Becher.A3.CompleteDriver.degree_pos
-#print axioms Agafonov.Becher.A3.CompleteDriver.kernel_letter_sum
-#print axioms Agafonov.Becher.A3.CompleteDriver.kernel_nonneg
-#print axioms Agafonov.Becher.A3.CompleteDriver.kernel_pos_iff_adj
-#print axioms Agafonov.Becher.A3.CompleteDriver.kernel_zero_of_not_adj
-#print axioms Agafonov.Becher.A3.CompleteDriver.kernel_rowStochastic
-#print axioms Agafonov.Becher.A3.CompleteDriver.closedClass_reaches_mem
-#print axioms Agafonov.Becher.A3.CompleteDriver.closedClass_eq_of_mem
-#print axioms Agafonov.Becher.A3.CompleteDriver.exists_reachable_closedClass
-#print axioms Agafonov.Becher.A3.CompleteDriver.sum_supported
-#print axioms Agafonov.Becher.A3.CompleteDriver.stationary_pos_of_reaches
-#print axioms Agafonov.Becher.A3.CompleteDriver.exists_componentLaw
-#print axioms Agafonov.Becher.A3.CompleteDriver.componentLaw_unique
-#print axioms Agafonov.Becher.A3.CompleteDriver.exists_componentWeight
-#print axioms Agafonov.Becher.A3.componentWeightStatement_holds
-#print axioms Agafonov.Becher.A3.finiteInverseTraceStatement_holds

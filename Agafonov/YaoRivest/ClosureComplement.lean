@@ -477,5 +477,3 @@ theorem c1ComplementStatement_holds : c1ComplementStatement := by
 end
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.c1ComplementStatement_holds

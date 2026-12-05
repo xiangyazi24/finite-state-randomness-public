@@ -258,8 +258,3 @@ theorem gale_nonneg (G : AdaptiveMultiheadGambler α Q k) {c₀ : ℝ}
 end AdaptiveMultiheadGambler
 
 end Agafonov
-
-#print axioms Agafonov.AdaptiveMultiheadGambler.finiteCapital_fair
-#print axioms Agafonov.AdaptiveMultiheadGambler.wordTrace_pos_le
-#print axioms Agafonov.AdaptiveMultiheadGambler.wordTrace_prefix
-#print axioms Agafonov.AdaptiveMultiheadGambler.gale_nonneg

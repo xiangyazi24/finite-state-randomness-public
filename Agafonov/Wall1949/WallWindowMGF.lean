@@ -683,8 +683,5 @@ theorem wallUniform_disjoint_mgf
       congr 1
       ring
 
-#print axioms wallUniform_product_factor
-#print axioms wallBernoulli_centered_mgf
-#print axioms wallUniform_disjoint_mgf
 
 end Agafonov.Wall1949

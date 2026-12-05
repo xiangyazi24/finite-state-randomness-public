@@ -75,5 +75,3 @@ theorem caseTwo_positive_limit_setup {q m : ℕ}
     hq M hM hsf F hreturn x hx hxUnit hRisk
 
 end Agafonov
-
-#print axioms Agafonov.caseTwo_positive_limit_setup

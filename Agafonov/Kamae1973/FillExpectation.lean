@@ -453,6 +453,3 @@ theorem fillWindowExpectation_at_anchor
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.fillWindowExpectation_of_no_selected
-#print axioms Agafonov.Kamae1973.fillWindowExpectation_at_anchor

@@ -220,9 +220,3 @@ theorem returnShortageMass_tendsto_zero
   exact hdiff
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnShortageMass_nonneg
-#print axioms Agafonov.Kamae1973.returnShortageMass_le_oneMass
-#print axioms Agafonov.Kamae1973.returnShortageMass_empty
-#print axioms Agafonov.Kamae1973.returnShortageMass_antitone
-#print axioms Agafonov.Kamae1973.returnShortageMass_tendsto_zero

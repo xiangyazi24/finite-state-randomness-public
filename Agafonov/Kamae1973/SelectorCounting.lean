@@ -244,7 +244,3 @@ theorem badStart_packing_bound (t : ℕ → Bool) (q L N : ℕ) (hL : 0 < L) :
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.rangeIndicator_count_below
-#print axioms Agafonov.Kamae1973.badStart_packing_bound
-#print axioms Agafonov.Kamae1973.selectedBlockCount_at_image

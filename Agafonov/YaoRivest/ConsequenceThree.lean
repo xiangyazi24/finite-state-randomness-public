@@ -29,6 +29,3 @@ theorem yrTheorem4Statement_holds : yrTheorem4Statement :=
     yrTheorem4_lower c1ComplementStatement_holds⟩
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.yrTheorem3Statement_holds
-#print axioms Agafonov.MultiheadLanguage.yrTheorem4Statement_holds

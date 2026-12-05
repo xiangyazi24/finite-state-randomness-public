@@ -14,34 +14,39 @@ history, and it is not assumed finite or countable. Letter weights may vanish.
 @[expose] public section
 noncomputable section
 namespace DoobSelection
-set_option linter.unusedSectionVars false
 open scoped BigOperators ENNReal
-variable {α : Type*} {Q : Type*} [Fintype α] [DecidableEq α]
+variable {α : Type*} {Q : Type*}
 
 /-- The product mass of a finite word, allowing zero-probability letters. -/
 def wordMass (p : α → ℝ≥0∞) (w : List α) : ℝ≥0∞ := (w.map p).prod
 
-@[simp] theorem wordMass_nil (p : α → ℝ≥0∞) : wordMass p [] = 1 := rfl
-@[simp] theorem wordMass_cons (p : α → ℝ≥0∞) (a : α) (w : List α) :
+@[simp] theorem wordMass_nil [Fintype α] [DecidableEq α]
+    (p : α → ℝ≥0∞) : wordMass p [] = 1 := rfl
+@[simp] theorem wordMass_cons [Fintype α] [DecidableEq α]
+    (p : α → ℝ≥0∞) (a : α) (w : List α) :
     wordMass p (a :: w) = p a * wordMass p w := rfl
+
+section FiniteMass
+variable [Fintype α]
 
 /-- Integration against `n` independent letters, by an explicit finite tree. -/
 def wordExpect (p : α → ℝ≥0∞) : ℕ → (List α → ℝ≥0∞) → ℝ≥0∞
   | 0, f => f []
   | n + 1, f => ∑ a, p a * wordExpect p n (fun w => f (a :: w))
 
-@[simp] theorem wordExpect_zero (p : α → ℝ≥0∞) (f : List α → ℝ≥0∞) :
+@[simp] theorem wordExpect_zero [DecidableEq α] (p : α → ℝ≥0∞) (f : List α → ℝ≥0∞) :
     wordExpect p 0 f = f [] := rfl
-@[simp] theorem wordExpect_succ (p : α → ℝ≥0∞) (n : ℕ) (f : List α → ℝ≥0∞) :
+@[simp] theorem wordExpect_succ [DecidableEq α] (p : α → ℝ≥0∞) (n : ℕ)
+    (f : List α → ℝ≥0∞) :
     wordExpect p (n + 1) f = ∑ a, p a * wordExpect p n (fun w => f (a :: w)) := rfl
 
-@[simp] theorem wordExpect_const (p : α → ℝ≥0∞) (hp : ∑ a, p a = 1)
+@[simp] theorem wordExpect_const [DecidableEq α] (p : α → ℝ≥0∞) (hp : ∑ a, p a = 1)
     (n : ℕ) (c : ℝ≥0∞) : wordExpect p n (fun _ => c) = c := by
   induction n with
   | zero => rfl
   | succ n ih => simp only [wordExpect_succ, ih, ← Finset.sum_mul, hp, one_mul]
 
-theorem wordExpect_congr (p : α → ℝ≥0∞) (n : ℕ) {f g : List α → ℝ≥0∞}
+theorem wordExpect_congr [DecidableEq α] (p : α → ℝ≥0∞) (n : ℕ) {f g : List α → ℝ≥0∞}
     (h : ∀ w, w.length = n → f w = g w) : wordExpect p n f = wordExpect p n g := by
   induction n generalizing f g with
   | zero => exact h [] rfl
@@ -52,7 +57,8 @@ theorem wordExpect_congr (p : α → ℝ≥0∞) (n : ℕ) {f g : List α → �
     exact ih (fun w hw => h (a :: w) (by simp [hw]))
 
 /-- The finite-tree expectation is exactly the sum over all length-`n` words. -/
-theorem wordExpect_eq_sum (p : α → ℝ≥0∞) (n : ℕ) (f : List α → ℝ≥0∞) :
+theorem wordExpect_eq_sum [DecidableEq α] (p : α → ℝ≥0∞) (n : ℕ)
+    (f : List α → ℝ≥0∞) :
     wordExpect p n f = ∑ w : Fin n → α, wordMass p (List.ofFn w) * f (List.ofFn w) := by
   induction n generalizing f with
   | zero => simp [wordExpect, wordMass]
@@ -65,6 +71,8 @@ theorem wordExpect_eq_sum (p : α → ℝ≥0∞) (n : ℕ) (f : List α → ℝ
     apply Finset.sum_congr rfl
     intro w _
     simp [Fin.consEquiv, mul_assoc]
+
+variable [DecidableEq α]
 
 /-- Probability that the selected output already begins with `v` by horizon `n`. -/
 def selectedPrefixMass (p : α → ℝ≥0∞) (M : Selector α Q) (q : Q)
@@ -114,6 +122,8 @@ theorem selectedPrefixMass_le (p : α → ℝ≥0∞) (hp : ∑ a, p a = 1)
         rw [hrec, wordMass_cons]
         exact mul_le_mul_right (ih (M.step q b) v) _
 
+end FiniteMass
+
 /-- An arbitrary history predicate is a selector. `keep` is tested before the
 current letter is appended, matching the strategy of HLMS §2.1 exactly. -/
 def historySelector (τ : List α → Bool) : Selector α (List α) where
@@ -121,13 +131,13 @@ def historySelector (τ : List α → Bool) : Selector α (List α) where
   keep := τ
   start := []
 
-@[simp] theorem historySelector_run (τ : List α → Bool) (u v : List α) :
+@[simp] theorem historySelector_run [Fintype α] [DecidableEq α]
+    (τ : List α → Bool) (u v : List α) :
     (historySelector τ).run u v = u ++ v := by
   induction v generalizing u with
   | nil => simp [historySelector]
   | cons a v ih => simpa [Selector.run, historySelector, List.append_assoc] using ih (u ++ [a])
 
-#print axioms selectedPrefixMass_le
 end DoobSelection
 
 end

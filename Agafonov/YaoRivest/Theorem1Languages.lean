@@ -378,18 +378,3 @@ theorem mixTuple_eq_right (b n : ℕ) (f g : Fin b → Fin n → Bool) (a : Fin 
       exact hm (by omega)
 
 end Agafonov.YaoRivest
-
-#print axioms Agafonov.YaoRivest.fieldsWord_length
-#print axioms Agafonov.YaoRivest.fieldsWord_get_bit
-#print axioms Agafonov.YaoRivest.fieldsWord_get_sep
-#print axioms Agafonov.YaoRivest.fieldsWord_get_none
-#print axioms Agafonov.YaoRivest.fieldsWord_get_congr
-#print axioms Agafonov.YaoRivest.fieldsWord_injective
-#print axioms Agafonov.YaoRivest.fieldsWord_splitOn
-#print axioms Agafonov.YaoRivest.fieldsWord_mem_langPal
-#print axioms Agafonov.YaoRivest.sliceTuple_mirror
-#print axioms Agafonov.YaoRivest.sliceWord_mem_langPal
-#print axioms Agafonov.YaoRivest.sliceWord_injective
-#print axioms Agafonov.YaoRivest.mixWord_not_mem_langPal
-#print axioms Agafonov.YaoRivest.mixTuple_eq_left
-#print axioms Agafonov.YaoRivest.mixTuple_eq_right

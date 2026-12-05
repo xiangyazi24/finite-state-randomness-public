@@ -282,7 +282,3 @@ theorem finiteLawEntropy_shift_sub_tendsto_zero
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.finiteLOne_empiricalLaw_shift_le
-#print axioms Agafonov.Kamae1973.finiteLOne_empiricalLaw_shift_tendsto_zero
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_shift_sub_tendsto_zero

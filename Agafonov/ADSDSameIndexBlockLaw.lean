@@ -218,5 +218,3 @@ theorem ADSD_sameIndex_rational_block_law {b : ℕ}
 end
 
 end Agafonov
-
-#print axioms Agafonov.ADSD_sameIndex_rational_block_law

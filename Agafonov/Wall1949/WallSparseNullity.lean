@@ -44,7 +44,3 @@ theorem wallSparse_exceptional_family (r : ℕ) (hr : 2 ≤ r) :
     fun _ hx => wallSparse_family_liouville_nonnormal r hr hx⟩
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallSparse_family_liouville_nonnormal
-#print axioms Agafonov.Wall1949.wallSparse_family_null
-#print axioms Agafonov.Wall1949.wallSparse_exceptional_family

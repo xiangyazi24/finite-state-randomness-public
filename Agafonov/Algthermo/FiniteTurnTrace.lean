@@ -264,13 +264,3 @@ theorem consumedSegment_length_le_one_of_stack_tail_order
   exact horder _ _ hstart htime
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.Control.trace_read_le_time
-#print axioms Agafonov.Algthermo.Storage.Control.trace_eq_of_reads
-#print axioms Agafonov.Algthermo.Storage.Control.trace_of_available_reads
-#print axioms Agafonov.Algthermo.Storage.Control.trace_initial_window
-#print axioms Agafonov.Algthermo.Storage.Control.trace_window_extension_of_defined
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_height_tail_order
-#print axioms Agafonov.Algthermo.Storage.stackAt_length_eq_height_of_time_le
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_window_stacks_tail_order
-#print axioms Agafonov.Algthermo.Storage.consumedSegment_length_le_one_of_stack_tail_order

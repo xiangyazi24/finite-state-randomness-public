@@ -41,5 +41,3 @@ theorem ADSD_empiricalBlockLaw_word_tendsto {b : ℕ}
   simpa only [LetterDistribution.blockLaw, Equiv.apply_symm_apply] using h
 
 end Agafonov
-
-#print axioms Agafonov.ADSD_empiricalBlockLaw_word_tendsto

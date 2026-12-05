@@ -347,5 +347,3 @@ theorem linearConsistentBool_iff {F : Type*} [Field F] [DecidableEq F]
     LinearConsistency.rows_iff_mulVec A b x)
 
 end Agafonov
-
-#print axioms Agafonov.linearConsistentBool_iff

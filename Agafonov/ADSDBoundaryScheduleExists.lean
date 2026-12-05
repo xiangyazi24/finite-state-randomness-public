@@ -764,6 +764,3 @@ theorem finiteStateDimension_gt_strongDimension_example :
     (fun U hU => adsdBoundary_exists_diagonal_schedule U hU)
 
 end Agafonov
-
-#print axioms Agafonov.adsdBoundary_exists_diagonal_schedule
-#print axioms Agafonov.finiteStateDimension_gt_strongDimension_example

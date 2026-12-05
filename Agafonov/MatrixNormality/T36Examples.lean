@@ -213,17 +213,5 @@ theorem t36Example_simultaneousCases :
       CaseTwoRiskCondition t36ExampleFamily t36CaseTwoRow :=
   ⟨t36Example_caseOneRisk, t36Example_caseTwoRisk⟩
 
-#print axioms Agafonov.t36CaseZeroExample_nonneg
-#print axioms Agafonov.t36CaseZeroExample_superfair
-#print axioms Agafonov.t36CaseZeroExample_caseZero
-#print axioms Agafonov.t36ExampleFamily_nonneg
-#print axioms Agafonov.t36ExampleFamily_superfair
-#print axioms Agafonov.t36CaseOneRow_nonneg
-#print axioms Agafonov.t36CaseTwoRow_nonneg
-#print axioms Agafonov.t36Example_caseOnePolynomial
-#print axioms Agafonov.t36Example_caseOneRisk
-#print axioms Agafonov.t36Example_caseTwoPolynomial
-#print axioms Agafonov.t36Example_caseTwoRisk
-#print axioms Agafonov.t36Example_simultaneousCases
 
 end Agafonov

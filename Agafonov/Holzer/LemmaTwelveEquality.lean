@@ -15,5 +15,3 @@ theorem HolzerLemmaTwelveStatement_holds : HolzerLemmaTwelveStatement := by
   · exact holzerBP_subset_nu k hk det
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerLemmaTwelveStatement_holds

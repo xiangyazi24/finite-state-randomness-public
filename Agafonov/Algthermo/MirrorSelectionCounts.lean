@@ -26,7 +26,7 @@ def keepStack : List Macro → Bool
   | [] => false
   | a :: _ => decide (a (2 : Fin 3) = 0)
 
-private def emitted (s : List Macro) (a : Macro) : Word :=
+def emitted (s : List Macro) (a : Macro) : Word :=
   if keepStack s then [a (0 : Fin 3)] else []
 
 def macroSelected (s : List Macro) : List Macro → Word
@@ -63,7 +63,7 @@ private theorem macroStack_cons (s : List Macro) (a : Macro) (l : List Macro) :
     ((mirrorMacroStep macroWordReverse a s).1, 0 + (mirrorMacroStep macroWordReverse a s).2.toNat)).1 = _
   rw [foldWithPops]
 
-private theorem macroPops_cons (s : List Macro) (a : Macro) (l : List Macro) :
+theorem macroPops_cons (s : List Macro) (a : Macro) (l : List Macro) :
     macroPops s (a :: l) =
       (mirrorMacroStep macroWordReverse a s).2.toNat +
         macroPops (mirrorMacroStep macroWordReverse a s).1 l := by
@@ -217,7 +217,7 @@ private theorem binary_count_length (w : Word) : w.count 0 + w.count 1 = w.lengt
       exact E.imp Fin.ext Fin.ext
     rcases h with rfl | rfl <;> simp <;> omega
 
-private theorem excess_append (u v : Word) : excess (u ++ v) = excess u + excess v := by
+theorem excess_append (u v : Word) : excess (u ++ v) = excess u + excess v := by
   simp only [excess, List.count_append, List.length_append, Nat.cast_add]
   omega
 

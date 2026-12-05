@@ -107,5 +107,3 @@ theorem exists_stochastic_realization
   exact ⟨α, stochastic_of_unit_lift μ α hα⟩
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_stochastic_realization

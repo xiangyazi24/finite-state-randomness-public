@@ -325,9 +325,5 @@ theorem normalMatrix_mass_exponential_convergence {q m : ℕ}
   intro n
   simpa only [C] using hbound n
 
-#print axioms tSeven_prefix_abs_mass_increment
-#print axioms tSeven_geometric_increment_limit
-#print axioms tSeven_mass_convergence_of_live_bound
-#print axioms normalMatrix_mass_exponential_convergence
 
 end Agafonov

@@ -8,7 +8,6 @@ are pairwise distinct behaves as one simultaneous assignment.  `RT.stage` runs s
 block; `Good.asgRun` and `FrameT.asg` describe the resulting register state.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

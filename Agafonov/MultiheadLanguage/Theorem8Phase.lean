@@ -551,22 +551,5 @@ theorem phaseStart_inactive_pair (K n : ℕ) (hK : 3 ≤ K)
           phaseStart_ordinary K n hK (p.val + 1) h hsmall,
           if_neg hle, if_neg hn', if_neg hle', if_neg he']
 
-#print axioms theorem8PhaseSpeed_pos
-#print axioms theorem8PhaseCandidate_ne_control
-#print axioms theorem8OrdinaryHead_ne_candidate
-#print axioms theorem8NextControl_compare_micro
-#print axioms theorem8NextFailure_compare_micro
-#print axioms theorem8Mismatch_observe
-#print axioms theorem8CompareCandidate_moves
-#print axioms theorem8CompareControl_moves
-#print axioms theorem8CompareControl_stays
-#print axioms theorem8CompareOrdinary_moves
-#print axioms theorem8CompareOrdinary_stays
-#print axioms ckNext_control
-#print axioms ckNext_bad
-#print axioms ckNext_pos_eq
-#print axioms ckRun_succ
-#print axioms ckRun_control_succ
-#print axioms ckRun_bad_succ
 
 end Agafonov.MultiheadLanguage

@@ -543,27 +543,3 @@ theorem bpProbe_correct {σ : Type} {k : ℕ} (w : List Bool)
     exact hex
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.bpSingle_functional
-#print axioms Agafonov.Holzer.bpStep_single
-#print axioms Agafonov.Holzer.bpStep_unique
-#print axioms Agafonov.Holzer.bpExec_single
-#print axioms Agafonov.Holzer.bpExec_append
-#print axioms Agafonov.Holzer.bpExec_unique
-#print axioms Agafonov.Holzer.bpExec_range
-#print axioms Agafonov.Holzer.bpExec_range_reverse
-#print axioms Agafonov.Holzer.bp_address_embedding
-#print axioms Agafonov.Holzer.bp_read_left
-#print axioms Agafonov.Holzer.bp_read_right
-#print axioms Agafonov.Holzer.bp_motion_legal
-#print axioms Agafonov.Holzer.bpInstruction_mem
-#print axioms Agafonov.Holzer.bpInstruction_det
-#print axioms Agafonov.Holzer.bpStep_instruction
-#print axioms Agafonov.Holzer.bp_fold_coordinate
-#print axioms Agafonov.Holzer.bpFoldAt_zero
-#print axioms Agafonov.Holzer.bpFold_step
-#print axioms Agafonov.Holzer.bpUnfold_step
-#print axioms Agafonov.Holzer.bp_fold_match
-#print axioms Agafonov.Holzer.bpProbe_length
-#print axioms Agafonov.Holzer.bpProbe_functional
-#print axioms Agafonov.Holzer.bpProbe_correct

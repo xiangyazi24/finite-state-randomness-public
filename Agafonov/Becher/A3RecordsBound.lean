@@ -303,9 +303,3 @@ theorem BalancedCodingStatement_holds : BalancedCodingStatement :=
 end
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.UniformSliceRecordBoundStatement_holds
-#print axioms Agafonov.Becher.A3.BalancedCodingStatement_holds
-
-#print axioms Agafonov.Becher.A3.record_average_bound
-#print axioms Agafonov.Becher.A3.record_header_small

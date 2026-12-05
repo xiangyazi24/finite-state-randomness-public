@@ -730,11 +730,3 @@ theorem wallConcatStream_classII_of_budget
 
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallBlockStart_succ
-#print axioms Agafonov.Wall1949.wallBlockIndex_eq_iff
-#print axioms Agafonov.Wall1949.wallConcatStream_at
-#print axioms Agafonov.Wall1949.wallConcat_count_decomposition
-#print axioms Agafonov.Wall1949.wallConcat_moment_discrepancy
-#print axioms Agafonov.Wall1949.wallConcatStream_isNormal_of_budget
-#print axioms Agafonov.Wall1949.wallConcatStream_classII_of_budget

@@ -204,7 +204,5 @@ theorem winSelect_of_rep (B : ℕ) (hB : 2 ≤ B) :
   · exact Or.inl ⟨hn, hz⟩
   · exact Or.inr hw
 
-#print axioms LoopBounds.radix_le
-#print axioms winSelect_of_rep
 
 end Agafonov.Holzer.Alg

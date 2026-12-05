@@ -51,7 +51,5 @@ theorem holzerCorollaryNine_holds (mode : HolzerTrajectory)
     (holzerTheoremEight_holds mode hm) holzerLemmaSeven_holds
     holzerUniformNC_projectionClosed_holds
 
-#print axioms Agafonov.Holzer.holzerTheoremEight_holds
-#print axioms Agafonov.Holzer.holzerCorollaryNine_holds
 
 end Agafonov.Holzer

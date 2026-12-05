@@ -147,6 +147,3 @@ theorem bottomVisitDensity_of_lemma25 {q m : ℕ} (hq : 0 < q)
   exact bottomVisitDensity_ae hq M F hreturn w
 
 end Agafonov
-
-#print axioms Agafonov.bottomVisitDensity_ae
-#print axioms Agafonov.bottomVisitDensity_of_lemma25

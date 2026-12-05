@@ -786,5 +786,3 @@ theorem twelve_simulator_of_motion_compiler (hM : twelveMotionCompilerStatement)
 
 end
 end Agafonov.MultiheadLanguage
-#print axioms Agafonov.MultiheadLanguage.twelve_simulation_of_motion
-#print axioms Agafonov.MultiheadLanguage.twelve_simulator_of_motion_compiler

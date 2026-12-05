@@ -64,7 +64,3 @@ theorem quantizeWindow_compactWindow
   rfl
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.quantizeSequence_measurable
-#print axioms Agafonov.Kamae1973.quantizeSequence_selection
-#print axioms Agafonov.Kamae1973.quantizeWindow_compactWindow

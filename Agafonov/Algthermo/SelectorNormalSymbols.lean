@@ -115,9 +115,3 @@ theorem selectorBalanced_randomDiscrepancy {q h : ℕ}
     (selectorAdaptiveRandom_isNormal (by decide) hh x hx) hp
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectorDimensionNormal_isNormal
-#print axioms Agafonov.Algthermo.selectorAdaptiveRandom_dimensionNormal
-#print axioms Agafonov.Algthermo.selectorAdaptiveRandom_isNormal
-#print axioms Agafonov.Algthermo.selectorBalanced_dimensionDiscrepancy
-#print axioms Agafonov.Algthermo.selectorBalanced_randomDiscrepancy

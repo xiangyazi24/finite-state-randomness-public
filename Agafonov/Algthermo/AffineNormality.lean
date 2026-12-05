@@ -566,10 +566,3 @@ theorem oneSlope : OneSlopeStatement := by
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.conditionalPrediction
-
-#print axioms Agafonov.Algthermo.affineOrder
-#print axioms Agafonov.Algthermo.normal_progression_frequency
-#print axioms Agafonov.Algthermo.normal_joint_singleton
-#print axioms Agafonov.Algthermo.oneSlope

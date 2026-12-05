@@ -170,7 +170,3 @@ theorem empiricalObservable_tendsto_of_all_limitProfiles
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.empiricalObservable_eq_windowAverage
-#print axioms Agafonov.Kamae1973.empiricalObservable_tendsto_of_limitProfile
-#print axioms Agafonov.Kamae1973.empiricalObservable_tendsto_of_all_limitProfiles

@@ -304,14 +304,3 @@ theorem selectorCausalWord_uniform {q : ℕ} {I : Type*} [Fintype I]
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.freshQueryTape_word
-#print axioms Agafonov.Algthermo.freshQueryWord_iff
-#print axioms Agafonov.Algthermo.freshQueryWord_uniform
-#print axioms Agafonov.Algthermo.freshQueryTuple_uniform
-#print axioms Agafonov.Algthermo.freshQueryTuple_mean
-#print axioms Agafonov.Algthermo.selectorSourceCount_mono
-#print axioms Agafonov.Algthermo.selectorSourceCount_step
-#print axioms Agafonov.Algthermo.selectorQueryIndex_injective
-#print axioms Agafonov.Algthermo.selectorQueryWord_eq_causalWord
-#print axioms Agafonov.Algthermo.selectorCausalWord_uniform

@@ -193,6 +193,3 @@ theorem wallSparse_irrational
   (wallSparse_liouville r hr a hinf).irrational
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallSparse_liouville
-#print axioms Agafonov.Wall1949.wallSparse_irrational

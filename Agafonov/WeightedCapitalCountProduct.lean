@@ -95,8 +95,5 @@ theorem log_capital_prefix_eq_count_sum (G : WeightedGambler α Q)
 
 end WeightedGambler
 
-#print axioms Agafonov.WeightedGambler.capital_prefix_eq_count_prod
-#print axioms Agafonov.WeightedGambler.capital_prefix_eq_zero_iff
-#print axioms Agafonov.WeightedGambler.log_capital_prefix_eq_count_sum
 
 end Agafonov

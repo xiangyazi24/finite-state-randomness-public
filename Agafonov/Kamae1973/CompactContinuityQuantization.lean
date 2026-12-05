@@ -392,5 +392,3 @@ theorem exists_fine_continuity_quantization
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_fine_continuity_quantization

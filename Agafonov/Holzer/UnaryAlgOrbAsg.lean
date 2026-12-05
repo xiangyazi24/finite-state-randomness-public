@@ -11,8 +11,6 @@ start.  The updates form one parallel assignment; this module gives the list and
 side conditions of the assignment stage.
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer.Alg
 
@@ -90,9 +88,9 @@ theorem orbLst_ind : AsgInd (orbLst n) := by
   unfold orbLst
   refine asgInd_append (asgInd_flatMap (fun h hh => ?_) ?_) ?_ ?_
   · rw [List.mem_range] at hh
-    simp (disch := omega) only [AsgInd, dpE, dnE, List.mem_cons, List.mem_nil_iff, or_false,
-      forall_eq, Ex.regs, List.mem_append, rg_eq_iff, ne_eq, not_or, not_false_eq_true, and_true, true_and, false_or, List.not_mem_nil,
-      false_imp_iff, implies_true, and_true, forall_const]
+    simp (disch := omega) only [AsgInd, dpE, dnE, List.mem_cons, or_false,
+      forall_eq, Ex.regs, List.mem_append, rg_eq_iff, ne_eq, not_or, and_true, false_or,
+      List.not_mem_nil, false_imp_iff, implies_true, and_true]
     omega
   · refine List.Nodup.pairwise_of_forall_ne List.nodup_range (fun x hx y hy hxy => ?_)
     rw [List.mem_range] at hx hy
@@ -100,10 +98,10 @@ theorem orbLst_ind : AsgInd (orbLst n) := by
     simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp hq
     rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;>
       simp (disch := omega) only [dpE, dnE, Ex.regs, List.mem_cons, List.mem_append,
-        rg_eq_iff, ne_eq, not_or, not_false_eq_true, and_true, true_and, false_or, List.not_mem_nil, or_false] <;> omega
+        rg_eq_iff, ne_eq, not_or, false_or, List.not_mem_nil, or_false] <;> omega
   · simp (disch := omega) only [AsgInd, sE, zE, Ex.neq, Ex.regs, List.mem_cons,
-      List.mem_nil_iff, or_false, forall_eq, List.mem_append, rg_eq_iff, ne_eq, not_or, not_false_eq_true, and_true, true_and, false_or,
-      List.not_mem_nil, false_imp_iff, implies_true, and_true, forall_const, true_and]
+      or_false, forall_eq, List.mem_append, rg_eq_iff, ne_eq, not_or, and_true, false_or,
+      List.not_mem_nil, false_imp_iff, implies_true, and_true]
     omega
   · intro p hp q hq
     obtain ⟨h, hh, hp⟩ := List.mem_flatMap.1 hp
@@ -111,6 +109,6 @@ theorem orbLst_ind : AsgInd (orbLst n) := by
     simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp hq
     rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;>
       simp (disch := omega) only [dpE, dnE, sE, zE, Ex.neq, Ex.regs, List.mem_cons,
-        List.mem_append, rg_eq_iff, ne_eq, not_or, not_false_eq_true, and_true, true_and, false_or, List.not_mem_nil, or_false] <;> omega
+        List.mem_append, rg_eq_iff, ne_eq, not_or, false_or, List.not_mem_nil, or_false] <;> omega
 
 end Agafonov.Holzer.Alg

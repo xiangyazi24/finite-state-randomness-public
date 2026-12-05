@@ -613,7 +613,3 @@ theorem caseOne_claimOne_finiteWord_of_universalRisk {q m : ℕ}
 end
 
 end Agafonov
-
-#print axioms Agafonov.caseOne_universalRiskWord_of_projectiveNeighbourhood
-#print axioms Agafonov.caseOne_almostSure_riskFrequency_of_universalWord
-#print axioms Agafonov.caseOne_claimOne_finiteWord_of_universalRisk

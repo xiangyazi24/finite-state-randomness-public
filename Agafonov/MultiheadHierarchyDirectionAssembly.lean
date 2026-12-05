@@ -411,12 +411,3 @@ theorem inverseClosure_exceeds_two_n :
     linarith
 
 end Agafonov.MultiheadHierarchyDirectionAssembly
-
-#print axioms Agafonov.MultiheadHierarchyDirectionAssembly.formalSlope_unique_direction
-#print axioms Agafonov.MultiheadHierarchyDirectionAssembly.boundedSlopeValues_unique_direction
-#print axioms Agafonov.MultiheadHierarchyDirectionAssembly.boundedMissingDirection
-#print axioms Agafonov.MultiheadHierarchyDirectionAssembly.formalSlope_increment
-#print axioms Agafonov.MultiheadHierarchyDirectionAssembly.formalCorridor_inverseStep
-#print axioms Agafonov.MultiheadHierarchyDirectionAssembly.pivotCorridor
-#print axioms Agafonov.MultiheadHierarchyDirectionAssembly.inverseClosure_formalSlope
-#print axioms Agafonov.MultiheadHierarchyDirectionAssembly.inverseClosure_exceeds_two_n

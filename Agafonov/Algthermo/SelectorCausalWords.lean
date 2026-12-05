@@ -234,14 +234,3 @@ theorem selectorCausalTape_output_tail {q : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectorCausalWord_length
-#print axioms Agafonov.Algthermo.selectorCausalTail_word
-#print axioms Agafonov.Algthermo.selectorCausalWord_selected
-#print axioms Agafonov.Algthermo.selectorCausalWord_rank_partition
-#print axioms Agafonov.Algthermo.selectorCausalTape_initial
-#print axioms Agafonov.Algthermo.selectorCausalTape_tail
-#print axioms Agafonov.Algthermo.selectorCausalTape_word
-#print axioms Agafonov.Algthermo.selectorCausalTape_selected
-#print axioms Agafonov.Algthermo.selectorCausalTape_proper_of_normal
-#print axioms Agafonov.Algthermo.selectorCausalTape_output_tail

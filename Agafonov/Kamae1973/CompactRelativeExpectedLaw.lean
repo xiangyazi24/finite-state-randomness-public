@@ -216,5 +216,3 @@ theorem relativeExpectedMeans_tendsto
   exact haverage
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.relativeExpectedMeans_tendsto

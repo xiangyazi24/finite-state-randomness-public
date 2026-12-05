@@ -410,14 +410,3 @@ theorem adaptiveAlphabetBalance {b h : ℕ} (hb : 2 ≤ b) (hh : 0 < h)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.adaptiveJointFrequency_marginal
-#print axioms Agafonov.Algthermo.adaptiveTapeCapital_pos
-#print axioms Agafonov.Algthermo.adaptiveTapeLogCapital
-#print axioms Agafonov.Algthermo.adaptiveAlphabetBalance_of_dimensionNormal
-#print axioms Agafonov.Algthermo.adaptiveRowLogScore_mean
-#print axioms Agafonov.Algthermo.adaptiveTapeLogCapital_rows
-#print axioms Agafonov.Algthermo.adaptiveAlphabetLogMean
-#print axioms Agafonov.Algthermo.adaptiveRowLogScore_decompose
-#print axioms Agafonov.Algthermo.adaptiveDiscrepancyScore_tendsto
-#print axioms Agafonov.Algthermo.adaptiveAlphabetBalance

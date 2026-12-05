@@ -461,26 +461,3 @@ theorem holzerGenBP_subset_nu (α : Type) [Finite α] [Nonempty α] (k : ℕ) (h
       (holzerGenSim_correct w (B w.length) head (emb w.length) c)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerGenSweep_length
-#print axioms Agafonov.Holzer.holzerGenSweep_functional
-#print axioms Agafonov.Holzer.holzerGenSweep_done
-#print axioms Agafonov.Holzer.holzerGenSweep_hit
-#print axioms Agafonov.Holzer.holzerGenLayer_length
-#print axioms Agafonov.Holzer.holzerGenLayer_functional
-#print axioms Agafonov.Holzer.holzerGenLayer_correct
-#print axioms Agafonov.Holzer.holzerGenLayers_length
-#print axioms Agafonov.Holzer.holzerGenLayers_functional
-#print axioms Agafonov.Holzer.holzerGenLayers_correct
-#print axioms Agafonov.Holzer.holzerGenTerminal_length
-#print axioms Agafonov.Holzer.holzerGenTerminal_functional
-#print axioms Agafonov.Holzer.holzerGenTerminal_correct
-#print axioms Agafonov.Holzer.holzerGenAcceptList_mem
-#print axioms Agafonov.Holzer.holzerGenAcceptList_bound
-#print axioms Agafonov.Holzer.holzerGenInitialize_length
-#print axioms Agafonov.Holzer.holzerGenInitialize_functional
-#print axioms Agafonov.Holzer.holzerGenInitialize_correct
-#print axioms Agafonov.Holzer.holzerGenSim_length
-#print axioms Agafonov.Holzer.holzerGenSim_functional
-#print axioms Agafonov.Holzer.holzerGenSim_correct
-#print axioms Agafonov.Holzer.holzerGenBP_subset_nu

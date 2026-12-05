@@ -43,6 +43,3 @@ theorem multihead_union_instability (h : ℕ) (hh : 2 ≤ h) :
     exact (max_le hXStrong hZStrong).trans_lt hlt
 
 end Agafonov
-
-#print axioms Agafonov.multihead_instability_theorem
-#print axioms Agafonov.multihead_union_instability

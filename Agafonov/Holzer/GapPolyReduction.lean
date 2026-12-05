@@ -86,5 +86,3 @@ theorem HolzerGapPolyReductionStatement_holds :
     exact (hRecognize w).trans (h.trans hg)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerGapPolyReductionStatement_holds

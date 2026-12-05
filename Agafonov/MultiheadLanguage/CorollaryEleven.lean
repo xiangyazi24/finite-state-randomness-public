@@ -424,5 +424,3 @@ theorem corollaryElevenStatement_holds : corollaryElevenStatement := by
     h hh (Nat.lt_of_not_ge hbad) hL
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.corollaryElevenStatement_holds

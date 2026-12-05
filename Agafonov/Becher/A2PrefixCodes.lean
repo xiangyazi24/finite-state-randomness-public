@@ -221,13 +221,3 @@ theorem positiveSmoothingStatement_holds : positiveSmoothingStatement := by
 
 end
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.kraftStatement_holds
-#print axioms Agafonov.Becher.A2.positiveWeights_exactCode
-#print axioms Agafonov.Becher.A2.positivePrefixCodeStatement_holds
-#print axioms Agafonov.Becher.A2.productPrefixCodeStatement_holds
-#print axioms Agafonov.Becher.A2.prefixDecodingStatement_holds
-#print axioms Agafonov.Becher.A2.entropyIn_eq_log_sum
-#print axioms Agafonov.Becher.A2.crossEntropyIn_eq_log_sum
-#print axioms Agafonov.Becher.A2.entropyMaximumStatement_holds
-#print axioms Agafonov.Becher.A2.positiveSmoothingStatement_holds

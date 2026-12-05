@@ -129,10 +129,3 @@ theorem hierarchyStream_upper_lt_one (h : ℕ) (R : ℕ → Bool) :
     _ < 1 := by linarith
 
 end Agafonov
-
-#print axioms Agafonov.repaired_gale_prefix
-#print axioms Agafonov.repairedStream_strongSuccessParameter
-#print axioms Agafonov.repairedStream_upper
-#print axioms Agafonov.hierarchyStream_strongSuccessParameter
-#print axioms Agafonov.hierarchyStream_upper
-#print axioms Agafonov.hierarchyStream_upper_lt_one

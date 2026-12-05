@@ -339,7 +339,3 @@ theorem existsSlopeCutoff
       mul_le_mul_of_nonneg_left hgrow hlam.le
 
 end Agafonov.MultiheadHierarchySlopes
-
-#print axioms Agafonov.MultiheadHierarchySlopes.speedOneLag
-#print axioms Agafonov.MultiheadHierarchySlopes.slopeBelowOneExponentLt
-#print axioms Agafonov.MultiheadHierarchySlopes.existsSlopeCutoff

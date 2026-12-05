@@ -340,5 +340,3 @@ theorem upper_tag_run_iff (w : List yrSigmaFour) :
     simp [upperTagControl,ha]
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.upper_tag_run_iff

@@ -6,11 +6,12 @@ public import Mathlib.Probability.ProductMeasure
 @[expose] public section
 noncomputable section
 namespace DoobSelection
-set_option linter.unusedSectionVars false
 open MeasureTheory Set
 open scoped BigOperators ENNReal
-variable {α : Type*} {Q : Type*} [Fintype α] [DecidableEq α]
-variable [MeasurableSpace α] [MeasurableSingletonClass α]
+variable {α : Type*} {Q : Type*}
+
+section Bernoulli
+variable [MeasurableSpace α]
 
 /-- The iid Bernoulli measure, with no full-support requirement. -/
 def bernoulli (μ : Measure α) : Measure (ℕ → α) := Measure.infinitePi (fun _ => μ)
@@ -18,19 +19,26 @@ def bernoulli (μ : Measure α) : Measure (ℕ → α) := Measure.infinitePi (fu
 instance bernoulli_isProbability (μ : Measure α) [IsProbabilityMeasure μ] :
     IsProbabilityMeasure (bernoulli μ) := by unfold bernoulli; infer_instance
 
+end Bernoulli
+
 /-- A finite-coordinate prefix, indexed without a default letter. -/
 def prefixVector (n : ℕ) (x : ℕ → α) : Fin n → α := fun i => x i
 
-theorem measurable_prefixVector (n : ℕ) : Measurable (prefixVector (α := α) n) := by
+theorem measurable_prefixVector [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α]
+    (n : ℕ) : Measurable (prefixVector (α := α) n) := by
   exact measurable_pi_lambda _ (fun i => measurable_pi_apply (i : ℕ))
 
 /-- An exact input prefix cylinder. -/
 def atom (n : ℕ) (w : Fin n → α) : Set (ℕ → α) := prefixVector n ⁻¹' {w}
 
-theorem measurableSet_atom (n : ℕ) (w : Fin n → α) : MeasurableSet (atom n w) :=
+theorem measurableSet_atom [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α]
+    (n : ℕ) (w : Fin n → α) : MeasurableSet (atom n w) :=
   measurable_prefixVector n (measurableSet_singleton w)
 
-theorem bernoulli_atom (μ : Measure α) [IsProbabilityMeasure μ]
+theorem bernoulli_atom [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] (μ : Measure α) [IsProbabilityMeasure μ]
     (n : ℕ) (w : Fin n → α) :
     bernoulli μ (atom n w) = wordMass (fun a => μ {a}) (List.ofFn w) := by
   let t : ℕ → Set α := fun i => if h : i < n then {w ⟨i,h⟩} else univ
@@ -54,7 +62,8 @@ theorem bernoulli_atom (μ : Measure α) [IsProbabilityMeasure μ]
   simp [t, Finset.mem_range.mp hi]
 
 /-- All finite input-history tests are measurable, even for arbitrary state types. -/
-theorem measurable_historyFunction {β : Type*} [MeasurableSpace β]
+theorem measurable_historyFunction [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] {β : Type*} [MeasurableSpace β]
     (n : ℕ) (f : List α → β) : Measurable (fun x : ℕ → α => f (prefixList x n)) := by
   exact (measurable_of_finite (fun w : Fin n → α => f (List.ofFn w))).comp
     (measurable_prefixVector n)
@@ -62,6 +71,17 @@ theorem measurable_historyFunction {β : Type*} [MeasurableSpace β]
 /-- Finite-horizon event that the selected output begins with the requested word. -/
 def prefixEvent (M : Selector α Q) (q : Q) (n : ℕ) (v : List α) : Set (ℕ → α) :=
   {x | v.IsPrefix (M.select q (prefixList x n))}
+
+/-- Once a prefix has been output, extending the input cannot retract it. -/
+theorem prefixEvent_mono [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α]
+    (M : Selector α Q) (q : Q) (v : List α) :
+    Monotone (fun n => prefixEvent M q n v) := by
+  intro n m h x hx
+  exact hx.trans (M.select_prefix_mono q x h)
+
+section PrefixMeasure
+variable [Fintype α] [DecidableEq α] [MeasurableSpace α] [MeasurableSingletonClass α]
 
 theorem measurableSet_prefixEvent (M : Selector α Q) (q : Q) (n : ℕ) (v : List α) :
     MeasurableSet (prefixEvent M q n v) := by
@@ -104,9 +124,16 @@ theorem bernoulli_prefixEvent (μ : Measure α) [IsProbabilityMeasure μ]
   rw [selectedPrefixMass, wordExpect_eq_sum]
   simp [s, Finset.sum_filter]
 
-theorem sum_letterMass (μ : Measure α) [IsProbabilityMeasure μ] : ∑ a, μ {a} = 1 := by
+end PrefixMeasure
+
+theorem sum_letterMass [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α]
+    (μ : Measure α) [IsProbabilityMeasure μ] : ∑ a, μ {a} = 1 := by
   rw [sum_measure_singleton]
   simp
+
+section CylinderBounds
+variable [Fintype α] [DecidableEq α] [MeasurableSpace α] [MeasurableSingletonClass α]
 
 /-- Finite-cylinder measure control, the weighted estimate used by the sources. -/
 theorem measure_prefixEvent_le (μ : Measure α) [IsProbabilityMeasure μ]
@@ -115,12 +142,6 @@ theorem measure_prefixEvent_le (μ : Measure α) [IsProbabilityMeasure μ]
   rw [bernoulli_prefixEvent]
   exact selectedPrefixMass_le _ (sum_letterMass μ) M q n v
 
-/-- Once a prefix has been output, extending the input cannot retract it. -/
-theorem prefixEvent_mono (M : Selector α Q) (q : Q) (v : List α) :
-    Monotone (fun n => prefixEvent M q n v) := by
-  intro n m h x hx
-  exact hx.trans (M.select_prefix_mono q x h)
-
 /-- The same cylinder bound holds when there is no finite input deadline. -/
 theorem measure_eventually_prefix_le (μ : Measure α) [IsProbabilityMeasure μ]
     (M : Selector α Q) (q : Q) (v : List α) :
@@ -128,8 +149,7 @@ theorem measure_eventually_prefix_le (μ : Measure α) [IsProbabilityMeasure μ]
   rw [(prefixEvent_mono M q v).measure_iUnion]
   exact iSup_le (fun n => measure_prefixEvent_le μ M q n v)
 
-#print axioms measure_eventually_prefix_le
-#print axioms bernoulli_atom
-#print axioms measurableSet_infiniteOutput
+end CylinderBounds
+
 end DoobSelection
 end

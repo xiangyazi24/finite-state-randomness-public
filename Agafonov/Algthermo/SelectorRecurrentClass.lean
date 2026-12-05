@@ -357,13 +357,3 @@ theorem selectorFreeClass_has_accepting {q : ℕ} (R : SelectionRule 2 1 (Fin q)
     exact h ⟨n,hn,ha⟩
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trailerFreeTransition_walk
-#print axioms Agafonov.Algthermo.trailerRecurrentVertex_reaches
-#print axioms Agafonov.Algthermo.trailerRecurrentVertex_advance
-#print axioms Agafonov.Algthermo.trailerRecurrentVertex_eventually
-#print axioms Agafonov.Algthermo.trailerExit_steering
-#print axioms Agafonov.Algthermo.trailerRecurrentVertex_closed
-#print axioms Agafonov.Algthermo.selectorFreeLabel_walk
-#print axioms Agafonov.Algthermo.selectorFreeClass_closed
-#print axioms Agafonov.Algthermo.selectorFreeClass_has_accepting

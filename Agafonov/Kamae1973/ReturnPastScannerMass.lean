@@ -737,9 +737,3 @@ theorem returnFiniteHistory_unfound_mass_le (μ : BlockFamily Bool)
   linarith
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnPastWindow_suffix_sum
-#print axioms Agafonov.Kamae1973.returnFiniteHistory_found_mass
-#print axioms Agafonov.Kamae1973.returnFiniteHistory_unfound_mass_le
-
-

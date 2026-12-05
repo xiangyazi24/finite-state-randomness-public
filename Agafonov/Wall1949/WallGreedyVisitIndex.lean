@@ -286,8 +286,3 @@ theorem wallGreedy_even_visit_index (n : ℕ) (hn : 1 ≤ n)
   exact ⟨hstrict, hnext⟩
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallGreedy_index_eq_of_val_eq
-#print axioms Agafonov.Wall1949.wallGreedy_odd_visit_index
-#print axioms Agafonov.Wall1949.wallGreedy_even_visit_index
-

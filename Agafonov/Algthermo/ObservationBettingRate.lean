@@ -142,6 +142,3 @@ theorem observationBettingRate_adim_le {b h q : ℕ} {Q : Type}
   exact (not_le_of_gt hsd) (adim_le_of_mem hmem)
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.exists_windowRestart_bound
-#print axioms Agafonov.Algthermo.observationBettingRate_adim_le

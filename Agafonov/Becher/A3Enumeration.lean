@@ -355,9 +355,3 @@ theorem rationalGoodSpecStatement_holds : rationalGoodSpecStatement := by
     exact (rationalTest_iff a H l (j+1) _ ha).mpr h
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.decodeDriver_surjective
-#print axioms Agafonov.Becher.A3.enumerationStatement_holds
-#print axioms Agafonov.Becher.A3.codedWord_surjective
-#print axioms Agafonov.Becher.A3.rationalTest_iff
-#print axioms Agafonov.Becher.A3.rationalGoodSpecStatement_holds

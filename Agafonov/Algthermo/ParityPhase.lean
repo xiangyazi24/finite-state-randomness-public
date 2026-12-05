@@ -725,13 +725,3 @@ theorem parity_not_holderGibbs (pA pB : ℝ)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.parity_reverse_weight
-#print axioms Agafonov.Algthermo.parity_cylinder_weights
-#print axioms Agafonov.Algthermo.reverse_word_probability_eq
-#print axioms Agafonov.Algthermo.reverse_cylinder_average_impossible
-#print axioms Agafonov.Algthermo.phaseTransition_pow
-#print axioms Agafonov.Algthermo.phaseTransition_tendsto
-#print axioms Agafonov.Algthermo.parity_word_ratio_limits
-#print axioms Agafonov.Algthermo.parity_odds_append
-#print axioms Agafonov.Algthermo.parity_not_holderGibbs

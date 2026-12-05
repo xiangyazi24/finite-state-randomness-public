@@ -118,6 +118,3 @@ theorem checksMachine_accepts_iff (K : ℕ) (hK : 3 ≤ K) (w : List (SigmaK K))
     exact key n le_rfl
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.checksMachine_step_iff
-#print axioms Agafonov.MultiheadLanguage.checksMachine_accepts_iff

@@ -203,6 +203,3 @@ theorem source_image_eq_outside {h : ℕ}
       (C.source_revealed u a' k hno).symm
 
 end Agafonov.MultiheadHierarchyExternalPaths
-
-#print axioms Agafonov.MultiheadHierarchyExternalPaths.choice_inverse_path
-#print axioms Agafonov.MultiheadHierarchyExternalPaths.source_image_eq_outside

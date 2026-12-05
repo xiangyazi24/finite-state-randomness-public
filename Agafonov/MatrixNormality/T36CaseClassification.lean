@@ -253,11 +253,3 @@ theorem t36_caseTwoSentence_iff_selected {q m : ℕ}
     exact ⟨F, ⟨w', hwlen'⟩, hF, hwpos', hpseudo', hAt'⟩
 
 end Agafonov
-
-#print axioms Agafonov.t36_selectedWitness_exists
-#print axioms Agafonov.t36_cases_exhaustive
-#print axioms Agafonov.t36_caseOne_caseTwo_disjoint
-#print axioms Agafonov.t36_caseZero_caseOne_disjoint
-#print axioms Agafonov.t36_caseZero_caseTwo_disjoint
-#print axioms Agafonov.t36_caseOneSentence_iff_selected
-#print axioms Agafonov.t36_caseTwoSentence_iff_selected

@@ -227,9 +227,3 @@ theorem offsetBadBlockVolume_mean
   rw [← Finset.mul_sum, mul_div_cancel_left₀ _ hLr, hcard, Nat.cast_sum]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.offsetBlockStarts_inside
-#print axioms Agafonov.Kamae1973.offsetBlockStarts_separated
-#print axioms Agafonov.Kamae1973.offsetBlockStarts_partition
-#print axioms Agafonov.Kamae1973.offsetUncoveredCount_lt
-#print axioms Agafonov.Kamae1973.offsetBadBlockVolume_mean

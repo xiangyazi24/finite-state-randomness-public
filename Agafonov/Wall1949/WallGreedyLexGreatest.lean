@@ -307,9 +307,5 @@ theorem wallGreedy_complement_lexLeast
   rw [hdouble] at hreverse
   exact hreverse
 
-#print axioms Agafonov.Wall1949.wallGreedy_prefix_window_agreement
-#print axioms Agafonov.Wall1949.wallGreedy_first_difference_blocker_existence
-#print axioms Agafonov.Wall1949.wallGreedy_lexGreatest
-#print axioms Agafonov.Wall1949.wallGreedy_complement_lexLeast
 
 end Agafonov.Wall1949

@@ -21,7 +21,7 @@ noncomputable section
 
 /-- A closed order-connected normal set containing zero has only
 the three possible positive halves. -/
-theorem normalTemperatures_positive_shape {b : ℕ} (hb : 2 ≤ b)
+private theorem normalTemperatures_pos_intersection_shape {b : ℕ} (hb : 2 ≤ b)
     (A : List (Fin b) → ℝ) (hA : IsWordEnergy A) :
     normalTemperatures A ∩ Set.Ioi 0 = ∅ ∨
       (∃ c : ℝ, 0 < c ∧
@@ -397,16 +397,3 @@ theorem normalNegative_unique {b : ℕ} (hb : 2 ≤ b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.normalTemperatures_positive_shape
-#print axioms Agafonov.Algthermo.normalTemperatures_of_wordBound
-#print axioms Agafonov.Algthermo.cylinderFamily_eq_of_law
-#print axioms Agafonov.Algthermo.blockEntropy_uniform_bound
-#print axioms Agafonov.Algthermo.uniformCylinder_of_entropyRate
-#print axioms Agafonov.Algthermo.uniformCylinder_entropyRate
-#print axioms Agafonov.Algthermo.uniformCylinder_meanEnergy
-#print axioms Agafonov.Algthermo.uniformCylinder_equilibrium
-#print axioms Agafonov.Algthermo.equilibrium_mean_between_normal
-#print axioms Agafonov.Algthermo.uniformUniqueEquilibrium_between_normal
-#print axioms Agafonov.Algthermo.normalPositive_unique
-#print axioms Agafonov.Algthermo.normalNegative_unique

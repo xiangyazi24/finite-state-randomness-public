@@ -183,6 +183,5 @@ theorem headerCmd_run (w : ℕ) (hW : 2 ≤ W) (hw : 0 < w) (hcap : w ≤ W) :
     (RunR.seq hloop (RunR.seq (initialBits_run w e hW heW)
       (RunR.seq (oddFlag_run w e 0 (e / 2) 0 hW (by omega)) (RunR.seq hy' hclear)))))
 
-#print axioms headerCmd_run
 
 end Agafonov.Holzer.Alg

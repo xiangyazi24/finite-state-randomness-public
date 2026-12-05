@@ -294,8 +294,3 @@ theorem adviceScheduledProgram_accepts {k q : ℕ} (M : HolzerMachine Bool k q)
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.adviceScheduledProgram_width
-#print axioms Agafonov.Holzer.adviceScheduledProgram_depth
-#print axioms Agafonov.Holzer.adviceScheduledProgram_det
-#print axioms Agafonov.Holzer.adviceScheduledProgram_accepts

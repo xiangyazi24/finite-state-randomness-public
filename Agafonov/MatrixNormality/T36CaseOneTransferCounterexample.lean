@@ -301,20 +301,3 @@ theorem t36Transfer_universalHypothesis_false :
   exact t36TransferEigenrow_not_caseOne hpoly
 
 end Agafonov
-
-#print axioms Agafonov.t36TransferFamily_positive
-#print axioms Agafonov.t36TransferFamily_nonnegative
-#print axioms Agafonov.t36TransferFamily_fair
-#print axioms Agafonov.t36TransferFamily_superfair
-#print axioms Agafonov.t36TransferFamily_star
-#print axioms Agafonov.t36TransferRiskRow_nonnegative
-#print axioms Agafonov.t36TransferRiskRow_caseOnePolynomial
-#print axioms Agafonov.t36TransferRiskRow_positiveRisk
-#print axioms Agafonov.t36TransferEigenrow_polynomial
-#print axioms Agafonov.t36TransferEigenrow_zeroDefects
-#print axioms Agafonov.t36TransferEigenrow_not_caseOne
-#print axioms Agafonov.t36TransferFamily_pseudoMixer
-#print axioms Agafonov.t36TransferFamily_closedSupport_unique
-#print axioms Agafonov.t36TransferFamily_bottomCertificate
-#print axioms Agafonov.t36Transfer_selectedWitness_false
-#print axioms Agafonov.t36Transfer_universalHypothesis_false

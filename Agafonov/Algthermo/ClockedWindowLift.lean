@@ -59,7 +59,7 @@ theorem clockedWindow_append {b t q k : ℕ}
 namespace ObservationBets
 
 /-- A virtual run factors through its state at the concatenation boundary. -/
-theorem virtualCapital_append {b k : ℕ} {Q : Type}
+private theorem clockedVirtualCapital_append {b k : ℕ} {Q : Type}
     (R : ObservationBets b k Q) (s : Q) (u v : List (View b k)) :
     R.virtualCapital s (u ++ v) =
       R.virtualCapital s u * R.virtualCapital (u.foldl R.next s) v := by
@@ -271,7 +271,7 @@ theorem clockedVirtualCapital_window_le {b t q k : ℕ} {Q : Type}
     (R.virtualCapital R.start (clockedWindow G x 0 (a + d)) : ℝ) ≤
       (R.virtualCapital R.start (clockedWindow G x 0 a) : ℝ) *
         (R.windowPotential B m (clockedWindow G x a d) : ℝ) := by
-  rw [clockedWindow_append, R.virtualCapital_append, Rat.cast_mul]
+  rw [clockedWindow_append, R.clockedVirtualCapital_append, Rat.cast_mul]
   have hw : (clockedWindow G x a d).length ≤ m := by
     rw [clockedWindow_length]
     exact hd
@@ -378,13 +378,3 @@ theorem exponentialGain_retained (P : ℕ → Prop) (hP : PositiveDensity P)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.clockedWindow_length
-#print axioms Agafonov.Algthermo.clockedWindow_succ
-#print axioms Agafonov.Algthermo.clockedWindow_append
-#print axioms Agafonov.Algthermo.ObservationBets.virtualCapital_append
-#print axioms Agafonov.Algthermo.ObservationBets.windowWager_capital_step
-#print axioms Agafonov.Algthermo.exists_clockedWindowGambler
-#print axioms Agafonov.Algthermo.clockedVirtualCapital_window_le
-#print axioms Agafonov.Algthermo.exists_clockedWindow_domination
-#print axioms Agafonov.Algthermo.exponentialGain_retained

@@ -7,27 +7,31 @@ noncomputable section
 namespace DoobSelection
 open MeasureTheory Set MeasurableSpace
 open scoped BigOperators ENNReal symmDiff
-set_option linter.unusedSectionVars false
-variable {α : Type*} [Fintype α] [DecidableEq α]
-variable [MeasurableSpace α] [MeasurableSingletonClass α]
+variable {α : Type*}
 
 /-- The algebra of arbitrary finite unions of equal-length prefix cylinders. -/
 def prefixAlgebra : Set (Set (ℕ → α)) :=
   {s | ∃ n, ∃ t : Set (Fin n → α), s = prefixVector n ⁻¹' t}
 
-theorem prefixAlgebra_univ : univ ∈ prefixAlgebra (α := α) :=
+theorem prefixAlgebra_univ [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] : univ ∈ prefixAlgebra (α := α) :=
   ⟨0, univ, by simp⟩
 
-theorem measurableSet_of_mem_prefixAlgebra {s : Set (ℕ → α)}
+theorem measurableSet_of_mem_prefixAlgebra [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] {s : Set (ℕ → α)}
     (hs : s ∈ prefixAlgebra) : MeasurableSet s := by
   obtain ⟨n, t, rfl⟩ := hs
   exact measurable_prefixVector n (Set.to_countable t).measurableSet
 
-theorem prefixAlgebra_enlarge {s : Set (ℕ → α)} {n N : ℕ}
+theorem prefixAlgebra_enlarge [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] {s : Set (ℕ → α)} {n N : ℕ}
     (t : Set (Fin n → α)) (hs : s = prefixVector n ⁻¹' t) (h : n ≤ N) :
     ∃ T : Set (Fin N → α), s = prefixVector N ⁻¹' T := by
   refine ⟨(fun w i => w (Fin.castLE h i)) ⁻¹' t, ?_⟩
   exact hs
+
+section MeasureDomination
+variable [Fintype α] [DecidableEq α] [MeasurableSpace α] [MeasurableSingletonClass α]
 
 theorem prefixAlgebra_isSetRing : IsSetRing (prefixAlgebra (α := α)) where
   empty_mem := ⟨0, ∅, by simp⟩
@@ -99,6 +103,7 @@ theorem measure_le_of_prefixAtom_le (ν μ : Measure (ℕ → α))
     _ = μ s + (μ + ν) (t ∆ s) := by rw [Measure.add_apply, add_assoc]
     _ ≤ μ s + ε := add_le_add le_rfl hclose.le
 
-#print axioms measure_le_of_prefixAtom_le
+end MeasureDomination
+
 end DoobSelection
 end

@@ -524,6 +524,3 @@ theorem lemma25_short_pseudo_mixer {q m : ℕ}
   exact ⟨w, hwPseudo, hwLen⟩
 
 end Agafonov
-
-#print axioms Agafonov.lemma25_short_pseudo_mixer
-

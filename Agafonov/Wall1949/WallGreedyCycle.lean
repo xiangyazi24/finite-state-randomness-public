@@ -786,14 +786,3 @@ theorem wallGreedy_return (n : ℕ) (hn : 1 ≤ n) :
   simpa only [wallGreedy_zero] using h
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallGreedy_step
-#print axioms Agafonov.Wall1949.wallGreedy_step_mod
-#print axioms Agafonov.Wall1949.wallGreedy_doubling_preimages
-#print axioms Agafonov.Wall1949.wallGreedy_two_parents
-#print axioms Agafonov.Wall1949.wallGreedy_first_repeat_root
-#print axioms Agafonov.Wall1949.wallGreedy_first_repeat_ge
-#print axioms Agafonov.Wall1949.wallGreedy_first_repeat
-#print axioms Agafonov.Wall1949.wallGreedy_theoremNine
-#print axioms Agafonov.Wall1949.wallGreedy_last
-#print axioms Agafonov.Wall1949.wallGreedy_return

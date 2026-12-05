@@ -673,13 +673,3 @@ theorem compensatedCapital_increment_le {q m : ℕ}
         ((Real.log q + 1 : ℝ) : WithBot ℝ) := by ac_rfl
 
 end Agafonov
-
-#print axioms Agafonov.wordMatrix_eq_wordMatrixList
-#print axioms Agafonov.logCapital_supermartingale
-#print axioms Agafonov.logCapital_absorbsBottom
-#print axioms Agafonov.wordRisk_nonneg
-#print axioms Agafonov.wordRisk_le_one
-#print axioms Agafonov.wordRisk_smul
-#print axioms Agafonov.riskCompensator_append
-#print axioms Agafonov.compensatedCapital_supermartingale
-#print axioms Agafonov.compensatedCapital_increment_le

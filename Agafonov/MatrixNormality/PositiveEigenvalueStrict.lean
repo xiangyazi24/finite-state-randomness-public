@@ -290,7 +290,5 @@ theorem positiveMatrix_eigenvalue_norm_lt
   exact hμ (positiveMatrix_eigenvalue_norm_eq
     hm A hA x c hx hxA μ z hz hzA hNorm)
 
-#print axioms Agafonov.positiveMatrix_eigenvalue_norm_eq
-#print axioms Agafonov.positiveMatrix_eigenvalue_norm_lt
 
 end Agafonov

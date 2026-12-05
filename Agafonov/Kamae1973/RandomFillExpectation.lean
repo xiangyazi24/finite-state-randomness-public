@@ -436,9 +436,3 @@ theorem wordCount_randomFill_eq_sum_hit
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.measurable_randomFillHit
-#print axioms Agafonov.Kamae1973.randomFillHit_integral
-#print axioms Agafonov.Kamae1973.centeredFillHit_integral
-#print axioms Agafonov.Kamae1973.abs_centeredFillHit_le_one
-#print axioms Agafonov.Kamae1973.wordCount_randomFill_eq_sum_hit

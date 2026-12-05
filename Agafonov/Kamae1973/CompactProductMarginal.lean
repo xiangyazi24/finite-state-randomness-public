@@ -96,5 +96,3 @@ theorem integral_infinitePi_prefix
         rw [infinitePi_map_prefix P r]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.integral_infinitePi_prefix

@@ -90,7 +90,6 @@ theorem CReg.icur {E : (Fin r → ℕ) → CurEnv} (hE : EnvReg E)
   exact CReg.mk (RegComp.const r 8) (RegComp.sub hh (RegComp.const r 1)) ha hl hs ht
     (RegComp.const r 0)
 
-set_option maxHeartbeats 1000000 in
 theorem CReg.child {E : (Fin r → ℕ) → CurEnv} (hE : EnvReg E)
     {x : (Fin r → ℕ) → CurN} (hx : CReg x) {bt : (Fin r → ℕ) → ℕ} (hbt : RegComp r bt) :
     CReg (fun y => childN (E y) (x y) (bt y)) := by

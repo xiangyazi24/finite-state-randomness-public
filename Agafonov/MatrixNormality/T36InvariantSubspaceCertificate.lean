@@ -225,5 +225,3 @@ theorem massStableRow_iff_invariantSubspaceCertificate {q m : ℕ}
       _ = 0 := by simp [hzero]
 
 end Agafonov
-
-#print axioms Agafonov.massStableRow_iff_invariantSubspaceCertificate

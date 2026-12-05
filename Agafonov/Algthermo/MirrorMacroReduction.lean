@@ -133,12 +133,3 @@ theorem binaryMacroFold_reflection (l s : List Word) (p : ℕ)
   mirrorMacroFold_reflection List.reverse List.reverse_reverse l s p hs
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroStep_reduced
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroStep_inverse
-#print axioms Agafonov.Algthermo.Storage.reflectedMacros_cons
-#print axioms Agafonov.Algthermo.Storage.reflectedMacros_length
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroFold_reduced
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroFold_reflection
-#print axioms Agafonov.Algthermo.Storage.reflectedPair_length
-#print axioms Agafonov.Algthermo.Storage.binaryMacroFold_reflection

@@ -387,13 +387,3 @@ theorem rhoCond_nonneg {b : ℕ} (x y : ℕ → Fin b) : 0 ≤ rhoCond x y :=
   zero_le
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.Transducer.computes_unique
-#print axioms Agafonov.Becher.Transducer.config_congr
-#print axioms Agafonov.Becher.copyTransducer_computes
-#print axioms Agafonov.Becher.copyTransducer_oneToOne
-#print axioms Agafonov.Becher.copyTransducer_ratio
-#print axioms Agafonov.Becher.rho_le_ratio
-#print axioms Agafonov.Becher.rho_le_one
-#print axioms Agafonov.Becher.rhoCond_le_rho
-#print axioms Agafonov.Becher.rhoCond_nonneg

@@ -193,7 +193,6 @@ theorem classDimensionCompression_holds : classDimensionCompressionStatement := 
       obtain ⟨P, h⟩ := predictor_rates_of_compressor C.val C.property hε
       exact ⟨P, fun S => (h S.val).2⟩
 
-#print axioms classDimensionCompression_holds
 
 end
 end Agafonov.FSD.BHV

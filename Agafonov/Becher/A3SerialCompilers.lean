@@ -555,5 +555,3 @@ theorem serialization_compiler_holds :
 end
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.serialization_compiler_holds

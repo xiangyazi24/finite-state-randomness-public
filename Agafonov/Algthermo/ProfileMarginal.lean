@@ -136,11 +136,3 @@ theorem tendsto_of_infinite_refinement {V : Type*} [TopologicalSpace V]
     exact False.elim (hTS ht hn)
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.stationary_letter_marginal
-
-#print axioms Agafonov.Algthermo.stationary_letter_expectation
-
-#print axioms Agafonov.Algthermo.tendsto_finite_correlation
-
-#print axioms Agafonov.Algthermo.tendsto_of_infinite_refinement

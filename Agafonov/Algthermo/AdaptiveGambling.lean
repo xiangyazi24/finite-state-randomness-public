@@ -333,11 +333,3 @@ theorem adaptiveGambling : AdaptiveGamblingStatement := by
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.adaptiveExponentialGain_of_notDimensionNormal
-#print axioms Agafonov.Algthermo.adaptiveRandom_implies_dimensionNormal
-#print axioms Agafonov.Algthermo.adaptiveRecurrentLetter_occurs
-#print axioms Agafonov.Algthermo.adaptiveRowLogScore_eventually_bounded
-#print axioms Agafonov.Algthermo.dimensionNormal_adaptiveCapital_bddAbove
-#print axioms Agafonov.Algthermo.dimensionNormal_implies_adaptiveRandom
-#print axioms Agafonov.Algthermo.adaptiveGambling

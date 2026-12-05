@@ -250,6 +250,3 @@ theorem ae_finitePositiveTopGap :
   exact ⟨hβ, finitePositiveTopGap_of_positiveTopGap β hβ hgap⟩
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.ae_positiveTopGap
-#print axioms Agafonov.Wall1949.ae_finitePositiveTopGap

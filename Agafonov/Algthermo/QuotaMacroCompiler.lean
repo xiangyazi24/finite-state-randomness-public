@@ -454,5 +454,3 @@ theorem quotaClocked_macroNormal {b h s k : ℕ} (hb : 2 ≤ b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.quotaClocked_macroNormal

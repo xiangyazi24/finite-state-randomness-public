@@ -427,7 +427,3 @@ theorem ADSD_empiricalBlock_pinsker {b : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.ADSD_KL_pinsker_extended
-#print axioms Agafonov.ADSD_KL_pinsker_finite
-#print axioms Agafonov.ADSD_empiricalBlock_pinsker

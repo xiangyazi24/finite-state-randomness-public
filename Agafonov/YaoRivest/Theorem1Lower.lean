@@ -297,5 +297,3 @@ theorem lower_bound_heads (k b : ℕ) (hb : 1 ≤ b) (h : langPal b ∈ R Sigma3
     (run g).first (run g).last (run g).valid (run g).accepting hpat hunc
 
 end Agafonov.YaoRivest
-
-#print axioms Agafonov.YaoRivest.lower_bound_heads

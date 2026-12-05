@@ -212,7 +212,3 @@ theorem ADSD_KL_moving_tendsto_zero_of_face {b : ℕ}
 end
 
 end Agafonov
-
-#print axioms Agafonov.ADSD_KL_to_fixed_zero_iff_eventually_face
-#print axioms Agafonov.ADSD_KL_reverse_tendsto_zero
-#print axioms Agafonov.ADSD_KL_moving_tendsto_zero_of_face

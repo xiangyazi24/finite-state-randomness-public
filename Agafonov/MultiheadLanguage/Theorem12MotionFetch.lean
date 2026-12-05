@@ -393,9 +393,3 @@ theorem twelveMotion_phase_fetch {α : Type} {h q B : ℕ}
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_expand_auxiliary
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_routine_bound
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_fetch_idle_exists
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_fetch_exists
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_phase_fetch

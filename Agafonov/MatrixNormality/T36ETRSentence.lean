@@ -199,6 +199,3 @@ theorem t36_caseTwo_etr_correct {q m : ℕ}
         ⟨⟨hCert, hLength, hPseudo⟩, hAt⟩
 
 end Agafonov
-
-#print axioms Agafonov.t36_caseOne_etr_correct
-#print axioms Agafonov.t36_caseTwo_etr_correct

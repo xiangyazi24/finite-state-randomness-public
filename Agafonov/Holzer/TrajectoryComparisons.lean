@@ -55,6 +55,5 @@ def HolzerDefinedTimeTheoremNineteenStatement : Prop :=
       HolzerUniformClass Bool k true false) →
   HolzerUniformNCClass = LogspaceL
 
-#print axioms holzerDeterministicTheoremSeventeen_holds
 
 end Agafonov.Holzer

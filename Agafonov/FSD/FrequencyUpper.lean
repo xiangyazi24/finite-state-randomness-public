@@ -232,9 +232,5 @@ theorem rationalExactFrequency_dim_le (a : ℚ) (ha : 0 ≤ a) (ha' : a ≤ 1) :
   exact ((cross_continuous_left (p : ℝ)).continuousAt.tendsto.comp hf).eventually
     (Iio_mem_nhds ht) |>.mono (fun _ h => le_of_lt h)
 
-#print axioms binaryEntropy_continuous
-#print axioms binaryEntropy_endpoints
-#print axioms upperFrequency_dim_le
-#print axioms rationalExactFrequency_dim_le
 
 end Agafonov.FSD

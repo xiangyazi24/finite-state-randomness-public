@@ -345,11 +345,3 @@ theorem caseTwo_choosePositivePseudoMixer_short_word
   exact ⟨E, hE, hClosed, w', hwpos', hw', hwlen'⟩
 
 end Agafonov
-
-#print axioms Agafonov.Selector.exists_word_satisfying_length_le_card_sub_one
-#print axioms Agafonov.Selector.exists_positive_word_satisfying_length_le_card
-#print axioms Agafonov.pseudoMixingConfiguration_card_eq
-#print axioms Agafonov.pseudoMixingConfiguration_card_le
-#print axioms Agafonov.pseudoMixing_short_word
-#print axioms Agafonov.pseudoMixing_short_positive_word
-#print axioms Agafonov.caseTwo_choosePositivePseudoMixer_short_word

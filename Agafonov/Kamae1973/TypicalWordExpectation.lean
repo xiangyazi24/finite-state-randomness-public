@@ -313,7 +313,7 @@ private theorem internalOccurrenceCount_cast_sum {b L r : ℕ}
         then (1 : ℝ) else 0 := by
       rw [Finset.sum_filter]
 
-private theorem finiteExpectation_internalOccurrenceCount {b L r : ℕ}
+theorem finiteExpectation_internalOccurrenceCount {b L r : ℕ}
     (P : LetterDistribution b) (hr : r ≤ L)
     (w : Fin r → Fin b) :
     finiteExpectation (bernoulliWordLaw P L)
@@ -414,12 +414,3 @@ theorem internalFrequency_expectation_bias {b L r : ℕ}
 end Kamae1973
 
 end Agafonov
-
-#print axioms Agafonov.LetterDistribution.exists_prob_pos
-#print axioms Agafonov.LetterDistribution.positiveLetter_spec
-#print axioms Agafonov.Kamae1973.bernoulliWordLaw_nonneg
-#print axioms Agafonov.Kamae1973.bernoulliWordLaw_sum
-#print axioms Agafonov.Kamae1973.bernoulliWordLaw_eq_wordMass
-#print axioms Agafonov.Kamae1973.internalOccurrenceCount_le
-#print axioms Agafonov.Kamae1973.finiteExpectation_internalFrequency
-#print axioms Agafonov.Kamae1973.internalFrequency_expectation_bias

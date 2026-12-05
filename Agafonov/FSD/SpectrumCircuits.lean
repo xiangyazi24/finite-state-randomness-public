@@ -498,7 +498,5 @@ theorem spectrumCircuit_recognizes (r : ℚ) :
     simpa only [List.length_ofFn] using binaryValue_lt (List.ofFn x)
   rw [termValue_selected r n J hJ, spectrum_at_word, List.length_ofFn]
 
-#print axioms spectrumCircuit_bounds
-#print axioms spectrumCircuit_recognizes
 
 end Agafonov.FSD

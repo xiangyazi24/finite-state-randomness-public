@@ -281,9 +281,3 @@ theorem reindex_pairLaw_eq_law {A B : Type*}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.selectedBlockStart_injective
-#print axioms Agafonov.Kamae1973.selectedSecondLaw_sum_eq_one
-#print axioms Agafonov.Kamae1973.selectedCoordinateLaw_snd
-#print axioms Agafonov.Kamae1973.selectedPairLaw_sum_eq_one
-#print axioms Agafonov.Kamae1973.reindex_pairLaw_eq_law

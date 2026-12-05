@@ -548,24 +548,3 @@ theorem sliceCount : sliceCountStatement := by
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.Control.trace_none_succ
-
-#print axioms Agafonov.Algthermo.Storage.Control.trace_none_add
-
-#print axioms Agafonov.Algthermo.Storage.slice_count_bound
-#print axioms Agafonov.Algthermo.Storage.slice_positions_disjoint
-#print axioms Agafonov.Algthermo.Storage.sliceCount
-
-#print axioms Agafonov.Algthermo.Storage.localTerminal_trace_none_succ
-#print axioms Agafonov.Algthermo.Storage.localTerminalTime_spec
-#print axioms Agafonov.Algthermo.Storage.localTerminalTime_le
-#print axioms Agafonov.Algthermo.Storage.localTerminalTime_eq
-#print axioms Agafonov.Algthermo.Storage.localTerminalTime_le_bound
-#print axioms Agafonov.Algthermo.Storage.localTerminalAt_time_le_bound
-#print axioms Agafonov.Algthermo.Storage.replacementLength_le_bound
-#print axioms Agafonov.Algthermo.Storage.linearTime_of_snapshotClock_bound
-
-#print axioms Agafonov.Algthermo.Storage.advance_height_le
-#print axioms Agafonov.Algthermo.Storage.localControl_trace_height_le
-#print axioms Agafonov.Algthermo.Storage.localTerminal_height_le_bound

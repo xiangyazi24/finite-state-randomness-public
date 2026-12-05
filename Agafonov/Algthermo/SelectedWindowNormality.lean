@@ -373,15 +373,3 @@ theorem normalOutput_of_affineOrthogonal (e : ℕ → ℕ) (he : StrictMono e)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectedWindowTerm_tendsto
-#print axioms Agafonov.Algthermo.selectedWindowSum_tendsto
-#print axioms Agafonov.Algthermo.selectedCutoff_tendsto
-#print axioms Agafonov.Algthermo.shortSelectedRank_tendsto
-#print axioms Agafonov.Algthermo.selectedRankTerm_abs_le
-#print axioms Agafonov.Algthermo.selectedRank_discard_bound
-#print axioms Agafonov.Algthermo.selectedRank_normalized_discard_le
-#print axioms Agafonov.Algthermo.selectedRank_centered_tendsto
-#print axioms Agafonov.Algthermo.selectedRank_sum_count
-#print axioms Agafonov.Algthermo.selectedWord_scaled_tendsto
-#print axioms Agafonov.Algthermo.normalOutput_of_affineOrthogonal

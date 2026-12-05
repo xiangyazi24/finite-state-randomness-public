@@ -315,6 +315,3 @@ theorem paintedStages_pairCoordinateConverge {C : Type*}
       x ν N hN β hβ hratio hstage r)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.paintedStages_pairConverge
-#print axioms Agafonov.Kamae1973.paintedStages_pairCoordinateConverge

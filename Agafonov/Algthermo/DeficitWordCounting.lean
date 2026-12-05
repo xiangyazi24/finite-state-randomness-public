@@ -100,7 +100,3 @@ theorem negativeNormal_excluded_of_deficitFamilies {b : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.negativePressureAtLength_ge_of_wordFamily
-#print axioms Agafonov.Algthermo.negativePressure_ge_of_cofinalWordFamilies
-#print axioms Agafonov.Algthermo.negativeNormal_excluded_of_deficitFamilies

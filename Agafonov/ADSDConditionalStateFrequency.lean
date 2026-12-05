@@ -68,6 +68,3 @@ theorem normal_conditional_stateLetter_frequency (M : Selector (Fin b) Q)
 
 end Selector
 end Agafonov
-
-#print axioms Agafonov.Selector.stateCount_eq_sum_stateLetterCount
-#print axioms Agafonov.Selector.normal_conditional_stateLetter_frequency

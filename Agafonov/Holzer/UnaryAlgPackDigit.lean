@@ -78,6 +78,5 @@ theorem writeEntry_run {B W M : ℕ} (t : Tab (n + 1)) (ht : TabOk t)
     simpa only [RMState.setReg, writeEntry, ρ, Function.update_idem] using
       (RMExec.ifZ_nz (c := clrR (packDigit n)) (show 0 < s.reg (rDef n) by omega) hseq)
 
-#print axioms writeEntry_run
 
 end Agafonov.Holzer.Alg

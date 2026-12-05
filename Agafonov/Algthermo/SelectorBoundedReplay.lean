@@ -11,7 +11,7 @@ noncomputable section
 
 /-- Equal physical durations have uniformly comparable production
 counts under bounded discrepancy, including the initial transient. -/
-theorem discrepancyEqualIntervalBound (P : ℕ → Prop)
+private theorem replay_discrepancyEqualIntervalBound (P : ℕ → Prop)
     (hP : BoundedDiscrepancy P) :
     ∃ B : ℕ, ∀ a c d : ℕ, retained P (c + d) - retained P c ≤
       retained P (a + d) - retained P a + B := by
@@ -308,7 +308,7 @@ theorem exists_selectorReplay_capital {q r k : ℕ}
       ∀ n, H.finiteNormalizedCapital (prefixList x n) =
         G.finiteNormalizedCapital
           (prefixList (output x (selectorPhysicalFlag S x)) (retained (selectorPhysicalFlag S x) n)) := by
-  obtain ⟨B, hB⟩ := discrepancyEqualIntervalBound _ hd
+  obtain ⟨B, hB⟩ := replay_discrepancyEqualIntervalBound _ hd
   let H := selectorReplayMachine S G (B + 2)
   let e := Fintype.equivFin (SelectorReplayState q r k (B + 2))
   refine ⟨Fintype.card (SelectorReplayState q r k (B + 2)), reindexAdaptive H e, ?_⟩
@@ -323,7 +323,3 @@ theorem exists_selectorReplay_capital {q r k : ℕ}
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.discrepancyEqualIntervalBound
-#print axioms Agafonov.Algthermo.selectorReplayMachine_capital
-#print axioms Agafonov.Algthermo.exists_selectorReplay_capital

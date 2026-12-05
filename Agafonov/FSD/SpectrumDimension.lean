@@ -27,5 +27,3 @@ theorem spectrumDimension_holds : spectrumDimensionStatement := by
     · simpa only [if_neg hw, mul_zero, add_zero] using h)
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.spectrumDimension_holds

@@ -549,21 +549,3 @@ end AffineProbeSchedule
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.affineConditionalMass_cast
-#print axioms Agafonov.Algthermo.affineConditionalMass_empty
-#print axioms Agafonov.Algthermo.affineConditionalMass_full
-#print axioms Agafonov.Algthermo.affineConditionalMass_pos
-#print axioms Agafonov.Algthermo.affineConditionalMass_children
-#print axioms Agafonov.Algthermo.affineConditionalWager_pos
-#print axioms Agafonov.Algthermo.affineConditionalWager_sum
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_context
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_memory
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_initial_factor
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_off_factor
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_target_factor
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_partial_capital
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_warmup_capital
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_cycle_capital
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_log_capital
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_exponentialGain

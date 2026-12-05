@@ -304,15 +304,3 @@ theorem holzerNuDiClass_eq (α : Type) (k : ℕ) (mode : HolzerTrajectory) (oneW
   exact ⟨hf,hn,hk,r,D,fun _ => hd,fun hw' => how (hw hw'),hdi,he.trans hl⟩
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerSubsetStep_rep
-#print axioms Agafonov.Holzer.holzerSubsetStep_lift
-#print axioms Agafonov.Holzer.holzerSubsetRun_rep
-#print axioms Agafonov.Holzer.holzerSubsetRun_exists
-#print axioms Agafonov.Holzer.holzerSubsetBlocked_source
-#print axioms Agafonov.Holzer.holzerSubsetPadded_transfer
-#print axioms Agafonov.Holzer.holzerSubsetExecution_P
-#print axioms Agafonov.Holzer.holzerSubsetExecution_F
-#print axioms Agafonov.Holzer.holzerSubsetExecution_U
-#print axioms Agafonov.Holzer.holzerNuSubsetClaim_holds
-#print axioms Agafonov.Holzer.holzerNuDiClass_eq

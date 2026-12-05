@@ -91,5 +91,3 @@ theorem eventually_small_block_ratio {P : Type*}
     exact (not_le_of_gt hcl) (hrate.trans (rates T p hp))
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.eventually_small_block_ratio

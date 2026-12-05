@@ -8,7 +8,6 @@ The complete step either returns a blocked configuration or represents the
 next configuration in the simulation for Holzer's Theorem 17.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 
@@ -756,6 +755,5 @@ theorem ordStep (B : ℕ) :
   · intro W M p s hs hp
     exact hp.1.1.1.1.good.hf
 
-#print axioms ordStep
 
 end Agafonov.Holzer.Alg

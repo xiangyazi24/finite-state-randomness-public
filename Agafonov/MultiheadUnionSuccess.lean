@@ -333,6 +333,3 @@ theorem union_success_shift
 
 end Multihead
 end Agafonov
-
-#print axioms Agafonov.MultiheadGambler.union_gale_shift_ge
-#print axioms Agafonov.Multihead.union_success_shift

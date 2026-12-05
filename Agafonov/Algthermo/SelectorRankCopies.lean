@@ -476,15 +476,3 @@ theorem selectorRankCopy_deficient {q : ℕ} (S : Selector (Fin 2) (Fin q))
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.rankCopyCount_le
-#print axioms Agafonov.Algthermo.rankCopyCount_lower
-#print axioms Agafonov.Algthermo.rankCopyCount_step
-#print axioms Agafonov.Algthermo.rankCopyExceptions_le
-#print axioms Agafonov.Algthermo.rankCopyExceptions_step
-#print axioms Agafonov.Algthermo.rankCopyTape_even
-#print axioms Agafonov.Algthermo.rankCopyTape_copied
-#print axioms Agafonov.Algthermo.rankCopyMisses_le
-#print axioms Agafonov.Algthermo.rankCopyMisses_le_exceptions
-#print axioms Agafonov.Algthermo.rankCopy_not_dimensionNormal
-#print axioms Agafonov.Algthermo.selectorRankCopy_deficient

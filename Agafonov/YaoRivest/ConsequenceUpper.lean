@@ -739,10 +739,3 @@ theorem yr_lang_complement_upper_holds (_hI : c1IntersectionRegularStatement)
   exact hmem
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.yr_program_halts
-#print axioms Agafonov.MultiheadLanguage.yr_program_complement_mem
-#print axioms Agafonov.MultiheadLanguage.yr_pair_program_spec
-#print axioms Agafonov.MultiheadLanguage.yr_count_program_spec
-#print axioms Agafonov.MultiheadLanguage.yr_test_programs_iff
-#print axioms Agafonov.MultiheadLanguage.yr_lang_complement_upper_holds

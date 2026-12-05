@@ -531,6 +531,3 @@ theorem rho_lt_one_of_not_normal {b : ℕ} (hb : 2 ≤ b) (x : ℕ → Fin b)
 end
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.groupedBlock_product_sum
-#print axioms Agafonov.Becher.rho_lt_one_of_not_normal

@@ -334,14 +334,3 @@ theorem t36StationaryETR_satisfiable_iff_open {q m : ℕ}
   exact t36CloseFormula_satisfiable_iff _
 
 end Agafonov
-
-#print axioms Agafonov.t36StationaryVars_count
-#print axioms Agafonov.t36StationaryAndFin_eval
-#print axioms Agafonov.t36StationaryAndFin_quantifierFree
-#print axioms Agafonov.t36StationaryEntryAtom_quantifierFree
-#print axioms Agafonov.t36StationaryEntryAtom_eval_iff
-#print axioms Agafonov.t36StationaryEntries_eval_iff
-#print axioms Agafonov.t36StationaryEntries_restrictedEval
-#print axioms Agafonov.t36StationaryOpenETR_quantifierFree
-#print axioms Agafonov.t36StationaryETR_existentialPositive
-#print axioms Agafonov.t36StationaryETR_satisfiable_iff_open

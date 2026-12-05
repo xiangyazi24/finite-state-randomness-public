@@ -423,6 +423,3 @@ theorem exists_compactNormal_lift_of_quantization
   exact ⟨ξ, hξ.1, hξ.2⟩
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.relativeBernoulli_ae_compactNormal
-#print axioms Agafonov.Kamae1973.exists_compactNormal_lift_of_quantization

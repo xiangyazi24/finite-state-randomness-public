@@ -347,5 +347,3 @@ theorem holzer_oneHead_regular {α : Type} {q : ℕ}
   exact (Set.finite_range g).subset hs
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzer_oneHead_regular

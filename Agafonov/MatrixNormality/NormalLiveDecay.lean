@@ -506,7 +506,7 @@ private theorem tSeven_all_prefix_decay {q m : ℕ}
         _ = C₀ * Real.exp (-γ * (n : ℝ)) := by
           dsimp [C₀]
           rw [sub_eq_add_neg, Real.exp_add]
-          ring
+          ring_nf
         _ ≤ C * Real.exp (-γ * (n : ℝ)) := by
           apply mul_le_mul_of_nonneg_right _ (Real.exp_nonneg _)
           dsimp [C]
@@ -601,11 +601,5 @@ theorem tSeven_live_exponential {q m : ℕ}
   exact tSeven_live_exponential_of_CL10
     hq M hM hsf β hβ hCL10 X hX v hv
 
-#print axioms tSeven_prefix_nonneg
-#print axioms tSeven_prefix_action
-#print axioms tSeven_good_fin_iff_list
-#print axioms tSeven_live_aligned_product
-#print axioms tSeven_live_exponential_of_CL10
-#print axioms tSeven_live_exponential
 
 end Agafonov

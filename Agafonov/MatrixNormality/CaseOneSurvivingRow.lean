@@ -104,8 +104,5 @@ theorem caseOne_exists_surviving_decaying_row {q m : ℕ} (hq : 0 < q)
   exact ⟨_, hv, hsurv, fun X hX =>
     caseOne_survivor_decay hq M hM hsuperfair α hα hgood _ hv hsurv X hX⟩
 
-#print axioms Agafonov.closedSupport_row_survives
-#print axioms Agafonov.closedSupport_indicator_survives
-#print axioms Agafonov.caseOne_exists_surviving_decaying_row
 
 end Agafonov

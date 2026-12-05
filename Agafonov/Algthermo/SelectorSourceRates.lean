@@ -71,6 +71,3 @@ theorem allHeadNormal_of_logRate_bound {b : ℕ} (hb : 2 ≤ b)
   exact dimensionNormal_of_logRate_bound hb hh x (hbound h hh)
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.dimensionNormal_of_logRate_bound
-#print axioms Agafonov.Algthermo.allHeadNormal_of_logRate_bound

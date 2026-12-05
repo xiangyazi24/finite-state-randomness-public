@@ -163,7 +163,3 @@ theorem quantizationLetterLaw_nonpoint
     exact (ne_of_gt ha) hzero
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.quantizationMass_nonneg
-#print axioms Agafonov.Kamae1973.quantizationMass_sum
-#print axioms Agafonov.Kamae1973.quantizationLetterLaw_nonpoint

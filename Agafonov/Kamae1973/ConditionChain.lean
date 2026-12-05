@@ -45,6 +45,3 @@ theorem conditionOne_of_conditionTwo {b : ℕ} {P : LetterDistribution b} {τ : 
   exact letter_frequency_of_isWeightedNormal (h x hx) a
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.conditionTwo_of_conditionThree
-#print axioms Agafonov.Kamae1973.conditionOne_of_conditionTwo

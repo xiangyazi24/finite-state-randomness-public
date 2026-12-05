@@ -302,11 +302,3 @@ theorem c2Statement_of_theorem2 : yrTheorem2Statement → c2Statement := by
   | true => exact hl
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.yr_fields_regular
-#print axioms Agafonov.MultiheadLanguage.yrTheorem2_lower
-#print axioms Agafonov.MultiheadLanguage.yr_mismatch_inter_fields
-#print axioms Agafonov.MultiheadLanguage.yrTheorem3_lower
-#print axioms Agafonov.MultiheadLanguage.yr_nonsensing_r_extend
-#print axioms Agafonov.MultiheadLanguage.yr_nonsensing_rd_extend
-#print axioms Agafonov.MultiheadLanguage.c2Statement_of_theorem2

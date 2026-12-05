@@ -449,11 +449,3 @@ theorem evalReal_gcd_iff (p q : RatPolyArray) (x : ℝ) :
 
 end T36RationalPolynomialArray
 end Agafonov
-
-#print axioms Agafonov.T36RationalPolynomialArray.gcd_toPolynomial_scale
-#print axioms Agafonov.T36RationalPolynomialArray.gcd_toPolynomial_sub
-#print axioms Agafonov.T36RationalPolynomialArray.extendedGcd_bezout
-#print axioms Agafonov.T36RationalPolynomialArray.extendedGcd_divides_left
-#print axioms Agafonov.T36RationalPolynomialArray.extendedGcd_divides_right
-#print axioms Agafonov.T36RationalPolynomialArray.extendedGcd_monic
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_gcd_iff

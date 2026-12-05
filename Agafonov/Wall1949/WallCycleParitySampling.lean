@@ -211,9 +211,3 @@ theorem wallCycle_sampled_windows_tile
       omega
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallOrbitState_parity_eq_shifted_leading_bit
-#print axioms Agafonov.Wall1949.wallOrbitState_parity_eq_cycleBit
-#print axioms Agafonov.Wall1949.wallCycle_sampled_state_eq_window_value
-#print axioms Agafonov.Wall1949.wallCycle_sampled_windows_pairwise_disjoint
-#print axioms Agafonov.Wall1949.wallCycle_sampled_windows_tile

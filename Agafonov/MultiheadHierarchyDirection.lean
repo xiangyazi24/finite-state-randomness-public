@@ -507,19 +507,3 @@ theorem finiteMissingDirection
   exact havoid n hn i t hi hstart htn tau hfull hneq
 
 end Agafonov.MultiheadHierarchyDirection
-
-#print axioms Agafonov.MultiheadHierarchyDirection.pivot_mem_inverseClosure
-#print axioms Agafonov.MultiheadHierarchyDirection.inverseClosure_closed
-#print axioms Agafonov.MultiheadHierarchyDirection.formalSlope_mem_finiteSlopeValues
-#print axioms Agafonov.MultiheadHierarchyDirection.formalSlope_pos
-#print axioms Agafonov.MultiheadHierarchyDirection.boundedSlopeValues_bounds
-#print axioms Agafonov.MultiheadHierarchyDirection.finitePairGap
-#print axioms Agafonov.MultiheadHierarchyDirection.chooseRationalGamma
-#print axioms Agafonov.MultiheadHierarchyDirection.chooseSeparatedGamma
-#print axioms Agafonov.MultiheadHierarchyDirection.noCorridorOfSeparated
-#print axioms Agafonov.MultiheadHierarchyDirection.eventuallyLargeProduct
-#print axioms Agafonov.MultiheadHierarchyDirection.externalSpeed_mem
-#print axioms Agafonov.MultiheadHierarchyDirection.finiteCorridorAvoidance
-#print axioms Agafonov.MultiheadHierarchyDirection.externalReportBeforeBlock
-#print axioms Agafonov.MultiheadHierarchyDirection.chooseUnmarkedDirection
-#print axioms Agafonov.MultiheadHierarchyDirection.finiteMissingDirection

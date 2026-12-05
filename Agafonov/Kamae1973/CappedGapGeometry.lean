@@ -117,10 +117,3 @@ theorem nat_le_tau (τ : ℕ → ℕ) (hτ : StrictMono τ) (n : ℕ) :
         (lt_of_le_of_lt ih (hτ (Nat.lt_succ_self n)))
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.selectorGap_pos
-#print axioms Agafonov.Kamae1973.cappedGap_val
-#print axioms Agafonov.Kamae1973.cappedGap_mem_Icc
-#print axioms Agafonov.Kamae1973.selectorSpan_eq_sum_gap
-#print axioms Agafonov.Kamae1973.sum_selectorSpan
-#print axioms Agafonov.Kamae1973.nat_le_tau

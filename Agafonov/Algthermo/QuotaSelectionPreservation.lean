@@ -57,7 +57,3 @@ theorem quotaSelection : QuotaSelectionStatement := by
 
 end
 end Agafonov.Algthermo
-
-#check (Agafonov.Algthermo.quotaSelection : Agafonov.Algthermo.QuotaSelectionStatement)
-#print axioms Agafonov.Algthermo.quotaClocked_preservation
-#print axioms Agafonov.Algthermo.quotaSelection

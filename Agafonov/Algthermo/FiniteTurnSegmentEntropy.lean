@@ -202,8 +202,3 @@ theorem finiteTurns_segmentEntropy_uniform
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.bounded_word_support_card
-#print axioms Agafonov.Algthermo.Storage.sample_surprisal_le_support
-#print axioms Agafonov.Algthermo.Storage.segmentEntropy_le_of_length_bound
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_segmentEntropy_uniform

@@ -300,7 +300,3 @@ theorem isLimitProfile_of_subset {C : Type*} [Fintype C] [DecidableEq C]
 end
 
 end Agafonov
-
-#print axioms Agafonov.BlockFamily.exists_subseq_tendsto
-#print axioms Agafonov.exists_isLimitProfile_subset
-#print axioms Agafonov.isLimitProfile_of_subset

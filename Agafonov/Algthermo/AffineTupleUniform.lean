@@ -97,5 +97,3 @@ theorem affine_tuple_uniform_of_grouped_words {A : Type*} [Fintype A] [Nonempty 
   rw [E]
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.affine_tuple_uniform_of_grouped_words

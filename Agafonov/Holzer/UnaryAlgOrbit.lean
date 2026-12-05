@@ -516,7 +516,5 @@ theorem orbitReg_of_rep (B : ℕ) :
     rw [hrep.rs] at hd
     exact hd
 
-#print axioms orbitReg
-#print axioms orbitReg_of_rep
 
 end Agafonov.Holzer.Alg

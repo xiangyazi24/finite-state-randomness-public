@@ -369,10 +369,3 @@ theorem returnGapMass_empty (μ : BlockFamily Bool) :
   exact hmass
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnGapWordLength_pos
-#print axioms Agafonov.Kamae1973.returnGapPrefix_last
-#print axioms Agafonov.Kamae1973.returnGapWord_snoc
-#print axioms Agafonov.Kamae1973.returnGapWord_cons
-#print axioms Agafonov.Kamae1973.returnGapMass_nonneg
-#print axioms Agafonov.Kamae1973.returnGapMass_empty

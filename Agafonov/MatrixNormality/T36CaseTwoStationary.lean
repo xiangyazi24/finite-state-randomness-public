@@ -183,6 +183,3 @@ theorem t36_caseTwoSentence_iff_stationary {q m : ℕ}
     exact tendsto_const_nhds
 
 end Agafonov
-
-#print axioms Agafonov.massStableRow_iff_defects
-#print axioms Agafonov.t36_caseTwoSentence_iff_stationary

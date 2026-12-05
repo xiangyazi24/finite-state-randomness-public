@@ -15,24 +15,25 @@ noncomputable section
 namespace DoobSelection
 open MeasureTheory Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-variable {α : Type*} {Q : Type*} [Fintype α] [DecidableEq α]
-variable [MeasurableSpace α] [MeasurableSingletonClass α]
+variable {α : Type*} {Q : Type*}
 
 /-- The output of the actual partial map, with its domain as a subtype. -/
 def partialOutput (M : Selector α Q) (x : {x : ℕ → α // M.InfiniteOutput x}) : ℕ → α :=
   Classical.choose x.property.exists_produces
 
-theorem partialOutput_produces (M : Selector α Q)
+theorem partialOutput_produces [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] (M : Selector α Q)
     (x : {x : ℕ → α // M.InfiniteOutput x}) : M.Produces x.val (partialOutput M x) :=
   Classical.choose_spec x.property.exists_produces
 
-theorem partialOutput_eq_totalOutput (M : Selector α Q) (a : α)
+theorem partialOutput_eq_totalOutput [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] (M : Selector α Q) (a : α)
     (x : {x : ℕ → α // M.InfiniteOutput x}) : partialOutput M x = totalOutput M a x.val := by
   simp [partialOutput, totalOutput, x.property]
 
 /-- Ordinary measurability on the measurable domain of the partial map. -/
-theorem measurable_partialOutput (μ : Measure α) [IsProbabilityMeasure μ]
+theorem measurable_partialOutput [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] (μ : Measure α) [IsProbabilityMeasure μ]
     (M : Selector α Q) : Measurable (partialOutput M) := by
   obtain ⟨a⟩ := nonempty_of_isProbabilityMeasure μ
   have he : partialOutput M = totalOutput M a ∘ Subtype.val := by
@@ -44,6 +45,9 @@ theorem measurable_partialOutput (μ : Measure α) [IsProbabilityMeasure μ]
 /-- Partial inverse image: an input belongs only if an infinite output exists. -/
 def selectedPreimage (M : Selector α Q) (s : Set (ℕ → α)) : Set (ℕ → α) :=
   {x | ∃ h : M.InfiniteOutput x, partialOutput M ⟨x, h⟩ ∈ s}
+
+section PartialMeasure
+variable [Fintype α] [DecidableEq α] [MeasurableSpace α] [MeasurableSingletonClass α]
 
 theorem selectedPreimage_eq (M : Selector α Q) (a : α) (s : Set (ℕ → α)) :
     selectedPreimage M s = (totalOutput M a ⁻¹' s) ∩ {x | M.InfiniteOutput x} := by
@@ -162,21 +166,17 @@ theorem measure_selectedPreimage_eq_of_ae_infinite_null
   obtain ⟨a⟩ := nonempty_of_isProbabilityMeasure μ
   rw [← partialLaw_apply_null μ M a hs, partialLaw_eq_of_ae_infinite μ M a h]
 
+end PartialMeasure
+
 /-- The empty selector illustrates why domination, not preservation, is the
 unconditional statement. Its partial output law has total mass zero. -/
-theorem partialLaw_none (μ : Measure α) (a : α) :
+theorem partialLaw_none [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] (μ : Measure α) (a : α) :
     partialLaw μ (Selector.none α) a = 0 := by
   have he : {x : ℕ → α | (Selector.none α).InfiniteOutput x} = ∅ := by
     ext x; simp only [mem_setOf_eq, mem_empty_iff_false, iff_false]
     exact Selector.none_not_infiniteOutput x
   simp [partialLaw, he]
 
-#print axioms measure_selectedPreimage_le_null
-#print axioms measure_selectedPreimage_eq_of_ae_infinite_null
-#print axioms nullMeasurableSet_selectedPreimage
-#print axioms measure_selectedPreimage_le
-#print axioms measure_selectedPreimage_eq_of_ae_infinite
-#print axioms historyStrategy_measure_preserving
-#print axioms map_eq_of_ae_infinite
 end DoobSelection
 end

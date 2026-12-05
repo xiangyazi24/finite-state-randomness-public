@@ -179,10 +179,3 @@ theorem probeWager_gain_of_profile {b k d l : ℕ}
 end AffineProbeSchedule
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.affineEmpiricalScore_eq
-#print axioms Agafonov.Algthermo.affineEmpiricalScore_tendsto
-#print axioms Agafonov.Algthermo.affineEmpiricalScore_cofinal
-#print axioms Agafonov.Algthermo.affineGain_finControls
-#print axioms Agafonov.Algthermo.affineGain_padHeads
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.probeWager_gain_of_profile

@@ -211,6 +211,5 @@ theorem partialEdgeFairRecurrenceStatement_holds : partialEdgeFairRecurrenceStat
   | succ n ih =>
     exact hclosed _ ih _ ⟨M.readLabel x y (u (T+n)), hstep (T+n)⟩
 
-#print axioms partialEdgeFairRecurrenceStatement_holds
 
 end Agafonov.Becher.A3

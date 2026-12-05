@@ -111,8 +111,6 @@ theorem exists_compressor_of_predictor (P : FinitePredictor) {ε : ℝ} (hε : 0
   have hr := mul_le_mul_of_nonneg_right hrate (Nat.cast_nonneg w.length)
   linarith only [hlog, hlen, hr]
 
-#print axioms exists_predictor_of_compressor
-#print axioms exists_compressor_of_predictor
 
 end
 end Agafonov.FSD.BHV

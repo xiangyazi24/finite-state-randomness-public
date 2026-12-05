@@ -161,5 +161,3 @@ theorem stageLaw_of_prefixLaws {C : Type*}
         linarith
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.stageLaw_of_prefixLaws

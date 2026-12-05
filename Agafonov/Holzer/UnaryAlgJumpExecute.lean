@@ -475,7 +475,5 @@ theorem farJumpReg (B : ℕ) (hB : B.Prime) (hn : 0 < n) :
       (fun W M a s => Rep n W a.gh.Z a.gh.e (B * M) (a.gh.st.jump (B * M) a.tab a.winner) s) :=
   selectedJumpExec B hB hn
 
-#print axioms farJumpAt
-#print axioms farJumpReg
 
 end Agafonov.Holzer.Alg

@@ -278,5 +278,3 @@ theorem dilutionDimension_holds : dilutionDimensionStatement := by
     · exact dilution_dim_interior a b (Nat.pos_of_ne_zero ha) hlt S
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.dilutionDimension_holds

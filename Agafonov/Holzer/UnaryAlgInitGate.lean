@@ -165,7 +165,5 @@ theorem initCmd_run (c : RMCmd (Rn n) n) (hW : 2 ≤ W)
   exact ⟨e, j, t, he, hj, ht, RMExec.seq (hhead.exec _) (RMExec.seq (hload.exec _)
     (RMExec.seq (hdivide.exec _) htail))⟩
 
-#print axioms prepareCmd_run
-#print axioms initCmd_run
 
 end Agafonov.Holzer.Alg

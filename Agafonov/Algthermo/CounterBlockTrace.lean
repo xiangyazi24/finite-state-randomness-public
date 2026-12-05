@@ -276,9 +276,3 @@ theorem counterStartTrace_none_iff {m : ℕ}
         cases hu'
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.Control.bounded_trace_interval
-#print axioms Agafonov.Algthermo.Storage.Control.bounded_snapshot_gap
-#print axioms Agafonov.Algthermo.Storage.counterStartTrace_agreement
-#print axioms Agafonov.Algthermo.Storage.counterStartTrace_clip
-#print axioms Agafonov.Algthermo.Storage.counterStartTrace_none_iff

@@ -140,7 +140,7 @@ theorem selectedBlockGeometry_exists {h t q : ℕ} (hh : 1 ≤ h)
     have hreal' :
         |(G.position t i : ℝ) - (D.speed i : ℝ) * (t : ℝ)| ≤
           (c : ℝ) := by
-      convert hreal using 1; ring
+      convert hreal using 1; ring_nf
     exact_mod_cast hreal'
 
   let slopes : Finset ℚ :=
@@ -319,8 +319,5 @@ theorem blockGeometry_exists {h t q : ℕ} (hh : 1 ≤ h)
     Nonempty (BlockGeometry G d) :=
   selectedBlockGeometry_exists hh G d (fun _ => Finset.univ) Finset.mem_univ
 
-#print axioms Agafonov.external_reports_exist
-#print axioms Agafonov.selectedBlockGeometry_exists
-#print axioms Agafonov.blockGeometry_exists
 
 end Agafonov

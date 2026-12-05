@@ -242,10 +242,3 @@ theorem caseZero_eventually_zero {q m : ℕ}
   simp [hpref, supportWordMatrix_append, hw]
 
 end Agafonov
-
-#print axioms Agafonov.supportSelector_run
-#print axioms Agafonov.supportSelector_run_rowSupport
-#print axioms Agafonov.Selector.exists_closedState_of_finite
-#print axioms Agafonov.Selector.exists_closed_word_of_finite
-#print axioms Agafonov.caseZero_killing_word
-#print axioms Agafonov.caseZero_eventually_zero

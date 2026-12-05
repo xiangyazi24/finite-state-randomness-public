@@ -43,7 +43,7 @@ theorem finiteWordEntropy_of_sliceDescriptorBudget
   have hlog := interval_log_sum_bound (Finset.univ : Finset (Fin ds.length))
     ds.get c k N hN (by omega) hdsc' htotal
   have hNp : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
-  have htar := pushdown_entropy_le_segmentEntropy G k N w hN hw hm
+  have htar := pushdown_empiricalEntropy_le_segmentEntropy G k N w hN hw hm
   have hz' : logBits (G.states : ℝ) ≤ z := le_max_right _ _
   have hg := mul_le_mul_of_nonneg_left hlog (show 0 ≤ (2 / (N : ℝ)) by positivity)
   have hc' := habs k hk

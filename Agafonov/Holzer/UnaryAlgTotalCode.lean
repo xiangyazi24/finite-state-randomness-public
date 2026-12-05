@@ -111,11 +111,6 @@ theorem transformCode_spec {n B e : ℕ} (hq : 0 < codeQ e) :
     obtain ⟨h, hiff⟩ := hhalt N hN
     exact ⟨h.imp hyes.mp hno.mp, hno.symm.trans hiff⟩
 
-#print axioms transformTable_count
-#print axioms transformTable_spec
-#print axioms transformCode_spec
 
-#print axioms transformTable_fin
-#print axioms transform_finPack
 
 end Agafonov.Holzer.Alg

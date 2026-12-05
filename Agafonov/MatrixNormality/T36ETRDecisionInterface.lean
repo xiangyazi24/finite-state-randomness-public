@@ -106,8 +106,3 @@ theorem t36_decide_correct {q m : ℕ}
     t36DecideCaseTwo_correct O φTwo hTwo⟩
 
 end Agafonov
-
-#print axioms Agafonov.t36CaseZeroBool_correct
-#print axioms Agafonov.t36DecideCaseOne_correct
-#print axioms Agafonov.t36DecideCaseTwo_correct
-#print axioms Agafonov.t36_decide_correct

@@ -351,13 +351,3 @@ theorem quotaFiniteSimulation {b k : ℕ} {Q : Type}
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectionVirtual_run
-#print axioms Agafonov.Algthermo.retainedIncrease_hasSelection
-#print axioms Agafonov.Algthermo.quotaRecentSelection
-#print axioms Agafonov.Algthermo.quotaRunStateBank
-#print axioms Agafonov.Algthermo.periodicTrackNext_at
-#print axioms Agafonov.Algthermo.periodicTrackAt_read
-#print axioms Agafonov.Algthermo.periodicTrack_finite
-#print axioms Agafonov.Algthermo.clockedMove_run
-#print axioms Agafonov.Algthermo.quotaFiniteSimulation

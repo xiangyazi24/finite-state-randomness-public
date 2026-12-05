@@ -133,7 +133,3 @@ theorem limitProfile_of_weightedNormal
   exact tendsto_nhds_unique (hμ.2 n w) hglobal
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.weightedNormal_shift
-#print axioms Agafonov.Kamae1973.weightedNormal_empiricalLaw_tendsto
-#print axioms Agafonov.Kamae1973.limitProfile_of_weightedNormal

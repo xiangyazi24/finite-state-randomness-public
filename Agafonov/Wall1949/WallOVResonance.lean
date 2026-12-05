@@ -298,7 +298,7 @@ private theorem peel (b B : ℝ) (hb : 10 ≤ b) (hB : 0 ≤ B)
       have e₂ : x+((-1 : ℤ) : ℝ)*b^j+b^j = x := by push_cast; ring
       rw [hh,e₁,e₂]
       simp only [if_neg (by decide : (-1 : ℤ) ≠ 0)]
-      convert hcost _ _ _ (mul_quarter_bound hI) h₁ (mul_quarter_bound h₂) using 1; ring
+      convert hcost _ _ _ (mul_quarter_bound hI) h₁ (mul_quarter_bound h₂) using 1; ring_nf
     · have h₁ := hbound (-1) (by decide)
       have h₂ := hbound 1 (by decide)
       rw [hh]
@@ -306,14 +306,14 @@ private theorem peel (b B : ℝ) (hb : 10 ≤ b) (hB : 0 ≤ B)
       have e₁ : x-b^j = x+((-1 : ℤ) : ℝ)*b^j := by push_cast; ring
       have e₂ : x+b^j = x+((1 : ℤ) : ℝ)*b^j := by push_cast; ring
       rw [e₁,e₂]
-      convert hcost _ _ _ hI (mul_quarter_bound h₁) (mul_quarter_bound h₂) using 1; ring
+      convert hcost _ _ _ hI (mul_quarter_bound h₁) (mul_quarter_bound h₂) using 1; ring_nf
     · have h₁ := hbound 1 (by decide)
       have h₂ := hbound 2 (by decide)
       have e₁ : x+((1 : ℤ) : ℝ)*b^j-b^j = x := by push_cast; ring
       have e₂ : x+((1 : ℤ) : ℝ)*b^j+b^j = x+((2 : ℤ) : ℝ)*b^j := by push_cast; ring
       rw [hh,e₁,e₂]
       simp only [if_neg (by decide : (1 : ℤ) ≠ 0)]
-      convert hcost _ _ _ (mul_quarter_bound hI) h₁ (mul_quarter_bound h₂) using 1; ring
+      convert hcost _ _ _ (mul_quarter_bound hI) h₁ (mul_quarter_bound h₂) using 1; ring_nf
 
 private theorem finite_ratio_error (b B : ℝ) (hb : 10 ≤ b) (hB : 0 ≤ B)
     (hDecay : ∀ t : ℝ, t ≠ 0 → ‖baseHat t‖ ≤ B / |t|)
@@ -467,7 +467,3 @@ theorem resonant_estimates {β : ℝ} {W : FourierWitness β} {J0 : ℕ}
       nlinarith [pow_nonneg (show 0 ≤ rate by norm_num [rate]) m]
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallLeadingDigitBound
-#print axioms Agafonov.Wall1949.baseHat_decay
-#print axioms Agafonov.Wall1949.resonant_estimates

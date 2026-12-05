@@ -254,16 +254,3 @@ theorem holzerSubsetInstruction_oneWay {α : Type} {k q : ℕ}
   exact h x v b hb i
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzer_mem_subsetTargets
-#print axioms Agafonov.Holzer.holzerSubsetMotion_unique
-#print axioms Agafonov.Holzer.holzerSubsetMotion_legal
-#print axioms Agafonov.Holzer.holzerObserve_pos
-#print axioms Agafonov.Holzer.holzerSubsetRep_initial
-#print axioms Agafonov.Holzer.holzerSubsetRep_run
-#print axioms Agafonov.Holzer.holzerSubsetRep_motion
-#print axioms Agafonov.Holzer.holzerSubsetRep_step
-#print axioms Agafonov.Holzer.holzerBlocked_iff_no_action
-#print axioms Agafonov.Holzer.holzerSubsetInstruction_enabled
-#print axioms Agafonov.Holzer.holzerSubsetInstruction_deterministic
-#print axioms Agafonov.Holzer.holzerSubsetInstruction_oneWay

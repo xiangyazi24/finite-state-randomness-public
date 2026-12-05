@@ -135,7 +135,3 @@ theorem exists_hierarchyStream_lower_of_badFamily
     obtain ⟨avoidStart, havoidB⟩ := havoid c
     exact (fam c).capitalRec G eta heta R avoidStart havoidB
   exact ⟨R, lower_dimensions_of_recurrences h hh Y hrecurrences⟩
-
-#print axioms Agafonov.one_source
-#print axioms Agafonov.StreamBadFamily.capitalRec
-#print axioms Agafonov.exists_hierarchyStream_lower_of_badFamily

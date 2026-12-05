@@ -134,7 +134,6 @@ theorem alignedEntropy_prefix (x : Tape) (k n : ℕ) :
   rw [alignedEntropy_of_tape x k (n + 1) (Nat.succ_pos n)]
   simp only [entropySample, Nat.add_sub_cancel]
 
-#print axioms alignedEntropy_prefix
 
 /-- The superblock overhead per complete block tends to zero when its
 capacity grows, by the pinned logarithm-over-linear limit. -/
@@ -557,7 +556,6 @@ theorem exists_uniform_aligned_gambler (k : ℕ) (hk : 0 < k) (ε : ℝ) (hε : 
         (entropySample_filter_bounds x k).2).mono (fun _ h => h.le)
     exact laplace_strong_success F x k M hk hM s H δ hs0 hmargin hsmall hlap he
 
-#print axioms exists_uniform_aligned_gambler
 
 /-- Corollary 2.2: ordinary and strong finite-state dimensions are
 bounded by the lower and upper aligned-block Shannon entropy rates,
@@ -645,5 +643,3 @@ theorem alignedEntropyDimension : alignedEntropyDimensionStatement := by
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.alignedEntropyDimension

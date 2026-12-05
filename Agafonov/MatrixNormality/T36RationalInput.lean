@@ -232,13 +232,4 @@ def t36RatCaseTwoInput : T36InputCode 2 1 :=
     t36RatCaseTwo_nonnegative t36RatCaseTwo_superfair
     (by decide) t36RatCaseTwo_star
 
--- Examples of commands to run in a Lean session:
--- #eval (algebraicRealCodeOfRat (1 / 2 : ℚ)).sign
--- #eval (algebraicRealCodeOfRat (-1 / 2 : ℚ)).sign
--- #eval (t36RatCaseOneInput.entries.entries 0 0 0).sign
--- #eval (t36RatCaseTwoInput.entries.entries 1 0 0).sign
-
 end Agafonov
-
-#print axioms Agafonov.decode_algebraicRealCodeOfRat
-#print axioms Agafonov.decode_algebraicMatrixFamilyCodeOfRat

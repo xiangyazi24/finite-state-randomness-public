@@ -113,9 +113,3 @@ theorem mirrorLiteralSlice_reflected_dyadic (t : ℕ) (hk : 0<(2^t : ℕ))
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.mirrorLiteralSlice_wordMass
-#print axioms Agafonov.Algthermo.Storage.mirrorLiteralSlice_macro_list
-
-
-#print axioms Agafonov.Algthermo.Storage.mirrorLiteralSlice_reflected_dyadic

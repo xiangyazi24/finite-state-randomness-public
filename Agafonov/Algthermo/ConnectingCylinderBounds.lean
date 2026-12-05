@@ -243,8 +243,3 @@ theorem massCylinderSum_connecting_lower {b : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.massCylinderSum_nonneg
-#print axioms Agafonov.Algthermo.massCylinderSum_upper
-#print axioms Agafonov.Algthermo.massExtensionSum_connecting_lower
-#print axioms Agafonov.Algthermo.massCylinderSum_connecting_lower

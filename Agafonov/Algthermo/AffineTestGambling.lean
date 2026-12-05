@@ -304,9 +304,3 @@ theorem affineGambling : AffineGamblingStatement := by
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.affineSeparated_origins
-#print axioms Agafonov.Algthermo.affineBlockSample_projected_limit
-#print axioms Agafonov.Algthermo.jointNormal_of_no_affineGain
-#print axioms Agafonov.Algthermo.affineGain_of_not_jointNormal
-#print axioms Agafonov.Algthermo.affineGambling

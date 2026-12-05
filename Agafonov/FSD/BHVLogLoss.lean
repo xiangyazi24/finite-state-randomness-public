@@ -277,19 +277,6 @@ theorem FinitePredictor.ofWeightedGambler_probability {Q : Type} [Fintype Q] (G 
         G.capital G.start (w.map encodeBit) :=
   fromWeighted_probability_from G hG G.start w
 
-#print axioms Predictor.prob_mem
-#print axioms Predictor.after
-#print axioms Predictor.logLoss_append
-#print axioms Predictor.wordProbability
-#print axioms Predictor.wordProbability_mem
-#print axioms Predictor.logLoss_eq_wordProbability
-#print axioms FinitePredictor.after
-#print axioms FinitePredictor.after_predictor
-#print axioms FinitePredictor.ofWeightedGambler
-#print axioms FinitePredictor.weightedGambler
-#print axioms FinitePredictor.weightedGambler_rational
-#print axioms FinitePredictor.weightedGambler_probability
-#print axioms FinitePredictor.ofWeightedGambler_probability
 
 end
 end Agafonov.FSD.BHV

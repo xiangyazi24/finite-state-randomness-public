@@ -741,14 +741,3 @@ theorem coordLeak_source_hasMassRate {q m : ℕ}
       rw [hIn]
 
 end Agafonov
-
-#print axioms Agafonov.coordRowLive_le_mass
-#print axioms Agafonov.coordStable_extend_complement
-#print axioms Agafonov.coordStable_extend_source_nonleak
-#print axioms Agafonov.coordLive_complement_le
-#print axioms Agafonov.coordLive_blockDiagonal_le
-#print axioms Agafonov.coordLeak_deficient_row
-#print axioms Agafonov.coordLeak_restricted_stable_zero
-#print axioms Agafonov.coordLeak_restricted_live_eq_mass
-#print axioms Agafonov.coordStar_hasLiveRate
-#print axioms Agafonov.coordLeak_source_hasMassRate

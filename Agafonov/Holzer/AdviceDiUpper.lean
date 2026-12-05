@@ -158,10 +158,3 @@ theorem HolzerAdviceDiUnionStatement_holds : HolzerAdviceDiUnionStatement := by
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.adviceSpecializedProgram_width
-#print axioms Agafonov.Holzer.adviceSpecializedProgram_det
-#print axioms Agafonov.Holzer.adviceSpecializedProgram_accepts
-#print axioms Agafonov.Holzer.adviceSpecializedProgram_depth_bound
-#print axioms Agafonov.Holzer.HolzerAdviceDiUpperStatement_holds
-#print axioms Agafonov.Holzer.HolzerAdviceDiUnionStatement_holds

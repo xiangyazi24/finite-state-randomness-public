@@ -211,13 +211,6 @@ theorem uniformDimension_holds : uniformDimensionStatement := by
   intro S
   exact congrArg sInf (uniform_exponents S)
 
-#print axioms exists_weighted_transport
-#print axioms exists_account_transport
-#print axioms succeeds_mul_const
-#print axioms gale_eq_sum_accounts
-#print axioms exists_succeeding_account
-#print axioms uniform_exponents
-#print axioms uniformDimension_holds
 
 end
 

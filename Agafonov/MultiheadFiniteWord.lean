@@ -291,29 +291,3 @@ theorem finiteCapital_prefix (G : MultiheadGambler α T Q k)
 
 end MultiheadGambler
 end Agafonov
-
-#print axioms Agafonov.MultiheadGambler.wordTrace_snoc
-#print axioms Agafonov.MultiheadGambler.wordTrace_letters
-#print axioms Agafonov.MultiheadGambler.finiteBetState_nil
-#print axioms Agafonov.MultiheadGambler.finiteFactors_nil
-#print axioms Agafonov.MultiheadGambler.finiteBetState_snoc
-#print axioms Agafonov.MultiheadGambler.finiteFactors_snoc
-#print axioms Agafonov.MultiheadGambler.finiteFactors_length
-#print axioms Agafonov.MultiheadGambler.finiteNormalizedCapital_product
-#print axioms Agafonov.MultiheadGambler.finiteNormalizedCapital_nil
-#print axioms Agafonov.MultiheadGambler.finiteCapital_nil
-#print axioms Agafonov.MultiheadGambler.finiteNormalizedCapital_snoc
-#print axioms Agafonov.MultiheadGambler.finiteCapital_snoc
-#print axioms Agafonov.MultiheadGambler.finiteCapital_fair
-#print axioms Agafonov.MultiheadGambler.finiteNormalizedCapital_nonneg
-#print axioms Agafonov.MultiheadGambler.finiteCapital_nonneg
-#print axioms Agafonov.MultiheadGambler.finiteCapital_zero
-#print axioms Agafonov.MultiheadGambler.finiteCapital_zero_continuation
-#print axioms Agafonov.MultiheadGambler.finiteCapital_scale
-#print axioms Agafonov.MultiheadGambler.finiteWord_from_to
-#print axioms Agafonov.MultiheadGambler.finiteWord_to_from
-#print axioms Agafonov.MultiheadGambler.finiteWord_prefix
-#print axioms Agafonov.MultiheadGambler.wordObservation_prefix
-#print axioms Agafonov.MultiheadGambler.finiteBetState_prefix
-#print axioms Agafonov.MultiheadGambler.finiteNormalizedCapital_prefix
-#print axioms Agafonov.MultiheadGambler.finiteCapital_prefix

@@ -231,8 +231,3 @@ theorem affineCycleEncodedNormal {b h k m L : ℕ} (hb : 0 < b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.affineCycleAlphabetSize_ge
-#print axioms Agafonov.Algthermo.affineCycleCoordinateSlope_count
-#print axioms Agafonov.Algthermo.affineCycleCoordinate_fresh
-#print axioms Agafonov.Algthermo.affineCycleEncodedNormal

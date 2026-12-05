@@ -269,9 +269,3 @@ theorem t36EigenrowFormula_eval {q m : ℕ}
     exact hResidual
 
 end Agafonov
-
-#print axioms Agafonov.t36NonnegRowFormula_eval
-#print axioms Agafonov.t36PosSupportFormula_eval
-#print axioms Agafonov.t36MassFormula_eval
-#print axioms Agafonov.t36EigenvaluePosFormula_eval
-#print axioms Agafonov.t36EigenrowFormula_eval

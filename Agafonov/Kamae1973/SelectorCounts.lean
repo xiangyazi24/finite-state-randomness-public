@@ -94,8 +94,3 @@ theorem rangeOneCount_tendsto_atTop
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.rangeOneCount_succ_at_image
-#print axioms Agafonov.Kamae1973.rangeOneCount_le
-#print axioms Agafonov.Kamae1973.rangeOneCount_interval_le
-#print axioms Agafonov.Kamae1973.rangeOneCount_tendsto_atTop

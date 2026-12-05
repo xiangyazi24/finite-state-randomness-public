@@ -96,7 +96,3 @@ theorem wordProb_and_ge {q N : ℕ} (hq : 0 < q)
   linarith
 
 end Agafonov
-
-#print axioms Agafonov.wordProb_not
-#print axioms Agafonov.wordProb_mono
-#print axioms Agafonov.wordProb_and_ge

@@ -605,7 +605,3 @@ theorem hardWall_pinning_limit {ε : ℝ} (he : 0 < ε) (β : ℝ) :
 
 end
 end Agafonov.Algthermo.PinningEstimate
-
-#print axioms Agafonov.Algthermo.PinningEstimate.tendsto_normalized_log_of_exponential_comparison
-#print axioms Agafonov.Algthermo.PinningEstimate.hardWallPartition_eq_wallCount
-#print axioms Agafonov.Algthermo.PinningEstimate.hardWall_pinning_limit

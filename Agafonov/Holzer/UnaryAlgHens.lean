@@ -10,8 +10,6 @@ mod `B^w`) and leaves the final carry in `Lr 5`.  If `D ∣ Y`, `Y / D < B^w` an
 `x = Y mod B^w`, then `Z = Y / D` (`hens_unique`).
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer
 
@@ -37,13 +35,13 @@ theorem hCoreR_eval (L : Fin 12 ↪ Fin R) (B D inv : ℕ) (wr : Bool) (X : Fin 
     asgRun (hCoreR L B wr) X (L 1) = X (L 1) ∧
     ∀ r, r ≠ L 3 → r ≠ L 5 → r ≠ L 6 → asgRun (hCoreR L B wr) X r = X r := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, Function.update_apply, h7, h8, henQ]
-  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, Function.update_apply, h7, h8, henQ, henN]
-  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, Function.update_apply, h7]
-  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, Function.update_apply, h8]
-  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, Function.update_apply]
+  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, h7, h8, henQ]
+  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, h7, h8, henQ, henN]
+  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, h7]
+  · cases wr <;> simp [hCoreR, asgRun, Ex.eval, h8]
+  · cases wr <;> simp [hCoreR, asgRun, Ex.eval]
   · intro r h3 h5 h6
-    cases wr <;> simp [hCoreR, asgRun, Ex.eval, Function.update_apply, h3, h5, h6]
+    cases wr <;> simp [hCoreR, asgRun, Ex.eval, h3, h5, h6]
 
 theorem hCoreR_ok (L : Fin 12 ↪ Fin R) (B D inv W : ℕ) (wr : Bool) (X : Fin R → ℕ)
     (h7 : X (L 7) = D) (h8 : X (L 8) = inv) (hB : 0 < B)
@@ -67,7 +65,7 @@ theorem hCoreR_ok (L : Fin 12 ↪ Fin R) (B D inv W : ℕ) (wr : Bool) (X : Fin 
   all_goals simp only [hCoreR, asgOk, Ex.ok, Ex.eval, Function.update_self, Function.update_of_ne n73,
     Function.update_of_ne n76, Function.update_of_ne n63, Function.update_of_ne n53,
     Function.update_of_ne n56, Function.update_of_ne n16, h7, h8, ite_true, ite_false,
-    Bool.false_eq_true, eq_self_iff_true, if_true, if_false]
+    Bool.false_eq_true]
   all_goals (repeat' apply And.intro)
   all_goals first | omega | trivial
 
@@ -135,13 +133,13 @@ theorem hCore1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (
   set ρ' := upd (upd ρ (L 0) (ρ (L 0) - 1)) (L 1) a with hρ'
   have h1 : ρ' (L 1) = a := by simp [hρ']
   have h5 : ρ' (L 5) = ρ (L 5) := by
-    simp [hρ', Function.update_apply, hne 5 0 (by decide), hne 5 1 (by decide)]
+    simp [hρ', hne 5 0 (by decide), hne 5 1 (by decide)]
   have h7 : ρ' (L 7) = D := by
-    simp [hρ', Function.update_apply, hne 7 0 (by decide), hne 7 1 (by decide), i7]
+    simp [hρ', hne 7 0 (by decide), hne 7 1 (by decide), i7]
   have h8 : ρ' (L 8) = inv := by
-    simp [hρ', Function.update_apply, hne 8 0 (by decide), hne 8 1 (by decide), i8]
+    simp [hρ', hne 8 0 (by decide), hne 8 1 (by decide), i8]
   have hfr : ∀ r, (∀ i, r ≠ L i) → ρ' r = ρ r := fun r hr => by
-    simp [hρ', Function.update_apply, hr 0, hr 1]
+    simp [hρ', hr 0, hr 1]
   have hcl' : Ex.Clean E 0 ρ' := clean_of_frameR hpl hcl hfr
   obtain ⟨hrun, e5, e3, e7, e8, ef⟩ := hStepR (M := M) (S := S) E L hpl hD B D inv wr hB hcap ρ'
     hcl' (by rw [h1]; exact ha) (by rw [h5]; exact hc) h7 h8

@@ -659,8 +659,3 @@ theorem twoOutputRatioStatement_holds : twoOutputRatioStatement :=
 
 end
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.alphabetPowerCompilersStatement_holds
-#print axioms Agafonov.Becher.A2.alphabetPowerStatement_holds
-#print axioms Agafonov.Becher.A2.twoOutputCompilerStatement_holds
-#print axioms Agafonov.Becher.A2.twoOutputRatioStatement_holds

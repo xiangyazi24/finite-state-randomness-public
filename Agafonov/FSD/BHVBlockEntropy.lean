@@ -320,9 +320,6 @@ theorem blockEntropyMultiples_holds : blockEntropyMultiplesStatement := by
       div_mul_cancel₀ _ hlR.ne']
     exact hls
 
-#print axioms blockEntropyGrouping_holds
-#print axioms aligned_entropy_limits
-#print axioms blockEntropyMultiples_holds
 
 end
 end Agafonov.FSD.BHV

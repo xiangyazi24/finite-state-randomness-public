@@ -162,7 +162,3 @@ theorem wallPeriodic_classI
       (wallPeriodic_count_ratio_bounds r hr d N hN).2
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallPeriodic_blockCount_single
-#print axioms Agafonov.Wall1949.wallPeriodic_count_bounds
-#print axioms Agafonov.Wall1949.wallPeriodic_classI

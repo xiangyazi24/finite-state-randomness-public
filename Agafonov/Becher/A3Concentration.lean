@@ -515,4 +515,3 @@ theorem fixedPatternConcentrationStatement_holds : fixedPatternConcentrationStat
   simpa only [mul_assoc] using hh
 end
 end Agafonov.Becher.A3
-#print axioms Agafonov.Becher.A3.fixedPatternConcentrationStatement_holds

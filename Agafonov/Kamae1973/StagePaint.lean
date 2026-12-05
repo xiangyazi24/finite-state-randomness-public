@@ -255,7 +255,3 @@ theorem StageAssignmentData.stageWord_selected {b : ℕ}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.selectedCellOffset_injective
-#print axioms Agafonov.Kamae1973.selectedCellOffset_lt_stage
-#print axioms Agafonov.Kamae1973.StageAssignmentData.stageWord_selected

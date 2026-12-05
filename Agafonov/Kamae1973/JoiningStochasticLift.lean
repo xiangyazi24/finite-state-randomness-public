@@ -175,6 +175,3 @@ theorem joining_lift_along_stochastic
   exact hD
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.isLimitProfile_of_densityZero_change
-#print axioms Agafonov.Kamae1973.joining_lift_along_stochastic

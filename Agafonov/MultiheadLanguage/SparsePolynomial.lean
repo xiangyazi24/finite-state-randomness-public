@@ -114,5 +114,3 @@ theorem exists_polynomial_pattern_cutoff (s h c e T g : ℕ) (hg : 0 < g) :
     _ ≤ 2^d := Nat.pow_le_pow_of_le (by decide : 1 < 2) hnle
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.exists_polynomial_pattern_cutoff

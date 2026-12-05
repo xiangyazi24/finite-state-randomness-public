@@ -7,7 +7,6 @@ import Agafonov.Holzer.UnaryAlgLook
 destination and the moves of `Diag.codeAct (n + 1) e s v`.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

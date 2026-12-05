@@ -219,8 +219,3 @@ theorem compactCollective_frequency_tendsto
     E hE
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.empiricalPointMeasure_isProbabilityMeasure
-#print axioms Agafonov.Kamae1973.empiricalFrequency_tendsto_of_null_frontier
-#print axioms Agafonov.Kamae1973.compactNormal_windowFrequency_tendsto
-#print axioms Agafonov.Kamae1973.compactCollective_frequency_tendsto

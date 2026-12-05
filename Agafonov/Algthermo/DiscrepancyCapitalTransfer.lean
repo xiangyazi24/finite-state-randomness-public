@@ -190,10 +190,3 @@ theorem discrepancySelection_of_finiteReplay
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.densityRetained_surjective
-#print axioms Agafonov.Algthermo.densityRetained_positiveSlope
-#print axioms Agafonov.Algthermo.densitySuccess_transfer
-#print axioms Agafonov.Algthermo.densityGale_transfer
-#print axioms Agafonov.Algthermo.densityAdaptiveCapitalTransfer
-#print axioms Agafonov.Algthermo.discrepancySelection_of_finiteReplay

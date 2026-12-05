@@ -352,7 +352,3 @@ theorem theorem12 : theorem12Statement :=
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveMotionCompilerStatement_holds
-#print axioms Agafonov.MultiheadLanguage.twelveSimulatorStatement_holds
-#print axioms Agafonov.MultiheadLanguage.theorem12

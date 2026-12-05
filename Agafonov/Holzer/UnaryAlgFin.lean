@@ -144,8 +144,5 @@ theorem unaryHierarchySupplier_of_mainLoop
       subst n
       exact holzerUnaryHierarchy_one
 
-#check @unaryHierarchySupplier_of_mainLoop
-#print axioms diagonal_mem_of_mainLoop
-#print axioms unaryHierarchySupplier_of_mainLoop
 
 end Agafonov.Holzer.Alg

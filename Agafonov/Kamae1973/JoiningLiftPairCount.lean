@@ -463,5 +463,3 @@ theorem joiningLift_superblock_pair_count
       linarith
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.joiningLift_superblock_pair_count

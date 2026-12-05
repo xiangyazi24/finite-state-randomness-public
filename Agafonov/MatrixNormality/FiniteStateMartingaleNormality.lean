@@ -96,12 +96,6 @@ theorem finiteStateMartingale_normality_iff {b : ℕ}
         (H.succeeds_of_frequentExponentialGain x hexponential)
     exact (isWeightedNormal_uniform_iff (by omega) x).mp hweighted
 
-#print axioms Agafonov.WeightedGambler.Succeeds
-#print axioms Agafonov.WeightedGambler.succeeds_of_frequentExponentialGain
-#print axioms Agafonov.WeightedGambler.not_succeeds_of_dichotomy
-#print axioms Agafonov.uniform_fullSupport
-#print axioms Agafonov.not_succeeds_of_isNormal
-#print axioms Agafonov.finiteStateMartingale_normality_iff
 
 end
 end Agafonov

@@ -314,7 +314,5 @@ theorem accTab_not_blocks {k : ℕ} (N : ℕ) (t : Sim.Tab k) :
       rw [hrun] at hnone
       cases hnone
 
-#print axioms pow_codeQ_succ_sub_one_le
-#print axioms pow_codeQ_le
 
 end Agafonov.Holzer.Diag

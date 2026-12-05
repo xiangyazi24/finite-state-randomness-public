@@ -6,8 +6,6 @@ import Agafonov.Holzer.UnaryAlgAff
 `RT.aff2` / `RT.aff1`: stage the coefficients, run the digit pass, report the low part and the carry.
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer.Alg
 
@@ -43,7 +41,7 @@ theorem asgGood_setLs (n : ℕ) : AsgGood (envR n) (setLs n) := by
   rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
   refine ⟨?_, ?_, (plain_Lr n _).1, (plain_Lr n _).2.1, (plain_Lr n _).2.2⟩ <;>
   simp [Env.RegsOk, Ex.regs, Ex.dep, Ksum2, plain_rWd, plain_rA1P, plain_rA1M, plain_rA2P,
-    plain_rA2M, plain_rC0P, plain_rC0M, plain_Lr, envR_D]
+    plain_rA2M, plain_rC0P, plain_rC0M, envR_D]
 
 theorem setLs_eval (n : ℕ) (ρ : Fin (Rn n) → ℕ) :
     asgRun (setLs n) ρ (Lr n 0) = ρ (rWd n) ∧ asgRun (setLs n) ρ (Lr n 2) = 0 ∧
@@ -58,8 +56,7 @@ theorem setLs_eval (n : ℕ) (ρ : Fin (Rn n) → ℕ) :
        simp [setLs, asgRun_cons, asgRun_nil, Function.update_apply, Ex.eval, hr 0, hr 2, hr 5,
          hr 7, hr 8, hr 9, hr 10, hr 11])
     | simp (disch := omega) [setLs, asgRun_cons, asgRun_nil, Function.update_apply, Ex.eval,
-        Ksum2, Kv, rg_eq_Lr, Lr_eq_rg, ne_Lr_rWd, ne_Lr_rA1P, ne_Lr_rA1M, ne_Lr_rA2P, ne_Lr_rA2M,
-        ne_Lr_rC0P, ne_Lr_rC0M]
+        Ksum2, Kv, rg_eq_Lr]
 
 theorem asgOk_frame (W : ℕ) :
     ∀ (l : List (Fin (Rn n) × Ex (Rn n))) (ρ : Fin (Rn n) → ℕ),
@@ -192,7 +189,7 @@ theorem aff2_exec (B W M : ℕ) (wr : Bool) (j1 j2 : Fin n) (hj : j1 ≠ j2)
     ∃ s', RMExec B W M (aff2Cmd n B wr j1 j2) s s' ∧
       AffOut n B w wr j1 s s' (affF n s.reg (s.slot j1) (s.slot j2)) (Kv n s.reg) ∧
       s'.slot j2 = s.slot j2 := by
-  obtain ⟨m1, hcl0, e0, e2, e7, e8, e9, e10, e11, e5, ef⟩ :=
+  obtain ⟨hstage, hcl0, e0, e2, e7, e8, e9, e10, e11, e5, ef⟩ :=
     staged_inv (M := M) B W s hcl hreg hcap hB
   have hB0 : 0 < B := by omega
   have hKd : Kv n s.reg = s.reg (rA1P n) + s.reg (rA1M n) + s.reg (rA2P n) + s.reg (rA2M n) +
@@ -211,51 +208,56 @@ theorem aff2_exec (B W M : ℕ) (wr : Bool) (j1 j2 : Fin n) (hj : j1 ≠ j2)
   have hcc : (asgRun (setLs n) s.reg (Lr n 5) : ℤ) =
       (Kv n s.reg : ℤ) + s.reg (rC0P n) - s.reg (rC0M n) := by
     rw [e5]; omega
-  have hg2 := hg.2
-  have hg3 : ((∑ l ∈ range w, gD B (Kv n s.reg) (s.reg (rA1P n)) (s.reg (rA1M n))
-      (s.reg (rA2P n)) (s.reg (rA2M n)) (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j1)
-      (s.slot j2) l * B ^ l : ℕ) : ℤ) +
-      (gC B (Kv n s.reg) (s.reg (rA1P n)) (s.reg (rA1M n)) (s.reg (rA2P n)) (s.reg (rA2M n))
-        (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j1) (s.slot j2) w : ℤ) * (B : ℤ) ^ w +
-      s.reg (rA1M n) * s.slot j1 + s.reg (rA2M n) * s.slot j2 + Kv n s.reg =
-      s.reg (rA1P n) * s.slot j1 + s.reg (rA2P n) * s.slot j2 +
-        asgRun (setLs n) s.reg (Lr n 5) + Kv n s.reg * (B : ℤ) ^ w := by
-    exact_mod_cast hg2
-  refine ⟨⟨ρf, upd (upd s.slot j1 (if wr then ∑ l ∈ range w, gD B (Kv n s.reg)
-    (s.reg (rA1P n)) (s.reg (rA1M n)) (s.reg (rA2P n)) (s.reg (rA2M n))
-    (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j1) (s.slot j2) l * B ^ l else s.slot j1)) j2
-    (s.slot j2)⟩, RMExec.seq (m1 s.slot) hex, ?_, ?_⟩
-  · refine ⟨∑ l ∈ range w, gD B (Kv n s.reg) (s.reg (rA1P n)) (s.reg (rA1M n))
-      (s.reg (rA2P n)) (s.reg (rA2M n)) (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j1)
-      (s.slot j2) l * B ^ l, gC B (Kv n s.reg) (s.reg (rA1P n)) (s.reg (rA1M n))
-      (s.reg (rA2P n)) (s.reg (rA2M n)) (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j1)
-      (s.slot j2) w, hg.1, ?_, ?_, ?_, ?_, ?_, hIf.1, ?_, ?_⟩
-    · unfold affF
-      push_cast at hg3 hcc ⊢
-      nlinarith [hg3, hcc]
-    · exact hC
-    · exact hIf.2.2.2.2.2.2.2
-    · rw [← hC]; exact hIf.2.1
-    · intro r hr
-      have hn : r ∉ ({Lr n 3, Lr n 4, Lr n 5, Lr n 6} : Finset (Fin (Rn n))) := by
-        intro h
-        simp only [Finset.mem_insert, Finset.mem_singleton] at h
-        rcases h with h | h | h | h
-        · exact hr 3 h
-        · exact hr 4 h
-        · exact hr 5 h
-        · exact hr 6 h
-      show ρf r = s.reg r
-      rw [hfr r hn (hr 0) (hr 1) (hr 2), ef r hr]
-    · intro j hjn
-      show upd (upd s.slot j1 _) j2 (s.slot j2) j = s.slot j
-      by_cases h2 : j = j2
-      · subst h2; simp
-      · rw [Function.update_of_ne h2, Function.update_of_ne hjn]
-    · show upd (upd s.slot j1 _) j2 (s.slot j2) j1 = _
-      rw [Function.update_of_ne hj, Function.update_self]
-  · show upd (upd s.slot j1 _) j2 (s.slot j2) j2 = s.slot j2
-    simp
+  let K := Kv n s.reg
+  let p1 := s.reg (rA1P n)
+  let m1 := s.reg (rA1M n)
+  let p2 := s.reg (rA2P n)
+  let m2 := s.reg (rA2M n)
+  let x1 := s.slot j1
+  let x2 := s.slot j2
+  let ρ := asgRun (setLs n) s.reg
+  let c := ρ (Lr n 5)
+  let X := ∑ l ∈ range w, gD B K p1 m1 p2 m2 c x1 x2 l * B ^ l
+  let C := gC B K p1 m1 p2 m2 c x1 x2 w
+  have hrow : X + C * B ^ w + m1 * x1 + m2 * x2 + K =
+      p1 * x1 + p2 * x2 + c + K * B ^ w := hg.2
+  have hrow' : (X : ℤ) + C * (B : ℤ) ^ w + m1 * x1 + m2 * x2 + K =
+      p1 * x1 + p2 * x2 + c + K * (B : ℤ) ^ w := by exact_mod_cast hrow
+  change (c : ℤ) = (K : ℤ) + s.reg (rC0P n) - s.reg (rC0M n) at hcc
+  have hbalance (X C K p1 m1 p2 m2 x1 x2 c cp cm P : ℤ)
+      (h : X + C * P + m1 * x1 + m2 * x2 + K = p1 * x1 + p2 * x2 + c + K * P)
+      (hc : c = K + cp - cm) :
+      X + (C - K) * P = (p1 - m1) * x1 + (p2 - m2) * x2 + cp - cm := by
+    calc
+      _ = (X + C * P + m1 * x1 + m2 * x2 + K) - (m1 * x1 + m2 * x2 + K + K * P) := by ring
+      _ = _ := by rw [h, hc]; ring
+  have hF : (X : ℤ) + ((C : ℤ) - K) * (B : ℤ) ^ w = affF n s.reg x1 x2 :=
+    hbalance _ _ _ _ _ _ _ _ _ _ _ _ _ hrow' hcc
+  let out := if wr then X else x1
+  let s' : RMState (Rn n) n := ⟨ρf, upd (upd s.slot j1 out) j2 x2⟩
+  have hrun : RMExec B W M (aff2Cmd n B wr j1 j2) s s' := RMExec.seq (hstage s.slot) hex
+  have hslot2 : s'.slot j2 = s.slot j2 := by
+    change upd (upd s.slot j1 out) j2 x2 j2 = x2
+    rw [Function.update_self]
+  refine ⟨s', hrun, ?_, hslot2⟩
+  refine ⟨X, C, hg.1, hF, hC, hIf.2.2.2.2.2.2.2, ?_, ?_, hIf.1, ?_, ?_⟩
+  · exact (le_of_eq hC.symm).trans hIf.2.1
+  · intro r hr
+    have hn : r ∉ ({Lr n 3, Lr n 4, Lr n 5, Lr n 6} : Finset (Fin (Rn n))) := by
+      intro h
+      simp only [Finset.mem_insert, Finset.mem_singleton] at h
+      rcases h with h | h | h | h
+      · exact hr 3 h
+      · exact hr 4 h
+      · exact hr 5 h
+      · exact hr 6 h
+    exact (hfr r hn (hr 0) (hr 1) (hr 2)).trans (ef r hr)
+  · intro j hjn
+    by_cases h2 : j = j2
+    · subst j; exact hslot2
+    · exact (Function.update_of_ne h2 _ _).trans (Function.update_of_ne hjn _ _)
+  · change upd (upd s.slot j1 out) j2 x2 j1 = out
+    rw [Function.update_of_ne hj, Function.update_self]
 
 theorem aff1_exec (B W M : ℕ) (wr : Bool) (j : Fin n)
     (s : RMState (Rn n) n) {w : ℕ} (hcl : Ex.Clean (envR n) 0 s.reg)
@@ -264,7 +266,7 @@ theorem aff1_exec (B W M : ℕ) (wr : Bool) (j : Fin n)
     (hcap : AffCap n B W s.reg) (h2P : s.reg (rA2P n) = 0) (h2M : s.reg (rA2M n) = 0) :
     ∃ s', RMExec B W M (aff1Cmd n B wr j) s s' ∧
       AffOut n B w wr j s s' (affF n s.reg (s.slot j) 0) (Kv n s.reg) := by
-  obtain ⟨m1, hcl0, e0, e2, e7, e8, e9, e10, e11, e5, ef⟩ :=
+  obtain ⟨hstage, hcl0, e0, e2, e7, e8, e9, e10, e11, e5, ef⟩ :=
     staged_inv (M := M) B W s hcl hreg hcap hB
   have hB0 : 0 < B := by omega
   have hKd : Kv n s.reg = s.reg (rA1P n) + s.reg (rA1M n) + s.reg (rA2P n) + s.reg (rA2M n) +
@@ -289,32 +291,35 @@ theorem aff1_exec (B W M : ℕ) (wr : Bool) (j : Fin n)
   have hcc : (asgRun (setLs n) s.reg (Lr n 5) : ℤ) =
       (Kv n s.reg : ℤ) + s.reg (rC0P n) - s.reg (rC0M n) := by
     rw [e5]; omega
-  have hg2 := hg.2
-  have hg3 : ((∑ l ∈ range w, gD B (Kv n s.reg) (s.reg (rA1P n)) (s.reg (rA1M n))
-      0 0 (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j) 0 l * B ^ l : ℕ) : ℤ) +
-      (gC B (Kv n s.reg) (s.reg (rA1P n)) (s.reg (rA1M n)) 0 0
-        (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j) 0 w : ℤ) * (B : ℤ) ^ w +
-      s.reg (rA1M n) * s.slot j + Kv n s.reg =
-      s.reg (rA1P n) * s.slot j +
-        asgRun (setLs n) s.reg (Lr n 5) + Kv n s.reg * (B : ℤ) ^ w := by
-    have := hg2
-    push_cast at this ⊢
-    linarith
-  refine ⟨⟨ρf, upd s.slot j (if wr then ∑ l ∈ range w, gD B (Kv n s.reg)
-    (s.reg (rA1P n)) (s.reg (rA1M n)) 0 0
-    (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j) 0 l * B ^ l else s.slot j)⟩,
-    RMExec.seq (m1 s.slot) hex, ?_⟩
-  refine ⟨∑ l ∈ range w, gD B (Kv n s.reg) (s.reg (rA1P n)) (s.reg (rA1M n))
-      0 0 (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j) 0 l * B ^ l,
-    gC B (Kv n s.reg) (s.reg (rA1P n)) (s.reg (rA1M n)) 0 0
-      (asgRun (setLs n) s.reg (Lr n 5)) (s.slot j) 0 w, hg.1, ?_, ?_, ?_, ?_, ?_, hIf.1.1, ?_, ?_⟩
-  · unfold affF
-    rw [h2P, h2M]
-    push_cast at hg3 hcc ⊢
-    nlinarith [hg3, hcc]
-  · exact hC
-  · exact hIf.1.2.2.2.2.2.2.2
-  · rw [← hC]; exact hIf.1.2.1
+  let K := Kv n s.reg
+  let p := s.reg (rA1P n)
+  let m := s.reg (rA1M n)
+  let x := s.slot j
+  let ρ := asgRun (setLs n) s.reg
+  let c := ρ (Lr n 5)
+  let X := ∑ l ∈ range w, gD B K p m 0 0 c x 0 l * B ^ l
+  let C := gC B K p m 0 0 c x 0 w
+  have hrow : X + C * B ^ w + m * x + K = p * x + c + K * B ^ w := by
+    simpa only [Nat.zero_mul, Nat.add_zero] using hg.2
+  have hrow' : (X : ℤ) + C * (B : ℤ) ^ w + m * x + K =
+      p * x + c + K * (B : ℤ) ^ w := by exact_mod_cast hrow
+  change (c : ℤ) = (K : ℤ) + s.reg (rC0P n) - s.reg (rC0M n) at hcc
+  have hbalance (X C K p m x c cp cm P : ℤ)
+      (h : X + C * P + m * x + K = p * x + c + K * P)
+      (hc : c = K + cp - cm) :
+      X + (C - K) * P = (p - m) * x + cp - cm := by
+    calc
+      _ = (X + C * P + m * x + K) - (m * x + K + K * P) := by ring
+      _ = _ := by rw [h, hc]; ring
+  have hF : (X : ℤ) + ((C : ℤ) - K) * (B : ℤ) ^ w = affF n s.reg x 0 := by
+    simp only [affF, Nat.cast_zero, mul_zero, add_zero]
+    exact hbalance _ _ _ _ _ _ _ _ _ _ hrow' hcc
+  let out := if wr then X else x
+  let s' : RMState (Rn n) n := ⟨ρf, upd s.slot j out⟩
+  have hrun : RMExec B W M (aff1Cmd n B wr j) s s' := RMExec.seq (hstage s.slot) hex
+  refine ⟨s', hrun, ?_⟩
+  refine ⟨X, C, hg.1, hF, hC, hIf.1.2.2.2.2.2.2.2, ?_, ?_, hIf.1.1, ?_, ?_⟩
+  · exact (le_of_eq hC.symm).trans hIf.1.2.1
   · intro r hr
     have hn : r ∉ ({Lr n 3, Lr n 4, Lr n 5, Lr n 6} : Finset (Fin (Rn n))) := by
       intro h
@@ -324,12 +329,10 @@ theorem aff1_exec (B W M : ℕ) (wr : Bool) (j : Fin n)
       · exact hr 4 h
       · exact hr 5 h
       · exact hr 6 h
-    show ρf r = s.reg r
-    rw [hfr r hn (hr 0) (hr 1), ef r hr]
+    exact (hfr r hn (hr 0) (hr 1)).trans (ef r hr)
   · intro j' hjn
-    show upd s.slot j _ j' = s.slot j'
-    rw [Function.update_of_ne hjn]
-  · show upd s.slot j _ j = _
+    exact Function.update_of_ne hjn _ _
+  · change upd s.slot j out j = out
     rw [Function.update_self]
 
 end Agafonov.Holzer.Alg

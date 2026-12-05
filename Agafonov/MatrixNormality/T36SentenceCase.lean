@@ -89,7 +89,3 @@ theorem t36_caseTwoSentence_implies_exists_zeroRisk {q m : ℕ}
   exact ⟨x, hx, hRisk⟩
 
 end Agafonov
-
-#print axioms Agafonov.t36_caseOneSentence_implies_exists_risk
-#print axioms Agafonov.t36_caseTwoSentence_iff_forall_zeroRisk
-#print axioms Agafonov.t36_caseTwoSentence_implies_exists_zeroRisk

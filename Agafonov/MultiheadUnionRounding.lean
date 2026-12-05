@@ -620,31 +620,3 @@ theorem gale_domination (k : ℕ) (hk : 2 ≤ k)
           (P.capital_right_lower hkp hr n) hscale
       _ = gale k (s + ε) P.d n := rfl
 end Agafonov.MultiheadUnionRounding
-#print axioms Agafonov.MultiheadUnionRounding.D_pos
-#print axioms Agafonov.MultiheadUnionRounding.D_half
-#print axioms Agafonov.MultiheadUnionRounding.D_even
-#print axioms Agafonov.MultiheadUnionRounding.D_ge_four
-#print axioms Agafonov.MultiheadUnionRounding.lambdaReal_nonneg
-#print axioms Agafonov.MultiheadUnionRounding.lossFactor_cast
-#print axioms Agafonov.MultiheadUnionRounding.roundNat_le
-#print axioms Agafonov.MultiheadUnionRounding.roundIndex_value
-#print axioms Agafonov.MultiheadUnionRounding.roundWeight_bounds
-#print axioms Agafonov.MultiheadUnionRounding.Rreal_bounds
-#print axioms Agafonov.MultiheadUnionRounding.roundWeight_cast_bounds
-#print axioms Agafonov.MultiheadUnionRounding.roundWeight_zero
-#print axioms Agafonov.MultiheadUnionRounding.roundWeight_one
-#print axioms Agafonov.MultiheadUnionRounding.roundWeight_half
-#print axioms Agafonov.MultiheadUnionRounding.post_bounds
-#print axioms Agafonov.MultiheadUnionRounding.post_mul
-#print axioms Agafonov.MultiheadUnionRounding.postReal_bounds
-#print axioms Agafonov.MultiheadUnionRounding.postReal_mul
-#print axioms Agafonov.MultiheadUnionRounding.post_zero_mass
-#print axioms Agafonov.MultiheadUnionRounding.budget_step
-#print axioms Agafonov.MultiheadUnionRounding.MixRun.nonneg_d
-#print axioms Agafonov.MultiheadUnionRounding.MixRun.budget_left
-#print axioms Agafonov.MultiheadUnionRounding.MixRun.budget_right
-#print axioms Agafonov.MultiheadUnionRounding.MixRun.capital_sum_lower
-#print axioms Agafonov.MultiheadUnionRounding.MixRun.capital_left_lower
-#print axioms Agafonov.MultiheadUnionRounding.MixRun.capital_right_lower
-#print axioms Agafonov.MultiheadUnionRounding.exists_rounding_precision
-#print axioms Agafonov.MultiheadUnionRounding.gale_domination

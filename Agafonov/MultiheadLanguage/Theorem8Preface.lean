@@ -268,7 +268,5 @@ theorem prefaceRejectClaim_holds (K : ℕ) (hK : 3 ≤ K) :
     (checksMachine_accepts_iff K hK w).mp hw
   exact hno t hacc
 
-#print axioms theorem8PrefaceEndpoint_eq_phaseStart
-#print axioms prefaceRejectClaim_holds
 
 end Agafonov.MultiheadLanguage

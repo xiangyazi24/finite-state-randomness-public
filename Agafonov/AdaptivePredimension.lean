@@ -190,8 +190,3 @@ theorem adim_le_Adim {b : ℕ} (hb : 2 ≤ b) {h : ℕ} (hh : 0 < h)
 
 end Multihead
 end Agafonov
-
-#print axioms Agafonov.Multihead.adim_le_one
-#print axioms Agafonov.Multihead.adim_mono
-#print axioms Agafonov.Multihead.adim_le_Adim
-#print axioms Agafonov.Multihead.adaptiveParameters_upward

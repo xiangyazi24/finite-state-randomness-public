@@ -98,5 +98,3 @@ theorem compactRandomFill_quantized_ae_normal
   simpa [y] using hz
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.compactRandomFill_quantized_ae_normal

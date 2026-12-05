@@ -267,5 +267,3 @@ theorem oblivious_dataIndependent : obliviousStatement := by
   exact (congrFun hsame.2 i).symm
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.oblivious_dataIndependent

@@ -409,28 +409,3 @@ theorem phaseCylinder_rational {b m k : ℕ} (P : (Fin k→Fin m→Fin b)→ℝ)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.phaseBlocks_eq
-#print axioms Agafonov.Algthermo.phaseLikelihood_pos
-#print axioms Agafonov.Algthermo.phaseLikelihood_sum
-#print axioms Agafonov.Algthermo.phaseLikelihood_rational
-#print axioms Agafonov.Algthermo.completionMass_empty
-#print axioms Agafonov.Algthermo.completionMass_full
-#print axioms Agafonov.Algthermo.completionMass_consistent
-#print axioms Agafonov.Algthermo.completionMass_pos
-#print axioms Agafonov.Algthermo.completionMass_rational
-#print axioms Agafonov.Algthermo.commonPhaseBlocks_eq
-#print axioms Agafonov.Algthermo.commonPhaseLikelihood_pos
-#print axioms Agafonov.Algthermo.commonPhaseLikelihood_sum
-#print axioms Agafonov.Algthermo.commonPhaseLikelihood_rational
-#print axioms Agafonov.Algthermo.commonPhaseLikelihood_log
-#print axioms Agafonov.Algthermo.phaseMixture_pos
-#print axioms Agafonov.Algthermo.phaseMixture_sum
-#print axioms Agafonov.Algthermo.phaseMixture_rational
-#print axioms Agafonov.Algthermo.phaseMixture_log_ge
-#print axioms Agafonov.Algthermo.phase_cover_start
-#print axioms Agafonov.Algthermo.phaseCylinder_empty
-#print axioms Agafonov.Algthermo.phaseCylinder_consistent
-#print axioms Agafonov.Algthermo.phaseCylinder_pos
-#print axioms Agafonov.Algthermo.phaseCylinder_rational
-#print axioms Agafonov.Algthermo.phaseCylinder_full

@@ -319,9 +319,3 @@ theorem counterBestConstant_le_one (m : ℕ) :
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.finiteWagerCounter_mass_eq_finiteMass
-#print axioms Agafonov.Algthermo.Storage.fsMasses_subset_counterMasses
-#print axioms Agafonov.Algthermo.Storage.counterDimension_le_fsDim
-#print axioms Agafonov.Algthermo.Storage.counterExtendedDim_ne_top
-#print axioms Agafonov.Algthermo.Storage.counterBestConstant_le_one

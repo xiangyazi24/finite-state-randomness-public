@@ -22,5 +22,3 @@ theorem theorem9 : theorem9Statement := by
     (by omega) hpair
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.theorem9

@@ -57,6 +57,3 @@ theorem exists_compactNormal_randomFill
   exact (compactRandomFill_ae_normal P Q τ hτ hgrowth hfour η hη).exists
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.compactRandomFill_ae_normal
-#print axioms Agafonov.Kamae1973.exists_compactNormal_randomFill

@@ -608,18 +608,5 @@ theorem exists_code (k : ℕ) (t : Sim.Tab k) (ht : TabOk t) :
   obtain ⟨e, _, he⟩ := exists_code_lt k t ht
   exact ⟨e, he⟩
 
-#print axioms viewIdx_surjective
-#print axioms ones_shifted
-#print axioms fieldPack_lt
-#print axioms fieldPack_extract
-#print axioms movePack_lt
-#print axioms rowEntry_lt
-#print axioms rowAt_lt
-#print axioms rowAt_index
-#print axioms codeNum_split
-#print axioms codeNum_lt
-#print axioms codeNum_spec
-#print axioms exists_code_lt
-#print axioms exists_code
 
 end Agafonov.Holzer.Diag

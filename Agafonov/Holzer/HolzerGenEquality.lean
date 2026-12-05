@@ -22,5 +22,3 @@ theorem HolzerGenLemmaTwelveStatement_of_inclusions
   exact Set.Subset.antisymm (hfwd α k hk det) (holzerGenBP_subset_nu α k hk det)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerGenLemmaTwelveStatement_of_inclusions

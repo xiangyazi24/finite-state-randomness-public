@@ -795,5 +795,3 @@ theorem energyPressure : EnergyPressureStatement := by
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.energyPressure

@@ -308,16 +308,3 @@ theorem cutMirrorDimension_le_endpoint_rate (G : PushdownGambler)
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.cutReadProbability_mass
-#print axioms Agafonov.Algthermo.Storage.pushdown_positive_wager_floor
-#print axioms Agafonov.Algthermo.Storage.cutReadProbability_lower
-#print axioms Agafonov.Algthermo.Storage.cutReadProbability_mass_pos
-#print axioms Agafonov.Algthermo.Storage.cutReadProbability_mass_extension
-#print axioms Agafonov.Algthermo.Storage.cutReadCost_extension
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_cost_eventually_le
-#print axioms Agafonov.Algthermo.Storage.storageStrongSuccess_of_cost
-#print axioms Agafonov.Algthermo.Storage.cutMirror_strong_of_endpoint_cost
-#print axioms Agafonov.Algthermo.Storage.storageSuccess_of_strong
-#print axioms Agafonov.Algthermo.Storage.pushdownDimension_le_success
-#print axioms Agafonov.Algthermo.Storage.cutMirrorDimension_le_endpoint_rate

@@ -555,5 +555,3 @@ theorem GreedyScaledLossStatement_holds : GreedyScaledLossStatement := by
 end
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.GreedyScaledLossStatement_holds

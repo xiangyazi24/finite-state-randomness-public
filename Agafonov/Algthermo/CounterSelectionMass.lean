@@ -101,27 +101,27 @@ private theorem selectionState_succ {m : ℕ} {Q : Type}
     exact F.machine.run_append F.start (selectedWord P.decision (prefixList x r)) [x r]
   · simp only [if_neg h,List.append_nil]
 
-private theorem selectionTrace_silent_step {C : Type} (M : Control C)
+theorem selectionTrace_silent_step {C : Type} (M : Control C)
     (w : Word) (t r : ℕ) (c d : C)
     (hc : M.trace w t = some (c,r)) (hs : M.silent c = true)
     (ha : M.advance c none = some d) :
     M.trace w (t+1) = some (d,r) := by
   simp [Control.trace,hc,hs,ha]
 
-private theorem selectionTrace_read_step {C : Type} (M : Control C)
+theorem selectionTrace_read_step {C : Type} (M : Control C)
     (w : Word) (t r : ℕ) (c d : C) (b : Bit)
     (hc : M.trace w t = some (c,r)) (hs : M.silent c = false)
     (hb : w[r]? = some b) (ha : M.advance c (some b) = some d) :
     M.trace w (t+1) = some (d,r+1) := by
   simp [Control.trace,hc,hs,hb,ha]
 
-private theorem selectionSnapshot_at_time {C : Type} (M : Control C)
+theorem selectionSnapshot_at_time {C : Type} (M : Control C)
     (τ : Timing) (w : Word) (r t : ℕ) (c : C)
     (ht : M.time τ w r = some t) (hc : M.trace w t = some (c,r)) :
     M.snapshot τ w r = some c := by
   simp [Control.snapshot,ht,hc]
 
-private theorem selectionSnapshot_eval {C : Type} (o : Option C) (c : C)
+theorem selectionSnapshot_eval {C : Type} (o : Option C) (c : C)
     (h : o = some c) (g : C → ℝ) :
     (o.map g).getD 0 = g c :=
   congrArg (fun p : Option C => (p.map g).getD 0) h
@@ -334,7 +334,7 @@ private theorem selectionLetterMass_snoc (w : Word) (a : Bit) :
   rw [LetterDistribution.wordMass_append,LetterDistribution.wordMass_cons,
     LetterDistribution.wordMass_nil,mul_one]
 
-private theorem selectionFiniteMass_snoc {Q : Type}
+theorem selectionFiniteMass_snoc {Q : Type}
     (F : WeightedGambler fairLaw Q) (w : Word) (a : Bit) :
     finiteMass F (w++[a])=finiteMass F w*F.wager (F.run F.start w) a := by
   unfold finiteMass
@@ -388,9 +388,3 @@ theorem selectionGambler_mass_eq {m : ℕ} {Q : Type} [Fintype Q]
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_annotated_trace
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_snapshot
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_defined
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_wagerProduct
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_mass_eq

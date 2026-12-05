@@ -82,5 +82,3 @@ theorem wall_periodic_trig_approx (g : ℝ → ℂ) (hg : Continuous g)
 end
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_periodic_trig_approx

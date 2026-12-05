@@ -8,7 +8,6 @@ add, subtract, multiply, divide with remainder, comparisons and branching on reg
 Scratch registers must be `0` before and are `0` after.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer
 

@@ -284,6 +284,3 @@ theorem selectedPair_profile_snd
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.selectedPair_profile_fst
-#print axioms Agafonov.Kamae1973.selectedPair_profile_snd

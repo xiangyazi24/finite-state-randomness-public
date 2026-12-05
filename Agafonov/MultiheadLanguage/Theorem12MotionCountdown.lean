@@ -338,8 +338,3 @@ theorem twelveCountdown_correct {B h q : ℕ}
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveCountdownMachine_det
-#print axioms Agafonov.MultiheadLanguage.twelveOrbitState_consume
-#print axioms Agafonov.MultiheadLanguage.twelveOrbitDisplacement_consume
-#print axioms Agafonov.MultiheadLanguage.twelveCountdown_correct

@@ -321,21 +321,3 @@ theorem bpMachine_accepts {σ : Type} [Fintype σ] {k : ℕ}
     rwa [List.take_length]
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.bpExec_prefix_eq
-#print axioms Agafonov.Holzer.bpStationary_functional
-#print axioms Agafonov.Holzer.bpStationary_step
-#print axioms Agafonov.Holzer.bpUpdate_functional
-#print axioms Agafonov.Holzer.bpUpdate_correct
-#print axioms Agafonov.Holzer.bpTravel_zero
-#print axioms Agafonov.Holzer.bpTravel_end
-#print axioms Agafonov.Holzer.bpTravel_step
-#print axioms Agafonov.Holzer.bpWalk_length
-#print axioms Agafonov.Holzer.bpWalk_functional
-#print axioms Agafonov.Holzer.bpWalk_none
-#print axioms Agafonov.Holzer.bpWalk_some
-#print axioms Agafonov.Holzer.bpConfig_injective
-#print axioms Agafonov.Holzer.bpConfig_surjective
-#print axioms Agafonov.Holzer.bpMachine_det
-#print axioms Agafonov.Holzer.bpMachine_prefix
-#print axioms Agafonov.Holzer.bpMachine_accepts

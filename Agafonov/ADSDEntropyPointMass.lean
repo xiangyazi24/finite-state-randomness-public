@@ -113,7 +113,6 @@ theorem entropyBits_eq_supported_pointMass_kl {b : ℕ}
             rw [hterm]
             rw [div_eq_mul_inv]
 
-#print axioms Agafonov.entropyBits_eq_supported_pointMass_kl
 
 end
 end Agafonov

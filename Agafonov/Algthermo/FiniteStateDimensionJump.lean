@@ -267,9 +267,3 @@ theorem finiteStateDimensionJump_of_blockApproximation
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.equilibriumDimension_endpoint_bound
-#print axioms Agafonov.Algthermo.equilibriumDimension_endpoint_limit
-#print axioms Agafonov.Algthermo.equilibriumLaw_endpoint_entropy
-#print axioms Agafonov.Algthermo.finiteStateDimensionJump_of_equilibriumExistence
-#print axioms Agafonov.Algthermo.finiteStateDimensionJump_of_blockApproximation

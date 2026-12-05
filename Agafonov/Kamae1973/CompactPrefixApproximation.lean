@@ -105,7 +105,5 @@ theorem exists_prefix_approx_unrestricted {X : Type*}
     intro ω
     exact False.elim (hX ⟨ω 0⟩)
 
-#print axioms exists_prefix_approx
-#print axioms exists_prefix_approx_unrestricted
 
 end Agafonov.Kamae1973

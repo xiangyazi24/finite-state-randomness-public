@@ -601,8 +601,3 @@ theorem conditional_zero : conditionalZeroStatement := by
 end
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.oracleMatchMachine_accepts
-#print axioms Agafonov.Becher.oracleMatchMachine_compressor
-#print axioms Agafonov.Becher.oracleMatchMachine_ratio_le
-#print axioms Agafonov.Becher.conditional_zero

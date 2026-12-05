@@ -233,5 +233,3 @@ theorem rowLive_hilbert_lipschitz
   liveHilbert_one_lipschitz M E hE u v hu hv hMass ε hε hD
 
 end Agafonov
-
-#print axioms Agafonov.rowLive_hilbert_lipschitz

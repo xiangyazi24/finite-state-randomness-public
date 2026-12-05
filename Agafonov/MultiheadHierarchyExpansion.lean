@@ -616,33 +616,3 @@ theorem block_conditional_weighted_sum_le {U : Type*}
 
 end BlockData
 end Agafonov.MultiheadHierarchyExpansion
-
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.keys_card
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.row_mem
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.row_injective
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.row_surjective
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.ordinal_lt_of_valuation_lt
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.ordinal_lt_of_tie
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.row_bounds
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.rank_le_length
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.rowOffset_injective
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.rowOffset_value
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.representation
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.pivot_free
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.pivotIndex_injective
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.pivotIndex_iff_finset
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.source_pivot
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.source_revealed
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.source_revealed_finset
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.source_injective
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.offDiagonal_before
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.correction_prefix
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.blockOutput_row
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.blockOutput_depth_zero
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.pivot_word_unique
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.block_injective
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.block_image_card
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.block_atom_card_le_one
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.block_atom_fraction_le
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.block_weighted_sum_le
-#print axioms Agafonov.MultiheadHierarchyExpansion.BlockData.block_conditional_weighted_sum_le

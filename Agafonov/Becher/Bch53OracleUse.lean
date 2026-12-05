@@ -420,10 +420,3 @@ With that correction, the intended proof still needs formal lemmas for:
 These are not proved below. In particular, `OracleBlockBound` is not
 derived from maximality, and `oracle_use_rate` is intentionally not declared.
 -/
-
-#print axioms Agafonov.Becher.forwardPlus_prefix
-#print axioms Agafonov.Becher.exists_nonempty_maximal_forward_word
-#print axioms Agafonov.Becher.aligned_word_count_lower_bound
-#print axioms Agafonov.Becher.oracle_use_rate_of_block_bound
-#print axioms Agafonov.Becher.oracle_use_rate_of_maximal_forward_word
-

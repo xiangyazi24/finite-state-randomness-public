@@ -431,17 +431,3 @@ theorem pushdownExtendedDim_ne_top (τ : Timing) (bounded strong : Bool) (x : Ta
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.pushdownCost_of_gale
-#print axioms Agafonov.Algthermo.Storage.pushdownCost_tape_mono
-#print axioms Agafonov.Algthermo.Storage.pushdownAlignedCost_cofinal
-#print axioms Agafonov.Algthermo.Storage.pushdownAlignedCost_eventually
-#print axioms Agafonov.Algthermo.Storage.alignedEntropy_tape_eq
-#print axioms Agafonov.Algthermo.Storage.pushdownSuccess_fsDim_le_of_alignedCost
-#print axioms Agafonov.Algthermo.Storage.Control.trace_rank_eq_time_of_noSilent
-#print axioms Agafonov.Algthermo.Storage.fairPushdown_trace
-#print axioms Agafonov.Algthermo.Storage.fairPushdown_snapshot
-#print axioms Agafonov.Algthermo.Storage.fairPushdown_inClass
-#print axioms Agafonov.Algthermo.Storage.fairPushdown_mass
-#print axioms Agafonov.Algthermo.Storage.fairPushdown_success
-#print axioms Agafonov.Algthermo.Storage.pushdownExtendedDim_ne_top

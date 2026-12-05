@@ -397,13 +397,3 @@ theorem deriv_signedTruncationFunction
 
 end Wall1949
 end Agafonov
-
-#print axioms Agafonov.Wall1949.signedTerm_summable
-#print axioms Agafonov.Wall1949.signedTerm_hasSum
-#print axioms Agafonov.Wall1949.signedValue_norm_le
-#print axioms Agafonov.Wall1949.signedValue_tail_bound
-#print axioms Agafonov.Wall1949.signedValue_top_dominance
-#print axioms Agafonov.Wall1949.signedValue_nonpos_abs_bound
-#print axioms Agafonov.Wall1949.signedValue_nonpos_distance
-#print axioms Agafonov.Wall1949.signedValue_large_top_distance
-#print axioms Agafonov.Wall1949.deriv_signedTruncationFunction

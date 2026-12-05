@@ -315,6 +315,3 @@ theorem exists_fastProfileEndpoints {b : ℕ}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.IsLimitProfile.tendsto_comp_of_mem
-#print axioms Agafonov.Kamae1973.exists_fastProfileEndpoints

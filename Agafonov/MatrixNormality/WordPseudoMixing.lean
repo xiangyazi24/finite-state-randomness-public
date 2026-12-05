@@ -239,10 +239,3 @@ theorem wordPseudoMixes_repeat {q m N : ℕ}
       exact hpos t
 
 end Agafonov
-
-#print axioms Agafonov.wordMatrix_append
-#print axioms Agafonov.supportStep_append
-#print axioms Agafonov.supportStep_vecMul
-#print axioms Agafonov.wordPseudoMixes_iff
-#print axioms Agafonov.wordMatrix_repeat
-#print axioms Agafonov.wordPseudoMixes_repeat

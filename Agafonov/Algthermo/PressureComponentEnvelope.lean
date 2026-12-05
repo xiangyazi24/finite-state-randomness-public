@@ -261,8 +261,3 @@ theorem pressureLimit_of_uniformDeviation {b : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finitePressureEnvelope_crossing
-#print axioms Agafonov.Algthermo.positiveNormalEndpoint_crossing
-#print axioms Agafonov.Algthermo.uniformGibbs_logMass_bound
-#print axioms Agafonov.Algthermo.pressureLimit_of_uniformDeviation

@@ -162,6 +162,3 @@ theorem spectrumNormal_holds : spectrumNormalStatement := by
     sub_self, zero_mul, add_zero, Nat.cast_ofNat] using h
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.spectrumFrequencies_tendsto
-#print axioms Agafonov.FSD.spectrumNormal_holds

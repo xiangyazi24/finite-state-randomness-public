@@ -76,7 +76,3 @@ restriction definition in Kamae (1973), Section 5, p. 147. -/
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.oneRank_zero
-#print axioms Agafonov.Kamae1973.oneRank_succ
-#print axioms Agafonov.Kamae1973.restrictAlong_apply

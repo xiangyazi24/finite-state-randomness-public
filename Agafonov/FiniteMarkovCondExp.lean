@@ -247,9 +247,3 @@ theorem markovPathMeasure_condExp_next
   exact huniq.symm
 
 end Agafonov
-
-#print axioms Agafonov.markovPathFiltration
-#print axioms Agafonov.markovPathFiltration_eq_comap_frestrictLe
-#print axioms Agafonov.markovPathMeasure_setIntegral_next
-#print axioms Agafonov.markovPathMeasure_condExp_next
-

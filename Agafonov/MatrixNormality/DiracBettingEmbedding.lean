@@ -170,11 +170,5 @@ theorem exists_pba_ESuccess_of_not_normal
   exact ⟨S, hS, diracPBA hq G,
     dirac_ESuccess_of_frequentExponentialGain hq G X hgain⟩
 
-#print axioms WeightedGambler.run_prefix_succ
-#print axioms diracPBA
-#print axioms dirac_stateCapital_eq
-#print axioms dirac_expectedCapital_eq_weightedCapital
-#print axioms dirac_ESuccess_of_frequentExponentialGain
-#print axioms exists_pba_ESuccess_of_not_normal
 
 end Agafonov

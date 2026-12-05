@@ -21,6 +21,3 @@ theorem goodHorizonNormal_holds : goodHorizonNormalStatement :=
   goodHorizonNormalStatement_holds theoremOneStatement_holds
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.propositionFourteenStatement_holds
-#print axioms Agafonov.Becher.A3.goodHorizonNormal_holds

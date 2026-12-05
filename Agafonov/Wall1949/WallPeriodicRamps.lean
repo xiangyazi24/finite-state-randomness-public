@@ -279,5 +279,3 @@ theorem wall_interval_ramp_sandwich (u v η : ℝ) (hu : 0 ≤ u) (huv : u ≤ v
     linarith
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_interval_ramp_sandwich

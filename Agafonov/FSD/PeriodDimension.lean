@@ -237,9 +237,5 @@ theorem finiteRationalPartDimension_holds : finiteRationalPartDimensionStatement
   have hsub : ({S} : Set Sequence) ⊆ PeriodicTail k := Set.singleton_subset_iff.mpr hk
   exact (paperDim_mono hsub).trans_eq (fixedPeriodDimension_holds k hk.1).2
 
-#print axioms rationalDimensionLaws_holds
-#print axioms fixedPeriodDimension_holds
-#print axioms boundedPeriodDimension_holds
-#print axioms finiteRationalPartDimension_holds
 
 end Agafonov.FSD

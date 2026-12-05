@@ -272,7 +272,3 @@ theorem relativeWindow_integral
       simp [relativeWindowExpectation, ν]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.relativeBernoulli_probability
-#print axioms Agafonov.Kamae1973.relativeBernoulli_exact_code_ae
-#print axioms Agafonov.Kamae1973.relativeWindow_integral

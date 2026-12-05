@@ -470,5 +470,3 @@ theorem null_compressed_set_of_prefix_bound {b : ℕ} (hb : 2 ≤ b) (C : Transd
   exact measure_mono_null hsubset hnull
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.null_compressed_set_of_prefix_bound

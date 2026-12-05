@@ -395,8 +395,3 @@ theorem lookaheadConnectivityStatement_holds : lookaheadConnectivityStatement :=
     buffer_left_class M hk hl u v hsc,buffer_right_class M hk hl u v hsc⟩
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.pathBuffer_nil
-#print axioms Agafonov.Becher.A3.pathBuffer_head
-#print axioms Agafonov.Becher.A3.pathBuffer_refill
-#print axioms Agafonov.Becher.A3.lookaheadConnectivityStatement_holds

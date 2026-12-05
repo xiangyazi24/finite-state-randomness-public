@@ -166,6 +166,5 @@ theorem jumpOffset (B : ℕ) (virtual reverse : Bool) :
     · rw [reg_setReg_ne (i := 70) (k := 69) (by omega) (by omega) (by decide), hsR]
     · rw [reg_setReg_self]
 
-#print axioms jumpOffset
 
 end Agafonov.Holzer.Alg

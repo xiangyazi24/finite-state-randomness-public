@@ -295,7 +295,3 @@ theorem correlatedJoining : CorrelatedJoiningStatement := by
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_letter_prob_strict
-#print axioms Agafonov.Kamae1973.approximant_uniform_gap
-#print axioms Agafonov.Kamae1973.correlatedJoining

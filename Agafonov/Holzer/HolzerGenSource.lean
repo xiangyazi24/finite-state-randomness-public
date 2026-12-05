@@ -372,16 +372,3 @@ theorem holzerGenSource_active {k C b : ℕ} (w : List α) (head : Fin k)
     exact (holzerGenSource_tail w head e u v side d).mpr hd
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerGenDone_ne_pending
-#print axioms Agafonov.Holzer.holzerGenPending_ne_done
-#print axioms Agafonov.Holzer.holzerGenSelect_correct
-#print axioms Agafonov.Holzer.holzerGenSides_unique
-#print axioms Agafonov.Holzer.holzerGenSides_correct
-#print axioms Agafonov.Holzer.holzerGenChoose_functional
-#print axioms Agafonov.Holzer.holzerGenChoose_inactive
-#print axioms Agafonov.Holzer.holzerGenChoose_active
-#print axioms Agafonov.Holzer.holzerGenSource_length
-#print axioms Agafonov.Holzer.holzerGenSource_functional
-#print axioms Agafonov.Holzer.holzerGenSource_inactive
-#print axioms Agafonov.Holzer.holzerGenSource_active

@@ -582,27 +582,3 @@ end Compressor
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.Control.atSnapshot_append_iff
-#print axioms Agafonov.Algthermo.Storage.Control.time_append_left
-#print axioms Agafonov.Algthermo.Storage.Control.time_le_candidate
-#print axioms Agafonov.Algthermo.Storage.Compressor.storageGambler_defined
-#print axioms Agafonov.Algthermo.Storage.Compressor.atRead_append_left
-#print axioms Agafonov.Algthermo.Storage.Compressor.readEmission_append_left
-#print axioms Agafonov.Algthermo.Storage.Compressor.output_eq_readEmissions
-#print axioms Agafonov.Algthermo.Storage.Compressor.output_append_factor
-#print axioms Agafonov.Algthermo.Storage.Compressor.emit_length_le_bound
-#print axioms Agafonov.Algthermo.Storage.Compressor.readEmission_length_le_bound
-#print axioms Agafonov.Algthermo.Storage.Compressor.output_length_le_bound
-#print axioms Agafonov.Algthermo.Storage.Compressor.suffixEmission_length_le_bound
-#print axioms Agafonov.Algthermo.Storage.Compressor.output_length_growth
-#print axioms Agafonov.Algthermo.Storage.Compressor.suffix_decoding
-#print axioms Agafonov.Algthermo.Storage.Pushdown.advance_addStackTail
-#print axioms Agafonov.Algthermo.Storage.Pushdown.advance_stripStackTail
-#print axioms Agafonov.Algthermo.Storage.Pushdown.trace_append_lift
-#print axioms Agafonov.Algthermo.Storage.Pushdown.trace_append_strip
-#print axioms Agafonov.Algthermo.Storage.Pushdown.snapshot_append_lift
-#print axioms Agafonov.Algthermo.Storage.Compressor.snapshot_append_rebased
-#print axioms Agafonov.Algthermo.Storage.Compressor.suffixEmission_eq_localOutput
-#print axioms Agafonov.Algthermo.Storage.Compressor.endState_eq_localEndState
-#print axioms Agafonov.Algthermo.Storage.Compressor.local_decoding_unique

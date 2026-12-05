@@ -190,15 +190,3 @@ theorem prefixCylinder_limsup_null_of_summable {b : ℕ} (hb : 0 < b)
   exact MeasureTheory.measure_limsup_atTop_eq_zero hsum
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.decodeShortOutput_encodeShortOutput
-#print axioms Agafonov.Becher.encodeShortOutput_injective
-#print axioms Agafonov.Becher.recordOfComponents_injective
-#print axioms Agafonov.Becher.sum_pow_fin_le
-#print axioms Agafonov.Becher.shortWords_card_le
-#print axioms Agafonov.Becher.prefixRecord_card_le
-#print axioms Agafonov.Becher.finitePrefix_card_le_of_record_injective
-#print axioms Agafonov.Becher.finitePrefix_card_le_of_components
-#print axioms Agafonov.Becher.prefixCylinderUnion_measure
-#print axioms Agafonov.Becher.prefixCylinderUnion_measure_le_of_components
-#print axioms Agafonov.Becher.prefixCylinder_limsup_null_of_summable

@@ -246,29 +246,3 @@ theorem samplePushforward_eq_of_sample_eq {D E : Type*} [Fintype D]
   exact tendsto_nhds_unique H K
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.sliding_count_eq_filter
-
-#print axioms Agafonov.Algthermo.event_frequency_eq_sum
-
-#print axioms Agafonov.Algthermo.observed_frequency_eq_pushforward
-
-#print axioms Agafonov.Algthermo.tendsto_observed_profile
-
-#print axioms Agafonov.Algthermo.sliding_empirical_eq_frequency
-
-#print axioms Agafonov.Algthermo.tendsto_paired_block_observation
-
-#print axioms Agafonov.Algthermo.merged_window_sample_eq
-
-#print axioms Agafonov.Algthermo.paired_profile_view_marginals
-
-#print axioms Agafonov.Algthermo.shifted_affine_address_eq
-
-#print axioms Agafonov.Algthermo.profile_limit_eq_on_refinement
-
-#print axioms Agafonov.Algthermo.stationary_sample_projection
-
-#print axioms Agafonov.Algthermo.samplePushforward_block_snd
-
-#print axioms Agafonov.Algthermo.samplePushforward_eq_of_sample_eq

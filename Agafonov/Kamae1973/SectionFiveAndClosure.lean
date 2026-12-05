@@ -196,6 +196,3 @@ theorem completelyDeterministic_pointwiseAnd
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.empiricalEntropyRatioLimsup_pointwiseAnd_le
-#print axioms Agafonov.Kamae1973.completelyDeterministic_pointwiseAnd

@@ -312,9 +312,3 @@ theorem normalOutput_arithmetic_progression (d c : ℕ) (hd : 0 < d) :
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.pastEntropy_eq_zero_of_eventually_periodic
-#print axioms Agafonov.Algthermo.affineOrthogonal_of_eventually_periodic
-#print axioms Agafonov.Algthermo.linearGrowth_of_eventually_periodic_range
-#print axioms Agafonov.Algthermo.normalOutput_eventually_periodic
-#print axioms Agafonov.Algthermo.normalOutput_arithmetic_progression

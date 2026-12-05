@@ -648,6 +648,5 @@ theorem phaseClaim_holds (K : ℕ) (hK : 3 ≤ K) : PhaseClaim K hK := by
   rw [← he]
   exact phase_halt_none K hK w (τ + q) phase (phaseMicroAt K phase q) hcs
 
-#print axioms phaseClaim_holds
 
 end Agafonov.MultiheadLanguage

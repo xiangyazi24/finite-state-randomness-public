@@ -109,6 +109,3 @@ theorem quotaObservedTuple_realization {b k : ℕ} {Q : Type}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.quotaObservedSelector_realization
-#print axioms Agafonov.Algthermo.quotaObservedTuple_realization

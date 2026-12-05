@@ -219,7 +219,3 @@ theorem card_patterns_lt {Cf : Type*} [Fintype Cf] [DecidableEq Cf] (c0 : Cf)
         _ < Fintype.card Cf ^ (m + 1) := boundedWords_card_lt hC m
 
 end Agafonov.YaoRivest
-
-#print axioms Agafonov.YaoRivest.exists_same_pattern_differ_at_miss
-#print axioms Agafonov.YaoRivest.exists_cutoff
-#print axioms Agafonov.YaoRivest.card_patterns_lt

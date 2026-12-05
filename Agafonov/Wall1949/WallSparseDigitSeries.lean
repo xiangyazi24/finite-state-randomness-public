@@ -492,9 +492,3 @@ theorem wallSparse_family_uncountable (r : ℕ) (hr : 2 ≤ r) :
   exact boolStreams_not_countable (Set.countable_univ_iff.mp huniv)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallSparseTerm_summable
-#print axioms Agafonov.Wall1949.wallSparseValue_mem_Ico
-#print axioms Agafonov.Wall1949.wallSparse_digit
-#print axioms Agafonov.Wall1949.wallSparseValue_injective
-#print axioms Agafonov.Wall1949.wallSparse_family_uncountable

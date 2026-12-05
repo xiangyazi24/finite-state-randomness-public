@@ -222,12 +222,5 @@ theorem exists_eligible_reject_cycle (n B : ℕ) (hB : 2 ≤ B) :
   exact ⟨W, M, e, hi, he, stayTable_not_blocksNon _ ha,
     fun j => ⟨stayTrace_reach _ ha j, stayTrace_step _ hq ha j⟩⟩
 
-#print axioms stayTrace_initial
-#print axioms stayTrace_period
-#print axioms stayTrace_reach
-#print axioms stayTrace_step
-#print axioms stayTable_not_blocksNon
-#print axioms exists_stay_code
-#print axioms exists_eligible_reject_cycle
 
 end Agafonov.Holzer.Alg

@@ -284,8 +284,3 @@ def finiteRecordCharacterizationStatement : Prop :=
 
 end
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.groupedCard_ge_two
-#print axioms Agafonov.Becher.A2.groupedStream_decode
-#print axioms Agafonov.Becher.A2.flattenGrouped_nil
-#print axioms Agafonov.Becher.A2.mem_cheapBlocks

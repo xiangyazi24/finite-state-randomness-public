@@ -81,6 +81,3 @@ theorem inducedCappedLaw_entropyRate_mono
       (inducedCappedLaw_blockEntropy_mono μ hρ K D hKD (n + 1))
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.inducedCappedLaw_blockEntropy_mono
-#print axioms Agafonov.Kamae1973.inducedCappedLaw_entropyRate_mono

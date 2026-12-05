@@ -408,10 +408,3 @@ theorem caseTwo_impossible_of_not_fair {q m : ℕ}
     linarith
   exact hnotFair
     (fairRows_of_star_stableRow M hM hsf hstar x hxStable hxne)
-
-#print axioms Agafonov.stableRow_add
-#print axioms Agafonov.stableRow_smul
-#print axioms Agafonov.stableRow_positive_of_star
-#print axioms Agafonov.fairRows_of_positive_stableRow
-#print axioms Agafonov.fairRows_of_star_stableRow
-#print axioms Agafonov.caseTwo_impossible_of_not_fair

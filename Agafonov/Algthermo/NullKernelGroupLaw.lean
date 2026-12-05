@@ -184,10 +184,3 @@ theorem biasedParityGroupMass_properMarginal {r : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.kernelGroupParity_abs
-#print axioms Agafonov.Algthermo.kernelGroupParity_sum
-#print axioms Agafonov.Algthermo.biasedParityGroupMass_nonneg
-#print axioms Agafonov.Algthermo.biasedParityGroupMass_sum
-#print axioms Agafonov.Algthermo.biasedParityGroupMass_expectation
-#print axioms Agafonov.Algthermo.biasedParityGroupMass_properMarginal

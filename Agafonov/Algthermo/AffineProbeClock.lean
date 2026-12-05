@@ -291,10 +291,3 @@ end Capture
 end AffineProbeSchedule
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.betClock_eq
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.initial_clock_positions
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.cycle_boundary
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.cycle_phase
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.capture_correct
-#print axioms Agafonov.Algthermo.AffineProbeSchedule.captured_window

@@ -364,8 +364,3 @@ theorem finiteLetterRun_recurrence {b : ℕ} {Q : Type*}
     _ ≤ (C : ℝ) := hdiv
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteWordRun_append
-#print axioms Agafonov.Algthermo.finiteLetterRun_succ
-#print axioms Agafonov.Algthermo.finiteLetterRun_add
-#print axioms Agafonov.Algthermo.finiteLetterRun_recurrence

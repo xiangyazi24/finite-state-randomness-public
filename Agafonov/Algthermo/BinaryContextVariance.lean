@@ -358,11 +358,3 @@ theorem pastEntropy_sq_le_binaryVariance_infimum (z : ℕ → Bool) :
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.conditionalBits_binary_fibers
-#print axioms Agafonov.Algthermo.binaryFiberVariance_sum
-#print axioms Agafonov.Algthermo.conditionalBits_bool_le_one
-#print axioms Agafonov.Algthermo.conditionalBits_sq_le_binaryVariance
-#print axioms Agafonov.Algthermo.pastEntropy_sq_le_binaryPastVariance
-#print axioms Agafonov.Algthermo.pastEntropy_sq_le_binaryVariance_infimum
-

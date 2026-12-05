@@ -315,6 +315,3 @@ theorem centeredFillSum_sq_integral_le
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.centeredFillHit_mul_integral_eq_zero
-#print axioms Agafonov.Kamae1973.centeredFillSum_sq_integral_le

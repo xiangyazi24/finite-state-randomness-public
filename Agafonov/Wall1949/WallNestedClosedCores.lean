@@ -436,6 +436,5 @@ theorem wall_closed_core_exists
       ε / (2 * α * (n : ℝ) * (c 0).lo ^ (n - 1))
     exact hresult
 
-#print axioms wall_closed_core_exists
 
 end Agafonov.Wall1949

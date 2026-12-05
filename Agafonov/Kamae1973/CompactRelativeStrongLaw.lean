@@ -39,5 +39,3 @@ theorem relativeCenteredAverage_ae
   exact tendsto_avg_of_tendsto_avg_sq (fun i => hbound i ω) hω
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.relativeCenteredAverage_ae

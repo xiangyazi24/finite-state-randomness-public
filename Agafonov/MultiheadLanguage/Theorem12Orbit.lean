@@ -146,8 +146,3 @@ theorem twelveOrbitStatement_holds : twelveOrbitStatement := by
     simp only [F, dif_neg he]
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveOrbitDisplacement_mono
-#print axioms Agafonov.MultiheadLanguage.twelveOrbit_cycle_shift
-#print axioms Agafonov.MultiheadLanguage.twelveOrbit_exists_period
-#print axioms Agafonov.MultiheadLanguage.twelveOrbitStatement_holds

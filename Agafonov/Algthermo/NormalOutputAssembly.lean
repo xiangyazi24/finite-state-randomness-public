@@ -70,8 +70,3 @@ theorem normalOutput_of_entropy_theorems
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.normalOutput_entropy_necessary
-#print axioms Agafonov.Algthermo.normalOutput_entropy_sufficient
-#print axioms Agafonov.Algthermo.normalOutput_of_deterministic_mask
-#print axioms Agafonov.Algthermo.normalOutput_of_entropy_theorems

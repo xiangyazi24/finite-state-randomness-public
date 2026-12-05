@@ -202,8 +202,3 @@ theorem conditionalCellMeasure_mixture
       exact (conditionalCellMeasure_weighted_eq_restrict P q a).symm
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.quantizationFiberPoint_code
-#print axioms Agafonov.Kamae1973.conditionalCellMeasure_probability
-#print axioms Agafonov.Kamae1973.conditionalCellMeasure_support
-#print axioms Agafonov.Kamae1973.conditionalCellMeasure_mixture

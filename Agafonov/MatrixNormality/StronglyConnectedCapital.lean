@@ -233,8 +233,3 @@ theorem stronglyConnected_liveContraction {q m : ℕ}
     exact caseZero_conclusion hq M hM hnull
 
 end Agafonov
-
-#print axioms Agafonov.listPseudoMixes_positive_word
-#print axioms Agafonov.listPseudoMixes_attracting_direction
-#print axioms Agafonov.caseOneOrTwo_conclusion
-#print axioms Agafonov.stronglyConnected_liveContraction

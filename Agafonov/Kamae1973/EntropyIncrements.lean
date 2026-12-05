@@ -392,8 +392,3 @@ theorem entropyRate_nonneg {C : Type*} [Fintype C]
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_strong_subadditive
-#print axioms Agafonov.Kamae1973.blockEntropy_increment_antitone
-#print axioms Agafonov.Kamae1973.entropyRate_le_increment
-#print axioms Agafonov.Kamae1973.entropyRate_nonneg

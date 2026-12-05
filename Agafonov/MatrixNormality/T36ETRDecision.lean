@@ -70,6 +70,3 @@ theorem t36DecisionFrontend_correct {q m : ℕ}
   exact t36_decision_correct O I
 
 end Agafonov
-
-#print axioms Agafonov.t36_decision_correct
-#print axioms Agafonov.t36DecisionFrontend_correct

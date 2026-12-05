@@ -95,9 +95,5 @@ theorem mainLoop_entry_exists (n B e : ℕ) (hB : 2 ≤ B) (he : Odd e) :
   have hb : 0 < B := by omega
   exact Nat.succ_le_of_lt (Nat.mul_pos hb (pow_pos hb _))
 
-#print axioms width_exceeds_small_bound
-#print axioms mainLoop_zero_count
-#print axioms mainLoop_zero_state
-#print axioms mainLoop_entry_exists
 
 end Agafonov.Holzer.Alg

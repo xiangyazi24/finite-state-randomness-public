@@ -211,7 +211,3 @@ theorem HolzerTheoremNineteenStatement_holds : HolzerTheoremNineteenStatement :=
   exact hclosed A G f hf hr hgNC
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerUniform_twoWay_mono
-#print axioms Agafonov.Holzer.holzerUniform_det_mono
-#print axioms Agafonov.Holzer.HolzerTheoremNineteenStatement_holds

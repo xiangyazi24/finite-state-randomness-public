@@ -308,6 +308,3 @@ theorem wallDensePowers (r a : ℕ) (hr : 2 ≤ r) (ha : 0 < a) (α : ℝ)
   simpa only [hindex] using htarget
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallRepeatPhaseCovers
-#print axioms Agafonov.Wall1949.wallDensePowers

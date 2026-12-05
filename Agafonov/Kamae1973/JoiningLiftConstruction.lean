@@ -421,19 +421,3 @@ theorem joiningLiftCountVector_norm_le
         (H : ℝ) * (L : ℝ) := by ring
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.joiningLiftBlockLength_pos
-#print axioms Agafonov.Kamae1973.joiningLiftBlockLength_scale
-#print axioms Agafonov.Kamae1973.joiningLiftSuperblockLength_pos
-#print axioms Agafonov.Kamae1973.joiningLiftSuperblockLength_scale
-#print axioms Agafonov.Kamae1973.joiningLiftError_lt
-#print axioms Agafonov.Kamae1973.pairWordInternalCount_le_of_pos
-#print axioms Agafonov.Kamae1973.expectedPairWordCount_nonneg
-#print axioms Agafonov.Kamae1973.expectedPairWordCount_le_of_pos
-#print axioms Agafonov.Kamae1973.joiningLiftBlockStart_mem_offsetBlockStarts
-#print axioms Agafonov.Kamae1973.joiningLift_finIndex_of_offsetBlockStart
-#print axioms Agafonov.Kamae1973.joiningLiftOutcomeWeight_nonneg
-#print axioms Agafonov.Kamae1973.joiningLift_sum_prod_pi
-#print axioms Agafonov.Kamae1973.joiningLiftOutcomeWeight_sum
-#print axioms Agafonov.Kamae1973.joiningLiftCountVector_coord_bounds
-#print axioms Agafonov.Kamae1973.joiningLiftCountVector_norm_le

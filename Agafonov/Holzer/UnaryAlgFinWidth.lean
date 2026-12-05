@@ -106,7 +106,5 @@ theorem withWidth_spec {w : List Bool} {B d : ℕ} (hB : 0 < B)
       rw [hs]
       exact hlarge hd'
 
-#print axioms withWidth_det
-#print axioms withWidth_spec
 
 end Agafonov.Holzer.Alg

@@ -224,7 +224,5 @@ theorem exists_large_frequencyType (a : ℚ) (ha : 0 < (a : ℝ)) (ha' : (a : �
       apply mul_lt_mul_of_pos_right hlarge
       exact mul_pos (by exact_mod_cast Nat.choose_pos hkn) hpow
 
-#print axioms count_of_mem_frequencyType
-#print axioms exists_large_frequencyType
 
 end Agafonov.FSD

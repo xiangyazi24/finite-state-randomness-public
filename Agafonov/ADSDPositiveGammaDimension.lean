@@ -399,10 +399,5 @@ theorem ADSD_entropyDimension_of_positive_denominator {b : ℕ}
     exact ADSD_entropyDimension_of_nonpos_gamma
       hb α hα S γ hγnonpos hB
 
-#print axioms ADSD_exists_block_divergence_rate_gt
-#print axioms ADSD_positiveGamma_fixed_gambler_succeeds_above_quotient
-#print axioms ADSD_positiveGamma_success_exponents_above_quotient
-#print axioms ADSD_entropyDimension_of_positive_gamma
-#print axioms ADSD_entropyDimension_of_positive_denominator
 
 end Agafonov

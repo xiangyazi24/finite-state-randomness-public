@@ -169,14 +169,6 @@ theorem extendedGaleSucceedsStrongly_iff_of_fullSupport
 
 end WeightedGambler
 
-#print axioms Agafonov.WeightedGambler.extendedGaleValue_nonneg
-#print axioms Agafonov.WeightedGambler.extendedGaleValue_nil
-#print axioms Agafonov.WeightedGambler.ExtendedGaleSucceedsStrongly.succeeds
-#print axioms Agafonov.WeightedGambler.extendedGaleValue_eq_ofReal_galeValue
-#print axioms Agafonov.WeightedGambler.extendedGaleValue_eq_ofReal_of_fullSupport
-#print axioms Agafonov.WeightedGambler.extendedGaleSucceeds_iff_of_fullSupport
-#print axioms Agafonov.WeightedGambler.extendedGaleSucceedsStrongly_iff_of_fullSupport
 
 end
 end Agafonov
-

@@ -747,12 +747,3 @@ theorem goodHorizonNormal_of_lemmas
 end
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.finiteGoodMassStatement_holds
-#print axioms Agafonov.Becher.A3.good_mass_of_exponent
-#print axioms Agafonov.Becher.A3.rational_schedule_estimates
-#print axioms Agafonov.Becher.A3.rationalThresholdStatement_holds
-#print axioms Agafonov.Becher.A3.analytic_schedule_estimates
-#print axioms Agafonov.Becher.A3.analyticThresholdStatement_holds
-#print axioms Agafonov.Becher.A3.good_horizon_domination
-#print axioms Agafonov.Becher.A3.goodHorizonNormal_of_lemmas

@@ -569,13 +569,3 @@ theorem futureBlock_occupation_ae {b ell : ℕ} (hb : 0 < b)
 
 end
 end Agafonov
-
-#print axioms Agafonov.futureWindowShift_ofFn
-#print axioms Agafonov.futureLift_zero_step
-#print axioms Agafonov.futureLift_rowStochastic
-#print axioms Agafonov.futureLift_reaches
-#print axioms Agafonov.futureLift_stationary
-#print axioms Agafonov.futureLift_run_conjugacy
-#print axioms Agafonov.uniformBernoulli_tailShift
-#print axioms Agafonov.futureBlock_occupation_ae
-

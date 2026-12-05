@@ -198,6 +198,5 @@ theorem wallGreedyRotated_first_n (n : ℕ) (hn : 1 ≤ n) :
   intro i
   exact hbits i
 
-#print axioms Agafonov.Wall1949.wallGreedyRotated_first_n
 
 end Agafonov.Wall1949

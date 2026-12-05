@@ -616,8 +616,3 @@ theorem oracle_use_rate {b : ℕ} (hb : 2 ≤ b)
       oracle_block_bound_of_maximal C y a₀ v hv hmax)
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.oracle_block_bound_of_maximal
-#print axioms Agafonov.Becher.oracle_use_rate
-
-

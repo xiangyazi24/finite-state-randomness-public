@@ -54,7 +54,3 @@ theorem randomFill_comp
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.randomFill_at_selected
-#print axioms Agafonov.Kamae1973.randomFill_at_unselected
-#print axioms Agafonov.Kamae1973.randomFill_comp

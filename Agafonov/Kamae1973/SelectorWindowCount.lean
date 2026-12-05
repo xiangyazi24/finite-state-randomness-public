@@ -725,8 +725,3 @@ theorem windowPattern_product_sum {b : ℕ} (w : List (Fin b))
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.windowCount_eq_sum
-#print axioms Agafonov.Kamae1973.windowCount_le_selectedBlockCount
-#print axioms Agafonov.Kamae1973.selectedBlockCount_le_windowCount_add_bad
-#print axioms Agafonov.Kamae1973.windowPattern_product_sum

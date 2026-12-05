@@ -219,14 +219,6 @@ theorem holzerGenPackingPlus_holds : HolzerGenPackingPlusStatement := by
   exact holzerGenPacking_forward α k (l + 1) hk (Nat.succ_pos l) det L
     (holzerGenBPClass_mono hkl hL)
 
-#print axioms holzerPackReject_accepts
-#print axioms holzerPackReject_det
-#print axioms holzerPackFamily_power
-#print axioms holzerPackFamily_invalid
-#print axioms holzerPackFamily_vector
-#print axioms holzerGenBPClass_mono
-#print axioms holzerGenPacking_forward
-#print axioms holzerGenPackingPlus_holds
 
 end
 

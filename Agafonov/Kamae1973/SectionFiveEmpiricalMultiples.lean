@@ -198,7 +198,3 @@ theorem empiricalEntropyRatioLimsup_le_of_dvd
   exact (div_le_div_iff₀ hnreal hmreal).2 hnum
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.empiricalEntropyLimsup_mul_le
-#print axioms Agafonov.Kamae1973.empiricalEntropyRatioLimsup_eq
-#print axioms Agafonov.Kamae1973.empiricalEntropyRatioLimsup_le_of_dvd

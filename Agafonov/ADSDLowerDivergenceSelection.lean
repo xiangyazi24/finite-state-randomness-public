@@ -59,6 +59,3 @@ theorem ADSD_lowerDivergence_selection_frequently {b : ℕ}
   exact hN _ (le_max_right _ _)
 
 end Agafonov
-
-#print axioms Agafonov.ADSD_lowerDivergence_selection_eventually
-#print axioms Agafonov.ADSD_lowerDivergence_selection_frequently

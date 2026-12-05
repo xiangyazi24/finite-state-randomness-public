@@ -727,11 +727,3 @@ theorem coordLeak_twoBlock_live_bound {q m N : ℕ}
       δ βC βD hδ z hz)
 
 end Agafonov
-
-#print axioms Agafonov.coordWordMatrix_append
-#print axioms Agafonov.coordWordMatrix_two_halves
-#print axioms Agafonov.coordWordProb_two_halves
-#print axioms Agafonov.coordNorm_goodProbability
-#print axioms Agafonov.coordFourEvents_probability
-#print axioms Agafonov.coordLeak_twoBlock_mass_bound
-#print axioms Agafonov.coordLeak_twoBlock_live_bound

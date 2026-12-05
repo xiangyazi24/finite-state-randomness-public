@@ -185,7 +185,3 @@ theorem propositionTwentyThreeStatement_holds : propositionTwentyThreeStatement 
       _ ≤ a^(C*a^n) := Nat.pow_le_pow_of_le ha' hexp
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.rationalScheduleNormal_of_lemmas
-#print axioms Agafonov.Becher.A3.theoremTwo_of_lemmas
-#print axioms Agafonov.Becher.A3.propositionTwentyThreeStatement_holds

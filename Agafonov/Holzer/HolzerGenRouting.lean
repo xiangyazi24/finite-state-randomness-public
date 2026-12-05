@@ -480,25 +480,3 @@ theorem holzerGenProbe_correct {σ : Type} {k : ℕ} (w : List α)
     exact hex
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerGenSingle_functional
-#print axioms Agafonov.Holzer.holzerGenStep_single
-#print axioms Agafonov.Holzer.holzerGenStep_unique
-#print axioms Agafonov.Holzer.holzerGenExec_single
-#print axioms Agafonov.Holzer.holzerGenExec_append
-#print axioms Agafonov.Holzer.holzerGenExec_unique
-#print axioms Agafonov.Holzer.holzerGenExec_range
-#print axioms Agafonov.Holzer.holzerGenExec_range_reverse
-#print axioms Agafonov.Holzer.holzerGen_read_left
-#print axioms Agafonov.Holzer.holzerGen_read_right
-#print axioms Agafonov.Holzer.holzerGen_motion_legal
-#print axioms Agafonov.Holzer.holzerGenInstruction_mem
-#print axioms Agafonov.Holzer.holzerGenInstruction_det
-#print axioms Agafonov.Holzer.holzerGenStep_instruction
-#print axioms Agafonov.Holzer.holzerGen_fold_coordinate
-#print axioms Agafonov.Holzer.holzerGenFold_step
-#print axioms Agafonov.Holzer.holzerGenUnfold_step
-#print axioms Agafonov.Holzer.holzerGen_fold_match
-#print axioms Agafonov.Holzer.holzerGenProbe_length
-#print axioms Agafonov.Holzer.holzerGenProbe_functional
-#print axioms Agafonov.Holzer.holzerGenProbe_correct

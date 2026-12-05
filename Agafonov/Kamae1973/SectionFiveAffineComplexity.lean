@@ -160,6 +160,3 @@ theorem affineFloor_conditionFour
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.affineFloor_factorComplexity_le
-#print axioms Agafonov.Kamae1973.affineFloor_conditionFour

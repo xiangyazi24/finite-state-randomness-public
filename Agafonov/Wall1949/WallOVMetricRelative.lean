@@ -171,6 +171,3 @@ theorem metric_relative_separation_of_ae_finitePositiveTopGap
 
 end Wall1949
 end Agafonov
-
-#print axioms Agafonov.Wall1949.relativeSeparation_of_finitePositiveTopGap
-#print axioms Agafonov.Wall1949.metric_relative_separation_of_ae_finitePositiveTopGap

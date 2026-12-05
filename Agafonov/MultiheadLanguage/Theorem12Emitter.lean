@@ -552,16 +552,3 @@ theorem twelveAffineProbe_holds (E : TwelveAffine) :
       exact hq
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.representative_length
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.representative_large
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.emitted_succ
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.emitted_mono
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.emitted_exact
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.quantity_le_bound
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.representative_value_le_bound
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.pack_val
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.coordinates_work
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.coordinates_scan
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.run
-#print axioms Agafonov.MultiheadLanguage.twelveAffineProbe_holds

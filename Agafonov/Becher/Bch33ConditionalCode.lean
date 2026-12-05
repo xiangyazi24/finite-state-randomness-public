@@ -529,8 +529,3 @@ theorem frequency_defect : frequencyDefectStatement := by
 end
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.exists_positive_conditional_weights
-#print axioms Agafonov.Becher.exists_conditional_block_code
-#print axioms Agafonov.Becher.blockOut_cost_le
-#print axioms Agafonov.Becher.frequency_defect

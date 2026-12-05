@@ -570,31 +570,3 @@ theorem vector_information_charge_total
 
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.projected_law_nonneg
-
-#print axioms Agafonov.Algthermo.projected_law_sum
-
-#print axioms Agafonov.Algthermo.projected_law_comp
-
-#print axioms Agafonov.Algthermo.projected_law_drop_middle
-
-#print axioms Agafonov.Algthermo.forget_conditioning_log_score
-
-#print axioms Agafonov.Algthermo.conditional_log_score_eq
-
-#print axioms Agafonov.Algthermo.logarithmic_entropy_eq_sum
-
-#print axioms Agafonov.Algthermo.conditional_entropy_forget
-
-#print axioms Agafonov.Algthermo.logarithmic_entropy_equiv
-
-#print axioms Agafonov.Algthermo.conditional_log_score_reindex
-
-#print axioms Agafonov.Algthermo.vector_conditioning_split
-
-#print axioms Agafonov.Algthermo.projected_law_fst
-
-#print axioms Agafonov.Algthermo.vector_conditional_total
-
-#print axioms Agafonov.Algthermo.vector_information_charge_total

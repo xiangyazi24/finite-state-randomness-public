@@ -340,8 +340,3 @@ theorem wallClassII_div_two_pow (r : ℕ) (hr : 2 ≤ r)
       exact hstep
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallUD_int_mul
-#print axioms Agafonov.Wall1949.wallUD_shift_iff
-#print axioms Agafonov.Wall1949.wallClassII_div
-#print axioms Agafonov.Wall1949.wallClassII_div_two_pow

@@ -269,15 +269,3 @@ theorem withAutonomousClock_position {b t q k m : ℕ}
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.accepted_iff_empty_continuation
-#print axioms Agafonov.Algthermo.quotient_append
-#print axioms Agafonov.Algthermo.accepted_quotient_iff
-#print axioms Agafonov.Algthermo.acceptedQuotientFinset_mem
-#print axioms Agafonov.Algthermo.statesAfter_contains
-#print axioms Agafonov.Algthermo.statesWithin_contains
-#print axioms Agafonov.Algthermo.finiteWindowPotential_fair
-#print axioms Agafonov.Algthermo.finiteWindowWager_pos
-#print axioms Agafonov.Algthermo.finiteWindowWager_sum
-#print axioms Agafonov.Algthermo.withAutonomousClock_positionState
-#print axioms Agafonov.Algthermo.withAutonomousClock_position

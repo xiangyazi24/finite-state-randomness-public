@@ -225,10 +225,3 @@ theorem abramov_entropyRate_sSup
       _ = sSup S * returnGapOneMass μ := mul_comm _ _
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.entropyRate_le_capped_with_tail
-#print axioms Agafonov.Kamae1973.cappedEntropy_le_binary_increment
-#print axioms Agafonov.Kamae1973.inducedCapped_entropyRate_le_binary
-#print axioms Agafonov.Kamae1973.binary_entropyRate_le_of_capped_bounds
-#print axioms Agafonov.Kamae1973.inducedCapped_entropyRates_bddAbove
-#print axioms Agafonov.Kamae1973.abramov_entropyRate_sSup

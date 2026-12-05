@@ -379,20 +379,3 @@ theorem normalEndpoint_of_nonuniformEquilibrium {b : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.uniformCylinders_uniform
-#print axioms Agafonov.Algthermo.uniformCylinders_unique
-#print axioms Agafonov.Algthermo.uniformBlockEntropy_gap
-#print axioms Agafonov.Algthermo.blockEntropy_le_uniform
-#print axioms Agafonov.Algthermo.blockEntropy_lt_uniform_of_ne
-#print axioms Agafonov.Algthermo.emptyCylinder_mass
-#print axioms Agafonov.Algthermo.entropyRate_lt_uniform_of_not_uniform
-#print axioms Agafonov.Algthermo.entropyRate_le_uniform
-#print axioms Agafonov.Algthermo.entropyRate_eq_uniform
-#print axioms Agafonov.Algthermo.uniformCylinders_meanEnergy
-#print axioms Agafonov.Algthermo.uniformCylinders_equilibrium_iff
-#print axioms Agafonov.Algthermo.normalTemperatures_positive_shape
-#print axioms Agafonov.Algthermo.normalTemperatures_positive_unique
-#print axioms Agafonov.Algthermo.normalEndpoint_leftDerivative
-#print axioms Agafonov.Algthermo.nonuniformEquilibrium_energy_excess
-#print axioms Agafonov.Algthermo.normalEndpoint_of_nonuniformEquilibrium

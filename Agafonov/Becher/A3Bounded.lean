@@ -293,6 +293,3 @@ theorem goodHorizonNormalStatement_holds (hc : theoremOneStatement) :
 end
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.BoundedNormalityStatement_holds
-#print axioms Agafonov.Becher.A3.goodHorizonNormalStatement_holds

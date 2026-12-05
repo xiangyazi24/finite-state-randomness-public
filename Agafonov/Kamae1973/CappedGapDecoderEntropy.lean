@@ -274,5 +274,3 @@ theorem cappedGap_entropy_le_selectedStart_add_bad
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.cappedGap_entropy_le_selectedStart_add_bad

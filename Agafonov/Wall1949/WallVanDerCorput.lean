@@ -585,6 +585,3 @@ theorem wall_vanDerCorput_limit (z : ℕ → ℂ) (M : ℝ)
 end
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_vanDerCorput
-#print axioms Agafonov.Wall1949.wall_vanDerCorput_limit

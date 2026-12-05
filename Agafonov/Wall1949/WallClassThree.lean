@@ -486,8 +486,3 @@ theorem wallClassIII_iff_shifted_classI
     exact wall_shifted_classI_to_normal r hr x hx m n hn
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_two_le_pow
-#print axioms Agafonov.Wall1949.wallUD_mul_nat
-#print axioms Agafonov.Wall1949.wallClassIII_iff_shifted_classII
-#print axioms Agafonov.Wall1949.wallClassIII_iff_shifted_classI

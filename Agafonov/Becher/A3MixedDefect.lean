@@ -269,8 +269,5 @@ theorem mixed_balance_of_selections {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
       (exchange_productive M x y hp) hi
     exact h.2 q S hs _ hrun
 
-#print axioms mixed_defect_productive
-#print axioms localBalance_of_primary_rows
-#print axioms mixed_balance_of_selections
 
 end Agafonov.Becher.A3

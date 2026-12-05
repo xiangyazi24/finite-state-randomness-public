@@ -464,7 +464,3 @@ theorem quotaAdaptivePreservation {b g r : ℕ} (hb : 2 ≤ b)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteReplay_capital_of_intervalBound
-#print axioms Agafonov.Algthermo.finiteQuotaReplay_capital
-#print axioms Agafonov.Algthermo.quotaAdaptivePreservation

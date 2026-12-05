@@ -99,7 +99,3 @@ theorem phase_gale_empirical_lower {b m k : ℕ} (hb : 0 < b) (hm : 0 < m) (hk :
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.observedProb_eq_empiricalLaw
-#print axioms Agafonov.Algthermo.phase_empirical_pool
-#print axioms Agafonov.Algthermo.phase_gale_empirical_lower

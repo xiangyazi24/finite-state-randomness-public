@@ -290,14 +290,5 @@ theorem HolzerNonuniformAccepts_zero {α : Type} {k q : ℕ}
   · intro hf
     exact ⟨HolzerInitial M.start, rfl, hf⟩
 
-#print axioms HolzerRead_left
-#print axioms HolzerRead_right
-#print axioms HolzerObserve_empty
-#print axioms HolzerLegal_no_left
-#print axioms HolzerLegal_no_right
-#print axioms HolzerRun_zero
-#print axioms HolzerNoInstruction_blocked
-#print axioms HolzerUniformAccepts_initial
-#print axioms HolzerNonuniformAccepts_zero
 
 end Agafonov.Holzer

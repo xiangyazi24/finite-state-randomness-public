@@ -430,8 +430,3 @@ theorem prefaceClaim_holds (K : ℕ) (hK : 3 ≤ K) : PrefaceClaim K hK := by
       (prefaceRun_bad_false_iff K hK w (theorem8Length K n) hN)
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.prefaceRun_candidate_position
-#print axioms Agafonov.MultiheadLanguage.prefaceRun_endpoint
-#print axioms Agafonov.MultiheadLanguage.prefaceRun_bad_false_iff
-#print axioms Agafonov.MultiheadLanguage.prefaceClaim_holds

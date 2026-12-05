@@ -159,6 +159,3 @@ theorem wallCyclic_forced_path_root
   simpa only [hexp] using hpath
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallCyclic_forced_path
-#print axioms Agafonov.Wall1949.wallCyclic_forced_path_root

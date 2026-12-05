@@ -254,8 +254,3 @@ theorem operationalBehavior : OperationalBehaviorStatement := by
         rw [haccept, hm, hnext]
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteContinuation
-#print axioms Agafonov.Algthermo.discrepancyDensity
-#print axioms Agafonov.Algthermo.operationalBehavior
-

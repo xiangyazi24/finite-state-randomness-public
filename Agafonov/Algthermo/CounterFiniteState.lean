@@ -187,10 +187,3 @@ theorem exists_normal_fsDimension_one :
 end
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.finiteWagerCounter_noSilent
-#print axioms Agafonov.Algthermo.Storage.finiteWagerCounter_advance
-#print axioms Agafonov.Algthermo.Storage.noSilent_bounded_zero
-#print axioms Agafonov.Algthermo.Storage.finiteWagerCounter_bounded_zero
-#print axioms Agafonov.Algthermo.Storage.finiteWagerCounter_mass_mem
-#print axioms Agafonov.Algthermo.Storage.exists_normal_fsDimension_one

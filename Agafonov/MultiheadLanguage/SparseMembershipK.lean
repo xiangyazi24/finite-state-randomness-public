@@ -255,8 +255,3 @@ noncomputable def sparseFamilyK (K : ℕ) (hK : 3 ≤ K) :
   hybrid_not_mem := fun d hd zx zy i _ hne => SparseK.hybrid_not_mem K d hK hd.1 zx zy i hne
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.SparseK.yes_mem
-#print axioms Agafonov.MultiheadLanguage.SparseK.bits_eq_of_mem
-#print axioms Agafonov.MultiheadLanguage.SparseK.hybrid_not_mem
-#print axioms Agafonov.MultiheadLanguage.sparseFamilyK

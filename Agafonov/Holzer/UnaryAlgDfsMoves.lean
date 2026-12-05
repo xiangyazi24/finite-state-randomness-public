@@ -334,22 +334,5 @@ theorem reg_eq_ok {W x : ℕ} {ρ : Fin (Rn n) → ℕ} {r : Fin (Rn n)}
   rw [h]
   exact hx
 
-#print axioms Agafonov.Holzer.Alg.DfsRows.reg_eq_ok
-#print axioms Agafonov.Holzer.Alg.DfsRows.rMv_distinct
-#print axioms Agafonov.Holzer.Alg.DfsRows.setMoves_prefix_agree
-#print axioms Agafonov.Holzer.Alg.DfsRows.setMoves_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.viewIdx_cons
-#print axioms Agafonov.Holzer.Alg.DfsRows.viewIdx_trit
-#print axioms Agafonov.Holzer.Alg.DfsRows.viewIdx_zero_iff
-#print axioms Agafonov.Holzer.Alg.DfsRows.moveViolations_le
-#print axioms Agafonov.Holzer.Alg.DfsRows.moveViolations_zero
-#print axioms Agafonov.Holzer.Alg.DfsRows.checkMoves_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.outputMove_ne
-#print axioms Agafonov.Holzer.Alg.DfsRows.absentRow_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.emit_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.constMoves_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.setMoves_not_writes
-#print axioms Agafonov.Holzer.Alg.DfsRows.emitConst_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.keepMoves_spec
 
 end Agafonov.Holzer.Alg.DfsRows

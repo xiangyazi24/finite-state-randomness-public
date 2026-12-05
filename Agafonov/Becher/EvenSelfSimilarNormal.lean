@@ -495,5 +495,3 @@ theorem exists_normal_even_self_similar :
 end
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.exists_normal_even_self_similar

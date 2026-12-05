@@ -670,17 +670,3 @@ theorem selectedGapEmpirical_eq_binary_count (τ : ℕ → ℕ)
   rw [returnGapWord_wordCount_eq τ hτ N d]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnSelectedCount_eq_rangeOneCount
-#print axioms Agafonov.Kamae1973.returnSelectedCount_eq_wordCount
-#print axioms Agafonov.Kamae1973.returnSelectedCount_le
-#print axioms Agafonov.Kamae1973.returnSelectedCount_at_image
-#print axioms Agafonov.Kamae1973.returnSelectedCount_tendsto_atTop
-#print axioms Agafonov.Kamae1973.selectorReturnTuple_gap
-#print axioms Agafonov.Kamae1973.selectorReturnTuple_cap
-#print axioms Agafonov.Kamae1973.returnGapWord_at_selected_iff
-#print axioms Agafonov.Kamae1973.returnGapWord_wordCount_eq
-#print axioms Agafonov.Kamae1973.selectedGapEmpirical_nonneg
-#print axioms Agafonov.Kamae1973.selectedGapEmpirical_summable
-#print axioms Agafonov.Kamae1973.selectedGapEmpirical_total
-#print axioms Agafonov.Kamae1973.selectedGapEmpirical_eq_binary_count

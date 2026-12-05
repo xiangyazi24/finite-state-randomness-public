@@ -260,12 +260,3 @@ theorem selectedLetter_entropy_bias_of_sampling
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectedRange_arbitrary_cutoff
-#print axioms Agafonov.Algthermo.selectedPhysicalLetterDiscrepancy_rank
-#print axioms Agafonov.Algthermo.eventFrequency_le_one
-#print axioms Agafonov.Algthermo.singletonBlockCount_frequency
-#print axioms Agafonov.Algthermo.normal_letter_event_frequency
-#print axioms Agafonov.Algthermo.selectedLetter_limsup_of_physical_excess
-#print axioms Agafonov.Algthermo.selectedLetter_limsup_of_weighted_mean
-#print axioms Agafonov.Algthermo.selectedLetter_entropy_bias_of_sampling

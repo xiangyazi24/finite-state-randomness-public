@@ -21,5 +21,3 @@ theorem theorem17 : theorem17Statement :=
       sepWord_hybrid_not_mem h d a hd ha u v huv⟩
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.theorem17

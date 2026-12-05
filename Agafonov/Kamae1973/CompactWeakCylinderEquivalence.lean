@@ -207,5 +207,3 @@ theorem isCompactNormal_iff_weak
     exact compactNormal_of_weak P ξ hweak
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.isCompactNormal_iff_weak

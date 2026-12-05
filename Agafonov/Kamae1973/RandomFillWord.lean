@@ -91,5 +91,3 @@ theorem ae_randomFill_wordFrequency
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.ae_randomFill_wordFrequency

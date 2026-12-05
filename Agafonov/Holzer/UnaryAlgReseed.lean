@@ -72,6 +72,5 @@ theorem reseedCode_run {n B W M e : ℕ} (s : RMState (Rn n) n) (hw : 2 ≤ W) (
   conv at hh => rhs; rw [hs]
   exact RMExec.seq hh (prepareCmd_run W e hw hn)
 
-#print axioms reseedCode_run
 
 end Agafonov.Holzer.Alg

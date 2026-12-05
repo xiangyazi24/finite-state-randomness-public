@@ -35,9 +35,5 @@ theorem normalDimension_holds : normalDimensionStatement :=
 theorem periodicClassDimension_holds : periodicClassDimensionStatement :=
   periodicClassDimension_of_logLoss logLossDimension_holds rationalSequencesDimension_holds
 
-#print axioms normalDimension_of_logLoss
-#print axioms periodicClassDimension_of_logLoss
-#print axioms normalDimension_holds
-#print axioms periodicClassDimension_holds
 
 end Agafonov.FSD.BHV

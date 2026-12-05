@@ -134,5 +134,3 @@ theorem exists_labeling_with_counts
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_labeling_with_counts

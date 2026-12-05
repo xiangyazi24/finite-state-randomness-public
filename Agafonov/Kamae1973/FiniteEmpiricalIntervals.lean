@@ -395,11 +395,3 @@ theorem empiricalLawOnStarts_lOne_le {C : Type*}
       ring
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.wordCount_add_interval
-#print axioms Agafonov.Kamae1973.intervalEmpiricalLaw_nonneg
-#print axioms Agafonov.Kamae1973.intervalEmpiricalLaw_sum_eq_one
-#print axioms Agafonov.Kamae1973.empiricalLaw_add_interval
-#print axioms Agafonov.Kamae1973.intervalLaw_lOne_le_of_endpoint_lOne
-#print axioms Agafonov.Kamae1973.empiricalLawOnStarts_sum_eq_one
-#print axioms Agafonov.Kamae1973.empiricalLawOnStarts_lOne_le

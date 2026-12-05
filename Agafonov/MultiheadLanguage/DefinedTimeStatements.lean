@@ -137,8 +137,5 @@ theorem phaseCoordinateAdvance_holds : phaseCoordinateAdvanceStatement := by
   intro n r _ _ hp hroom
   exact hB.2 n _ r (hp.2.2.2.2.2.1 i) hroom
 
-#print axioms definedTimeIndependence_holds
-#print axioms definedTimeOneWaySeparation_holds
-#print axioms phaseCoordinateAdvance_holds
 
 end Agafonov.MultiheadLanguage

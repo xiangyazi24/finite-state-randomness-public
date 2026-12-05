@@ -273,6 +273,5 @@ theorem reanchorCmd_run {Z e : ℕ} {st : St n} {s : RMState (Rn n) n}
     · subst l; simp only [Function.update_self]
     · rw [Function.update_of_ne hl, Function.update_of_ne hl, h.sl l]
 
-#print axioms reanchorCmd_run
 
 end Agafonov.Holzer.Alg

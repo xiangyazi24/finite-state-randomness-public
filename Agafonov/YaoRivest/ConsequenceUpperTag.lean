@@ -459,7 +459,3 @@ theorem yrLangTag_upper_holds (hI : c1IntersectionRegularStatement)
   exact hm
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.upper_tag_compare_fields
-#print axioms Agafonov.MultiheadLanguage.upper_tag_run_fields
-#print axioms Agafonov.MultiheadLanguage.yrLangTag_upper_holds

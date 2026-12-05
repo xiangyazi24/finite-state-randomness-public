@@ -98,6 +98,5 @@ theorem finishTable_run {n B W M e : ℕ} (s : RMState (Rn n) n)
   · change Function.update x.reg (rQ n) (codeQ E) (rQ n) = codeQ E
     exact Function.update_self ..
 
-#print axioms finishTable_run
 
 end Agafonov.Holzer.Alg

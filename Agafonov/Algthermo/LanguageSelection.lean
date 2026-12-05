@@ -459,21 +459,3 @@ theorem selectionBets_capital {b q k r : ℕ} (hb : 2 ≤ b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.ObservationBets.virtualCapital_snoc
-#print axioms Agafonov.Algthermo.ObservationBets.virtualCapital_pos
-#print axioms Agafonov.Algthermo.ObservationBets.virtualCapital_fair_snoc
-#print axioms Agafonov.Algthermo.ObservationBets.windowPotential_nil
-#print axioms Agafonov.Algthermo.ObservationBets.one_le_windowPotential
-#print axioms Agafonov.Algthermo.ObservationBets.windowPotential_fair
-#print axioms Agafonov.Algthermo.ObservationBets.windowPotential_last
-#print axioms Agafonov.Algthermo.ObservationBets.virtualCapital_le_windowPotential
-#print axioms Agafonov.Algthermo.ObservationBets.windowWager_pos
-#print axioms Agafonov.Algthermo.ObservationBets.windowWager_sum
-#print axioms Agafonov.Algthermo.quotientStep_history
-#print axioms Agafonov.Algthermo.languageQuotient_countable
-#print axioms Agafonov.Algthermo.acceptingQuotients_finite
-#print axioms Agafonov.Algthermo.selectionBets_finite_active
-#print axioms Agafonov.Algthermo.selectionBets_state
-#print axioms Agafonov.Algthermo.selectionBets_capital_word
-#print axioms Agafonov.Algthermo.selectionBets_capital

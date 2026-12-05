@@ -326,15 +326,3 @@ theorem validPacket_exists_of_certificate_family {q m : ℕ}
   exact validPacket_exists_of_certificate I W C
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.algebraicRealCode_polynomial_ne_zero
-#print axioms Agafonov.T36Exact.algebraicRealCode_decode_isAlgebraic
-#print axioms Agafonov.T36Exact.inputEntryValue_isAlgebraic
-#print axioms Agafonov.T36Exact.inputEntryElement_defining_root
-#print axioms Agafonov.T36Exact.inputEntryField_finiteDimensional
-#print axioms Agafonov.T36Exact.primitivePolynomialWitness_exists
-#print axioms Agafonov.T36Exact.primitivePolynomialWitness_modulus_properties
-#print axioms Agafonov.T36Exact.primitivePolynomialWitness_composition_dvd
-#print axioms Agafonov.T36Exact.CommonRootCertificate.check
-#print axioms Agafonov.T36Exact.validPacket_exists_of_certificate
-#print axioms Agafonov.T36Exact.validPacket_exists_of_certificate_family

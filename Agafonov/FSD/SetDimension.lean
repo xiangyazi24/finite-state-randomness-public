@@ -180,22 +180,5 @@ theorem unionDimension_holds : unionDimensionStatement := by
     rw [he]
     exact le_add_of_nonneg_left ((G.isGale hs).2.1 w)
 
-#print axioms Gambler.isGale
-#print axioms Gambler.gale_rescale
-#print axioms neutral_succeeds
-#print axioms mem_exponents_of_one_lt
-#print axioms exponents_upward
-#print axioms not_succeeds_zero
-#print axioms exponentOrder_holds
-#print axioms exponents_nonempty
-#print axioms exponents_bddBelow
-#print axioms mem_exponents_of_dim_lt
-#print axioms paperDim_le_of_mem
-#print axioms paperDim_nonneg
-#print axioms paperDim_le_one
-#print axioms paperDim_mono
-#print axioms dimensionOrder_holds
-#print axioms paperDim_empty
-#print axioms unionDimension_holds
 
 end Agafonov.FSD

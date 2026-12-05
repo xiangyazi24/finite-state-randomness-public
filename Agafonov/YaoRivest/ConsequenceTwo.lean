@@ -24,6 +24,3 @@ theorem c2Statement_holds : c2Statement :=
   c2Statement_of_theorem2 yrTheorem2Statement_holds
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.yrTheorem2Statement_holds
-#print axioms Agafonov.MultiheadLanguage.c2Statement_holds

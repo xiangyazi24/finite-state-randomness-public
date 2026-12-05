@@ -409,11 +409,3 @@ theorem caseTwo_claimNine_of_basis {q m N : ℕ}
   exact (rowLive_goodWord_iff M hM C hC z).mp hweak
 
 end Agafonov
-
-#print axioms Agafonov.caseTwo_pack_finite
-#print axioms Agafonov.caseTwo_pack_completed
-#print axioms Agafonov.caseTwo_pack_density
-#print axioms Agafonov.caseTwo_packedSupportWindows
-#print axioms Agafonov.caseTwo_emptyPseudoMixer_singleton
-#print axioms Agafonov.caseTwo_claimEight_basisToAll
-#print axioms Agafonov.caseTwo_claimNine_of_basis

@@ -157,11 +157,3 @@ theorem supportingEntropy_endpoint_eventually_gt (P : ℝ → ℝ) (c r L z : �
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.supportingSlope_leftSecant
-#print axioms Agafonov.Algthermo.supportingSlope_rightSecant
-#print axioms Agafonov.Algthermo.supportingSlope_endpoint_le
-#print axioms Agafonov.Algthermo.supportingEntropy_endpoint_le
-#print axioms Agafonov.Algthermo.supportingSlope_endpoint_eventually_lt
-#print axioms Agafonov.Algthermo.supportingSlope_endpoint_tendsto
-#print axioms Agafonov.Algthermo.supportingEntropy_endpoint_eventually_gt

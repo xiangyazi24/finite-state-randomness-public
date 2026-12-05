@@ -249,8 +249,3 @@ theorem blockLawGambler_log_capital_lower_bound
 
 end
 end Agafonov
-
-#print axioms Agafonov.blockLawGamblerPrefactor_pos
-#print axioms Agafonov.blockLawGamblerPrefactor_le_partial
-#print axioms Agafonov.blockLawGambler_capital_lower_bound
-#print axioms Agafonov.blockLawGambler_log_capital_lower_bound

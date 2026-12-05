@@ -428,24 +428,3 @@ theorem refill_last {k : ℕ} {α : Type} (u : Fin k → α) (fresh : α)
   rw [dif_neg hn]
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.containedCount_empty
-#print axioms Agafonov.Becher.A3.alignedCount_empty
-#print axioms Agafonov.Becher.A3.containedCount_too_long
-#print axioms Agafonov.Becher.A3.alignedCount_too_long
-#print axioms Agafonov.Becher.A3.acceptedRatio_eq_of_accepts
-#print axioms Agafonov.Becher.A3.acceptedRatio_eq_top
-#print axioms Agafonov.Becher.A3.independent_symm
-#print axioms Agafonov.Becher.A3.SerialDriver.run_zero
-#print axioms Agafonov.Becher.A3.SerialDriver.run_none_succ
-#print axioms Agafonov.Becher.A3.CompleteDriver.next_consumption
-#print axioms Agafonov.Becher.A3.CompleteDriver.run_consumption
-#print axioms Agafonov.Becher.A3.CompleteDriver.toSerial_run
-#print axioms Agafonov.Becher.A3.CompleteDriver.emissionPrefix_length
-#print axioms Agafonov.Becher.A3.CompleteDriver.permanentLeft_right
-#print axioms Agafonov.Becher.A3.CompleteDriver.permanentLeft_not_productive
-#print axioms Agafonov.Becher.A3.SerialTransducer.normalizedRatio_nonaccepting
-#print axioms Agafonov.Becher.A3.SerialTransducer.copying_isShuffler
-#print axioms Agafonov.Becher.A3.typedIndependent_symm
-#print axioms Agafonov.Becher.A3.filledStart_cursors
-#print axioms Agafonov.Becher.A3.refill_last

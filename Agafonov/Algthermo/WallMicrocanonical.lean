@@ -339,21 +339,3 @@ theorem wallMicrocanonical : WallMicrocanonicalStatement := by
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.wallProfileRates_nonempty
-#print axioms Agafonov.Algthermo.wallProfileRates_bddBelow
-#print axioms Agafonov.Algthermo.wallProfileRates_bddAbove
-#print axioms Agafonov.Algthermo.wallProfileRates_eq_projected
-#print axioms Agafonov.Algthermo.wallDimensions_profileRates
-#print axioms Agafonov.Algthermo.wallDimension_le_profile
-#print axioms Agafonov.Algthermo.wallDimensions_of_constantRate
-#print axioms Agafonov.Algthermo.wallDimensions_densityBounds
-#print axioms Agafonov.Algthermo.wallProfile_mass_of_densityLimit
-#print axioms Agafonov.Algthermo.wallLocalized_characterization
-#print axioms Agafonov.Algthermo.wallPressure_ge_one
-#print axioms Agafonov.Algthermo.wallCritical_supportingSlope_zero
-#print axioms Agafonov.Algthermo.wallNormal_profile
-#print axioms Agafonov.Algthermo.wallColdEquilibrium_profile
-#print axioms Agafonov.Algthermo.wallColdEquilibrium_iff_normal
-#print axioms Agafonov.Algthermo.wallNormal_returnDensity
-#print axioms Agafonov.Algthermo.wallMicrocanonical

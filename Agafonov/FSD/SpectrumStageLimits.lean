@@ -96,8 +96,3 @@ theorem spectrumCycleLength_relative_tendsto (r : ℚ) (hr : 0 ≤ r) (h₁ : r 
         mul_assoc, inv_mul_cancel₀ (by positivity), mul_one]
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.spectrumDataWidth_rounding
-#print axioms Agafonov.FSD.spectrumDataWidth_le
-#print axioms Agafonov.FSD.spectrumWidth_tendsto
-#print axioms Agafonov.FSD.spectrumCycleLength_relative_tendsto

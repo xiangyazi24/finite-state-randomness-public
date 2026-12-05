@@ -22,6 +22,4 @@ theorem doob_measure_preservation (μ : Measure α) [IsProbabilityMeasure μ]
   filter_upwards [h] with x hx
   exact (M.toDoobSelection_infiniteOutput_iff x).mpr hx
 
-#print axioms doob_partial_measure_le
-#print axioms doob_measure_preservation
 end Agafonov.Selector

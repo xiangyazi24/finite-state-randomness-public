@@ -227,6 +227,3 @@ theorem oneHead_graph_accepts {α : Type} {q : ℕ}
     · exact ha
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.oneHeadMarked_read
-#print axioms Agafonov.Holzer.oneHead_graph_accepts

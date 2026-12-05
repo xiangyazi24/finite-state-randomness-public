@@ -291,7 +291,6 @@ theorem mixed_selections_of_balance {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
   rw [hpref, he] at Hn
   simpa only [prefix_length] using Hn
 
-#print axioms mixed_selections_of_balance
 
 end
 

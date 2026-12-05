@@ -212,10 +212,3 @@ theorem quotaAdaptiveCapitalTransfer {b g r : ℕ} (hb : 2 ≤ b)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.quotaRetained_surjective
-#print axioms Agafonov.Algthermo.quotaRetained_linear
-#print axioms Agafonov.Algthermo.quotaRetained_positiveSlope
-#print axioms Agafonov.Algthermo.quotaSuccess_transfer
-#print axioms Agafonov.Algthermo.quotaGale_transfer
-#print axioms Agafonov.Algthermo.quotaAdaptiveCapitalTransfer

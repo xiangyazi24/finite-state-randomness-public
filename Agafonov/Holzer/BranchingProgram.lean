@@ -121,7 +121,5 @@ def HolzerLemmaTwelveStatement : Prop :=
   ∀ k : ℕ, 0 < k → ∀ det : Bool,
     HolzerNuClass Bool k det false = HolzerBPClass k det
 
-#print axioms HolzerBranchStep_relay
-#print axioms HolzerBPAccepts_zero
 
 end Agafonov.Holzer

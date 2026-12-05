@@ -188,6 +188,3 @@ theorem wallGreedyRotated_window_value
     _ = (wallGreedy n ((n + p.val) % 2 ^ n)).val := rfl
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallGreedyRotated_isCyclicDeBruijn
-#print axioms Agafonov.Wall1949.wallGreedyRotated_window_value

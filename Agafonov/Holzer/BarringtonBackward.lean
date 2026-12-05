@@ -420,12 +420,3 @@ theorem HolzerBarringtonBackwardStatement_holds : HolzerBarringtonBackwardStatem
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerIntervalReach_append
-#print axioms Agafonov.Holzer.holzerIntervalReach_start
-#print axioms Agafonov.Holzer.holzerIntervalFormula_eval
-#print axioms Agafonov.Holzer.holzerIntervalFormula_depth
-#print axioms Agafonov.Holzer.holzerBPFormula_eval
-#print axioms Agafonov.Holzer.holzerBPFormula_depth
-#print axioms Agafonov.Holzer.holzerBarrington_log_bound
-#print axioms Agafonov.Holzer.HolzerBarringtonBackwardStatement_holds

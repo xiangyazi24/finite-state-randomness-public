@@ -95,6 +95,3 @@ theorem wallPeriodic_not_classII (r : ℕ) (hr : 2 ≤ r) :
   omega
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallPeriodic_blockCount_zero_zero
-#print axioms Agafonov.Wall1949.wallPeriodic_not_classII

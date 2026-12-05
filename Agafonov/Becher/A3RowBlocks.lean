@@ -567,20 +567,3 @@ theorem row_records_replay {a b q : ℕ} (M : CompleteDriver a b (Fin q))
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.row_block_cursor
-#print axioms Agafonov.Becher.A3.row_block_lengths
-#print axioms Agafonov.Becher.A3.row_block_primary
-#print axioms Agafonov.Becher.A3.row_block_replay
-#print axioms Agafonov.Becher.A3.row_score_succ
-#print axioms Agafonov.Becher.A3.row_block_score
-#print axioms Agafonov.Becher.A3.row_decode_encode
-#print axioms Agafonov.Becher.A3.row_physical_codebook
-#print axioms Agafonov.Becher.A3.row_header_small
-#print axioms Agafonov.Becher.A3.row_record_at_decode
-#print axioms Agafonov.Becher.A3.row_records_length
-#print axioms Agafonov.Becher.A3.row_records_encoded_succ
-#print axioms Agafonov.Becher.A3.row_records_output_ge
-#print axioms Agafonov.Becher.A3.row_records_charge
-#print axioms Agafonov.Becher.A3.row_coded_records_eq
-#print axioms Agafonov.Becher.A3.row_records_replay

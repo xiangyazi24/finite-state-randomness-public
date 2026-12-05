@@ -32,6 +32,3 @@ theorem discrepancySelection : DiscrepancySelectionStatement := by
       (by decide) S H x (quotaReplayHeadEquiv g r hg hr) hd
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteDiscrepancyReplay_capital
-#print axioms Agafonov.Algthermo.discrepancySelection

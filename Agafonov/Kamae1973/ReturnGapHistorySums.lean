@@ -513,10 +513,3 @@ theorem returnGapMass_snoc_history_tsum (μ : BlockFamily Bool)
       linarith
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnGapRightTail_backward_summable
-#print axioms Agafonov.Kamae1973.returnGapRightTail_backward_tsum
-#print axioms Agafonov.Kamae1973.returnGapRightTail_history_summable
-#print axioms Agafonov.Kamae1973.returnGapRightTail_history_tsum
-#print axioms Agafonov.Kamae1973.returnGapMass_snoc_history_summable
-#print axioms Agafonov.Kamae1973.returnGapMass_snoc_history_tsum

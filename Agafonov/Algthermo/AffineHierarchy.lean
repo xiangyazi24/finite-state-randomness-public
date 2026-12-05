@@ -84,8 +84,3 @@ theorem affineHierarchy : AffineHierarchyStatement :=
   affineHierarchy_of_affineGambling affineGambling
 
 end Agafonov.Algthermo
-
-#check (Agafonov.Algthermo.affineHierarchy : Agafonov.Algthermo.AffineHierarchyStatement)
-#print axioms Agafonov.Algthermo.hierarchyStream_fullDimension_separation
-#print axioms Agafonov.Algthermo.affineHierarchy_of_affineGambling
-#print axioms Agafonov.Algthermo.affineHierarchy

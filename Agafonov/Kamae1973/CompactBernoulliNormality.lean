@@ -111,15 +111,5 @@ Kamae (1973), Theorem 4, Condition 4. -/
 def ConditionFourCompact (τ : ℕ → ℕ) : Prop :=
   ConditionFour τ
 
-#print axioms Agafonov.Kamae1973.compactShift
-#print axioms Agafonov.Kamae1973.compactWindow
-#print axioms Agafonov.Kamae1973.IsDiracMeasure
-#print axioms Agafonov.Kamae1973.IsCompactNormal
-#print axioms Agafonov.Kamae1973.IsCompactWeakNormal
-#print axioms Agafonov.Kamae1973.IsCompactCollective
-#print axioms Agafonov.Kamae1973.ConditionOneCompact
-#print axioms Agafonov.Kamae1973.ConditionTwoCompact
-#print axioms Agafonov.Kamae1973.ConditionThreeCompact
-#print axioms Agafonov.Kamae1973.ConditionFourCompact
 
 end Agafonov.Kamae1973

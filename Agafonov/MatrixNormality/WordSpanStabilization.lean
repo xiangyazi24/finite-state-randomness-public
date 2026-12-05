@@ -305,10 +305,3 @@ theorem exists_short_word_of_exists_word {q m : ℕ}
   exact hw (forall_word_of_forall_short_word M u f hshort w)
 
 end Agafonov
-
-#print axioms Agafonov.wordMatrixList_cons
-#print axioms Agafonov.wordSpanUpTo_mono
-#print axioms Agafonov.wordSpanUpTo_succ_eq_of_eq
-#print axioms Agafonov.wordSpan_eq_wordSpanUpTo
-#print axioms Agafonov.forall_word_of_forall_short_word
-#print axioms Agafonov.exists_short_word_of_exists_word

@@ -462,12 +462,3 @@ theorem upper_tag_shape_regular :
     · simp [upperTagParity,hlen,hmod]
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.upper_tag_field_word
-#print axioms Agafonov.MultiheadLanguage.upper_tag_tape_cons
-#print axioms Agafonov.MultiheadLanguage.upper_tag_binary_val
-#print axioms Agafonov.MultiheadLanguage.upper_tag_binary_inj
-#print axioms Agafonov.MultiheadLanguage.upper_tag_bit_preimage
-#print axioms Agafonov.MultiheadLanguage.upper_tag_tuple_tape
-#print axioms Agafonov.MultiheadLanguage.upper_tag_language_iff
-#print axioms Agafonov.MultiheadLanguage.upper_tag_shape_regular

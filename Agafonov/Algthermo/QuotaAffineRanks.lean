@@ -86,9 +86,3 @@ theorem quota_groupedPeriods (P : ℕ → Prop) (N L k : ℕ)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectedWord_interval_append
-#print axioms Agafonov.Algthermo.selectedWord_interval_rank
-#print axioms Agafonov.Algthermo.quotaRetained_affineBoundary
-#print axioms Agafonov.Algthermo.quotaSelected_affineBlock
-#print axioms Agafonov.Algthermo.quota_groupedPeriods

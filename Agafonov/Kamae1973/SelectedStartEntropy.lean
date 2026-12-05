@@ -282,8 +282,3 @@ theorem selectedStart_entropy_le_input
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.selectedStartLaw_nonneg
-#print axioms Agafonov.Kamae1973.selectedStartLaw_sum_eq_one
-#print axioms Agafonov.Kamae1973.selectedStartLaw_first_true
-#print axioms Agafonov.Kamae1973.selectedStart_entropy_le_input

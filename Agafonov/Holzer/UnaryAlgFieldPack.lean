@@ -112,6 +112,5 @@ theorem packFields_run {B W M w m : ℕ} (fetch : RMCmd (Rn n) n)
   obtain ⟨t, h, hP, hi', ha'⟩ := loop m le_rfl s hs hp hi (ha.trans hzero.symm)
   exact ⟨t, h, hP, hi', by simpa [highFields] using ha'⟩
 
-#print axioms packFields_run
 
 end Agafonov.Holzer.Alg

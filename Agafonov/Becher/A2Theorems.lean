@@ -56,8 +56,3 @@ theorem finiteRecordCharacterizationStatement_of_lemmas
   exact ⟨he.trans (hinf a b ha hb x).2.symm, he⟩
 
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.ilRatio_le_table
-#print axioms Agafonov.Becher.A2.normalIncompressibleStatement_of_lemmas
-#print axioms Agafonov.Becher.A2.nonnormalCompressibleStatement_of_lemmas
-#print axioms Agafonov.Becher.A2.finiteRecordCharacterizationStatement_of_lemmas

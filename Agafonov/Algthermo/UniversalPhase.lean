@@ -105,9 +105,3 @@ theorem universalPhaseMass_log_ge {b m k : ℕ} (hb : 0<b) (hm : 0<m) (hk : 0<k)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.universalPhaseMass_empty
-#print axioms Agafonov.Algthermo.universalPhaseGambler_rational
-#print axioms Agafonov.Algthermo.universalPhaseGambler_positive
-#print axioms Agafonov.Algthermo.universalPhaseGambler_chunks
-#print axioms Agafonov.Algthermo.universalPhaseMass_log_ge

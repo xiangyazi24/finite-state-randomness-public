@@ -166,5 +166,3 @@ theorem exists_weightedNormal_pair_generic {b : ℕ}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_weightedNormal_pair_generic

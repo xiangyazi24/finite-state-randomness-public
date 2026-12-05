@@ -598,6 +598,3 @@ theorem langSep_not_mem_RDi_of_hybrid
     ⟨q, A, hd, dataIndependent_prefix hi, he⟩
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.langSep_not_mem_RDiPrefix_of_hybrid
-#print axioms Agafonov.MultiheadLanguage.langSep_not_mem_RDi_of_hybrid

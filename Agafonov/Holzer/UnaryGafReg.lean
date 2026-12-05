@@ -8,8 +8,6 @@ registers `L 7 .. L 11` instead of being constants of the command.  Registers
 `L 0 .. L 6` are `cnt, d1, d2, e1, e2, c, t` as before.
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer
 
@@ -46,17 +44,17 @@ theorem gCoreR_eval (L : Fin 12 ↪ Fin R) (B K p1 m1 p2 m2 : ℕ) (wr : Bool) (
     ∀ r, r ≠ L 3 → r ≠ L 4 → r ≠ L 5 → r ≠ L 6 →
       asgRun (gCoreR L B wr) X r = X r := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply, h7, h8, h9, h10, h11]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply, h7, h8, h9, h10, h11]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply, h7]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply, h8]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply, h9]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply, h10]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply, h11]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, h7, h8, h9, h10, h11]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, h7, h8, h9, h10, h11]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h7]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h8]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h9]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h10]
+  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h11]
   · intro r h3 h4 h5 h6
-    cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, Function.update_apply, h3, h4, h5, h6]
+    cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h3, h4, h5, h6]
 
 theorem gCoreR_ok (L : Fin 12 ↪ Fin R) (B K p1 m1 p2 m2 : ℕ) (wr : Bool) (X : Fin R → ℕ)
     (h7 : X (L 7) = p1) (h8 : X (L 8) = m1) (h9 : X (L 9) = p2) (h10 : X (L 10) = m2)
@@ -74,7 +72,7 @@ theorem gCoreR_ok (L : Fin 12 ↪ Fin R) (B K p1 m1 p2 m2 : ℕ) (wr : Bool) (X 
   have h8' : m2 ≤ m2 * B := Nat.le_mul_of_pos_right m2 hB
   have h9' : K ≤ K * B := Nat.le_mul_of_pos_right K hB
   cases wr <;>
-  simp [gCoreR, asgOk, Ex.ok, Ex.eval, Function.update_apply, gTR, h7, h8, h9, h10, h11] <;> omega
+  simp [gCoreR, asgOk, Ex.ok, Ex.eval, gTR, h7, h8, h9, h10, h11] <;> omega
 
 theorem gCoreR_good (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i))
     (hD : 6 ≤ E.D) (B : ℕ) (wr : Bool) :

@@ -233,7 +233,5 @@ theorem jumpSchedulePhysical (B : ℕ) (hB : 2 ≤ B) (right side : Bool) (winne
     · exact List.mem_append_right _ (by simpa using he)
     · exact List.mem_append_left _ ((hmem j).mpr he)
 
-#print axioms jumpScheduleVirtual
-#print axioms jumpSchedulePhysical
 
 end Agafonov.Holzer.Alg

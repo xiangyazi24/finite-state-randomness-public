@@ -309,6 +309,3 @@ theorem badFamily_exists {h : ℕ} (hh : 1 ≤ h) (code : Code (h - 1)) :
   exact hfamily
 
 end Agafonov
-
-#print axioms Agafonov.selected_badFamily_exists
-#print axioms Agafonov.badFamily_exists

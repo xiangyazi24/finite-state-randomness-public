@@ -234,8 +234,3 @@ theorem normalEndpoint_of_massGibbs_envelope {b : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.matrixMass_eq_energyExponential
-#print axioms Agafonov.Algthermo.equilibrium_of_upperMassGibbs
-#print axioms Agafonov.Algthermo.uniformMassGibbs_pressure
-#print axioms Agafonov.Algthermo.normalEndpoint_of_massGibbs_envelope

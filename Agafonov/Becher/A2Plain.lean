@@ -268,10 +268,3 @@ theorem finiteRecordCharacterizationStatement_holds : finiteRecordCharacterizati
 end
 
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.rate_approximation_to_holds
-#print axioms Agafonov.Becher.A2.rate_approximation_from_holds
-#print axioms Agafonov.Becher.A2.plainRatioCompatibilityStatement_holds
-#print axioms Agafonov.Becher.A2.normalIncompressibleStatement_holds
-#print axioms Agafonov.Becher.A2.nonnormalCompressibleStatement_holds
-#print axioms Agafonov.Becher.A2.finiteRecordCharacterizationStatement_holds

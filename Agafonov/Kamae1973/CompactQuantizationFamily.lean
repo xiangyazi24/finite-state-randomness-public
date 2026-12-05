@@ -95,5 +95,3 @@ theorem exists_compactPartitionFamily
         exact (step_spec n).2.2
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_compactPartitionFamily

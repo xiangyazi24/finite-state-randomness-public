@@ -408,9 +408,3 @@ theorem stateEdgeFairStatement_holds : stateEdgeFairStatement := by
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.CompleteDriver.line_run_edge_iff
-#print axioms Agafonov.Becher.A3.universalEdgeFair_of_stateFair
-#print axioms Agafonov.Becher.A3.stateEdgeFairStatement_holds
-
-#print axioms Agafonov.Becher.A3.positiveAlphabetStateEdgeFair_holds

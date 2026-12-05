@@ -200,5 +200,3 @@ theorem exists_trialLogCapital {b q M : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.exists_trialLogCapital

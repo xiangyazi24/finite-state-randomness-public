@@ -566,15 +566,3 @@ theorem returnGapLeftTail_tendsto_zero (μ : BlockFamily Bool)
   exact squeeze_zero hlo hhi (returnZerosThenOne_tendsto_zero μ)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnGapRightTailWord_list
-#print axioms Agafonov.Kamae1973.returnGapLeftTailWord_list
-#print axioms Agafonov.Kamae1973.returnAllZeroMass_antitone
-#print axioms Agafonov.Kamae1973.returnOneThenZeros_eq_sub
-#print axioms Agafonov.Kamae1973.returnZerosThenOne_eq_sub
-#print axioms Agafonov.Kamae1973.returnOneThenZeros_tendsto_zero
-#print axioms Agafonov.Kamae1973.returnZerosThenOne_tendsto_zero
-#print axioms Agafonov.Kamae1973.returnGapRightTail_le
-#print axioms Agafonov.Kamae1973.returnGapLeftTail_le
-#print axioms Agafonov.Kamae1973.returnGapRightTail_tendsto_zero
-#print axioms Agafonov.Kamae1973.returnGapLeftTail_tendsto_zero

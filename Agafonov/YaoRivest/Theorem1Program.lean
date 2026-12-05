@@ -757,10 +757,3 @@ theorem exists_program_langPal (k b : ℕ) (_hk : 1 ≤ k) (hb : 1 ≤ b)
   · rintro ⟨hN, hpal⟩
     exact ⟨yrPos fs v, (hx _).mpr ⟨hg.mpr ⟨hN, (yr_pal_iff fs b hN).mp hpal⟩, rfl⟩⟩
 end Agafonov.MultiheadLanguage
-#print axioms Agafonov.MultiheadLanguage.yr_split_clean
-#print axioms Agafonov.MultiheadLanguage.yr_start_next
-#print axioms Agafonov.MultiheadLanguage.yr_field_cells
-#print axioms Agafonov.MultiheadLanguage.yr_skip_start_iff
-#print axioms Agafonov.MultiheadLanguage.yr_skip_end_iff
-#print axioms Agafonov.MultiheadLanguage.yr_compare_start_iff
-#print axioms Agafonov.MultiheadLanguage.exists_program_langPal

@@ -98,6 +98,3 @@ theorem extendedFiniteStateDimension_chain
   exact ⟨hnonneg, hcompare, hupper⟩
 
 end Agafonov
-
-#print axioms Agafonov.ADSDTwoSupportedLetters_or_null_occurrence
-#print axioms Agafonov.extendedFiniteStateDimension_chain

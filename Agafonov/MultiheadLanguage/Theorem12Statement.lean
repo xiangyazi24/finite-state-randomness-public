@@ -295,5 +295,3 @@ def TwelveSimulationGoal {α : Type} {h q : ℕ} (A : Machine α h q)
         twoWayLanguage false B = language false A
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveHorizon_pos

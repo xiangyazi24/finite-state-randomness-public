@@ -257,13 +257,3 @@ theorem selectedWindowSum_at_cutoff {e : ℕ → ℕ} (he : StrictMono e)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.shortOffsetMatch_start
-#print axioms Agafonov.Algthermo.shortOffsetMatch_rank
-#print axioms Agafonov.Algthermo.shortOffsetMatch_short
-#print axioms Agafonov.Algthermo.shortOffsetMatch_unique
-#print axioms Agafonov.Algthermo.shortOffsetMatch_canonical
-#print axioms Agafonov.Algthermo.longSelectedStart_bad
-#print axioms Agafonov.Algthermo.longSelectedRank_card_le
-#print axioms Agafonov.Algthermo.selectedWindowSum_at_rank
-#print axioms Agafonov.Algthermo.selectedWindowSum_at_cutoff

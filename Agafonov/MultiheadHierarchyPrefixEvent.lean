@@ -269,8 +269,3 @@ theorem source_splice_eq {h : ℕ} (C : BlockData h)
     simp [MultiheadRevealAverage.spliceStream, hn, hsource]
 
 end Agafonov.MultiheadHierarchyPrefixEvent
-
-#print axioms Agafonov.MultiheadHierarchyPrefixEvent.F_congr_prefix
-#print axioms Agafonov.MultiheadHierarchyPrefixEvent.pivotIndex_le_last
-#print axioms Agafonov.MultiheadHierarchyPrefixEvent.mem_badPrefix_iff
-#print axioms Agafonov.MultiheadHierarchyPrefixEvent.source_splice_eq

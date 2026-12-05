@@ -489,9 +489,3 @@ theorem completelyDeterministic_iff : CompletelyDeterministicIffStatement := by
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.blockEntropy_subadditive
-#print axioms Agafonov.Kamae1973.entropyRate_tendsto
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_continuous
-#print axioms Agafonov.Kamae1973.limsup_empiricalEntropyRatio_eq_max_limitProfile
-#print axioms Agafonov.Kamae1973.completelyDeterministic_iff

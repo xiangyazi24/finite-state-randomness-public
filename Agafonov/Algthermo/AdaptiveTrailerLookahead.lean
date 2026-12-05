@@ -245,6 +245,3 @@ theorem exists_trailerLookahead {b q : ℕ} {R : Type*} [Fintype R]
   exact ⟨H, rfl, hactive⟩
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trailerPosition_succ
-#print axioms Agafonov.Algthermo.exists_trailerLookahead

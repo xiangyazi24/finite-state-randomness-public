@@ -111,5 +111,3 @@ theorem instabilityStream_upper (h : ℕ) (hh : 1 ≤ h) (lane : Bool) (R : ℕ 
   exact hupper
 
 end Agafonov
-
-#print axioms Agafonov.instabilityStream_upper

@@ -157,11 +157,3 @@ theorem finiteWeightedSum_tendsto
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.empiricalAtom_eq_empiricalLaw
-#print axioms Agafonov.Kamae1973.empiricalAtom_nonneg
-#print axioms Agafonov.Kamae1973.empiricalAtom_sum_eq_one
-#print axioms Agafonov.Kamae1973.finiteFstMarginal_empiricalAtom_pair
-#print axioms Agafonov.Kamae1973.finiteSndMarginal_empiricalAtom_pair
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_tendsto
-#print axioms Agafonov.Kamae1973.finiteWeightedSum_tendsto

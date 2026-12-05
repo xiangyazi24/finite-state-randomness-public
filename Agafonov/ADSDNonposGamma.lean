@@ -141,5 +141,3 @@ theorem ADSD_entropyDimension_of_nonpos_gamma {b : ℕ}
   exact hdim.trans hratio
 
 end Agafonov
-
-#print axioms Agafonov.ADSD_entropyDimension_of_nonpos_gamma

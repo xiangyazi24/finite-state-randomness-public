@@ -138,12 +138,5 @@ theorem layerGap_encode_mem (det : Bool) (I : LayerGapInstance)
     I.word ∈ HolzerLayerGap det :=
   ⟨I,hv,rfl,hr⟩
 
-#print axioms layerGap_code_length
-#print axioms layerGap_decode_code
-#print axioms layerGap_indicator_code
-#print axioms layerGap_code_injective
-#print axioms layerGap_code_prefix
-#print axioms layerGap_encode_cons
-#print axioms layerGap_encode_mem
 
 end Agafonov.Holzer

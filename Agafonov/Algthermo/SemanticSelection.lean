@@ -189,14 +189,3 @@ theorem semanticKeepAll_positive :
   · exact semanticKeepAll_preserves (fun _ hx => hx)
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteSelection_discrepancy_transfer
-#print axioms Agafonov.Algthermo.semanticSelection_of_discrepancy_necessity
-#print axioms Agafonov.Algthermo.semanticSelection_of_discrepancy_and_witness
-#print axioms Agafonov.Algthermo.semanticSelection_iff_necessity
-#print axioms Agafonov.Algthermo.semanticSelection_of_witness
-#print axioms Agafonov.Algthermo.semanticKeepAll_retained
-#print axioms Agafonov.Algthermo.semanticKeepAll_discrepancy
-#print axioms Agafonov.Algthermo.semanticKeepAll_output
-#print axioms Agafonov.Algthermo.semanticKeepAll_preserves
-#print axioms Agafonov.Algthermo.semanticKeepAll_positive

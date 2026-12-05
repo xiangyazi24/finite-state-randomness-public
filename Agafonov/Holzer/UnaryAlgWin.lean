@@ -793,6 +793,3 @@ theorem winSelect (B : ℕ) :
   exact hsep.2.2 u hu u (by simp) rfl
 
 end Agafonov.Holzer.Alg
-
-#check @Agafonov.Holzer.Alg.winSelect
-#print axioms Agafonov.Holzer.Alg.winSelect

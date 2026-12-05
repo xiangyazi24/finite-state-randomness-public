@@ -37,5 +37,3 @@ theorem theorem4 : Theorem4Statement := by
     ⟨fun h3 => h14 (h12 (h32 h3)), h43⟩⟩
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.theorem4

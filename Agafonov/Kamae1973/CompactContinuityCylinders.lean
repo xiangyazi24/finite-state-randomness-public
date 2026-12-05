@@ -166,7 +166,3 @@ theorem quantizationCylinder_measure
   exact quantizationCylinder_product_eq_wordMass P q r u
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.quantizationCylinder_measurable
-#print axioms Agafonov.Kamae1973.quantizationCylinder_null_frontier
-#print axioms Agafonov.Kamae1973.quantizationCylinder_measure

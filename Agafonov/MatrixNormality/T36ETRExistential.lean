@@ -155,11 +155,3 @@ theorem t36OrList_existentialPositive {n : ℕ}
         exact hxs ψ (by simp [hψ])
 
 end Agafonov
-
-#print axioms Agafonov.t36QuantifierFree_existentialPositive
-#print axioms Agafonov.t36ConstTrue_quantifierFree
-#print axioms Agafonov.t36ConstFalse_quantifierFree
-#print axioms Agafonov.t36AndList_quantifierFree
-#print axioms Agafonov.t36OrList_quantifierFree
-#print axioms Agafonov.t36AndList_existentialPositive
-#print axioms Agafonov.t36OrList_existentialPositive

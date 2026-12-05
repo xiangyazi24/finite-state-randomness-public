@@ -383,12 +383,3 @@ theorem markovPathMeasure_cylinder
       rw [← ENNReal.ofReal_mul hnonneg]
 
 end Agafonov
-
-#print axioms Agafonov.trajMeasure_finite_marginal
-#print axioms Agafonov.partialTraj_measure_succ
-#print axioms Agafonov.markovPathMeasure_finite_marginal
-#print axioms Agafonov.markovPathMeasure_one_step_joint
-#print axioms Agafonov.markovPathMeasure_time_zero
-#print axioms Agafonov.markovPathMeasure_cylinder_succ
-#print axioms Agafonov.markovPathMeasure_cylinder
-

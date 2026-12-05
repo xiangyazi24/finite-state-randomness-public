@@ -216,9 +216,3 @@ theorem pressure_attained_of_polynomialPartition {b : ℕ} (hb : 2 ≤ b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.partitionUpper_of_lowerGibbs
-#print axioms Agafonov.Algthermo.partitionTupleSum_le
-#print axioms Agafonov.Algthermo.wordPressure_le_of_polynomialPartition
-#print axioms Agafonov.Algthermo.wordPressure_le_of_tuplePartition
-#print axioms Agafonov.Algthermo.pressure_attained_of_polynomialPartition

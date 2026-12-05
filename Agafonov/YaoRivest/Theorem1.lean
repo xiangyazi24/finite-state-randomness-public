@@ -42,6 +42,3 @@ theorem headHierarchyStatement_holds : headHierarchyStatement := by
   omega
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.headCountStatement_holds
-#print axioms Agafonov.MultiheadLanguage.headHierarchyStatement_holds

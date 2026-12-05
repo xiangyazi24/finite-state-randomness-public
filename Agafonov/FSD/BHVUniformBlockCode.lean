@@ -373,10 +373,6 @@ theorem zivLempelBlockEntropy_holds : zivLempelBlockEntropyStatement := by
   obtain ⟨C, hC, h⟩ := exists_uniform_block_compressor (l + 1) (Nat.succ_pos l) ε hε
   exact (zivLempelRatio_le_upperRatio S C hC).trans (h S).2
 
-#print axioms weighted_word_mass_sum
-#print axioms exists_uniform_block_compressor
-#print axioms uniformBlockCompressor_holds
-#print axioms zivLempelBlockEntropy_holds
 
 end
 end Agafonov.FSD.BHV

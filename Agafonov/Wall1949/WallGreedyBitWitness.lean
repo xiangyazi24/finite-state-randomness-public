@@ -198,6 +198,3 @@ theorem wallGreedy_odd_visited_of_bit_zero
   exact congrArg (fun M => (2 * (wallGreedy n j).val + 1) % M) hmod
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallGreedyRotated_bit_eq_succ_low
-#print axioms Agafonov.Wall1949.wallGreedy_odd_visited_of_bit_zero

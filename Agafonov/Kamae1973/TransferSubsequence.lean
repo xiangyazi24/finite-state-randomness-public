@@ -123,5 +123,3 @@ theorem exists_transfer_subsequence
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_transfer_subsequence

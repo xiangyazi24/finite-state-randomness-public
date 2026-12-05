@@ -165,13 +165,3 @@ theorem quotaScaledInterval (P : ℕ → Prop) (N L k : ℕ) (hL : 0 < L)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.retainedIntervalBound
-#print axioms Agafonov.Algthermo.quota_le_length
-#print axioms Agafonov.Algthermo.quotaProposalCount_retained
-#print axioms Agafonov.Algthermo.normalizedQuotaFlag_count
-#print axioms Agafonov.Algthermo.normalizedQuotaFlag_exact
-#print axioms Agafonov.Algthermo.normalizedQuotaFlag_agrees
-#print axioms Agafonov.Algthermo.quotaBoundaryCount
-#print axioms Agafonov.Algthermo.quotaScaledDiscrepancy
-#print axioms Agafonov.Algthermo.quotaScaledInterval

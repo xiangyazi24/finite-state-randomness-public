@@ -449,31 +449,3 @@ theorem productExpansion_of_limits (β : ℝ) (J0 : ℕ) (μ : ℕ → PMeasure)
   dsimp [f]
   field_simp
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.continuous_char
-#print axioms Agafonov.Wall1949.char_zero
-#print axioms Agafonov.Wall1949.char_add
-#print axioms Agafonov.Wall1949.norm_char_eq_one
-#print axioms Agafonov.Wall1949.norm_char
-#print axioms Agafonov.Wall1949.norm_probChar_le_one
-#print axioms Agafonov.Wall1949.integrable_char
-#print axioms Agafonov.Wall1949.probChar_zero
-#print axioms Agafonov.Wall1949.baseProb_supported
-#print axioms Agafonov.Wall1949.baseHat_zero
-#print axioms Agafonov.Wall1949.norm_baseHat_le_one
-#print axioms Agafonov.Wall1949.isZero_iff_eq
-#print axioms Agafonov.Wall1949.productFactor_bounds
-#print axioms Agafonov.Wall1949.continuous_productDensity
-#print axioms Agafonov.Wall1949.productDensity_bounds
-#print axioms Agafonov.Wall1949.productDensity_mul_char
-#print axioms Agafonov.Wall1949.integral_productDensity_char
-#print axioms Agafonov.Wall1949.rawChar_succ_of_le
-#print axioms Agafonov.Wall1949.productMeasure_supported
-#print axioms Agafonov.Wall1949.productMass_bounds
-#print axioms Agafonov.Wall1949.productMass_ne_zero
-#print axioms Agafonov.Wall1949.productMass_ne_top
-#print axioms Agafonov.Wall1949.productProb_supported
-#print axioms Agafonov.Wall1949.integral_productMeasure_char
-#print axioms Agafonov.Wall1949.rawChar_mass
-#print axioms Agafonov.Wall1949.productProb_char_normalization
-#print axioms Agafonov.Wall1949.productExpansion_of_limits

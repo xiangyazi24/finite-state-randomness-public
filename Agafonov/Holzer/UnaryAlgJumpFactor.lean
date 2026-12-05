@@ -221,6 +221,5 @@ theorem jumpFactor (B : ℕ) (hB : 2 ≤ B) :
   obtain ⟨y, he, hy⟩ := run (u.reg (rDv n)) u rfl (rm_exec_inv heU hT) hIU
   exact ⟨y, hy, RMExec.seq he0 (RMExec.seq heU he)⟩
 
-#print axioms jumpFactor
 
 end Agafonov.Holzer.Alg

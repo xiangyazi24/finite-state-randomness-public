@@ -281,15 +281,3 @@ theorem wallProfile_variational (ε : ℝ) (hε : 0 < ε)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.wallMarkMass_nonneg
-#print axioms Agafonov.Algthermo.wallMarkMass_expectation
-#print axioms Agafonov.Algthermo.wallReturnDensity_observable
-#print axioms Agafonov.Algthermo.wallProfile_returnDensity
-#print axioms Agafonov.Algthermo.wallMarkCount_expectation
-#print axioms Agafonov.Algthermo.wallMarkCount_le_pinningEnergy
-#print axioms Agafonov.Algthermo.wallProjected_expectation
-#print axioms Agafonov.Algthermo.wallProfile_blockEnergy_lower
-#print axioms Agafonov.Algthermo.wallProfile_meanEnergy_lower
-#print axioms Agafonov.Algthermo.wallProfile_entropy_le_one
-#print axioms Agafonov.Algthermo.wallProfile_variational

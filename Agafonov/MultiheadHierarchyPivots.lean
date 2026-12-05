@@ -442,9 +442,3 @@ theorem pivotBlockFacts {h : ℕ} (A : Schedule h)
       (pivotInjectiveOn A hp j (blockStart gamma n) n d hb hsep)
   · exact pivotFinset_eq_pivots A hp j (blockStart gamma n) n d hb
 end Agafonov.MultiheadHierarchyPivots
-#print axioms Agafonov.MultiheadHierarchyPivots.cardEligibleBlock
-#print axioms Agafonov.MultiheadHierarchyPivots.memEligibleBlock_iff_factorization
-#print axioms Agafonov.MultiheadHierarchyPivots.pivotBands_disjoint
-#print axioms Agafonov.MultiheadHierarchyPivots.pivotInjectiveOn
-#print axioms Agafonov.MultiheadHierarchyPivots.pivotFinset_eq_pivots
-#print axioms Agafonov.MultiheadHierarchyPivots.pivotBlockFacts

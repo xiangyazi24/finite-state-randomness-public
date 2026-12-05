@@ -305,16 +305,6 @@ theorem compressor_rates_bounded (C : Compressor) (S : Sequence) :
   rw [limsup_nat_add]
   exact ⟨⟨hl, hlu.trans hu⟩, ⟨hl.trans hlu, hu⟩⟩
 
-#print axioms runFrom_append
-#print axioms runFrom_injective_of_reachable
-#print axioms outputFrom_length_le
-#print axioms sum_aligned_output_lengths
-#print axioms compressor_prefixRatio_bounds
-#print axioms compressor_rates_bounded
-#print axioms aligned_horizons_tendsto
-#print axioms liminf_limsup_eq_of_aligned
-#print axioms compressor_aligned_rates
-#print axioms limits_le_affine
 
 end
 end Agafonov.FSD.BHV

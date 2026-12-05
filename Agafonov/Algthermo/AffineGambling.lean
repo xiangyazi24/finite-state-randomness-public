@@ -429,19 +429,3 @@ theorem exponentialGain_of_log_subsequence
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.factor_le_card
-#print axioms Agafonov.Algthermo.capital_step_le_card
-#print axioms Agafonov.Algthermo.capital_add_le_card_pow
-#print axioms Agafonov.Algthermo.capital_zero_continuation
-#print axioms Agafonov.Algthermo.equalSpeed_position_distance
-#print axioms Agafonov.Algthermo.rationalFactor_fair
-#print axioms Agafonov.Algthermo.rationalFactor_nonneg
-#print axioms Agafonov.Algthermo.cycleFactor_nonneg
-#print axioms Agafonov.Algthermo.cycleFactor_sum
-#print axioms Agafonov.Algthermo.cycleFactor_encoded_sum
-#print axioms Agafonov.Algthermo.cycleBet_nonneg
-#print axioms Agafonov.Algthermo.cycleBet_sum
-#print axioms Agafonov.Algthermo.cycleBet_legal_for_gambler
-#print axioms Agafonov.Algthermo.oneHead_bddAbove_of_normal
-#print axioms Agafonov.Algthermo.exponentialGain_of_log_subsequence

@@ -518,13 +518,3 @@ theorem cappedGap_induced_profile
     (cappedEmpirical_tendsto_selectedCutoff τ hτ μ hμ hρ L m w)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnSelectedCount_density_tendsto
-#print axioms Agafonov.Kamae1973.returnSelectedCount_eventually_pos
-#print axioms Agafonov.Kamae1973.returnSelectedCutoffs_infinite
-#print axioms Agafonov.Kamae1973.selectedGapEmpirical_tendsto
-#print axioms Agafonov.Kamae1973.cappedEmpirical_eq_gapFiberMass
-#print axioms Agafonov.Kamae1973.inducedCappedRaw_eq_countableSetMass
-#print axioms Agafonov.Kamae1973.cappedEmpirical_tendsto_selectedCutoff
-#print axioms Agafonov.Kamae1973.tendsto_on_below_id_image
-#print axioms Agafonov.Kamae1973.cappedGap_induced_profile

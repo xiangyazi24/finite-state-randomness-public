@@ -165,13 +165,3 @@ theorem dimensionNormal_two_of_product {r : ℕ} (hr : 0 < r)
   dimensionNormal_of_more_heads (by omega) (by omega) (by omega) x hx
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.paddedAdaptiveMoves_castLE
-#print axioms Agafonov.Algthermo.paddedAdaptiveMoves_extra
-#print axioms Agafonov.Algthermo.padAdaptiveHeads_trace
-#print axioms Agafonov.Algthermo.padAdaptiveHeads_capital
-#print axioms Agafonov.Algthermo.padAdaptiveHeads_gale
-#print axioms Agafonov.Algthermo.adaptiveParameters_head_subset
-#print axioms Agafonov.Algthermo.adim_antitone_heads
-#print axioms Agafonov.Algthermo.dimensionNormal_of_more_heads
-#print axioms Agafonov.Algthermo.dimensionNormal_two_of_product

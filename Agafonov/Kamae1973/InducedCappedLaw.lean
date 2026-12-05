@@ -618,11 +618,3 @@ theorem inducedCappedLaw_law (μ : BlockFamily Bool)
   rfl
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.inducedCappedFiber_summable
-#print axioms Agafonov.Kamae1973.inducedCappedRaw_eq_probability_tsum
-#print axioms Agafonov.Kamae1973.inducedCappedRaw_nonneg
-#print axioms Agafonov.Kamae1973.inducedCappedRaw_normalized
-#print axioms Agafonov.Kamae1973.inducedCappedRaw_prefix
-#print axioms Agafonov.Kamae1973.inducedCappedRaw_shift
-#print axioms Agafonov.Kamae1973.inducedCappedLaw_law

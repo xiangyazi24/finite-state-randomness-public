@@ -466,9 +466,3 @@ theorem window_extinct_absorbs {q m : ℕ}
     Matrix.zero_vecMul]
 
 end Agafonov
-
-#print axioms Agafonov.window_word_nonexpansive
-#print axioms Agafonov.window_pseudoMixes_contraction
-#print axioms Agafonov.window_packed_pathwise
-#print axioms Agafonov.window_emptyPseudoMixer_distance_zero
-#print axioms Agafonov.window_extinct_absorbs

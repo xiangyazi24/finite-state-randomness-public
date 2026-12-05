@@ -236,9 +236,3 @@ theorem t36WordMatrixPoly_eval_apply {q m : ℕ}
     (t36WordMatrixPoly_eval C w v hv)
 
 end Agafonov
-
-#print axioms Agafonov.t36EntryIndex
-#print axioms Agafonov.t36EntryIndex_injective
-#print axioms Agafonov.t36WordMatrixPoly
-#print axioms Agafonov.t36WordMatrixPoly_eval
-#print axioms Agafonov.t36WordMatrixPoly_eval_apply

@@ -79,9 +79,3 @@ theorem ADSD_relativeComparator_iff_weightedNormal {b : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.ADSD_relativeBlockKL_self
-#print axioms Agafonov.ADSD_relativeUpperBlockDivergence_self
-#print axioms Agafonov.ADSD_relativeUpperDivergence_self
-#print axioms Agafonov.ADSD_relativeComparator_iff_normalAt
-#print axioms Agafonov.ADSD_relativeComparator_iff_weightedNormal

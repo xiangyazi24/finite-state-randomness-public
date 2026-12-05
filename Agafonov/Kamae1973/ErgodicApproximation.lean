@@ -399,8 +399,3 @@ theorem exists_fixed_accuracy_approximation
     linarith
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.wordCount_ofFn_eq_card
-#print axioms Agafonov.Kamae1973.painted_wordCount_bound
-#print axioms Agafonov.Kamae1973.bad_start_density
-#print axioms Agafonov.Kamae1973.exists_fixed_accuracy_approximation

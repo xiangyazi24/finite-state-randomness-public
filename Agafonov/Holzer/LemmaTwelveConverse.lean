@@ -452,26 +452,3 @@ theorem holzerBP_subset_nu (k : ℕ) (hk : 0 < k) (det : Bool) :
       (bpSim_correct w (B w.length) head (emb w.length) c)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.bpSweep_length
-#print axioms Agafonov.Holzer.bpSweep_functional
-#print axioms Agafonov.Holzer.bpSweep_done
-#print axioms Agafonov.Holzer.bpSweep_hit
-#print axioms Agafonov.Holzer.bpLayer_length
-#print axioms Agafonov.Holzer.bpLayer_functional
-#print axioms Agafonov.Holzer.bpLayer_correct
-#print axioms Agafonov.Holzer.bpLayers_length
-#print axioms Agafonov.Holzer.bpLayers_functional
-#print axioms Agafonov.Holzer.bpLayers_correct
-#print axioms Agafonov.Holzer.bpTerminal_length
-#print axioms Agafonov.Holzer.bpTerminal_functional
-#print axioms Agafonov.Holzer.bpTerminal_correct
-#print axioms Agafonov.Holzer.bpAcceptList_mem
-#print axioms Agafonov.Holzer.bpAcceptList_bound
-#print axioms Agafonov.Holzer.bpInitialize_length
-#print axioms Agafonov.Holzer.bpInitialize_functional
-#print axioms Agafonov.Holzer.bpInitialize_correct
-#print axioms Agafonov.Holzer.bpSim_length
-#print axioms Agafonov.Holzer.bpSim_functional
-#print axioms Agafonov.Holzer.bpSim_correct
-#print axioms Agafonov.Holzer.holzerBP_subset_nu

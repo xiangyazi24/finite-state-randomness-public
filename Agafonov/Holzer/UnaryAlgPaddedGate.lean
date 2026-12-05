@@ -303,11 +303,6 @@ theorem paddedInitCmd_run (c : RMCmd (Rn n) n) (hW : 2 ≤ W)
       hg ((initCutoff_le_paddedCutoff n B e).trans h)
     simpa only [if_neg hg, if_neg hpad] using ht
 
-#print axioms paddedGate_run
-#print axioms paddedInitCmd_run
 
-#print axioms startClean
-#print axioms paddedStates_ok
-#print axioms startScalar_zero
 
 end Agafonov.Holzer.Alg

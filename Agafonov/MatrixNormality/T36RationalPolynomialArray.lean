@@ -490,25 +490,3 @@ theorem toPolynomial_mul (p q : RatPolyArray) :
 
 end T36RationalPolynomialArray
 end Agafonov
-
-#print axioms Agafonov.T36RationalPolynomialArray.evalHorner_trim
-#print axioms Agafonov.T36RationalPolynomialArray.evalHorner_add
-#print axioms Agafonov.T36RationalPolynomialArray.evalHorner_neg
-#print axioms Agafonov.T36RationalPolynomialArray.evalHorner_scale
-#print axioms Agafonov.T36RationalPolynomialArray.evalHorner_sub
-#print axioms Agafonov.T36RationalPolynomialArray.evalHorner_mul
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_add
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_neg
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_mul
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_trim
-#print axioms Agafonov.T36RationalPolynomialArray.trim_length_le
-#print axioms Agafonov.T36RationalPolynomialArray.add_length_le
-#print axioms Agafonov.T36RationalPolynomialArray.scale_length_le
-#print axioms Agafonov.T36RationalPolynomialArray.sub_length_le
-#print axioms Agafonov.T36RationalPolynomialArray.divRemAux_remainder_lt
-#print axioms Agafonov.T36RationalPolynomialArray.divRem_remainder_lt
-#print axioms Agafonov.T36RationalPolynomialArray.toPolynomial_eval
-#print axioms Agafonov.T36RationalPolynomialArray.toPolynomial_trim
-#print axioms Agafonov.T36RationalPolynomialArray.toPolynomial_add
-#print axioms Agafonov.T36RationalPolynomialArray.toPolynomial_neg
-#print axioms Agafonov.T36RationalPolynomialArray.toPolynomial_mul

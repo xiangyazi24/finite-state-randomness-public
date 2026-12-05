@@ -165,10 +165,3 @@ theorem HolzerCorollaryTwentyThreeStatement_holds : HolzerCorollaryTwentyThreeSt
   exact Set.Subset.antisymm hupper (holzerPackNuClass_mono α k j hk hkj det)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerLemmaTwentyStatement_holds
-#print axioms Agafonov.Holzer.HolzerLemmaTwentyOneStatement_holds
-#print axioms Agafonov.Holzer.HolzerTheoremTwentyTwoStatement_holds
-#print axioms Agafonov.Holzer.holzerPackNuClass_mono
-#print axioms Agafonov.Holzer.holzerPackNuClass_succ
-#print axioms Agafonov.Holzer.HolzerCorollaryTwentyThreeStatement_holds

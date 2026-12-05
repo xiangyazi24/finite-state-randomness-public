@@ -65,7 +65,5 @@ theorem affineFloor_indicator_block_eq_mechanicalWord
   rw [hnext, hcur, Bool.eq_iff_iff, decide_eq_true_iff]
   exact key
 
-#print axioms Agafonov.Kamae1973.mechanicalWord_add_one
-#print axioms Agafonov.Kamae1973.affineFloor_indicator_block_eq_mechanicalWord
 
 end Agafonov.Kamae1973

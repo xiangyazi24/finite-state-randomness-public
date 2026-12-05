@@ -404,8 +404,3 @@ theorem caseTwo_claimFive_finiteWord_probability {q m : ℕ}
       ENNReal.toReal_ofReal (caseTwo_probability_wordProb_nonneg _)
 
 end Agafonov
-
-#print axioms Agafonov.caseTwo_windowBasisRow_eq_wordMatrix
-#print axioms Agafonov.caseTwo_uniformPrefix_measure
-#print axioms Agafonov.caseTwo_aeEventually_highProbability
-#print axioms Agafonov.caseTwo_claimFive_finiteWord_probability

@@ -459,10 +459,3 @@ theorem wallBinaryReal_classII_of_normal
   exact hd
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallCyclic_contains_zero
-#print axioms Agafonov.Wall1949.wallCyclic_fullWord_count
-#print axioms Agafonov.Wall1949.wallMovingMean_boundary
-#print axioms Agafonov.Wall1949.wallCyclic_prefix_bound_of_meanAbs
-#print axioms Agafonov.Wall1949.wallCyclic_prefix_bound_of_secondMoment
-#print axioms Agafonov.Wall1949.wallBinaryReal_classII_of_normal

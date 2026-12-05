@@ -321,6 +321,3 @@ theorem singleMachineGoodMassStatement_holds : singleMachineGoodMassStatement :=
   singleMachineGoodMass_of_lemmas fixedPatternConcentrationStatement_holds uniformEmissionMass_holds
 end
 end Agafonov.Becher.A3
-#print axioms Agafonov.Becher.A3.uniformEmissionMass_holds
-#print axioms Agafonov.Becher.A3.singleMachineGoodMassStatement_holds
-

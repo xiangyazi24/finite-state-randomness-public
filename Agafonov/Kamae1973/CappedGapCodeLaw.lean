@@ -119,9 +119,3 @@ theorem gapCodeJointLaw_good_decode
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.gapCodeJointLaw_nonneg
-#print axioms Agafonov.Kamae1973.gapCodeJointLaw_sum_eq_one
-#print axioms Agafonov.Kamae1973.gapCodeJointLaw_fst
-#print axioms Agafonov.Kamae1973.gapCodeJointLaw_snd
-#print axioms Agafonov.Kamae1973.gapCodeJointLaw_good_decode

@@ -344,6 +344,3 @@ theorem linearTime : linearTimeStatement := by
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.silentClosure_budget
-#print axioms Agafonov.Algthermo.Storage.linearTime

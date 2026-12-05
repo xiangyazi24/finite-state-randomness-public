@@ -213,10 +213,3 @@ theorem tendsto_div_of_subadditive (a : ℕ → ℝ)
   exact ht
 
 end Agafonov
-
-#print axioms Agafonov.wordCount_fin_eq_blockCount
-#print axioms Agafonov.empiricalLaw_nonneg
-#print axioms Agafonov.empiricalLaw_sum_eq_one
-#print axioms Agafonov.empiricalLaw_prefix_consistent
-#print axioms Agafonov.empiricalLaw_shift_error
-#print axioms Agafonov.tendsto_div_of_subadditive

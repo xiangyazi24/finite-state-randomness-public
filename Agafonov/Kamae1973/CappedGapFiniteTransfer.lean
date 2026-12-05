@@ -45,5 +45,3 @@ theorem finite_cappedGap_entropy_transfer
       selectedStart_entropy_le_input τ hτ hN hR
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.finite_cappedGap_entropy_transfer

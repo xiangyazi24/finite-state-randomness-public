@@ -179,7 +179,3 @@ theorem sampleKernel_entropy_bound {A C I : Type*} [Fintype A] [Fintype C]
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.logScore_le_empirical
-#print axioms Agafonov.Algthermo.Storage.sampleKernel_log_bound
-#print axioms Agafonov.Algthermo.Storage.sampleKernel_entropy_bound

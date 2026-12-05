@@ -410,5 +410,3 @@ theorem t36_exists_stationary_of_stable {q m : ℕ}
   exact sub_eq_zero.mp (tendsto_nhds_unique hDiff hZero)
 
 end Agafonov
-
-#print axioms Agafonov.t36_exists_stationary_of_stable

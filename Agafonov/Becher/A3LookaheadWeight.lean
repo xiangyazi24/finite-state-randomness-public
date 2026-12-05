@@ -540,5 +540,3 @@ theorem lookaheadWeightStatement_holds : lookaheadWeightStatement := by
       simp [uniformBuffer,pointBuffer,div_eq_mul_inv]
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.lookaheadWeightStatement_holds

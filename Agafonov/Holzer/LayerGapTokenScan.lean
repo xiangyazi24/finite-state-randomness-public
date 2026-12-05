@@ -370,20 +370,6 @@ theorem layerGap_stream_oneWay {σ : Type} [Fintype σ]
   · ext w
     exact layerGap_accepts_stream δ start final hf w
 
-#print axioms layerGap_head_injective
-#print axioms layerGap_motion_right
-#print axioms layerGap_at_origin
-#print axioms layerGap_at_view
-#print axioms layerGap_motion_sound
-#print axioms layerGap_motion_complete
-#print axioms layerGap_table_functional
-#print axioms layerGap_table_oneWay
-#print axioms layerGap_step_sound
-#print axioms layerGap_step_complete
-#print axioms layerGap_path_sound
-#print axioms layerGap_path_complete
-#print axioms layerGap_accepts_stream
-#print axioms layerGap_stream_oneWay
 
 end
 

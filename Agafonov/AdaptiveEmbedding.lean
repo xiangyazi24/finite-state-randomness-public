@@ -152,8 +152,3 @@ theorem Adim_le_DimH {b : ℕ} (hb : 2 ≤ b) {h : ℕ} (hh : 0 < h)
 
 end Multihead
 end Agafonov
-
-#print axioms Agafonov.Multihead.ofOblivious_gale
-#print axioms Agafonov.Multihead.reindexAdaptive_gale
-#print axioms Agafonov.Multihead.adim_le_dimH
-#print axioms Agafonov.Multihead.Adim_le_DimH

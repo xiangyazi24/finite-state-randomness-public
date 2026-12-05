@@ -769,5 +769,3 @@ theorem block_frequency_defect {b : ℕ} (hb : 2 ≤ b)
 end
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.block_frequency_defect

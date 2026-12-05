@@ -405,16 +405,3 @@ theorem binaryBackwardWordRescaled_noSuccess {α : Type*}
     γ η s n0 hγ0 hγ1 hs hηpos hlog D hD hrec d hd x
 
 end Agafonov.MultiheadHierarchyChaining
-
-#print axioms Agafonov.MultiheadHierarchyChaining.backwardPartitionConstant_nonneg
-#print axioms Agafonov.MultiheadHierarchyChaining.backwardPartitionBound
-#print axioms Agafonov.MultiheadHierarchyChaining.backwardPartitionBound_nonneg
-#print axioms Agafonov.MultiheadHierarchyChaining.rescaledCapitalTendsToZero
-#print axioms Agafonov.MultiheadHierarchyChaining.tendstoZero_notSuccess
-#print axioms Agafonov.MultiheadHierarchyChaining.tendstoZero_noSuccess
-#print axioms Agafonov.MultiheadHierarchyChaining.wordRescaledCapitalTendsToZero
-#print axioms Agafonov.MultiheadHierarchyChaining.wordRescaledCapital_noSuccess
-#print axioms Agafonov.MultiheadHierarchyChaining.binaryRescaledCapitalTendsToZero
-#print axioms Agafonov.MultiheadHierarchyChaining.binaryWordRescaledCapital_noSuccess
-#print axioms Agafonov.MultiheadHierarchyChaining.backwardWordRescaled_noSuccess
-#print axioms Agafonov.MultiheadHierarchyChaining.binaryBackwardWordRescaled_noSuccess

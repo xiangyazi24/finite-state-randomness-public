@@ -222,11 +222,3 @@ theorem finiteStateDimension_gt_strongDimension_of_schedule
 
 end
 end Agafonov
-
-#print axioms Agafonov.adsdBoundary_wordMass_prefix_eq_zero
-#print axioms Agafonov.adsdBoundary_galeValue_zero_of_exponent_ne_one
-#print axioms Agafonov.adsdBoundary_galeValue_one
-#print axioms Agafonov.adsdBoundary_success_exponents_eq_singleton
-#print axioms Agafonov.adsdBoundary_no_strong_success_at_one
-#print axioms Agafonov.adsdBoundary_strongSuccessExponents_eq_empty
-#print axioms Agafonov.finiteStateDimension_gt_strongDimension_of_schedule

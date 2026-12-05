@@ -329,13 +329,3 @@ theorem boundedCode_capital_le {Q : Type*}
 
 end
 end Agafonov
-
-#print axioms Agafonov.ADSDBoundaryGamblerCode.toGambler
-#print axioms Agafonov.ADSDBoundaryGamblerCode.toThreeGambler
-#print axioms Agafonov.ADSDBoundaryGamblerCode.toGambler_rationalWagers
-#print axioms Agafonov.ADSDBoundaryGamblerCode.toThreeGambler_rationalWagers
-#print axioms Agafonov.ADSDBoundaryGamblerCode.state_nonneutral
-#print axioms Agafonov.ADSDBoundaryGamblerCode.toThreeGambler_factor_two
-#print axioms Agafonov.boundaryGambler_has_boundedCode
-#print axioms Agafonov.boundedCode_capital_le
-

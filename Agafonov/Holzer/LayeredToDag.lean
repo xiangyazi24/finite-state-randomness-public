@@ -414,8 +414,3 @@ theorem HolzerLayeredToDagStatement_holds : HolzerLayeredToDagStatement := by
     exact (hL w).trans (holzerLayeredDag_accepts (B w.length) (HolzerBPInput w)).symm
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerLayeredDag_ordered
-#print axioms Agafonov.Holzer.holzerLayeredDag_deterministic
-#print axioms Agafonov.Holzer.holzerLayeredDag_accepts
-#print axioms Agafonov.Holzer.HolzerLayeredToDagStatement_holds

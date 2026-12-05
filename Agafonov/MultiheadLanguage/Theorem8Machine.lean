@@ -317,8 +317,5 @@ theorem checksMachine_structure (K : ℕ) (hK : 3 ≤ K) :
     Deterministic (checksMachine K hK) ∧ Oblivious (checksMachine K hK) :=
   ⟨checksMachine_deterministic K hK, checksMachine_oblivious K hK⟩
 
-#print axioms checksMachine_deterministic
-#print axioms checksMachine_oblivious
-#print axioms checksMachine_structure
 
 end Agafonov.MultiheadLanguage

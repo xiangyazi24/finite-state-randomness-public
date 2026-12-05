@@ -254,16 +254,3 @@ theorem holzerGenMachine_accepts {σ : Type} [Fintype σ] {k : ℕ}
     rwa [List.take_length]
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerGenExec_prefix_eq
-#print axioms Agafonov.Holzer.holzerGenStationary_functional
-#print axioms Agafonov.Holzer.holzerGenStationary_step
-#print axioms Agafonov.Holzer.holzerGenUpdate_functional
-#print axioms Agafonov.Holzer.holzerGenUpdate_correct
-#print axioms Agafonov.Holzer.holzerGenWalk_length
-#print axioms Agafonov.Holzer.holzerGenWalk_functional
-#print axioms Agafonov.Holzer.holzerGenWalk_none
-#print axioms Agafonov.Holzer.holzerGenWalk_some
-#print axioms Agafonov.Holzer.holzerGenMachine_det
-#print axioms Agafonov.Holzer.holzerGenMachine_prefix
-#print axioms Agafonov.Holzer.holzerGenMachine_accepts

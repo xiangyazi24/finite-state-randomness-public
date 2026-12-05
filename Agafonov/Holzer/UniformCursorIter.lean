@@ -327,7 +327,6 @@ theorem cwStreamFormulaGraphStatement : CWStreamFormulaGraphStatement := by
   intro S hS
   exact (lindexed_of_regComp (regComp_cwStreamLabel S hS)).2
 
-#print axioms Agafonov.Holzer.cwStreamFormulaGraphStatement
 
 end
 

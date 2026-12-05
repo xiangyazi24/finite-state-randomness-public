@@ -240,10 +240,3 @@ theorem greedyConstruction_of_lemmas
     hmass,constructed_prefixes a ha,htransfer a ha h hpos (constructed_prefixes a ha)⟩
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.singleMachineGoodMass_of_lemmas
-#print axioms Agafonov.Becher.A3.bestLetter_spec
-#print axioms Agafonov.Becher.A3.prefixes_mono
-#print axioms Agafonov.Becher.A3.constructed_prefixes
-#print axioms Agafonov.Becher.A3.greedy_mass_of_loss
-#print axioms Agafonov.Becher.A3.greedyConstruction_of_lemmas

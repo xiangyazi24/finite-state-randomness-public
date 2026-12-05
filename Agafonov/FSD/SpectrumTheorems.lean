@@ -21,6 +21,3 @@ theorem normalACZero_holds : normalACZeroStatement := by
   exact ⟨rationalSpectrumSequence 1, spectrumNormal_holds, spectrumCircuit_holds 1 (by norm_num) le_rfl⟩
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.rationalDimensionACZero_holds
-#print axioms Agafonov.FSD.normalACZero_holds

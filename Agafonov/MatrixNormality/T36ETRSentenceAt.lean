@@ -451,13 +451,3 @@ theorem t36_caseTwoAt_etr_correct {q m : ℕ}
       ⟨hEntries, hEigen, hNonneg, hDefect⟩
 
 end Agafonov
-
-#print axioms Agafonov.t36EntryEncodingFormula_eval_iff
-#print axioms Agafonov.t36CloseFormula_satisfiable_iff
-#print axioms Agafonov.t36WitnessValuation_entries
-#print axioms Agafonov.t36WitnessValuation_eigenrow
-#print axioms Agafonov.t36WitnessValuation_eigenvalue
-#print axioms Agafonov.t36CaseOneAtOpenETR_eval
-#print axioms Agafonov.t36CaseTwoAtOpenETR_eval
-#print axioms Agafonov.t36_caseOneAt_etr_correct
-#print axioms Agafonov.t36_caseTwoAt_etr_correct

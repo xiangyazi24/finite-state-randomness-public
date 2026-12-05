@@ -337,12 +337,3 @@ theorem laplace_word_costs (k : ℕ) (hk : 1 ≤ k)
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.storageMass_window_le
-#print axioms Agafonov.Algthermo.Storage.pushdownMass_take_le
-#print axioms Agafonov.Algthermo.Storage.fsMass_bounds
-#print axioms Agafonov.Algthermo.Storage.fsMass_append_le
-#print axioms Agafonov.Algthermo.Storage.massCost_antitone
-#print axioms Agafonov.Algthermo.Storage.square_mass_le_of_cost
-#print axioms Agafonov.Algthermo.Storage.exists_small_logarithmic_overhead
-#print axioms Agafonov.Algthermo.Storage.laplace_word_costs

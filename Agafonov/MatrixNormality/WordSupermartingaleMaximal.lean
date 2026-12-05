@@ -95,8 +95,5 @@ theorem wordSupermartingale_maximal_allHorizons {q : ℕ} (hq : 0 < q)
   exact ENNReal.ofReal_le_ofReal
     (wordSupermartingale_maximal hq D hD hnn C hC n)
 
-#print axioms Agafonov.wordPrefix_restrict_eq_prefixList
-#print axioms Agafonov.wordSupermartingaleHitEvent_eq_prefixEvent
-#print axioms Agafonov.wordSupermartingale_maximal_allHorizons
 
 end Agafonov

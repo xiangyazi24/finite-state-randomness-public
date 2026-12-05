@@ -50,6 +50,3 @@ theorem finiteCapital_block_le (C : BlockData h)
   exact mul_le_mul_of_nonneg_left hfac hnn
 
 end Agafonov
-
-#print axioms Agafonov.finiteCapital_block_of_capital
-#print axioms Agafonov.finiteCapital_block_le

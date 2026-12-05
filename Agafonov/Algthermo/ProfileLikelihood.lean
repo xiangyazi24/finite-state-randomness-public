@@ -559,8 +559,3 @@ theorem empiricalDimension_strong_upper
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.empiricalDimension_lower
-#print axioms Agafonov.Algthermo.empiricalDimension_ordinary_upper
-#print axioms Agafonov.Algthermo.empiricalDimension_ordinary
-#print axioms Agafonov.Algthermo.empiricalDimension_strong_upper

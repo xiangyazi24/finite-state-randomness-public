@@ -357,21 +357,5 @@ theorem finiteRatios_holds : finiteRatiosStatement := by
     ring
   rw [he, mul_div_cancel_right₀ _ hpos.ne']
 
-#print axioms Gambler.runFrom_append
-#print axioms Gambler.multiplier_append
-#print axioms Gambler.multiplier_nonneg
-#print axioms Gambler.capital_nonneg
-#print axioms Gambler.capital_children
-#print axioms Gambler.capital_single
-#print axioms Gambler.account_capital
-#print axioms Gambler.neutral_capital
-#print axioms lastBitExample_holds
-#print axioms opposite_capital_eq
-#print axioms oppositeBetsExample_holds
-#print axioms addAccounts_holds
-#print axioms positiveApproximation_preserving_initial_capital
-#print axioms positiveApproximation_holds
-#print axioms linearCombination_holds
-#print axioms finiteRatios_holds
 
 end Agafonov.FSD

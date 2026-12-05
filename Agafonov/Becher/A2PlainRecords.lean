@@ -364,7 +364,3 @@ theorem plain_completion_collision {a : ℕ} (ha : 2 ≤ a)
   exact plain_replace_injective ha M hM x hacc (j*r) (blockAt r x k) hr
 
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.plain_completion_rate
-#print axioms Agafonov.Becher.A2.plain_lossless_collision
-#print axioms Agafonov.Becher.A2.plain_completion_collision

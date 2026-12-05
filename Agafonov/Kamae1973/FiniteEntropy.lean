@@ -350,9 +350,3 @@ theorem finiteLawEntropy_le_add_marginals {A B : Type*} [Fintype A] [Fintype B]
     finiteMutualInformation_nonneg p h0 h1
 
 end Agafonov
-
-#print axioms Agafonov.finiteLawEntropy_nonneg
-#print axioms Agafonov.finiteLawEntropy_prod
-#print axioms Agafonov.finiteMutualInformation_nonneg
-#print axioms Agafonov.finiteMutualInformation_eq_zero_iff
-#print axioms Agafonov.finiteLawEntropy_le_add_marginals

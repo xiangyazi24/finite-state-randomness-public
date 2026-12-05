@@ -267,14 +267,3 @@ theorem allNegativeNormal_iff_wordBound {b : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.negativeNormal_of_wordBound
-#print axioms Agafonov.Algthermo.lawMeanEnergy_ge_uniform_of_wordBound
-#print axioms Agafonov.Algthermo.negativeUnique_of_wordBound
-#print axioms Agafonov.Algthermo.repeatedEnergyWord_length
-#print axioms Agafonov.Algthermo.repeatedEnergyWord_energy_le
-#print axioms Agafonov.Algthermo.wordPartition_ge_word
-#print axioms Agafonov.Algthermo.negativePressure_ge_wordRate
-#print axioms Agafonov.Algthermo.negativePressure_deficit_bound
-#print axioms Agafonov.Algthermo.wordBound_of_allNegativeNormal
-#print axioms Agafonov.Algthermo.allNegativeNormal_iff_wordBound

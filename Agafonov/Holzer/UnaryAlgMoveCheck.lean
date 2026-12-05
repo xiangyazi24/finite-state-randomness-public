@@ -252,20 +252,5 @@ theorem sfree_idx {i : ℕ} (h1 : 7 ≤ i) (h2 : i < 80) (h3 : ¬ (10 ≤ i ∧ 
   have hRn : Rn n = 80 + 8 * (n + 1) := rfl
   exact ⟨⟨h1, by omega, h3, h4, h5, h6, by omega⟩, h7, h8, by omega⟩
 
-#print axioms Rep.toC
-#print axioms RepC.toRep
-#print axioms RepC.setSlot
-#print axioms RepC.upd
-#print axioms RepC.scal
-#print axioms HV.updG
-#print axioms Stg.upd
-#print axioms RT.exG
-#print axioms bv_le
-#print axioms bv_eq_zero
-#print axioms bsum_le
-#print axioms bsum_eq_zero
-#print axioms mvN_le
-#print axioms bvF_le
-#print axioms sfree_idx
 
 end Agafonov.Holzer.Alg

@@ -135,5 +135,3 @@ theorem exists_paintingParameters {b : ℕ}
         ring
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_paintingParameters

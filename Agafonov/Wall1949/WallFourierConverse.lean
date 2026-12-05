@@ -455,7 +455,3 @@ theorem wallUD_iff_weyl (f : ℕ → ℝ) :
   · exact wallUD_of_weyl f
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallWeyl_continuous_average
-#print axioms Agafonov.Wall1949.wallUD_of_weyl
-#print axioms Agafonov.Wall1949.wallUD_iff_weyl

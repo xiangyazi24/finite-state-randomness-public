@@ -302,10 +302,3 @@ theorem selectorDivergent_evenReturnRatios {q : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectorFreeCount_append
-#print axioms Agafonov.Algthermo.selectorFreeCount_actual
-#print axioms Agafonov.Algthermo.selectorFreeClass_discrepancy_of_returnRatio
-#print axioms Agafonov.Algthermo.selectorFreeClass_distinctReturnRatios
-#print axioms Agafonov.Algthermo.selectorFreeClass_evenReturnRatios
-#print axioms Agafonov.Algthermo.selectorDivergent_evenReturnRatios

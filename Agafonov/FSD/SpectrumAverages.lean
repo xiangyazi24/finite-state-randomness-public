@@ -105,5 +105,3 @@ theorem tendsto_spectrum_stage_averages (f : ℕ → ℝ)
   linarith only [hb, hsmall']
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.tendsto_spectrum_stage_averages

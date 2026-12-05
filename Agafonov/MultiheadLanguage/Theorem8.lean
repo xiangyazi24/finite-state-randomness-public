@@ -475,6 +475,5 @@ theorem theorem8_of_claims
       ext w
       exact (langK_iff_checks K hK w).symm
 
-#print axioms Agafonov.MultiheadLanguage.theorem8_of_claims
 
 end Agafonov.MultiheadLanguage

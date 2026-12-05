@@ -382,12 +382,3 @@ theorem retained_disjoint_window_charge (B V : ℕ → Prop) (M n : ℕ)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trialMemoryRun_succ
-#print axioms Agafonov.Algthermo.trialMemoryRun_idle_before
-#print axioms Agafonov.Algthermo.trialProgress_lt
-#print axioms Agafonov.Algthermo.trialCompleted_count_lower
-#print axioms Agafonov.Algthermo.trialPlan_history
-#print axioms Agafonov.Algthermo.trialFails_word
-#print axioms Agafonov.Algthermo.trialCompletion_spacing
-#print axioms Agafonov.Algthermo.retained_disjoint_window_charge

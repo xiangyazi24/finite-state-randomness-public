@@ -485,6 +485,3 @@ theorem stationary_internalWindow_average {C : Type*}
       ring
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.internalWindowMap_lOne_contraction
-#print axioms Agafonov.Kamae1973.stationary_internalWindow_average

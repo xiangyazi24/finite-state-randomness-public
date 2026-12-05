@@ -279,5 +279,3 @@ theorem HolzerDagToLayeredStatement_holds : HolzerDagToLayeredStatement := by
       (dagLayered_accepts (B w.length) (hB w.length).2.1 (HolzerBPInput w)).symm
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerDagToLayeredStatement_holds

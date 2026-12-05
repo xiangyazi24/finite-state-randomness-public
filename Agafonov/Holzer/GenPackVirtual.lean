@@ -177,11 +177,3 @@ theorem holzerVirtualInput_accepts {α : Type} (k : ℕ)
   exact (holzerPack_get k w j).trans (holzerVirtualInput_word k w j).symm
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerPack_length
-#print axioms Agafonov.Holzer.holzerPack_get
-#print axioms Agafonov.Holzer.holzerPack_injective
-#print axioms Agafonov.Holzer.holzerPack_mem_iff
-#print axioms Agafonov.Holzer.holzerVirtualRead_word
-#print axioms Agafonov.Holzer.holzerVirtualInput_word
-#print axioms Agafonov.Holzer.holzerVirtualInput_accepts

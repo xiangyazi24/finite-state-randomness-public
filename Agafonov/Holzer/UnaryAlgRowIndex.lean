@@ -121,12 +121,5 @@ theorem rowAt_split (t : Tab (n + 1)) {i : ℕ} (hi : i < t.q * 3 ^ (n + 1)) :
   rw [show i / A * 3 ^ (n + 1) + i % A = i from hid] at hr
   exact hr
 
-#print axioms PackEnv.frame
-#print axioms PackEnv.upd
-#print axioms rowBounds_entry
-#print axioms splitIndex_run
-#print axioms splitState_frame
-#print axioms dfsRow_keeps
-#print axioms rowAt_split
 
 end Agafonov.Holzer.Alg

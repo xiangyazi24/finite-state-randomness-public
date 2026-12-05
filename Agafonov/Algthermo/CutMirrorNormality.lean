@@ -481,19 +481,3 @@ theorem cutSourceTape_fsDim_one (x : Tape) (hx : IsNormal x) (strong : Bool) :
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.cutSourceTape_forward_cell
-#print axioms Agafonov.Algthermo.Storage.cutSourceTape_reverse_cell
-#print axioms Agafonov.Algthermo.Storage.cutSourceTape_forward_indicator
-#print axioms Agafonov.Algthermo.Storage.cutSourceTape_reverse_indicator
-#print axioms Agafonov.Algthermo.Storage.cutSegmentCount_le_length
-#print axioms Agafonov.Algthermo.Storage.cutSegmentCount_add
-#print axioms Agafonov.Algthermo.Storage.cutBlockCount_add
-#print axioms Agafonov.Algthermo.Storage.cutBlockCount_le_length
-#print axioms Agafonov.Algthermo.Storage.cutBlockCount_extension
-#print axioms Agafonov.Algthermo.Storage.cutSourceTape_count_comparison
-#print axioms Agafonov.Algthermo.Storage.cutBlockFrequency_extension
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_frequency_interpolation
-#print axioms Agafonov.Algthermo.Storage.cutSourceTape_normal
-#print axioms Agafonov.Algthermo.Storage.cutMirrorTape_normal_of_lex
-#print axioms Agafonov.Algthermo.Storage.cutSourceTape_fsDim_one

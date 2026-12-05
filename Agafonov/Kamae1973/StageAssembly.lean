@@ -160,5 +160,3 @@ theorem exists_sequence_extending_stages
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_sequence_extending_stages

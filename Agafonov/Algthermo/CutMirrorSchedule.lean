@@ -377,36 +377,3 @@ theorem cutMirrorTape_at_horizon (J : ℕ) :
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.cutSize_integer_bounds
-#print axioms Agafonov.Algthermo.Storage.cutSize_positive
-#print axioms Agafonov.Algthermo.Storage.cutSize_dyadic_dvd
-#print axioms Agafonov.Algthermo.Storage.cutSize_real_upper
-#print axioms Agafonov.Algthermo.Storage.cutHalfLength_zero
-#print axioms Agafonov.Algthermo.Storage.cutHalfLength_succ
-#print axioms Agafonov.Algthermo.Storage.cutHalfLength_offset
-#print axioms Agafonov.Algthermo.Storage.cutHalfLength_quadratic
-#print axioms Agafonov.Algthermo.Storage.cutHalfLength_ge_rank
-#print axioms Agafonov.Algthermo.Storage.cutHalfLength_strictMono
-#print axioms Agafonov.Algthermo.Storage.cutHalfLength_tendsto
-#print axioms Agafonov.Algthermo.Storage.cutHalfLength_relative
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_zero
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_succ
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_strictMono
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_ge_rank
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_tendsto
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_relative
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_boundaryRate
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_bracket
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_bracket_index
-#print axioms Agafonov.Algthermo.Storage.stageJoin_zero
-#print axioms Agafonov.Algthermo.Storage.stageJoin_succ
-#print axioms Agafonov.Algthermo.Storage.stageJoin_extends
-#print axioms Agafonov.Algthermo.Storage.stageJoin_length_ge
-#print axioms Agafonov.Algthermo.Storage.concatenate_agrees_stageJoin
-#print axioms Agafonov.Algthermo.Storage.concatenate_stageJoin
-#print axioms Agafonov.Algthermo.Storage.cutSourceStage_succ
-#print axioms Agafonov.Algthermo.Storage.cutSourceStage_length
-#print axioms Agafonov.Algthermo.Storage.cutSourceJoin_length
-#print axioms Agafonov.Algthermo.Storage.cutSourceTape_at_horizon
-#print axioms Agafonov.Algthermo.Storage.cutMirrorTape_at_horizon

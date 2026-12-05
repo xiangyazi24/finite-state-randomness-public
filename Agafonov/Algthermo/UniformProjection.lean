@@ -182,17 +182,3 @@ theorem projected_sample_frequency {I J C : Type*} [Fintype J] [Fintype C]
       · simp only [if_neg H, Finset.sum_const_zero]
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.projection_fiber_card
-
-#print axioms Agafonov.Algthermo.uniform_projection
-
-#print axioms Agafonov.Algthermo.offsetRectangle_injective
-
-#print axioms Agafonov.Algthermo.exists_offsetRectangle_projection
-
-#print axioms Agafonov.Algthermo.rectangle_cell_add
-
-#print axioms Agafonov.Algthermo.tendsto_uniform_projection
-
-#print axioms Agafonov.Algthermo.projected_sample_frequency

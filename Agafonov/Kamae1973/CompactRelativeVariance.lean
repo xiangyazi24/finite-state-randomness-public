@@ -638,8 +638,3 @@ theorem relativeCenteredSum_secondMoment_le
     _ = C * (N : ℝ) := by dsimp [C]; ring
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.centeredRelativeWindow_mean_zero
-#print axioms Agafonov.Kamae1973.centeredRelativeWindow_covariance_zero
-#print axioms Agafonov.Kamae1973.relativeCenteredSum_secondMoment_le
-

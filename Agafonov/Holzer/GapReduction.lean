@@ -600,11 +600,3 @@ theorem HolzerGapReductionStatement_holds : HolzerGapReductionStatement := by
     exact (hRecognize w).trans (h.trans hg)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerGapWord_length
-#print axioms Agafonov.Holzer.holzerGap_edge_iff
-#print axioms Agafonov.Holzer.holzerGap_projection_accepts
-#print axioms Agafonov.Holzer.holzerBP_projection_det
-#print axioms Agafonov.Holzer.holzerBP_projection_reach
-#print axioms Agafonov.Holzer.holzerBP_projection_accepts
-#print axioms Agafonov.Holzer.HolzerGapReductionStatement_holds

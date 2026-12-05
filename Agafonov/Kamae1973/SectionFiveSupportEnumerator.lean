@@ -86,9 +86,3 @@ end
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.kthOne_mem
-#print axioms Agafonov.Kamae1973.kthOne_strictMono
-#print axioms Agafonov.Kamae1973.oneRank_kthOne
-#print axioms Agafonov.Kamae1973.oneRank_succ_kthOne
-#print axioms Agafonov.Kamae1973.rangeIndicator_kthOne

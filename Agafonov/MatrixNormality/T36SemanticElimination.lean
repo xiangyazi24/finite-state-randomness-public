@@ -369,6 +369,3 @@ theorem solveRowsBool_correct {q m n : ℕ} {I : T36InputCode q m}
   exact hmain n rows
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.RPRow.elimTail_gap
-#print axioms Agafonov.T36Exact.solveRowsBool_correct

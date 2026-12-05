@@ -62,7 +62,5 @@ theorem not_nonemptyAlphabetIndependentPair : ¬ nonemptyAlphabetIndependentPair
   obtain ⟨x, _, _, _, _, _, hxy⟩ := h 1 Nat.one_pos
   exact hxy.2.2.1 (unary_rho_eq_zero x)
 
-#print axioms unary_rho_eq_zero
-#print axioms not_nonemptyAlphabetIndependentPair
 
 end Agafonov.Becher.A3

@@ -452,7 +452,3 @@ theorem twelveAffineEmitterStatement_holds : twelveAffineEmitterStatement :=
   fun E => ⟨twelveAffineProbe_holds E, twelveAffineCounter_holds E⟩
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.TwelveEmitter.affineCounter_correct
-#print axioms Agafonov.MultiheadLanguage.twelveAffineCounter_holds
-#print axioms Agafonov.MultiheadLanguage.twelveAffineEmitterStatement_holds

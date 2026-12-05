@@ -257,9 +257,6 @@ theorem wallDeBruijn_local_prefix_bound
 
 
 
-#print axioms wallUniform_disjoint_tail
-#print axioms wallDeBruijn_exceptional_starts
-#print axioms wallDeBruijn_local_prefix_bound
 
 
 end Agafonov.Wall1949

@@ -89,7 +89,3 @@ end
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.letterMeasure_singleton
-#print axioms Agafonov.Kamae1973.letterMeasure_univ
-#print axioms Agafonov.Kamae1973.randomFillMeasure_cylinder

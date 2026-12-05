@@ -791,6 +791,3 @@ theorem anchorLength_tendsto_atTop
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.expectedWordCount_anchor_bound
-#print axioms Agafonov.Kamae1973.anchorLength_tendsto_atTop

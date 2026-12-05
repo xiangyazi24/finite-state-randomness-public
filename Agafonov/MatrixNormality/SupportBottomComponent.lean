@@ -453,9 +453,3 @@ theorem lemma25_bottom_component {q m : ℕ}
         supportSelector_run_empty M r]
 
 end Agafonov
-
-#print axioms Agafonov.supportSelector_run_union
-#print axioms Agafonov.supportSelector_run_empty
-#print axioms Agafonov.wordPseudoMixes_iff_list
-#print axioms Agafonov.listPseudoMixes_nil_card
-#print axioms Agafonov.lemma25_bottom_component

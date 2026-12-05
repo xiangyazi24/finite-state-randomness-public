@@ -178,7 +178,3 @@ theorem wallCycleReal_pow_mul_digit_cyclic (n : ℕ) (hn : 1 ≤ n)
       (wallCycleBit_mod_period n hn (k + p)).symm
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallDigit_pow_mul
-#print axioms Agafonov.Wall1949.wallCycleReal_pow_mul_digit
-#print axioms Agafonov.Wall1949.wallCycleReal_pow_mul_digit_cyclic

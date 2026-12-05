@@ -24,6 +24,3 @@ theorem independentPairs : independentPairsStatement :=
     null_compressed_set_of_prefix_bound hb C y K M h
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.oracleDoesNotHelp
-#print axioms Agafonov.Becher.independentPairs

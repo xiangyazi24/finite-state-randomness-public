@@ -787,14 +787,3 @@ theorem twelveMotion_phase_exists {α : Type} {h q : ℕ}
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_compare_exists
-#print axioms Agafonov.MultiheadLanguage.TwelveMotionGraph.det
-#print axioms Agafonov.MultiheadLanguage.TwelveMotionGraph.trace_nil
-#print axioms Agafonov.MultiheadLanguage.TwelveMotionGraph.trace_append
-#print axioms Agafonov.MultiheadLanguage.TwelveMotionGraph.local_idle
-#print axioms Agafonov.MultiheadLanguage.TwelveMotionGraph.local_event
-#print axioms Agafonov.MultiheadLanguage.TwelveMotionGraph.dispatch_idle
-#print axioms Agafonov.MultiheadLanguage.TwelveMotionGraph.terminal
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_constant_terminal
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_phase_exists

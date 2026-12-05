@@ -269,6 +269,3 @@ theorem twelveMotion_guard_exists {α : Type} {h q : ℕ}
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveGuardMotion_correct
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_guard_exists

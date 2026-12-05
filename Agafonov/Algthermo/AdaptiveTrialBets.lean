@@ -161,13 +161,3 @@ theorem trialFactor_mass {b M : ℕ} (hb : 2 ≤ b) (hM : 0 < M)
           field_simp [hden]
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trialGoodMass_pos
-#print axioms Agafonov.Algthermo.trialNodeMass_pos
-#print axioms Agafonov.Algthermo.trialNodeMass_children
-#print axioms Agafonov.Algthermo.trialLetterBet_pos
-#print axioms Agafonov.Algthermo.trialLetterBet_fair
-#print axioms Agafonov.Algthermo.trialNodeMass_root
-#print axioms Agafonov.Algthermo.trialNodeMass_leaf_match
-#print axioms Agafonov.Algthermo.trialNodeMass_leaf_mismatch
-#print axioms Agafonov.Algthermo.trialFactor_mass

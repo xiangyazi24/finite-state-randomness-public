@@ -97,5 +97,3 @@ theorem spectrum_row_window_sum (a i k : ℕ) (hi : i + k ≤ a) (u : Fin k → 
         mul_inv_cancel₀ (by positivity), mul_one]
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.spectrum_row_window_sum

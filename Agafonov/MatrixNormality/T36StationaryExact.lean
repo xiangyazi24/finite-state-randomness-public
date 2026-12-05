@@ -133,8 +133,3 @@ theorem t36ExactFlags_correct {q m : ℕ} (I : T36InputCode q m) :
       rfl
 
 end Agafonov
-
-#print axioms Agafonov.t36StationaryExactWith_correct
-#print axioms Agafonov.t36StationaryExact_correct
-#print axioms Agafonov.t36StationaryExact_iff_ETR
-#print axioms Agafonov.t36ExactFlags_correct

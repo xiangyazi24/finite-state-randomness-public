@@ -121,5 +121,3 @@ def EquilibriumDimensionStatement : Prop :=
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.empiricalDimension

@@ -107,7 +107,5 @@ theorem mainLoop_entry_rep {n B W M e : ℕ} {s : RMState (Rn n) n}
   obtain ⟨he, -, hcut, hM, rfl⟩ := hentry
   exact startRM_rep hB he hq hcut hM
 
-#print axioms startRM_rep
-#print axioms mainLoop_entry_rep
 
 end Agafonov.Holzer.Alg

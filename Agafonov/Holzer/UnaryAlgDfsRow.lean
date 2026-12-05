@@ -518,16 +518,5 @@ theorem dfsRow_exec (n B : ℕ) : ∃ cmd : RMCmd (Rn n) n,
     RowCalc.compile_exec hlookup dfsRow ρ sl hi hc hs⟩
 
 
-#print axioms Agafonov.Holzer.Alg.sourceLookup_uniform
-#print axioms Agafonov.Holzer.Alg.sourceLookup_row
-#print axioms Agafonov.Holzer.Alg.lookup_preserves
-#print axioms Agafonov.Holzer.Alg.RowCalc.eval_preserves
-#print axioms Agafonov.Holzer.Alg.RowCalc.eval_clean
-#print axioms Agafonov.Holzer.Alg.RowCalc.compile_exec
-#print axioms Agafonov.Holzer.Alg.RowCalc.Within.writes
-#print axioms Agafonov.Holzer.Alg.RowCalc.within_forRange
-#print axioms Agafonov.Holzer.Alg.dfsRow_within
-#print axioms Agafonov.Holzer.Alg.dfsRow_preserves
-#print axioms Agafonov.Holzer.Alg.dfsRow_exec
 
 end Agafonov.Holzer.Alg

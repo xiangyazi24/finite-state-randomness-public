@@ -794,7 +794,5 @@ theorem laplaceSuperblock : laplaceSuperblockStatement := by
   obtain ⟨μ, hμ, _, h⟩ := laplaceSuperblock_factors k M hk hM
   exact ⟨μ, hμ, h⟩
 
-#print axioms laplaceSuperblock_factors
-#print axioms laplaceSuperblock
 end
 end Agafonov.Algthermo.Storage

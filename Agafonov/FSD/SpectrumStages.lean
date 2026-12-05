@@ -74,11 +74,3 @@ theorem spectrumWidth_large (b m : ℕ) (hm : 2 ^ (2 * b) ≤ m + 1) :
   exact Nat.pow_le_pow_right (by decide) (by omega)
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.spectrumStageStart_succ
-#print axioms Agafonov.FSD.spectrum_log_stage
-#print axioms Agafonov.FSD.rationalSpectrumSequence_stage
-#print axioms Agafonov.FSD.spectrumWidth_pos
-#print axioms Agafonov.FSD.spectrumWidth_sq_le
-#print axioms Agafonov.FSD.spectrumWidth_le
-#print axioms Agafonov.FSD.spectrumWidth_large

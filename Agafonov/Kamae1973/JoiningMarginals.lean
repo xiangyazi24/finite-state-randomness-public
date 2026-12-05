@@ -397,16 +397,6 @@ theorem secondMarginal_law
     (secondMarginal ν).law n v = ν.snd n v := by
   rfl
 
-#print axioms Agafonov.Kamae1973.firstMarginal_nonneg
-#print axioms Agafonov.Kamae1973.firstMarginal_normalized
-#print axioms Agafonov.Kamae1973.firstMarginal_prefix_consistent
-#print axioms Agafonov.Kamae1973.firstMarginal_shift_invariant
-#print axioms Agafonov.Kamae1973.secondMarginal_nonneg
-#print axioms Agafonov.Kamae1973.secondMarginal_normalized
-#print axioms Agafonov.Kamae1973.secondMarginal_prefix_consistent
-#print axioms Agafonov.Kamae1973.secondMarginal_shift_invariant
-#print axioms Agafonov.Kamae1973.firstMarginal_law
-#print axioms Agafonov.Kamae1973.secondMarginal_law
 
 end Kamae1973
 end Agafonov

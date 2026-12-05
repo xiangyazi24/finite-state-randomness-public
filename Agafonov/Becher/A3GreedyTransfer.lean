@@ -180,5 +180,3 @@ theorem GreedyCylinderTransferStatement_holds : GreedyCylinderTransferStatement 
     htest
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.GreedyCylinderTransferStatement_holds

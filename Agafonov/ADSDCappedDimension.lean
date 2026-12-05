@@ -97,9 +97,5 @@ theorem finiteStateCappedStrongDimension_eq_of_exists_le_one {b : ℕ}
   rw [csInf_insert ⟨0, fun _ ht => ht.1⟩ ⟨s, hs⟩]
   exact inf_eq_right.mpr ((csInf_le ⟨0, fun _ ht => ht.1⟩ hs).trans hs1)
 
-#print axioms Agafonov.finiteStateStrongSuccessExponents_subset
-#print axioms Agafonov.finiteStateCappedDimension_chain
-#print axioms Agafonov.finiteStateCappedDimension_eq_of_exists_le_one
-#print axioms Agafonov.finiteStateCappedStrongDimension_eq_of_exists_le_one
 
 end Agafonov

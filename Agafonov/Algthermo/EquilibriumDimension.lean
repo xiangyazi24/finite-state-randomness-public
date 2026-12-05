@@ -786,12 +786,3 @@ theorem equilibriumDimension : EquilibriumDimensionStatement := by
   exact equilibriumDimension_core b hb A hA β x hx
 end
 end Agafonov.Algthermo
-#print axioms Agafonov.Algthermo.stationaryWordEnergy_add_le
-#print axioms Agafonov.Algthermo.stationaryWordEnergy_tendsto
-#print axioms Agafonov.Algthermo.finiteGibbsEntropy_bound
-#print axioms Agafonov.Algthermo.stationaryFiniteGibbs_bound
-#print axioms Agafonov.Algthermo.stationaryVariational_bound
-#print axioms Agafonov.Algthermo.stationaryEquilibrium_subgradient
-#print axioms Agafonov.Algthermo.stationaryEquilibrium_entropySpectrum
-#print axioms Agafonov.Algthermo.equilibriumProfile_entropySpectrum
-#print axioms Agafonov.Algthermo.equilibriumDimension

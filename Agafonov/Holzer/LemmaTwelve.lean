@@ -791,5 +791,3 @@ theorem holzerNu_subset_bp (k : ℕ) (det : Bool) :
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerNu_subset_bp

@@ -425,13 +425,3 @@ theorem roundedUpdate_budget (r : ℕ) (hr : 2 ≤ r) :
 
 end MultiheadGambler
 end Agafonov
-
-#print axioms Agafonov.MultiheadGambler.union_normalizedCapital_step
-#print axioms Agafonov.MultiheadGambler.union_finiteNormalizedCapital_snoc
-#print axioms Agafonov.MultiheadGambler.unionFiniteWeightIndex_prefix
-#print axioms Agafonov.MultiheadGambler.union_capital_prefix
-#print axioms Agafonov.MultiheadGambler.union_finiteBudget_ge
-#print axioms Agafonov.MultiheadGambler.union_finiteNormalizedCapital_ge
-#print axioms Agafonov.MultiheadGambler.union_normalizedCapital_ge
-#print axioms Agafonov.MultiheadGambler.roundedStart_half
-#print axioms Agafonov.MultiheadGambler.roundedUpdate_budget

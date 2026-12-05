@@ -306,10 +306,3 @@ theorem counterDimension : counterDimensionStatement := by
 
 end
 end Agafonov.Algthermo.Storage
-
-#check (Agafonov.Algthermo.Storage.counterDimension :
-  Agafonov.Algthermo.Storage.counterDimensionStatement)
-#print axioms Agafonov.Algthermo.Storage.counterSuccess_fsDim_le
-#print axioms Agafonov.Algthermo.Storage.counterClass_dimension
-#print axioms Agafonov.Algthermo.Storage.counterBestConstant_eq_one
-#print axioms Agafonov.Algthermo.Storage.counterDimension

@@ -112,6 +112,3 @@ theorem t36MassPoly_eval {q m : ℕ}
     T36Poly.eval_sumFin, hx, RowMass]
 
 end Agafonov
-
-#print axioms Agafonov.t36EigenrowResidualPoly_eval
-#print axioms Agafonov.t36MassPoly_eval

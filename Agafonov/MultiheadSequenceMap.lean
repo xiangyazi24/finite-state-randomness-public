@@ -353,7 +353,7 @@ private theorem expansionSum_words {h : ℕ} (A : Schedule h)
         intro w _
         rw [choiceProduct_cons]
         congr 1
-        ring
+        ring_nf
       simp_rw [hrec]
       symm
       rw [← (Fin.consEquiv (fun _ : Fin (e + 1) => J)).sum_comp]
@@ -656,39 +656,3 @@ example :
     ¬ (5 : ℕ) ∣ 2 ∧ ¬ (5 : ℕ) ∣ 1 := by
   decide
 end Agafonov.MultiheadSequenceMap
-
-#print axioms Agafonov.MultiheadSequenceMap.bitDecode_encode
-#print axioms Agafonov.MultiheadSequenceMap.bitEncode_decode
-#print axioms Agafonov.MultiheadSequenceMap.bitDecode_add
-#print axioms Agafonov.MultiheadSequenceMap.bitEncode_xorOver
-#print axioms Agafonov.MultiheadSequenceMap.freeIndex_block
-#print axioms Agafonov.MultiheadSequenceMap.freePosition_block
-#print axioms Agafonov.MultiheadSequenceMap.freeIndex_freePosition
-#print axioms Agafonov.MultiheadSequenceMap.freePosition_freeIndex
-#print axioms Agafonov.MultiheadSequenceMap.freePosition_eq
-#print axioms Agafonov.MultiheadSequenceMap.freePosition_strictMono
-#print axioms Agafonov.MultiheadSequenceMap.transformSubset_zero
-#print axioms Agafonov.MultiheadSequenceMap.transformSubset_copy
-#print axioms Agafonov.MultiheadSequenceMap.transformSubset_free
-#print axioms Agafonov.MultiheadSequenceMap.F_zero
-#print axioms Agafonov.MultiheadSequenceMap.F_free
-#print axioms Agafonov.MultiheadSequenceMap.F_copy
-#print axioms Agafonov.MultiheadSequenceMap.choiceProduct_pos
-#print axioms Agafonov.MultiheadSequenceMap.choiceProduct_not_dvd
-#print axioms Agafonov.MultiheadSequenceMap.expansion_coordinate_free
-#print axioms Agafonov.MultiheadSequenceMap.transformSubset_expansionSum
-#print axioms Agafonov.MultiheadSequenceMap.transformSubset_expansion
-#print axioms Agafonov.MultiheadSequenceMap.F_expansion
-#print axioms Agafonov.MultiheadSequenceMap.F_expansion_zero
-#print axioms Agafonov.MultiheadSequenceMap.rate_valuation
-#print axioms Agafonov.MultiheadSequenceMap.choiceProduct_valuation
-#print axioms Agafonov.MultiheadSequenceMap.word_valuation
-#print axioms Agafonov.MultiheadSequenceMap.pivot_valuation
-#print axioms Agafonov.MultiheadSequenceMap.choiceCount_lt
-#print axioms Agafonov.MultiheadSequenceMap.offDiagonal_valuation
-#print axioms Agafonov.MultiheadSequenceMap.allChoice_product
-#print axioms Agafonov.MultiheadSequenceMap.otherWord_valuation
-#print axioms Agafonov.MultiheadSequenceMap.pivot_word_unique
-#print axioms Agafonov.MultiheadSequenceMap.pivot_pair_injective
-#print axioms Agafonov.MultiheadSequenceMap.mem_pivots_iff
-#print axioms Agafonov.MultiheadSequenceMap.pivot_injOn

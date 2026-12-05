@@ -212,14 +212,3 @@ theorem finiteEventMass_iUnion_le {I Ω : Type*}
       rw [Finset.sum_comm]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.finiteLOne_nonneg
-#print axioms Agafonov.Kamae1973.finiteLOne_self
-#print axioms Agafonov.Kamae1973.finiteLOne_symm
-#print axioms Agafonov.Kamae1973.finiteLOne_triangle
-#print axioms Agafonov.Kamae1973.abs_sub_le_finiteLOne
-#print axioms Agafonov.Kamae1973.finiteLOne_le_two_of_probability
-#print axioms Agafonov.Kamae1973.finiteLOne_reindex
-#print axioms Agafonov.Kamae1973.tendsto_finiteLOne_zero
-#print axioms Agafonov.Kamae1973.finite_chebyshev
-#print axioms Agafonov.Kamae1973.finiteEventMass_iUnion_le

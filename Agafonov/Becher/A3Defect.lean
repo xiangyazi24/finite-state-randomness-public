@@ -681,12 +681,3 @@ theorem SelectionTransportStatement_holds : SelectionTransportStatement := by
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.ProductiveSelectionDefectStatement_holds
-#print axioms Agafonov.Becher.A3.EmissionBalanceStatement_holds
-#print axioms Agafonov.Becher.A3.SelectionTransportStatement_holds
-
-#print axioms Agafonov.Becher.A3.rank_balance
-#print axioms Agafonov.Becher.A3.primary_state_balance
-#print axioms Agafonov.Becher.A3.primary_state_selection
-#print axioms Agafonov.Becher.A3.exchange_productive

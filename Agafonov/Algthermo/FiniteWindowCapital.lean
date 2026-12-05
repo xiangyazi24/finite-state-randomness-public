@@ -220,10 +220,3 @@ theorem finiteWindowBank_normalizedCapital
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteWindowPotential_pos
-#print axioms Agafonov.Algthermo.finiteWindowPotential_step
-#print axioms Agafonov.Algthermo.finiteWindowBank_positionState
-#print axioms Agafonov.Algthermo.finiteWindowBank_position
-#print axioms Agafonov.Algthermo.finiteWindowBank_factor_step
-#print axioms Agafonov.Algthermo.finiteWindowBank_normalizedCapital

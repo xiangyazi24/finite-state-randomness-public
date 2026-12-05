@@ -720,12 +720,3 @@ theorem record_output_bound {a b d q : ℕ}
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.record_path_length
-#print axioms Agafonov.Becher.A3.record_class_word
-#print axioms Agafonov.Becher.A3.record_collision
-#print axioms Agafonov.Becher.A3.record_path_scores
-#print axioms Agafonov.Becher.A3.record_output_bound
-
-#print axioms Agafonov.Becher.A3.record_target_allowed
-#print axioms Agafonov.Becher.A3.record_target_partial

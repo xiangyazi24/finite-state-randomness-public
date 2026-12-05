@@ -212,10 +212,3 @@ theorem t36EntryEncodingList_eval {q m : ℕ}
       (hall t.1 t.2.1 t.2.2)
 
 end Agafonov
-
-#print axioms Agafonov.t36ConstTrue_eval
-#print axioms Agafonov.t36ConstFalse_eval
-#print axioms Agafonov.t36AndList_eval
-#print axioms Agafonov.t36OrList_eval
-#print axioms Agafonov.t36EntryIndices_spec
-#print axioms Agafonov.t36EntryEncodingList_eval

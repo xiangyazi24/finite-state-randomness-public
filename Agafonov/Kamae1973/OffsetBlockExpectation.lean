@@ -546,6 +546,3 @@ theorem macroCoreLaw_lOne_le_interval {B : Type*}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.offsetAverage_selectedSecondLaw
-#print axioms Agafonov.Kamae1973.macroCoreLaw_lOne_le_interval

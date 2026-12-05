@@ -188,7 +188,6 @@ theorem prefixInvariance_holds : prefixInvarianceStatement := by
   exact ⟨(prepend_dims u S).1.trans (prepend_dims v S).1.symm,
     (prepend_dims u S).2.trans (prepend_dims v S).2.symm⟩
 
-#print axioms prefixInvariance_holds
 
 end
 end Agafonov.FSD.BHV

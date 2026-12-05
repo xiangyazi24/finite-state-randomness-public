@@ -62,7 +62,3 @@ theorem expectedPairWordCount_average_tendsto
   simpa only [mul_comm] using h
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.sum_window_function_eq
-#print axioms Agafonov.Kamae1973.window_function_average_tendsto
-#print axioms Agafonov.Kamae1973.expectedPairWordCount_average_tendsto

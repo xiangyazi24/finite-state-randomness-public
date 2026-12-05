@@ -259,7 +259,6 @@ theorem exists_common_continuity_refinement
     exact hval
   exact hε x y (congrArg Prod.fst hpair)
 
-#print axioms Agafonov.Kamae1973.exists_common_continuity_refinement
 
 end
 

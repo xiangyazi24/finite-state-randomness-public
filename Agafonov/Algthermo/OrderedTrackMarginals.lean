@@ -120,7 +120,3 @@ theorem orderedTrack_conditional_defect {k : ℕ} (hk : 0 < k) :
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.dropLastTrack_sum
-#print axioms Agafonov.Algthermo.track_uniform_of_marginal_and_rows
-#print axioms Agafonov.Algthermo.orderedTrack_conditional_defect

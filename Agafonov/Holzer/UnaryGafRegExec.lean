@@ -8,8 +8,6 @@ import Agafonov.Holzer.UnaryGafExec
 `gCoreR`; the coefficients and the offset sit in registers `L 7 .. L 11` and are unchanged.
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer
 
@@ -27,23 +25,23 @@ theorem gCoreR2 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) 
   intro ρ a b hI ha hb
   obtain ⟨hcl, hc, hW, i7, i8, i9, i10, i11⟩ := hI
   set ρ' := upd (upd (upd ρ (L 0) (ρ (L 0) - 1)) (L 1) a) (L 2) b with hρ'
-  have h1 : ρ' (L 1) = a := by simp [hρ', Function.update_apply, L.injective.eq_iff]
+  have h1 : ρ' (L 1) = a := by simp [hρ', L.injective.eq_iff]
   have h2 : ρ' (L 2) = b := by simp [hρ']
-  have h5 : ρ' (L 5) = ρ (L 5) := by simp [hρ', Function.update_apply, L.injective.eq_iff]
+  have h5 : ρ' (L 5) = ρ (L 5) := by simp [hρ', L.injective.eq_iff]
   have h7 : ρ' (L 7) = p1 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i7]
+    simp [hρ', L.injective.eq_iff, i7]
   have h8 : ρ' (L 8) = m1 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i8]
+    simp [hρ', L.injective.eq_iff, i8]
   have h9 : ρ' (L 9) = p2 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i9]
+    simp [hρ', L.injective.eq_iff, i9]
   have h10 : ρ' (L 10) = m2 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i10]
+    simp [hρ', L.injective.eq_iff, i10]
   have h11 : ρ' (L 11) = K := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i11]
+    simp [hρ', L.injective.eq_iff, i11]
   have hcl' : Ex.Clean E 0 ρ' := by
     refine clean_of_frameR hpl hcl ?_
     intro r hr
-    simp [hρ', Function.update_apply, hr 0, hr 1, hr 2]
+    simp [hρ', hr 0, hr 1, hr 2]
   obtain ⟨hrun, e5, e3, e4, ef, hinv⟩ := gStepR (M := M) (S := S) E L hpl hD B K p1 m1 p2 m2 wr
     hB hp hm hcap ρ' hcl' (by rw [h1]; exact ha) (by rw [h2]; exact hb) (by rw [h5]; exact hc)
     h7 h8 h9 h10 h11
@@ -67,22 +65,22 @@ theorem gCoreR1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) 
   set ρ' := upd (upd ρ (L 0) (ρ (L 0) - 1)) (L 1) a with hρ'
   have h1 : ρ' (L 1) = a := by simp [hρ']
   have h2 : ρ' (L 2) = 0 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, h20]
-  have h5 : ρ' (L 5) = ρ (L 5) := by simp [hρ', Function.update_apply, L.injective.eq_iff]
+    simp [hρ', L.injective.eq_iff, h20]
+  have h5 : ρ' (L 5) = ρ (L 5) := by simp [hρ', L.injective.eq_iff]
   have h7 : ρ' (L 7) = p1 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i7]
+    simp [hρ', L.injective.eq_iff, i7]
   have h8 : ρ' (L 8) = m1 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i8]
+    simp [hρ', L.injective.eq_iff, i8]
   have h9 : ρ' (L 9) = 0 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i9]
+    simp [hρ', L.injective.eq_iff, i9]
   have h10 : ρ' (L 10) = 0 := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i10]
+    simp [hρ', L.injective.eq_iff, i10]
   have h11 : ρ' (L 11) = K := by
-    simp [hρ', Function.update_apply, L.injective.eq_iff, i11]
+    simp [hρ', L.injective.eq_iff, i11]
   have hcl' : Ex.Clean E 0 ρ' := by
     refine clean_of_frameR hpl hcl ?_
     intro r hr
-    simp [hρ', Function.update_apply, hr 0, hr 1]
+    simp [hρ', hr 0, hr 1]
   obtain ⟨hrun, e5, e3, e4, ef, hinv⟩ := gStepR (M := M) (S := S) E L hpl hD B K p1 m1 0 0 wr hB
     (by omega) (by omega) hcap ρ' hcl' (by rw [h1]; exact ha) (by rw [h2]; exact hB)
     (by rw [h5]; exact hc) h7 h8 h9 h10 h11
@@ -104,7 +102,7 @@ theorem gCoreR1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) 
   · intro r hr
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hr
     exact ef r hr.1 hr.2.1 hr.2.2.1 hr.2.2.2
-  · simp [Function.update_apply, L.injective.eq_iff, hy2]
+  · simp [L.injective.eq_iff, hy2]
 
 /-- Two-slot general affine pass, coefficients in registers. -/
 theorem gPass2R_exec (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i))

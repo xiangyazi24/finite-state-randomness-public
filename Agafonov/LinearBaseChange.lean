@@ -155,7 +155,3 @@ theorem linear_consistent_tower_iff
   exact linear_consistent_map_iff (ψ.comp φ) (hψ.comp hφ) A b
 
 end Agafonov
-
-#print axioms Agafonov.linear_consistent_map_iff
-#print axioms Agafonov.linear_homogeneous_normalized_map_iff
-#print axioms Agafonov.linear_consistent_tower_iff

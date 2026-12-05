@@ -346,12 +346,3 @@ theorem finiteTurns_topControlRead
 end
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.Control.trace_adjacent_cases
-#print axioms Agafonov.Algthermo.Storage.Control.trace_rank_order
-#print axioms Agafonov.Algthermo.Storage.Control.time_eq_first_candidate
-#print axioms Agafonov.Algthermo.Storage.Control.snapshot_eq_first_candidate
-#print axioms Agafonov.Algthermo.Storage.snapshotClock_first
-#print axioms Agafonov.Algthermo.Storage.topControl_silent
-#print axioms Agafonov.Algthermo.Storage.topControl_advance
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_topControlRead

@@ -145,6 +145,3 @@ theorem ADSDSourceGamma_lowerWinner {b : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.ADSDSourceGamma_upperWinner
-#print axioms Agafonov.ADSDSourceGamma_lowerWinner

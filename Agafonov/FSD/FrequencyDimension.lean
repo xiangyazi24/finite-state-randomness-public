@@ -109,6 +109,5 @@ theorem rationalSequencesDimension_holds : rationalSequencesDimensionStatement :
   obtain ⟨S, hS, hfail⟩ := failing_rational_stream G hone
   exact hfail (hG S hS)
 
-#print axioms rationalSequencesDimension_holds
 
 end Agafonov.FSD

@@ -103,9 +103,3 @@ theorem finiteStateDimensionJump_of_transitions
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.completeAutomaton_wordEnergy
-#print axioms Agafonov.Algthermo.completeAutomaton_equilibrium
-#print axioms Agafonov.Algthermo.completeAutomaton_equilibriumTape
-#print axioms Agafonov.Algthermo.finiteStateDimensionJump_of_corner
-#print axioms Agafonov.Algthermo.finiteStateDimensionJump_of_transitions

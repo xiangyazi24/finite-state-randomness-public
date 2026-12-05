@@ -84,6 +84,3 @@ theorem evaluation_unique {n : ℕ} (C : BooleanCircuit n) (x : Fin n → Bool)
 
 end BooleanCircuit
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.BooleanCircuit.eval_evaluation
-#print axioms Agafonov.FSD.BooleanCircuit.evaluation_unique

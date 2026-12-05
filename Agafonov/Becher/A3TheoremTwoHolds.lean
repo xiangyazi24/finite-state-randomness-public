@@ -24,5 +24,3 @@ theorem theoremTwoStatement_holds : theoremTwoStatement :=
     greedyConstructionStatement_holds
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.theoremTwoStatement_holds

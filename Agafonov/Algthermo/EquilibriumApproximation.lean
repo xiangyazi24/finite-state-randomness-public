@@ -176,11 +176,3 @@ theorem equilibriumLaw_realized {b : ℕ}
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.lawMeanEnergy_le_blockMean
-#print axioms Agafonov.Algthermo.lawFreeEnergy_le_blockFree
-#print axioms Agafonov.Algthermo.blockFreeEnergy_tendsto
-#print axioms Agafonov.Algthermo.blockMeanEnergy_lawLimit
-#print axioms Agafonov.Algthermo.blockFreeEnergy_lawLimit
-#print axioms Agafonov.Algthermo.equilibrium_of_blockApproximation
-#print axioms Agafonov.Algthermo.equilibriumLaw_realized

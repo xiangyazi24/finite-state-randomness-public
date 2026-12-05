@@ -121,7 +121,5 @@ theorem run_total_loop_of_round {n B : ℕ} (hRound : RoundBlockSpec n B) :
     h.1.1 h.1.2.1 h.2 (initSt_reach (B * M) (codeTab (n + 1) a.1)) h.1.2.2
   exact ⟨s', hExit, he⟩
 
-#print axioms whileNZ_of_round
-#print axioms run_total_loop_of_round
 
 end Agafonov.Holzer.Alg

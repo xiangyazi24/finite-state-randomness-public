@@ -448,17 +448,3 @@ theorem alphabetPower_of_compilers (hc : alphabetPowerCompilersStatement) :
 
 end
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.a2_reachable_run_injective
-#print axioms Agafonov.Becher.A2.a2_shortWords_card_lt
-#print axioms Agafonov.Becher.A2.cheapBlockCountingStatement_holds
-#print axioms Agafonov.Becher.A2.a2_groupedCard_pow
-#print axioms Agafonov.Becher.A2.a2_flatBlock_injective
-#print axioms Agafonov.Becher.A2.a2_flatBlock_surjective
-#print axioms Agafonov.Becher.A2.a2_flatBlock_window
-#print axioms Agafonov.Becher.A2.a2_grouped_stepCount
-#print axioms Agafonov.Becher.A2.a2_normal_iff_aligned
-#print axioms Agafonov.Becher.A2.a2_weightedNormal_of_multiples
-#print axioms Agafonov.Becher.A2.groupedNormalityStatement_holds
-#print axioms Agafonov.Becher.A2.a2_grouped_informationUnit
-#print axioms Agafonov.Becher.A2.alphabetPower_of_compilers

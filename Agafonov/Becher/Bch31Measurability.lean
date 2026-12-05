@@ -321,7 +321,5 @@ theorem measurableSet_rhoCond_lt_one {b : ℕ} :
   exact MeasurableSet.iUnion fun M =>
     (measurableSet_accepts M.1).inter (measurableSet_ratio_lt_one M.1)
 
-#print axioms countable_transducer
-#print axioms measurableSet_rhoCond_lt_one
 
 end Agafonov.Becher

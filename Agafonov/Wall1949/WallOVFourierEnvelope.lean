@@ -167,8 +167,3 @@ theorem resonance_envelope {β : ℝ} {W : FourierWitness β} {J0 : ℕ}
       linarith [hepos (n-m)]
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.higher_envelope
-#print axioms Agafonov.Wall1949.integer_envelope
-#print axioms Agafonov.Wall1949.fourierWitness_neg
-#print axioms Agafonov.Wall1949.resonance_envelope

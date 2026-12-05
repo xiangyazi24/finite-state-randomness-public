@@ -249,14 +249,3 @@ theorem quotaRetainedUnbounded (P : ℕ → Prop) (h : HasQuota P) :
   omega
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.quotaDecisionFeasible
-#print axioms Agafonov.Algthermo.quotaDecisionAgrees
-#print axioms Agafonov.Algthermo.quotaRunFeasible
-#print axioms Agafonov.Algthermo.quotaRunExact
-#print axioms Agafonov.Algthermo.quotaProposalCountInterval
-#print axioms Agafonov.Algthermo.quotaRunAgreement
-#print axioms Agafonov.Algthermo.retainedMonotone
-#print axioms Agafonov.Algthermo.quotaRetainedAtBoundaries
-#print axioms Agafonov.Algthermo.quotaRetainedWindow
-#print axioms Agafonov.Algthermo.quotaRetainedUnbounded

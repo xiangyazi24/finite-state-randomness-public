@@ -104,9 +104,3 @@ theorem mirrorDyadicRate_pow_tendsto :
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_dyadic_difference
-#print axioms Agafonov.Algthermo.Storage.cutHorizon_dyadic_residue
-#print axioms Agafonov.Algthermo.Storage.mirrorDyadicRate_nonneg
-#print axioms Agafonov.Algthermo.Storage.mirrorDyadicRate_tendsto
-#print axioms Agafonov.Algthermo.Storage.mirrorDyadicRate_pow_tendsto

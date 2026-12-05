@@ -269,7 +269,3 @@ theorem splice_accepts (sense : Bool) (A : Machine α k q) (ty : ℕ → ℕ)
         (patternAux ty (initial A) l1) hc1 hc2 hsplit
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.step_congr
-#print axioms Agafonov.MultiheadLanguage.accepts_iff_exists_run
-#print axioms Agafonov.MultiheadLanguage.splice_accepts

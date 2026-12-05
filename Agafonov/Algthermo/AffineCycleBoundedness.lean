@@ -162,6 +162,3 @@ theorem jointNormal_dimH_eq_one {b h : ℕ} (hb : 2 ≤ b) (hh : 0 < h)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.jointNormal_bddAbove_capital
-#print axioms Agafonov.Algthermo.jointNormal_dimH_eq_one

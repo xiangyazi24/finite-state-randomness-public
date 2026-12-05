@@ -145,9 +145,3 @@ theorem phaseCodeCost_div_horizon_tendsto {b m : ℕ} (hb : 0<b) (hm : 0<m) :
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.phase_chunk_average
-#print axioms Agafonov.Algthermo.phase_chunk_average_sum
-#print axioms Agafonov.Algthermo.phaseCodeCost_nonneg
-#print axioms Agafonov.Algthermo.phaseGaleLog_lower_pooled
-#print axioms Agafonov.Algthermo.phaseCodeCost_div_horizon_tendsto

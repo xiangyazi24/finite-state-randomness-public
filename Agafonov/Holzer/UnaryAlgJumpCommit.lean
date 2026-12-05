@@ -170,6 +170,5 @@ theorem jumpCommit (B : ℕ) (right : Bool) (winner : Option (Fin n)) :
             exact frame.reg (80 + 8 * j.val + 1) (by omega)
               (by simp [JumpCommitWrites]; omega)
 
-#print axioms jumpCommit
 
 end Agafonov.Holzer.Alg

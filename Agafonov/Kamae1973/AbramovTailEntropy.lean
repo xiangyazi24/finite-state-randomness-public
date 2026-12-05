@@ -140,7 +140,3 @@ theorem returnTailEntropy_tendsto_zero
     exact hprod.congr' heq.symm
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnTailEntropy_nonneg
-#print axioms Agafonov.Kamae1973.returnTailEntropy_le_star
-#print axioms Agafonov.Kamae1973.returnTailEntropy_tendsto_zero

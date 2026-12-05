@@ -33,5 +33,3 @@ theorem multihead_hierarchy_theorem (h : ℕ) (hh : 1 ≤ h) :
   exact ⟨hierarchyStream h R, (lt_of_le_of_lt hle hup).trans_le hd, hup.trans_le hD⟩
 
 end Agafonov
-
-#print axioms Agafonov.multihead_hierarchy_theorem

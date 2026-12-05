@@ -85,7 +85,3 @@ theorem theorem4Compact
     ⟨fun h => h41 (h21 (h32 h)), h43⟩⟩
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.compactConditionThree_implies_conditionTwo
-#print axioms Agafonov.Kamae1973.compactConditionTwo_implies_conditionOne
-#print axioms Agafonov.Kamae1973.theorem4Compact

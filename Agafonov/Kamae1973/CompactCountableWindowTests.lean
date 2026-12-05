@@ -63,5 +63,3 @@ theorem exists_countable_window_test_family
       simpa [f, toFunction, Real.dist_eq] using hpoint
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_countable_window_test_family

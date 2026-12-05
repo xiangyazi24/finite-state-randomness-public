@@ -106,10 +106,3 @@ theorem finiteSelectionDriver_flag {q : ℕ}
   rw [finiteSelectionDriver_history_state]
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteSelectionDriver_run
-#print axioms Agafonov.Algthermo.finiteSelectionLanguage_rightQuotient
-#print axioms Agafonov.Algthermo.finiteSelectionLanguage_finiteAccepting
-#print axioms Agafonov.Algthermo.finiteSelectionDriver_history
-#print axioms Agafonov.Algthermo.finiteSelectionDriver_history_state
-#print axioms Agafonov.Algthermo.finiteSelectionDriver_flag

@@ -88,5 +88,3 @@ theorem normalCapitalDichotomy_holds : normalCapitalDichotomyStatement := by
       (hM n ((le_max_right _ _).trans hn))
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.normalCapitalDichotomy_holds

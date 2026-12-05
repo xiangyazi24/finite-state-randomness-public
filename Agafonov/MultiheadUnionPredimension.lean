@@ -159,9 +159,3 @@ theorem DimMH_union {b : ℕ} (hb : 2 ≤ b) (X Y : Set (ℕ → Fin b)) :
 
 end Multihead
 end Agafonov
-
-#print axioms Agafonov.Multihead.exists_unionGambler
-#print axioms Agafonov.Multihead.dimH_union_le
-#print axioms Agafonov.Multihead.DimH_union_le
-#print axioms Agafonov.Multihead.dimMH_union
-#print axioms Agafonov.Multihead.DimMH_union

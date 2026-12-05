@@ -222,6 +222,5 @@ theorem wallConcat_local_discrepancy
             (k * (i + 1) : ℝ)) := by
       ring
 
-#print axioms Agafonov.Wall1949.wallConcat_local_discrepancy
 
 end Agafonov.Wall1949

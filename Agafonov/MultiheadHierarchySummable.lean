@@ -289,10 +289,3 @@ theorem lower_dimensions_of_recurrences
       1 ≤ Multihead.DimH h ({Y} : Set (ℕ → Fin 2)) :=
   lower_dimensions_of_set_recurrences h hh {Y}
     (fun t q G eta heta => ⟨Y, Set.mem_singleton Y, H t q G eta heta⟩)
-
-#print axioms Agafonov.choose_depth
-#print axioms Agafonov.summable_of_geometric_bound
-#print axioms Agafonov.summable_bad_of_geometric
-#print axioms Agafonov.noSuccess_of_capitalRec
-#print axioms Agafonov.lower_dimensions_of_set_recurrences
-#print axioms Agafonov.lower_dimensions_of_recurrences

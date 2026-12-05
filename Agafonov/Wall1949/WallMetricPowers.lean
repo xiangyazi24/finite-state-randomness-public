@@ -467,7 +467,3 @@ theorem wallMetric_countable_ae_UD
   exact hx ⟨ρ, hmem⟩
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallMetric_weyl_ae
-#print axioms Agafonov.Wall1949.wallMetric_ae_UD
-#print axioms Agafonov.Wall1949.wallMetric_countable_ae_UD

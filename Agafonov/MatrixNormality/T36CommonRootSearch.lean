@@ -466,12 +466,3 @@ theorem produceCommonRootOfExists_check {q m : ℕ}
   (produceCommonRootOfExists I hex).property
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.rationalsAtHeight_covers
-#print axioms Agafonov.T36Exact.polynomialsAtHeight_covers
-#print axioms Agafonov.T36Exact.packetsAtHeight_covers
-#print axioms Agafonov.T36Exact.checkedAtHeight_complete
-#print axioms Agafonov.T36Exact.checkedAtHeight_eventually_of_exists
-#print axioms Agafonov.T36Exact.nextHeight_wf_of_exists
-#print axioms Agafonov.T36Exact.searchFromOfExists_check
-#print axioms Agafonov.T36Exact.produceCommonRootOfExists_check

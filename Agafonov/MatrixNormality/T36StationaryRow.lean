@@ -353,7 +353,3 @@ theorem t36_stationary_mass_stable_positive {q m : ℕ}
     ⟨fun i => le_of_lt (hpiPos i), hstab⟩, hpiPos⟩
 
 end Agafonov
-
-#print axioms Agafonov.stableRow_iff_massStable
-#print axioms Agafonov.t36_nonneg_stationary_positive
-#print axioms Agafonov.t36_stationary_mass_stable_positive

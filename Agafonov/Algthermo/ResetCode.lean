@@ -105,7 +105,3 @@ theorem resetWagerProduct_eq_div (mass : List A → ℝ) (hp : ∀ w, 0 < mass w
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.codeWager_pos
-#print axioms Agafonov.Algthermo.sum_codeWager
-#print axioms Agafonov.Algthermo.resetWagerProduct_eq_div

@@ -496,25 +496,3 @@ theorem union_finiteBetState_weight
 
 end MultiheadGambler
 end Agafonov
-
-#print axioms Agafonov.MultiheadGambler.union_move_castAdd
-#print axioms Agafonov.MultiheadGambler.union_move_natAdd
-#print axioms Agafonov.MultiheadGambler.union_positionState
-#print axioms Agafonov.MultiheadGambler.union_position_left
-#print axioms Agafonov.MultiheadGambler.union_position_right
-#print axioms Agafonov.MultiheadGambler.unionWeightIndex_zero
-#print axioms Agafonov.MultiheadGambler.unionWeightIndex_succ
-#print axioms Agafonov.MultiheadGambler.union_betState
-#print axioms Agafonov.MultiheadGambler.union_betState_left
-#print axioms Agafonov.MultiheadGambler.union_betState_right
-#print axioms Agafonov.MultiheadGambler.union_betState_weight
-#print axioms Agafonov.MultiheadGambler.unionWordWeightTrace_snoc
-#print axioms Agafonov.MultiheadGambler.unionWordWeightTrace_letters
-#print axioms Agafonov.MultiheadGambler.unionFiniteWeightIndex_nil
-#print axioms Agafonov.MultiheadGambler.unionFiniteWeightIndex_snoc
-#print axioms Agafonov.MultiheadGambler.union_wordObservation_left
-#print axioms Agafonov.MultiheadGambler.union_wordObservation_right
-#print axioms Agafonov.MultiheadGambler.union_finiteBetState
-#print axioms Agafonov.MultiheadGambler.union_finiteBetState_left
-#print axioms Agafonov.MultiheadGambler.union_finiteBetState_right
-#print axioms Agafonov.MultiheadGambler.union_finiteBetState_weight

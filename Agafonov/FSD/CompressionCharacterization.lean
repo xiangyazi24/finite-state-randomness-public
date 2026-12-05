@@ -190,6 +190,5 @@ theorem compressionCharacterization_holds : compressionCharacterizationStatement
   intro S
   exact le_antisymm (dim_le_compression S) (compression_le_dim S)
 
-#print axioms compressionCharacterization_holds
 
 end Agafonov.FSD

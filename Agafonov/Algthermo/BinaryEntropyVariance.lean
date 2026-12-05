@@ -233,6 +233,3 @@ theorem bernoulliEntropyBits_sum_sq_le {ι : Type*} (S : Finset ι)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.bernoulliEntropyBits_le_sqrt
-#print axioms Agafonov.Algthermo.bernoulliEntropyBits_sum_sq_le

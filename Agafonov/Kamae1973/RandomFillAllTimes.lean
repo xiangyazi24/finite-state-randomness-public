@@ -300,5 +300,3 @@ theorem ae_centeredFillAverage_tendsto
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.ae_centeredFillAverage_tendsto

@@ -131,9 +131,3 @@ theorem phaseBucketEquiv_apply {C K k m N : ℕ} (hm : 0 < m)
       chunk.val*K + (j.val*m+phase.val) := rfl
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.coveredStart_div_mod
-#print axioms Agafonov.Algthermo.coveredStart_injective
-#print axioms Agafonov.Algthermo.phaseBucket_covered
-#print axioms Agafonov.Algthermo.covered_of_phaseBucket
-#print axioms Agafonov.Algthermo.phaseBucketEquiv_apply

@@ -254,6 +254,3 @@ theorem sum_law_mul_window {C : Type*} [Fintype C]
 
 end BlockFamily
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.BlockFamily.sum_law_mul_prefix
-#print axioms Agafonov.Kamae1973.BlockFamily.sum_law_mul_window

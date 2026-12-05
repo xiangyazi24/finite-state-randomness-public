@@ -294,14 +294,3 @@ theorem bpSource_active {k C b : ℕ} (w : List Bool) (head : Fin k)
     exact (bpSource_tail w head e u v side d).mpr hd
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.bpSelect_correct
-#print axioms Agafonov.Holzer.bpSides_unique
-#print axioms Agafonov.Holzer.bpSides_correct
-#print axioms Agafonov.Holzer.bpChoose_functional
-#print axioms Agafonov.Holzer.bpChoose_inactive
-#print axioms Agafonov.Holzer.bpChoose_active
-#print axioms Agafonov.Holzer.bpSource_length
-#print axioms Agafonov.Holzer.bpSource_functional
-#print axioms Agafonov.Holzer.bpSource_inactive
-#print axioms Agafonov.Holzer.bpSource_active

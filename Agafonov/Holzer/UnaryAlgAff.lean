@@ -10,7 +10,6 @@ of `F = (p1 - m1) x1 + (p2 - m2) x2 + (c0P - c0M)` in slot `j1` (write mode) and
 the scratch registers `Lr n 5`, `Lr n 11` with `X + (C - K) * B ^ w = F`.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

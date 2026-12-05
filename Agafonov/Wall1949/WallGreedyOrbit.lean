@@ -570,15 +570,3 @@ theorem wallCycle_deBruijn (n : ℕ) (hn : 1 ≤ n) :
   exact hinj (hk.trans hj.symm)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallOrbitState_periodic
-#print axioms Agafonov.Wall1949.wallOrbitState_step
-#print axioms Agafonov.Wall1949.wallCycleBit_periodic
-#print axioms Agafonov.Wall1949.wallCycle_window_index
-#print axioms Agafonov.Wall1949.wallCycle_wallDigit
-#print axioms Agafonov.Wall1949.wallCycle_cylinder
-#print axioms Agafonov.Wall1949.wallCycle_box
-#print axioms Agafonov.Wall1949.wallCycle_not_dyadic
-#print axioms Agafonov.Wall1949.wallCycle_strict_box
-#print axioms Agafonov.Wall1949.wallCycle_floor_residue
-#print axioms Agafonov.Wall1949.wallCycle_deBruijn

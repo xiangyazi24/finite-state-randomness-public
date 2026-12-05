@@ -184,10 +184,3 @@ theorem reindexAlphabet_symm_trans_identity
 
 end MultiheadGambler
 end Agafonov
-
-#print axioms Agafonov.MultiheadGambler.reindexAlphabet_position
-#print axioms Agafonov.MultiheadGambler.reindexAlphabet_betState
-#print axioms Agafonov.MultiheadGambler.reindexAlphabet_normalizedCapital
-#print axioms Agafonov.MultiheadGambler.reindexAlphabet_finiteCapital
-#print axioms Agafonov.MultiheadGambler.reindexAlphabet_gale_prefix
-#print axioms Agafonov.MultiheadGambler.reindexAlphabet_symm_trans_identity

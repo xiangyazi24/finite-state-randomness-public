@@ -310,10 +310,3 @@ def adviceReplay (h m : ℕ) (z : List Bool) : Bool :=
   adviceReplayAtWidth 5 h m z
 
 end
-
-#print axioms adviceLayerCode_injective
-#print axioms decodeAdviceLayerCommand_code
-#print axioms decodeAdviceLayerCommand_nop_of_unused
-#print axioms adviceLayerBlockLength_pos
-#print axioms adviceLayerCode_length
-#print axioms adviceLayerCommandRows_length

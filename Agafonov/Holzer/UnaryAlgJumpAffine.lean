@@ -161,12 +161,5 @@ theorem jumpApproach {N q x r : ℕ} {d : ℤ} (hl : q + 1 ≤ x) (hr : q + 1 �
   · simp [jumpApproached, hd, Nat.cast_add]
     ring
 
-#print axioms jump_target_lt
-#print axioms jump_target_num
-#print axioms jump_distance_int
-#print axioms jumpParts_anchorWinner
-#print axioms jumpParts_slotWinner
-#print axioms jumpParts_oldAnchor
-#print axioms jumpApproach
 
 end Agafonov.Holzer.Alg

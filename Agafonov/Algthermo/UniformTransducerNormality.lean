@@ -112,5 +112,3 @@ theorem uniformTransducer_normal {A B : ℕ} (hA : 2 ≤ A) (hB : 2 ≤ B)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.uniformTransducer_normal

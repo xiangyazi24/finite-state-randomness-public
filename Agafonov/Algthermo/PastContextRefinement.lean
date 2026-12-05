@@ -106,10 +106,3 @@ theorem exists_pastContext_lt_of_pastEntropy_lt {A : Type*}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.PastContext.Refines.trans
-#print axioms Agafonov.Algthermo.pastContextJoin_refines_left
-#print axioms Agafonov.Algthermo.pastContextJoin_refines_right
-#print axioms Agafonov.Algthermo.exists_pastContext_refining_list
-#print axioms Agafonov.Algthermo.conditionalBits_of_context_refinement
-#print axioms Agafonov.Algthermo.exists_pastContext_lt_of_pastEntropy_lt

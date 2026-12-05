@@ -187,22 +187,5 @@ private theorem ones_le (x : ℕ) : ones x ≤ x := by
 theorem codeQ_le_code (e : ℕ) : codeQ e ≤ e :=
   (ones_le (e / 2)).trans (Nat.div_le_self _ _)
 
-#print axioms codeQ_le_code
-#print axioms headerRegs_seed
-#print axioms headerRegs_clean
-#print axioms headerRegs_width
-#print axioms headerRegs_code
-#print axioms headerRegs_count
-#print axioms headerRegs_bits
-#print axioms headerRegs_flag
-#print axioms headerRegs_update_code
-#print axioms headerRegs_update_count
-#print axioms headerRegs_update_bits
-#print axioms headerRegs_update_flag
-#print axioms startRM_head
-#print axioms startRM_width
-#print axioms startRM_code
-#print axioms startRM_count
-#print axioms startRM_control
 
 end Agafonov.Holzer.Alg

@@ -58,6 +58,3 @@ theorem snapshotClock_le_of_bounded (G : PushdownGambler) {d : ℕ}
   omega
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.Control.bounded_trace_clock
-#print axioms Agafonov.Algthermo.Storage.snapshotClock_le_of_bounded

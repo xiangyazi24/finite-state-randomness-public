@@ -306,10 +306,3 @@ theorem causalWagerMass_prefix (B : Word → Wager) (x : Tape) (k : ℕ) :
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.counterMass_defined
-#print axioms Agafonov.Algthermo.Storage.counterRead_data
-#print axioms Agafonov.Algthermo.Storage.counterBlockWager_agrees
-#print axioms Agafonov.Algthermo.Storage.causalWagerMass_nonneg
-#print axioms Agafonov.Algthermo.Storage.causalWagerMass_sum
-#print axioms Agafonov.Algthermo.Storage.causalWagerMass_prefix

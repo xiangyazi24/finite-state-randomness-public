@@ -131,7 +131,3 @@ theorem dimension_of_spectrumMass (x : ℕ → Fin 2) (r : ℝ)
   rw [hd, hrates, csInf_singleton]
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.spectrum_blockEntropy
-#print axioms Agafonov.FSD.spectrum_entropyRate
-#print axioms Agafonov.FSD.dimension_of_spectrumMass

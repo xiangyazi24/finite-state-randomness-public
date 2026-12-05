@@ -163,6 +163,5 @@ theorem mixedAlphabetCharacterizationStatement_holds : mixedAlphabetCharacteriza
       mixed_balance_of_selections ha hb x y hx hy⟩
   exact ⟨hlocal.trans hstate.symm,hlocal.trans hsel⟩
 
-#print axioms mixedAlphabetCharacterizationStatement_holds
 
 end Agafonov.Becher.A3

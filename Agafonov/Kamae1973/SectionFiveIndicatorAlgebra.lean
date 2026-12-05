@@ -88,8 +88,3 @@ theorem writeAlong_restrictAlong
     oneRank_kthOne β hβ k]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.kthOne_rangeIndicator
-#print axioms Agafonov.Kamae1973.rangeIndicator_comp_eq_writeAlong
-#print axioms Agafonov.Kamae1973.rangeIndicator_comp_restrict_eq
-#print axioms Agafonov.Kamae1973.writeAlong_restrictAlong

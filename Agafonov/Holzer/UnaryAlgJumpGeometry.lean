@@ -207,8 +207,5 @@ theorem jumpSlotPre_winner {B W M : ℕ} {a : JumpGeometry n} {s : RMState (Rn n
   · intro _
     exact ⟨rfl, rfl⟩
 
-#print axioms jumpSlotPre_virtual
-#print axioms jumpSlotPre_other
-#print axioms jumpSlotPre_winner
 
 end Agafonov.Holzer.Alg

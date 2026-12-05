@@ -336,5 +336,3 @@ theorem bounded_inverse_corridors {h : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.bounded_inverse_corridors

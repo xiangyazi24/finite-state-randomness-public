@@ -4,6 +4,7 @@ defaultTargets = ["Agafonov"]
 
 [[lean_lib]]
 name = "Agafonov"
+roots = ["Agafonov", "AgafonovAE", "AgafonovAENormality"]
 
 moreLeanArgs = ["-j", "1", "-M", "3072"]
 

@@ -51,7 +51,3 @@ theorem factorComplexity_pos
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.factorLanguage_finite
-#print axioms Agafonov.Kamae1973.window_mem_factorLanguage
-#print axioms Agafonov.Kamae1973.factorComplexity_pos

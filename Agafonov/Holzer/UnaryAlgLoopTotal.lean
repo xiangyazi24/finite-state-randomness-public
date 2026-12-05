@@ -198,15 +198,5 @@ theorem rd_descent_of_halt {n N : ℕ} {t : Tab (n + 1)} (hv : t.Valid)
     have hbound := reach_le hb hstop hreach
     omega
 
-#print axioms flipFin_ok
-#print axioms flipFin_acc_iff
-#print axioms flipFin_blocks_iff
-#print axioms codeTab_ok_of_pos
-#print axioms valid_of_tabOk
-#print axioms totalBlocksTab_count
-#print axioms totalBlocksTab_spec
-#print axioms exists_total_code_preserving_blocks
-#print axioms exists_total_code_of_pos
-#print axioms rd_descent_of_halt
 
 end Agafonov.Holzer.Alg

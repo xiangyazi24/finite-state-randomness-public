@@ -226,13 +226,6 @@ theorem holzerPackChecks_format {α : Type} {n k : ℕ} (hk : 0 < k)
     · obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hc
       exact hf.2 _ _
 
-#print axioms holzerPackCheckPath
-#print axioms holzerPackTestLayers_length
-#print axioms holzerPackTestLayers_none
-#print axioms holzerPackTestLayers_ready
-#print axioms holzerPackTestLayers_det
-#print axioms holzerPackChecks_length
-#print axioms holzerPackChecks_format
 
 end
 

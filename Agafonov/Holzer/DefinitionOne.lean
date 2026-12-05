@@ -36,6 +36,5 @@ theorem holzerHasSchedule_iff {α : Type} {k q : ℕ}
 theorem holzerDefinitionOne_holds : HolzerDefinitionOneStatement :=
   fun _ _ _ _ _ _ _ => ⟨holzerHasSchedule_iff _, holzerHasSchedule_iff _⟩
 
-#print axioms Agafonov.Holzer.holzerDefinitionOne_holds
 
 end Agafonov.Holzer

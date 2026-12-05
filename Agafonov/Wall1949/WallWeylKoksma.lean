@@ -182,5 +182,3 @@ theorem wallUD_of_differences (f : ℕ → ℝ)
     (wallKoksmaChar f m) 1 hnorm hcorr
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallUD_of_differences

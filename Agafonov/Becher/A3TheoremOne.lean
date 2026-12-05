@@ -364,12 +364,3 @@ theorem propositionFourteen_of_lemmas
   exact ⟨hx,hz,(hcharacter a ha x z hx hz).2.2.2.2.2.mpr htarget⟩
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.complete_starves
-#print axioms Agafonov.Becher.A3.starving_emission_normal
-#print axioms Agafonov.Becher.A3.totalEmissions_of_shuffles
-#print axioms Agafonov.Becher.A3.independent_iff_localBalance_of_coding
-#print axioms Agafonov.Becher.A3.totalEmissions_of_pathLaw
-#print axioms Agafonov.Becher.A3.localBalance_of_selections
-#print axioms Agafonov.Becher.A3.theoremOne_of_lemmas
-#print axioms Agafonov.Becher.A3.propositionFourteen_of_lemmas

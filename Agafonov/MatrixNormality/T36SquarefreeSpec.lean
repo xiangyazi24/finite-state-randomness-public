@@ -473,7 +473,3 @@ theorem squarefreePart_nonempty
 
 end T36RationalPolynomialArray
 end Agafonov
-
-#print axioms Agafonov.T36RationalPolynomialArray.squarefreePart_divisibility
-#print axioms Agafonov.T36RationalPolynomialArray.squarefreePart_real_roots
-#print axioms Agafonov.T36RationalPolynomialArray.squarefreePart_nonempty

@@ -53,5 +53,3 @@ theorem t36_caseZero_etr_correct {q m : ℕ}
         (h ((t36CaseZeroBoolOfTable_sentence_correct I).mpr hCase))
 
 end Agafonov
-
-#print axioms Agafonov.t36_caseZero_etr_correct

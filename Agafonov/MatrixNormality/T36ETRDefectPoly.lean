@@ -130,8 +130,3 @@ theorem t36PolyEval_neg {n : ℕ}
   T36Poly.eval_neg p v
 
 end Agafonov
-
-#print axioms Agafonov.t36DefectPolynomial_eval
-#print axioms Agafonov.t36BoundedSupportWordList_contains
-#print axioms Agafonov.t36DefectPairList_contains
-#print axioms Agafonov.t36PolyEval_neg

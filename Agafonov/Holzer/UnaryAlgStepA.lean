@@ -9,7 +9,6 @@ assignment `RT.asgG`, and the dynamic array operations `RT.gather` / `RT.scatter
 (a register selects the array entry; realised by a switch).
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

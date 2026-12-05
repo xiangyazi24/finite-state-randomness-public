@@ -68,5 +68,3 @@ theorem collectiveImpliesCD : CollectiveImpliesCDStatement := by
   exact hnotCollective (hcondition x hxnormal)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.collectiveImpliesCD

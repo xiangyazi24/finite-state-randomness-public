@@ -187,8 +187,6 @@ theorem compactQuantizedStep_integral
       intro u hu
       rw [compactStepCell_measure_real]
 
-#print axioms Agafonov.Kamae1973.compactWindow_approx_step
-#print axioms Agafonov.Kamae1973.compactQuantizedStep_integral
 
 end
 

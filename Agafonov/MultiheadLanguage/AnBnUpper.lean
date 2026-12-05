@@ -619,9 +619,3 @@ theorem anbn_upper : anbnUpperStatement :=
 end
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.anbnMachine_deterministic
-#print axioms Agafonov.MultiheadLanguage.anbnMachine_oblivious
-#print axioms Agafonov.MultiheadLanguage.anbnMachine_dataIndependent
-#print axioms Agafonov.MultiheadLanguage.anbnMachine_language
-#print axioms Agafonov.MultiheadLanguage.anbn_upper

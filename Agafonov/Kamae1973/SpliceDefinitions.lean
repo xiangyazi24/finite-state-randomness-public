@@ -106,8 +106,3 @@ theorem spliceRank_mem_compl (D : Set ℕ) {i : ℕ} (hi : i ∉ D) :
   exact hrank
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.countBelow_mono
-#print axioms Agafonov.Kamae1973.countBelow_compl
-#print axioms Agafonov.Kamae1973.spliceRank_mem_D
-#print axioms Agafonov.Kamae1973.spliceRank_mem_compl

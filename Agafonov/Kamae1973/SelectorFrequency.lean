@@ -462,7 +462,3 @@ theorem selected_frequency_of_product_profile
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.selector_density_tendsto
-#print axioms Agafonov.Kamae1973.selector_density_pos
-#print axioms Agafonov.Kamae1973.selected_frequency_of_product_profile

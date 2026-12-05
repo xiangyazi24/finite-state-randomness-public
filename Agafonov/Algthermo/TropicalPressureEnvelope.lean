@@ -280,9 +280,3 @@ theorem tropicalTransitions_iff_negativeWordBound {b d : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.WeightedEdges.tropical_exists_penalizedBlock
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalPressure_le_of_component_lt
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalPressure_componentCover
-#print axioms Agafonov.Algthermo.tropicalEndpoint_coexistence
-#print axioms Agafonov.Algthermo.tropicalTransitions_iff_negativeWordBound

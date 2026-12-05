@@ -109,7 +109,5 @@ theorem sumSeparation_holds : sumSeparationStatement := by
   unfold Gambler.gale at h
   exact_mod_cast (mul_left_cancel₀ hp h)
 
-#print axioms oppositeBetsSeparation_holds
-#print axioms sumSeparation_holds
 
 end Agafonov.FSD

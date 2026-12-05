@@ -84,6 +84,5 @@ theorem blockBit_run {B W M : ℕ} (a : Gh n) (s : RMState (Rn n) n)
     change 1 - a.e / 2 ^ idx % 2 = if a.e / 2 ^ idx % 2 = 1 then 0 else 1
     split <;> omega
 
-#print axioms blockBit_run
 
 end Agafonov.Holzer.Alg

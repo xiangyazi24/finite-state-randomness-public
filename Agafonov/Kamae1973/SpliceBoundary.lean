@@ -395,6 +395,3 @@ theorem splice_window_exception_density
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.boundary_density_balances
-#print axioms Agafonov.Kamae1973.splice_window_exception_density

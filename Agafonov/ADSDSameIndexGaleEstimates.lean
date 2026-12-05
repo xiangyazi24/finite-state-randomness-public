@@ -292,7 +292,3 @@ end ADSDSameIndexGaleEstimates
 end
 
 end Agafonov
-
-#print axioms Agafonov.ADSDSameIndexGaleEstimates.ADSD_sameIndex_margin_pos
-#print axioms Agafonov.ADSDSameIndexGaleEstimates.ADSD_blockLaw_log_gale_lower
-

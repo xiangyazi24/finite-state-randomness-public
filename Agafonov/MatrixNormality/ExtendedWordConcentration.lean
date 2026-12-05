@@ -496,7 +496,3 @@ theorem propositionSixteen_absorbing {b N : ℕ} (hb : 0 < b)
   exact hfinal
 
 end Agafonov
-
-#print axioms Agafonov.allParentBound_iff_absorbsBottom
-#print axioms Agafonov.clippedWordProcess_dominates
-#print axioms Agafonov.propositionSixteen_absorbing

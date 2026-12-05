@@ -325,8 +325,5 @@ theorem predictor_central_mass (μ : BlockFamily Bool)
         ring
   simpa [predictorCentralMass] using hbound
 
-#print axioms predictor_chain_rule
-#print axioms exists_binEntropy_endpoint_window
-#print axioms predictor_central_mass
 
 end Agafonov.Kamae1973

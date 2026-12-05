@@ -496,7 +496,3 @@ theorem exists_uniform_gale_loss {b : ℕ} (hb : 0 < b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.stateWordLaw_eq_capital
-#print axioms Agafonov.Algthermo.gambler_empirical_log_bound
-#print axioms Agafonov.Algthermo.exists_uniform_gale_loss

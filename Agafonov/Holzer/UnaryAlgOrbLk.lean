@@ -9,7 +9,6 @@ view index `rV` it sets the defined flag, the destination and the moves of all h
 frame lists the registers it may overwrite.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

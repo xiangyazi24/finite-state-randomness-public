@@ -362,10 +362,3 @@ theorem nullKernel_residueMask {h : Option ℕ} {v : ℕ → ℝ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.scalarCesaro_eventually_congr
-#print axioms Agafonov.Algthermo.scalarCesaro_of_phases
-#print axioms Agafonov.Algthermo.forms_eq_of_coordinates
-#print axioms Agafonov.Algthermo.nullKernel_affineRestriction
-#print axioms Agafonov.Algthermo.nullKernel_progressionExtension
-#print axioms Agafonov.Algthermo.nullKernel_residueMask

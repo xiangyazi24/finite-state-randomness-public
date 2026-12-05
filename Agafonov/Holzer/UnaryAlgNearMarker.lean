@@ -225,6 +225,5 @@ theorem nearCheckpoint_run {st : St n} {s : RMState (Rn n) n}
   obtain ⟨t, ht, hrun⟩ := ht
   exact ⟨t, ht, RMExec.seq ha hrun⟩
 
-#print axioms nearCheckpoint_run
 
 end Agafonov.Holzer.Alg

@@ -640,5 +640,3 @@ theorem holzerNuDi_subset_constantWidth (k : ℕ) (det : Bool)
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerNuDi_subset_constantWidth

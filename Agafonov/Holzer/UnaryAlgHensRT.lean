@@ -7,8 +7,6 @@ import Agafonov.Holzer.UnaryAlgHens
 carry `0`, then run the Hensel digit pass on slot `j`.  `hens_exec` is the slot-level specification.
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer.Alg
 
@@ -54,7 +52,7 @@ theorem setHs_eval (n : ℕ) (ρ : Fin (Rn n) → ℕ) :
        simp [setHs, asgRun_cons, asgRun_nil, Function.update_apply, Ex.eval, hr 0, hr 5,
          hr 7, hr 8])
     | simp (disch := omega) [setHs, asgRun_cons, asgRun_nil, Function.update_apply, Ex.eval,
-        rg_eq_Lr, Lr_eq_rg, ne_Lr_rWd, ne_Lr_rDv, ne_Lr_rYi]
+        rg_eq_Lr]
 
 theorem setHs_ok (W : ℕ) (ρ : Fin (Rn n) → ℕ) (hreg : ∀ i, ρ i ≤ W) :
     asgOk W (setHs n) ρ := by

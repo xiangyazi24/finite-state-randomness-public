@@ -89,7 +89,3 @@ theorem exists_image_limitProfile_subset
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.image_infinite_of_strictMono
-#print axioms Agafonov.Kamae1973.isLimitProfile_comp_image
-#print axioms Agafonov.Kamae1973.exists_image_limitProfile_subset

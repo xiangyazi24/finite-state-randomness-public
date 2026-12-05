@@ -629,17 +629,3 @@ theorem paired_sample_window_information_bound
   rw [FG, H]
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.ordered_subset_information_charge
-
-#print axioms Agafonov.Algthermo.uniform_vector_information_budget
-
-#print axioms Agafonov.Algthermo.uniform_window_information_bound
-
-#print axioms Agafonov.Algthermo.vector_pair_information_left_equiv
-
-#print axioms Agafonov.Algthermo.vector_pair_information_projection_left_equiv
-
-#print axioms Agafonov.Algthermo.uniform_injected_window_information_bound
-
-#print axioms Agafonov.Algthermo.paired_sample_window_information_bound

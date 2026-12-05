@@ -436,8 +436,3 @@ theorem trailingHeadSpeed (G : MultiheadGambler α T Q k) (i : Fin k) :
     by rw [← PositionalSpeedData.speed_cast]; exact D.rate i⟩
 end MultiheadGambler
 end Agafonov
-#print axioms Agafonov.MultiheadGambler.PositionalSpeedData.denominatorBounds
-#print axioms Agafonov.MultiheadGambler.PositionalSpeedData.rate
-#print axioms Agafonov.MultiheadGambler.positionalSpeedData
-#print axioms Agafonov.MultiheadGambler.allTrailingHeadsHaveCommonPeriod
-#print axioms Agafonov.MultiheadGambler.trailingHeadSpeed

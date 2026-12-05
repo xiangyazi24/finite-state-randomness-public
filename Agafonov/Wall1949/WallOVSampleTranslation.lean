@@ -153,5 +153,3 @@ theorem translated_sample_counterexample (β y : ℝ) (hβ : β ∈ G) (hy : y �
     simpa using h β (show β ∈ R.carrier from Or.inl rfl)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.translated_sample_counterexample

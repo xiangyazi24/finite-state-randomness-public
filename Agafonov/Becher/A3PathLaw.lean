@@ -643,11 +643,3 @@ theorem AlignedPathLawStatement_holds : AlignedPathLawStatement := by
 end
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.finite_localBalance
-#print axioms Agafonov.Becher.A3.path_state_limits
-#print axioms Agafonov.Becher.A3.path_state_set_limit
-#print axioms Agafonov.Becher.A3.path_letter_discrepancy
-#print axioms Agafonov.Becher.A3.aligned_event_frequency
-#print axioms Agafonov.Becher.A3.aligned_path_word_limits
-#print axioms Agafonov.Becher.A3.AlignedPathLawStatement_holds

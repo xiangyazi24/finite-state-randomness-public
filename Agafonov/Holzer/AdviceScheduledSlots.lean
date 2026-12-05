@@ -391,15 +391,3 @@ theorem advice_view_actual {k q : ℕ} (w : List Bool)
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.advice_path_one
-#print axioms Agafonov.Holzer.advice_path_append
-#print axioms Agafonov.Holzer.advice_number_accepts
-#print axioms Agafonov.Holzer.advice_number_det
-#print axioms Agafonov.Holzer.advice_schedule_actual
-#print axioms Agafonov.Holzer.advice_mode_P
-#print axioms Agafonov.Holzer.adviceWork_card
-#print axioms Agafonov.Holzer.advice_reads_path
-#print axioms Agafonov.Holzer.advice_reads_length
-#print axioms Agafonov.Holzer.advice_reads_det
-#print axioms Agafonov.Holzer.advice_view_actual

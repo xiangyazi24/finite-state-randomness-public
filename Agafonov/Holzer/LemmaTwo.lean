@@ -128,8 +128,3 @@ theorem HolzerLemmaTwoStatement_holds : HolzerLemmaTwoStatement := by
     exact hpd.symm.trans (hf v w (hv.trans hw.symm) t d c hd hc)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerPaddedReach_exists
-#print axioms Agafonov.Holzer.HolzerLocalStep_exists
-#print axioms Agafonov.Holzer.HolzerP_commonMoves
-#print axioms Agafonov.Holzer.HolzerLemmaTwoStatement_holds

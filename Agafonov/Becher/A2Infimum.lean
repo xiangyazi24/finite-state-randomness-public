@@ -211,8 +211,6 @@ theorem blockTable_decomposition {a b r : ℕ} (hr : 0 < r)
   have he := congrArg List.length hin
   rwa [List.length_append, flatten_length] at he
 
-#print axioms blockTable_lossless
-#print axioms blockTable_decomposition
 
 private theorem flatMap_length_bound {ι β : Type*}
     (code : ι → List β) (bs : List ι) (L : ℝ)
@@ -482,7 +480,3 @@ theorem plainRatioCompatibility_of_rate_approximation
 
 end
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.ilRateBoundsStatement_holds
-#print axioms Agafonov.Becher.A2.compressibilityInfimumStatement_holds
-#print axioms Agafonov.Becher.A2.plainRatioCompatibility_of_rate_approximation

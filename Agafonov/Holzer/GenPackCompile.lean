@@ -482,8 +482,3 @@ theorem holzerGenVirtualProgram_accepts {α : Type} [Fintype α] {k n : ℕ}
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerGenVirtualProgram_width
-#print axioms Agafonov.Holzer.holzerGenVirtualProgram_depth
-#print axioms Agafonov.Holzer.holzerGenVirtualProgram_det
-#print axioms Agafonov.Holzer.holzerGenVirtualProgram_accepts

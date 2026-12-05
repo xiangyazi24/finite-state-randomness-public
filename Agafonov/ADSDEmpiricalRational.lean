@@ -28,6 +28,5 @@ theorem empiricalBlockLaw_prob_rational {b : ℕ}
       (n + 1 : ℚ), ?_⟩
   simp [empiricalBlockLaw]
 
-#print axioms Agafonov.empiricalBlockLaw_prob_rational
 
 end Agafonov

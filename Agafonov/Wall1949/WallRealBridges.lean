@@ -580,8 +580,3 @@ theorem wallWord_iff_cylinder
     exact (congrFun heq i).symm
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallUD_iff_intervalUD
-#print axioms Agafonov.Wall1949.wallUD_endpoint_frequency_zero
-#print axioms Agafonov.Wall1949.wallDigit_eq_floor_difference
-#print axioms Agafonov.Wall1949.wallWord_iff_cylinder

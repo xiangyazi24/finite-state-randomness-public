@@ -7,7 +7,6 @@ The register file is described by an explicit function of the ghost variable; ev
 states the register file after the command as an explicit `Function.update` of the one before.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer
 

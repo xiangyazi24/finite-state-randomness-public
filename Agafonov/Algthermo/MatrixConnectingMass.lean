@@ -260,15 +260,3 @@ theorem matrixMass_le_of_embedding {b d e : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.matrixEntryMass_nonneg
-#print axioms Agafonov.Algthermo.matrixMassFrom_eq_entrySum
-#print axioms Agafonov.Algthermo.matrixMass_eq_entrySum
-#print axioms Agafonov.Algthermo.matrixEntryMass_append
-#print axioms Agafonov.Algthermo.matrixEntryMass_append_ge
-#print axioms Agafonov.Algthermo.matrixEntryMass_pos_of_legal
-#print axioms Agafonov.Algthermo.matrixEntryMass_le_mass
-#print axioms Agafonov.Algthermo.matrixMass_le_largeEntry
-#print axioms Agafonov.Algthermo.matrixMass_connecting_lower
-#print axioms Agafonov.Algthermo.matrixMassFrom_le_of_embedding
-#print axioms Agafonov.Algthermo.matrixMass_le_of_embedding

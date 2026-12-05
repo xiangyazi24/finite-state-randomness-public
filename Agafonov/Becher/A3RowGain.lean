@@ -396,12 +396,3 @@ theorem imbalance_coding_of_clock
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.row_clock_accepts
-#print axioms Agafonov.Becher.A3.row_clock_slice
-#print axioms Agafonov.Becher.A3.row_rate_of_charge
-#print axioms Agafonov.Becher.A3.row_clock_rate
-#print axioms Agafonov.Becher.A3.row_gain_of_clock
-#print axioms Agafonov.Becher.A3.imbalance_coding_of_clock
-
-#print axioms Agafonov.Becher.A3.row_gain_of_clock_typed

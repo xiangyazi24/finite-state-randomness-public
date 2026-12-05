@@ -277,13 +277,3 @@ theorem resetGambler_gale_log {b K : ℕ} (hb : 0<b) (hK : 0<K) (mass : List (Fi
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.resetGambler_positive
-#print axioms Agafonov.Algthermo.resetGambler_rational
-#print axioms Agafonov.Algthermo.resetGambler_word_div
-#print axioms Agafonov.Algthermo.resetGambler_chunks
-#print axioms Agafonov.Algthermo.resetGambler_word_pos
-#print axioms Agafonov.Algthermo.exists_reset_tail_log_bound
-#print axioms Agafonov.Algthermo.resetGambler_chunk_log
-#print axioms Agafonov.Algthermo.resetGambler_gale_log
-#print axioms Agafonov.Algthermo.resetGambler_wager

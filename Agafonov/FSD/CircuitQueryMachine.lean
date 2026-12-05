@@ -204,5 +204,3 @@ theorem tupleQuery_logspace {r s t : ℕ}
     exact (h.2 true v hv).mp rfl
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.tupleQuery_logspace

@@ -165,10 +165,3 @@ theorem finiteSampleLaw_reindex {I J A : Type*} [Fintype I] [DecidableEq A]
     _ = _ := Finset.sum_coe_sort S (fun j => if obs j = a then (1 : ℕ) else 0)
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.weighted_log_pool_le
-#print axioms Agafonov.Algthermo.finiteSampleLaw_nonnegative
-#print axioms Agafonov.Algthermo.finiteSampleLaw_normalized
-#print axioms Agafonov.Algthermo.finiteSampleLaw_pool
-#print axioms Agafonov.Algthermo.finiteSampleLaw_log_pool
-#print axioms Agafonov.Algthermo.finiteSampleLaw_reindex

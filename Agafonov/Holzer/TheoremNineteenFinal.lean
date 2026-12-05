@@ -33,6 +33,5 @@ theorem holzerTheoremNineteen_holds (mode : HolzerTrajectory)
     ⟨G, hG, h6.1 2 (by omega) (holzerUniformClass_oneWay_subset 2 true hG), hc⟩
     holzerUniformNC_projectionClosed_holds hk
 
-#print axioms Agafonov.Holzer.holzerTheoremNineteen_holds
 
 end Agafonov.Holzer

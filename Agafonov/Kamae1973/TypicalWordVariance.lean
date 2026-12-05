@@ -781,5 +781,3 @@ theorem overlapIndicator_variance {b L r : ℕ}
       field_simp [hLne]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.overlapIndicator_variance

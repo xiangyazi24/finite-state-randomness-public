@@ -382,9 +382,5 @@ theorem wallConditionG_of_ratio
   have heq : i - 1 + 1 = i := by omega
   simpa only [heq] using h
 
-#print axioms wallConditionG_exceptional_small
-#print axioms wallConditionG_order_small
-#print axioms wallConditionG_other_errors_small
-#print axioms wallConditionG_of_ratio
 
 end Agafonov.Wall1949

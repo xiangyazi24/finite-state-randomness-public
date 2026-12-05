@@ -370,6 +370,3 @@ theorem ae_tendsto_average_of_uncentered_second_moment
   exact tendsto_average_of_square (fun j => X j y) M (fun j => hyM j) hSq
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.tendsto_average_of_square
-#print axioms Agafonov.Wall1949.ae_tendsto_average_of_uncentered_second_moment

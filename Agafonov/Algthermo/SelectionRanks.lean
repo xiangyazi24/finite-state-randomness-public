@@ -303,24 +303,3 @@ theorem history_succ {b q k : ℕ}
   exact AdaptiveMultiheadGambler.prefixList_snoc' _ n
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.retained_eq_natCount
-#print axioms Agafonov.Algthermo.retained_succ
-#print axioms Agafonov.Algthermo.retained_le
-#print axioms Agafonov.Algthermo.frequency_eq_retained
-#print axioms Agafonov.Algthermo.frequency_mem_unitInterval
-#print axioms Agafonov.Algthermo.positiveDensity_retained_lower
-#print axioms Agafonov.Algthermo.positiveDensity_retained_unbounded
-#print axioms Agafonov.Algthermo.positiveDensity_infinite
-#print axioms Agafonov.Algthermo.positiveDensity_rank_exists
-#print axioms Agafonov.Algthermo.output_at_selected
-#print axioms Agafonov.Algthermo.selectedWord_succ
-#print axioms Agafonov.Algthermo.selectedWord_eq_output
-#print axioms Agafonov.Algthermo.selectedWord_length
-#print axioms Agafonov.Algthermo.positiveDensity_liminf_bounds
-#print axioms Agafonov.Algthermo.rank_time_upper_of_eventual_frequency
-#print axioms Agafonov.Algthermo.positiveDensity_rank_time_upper
-#print axioms Agafonov.Algthermo.positiveDensity_rank_time_below_liminf
-#print axioms Agafonov.Algthermo.rightQuotient_append
-#print axioms Agafonov.Algthermo.rightQuotient_nil_mem
-#print axioms Agafonov.Algthermo.history_succ

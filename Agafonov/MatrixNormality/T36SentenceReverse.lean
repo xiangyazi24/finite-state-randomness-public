@@ -90,5 +90,3 @@ theorem t36_exists_risk_implies_caseOneSentence_of_eigenrow_transfer
   exact ⟨F, ⟨w, hwBound⟩, hcert, hw, hpseudo, hAt⟩
 
 end Agafonov
-
-#print axioms Agafonov.t36_exists_risk_implies_caseOneSentence_of_eigenrow_transfer

@@ -245,7 +245,3 @@ theorem roundedCount_lOne_error {U : Type*}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.roundedCount_sum
-#print axioms Agafonov.Kamae1973.roundedCount_support
-#print axioms Agafonov.Kamae1973.roundedCount_lOne_error

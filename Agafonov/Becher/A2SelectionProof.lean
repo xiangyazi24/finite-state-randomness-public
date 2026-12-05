@@ -730,12 +730,3 @@ theorem selectorNormalCharacterizationStatement_holds :
 
 end
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.restrictedSelectorDensityStatement_holds
-#print axioms Agafonov.Becher.A2.twoOutputEmbeddingStatement_holds
-#print axioms Agafonov.Becher.A2.twoOutputRatioStatement_of_lemmas
-#print axioms Agafonov.Becher.A2.selectionCompressionStatement_holds
-#print axioms Agafonov.Becher.A2.selectedCompressibilityFromCompilersStatement_holds
-#print axioms Agafonov.Becher.A2.selectedCompressibilityStatement_of_lemmas
-#print axioms Agafonov.Becher.A2.agafonovViaCompressionStatement_holds
-#print axioms Agafonov.Becher.A2.selectorNormalCharacterizationStatement_holds

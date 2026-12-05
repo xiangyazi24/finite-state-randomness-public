@@ -785,12 +785,3 @@ theorem twelveCertificateStatement_holds : twelveCertificateStatement := by
     exact ⟨hlen, by rw [← hz]; exact hpart, hr⟩
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.frozen_trace_step
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.trace_orbit
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.timings_cover
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.piece_sound
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.interval_marker_hit
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.pieces_cover
-#print axioms Agafonov.MultiheadLanguage.TwelveCertificate.exists_suffixFamily
-#print axioms Agafonov.MultiheadLanguage.twelveCertificateStatement_holds

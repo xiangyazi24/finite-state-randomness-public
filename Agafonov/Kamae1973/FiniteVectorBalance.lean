@@ -316,5 +316,3 @@ theorem exists_prefix_balanced_choices
     _ ≤ 2 * R * Real.sqrt (Q : ℝ) := hnorm
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_prefix_balanced_choices

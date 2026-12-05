@@ -481,5 +481,3 @@ theorem HolzerUniformToNonuniformStatement_holds : HolzerUniformToNonuniformStat
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerUniformToNonuniformStatement_holds

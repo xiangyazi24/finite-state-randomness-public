@@ -73,7 +73,3 @@ theorem tendsto_paintingTolerance :
   exact hshift
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.paintingTolerance_pos
-#print axioms Agafonov.Kamae1973.paintingTolerance_le_sixteenth
-#print axioms Agafonov.Kamae1973.tendsto_paintingTolerance

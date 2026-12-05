@@ -259,5 +259,3 @@ theorem uniform_prefix_loss_of_nonneutral
         (Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp))
 
 end Agafonov
-
-#print axioms Agafonov.uniform_prefix_loss_of_nonneutral

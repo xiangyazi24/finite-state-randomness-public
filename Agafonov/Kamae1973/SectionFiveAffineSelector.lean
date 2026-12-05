@@ -83,6 +83,3 @@ theorem affineFloorSelector_hasLinearGrowth
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.affineFloorSelector_strictMono
-#print axioms Agafonov.Kamae1973.affineFloorSelector_hasLinearGrowth

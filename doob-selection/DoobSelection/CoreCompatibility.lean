@@ -43,7 +43,4 @@ def toDoobSelection (M : Selector α Q) : DoobSelection.Selector α Q where
   simp only [DoobSelection.Selector.InfiniteOutput, InfiniteOutput, toDoobSelection_select]
   rfl
 
-#print axioms toDoobSelection_select
-#print axioms toDoobSelection_produces_iff
-#print axioms toDoobSelection_infiniteOutput_iff
 end Agafonov.Selector

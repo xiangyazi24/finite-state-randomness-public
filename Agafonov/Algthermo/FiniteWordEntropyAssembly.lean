@@ -35,7 +35,7 @@ private theorem assembly_states_log_nonneg (G : PushdownGambler) :
   apply assembly_logBits_nonneg
   exact_mod_cast h
 
-private theorem assembly_overhead_nonneg (G : PushdownGambler) :
+theorem assembly_overhead_nonneg (G : PushdownGambler) :
     0 ≤ sliceDescriptionOverhead G := by
   have hI : 0 < initialSliceFields G := by
     unfold initialSliceFields
@@ -133,7 +133,7 @@ theorem segmentEntropy_le_pushCost
       field_simp [hNr.ne']
       ring
 
-theorem logarithmic_overhead_absorb
+theorem entropy_logarithmic_overhead_absorb
     (a b d c : ℝ)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 ≤ d) (hc : 0 ≤ c) :
     let C := a+2*b+d*(1+logBits (3+c))
@@ -208,7 +208,7 @@ theorem finiteWordEntropy_holds : finiteWordEntropyStatement := by
   have ha : 0 ≤ a := by
     dsimp only [a]
     linarith [assembly_states_log_nonneg G, assembly_overhead_nonneg G]
-  have hlog := (logarithmic_overhead_absorb a 2 4
+  have hlog := (entropy_logarithmic_overhead_absorb a 2 4
     (pushdownTimeCoefficient G : ℝ) ha (by norm_num) (by norm_num)
     (Nat.cast_nonneg _)).2 k hk
   change a+2*logBits ((k : ℝ)+1)+

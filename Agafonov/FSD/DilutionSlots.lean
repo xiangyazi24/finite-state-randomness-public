@@ -25,6 +25,3 @@ theorem dilutionSlots_holds : dilutionSlotsStatement := by
   exact diluteBlocks_slot r.num.natAbs r.den S q i hi
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.diluteBlocks_slot
-#print axioms Agafonov.FSD.dilutionSlots_holds

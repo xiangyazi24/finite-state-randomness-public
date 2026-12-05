@@ -202,6 +202,3 @@ theorem nullKernel_spacedBlock {h : Option ℕ} {b k L : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.scalarCesaro_uniform_centered
-#print axioms Agafonov.Algthermo.nullKernel_spacedBlock

@@ -326,5 +326,3 @@ theorem exists_common_centered_sample
 end
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.exists_common_centered_sample

@@ -392,5 +392,3 @@ theorem winPair (B : ℕ) (u v : Option (Fin n)) (ru rv : Bool) (a b : Ex (Rn n)
       (hframe r (fun i e => hr (Or.inl (e ▸ pairReg_staged i))))⟩, he⟩
 
 end Agafonov.Holzer.Alg
-
-#print axioms Agafonov.Holzer.Alg.winPair

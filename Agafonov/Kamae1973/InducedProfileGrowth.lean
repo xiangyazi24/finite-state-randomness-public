@@ -178,6 +178,3 @@ theorem cappedGap_induced_profile_of_growth
     (returnGapOneMass_pos_of_growth τ hτ hgrowth μ hμ) L
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnGapOneMass_pos_of_growth
-#print axioms Agafonov.Kamae1973.cappedGap_induced_profile_of_growth

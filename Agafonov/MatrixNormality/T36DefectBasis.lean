@@ -488,9 +488,3 @@ theorem t36DefectBasis_orthogonal_iff
       exact LinearMap.mem_ker.mpr (h z hz)
     exact LinearMap.mem_ker.mp (hle hv)
 end Agafonov
-#print axioms Agafonov.t36DefectBasis_sound
-#print axioms Agafonov.t36DefectBasis_complete
-#print axioms Agafonov.t36DefectBasis_span
-#print axioms Agafonov.t36DefectBasis_independent
-#print axioms Agafonov.t36DefectBasis_length_le
-#print axioms Agafonov.t36DefectBasis_orthogonal_iff

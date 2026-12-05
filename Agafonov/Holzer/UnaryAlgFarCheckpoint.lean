@@ -87,6 +87,5 @@ theorem farCheckpoint (B : ℕ) (hB : B.Prime) (hn : 0 < n) : FarSpec n B := by
     exact ⟨v, Or.inr ⟨hdef, st, ChkR.jump he hnear w hwin, hrepv⟩,
       RMExec.seq he₁ (RMExec.seq he₂ (RMExec.ifZ_z hflag (RMExec.seq he₃ hev)))⟩
 
-#print axioms farCheckpoint
 
 end Agafonov.Holzer.Alg

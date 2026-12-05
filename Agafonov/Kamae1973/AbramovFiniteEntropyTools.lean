@@ -280,8 +280,3 @@ theorem finiteConditionalEntropy_entrywise_tendsto
   exact hjoint.sub hmargEntropy
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.finiteJointCoarsen_total
-#print axioms Agafonov.Kamae1973.finiteConditionalEntropy_le_coarsen
-#print axioms Agafonov.Kamae1973.finiteConditionalEntropy_nonneg_of_probability
-#print axioms Agafonov.Kamae1973.finiteConditionalEntropy_entrywise_tendsto

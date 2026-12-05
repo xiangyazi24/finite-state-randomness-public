@@ -11,8 +11,6 @@ zero low digit, appends a digit of `hi` at the top) and then runs the Hensel pas
 `dd`; the slot ends up holding `q`.
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer.Alg
 

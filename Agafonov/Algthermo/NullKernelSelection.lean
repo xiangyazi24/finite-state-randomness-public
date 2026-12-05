@@ -206,11 +206,3 @@ theorem notBiasedKernelIdentity (h : Option ℕ)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.nullKernelZero
-#print axioms Agafonov.Algthermo.nullKernelMean
-#print axioms Agafonov.Algthermo.nullKernelScale
-#print axioms Agafonov.Algthermo.nullKernelNormalization
-#print axioms Agafonov.Algthermo.nullKernelFiniteOfAll
-#print axioms Agafonov.Algthermo.preservesOrderIdentity
-#print axioms Agafonov.Algthermo.notBiasedKernelIdentity

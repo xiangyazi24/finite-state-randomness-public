@@ -334,14 +334,3 @@ theorem tropicalDiscountedPartition_le {b d : ℕ} (M : WeightedEdges b d)
 end WeightedEdges
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.pressureBlockProduct_nonneg
-#print axioms Agafonov.Algthermo.pressureBlockProduct_partition
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalDiscount_nonneg
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRunDiscount_le_mass
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalComponentDiscountSum_nonneg
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRunDiscount_le_componentSum
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalPenalizedBlock_nonneg
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRunDiscount_rankPotential
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRunDiscount_blockProduct
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalDiscountedPartition_le

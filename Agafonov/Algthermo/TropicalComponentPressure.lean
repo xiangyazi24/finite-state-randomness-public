@@ -238,11 +238,3 @@ theorem tropicalComponent_temperature_le {b d : ℕ} (M : WeightedEdges b d)
 end WeightedEdges
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWordMass_empty
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalPoweredPartition_pos
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalPoweredMass_append_le
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalPoweredMass_connecting
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalComponent_partitionBounds
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalPoweredMass_temperature_le
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalComponent_temperature_le

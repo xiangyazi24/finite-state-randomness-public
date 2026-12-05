@@ -270,7 +270,3 @@ theorem cyclicBlockFamily_expectation {C : Type*} [Fintype C]
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.projectedLaw_expectation
-#print axioms Agafonov.Algthermo.cyclicBlockFamily_entropy_ge
-#print axioms Agafonov.Algthermo.cyclicBlockFamily_expectation

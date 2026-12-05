@@ -224,7 +224,3 @@ theorem ADSD_relative_zero_normal_transfer {b : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.ADSD_isWeightedNormal_iff_normalAt
-#print axioms Agafonov.ADSD_relative_zero_normal_transfer_at
-#print axioms Agafonov.ADSD_relative_zero_normal_transfer

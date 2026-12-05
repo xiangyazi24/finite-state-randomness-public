@@ -381,23 +381,3 @@ theorem finiteTurns_consumedSegment_uniform_length
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.Control.trace_transfer_of_rank
-#print axioms Agafonov.Algthermo.Storage.Control.atSnapshot_window_iff
-#print axioms Agafonov.Algthermo.Storage.Control.time_window_eq
-#print axioms Agafonov.Algthermo.Storage.Control.time_spec_of_snapshot_some
-#print axioms Agafonov.Algthermo.Storage.Control.snapshot_window_eq
-#print axioms Agafonov.Algthermo.Storage.Control.trace_exists_before
-#print axioms Agafonov.Algthermo.Storage.Control.trace_tape_of_defined
-#print axioms Agafonov.Algthermo.Storage.wager_weight_le_one
-#print axioms Agafonov.Algthermo.Storage.storage_mass_bounds
-#print axioms Agafonov.Algthermo.Storage.defined_of_wordMass_pos
-#print axioms Agafonov.Algthermo.Storage.storage_success_cofinal
-#print axioms Agafonov.Algthermo.Storage.pushdown_success_nonneg
-#print axioms Agafonov.Algthermo.Storage.pushdown_success_positive_windows
-#print axioms Agafonov.Algthermo.Storage.snapshotClock_trace
-#print axioms Agafonov.Algthermo.Storage.read_le_snapshotClock
-#print axioms Agafonov.Algthermo.Storage.successful_windows_defined
-#print axioms Agafonov.Algthermo.Storage.successful_tape_heights_defined
-#print axioms Agafonov.Algthermo.Storage.stackAt_length_of_defined_trace
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_consumedSegment_uniform_length

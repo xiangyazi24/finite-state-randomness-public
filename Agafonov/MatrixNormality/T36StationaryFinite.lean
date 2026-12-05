@@ -326,9 +326,3 @@ theorem t36_caseTwoSentence_iff_stationaryFiniteSystem {q m : ℕ}
         (decodeAlgebraicMatrixFamily I.entries.entries)).symm
 
 end Agafonov
-
-#print axioms Agafonov.t36_massStableRow_iff_shortDefects
-#print axioms Agafonov.t36_caseTwoSentence_iff_stationary_short
-#print axioms Agafonov.t36_stationaryFiniteSystem_iff_conditions
-#print axioms Agafonov.t36_stationaryFiniteSystem_exists_iff
-#print axioms Agafonov.t36_caseTwoSentence_iff_stationaryFiniteSystem

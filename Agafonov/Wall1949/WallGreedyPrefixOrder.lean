@@ -545,15 +545,5 @@ theorem wallGreedy_w_order
     (2 ^ (n - k - 1)) (2 ^ (k - 1) - 1)
     hml hx0 hx hy i j hi hj hviForm hvjForm
 
-#print axioms Agafonov.Wall1949.wallGreedyIndexForState_spec_val
-#print axioms Agafonov.Wall1949.wallGreedy_prefix_suffix_word_identity_one
-#print axioms Agafonov.Wall1949.wallGreedy_prefix_suffix_word_identity_zero
-#print axioms Agafonov.Wall1949.wallGreedy_prefix_suffix_div_one
-#print axioms Agafonov.Wall1949.wallGreedy_prefix_suffix_div_zero
-#print axioms Agafonov.Wall1949.wallGreedy_prefix_suffix_high_predecessor_one
-#print axioms Agafonov.Wall1949.wallGreedy_prefix_suffix_high_predecessor_zero
-#print axioms Agafonov.Wall1949.wallGreedy_odd_before_even
-#print axioms Agafonov.Wall1949.wallGreedy_prefix_suffix_order
-#print axioms Agafonov.Wall1949.wallGreedy_w_order
 
 end Agafonov.Wall1949

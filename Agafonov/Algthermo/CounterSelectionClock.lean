@@ -260,17 +260,3 @@ theorem selectedWord_tape_length_surjective (keep : Word → Bool) (x : Tape)
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.Control.selectionStep_cases
-#print axioms Agafonov.Algthermo.Storage.Control.selectionTrace_rank_le_length
-#print axioms Agafonov.Algthermo.Storage.Control.selectionTrace_rank_mono
-#print axioms Agafonov.Algthermo.Storage.Control.firstReadRank_after_read
-#print axioms Agafonov.Algthermo.Storage.Control.not_firstReadRank_after_silent
-#print axioms Agafonov.Algthermo.Storage.Control.selectionSnapshot_of_minimal
-#print axioms Agafonov.Algthermo.Storage.Control.selectionLate_minimal
-#print axioms Agafonov.Algthermo.Storage.Control.selectionDecision_of_snapshot
-#print axioms Agafonov.Algthermo.Storage.selectedWord_tape_formula
-#print axioms Agafonov.Algthermo.Storage.selectedWord_tape_succ
-#print axioms Agafonov.Algthermo.Storage.selectedWord_tape_zero
-#print axioms Agafonov.Algthermo.Storage.selectedWord_tape_length_le
-#print axioms Agafonov.Algthermo.Storage.selectedWord_tape_length_surjective

@@ -611,7 +611,3 @@ theorem wallUD_weyl_forward (f : ℕ → ℝ) (hf : WallUD f)
   simpa only [hi, hfun] using ht
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallWeylSum
-#print axioms Agafonov.Wall1949.wallUD_tendsto_continuous_average
-#print axioms Agafonov.Wall1949.wallUD_weyl_forward

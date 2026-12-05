@@ -570,9 +570,3 @@ theorem HolzerCorollaryEighteenStatement_holds : HolzerCorollaryEighteenStatemen
   exact ⟨lift .definedTime (Or.inl rfl), lift .full (Or.inr rfl)⟩
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.unary_deterministic_full
-#print axioms Agafonov.Holzer.holzerDi_head_mono
-#print axioms Agafonov.Holzer.HolzerCorollaryEighteenStatement_holds
-
-#print axioms Agafonov.Holzer.unary_separation_lift

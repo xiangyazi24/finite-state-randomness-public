@@ -225,10 +225,3 @@ theorem selectionOutputRate_adim_le {b h q r : ℕ} (hb : 2 ≤ b) (hh : 0 < h)
   exact (Real.rpow_le_rpow_of_exponent_le hbR hexp).trans hgain
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.smoothSelectionGambler_pos
-#print axioms Agafonov.Algthermo.smoothSelectionGambler_run
-#print axioms Agafonov.Algthermo.smoothSelectionGambler_factor
-#print axioms Agafonov.Algthermo.smoothSelectionGambler_capital
-#print axioms Agafonov.Algthermo.exists_positiveSelectionCapital
-#print axioms Agafonov.Algthermo.selectionOutputRate_adim_le

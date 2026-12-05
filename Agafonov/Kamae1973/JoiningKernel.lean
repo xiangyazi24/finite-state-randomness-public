@@ -117,8 +117,3 @@ theorem conditionalBlockKernel_disintegrates
         rw [mul_inv_cancel₀ h, one_mul]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.nonempty_left_of_joining
-#print axioms Agafonov.Kamae1973.conditionalBlockKernel_nonneg
-#print axioms Agafonov.Kamae1973.conditionalBlockKernel_sum
-#print axioms Agafonov.Kamae1973.conditionalBlockKernel_disintegrates

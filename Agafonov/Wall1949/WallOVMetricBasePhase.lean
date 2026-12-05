@@ -626,6 +626,3 @@ theorem metricOsc_integral_bound
       simpa only [one_mul] using htotal
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.metricOsc_eq_char
-#print axioms Agafonov.Wall1949.metricOsc_integral_bound

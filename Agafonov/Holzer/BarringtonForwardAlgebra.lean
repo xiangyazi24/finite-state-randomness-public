@@ -319,20 +319,5 @@ theorem barringtonFormula_exists {n : ℕ} (f : HolzerFormula n) :
         rw [barringtonComplement_correct _ _ _ hrc x]
         cases f.eval x <;> cases g.eval x <;> rfl
 
-#print axioms barringtonTarget_moves
-#print axioms barringtonTarget_comm
-#print axioms barringtonValue_append
-#print axioms barringtonInstructionValue_inv
-#print axioms barringtonInverse_length
-#print axioms barringtonValue_inverse
-#print axioms barringtonInstructionValue_shift
-#print axioms barringtonValue_shift
-#print axioms barringtonShift_length
-#print axioms barringtonComplement_length
-#print axioms barringtonComplement_correct
-#print axioms barringtonConjoin_length
-#print axioms barringtonConjoin_value
-#print axioms barringtonConjoin_correct
-#print axioms barringtonFormula_exists
 
 end Agafonov.Holzer

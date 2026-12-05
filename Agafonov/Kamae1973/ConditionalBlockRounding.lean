@@ -370,10 +370,3 @@ theorem conditionalMixture_lOne_eq {U V : Type*}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.conditionalFirstLaw_sum_eq_one
-#print axioms Agafonov.Kamae1973.conditionalFirstLaw_nonneg
-#print axioms Agafonov.Kamae1973.conditionalFirstLaw_support
-#print axioms Agafonov.Kamae1973.conditionalRoundedCount_sum
-#print axioms Agafonov.Kamae1973.conditionalRoundedLaw_lOne
-#print axioms Agafonov.Kamae1973.conditionalMixture_lOne_eq

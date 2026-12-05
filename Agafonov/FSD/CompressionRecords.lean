@@ -390,29 +390,5 @@ theorem exists_ratio_lt (S : Sequence) {t : ℝ} (ht : fsCompressionRatio S < t)
   obtain ⟨r, ⟨C,hC,he⟩, hr⟩ := exists_lt_of_csInf_lt (compressionRates_nonempty S) ht
   exact ⟨C, hC, he.symm ▸ hr⟩
 
-#print axioms Compressor.runFrom_append
-#print axioms Compressor.outputFrom_append
-#print axioms Compressor.endStateFrom_append
-#print axioms Compressor.injective_runFrom_reachable
-#print axioms Compressor.out_length_le_max
-#print axioms Compressor.output_length_le
-#print axioms Compressor.maxOutputLength_pos
-#print axioms Compressor.copy_output
-#print axioms Compressor.copy_il
-#print axioms Compressor.prefixRatio_bounds
-#print axioms Compressor.ratio_nonneg
-#print axioms Compressor.ratio_le_of_cofinal
-#print axioms Compressor.cofinal_lt_of_ratio_lt
-#print axioms Compressor.blockWeight_pos
-#print axioms Compressor.blockWeight_zero
-#print axioms Compressor.blockWeight_succ
-#print axioms Compressor.output_fiber_card
-#print axioms Compressor.zeroRun_il
-#print axioms zeroRunExample_holds
-#print axioms compressorBlockWeightBound_holds
-#print axioms fsCompressionRatio_le
-#print axioms fsCompressionRatio_nonneg
-#print axioms fsCompressionRatio_le_one
-#print axioms exists_ratio_lt
 
 end Agafonov.FSD

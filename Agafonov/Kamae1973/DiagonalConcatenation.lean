@@ -373,10 +373,3 @@ theorem diagonalCuts_succ {S : Set ℕ} (hS : S.Infinite)
   exact Classical.choose_spec (hS.exists_gt (b m (diagonalCuts hS b b0 m)))
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_lt_cut
-#print axioms Agafonov.Kamae1973.diagonalPaste_eq
-#print axioms Agafonov.Kamae1973.diagonalPaste_window_count_le
-#print axioms Agafonov.Kamae1973.diagonalPaste_disagreement_le
-#print axioms Agafonov.Kamae1973.diagonal_block_error
-#print axioms Agafonov.Kamae1973.tendsto_zero_of_segment_bound

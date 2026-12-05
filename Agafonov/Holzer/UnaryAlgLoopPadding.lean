@@ -194,12 +194,5 @@ theorem exists_total_code_at_paddedCutoff (n B e : ℕ) (hq : 0 < codeQ e) :
   rw [if_neg (Nat.ne_of_gt hq)]
   exact hCut.trans (le_max_right _ _)
 
-#print axioms totalStateCount_le_sq
-#print axioms dfsState_card
-#print axioms totalTab_count
-#print axioms initCutoff_le_paddedCutoff
-#print axioms padded_halvings_le_cutoff
-#print axioms paddedCutoff_le_iff
-#print axioms exists_total_code_at_paddedCutoff
 
 end Agafonov.Holzer.Alg

@@ -364,8 +364,3 @@ def propositionTwentyThreeStatement : Prop :=
         exhaustiveChargedWork a k n ≤ a^(C * a^n)
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.codedWord_length
-#print axioms Agafonov.Becher.A3.goodSet_no_patterns
-#print axioms Agafonov.Becher.A3.allRationalGood_zero
-#print axioms Agafonov.Becher.A3.prefixes_lengths

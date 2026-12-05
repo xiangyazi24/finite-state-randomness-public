@@ -314,8 +314,3 @@ theorem wallTheta_tendsto_one :
     hlower tendsto_const_nhds hlower_bound hupper_bound
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallCycleReal_rational
-#print axioms Agafonov.Wall1949.wallTheta_strict_bounds
-#print axioms Agafonov.Wall1949.wallTheta_bounds
-#print axioms Agafonov.Wall1949.wallTheta_tendsto_one

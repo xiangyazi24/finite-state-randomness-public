@@ -128,5 +128,3 @@ theorem nestedAffineFloor_conditionFour
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.nestedAffineFloor_conditionFour

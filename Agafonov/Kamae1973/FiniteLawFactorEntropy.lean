@@ -182,7 +182,6 @@ theorem finiteLawEntropy_pushforward_le
     _ = finiteLawEntropy p := by
       rw [hzero, add_zero]
 
-#print axioms finiteLawEntropy_pushforward_le
 
 end
 

@@ -520,7 +520,3 @@ theorem HolzerCorollaryElevenStatement_holds : HolzerCorollaryElevenStatement :=
 end
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerConstantWidth_subset_nuDi
-#print axioms Agafonov.Holzer.HolzerTheoremTenStatement_holds
-#print axioms Agafonov.Holzer.HolzerCorollaryElevenStatement_holds

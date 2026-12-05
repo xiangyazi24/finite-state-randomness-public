@@ -153,5 +153,3 @@ theorem winSign (B : ℕ) (j : Fin n) (k : Option (Fin n)) (hne : j ∉ k) :
     · exact (Function.update_of_ne hr _ _).trans (hf r hL)
 
 end Agafonov.Holzer.Alg
-
-#print axioms Agafonov.Holzer.Alg.winSign

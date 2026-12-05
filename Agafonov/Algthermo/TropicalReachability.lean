@@ -261,20 +261,3 @@ theorem tropicalRun_cyclic_of_rank_eq {b d : ℕ} (M : WeightedEdges b d)
 end WeightedEdges
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalReaches_refl
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalReaches_trans
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalReaches_edge
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRun_reaches
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalReachRank_le_card
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalReachRank_le
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalReachRank_lt
-#print axioms Agafonov.Algthermo.WeightedEdges.mem_tropicalClassStates
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalClassStates_self
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalClassSize_pos
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalClassEmbedding_mem
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalClass_liftRun
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRun_inClass_of_endpoints
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalClass_connected
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalClass_outgoing
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRun_cyclic_of_rank_eq

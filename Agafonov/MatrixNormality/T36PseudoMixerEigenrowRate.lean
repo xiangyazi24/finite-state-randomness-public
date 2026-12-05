@@ -146,7 +146,3 @@ theorem t36_eigenrow_geometric_rate {q m : ℕ}
   exact hRate u hu k hk
 
 end Agafonov
-
-#print axioms Agafonov.t36_listPseudoMixes_wordMatrix
-#print axioms Agafonov.t36_pseudoMixes_normalized_eigenrow_unique
-#print axioms Agafonov.t36_eigenrow_geometric_rate

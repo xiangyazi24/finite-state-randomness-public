@@ -111,9 +111,3 @@ theorem wallEntropy_localized_value (ε r : ℝ) (hε : 0 < ε)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.wallEntropy_zero
-#print axioms Agafonov.Algthermo.wallEntropy_half
-#print axioms Agafonov.Algthermo.wallInverseReward
-#print axioms Agafonov.Algthermo.wallInverse_supercritical
-#print axioms Agafonov.Algthermo.wallEntropy_localized_value

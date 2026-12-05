@@ -195,7 +195,3 @@ theorem t36CaseZeroBoolOfTable_sentence_correct {q m : ℕ}
     (t36_caseZero_sentence_iff I).symm
 
 end Agafonov
-
-#print axioms Agafonov.t36ClosedStateBool_correct
-#print axioms Agafonov.t36CaseZeroBoolOfTable_correct
-#print axioms Agafonov.t36CaseZeroBoolOfTable_sentence_correct

@@ -158,11 +158,3 @@ theorem event_frequency_limit_of_eventually_iff (P Q : ℕ → Prop) {z : ℝ}
     exact Nat.cast_le.mpr (count_le_add_cutoff Q P B N (fun t ht => (hB t ht).mpr))
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.exists_sorted_slope_groups
-
-#print axioms Agafonov.Algthermo.eventually_nonnegative_slope_bases
-
-#print axioms Agafonov.Algthermo.grouped_word_event
-
-#print axioms Agafonov.Algthermo.event_frequency_limit_of_eventually_iff

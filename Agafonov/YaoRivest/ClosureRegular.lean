@@ -611,14 +611,3 @@ theorem c1IntersectionRegularStatement_holds : c1IntersectionRegularStatement :=
 end
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.c1_step_iff
-#print axioms Agafonov.MultiheadLanguage.c1_reach_iff
-#print axioms Agafonov.MultiheadLanguage.c1_accepts_iff
-#print axioms Agafonov.MultiheadLanguage.c1_deterministic
-#print axioms Agafonov.MultiheadLanguage.c1_stay_pos
-#print axioms Agafonov.MultiheadLanguage.c1_union_accepts
-#print axioms Agafonov.MultiheadLanguage.c1UnionStatement_holds
-#print axioms Agafonov.MultiheadLanguage.c1_regular_deterministic
-#print axioms Agafonov.MultiheadLanguage.c1_regular_accepts
-#print axioms Agafonov.MultiheadLanguage.c1IntersectionRegularStatement_holds

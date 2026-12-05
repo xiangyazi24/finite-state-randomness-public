@@ -260,8 +260,3 @@ theorem counterFiniteWord_entropy (m : ℕ) (G : CounterGambler m)
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.counterMass_product
-#print axioms Agafonov.Algthermo.Storage.counterMass_prefix_mono
-#print axioms Agafonov.Algthermo.Storage.counterWindow_entropy
-#print axioms Agafonov.Algthermo.Storage.counterFiniteWord_entropy

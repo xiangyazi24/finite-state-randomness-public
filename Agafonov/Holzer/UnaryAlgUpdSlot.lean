@@ -12,8 +12,6 @@ affine pass leaves the low part of `Y` in the slot and the carry in the register
 division `dv_exec`.
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer.Alg
 
@@ -126,7 +124,7 @@ theorem us_hi (B : ℕ) (j : Fin n) :
     (.sub (.add (.reg (Lr n 5)) (.reg (rNP n))) (.add (.reg (Lr n 11)) (.reg (rNM n))))
     ?_ (by simp [Ex.dep]; show 5 ≤ 12; omega) (plain_ge (i := 54) (by omega) (by omega)).1 ?_ ?_
   · intro r hr
-    simp only [Ex.regs, List.mem_append, List.mem_singleton, List.not_mem_nil, or_false] at hr
+    simp only [Ex.regs, List.mem_append, List.mem_singleton] at hr
     rcases hr with (rfl | rfl) | (rfl | rfl)
     · exact plain_Lr n 5
     · exact plain_ge (i := 57) (by omega) (by omega)

@@ -227,8 +227,3 @@ theorem ADSD_normalAt_iff_upperBlockDivergence_eq_zero_of_supported
   · exact ADSD_normalAt_of_upperBlockDivergence_eq_zero α S k
 
 end Agafonov
-
-#print axioms Agafonov.ADSD_normalAt_of_upperBlockDivergence_eq_zero
-#print axioms Agafonov.ADSD_upperBlockDivergence_eq_zero_of_normalAt_supported
-#print axioms Agafonov.ADSD_normalAt_iff_upperBlockDivergence_eq_zero_of_supported
-

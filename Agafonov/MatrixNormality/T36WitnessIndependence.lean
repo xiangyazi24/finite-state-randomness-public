@@ -287,6 +287,3 @@ theorem t36_selected_eigenrow_cases_independent
   exact not_congr hTwo
 
 end Agafonov
-
-#print axioms Agafonov.t36_caseTwoPolynomial_transfer
-#print axioms Agafonov.t36_selected_eigenrow_cases_independent

@@ -675,23 +675,3 @@ theorem twoWay_univ_mem_rdi (α : Type) (k : ℕ) (sense : Bool) :
   simp
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twoWayLetter_left
-#print axioms Agafonov.MultiheadLanguage.twoWayLetter_right
-#print axioms Agafonov.MultiheadLanguage.twoWay_mem_legalActions
-#print axioms Agafonov.MultiheadLanguage.twoWay_no_left_at_zero
-#print axioms Agafonov.MultiheadLanguage.twoWayStep_iff_legal
-#print axioms Agafonov.MultiheadLanguage.twoWayStep_deterministic
-#print axioms Agafonov.MultiheadLanguage.twoWayPaddedReach_exists
-#print axioms Agafonov.MultiheadLanguage.twoWayReachAt_padded
-#print axioms Agafonov.MultiheadLanguage.twoWayDataIndependent_prefix
-#print axioms Agafonov.MultiheadLanguage.oneWayToTwoWay_initial_step
-#print axioms Agafonov.MultiheadLanguage.oneWayToTwoWay_language
-#print axioms Agafonov.MultiheadLanguage.oneWayToTwoWay_deterministic
-#print axioms Agafonov.MultiheadLanguage.oneWayToTwoWay_padded_succ
-#print axioms Agafonov.MultiheadLanguage.oneWayToTwoWay_dataIndependent
-#print axioms Agafonov.MultiheadLanguage.oneWay_rdi_subset_twoWay
-#print axioms Agafonov.MultiheadLanguage.twoWayConstant_language
-#print axioms Agafonov.MultiheadLanguage.twoWayConstant_deterministic
-#print axioms Agafonov.MultiheadLanguage.twoWayConstant_uniformDuration
-#print axioms Agafonov.MultiheadLanguage.twoWay_univ_mem_rdi

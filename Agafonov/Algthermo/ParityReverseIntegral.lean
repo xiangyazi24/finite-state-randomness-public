@@ -150,8 +150,3 @@ theorem parityReverseCylinder_bounds
     hpositive hinterval
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.measurableSet_parityCylinder
-#print axioms Agafonov.Algthermo.parityCylinder_cons_one
-#print axioms Agafonov.Algthermo.parityCylinder_integral_ratio_bounds
-#print axioms Agafonov.Algthermo.parityReverseCylinder_bounds

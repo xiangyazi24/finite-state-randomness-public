@@ -63,7 +63,5 @@ theorem upperFrequencyDimension_holds : upperFrequencyDimensionStatement := by
   have hm := relative_le_dim (UpperFrequency a)
   exact ⟨le_antisymm (hm.trans hu) hl, le_antisymm hu (hl.trans hm)⟩
 
-#print axioms rationalFrequencyDimension_holds
-#print axioms upperFrequencyDimension_holds
 
 end Agafonov.FSD

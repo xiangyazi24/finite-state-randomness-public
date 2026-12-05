@@ -182,7 +182,3 @@ theorem quotaBlockSelect_sum {b : ℕ} {Q : Type*}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.quotaBlockSelect_length
-#print axioms Agafonov.Algthermo.quotaBlockSelect_agrees
-#print axioms Agafonov.Algthermo.quotaBlockSelect_sum

@@ -466,14 +466,3 @@ theorem twelveMarkerPhasesStatement_holds : twelveMarkerPhasesStatement := by
   exact ⟨ps, by omega, hpart, hreal⟩
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelvePaddedTrace_succ_cases
-#print axioms Agafonov.MultiheadLanguage.twelvePaddedTrace_reaches
-#print axioms Agafonov.MultiheadLanguage.twelvePaddedTrace_eq
-#print axioms Agafonov.MultiheadLanguage.twelvePaddedTrace_pos_le
-#print axioms Agafonov.MultiheadLanguage.twelvePaddedTrace_pos_mono
-#print axioms Agafonov.MultiheadLanguage.twelvePaddedTrace_add_eq
-#print axioms Agafonov.MultiheadLanguage.twelvePaddedTrace_terminal_add
-#print axioms Agafonov.MultiheadLanguage.twelveHorizonStatement_holds
-#print axioms Agafonov.MultiheadLanguage.twelveRightStatus_spec
-#print axioms Agafonov.MultiheadLanguage.twelveMarkerPhasesStatement_holds

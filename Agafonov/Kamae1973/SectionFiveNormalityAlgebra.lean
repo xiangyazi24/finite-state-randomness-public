@@ -53,7 +53,3 @@ theorem conditionTwo_cancel_left
   exact hcomp x hx
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.ConditionThree.exists_normal_preimage
-#print axioms Agafonov.Kamae1973.conditionTwo_comp
-#print axioms Agafonov.Kamae1973.conditionTwo_cancel_left

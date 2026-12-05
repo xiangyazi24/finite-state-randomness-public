@@ -161,11 +161,5 @@ theorem probabilisticBettingAutomata_iff_normal_univ
       exists_pba_ESuccess_of_not_normal_ulift.{u} hq X hX
     exact @h S hS B hB
 
-#print axioms ProbabilisticBettingAutomaton.transport
-#print axioms ProbabilisticBettingAutomaton.transport_stateCapital
-#print axioms ProbabilisticBettingAutomaton.transport_expectedCapital
-#print axioms ProbabilisticBettingAutomaton.transport_ESucceeds_iff
-#print axioms exists_pba_ESuccess_of_not_normal_ulift
-#print axioms probabilisticBettingAutomata_iff_normal_univ
 
 end Agafonov

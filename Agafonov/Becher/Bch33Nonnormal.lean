@@ -238,9 +238,3 @@ theorem exists_nonuniform_aligned_limit_of_not_normal {b : ℕ}
   simpa [p] using hpiGap
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.isNormal_iff_alignedBlockFrequency_tendsto
-#print axioms Agafonov.Becher.exists_deviation_of_not_tendsto
-#print axioms Agafonov.Becher.exists_strictlyIncreasing_bad_cutoffs
-#print axioms Agafonov.Becher.exists_aligned_block_limit_subsequence
-#print axioms Agafonov.Becher.exists_nonuniform_aligned_limit_of_not_normal

@@ -118,5 +118,3 @@ theorem finiteStateDimension_chain_of_strongSuccess_nonempty
         simpa [hsEq] using hs_mem
       exact finiteStateStrongDimension_le_of_mem hmemOne
   exact ⟨finiteStateDimension_nonneg α S, horder, hupper⟩
-
-#print axioms Agafonov.finiteStateDimension_chain_of_strongSuccess_nonempty

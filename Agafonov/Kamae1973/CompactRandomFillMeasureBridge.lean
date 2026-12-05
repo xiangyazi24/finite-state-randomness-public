@@ -218,7 +218,3 @@ theorem quantizedNoiseMeasure_eq_map
   rw [← quantizationLetterMeasure_eq_map P q]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.quantizationLetterMeasure_eq_map
-#print axioms Agafonov.Kamae1973.weightedNormal_event_measurable
-#print axioms Agafonov.Kamae1973.quantizedNoiseMeasure_eq_map

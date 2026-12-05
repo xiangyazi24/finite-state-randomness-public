@@ -432,9 +432,3 @@ theorem wallLexLE_complement
           (wallCyclicWindowLex_bit_complement_lt (D j) (G j)).1 hlt
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallCyclicWindow_succ_value
-#print axioms Agafonov.Wall1949.wallCyclicWindow_injective_of_deBruijn
-#print axioms Agafonov.Wall1949.wallLexLE_of_first_difference
-#print axioms Agafonov.Wall1949.wallCyclicDeBruijn_complement
-#print axioms Agafonov.Wall1949.wallLexLE_complement

@@ -237,8 +237,3 @@ theorem matrixComponentPressure_continuousAt {b d : ℕ} (M : WeightedEdges b d)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.matrixMass_pos_legal
-#print axioms Agafonov.Algthermo.matrixComponentMass_logBound
-#print axioms Agafonov.Algthermo.matrixComponentPressure_lipschitz
-#print axioms Agafonov.Algthermo.matrixComponentPressure_continuousAt

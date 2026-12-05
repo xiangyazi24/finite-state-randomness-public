@@ -88,6 +88,5 @@ theorem writeMoves_run {B W M : ℕ} (ρ : Fin (Rn n) → ℕ) (hc : Ex.Clean (e
   rw [heq] at h
   exact h
 
-#print axioms writeMoves_run
 
 end Agafonov.Holzer.Alg

@@ -398,18 +398,3 @@ theorem selectorClass_exists_keep {b q : ℕ}
     selectorClass_later S C hC x hN hi, hk⟩
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectorSelect_eq_selectedWord
-#print axioms Agafonov.Algthermo.selectorRetained_eq_length
-#print axioms Agafonov.Algthermo.selectorRetained_add
-#print axioms Agafonov.Algthermo.selectorProduces_output
-#print axioms Agafonov.Algthermo.selectorNormal_shift_iff
-#print axioms Agafonov.Algthermo.normal_extends_word
-#print axioms Agafonov.Algthermo.selectorClass_run_mem
-#print axioms Agafonov.Algthermo.selectorNormal_enters_class
-#print axioms Agafonov.Algthermo.selectorClass_later
-#print axioms Agafonov.Algthermo.selectorClass_common_word
-#print axioms Agafonov.Algthermo.normalWord_forces_density
-#print axioms Agafonov.Algthermo.selectorClass_word_density
-#print axioms Agafonov.Algthermo.selectorClass_positiveDensity
-#print axioms Agafonov.Algthermo.selectorClass_exists_keep

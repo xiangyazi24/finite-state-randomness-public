@@ -191,7 +191,6 @@ theorem mixed_balanced_coding {a b d q : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hd 
     exact (le_div_iff₀ hpos).mpr (by simpa only [one_mul] using hle)
   simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hreal
 
-#print axioms mixed_balanced_coding
 
 end
 

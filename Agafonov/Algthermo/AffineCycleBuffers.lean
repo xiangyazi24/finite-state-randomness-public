@@ -263,10 +263,3 @@ theorem affineCycleRead_tape {b k m L : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.exists_affineCycleSchedule
-#print axioms Agafonov.Algthermo.affineCycleWindow_tape
-#print axioms Agafonov.Algthermo.affineCycleShift_tape
-#print axioms Agafonov.Algthermo.affineCycleSideFor_tape
-#print axioms Agafonov.Algthermo.affineCycleMemoryNext_tape
-#print axioms Agafonov.Algthermo.affineCycleRead_tape

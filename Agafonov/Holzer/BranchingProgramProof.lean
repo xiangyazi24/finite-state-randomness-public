@@ -134,9 +134,3 @@ theorem slotWidth_bound {k q : ℕ} (M : HolzerNonuniformMachine Bool k q) :
     rw [programSlot_card]
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.programSlot_card
-#print axioms Agafonov.Holzer.slotReach_iff_run
-#print axioms Agafonov.Holzer.slotAccepts_iff
-#print axioms Agafonov.Holzer.slotEdge_unique
-#print axioms Agafonov.Holzer.slotWidth_bound

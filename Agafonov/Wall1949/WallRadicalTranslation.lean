@@ -513,5 +513,3 @@ theorem wall_classV_not_closed_of_sqrt_absolutelyNormal
     simpa only [sub_add_cancel] using (hshift ρ hroot)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_classV_not_closed_of_sqrt_absolutelyNormal

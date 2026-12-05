@@ -96,5 +96,3 @@ theorem uncovered_splice_false {k q b n : ℕ} (A : Machine Sigma3 k q)
   exact mixWord_not_mem_langPal b n hb f g a hne hmem
 
 end Agafonov.YaoRivest
-
-#print axioms Agafonov.YaoRivest.uncovered_splice_false

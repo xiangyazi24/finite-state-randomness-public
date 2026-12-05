@@ -443,5 +443,3 @@ theorem finiteStateDimension_dirac_classification {b : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.finiteStateDimension_dirac_classification

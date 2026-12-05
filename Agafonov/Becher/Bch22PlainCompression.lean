@@ -735,6 +735,3 @@ theorem normal_rho_eq_one {b : ℕ} (hb : 2 ≤ b) (x : ℕ → Fin b) (hx : IsN
     normal_ratio_ge_one hb x hx M hM hacc
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.normal_ratio_ge_one
-#print axioms Agafonov.Becher.normal_rho_eq_one

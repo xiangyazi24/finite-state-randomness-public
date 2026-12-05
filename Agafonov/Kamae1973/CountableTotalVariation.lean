@@ -288,6 +288,3 @@ theorem countableProbability_subset_tendsto
   exact lt_of_le_of_lt hbound hsmall
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.countableProbability_totalVariation_tendsto
-#print axioms Agafonov.Kamae1973.countableProbability_subset_tendsto

@@ -678,14 +678,3 @@ theorem ComputedDigitsStatement_holds : ComputedDigitsStatement := by
     exact (List.getElem_eq_getD (h := hi) z).symm
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.codedWord_primrec
-#print axioms Agafonov.Becher.A3.locateCode_primrec
-#print axioms Agafonov.Becher.A3.enumEmission_primrec
-#print axioms Agafonov.Becher.A3.rationalTest_primrec
-#print axioms Agafonov.Becher.A3.rationalGood_primrec
-#print axioms Agafonov.Becher.A3.allRationalGood_primrec
-#print axioms Agafonov.Becher.A3.cylinderCount_primrec
-#print axioms Agafonov.Becher.A3.bestLetter_primrec
-#print axioms Agafonov.Becher.A3.prefixes_primrec
-#print axioms Agafonov.Becher.A3.ComputedDigitsStatement_holds

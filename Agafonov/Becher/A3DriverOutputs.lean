@@ -391,24 +391,3 @@ theorem copying_computes_of_productive {a : ℕ} {Q : Type} (M : CompleteDriver 
     rw [prefix_length]
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.CompleteDriver.emissionSelector_run
-#print axioms Agafonov.Becher.A3.CompleteDriver.emissionSelector_select_succ
-#print axioms Agafonov.Becher.A3.CompleteDriver.exchange_run
-#print axioms Agafonov.Becher.A3.CompleteDriver.exchange_emission
-#print axioms Agafonov.Becher.A3.CompleteDriver.exchange_localBalance
-#print axioms Agafonov.Becher.A3.totalEmissions_exchange
-#print axioms Agafonov.Becher.A3.localBalance_exchange
-#print axioms Agafonov.Becher.A3.SerialDriver.completeTable_next
-#print axioms Agafonov.Becher.A3.SerialDriver.completeTable_run
-#print axioms Agafonov.Becher.A3.SerialDriver.completeTable_label
-#print axioms Agafonov.Becher.A3.SerialDriver.label_allowed
-#print axioms Agafonov.Becher.A3.SerialTransducer.run_cursor
-#print axioms Agafonov.Becher.A3.SerialTransducer.run_emission_select
-#print axioms Agafonov.Becher.A3.SerialTransducer.emission_select_produces
-#print axioms Agafonov.Becher.A3.selections_of_totalEmissions
-#print axioms Agafonov.Becher.A3.shuffles_of_totalEmissions
-#print axioms Agafonov.Becher.A3.copying_run
-#print axioms Agafonov.Becher.A3.copying_computes_of_productive
-
-#print axioms Agafonov.Becher.A3.CompleteDriver.exchange_discrepancy

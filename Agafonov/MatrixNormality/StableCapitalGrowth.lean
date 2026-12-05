@@ -361,9 +361,3 @@ theorem rowLive_goodWord_iff {q m N : ℕ}
         mul_le_mul_of_nonneg_left (rowLive_le_mass M v hv) hC
 
 end Agafonov
-
-#print axioms Agafonov.wordMatrix_nonneg
-#print axioms Agafonov.rowLive_peel_word
-#print axioms Agafonov.rowLive_letter_increment
-#print axioms Agafonov.rowLive_word_growth
-#print axioms Agafonov.rowLive_goodWord_iff

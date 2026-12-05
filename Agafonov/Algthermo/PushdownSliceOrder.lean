@@ -345,14 +345,3 @@ theorem pushCost_le_logMass (G : PushdownGambler) (w : Word) (k N : ℕ)
     _ = _ := readCost_sum_eq_logMass G w hpos
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.slice_positions_later_below
-#print axioms Agafonov.Algthermo.Storage.lastVisit_le_of_blockTimes
-#print axioms Agafonov.Algthermo.Storage.lastVisit_mono_height
-#print axioms Agafonov.Algthermo.Storage.exists_blockTime_height_le
-#print axioms Agafonov.Algthermo.Storage.lastVisit_mem_blockTimes
-#print axioms Agafonov.Algthermo.Storage.sliceCost_eq_paidRanks_sum
-#print axioms Agafonov.Algthermo.Storage.slicePaidRanks_subset_block
-#print axioms Agafonov.Algthermo.Storage.slicePaidRanks_disjoint_same_owner
-
-#print axioms Agafonov.Algthermo.Storage.pushCost_le_logMass

@@ -9,7 +9,6 @@ import Agafonov.Holzer.UnaryDiag
 Both destroy the counter register `C`, which ends at `0`.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer
 

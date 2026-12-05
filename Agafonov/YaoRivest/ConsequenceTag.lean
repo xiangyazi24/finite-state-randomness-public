@@ -655,5 +655,3 @@ theorem yrTheorem4_lower (hc : c1ComplementStatement) :
   omega
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.yrTheorem4_lower

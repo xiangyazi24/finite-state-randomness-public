@@ -517,17 +517,3 @@ theorem wallSum_abnormal_abnormal_abnormal (r : ℕ) (hr : 2 ≤ r) :
   all_goals simpa using wallClassII_rat_not r hr (0 : ℚ)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallClassII_exists
-#print axioms Agafonov.Wall1949.wallClassII_int_mul
-#print axioms Agafonov.Wall1949.wallClassII_neg_iff
-#print axioms Agafonov.Wall1949.wallClassII_add_int_iff
-#print axioms Agafonov.Wall1949.wallClassII_rat_not
-#print axioms Agafonov.Wall1949.wallDigitsReal_add_noCarry
-#print axioms Agafonov.Wall1949.wallClassII_two_nonClassII_sum
-#print axioms Agafonov.Wall1949.wallSum_normal_normal_normal
-#print axioms Agafonov.Wall1949.wallSum_normal_normal_abnormal
-#print axioms Agafonov.Wall1949.wallSum_normal_abnormal_normal
-#print axioms Agafonov.Wall1949.wallSum_normal_abnormal_abnormal
-#print axioms Agafonov.Wall1949.wallSum_abnormal_abnormal_normal
-#print axioms Agafonov.Wall1949.wallSum_abnormal_abnormal_abnormal

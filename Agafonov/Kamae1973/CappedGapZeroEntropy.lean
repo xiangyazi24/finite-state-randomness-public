@@ -210,5 +210,3 @@ theorem cappedGap_limit_entropy_zero
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.cappedGap_limit_entropy_zero

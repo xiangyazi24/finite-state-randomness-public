@@ -130,8 +130,3 @@ theorem orderedTrack_rational_predictor {j k : ℕ} (hk : 2 ≤ k)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.frequency_init_track
-#print axioms Agafonov.Algthermo.dropLastTrack_frequency_limit
-#print axioms Agafonov.Algthermo.orderedTrack_frequency_limit
-#print axioms Agafonov.Algthermo.orderedTrack_rational_predictor

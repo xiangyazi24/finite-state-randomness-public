@@ -403,11 +403,3 @@ theorem pinningPressure : PinningPressureStatement := by
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.pinningEnergy_nonneg
-#print axioms Agafonov.Algthermo.pinningEnergy_isWordEnergy
-#print axioms Agafonov.Algthermo.uniformEnergy_le_pressureAtLength
-#print axioms Agafonov.Algthermo.uniformMeanEnergy_eq_zero_of_flat_pressure
-#print axioms Agafonov.Algthermo.pinningFreePressure_gt_one
-#print axioms Agafonov.Algthermo.normalTemperatures_pinning
-#print axioms Agafonov.Algthermo.pinningPressure

@@ -512,5 +512,3 @@ theorem exists_fixed_accuracy_joining_lift
     ν β S hβ r ε hr hε
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_fixed_accuracy_joining_lift

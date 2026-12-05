@@ -10,7 +10,6 @@ index `rV` and the code `rE0` it computes the defined flag `rDef`, the destinati
 moves `rMv h`, mirroring `Diag.codeAct`.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

@@ -132,6 +132,3 @@ theorem t36_pseudoMixing_word_of_reaches {q m : ℕ}
   exact listPseudoMixes_positive_word hq M G hGnonempty hGclosed w hw
 
 end Agafonov
-
-#print axioms Agafonov.t36_bottomComponentCertificate_of_reaches
-#print axioms Agafonov.t36_pseudoMixing_word_of_reaches

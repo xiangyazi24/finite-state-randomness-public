@@ -99,7 +99,3 @@ theorem regComp_testBit_value {r : ℕ} {f g : (Fin r → ℕ) → ℕ}
     simp [hz]
 
 end Agafonov.FSD
-
-#print axioms Agafonov.FSD.regComp_spectrumExponent
-#print axioms Agafonov.FSD.regComp_spectrumWidth
-#print axioms Agafonov.FSD.regComp_testBit_value

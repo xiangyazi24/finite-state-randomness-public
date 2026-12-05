@@ -131,6 +131,5 @@ theorem totalized_code_exceeds_cutoff (n B : ℕ) (hB : 2 ≤ B) :
     _ ≤ 2 ^ codeQ E := Nat.pow_le_pow_right (by omega) hle
     _ ≤ E := pow_codeQ_le (hpos.trans_le (codeQ_le_code E))
 
-#print axioms totalized_code_exceeds_cutoff
 
 end Agafonov.Holzer.Alg

@@ -488,10 +488,6 @@ theorem gamblerCompressorAligned_holds : gamblerCompressorAlignedStatement := by
   intro G k hk C h hG hcap hspec w _
   exact gamblerCompressorBound_holds G k hk C h hG hcap hspec w
 
-#print axioms compressionPrefixCode_holds
-#print axioms gamblerCompressorConstruction_holds
-#print axioms gamblerCompressorAligned_holds
-#print axioms gamblerCompressorBound_holds
 
 end
 

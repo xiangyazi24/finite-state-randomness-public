@@ -240,10 +240,3 @@ theorem pba_expectedCapital_exponential_convergence
   exact hbound n
 
 end Agafonov
-
-#print axioms Agafonov.pbaFinCard_pos
-#print axioms Agafonov.pbaFinMatrix_nonneg
-#print axioms Agafonov.pbaFinMatrix_superfair
-#print axioms Agafonov.pbaFinStartRow_nonneg
-#print axioms Agafonov.pba_expectedCapital_reindex
-#print axioms Agafonov.pba_expectedCapital_exponential_convergence

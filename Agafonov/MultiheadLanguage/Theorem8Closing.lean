@@ -431,5 +431,3 @@ theorem closingClaim_holds (K : ℕ) (hK : 3 ≤ K) :
       exact haccept
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.closingClaim_holds

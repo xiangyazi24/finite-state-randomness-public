@@ -116,10 +116,3 @@ theorem adsdBoundaryCodeEnumeration_surjective :
 
 end
 end Agafonov
-
-#print axioms Agafonov.adsdBoundaryGamblerCode_countable
-#print axioms Agafonov.adsdBoundaryP_half_le
-#print axioms Agafonov.adsdBoundaryCode_default
-#print axioms Agafonov.adsdBoundaryGamblerCode_nonempty
-#print axioms Agafonov.adsdBoundaryCodeEnumeration
-#print axioms Agafonov.adsdBoundaryCodeEnumeration_surjective

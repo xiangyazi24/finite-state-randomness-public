@@ -239,5 +239,3 @@ theorem pair_limit_implies_marginals
     exact hsum
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.pair_limit_implies_marginals

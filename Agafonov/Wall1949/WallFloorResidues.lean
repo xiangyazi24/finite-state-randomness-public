@@ -206,6 +206,3 @@ theorem wall_floor_residue_prescription_infinite
       _ = b n := ZMod.natCast_zmod_val (b n)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_floor_neg_of_noninteger
-#print axioms Agafonov.Wall1949.wall_floor_residue_prescription_infinite

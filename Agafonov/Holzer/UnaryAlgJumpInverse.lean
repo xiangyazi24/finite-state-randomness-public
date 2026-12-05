@@ -186,7 +186,5 @@ theorem jumpPrepareDivisor (B : ℕ) (hB : B.Prime) :
   · rw [hD, hS, hMag]; exact ht.factored
   · rw [hD]; exact hcop
 
-#print axioms jumpFindInverse
-#print axioms jumpPrepareDivisor
 
 end Agafonov.Holzer.Alg

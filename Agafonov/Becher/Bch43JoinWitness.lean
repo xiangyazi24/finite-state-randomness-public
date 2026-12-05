@@ -151,5 +151,3 @@ theorem normal_join_not_independent : normalJoinNotIndependentStatement := by
   exact ⟨y, x, hy, hx, hjoinNormal, hnot⟩
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.normal_join_not_independent

@@ -261,8 +261,5 @@ theorem wallConcatStream_isNormal_of_ratio
   exact wallConcatStream_isNormal_conditionG n
     (wallConditionG_of_ratio n hstrict hratio) horder c hc
 
-#print axioms Agafonov.Wall1949.wallConcatStream_isNormal_conditionG
-#print axioms Agafonov.Wall1949.wallConcatStream_classII_conditionG
-#print axioms Agafonov.Wall1949.wallConcatStream_isNormal_of_ratio
 
 end Agafonov.Wall1949

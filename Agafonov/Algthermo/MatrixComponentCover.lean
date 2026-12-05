@@ -154,7 +154,3 @@ theorem matrixEndpoint_of_componentCover {b d : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.matrixComponentPartition_upper
-#print axioms Agafonov.Algthermo.matrixPressure_cover_of_returnEntries
-#print axioms Agafonov.Algthermo.matrixEndpoint_of_componentCover

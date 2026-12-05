@@ -108,6 +108,3 @@ theorem exists_uncovered {ι : Type*} [LinearOrder ι] (k b : ℕ) (t : ι → F
     exact (Nat.not_le_of_lt hb hc).elim
 
 end Agafonov.YaoRivest
-
-#print axioms Agafonov.YaoRivest.covered_card_le
-#print axioms Agafonov.YaoRivest.exists_uncovered

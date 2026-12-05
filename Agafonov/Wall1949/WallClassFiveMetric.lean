@@ -49,8 +49,3 @@ theorem wallClassIII_ae :
   simpa only [Nat.cast_pow, ← pow_mul] using h
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallClassV_ae
-#print axioms Agafonov.Wall1949.wallClassIV_ae
-#print axioms Agafonov.Wall1949.wallClassII_ae
-#print axioms Agafonov.Wall1949.wallClassIII_ae

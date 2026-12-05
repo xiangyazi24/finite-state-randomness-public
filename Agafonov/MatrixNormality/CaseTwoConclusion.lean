@@ -510,8 +510,3 @@ theorem caseTwo_claimNine_conclusion {q m : ℕ}
   exact caseTwoConclusion_of_relative_rate hq M hM hsf α hα hrate
 
 end Agafonov
-
-#print axioms Agafonov.caseTwo_mass_supermartingale
-#print axioms Agafonov.caseTwo_claimSix_mass_bound
-#print axioms Agafonov.caseTwo_claimSix_eventual
-#print axioms Agafonov.caseTwo_claimNine_conclusion

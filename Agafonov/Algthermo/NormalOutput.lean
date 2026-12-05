@@ -580,24 +580,3 @@ theorem boolAffineOrthogonal_finTwo (z : ℕ → Bool) :
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.centeredSourceWord_sum
-#print axioms Agafonov.Algthermo.offsetAffineForm_cell
-#print axioms Agafonov.Algthermo.offsetWordOrthogonality
-#print axioms Agafonov.Algthermo.selectedOffsets_zero
-#print axioms Agafonov.Algthermo.selectedOffsets_strictMono
-#print axioms Agafonov.Algthermo.selectedOffsets_last
-#print axioms Agafonov.Algthermo.selectedOffsets_mask
-#print axioms Agafonov.Algthermo.selectedRange_filter
-#print axioms Agafonov.Algthermo.selectedLetter_weighted_sum
-#print axioms Agafonov.Algthermo.selectedLetter_centered_tendsto
-#print axioms Agafonov.Algthermo.selectedLetter_frequency
-#print axioms Agafonov.Algthermo.conditionalBits_nonnegative
-#print axioms Agafonov.Algthermo.boolPastEntropy_nonnegative
-
-#print axioms Agafonov.Algthermo.pastObservation_recode
-#print axioms Agafonov.Algthermo.conditionalBits_injective
-#print axioms Agafonov.Algthermo.pastEntropy_recode
-#print axioms Agafonov.Algthermo.affineOrthogonal_recode
-#print axioms Agafonov.Algthermo.boolPastEntropy_finTwo
-#print axioms Agafonov.Algthermo.boolAffineOrthogonal_finTwo

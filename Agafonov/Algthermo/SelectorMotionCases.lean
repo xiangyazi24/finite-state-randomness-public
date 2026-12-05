@@ -107,7 +107,3 @@ theorem selectorMotion_cases {q : ℕ} (R : SelectionRule 2 1 (Fin q))
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectorFreeState_succ
-#print axioms Agafonov.Algthermo.selectorFreeState_eventually_recurrent
-#print axioms Agafonov.Algthermo.selectorMotion_cases

@@ -481,30 +481,5 @@ theorem scanEnd_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState 
       exact hr
 
 
-#print axioms Agafonov.Holzer.Alg.DfsRows.PhaseRegs.drained
-#print axioms Agafonov.Holzer.Alg.DfsRows.PhaseRegs.readPort
-#print axioms Agafonov.Holzer.Alg.DfsRows.portRegs_vertex
-#print axioms Agafonov.Holzer.Alg.DfsRows.portRegs_port
-#print axioms Agafonov.Holzer.Alg.DfsRows.portRegs_sourceState
-#print axioms Agafonov.Holzer.Alg.DfsRows.portRegs_sourceView
-#print axioms Agafonov.Holzer.Alg.DfsRows.drained_vertex
-#print axioms Agafonov.Holzer.Alg.DfsRows.drained_port
-#print axioms Agafonov.Holzer.Alg.DfsRows.reverseMove_ok
-#print axioms Agafonov.Holzer.Alg.DfsRows.reversedMoves_run
-#print axioms Agafonov.Holzer.Alg.DfsRows.PortRegs.read
-#print axioms Agafonov.Holzer.Alg.DfsRows.PortRegs.drain
-#print axioms Agafonov.Holzer.Alg.DfsRows.PortRegs.updateTest
-#print axioms Agafonov.Holzer.Alg.DfsRows.PortRegs.markerCheck
-#print axioms Agafonov.Holzer.Alg.DfsRows.scanNext_terms
-#print axioms Agafonov.Holzer.Alg.DfsRows.scanNext_const
-#print axioms Agafonov.Holzer.Alg.DfsRows.scanNext_keep
-#print axioms Agafonov.Holzer.Alg.DfsRows.emitProbe_reverse
-#print axioms Agafonov.Holzer.Alg.DfsRows.port_drained_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.searchSource_ok
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowCorrect.eqBranch_yes
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowCorrect.eqBranch_no
-#print axioms Agafonov.Holzer.Alg.DfsRows.scanPort_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.probePort_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.scanEnd_spec
 
 end Agafonov.Holzer.Alg.DfsRows

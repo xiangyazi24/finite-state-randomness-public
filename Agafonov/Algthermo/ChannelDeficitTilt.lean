@@ -341,11 +341,3 @@ theorem channelMoment_tiltLogCost {Ω : Type*} [Fintype Ω]
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.channelMoment_cauchySchwarz
-#print axioms Agafonov.Algthermo.channelMoment_deficitCount
-#print axioms Agafonov.Algthermo.channelCut_abs
-#print axioms Agafonov.Algthermo.channelMoment_cutCorrelation
-#print axioms Agafonov.Algthermo.exists_channelCutoff
-#print axioms Agafonov.Algthermo.channelMoment_commonTilt
-#print axioms Agafonov.Algthermo.channelMoment_tiltLogCost

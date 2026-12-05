@@ -377,12 +377,5 @@ theorem compressorGamblerBound_holds : compressorGamblerBoundStatement := by
   exact (Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp).trans (hl.trans
     (by simpa only [Real.rpow_natCast] using hg))
 
-#print axioms Compressor.flatMap_blocks_length
-#print axioms Compressor.exists_blocks
-#print axioms compressorGamblerConstruction_holds
-#print axioms compressorGamblerPartialBlock_holds
-#print axioms compressorGamblerBlocks_holds
-#print axioms compressorGamblerAligned_holds
-#print axioms compressorGamblerBound_holds
 
 end Agafonov.FSD

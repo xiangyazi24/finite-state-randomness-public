@@ -56,7 +56,5 @@ theorem holzerDefinedTimeCorollaryTwentySeven_holds :
     (holzerTheoremTwentySix_holds .full (Or.inl rfl)) holzerLemmaSeven_holds
     HolzerIndexedProjection_closed_nc
 
-#print axioms holzerDefinedTimeTheoremTwentySix_holds
-#print axioms holzerDefinedTimeCorollaryTwentySeven_holds
 
 end Agafonov.Holzer

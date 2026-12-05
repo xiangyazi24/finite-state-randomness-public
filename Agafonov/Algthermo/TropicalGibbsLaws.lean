@@ -431,8 +431,3 @@ theorem tropicalUniformPartition_exists_gibbsLaw {b : ℕ} (ψ : List (Fin b) �
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.tropicalMassPhaseLaw_eq_cylinder
-#print axioms Agafonov.Algthermo.tropicalMassCyclicFamily_upper_uniform
-#print axioms Agafonov.Algthermo.tropicalMassCyclicFamily_lower_uniform
-#print axioms Agafonov.Algthermo.tropicalUniformPartition_exists_gibbsLaw

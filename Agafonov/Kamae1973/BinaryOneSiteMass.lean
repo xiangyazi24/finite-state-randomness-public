@@ -146,7 +146,3 @@ theorem positiveEntropy_binary_oneMass
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.binary_true_mass_pos_of_entropyRate_pos
-#print axioms Agafonov.Kamae1973.binary_true_mass_lt_one_of_entropyRate_pos
-#print axioms Agafonov.Kamae1973.positiveEntropy_binary_oneMass

@@ -223,9 +223,3 @@ theorem consumedSegment_length_le_one_of_block_lower_bound
     (minHeight_eq_start_of_block_lower_bound G w k i hbound)
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.height_eventually_nondecreasing_of_finiteTurns
-#print axioms Agafonov.Algthermo.Storage.finiteTurns_of_eventual_height_nondecrease
-#print axioms Agafonov.Algthermo.Storage.minHeight_eq_start_of_block_lower_bound
-#print axioms Agafonov.Algthermo.Storage.consumedSegment_length_le_one_of_minHeight
-#print axioms Agafonov.Algthermo.Storage.consumedSegment_length_le_one_of_block_lower_bound

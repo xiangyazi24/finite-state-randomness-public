@@ -66,8 +66,5 @@ theorem probabilisticBettingAutomata_iff_normal
     obtain ⟨S, hS, B, hB⟩ := exists_pba_ESuccess_of_not_normal hq X hX
     exact @h S hS B hB
 
-#print axioms pba_expectedCapital_bounded_of_normal
-#print axioms normal_implies_no_pba_ESuccess
-#print axioms probabilisticBettingAutomata_iff_normal
 
 end Agafonov

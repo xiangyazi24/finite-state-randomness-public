@@ -240,7 +240,3 @@ theorem affineBlockSample_uniform_of_no_gain {b h r d : ℕ} (hb : 2 ≤ b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.affineProfile_of_failed_frequency
-#print axioms Agafonov.Algthermo.affineProbeGain_of_nonuniform_profile
-#print axioms Agafonov.Algthermo.affineBlockSample_uniform_of_no_gain

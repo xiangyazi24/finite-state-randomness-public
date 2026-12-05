@@ -303,16 +303,3 @@ def plainRatioCompatibilityStatement : Prop :=
 
 end
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.SequentialTable.runFrom_nil
-#print axioms Agafonov.Becher.A2.SequentialTable.endState_nil
-#print axioms Agafonov.Becher.A2.SequentialTable.output_nil
-#print axioms Agafonov.Becher.A2.SequentialTable.runFrom_append
-#print axioms Agafonov.Becher.A2.SequentialTable.copy_run_output
-#print axioms Agafonov.Becher.A2.SequentialTable.copy_lossless
-#print axioms Agafonov.Becher.A2.SequentialTable.withEmptySecond_empty
-#print axioms Agafonov.Becher.A2.informationUnit_pos
-#print axioms Agafonov.Becher.A2.SequentialTable.prefixRatio_zero
-#print axioms Agafonov.Becher.A2.SequentialTable.prefixRatio_eq_wordRatio
-#print axioms Agafonov.Becher.A2.unaryRunFrom_nil
-#print axioms Agafonov.Becher.A2.toA1_total

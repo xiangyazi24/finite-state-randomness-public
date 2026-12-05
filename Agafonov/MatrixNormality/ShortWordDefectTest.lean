@@ -225,6 +225,3 @@ theorem caseTwo_riskZero_iff_shortWordDefects {q m : ℕ}
       hq M hM hsf y hy hpos).mpr hdef
 
 end Agafonov
-
-#print axioms Agafonov.wordRisk_normalized_eq_zero_iff_wordDefects_zero
-#print axioms Agafonov.caseTwo_riskZero_iff_shortWordDefects

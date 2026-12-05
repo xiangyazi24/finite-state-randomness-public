@@ -217,10 +217,3 @@ theorem discrepancyFiniteLanguage {b q k : ℕ} (hb : 2 ≤ b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.discrepancyEqualIntervalBound
-#print axioms Agafonov.Algthermo.discrepancySelectionIntervals
-#print axioms Agafonov.Algthermo.discrepancyReplayCursor_invariant
-#print axioms Agafonov.Algthermo.discrepancyRunStateBank
-#print axioms Agafonov.Algthermo.discrepancyFiniteSimulation
-#print axioms Agafonov.Algthermo.discrepancyFiniteLanguage

@@ -309,8 +309,6 @@ theorem DCReg.out {lab : (Fin r → ℕ) → ℕ → ℕ} {c : (Fin r → ℕ) �
     (TReg.mk (RegComp.const r 1) (RegComp.sub hl (RegComp.const r 6)) hqa hqb)
     (TReg.mk (RegComp.const r 0) (RegComp.const r 0) hcode hcode)
 
-#print axioms Agafonov.Holzer.DCReg.step
-#print axioms Agafonov.Holzer.DCReg.out
 
 end
 

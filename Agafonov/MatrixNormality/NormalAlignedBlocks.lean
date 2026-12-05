@@ -144,8 +144,6 @@ theorem tSeven_aligned_bad_eventually_le {q : ℕ}
   exact le_of_lt hmul
 
 
-#print axioms tSeven_aligned_bad_frequency
-#print axioms tSeven_aligned_bad_eventually_le
 
 
 end Agafonov

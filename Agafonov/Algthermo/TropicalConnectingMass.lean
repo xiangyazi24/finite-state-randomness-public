@@ -361,14 +361,3 @@ theorem tropicalWordMass_extension_lower {b d : ℕ} (M : WeightedEdges b d)
 end WeightedEdges
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRun_join
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRun_cut
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWordMass_nonneg
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRunMass_le_wordMass
-#print axioms Agafonov.Algthermo.WeightedEdges.exists_tropicalWordMass_run
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWordMass_eq_energy
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWordMass_append_le
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWordMass_connecting_lower
-#print axioms Agafonov.Algthermo.WeightedEdges.exists_tropicalRun_length
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWordMass_extension_lower

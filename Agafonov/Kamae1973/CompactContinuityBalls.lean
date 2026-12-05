@@ -139,5 +139,3 @@ theorem exists_nontrivial_continuity_ball
       · exact zero_le
     exact (ne_of_gt hypos) hyzero
   exact ⟨x, r, hrpos, hnull, hxpos, hlt⟩
-
-#print axioms Agafonov.Kamae1973.exists_nontrivial_continuity_ball

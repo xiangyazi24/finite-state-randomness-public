@@ -364,21 +364,3 @@ theorem strongSuccess_initial_scale_iff {α : Type u} {T : Type v}
 
 end Multihead
 end Agafonov
-
-#print axioms Agafonov.MultiheadGambler.gale_nil
-#print axioms Agafonov.MultiheadGambler.gale_snoc
-#print axioms Agafonov.MultiheadGambler.gale_sum_snoc
-#print axioms Agafonov.MultiheadGambler.gale_equation
-#print axioms Agafonov.MultiheadGambler.gale_nonneg
-#print axioms Agafonov.MultiheadGambler.gale_zero
-#print axioms Agafonov.MultiheadGambler.gale_scale
-#print axioms Agafonov.MultiheadGambler.gale_mono
-#print axioms Agafonov.Multihead.success_iff_limsupInfinite
-#print axioms Agafonov.Multihead.strongSuccess_iff_liminfInfinite
-#print axioms Agafonov.Multihead.strongSuccess_implies_success
-#print axioms Agafonov.Multihead.success_scale_iff
-#print axioms Agafonov.Multihead.strongSuccess_scale_iff
-#print axioms Agafonov.Multihead.success_gale_mono
-#print axioms Agafonov.Multihead.strongSuccess_gale_mono
-#print axioms Agafonov.Multihead.success_initial_scale_iff
-#print axioms Agafonov.Multihead.strongSuccess_initial_scale_iff

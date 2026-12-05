@@ -105,5 +105,3 @@ theorem ergodic_corr_iff_mean_ergodic
     exact tendsto_sub_nhds_zero_iff.mp (squeeze_zero_norm' hbound hsq)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.ergodic_corr_iff_mean_ergodic

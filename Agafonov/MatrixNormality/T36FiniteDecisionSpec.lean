@@ -231,11 +231,3 @@ def T36CaseTwoSentence {q m : ℕ} (I : T36InputCode q m) : Prop :=
 
 end
 end Agafonov
-
-#print axioms Agafonov.t36_input_nonneg_superfair
-#print axioms Agafonov.t36_input_alphabet_pos
-#print axioms Agafonov.t36_caseZero_sentence_iff
-#print axioms Agafonov.t36BoundedSupportPathDecidable
-#print axioms Agafonov.t36_input_bottom_component_exists
-#print axioms Agafonov.t36_caseOneAt_iff_positiveRisk
-#print axioms Agafonov.t36_caseTwoAt_iff_riskZero

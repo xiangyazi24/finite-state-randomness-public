@@ -244,11 +244,3 @@ theorem twelveUnaryGuardStatement_holds : twelveUnaryGuardStatement := by
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveUnaryEncode_state
-#print axioms Agafonov.MultiheadLanguage.twelveUnaryEncode_test
-#print axioms Agafonov.MultiheadLanguage.twelveUnary_nonneg
-#print axioms Agafonov.MultiheadLanguage.twelveUnary_congruence
-#print axioms Agafonov.MultiheadLanguage.twelveUnaryProduct_test
-#print axioms Agafonov.MultiheadLanguage.twelveUnaryComplement_test
-#print axioms Agafonov.MultiheadLanguage.twelveUnaryGuardStatement_holds

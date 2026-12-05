@@ -156,8 +156,3 @@ theorem twelveMotion_increment (B n t : ℕ) (g : Fin (B+1)) (x y z : ℕ)
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_counter_magnitude
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_interval_bound
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_phase_capacity
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_increment

@@ -341,7 +341,5 @@ theorem markerScan_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
     exact h
   exact RMExec.seq hclear (RMExec.seq hloop (RMExec.seq hcopy hback))
 
-#print axioms markerTravel_run
-#print axioms markerScan_run
 
 end Agafonov.Holzer.Alg

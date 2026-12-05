@@ -318,7 +318,7 @@ theorem metric_base_powers : MetricBasePowers := by
         apply Finset.sum_congr rfl
         intro j _hj
         simp [char]
-        ring
+        ring_nf
       have hfun :
           (fun N : ℕ =>
             (∑ j ∈ Finset.range N, metricObservable h (j + 1) β) /
@@ -343,5 +343,3 @@ theorem metric_base_powers : MetricBasePowers := by
   exact hUD
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.metric_base_powers

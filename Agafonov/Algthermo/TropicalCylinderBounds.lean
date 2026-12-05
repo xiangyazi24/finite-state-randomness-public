@@ -246,8 +246,3 @@ theorem tropicalMassCylinderSum_connecting_lower {b : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.tropicalMassCylinderSum_nonneg
-#print axioms Agafonov.Algthermo.tropicalMassCylinderSum_upper
-#print axioms Agafonov.Algthermo.tropicalMassExtensionSum_connecting_lower
-#print axioms Agafonov.Algthermo.tropicalMassCylinderSum_connecting_lower

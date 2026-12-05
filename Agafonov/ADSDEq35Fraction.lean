@@ -25,6 +25,5 @@ theorem ADSD_eqThirtyFive_fraction_le
     A / C ≤ N / C := div_le_div_of_nonneg_right hAB hC.le
     _ ≤ N / B := div_le_div_of_nonneg_left (hA.trans hAB) hB hBC
 
-#print axioms ADSD_eqThirtyFive_fraction_le
 
 end Agafonov

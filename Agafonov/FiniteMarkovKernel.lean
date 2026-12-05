@@ -169,14 +169,3 @@ theorem markovPathMeasure_isProbabilityMeasure (P : Matrix S S ℝ)
   infer_instance
 
 end Agafonov
-
-#print axioms Agafonov.finiteWeightedDiracMeasure_singleton
-#print axioms Agafonov.finiteWeightedDiracMeasure_univ
-#print axioms Agafonov.finiteWeightedDiracMeasure_isProbabilityMeasure
-#print axioms Agafonov.markovInitialMeasure_isProbabilityMeasure
-#print axioms Agafonov.markovRowMeasure_singleton
-#print axioms Agafonov.markovRowMeasure_isProbabilityMeasure
-#print axioms Agafonov.markovStepKernel_singleton
-#print axioms Agafonov.markovStepKernel_isMarkovKernel
-#print axioms Agafonov.markovHistoryKernel_isMarkovKernel
-#print axioms Agafonov.markovPathMeasure_isProbabilityMeasure

@@ -281,7 +281,3 @@ theorem HolzerTheoremFiveRegularStatement_holds : HolzerTheoremFiveRegularStatem
     exact holzer_oneHead_regular M
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerRegular_subset_di
-#print axioms Agafonov.Holzer.holzerRegular_subset_uniform
-#print axioms Agafonov.Holzer.HolzerTheoremFiveRegularStatement_holds

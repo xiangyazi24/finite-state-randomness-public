@@ -243,12 +243,3 @@ theorem empiricalCentered_late_correlation {D : Type*}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.exists_adjacent_variance_drop
-#print axioms Agafonov.Algthermo.exists_empiricalVariance_drop
-#print axioms Agafonov.Algthermo.empiricalCentered_abs_le
-#print axioms Agafonov.Algthermo.empiricalMean_refinement_test_bound
-#print axioms Agafonov.Algthermo.empiricalCentered_refinement_test_bound
-#print axioms Agafonov.Algthermo.empiricalFiberMean_filter_context
-#print axioms Agafonov.Algthermo.empiricalCentered_correlation_filter_context
-#print axioms Agafonov.Algthermo.empiricalCentered_late_correlation

@@ -55,5 +55,3 @@ theorem hasLinearGrowth_comp
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.hasLinearGrowth_comp

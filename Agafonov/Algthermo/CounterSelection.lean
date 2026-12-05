@@ -228,9 +228,3 @@ theorem counterSelection : counterSelectionStatement := by
 
 end
 end Agafonov.Algthermo.Storage
-
-#check (Agafonov.Algthermo.Storage.counterSelection : Agafonov.Algthermo.Storage.counterSelectionStatement)
-#print axioms Agafonov.Algthermo.Storage.selectionDensity_le_one
-#print axioms Agafonov.Algthermo.Storage.selectionGambler_succeeds
-#print axioms Agafonov.Algthermo.Storage.counterSelection_success_bound
-#print axioms Agafonov.Algthermo.Storage.counterSelection

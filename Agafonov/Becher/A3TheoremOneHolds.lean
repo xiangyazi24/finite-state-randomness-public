@@ -23,5 +23,3 @@ theorem theoremOneStatement_holds : theoremOneStatement :=
     ProductiveSelectionDefectStatement_holds EmissionBalanceStatement_holds
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.theoremOneStatement_holds

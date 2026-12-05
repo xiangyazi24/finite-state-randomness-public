@@ -26,5 +26,3 @@ theorem theorem7 : theorem7Statement := by
     simpa using h9
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.theorem7

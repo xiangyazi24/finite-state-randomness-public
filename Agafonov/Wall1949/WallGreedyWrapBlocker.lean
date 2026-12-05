@@ -242,8 +242,3 @@ theorem wallGreedy_wrap_blocker
   · omega
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallGreedy_w_index_ge
-#print axioms Agafonov.Wall1949.wallGreedy_u_successor
-#print axioms Agafonov.Wall1949.wallGreedy_wrap_blocker
-

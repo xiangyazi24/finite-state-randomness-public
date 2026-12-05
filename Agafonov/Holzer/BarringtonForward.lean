@@ -168,14 +168,5 @@ theorem HolzerBarringtonForwardStatement_holds : HolzerBarringtonForwardStatemen
       (fun x => (F w.length).eval x) barringtonTarget_moves (hp w.length).2
       (HolzerBPInput w)).symm
 
-#print axioms barringtonNode_step
-#print axioms barringtonLayered_width
-#print axioms barringtonLayered_depth
-#print axioms barringtonLayered_det
-#print axioms barringtonLayered_reach
-#print axioms barringtonLayered_accepts
-#print axioms barringtonLayered_correct
-#print axioms barringtonPow_bound
-#print axioms HolzerBarringtonForwardStatement_holds
 
 end Agafonov.Holzer

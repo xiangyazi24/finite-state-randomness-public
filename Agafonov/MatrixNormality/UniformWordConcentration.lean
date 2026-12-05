@@ -443,6 +443,3 @@ theorem wordSupermartingale_azuma {q : ℕ} (hq : 0 < q)
   simpa [P, V] using hprob
 
 end Agafonov
-
-#print axioms Agafonov.wordSupermartingale_maximal
-#print axioms Agafonov.wordSupermartingale_azuma

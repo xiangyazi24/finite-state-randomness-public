@@ -261,14 +261,3 @@ theorem wallProfile_density_between (x : ℕ → Fin 2)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.wallRate_nonneg
-#print axioms Agafonov.Algthermo.wallPressure_halfBound
-#print axioms Agafonov.Algthermo.wallProfile_mass_le_half
-#print axioms Agafonov.Algthermo.wallProfile_entropy_interior
-#print axioms Agafonov.Algthermo.wallEntropy_continuous
-#print axioms Agafonov.Algthermo.wallProfile_entropy_bound
-#print axioms Agafonov.Algthermo.wallReturnDensity_unitInterval
-#print axioms Agafonov.Algthermo.wallProfile_of_densityCluster
-#print axioms Agafonov.Algthermo.wallDensity_extrema_profiles
-#print axioms Agafonov.Algthermo.wallProfile_density_between

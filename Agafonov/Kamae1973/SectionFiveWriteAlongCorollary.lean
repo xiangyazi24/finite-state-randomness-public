@@ -64,5 +64,3 @@ theorem completelyDeterministic_writeAlong_iff
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.completelyDeterministic_writeAlong_iff

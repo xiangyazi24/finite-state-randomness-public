@@ -519,10 +519,3 @@ theorem caseOne_conclusion {q m : ℕ}
   exact (hNη N hN).trans hmono
 
 end Agafonov
-
-#print axioms Agafonov.caseOne_universalRiskWord
-#print axioms Agafonov.caseOne_claimThree
-#print axioms Agafonov.caseOne_claimFour
-#print axioms Agafonov.caseOne_wordProb_positive_exists
-#print axioms Agafonov.caseOne_stable_mass_zero
-#print axioms Agafonov.caseOne_conclusion

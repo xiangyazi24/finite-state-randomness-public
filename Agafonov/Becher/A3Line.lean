@@ -452,11 +452,3 @@ theorem lineWeightStatement_holds : lineWeightStatement := by
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.CompleteDriver.line_adj_edge_iff
-#print axioms Agafonov.Becher.A3.CompleteDriver.line_no_adj_none
-#print axioms Agafonov.Becher.A3.CompleteDriver.line_project_closed
-#print axioms Agafonov.Becher.A3.CompleteDriver.line_kernel_fiber
-#print axioms Agafonov.Becher.A3.lineWeightStatement_holds
-
-#print axioms Agafonov.Becher.A3.positiveAlphabetLineWeight_holds

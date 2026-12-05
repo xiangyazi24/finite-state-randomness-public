@@ -353,18 +353,5 @@ theorem numberedTotalTab_spec {k : ℕ} {t : Tab k} (ht : TabOk t) :
     · exact Or.inl ((hacc N).1 hrun)
     · exact Or.inr ((hblock N).1 hrun)
 
-#print axioms dfsNumberSize_eq
-#print axioms dfsStateNumber_decode
-#print axioms dfsStateDecode_number
-#print axioms dfsNumberEquiv
-#print axioms numberedCtl_halt_iff
-#print axioms numberedTotalTab_spec
-
-#print axioms dfsStateNumber_init
-#print axioms numberedCtlTab_act
-#print axioms numberedCtlTab_fin
-#print axioms numberedCtlTab_ok
-#print axioms numberedCtl_step
-#print axioms numberedCtl_run
 
 end Agafonov.Holzer.Diag

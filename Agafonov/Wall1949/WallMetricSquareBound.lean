@@ -236,5 +236,3 @@ theorem wallMetric_sq_integral_le (ρ : ℝ) (hρ : 1 < ρ) (h : ℤ) (hh : h �
       rw [hfactor]
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallMetric_sq_integral_le

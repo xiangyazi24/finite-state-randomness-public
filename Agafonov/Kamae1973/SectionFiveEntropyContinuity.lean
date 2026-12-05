@@ -133,5 +133,3 @@ theorem tendsto_finiteLawEntropy_sub_zero_of_lOne
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.tendsto_finiteLawEntropy_sub_zero_of_lOne

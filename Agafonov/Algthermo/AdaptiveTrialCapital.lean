@@ -278,17 +278,3 @@ theorem adaptiveCapital_pos_of_bets {b k : ℕ} {Q : Type*} [Fintype Q]
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trialBalance_pos
-#print axioms Agafonov.Algthermo.trialBalance_root
-#print axioms Agafonov.Algthermo.trialBalance_good_gt_one
-#print axioms Agafonov.Algthermo.trialBalance_step
-#print axioms Agafonov.Algthermo.trialPotential_pos
-#print axioms Agafonov.Algthermo.trialPotential_choose
-#print axioms Agafonov.Algthermo.trialWager_pos
-#print axioms Agafonov.Algthermo.trialWager_fair
-#print axioms Agafonov.Algthermo.trialReward_pos
-#print axioms Agafonov.Algthermo.trialPotential_step
-#print axioms Agafonov.Algthermo.trialPotential_log_lower
-#print axioms Agafonov.Algthermo.trialLog_step
-#print axioms Agafonov.Algthermo.adaptiveCapital_pos_of_bets

@@ -126,8 +126,6 @@ theorem genericAvoidsNowhereDense_holds : genericAvoidsNowhereDenseStatement := 
     rw [hp]
     simpa only [List.length_append] using hw
 
-#print axioms boxDimensionCover_holds
-#print axioms genericAvoidsNowhereDense_holds
 
 end
 end Agafonov.FSD.BHV

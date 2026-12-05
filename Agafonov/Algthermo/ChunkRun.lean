@@ -110,8 +110,3 @@ theorem phaseGaleLog_lower_chunks {b m k : ℕ} (hb : 0<b) (hm : 0<m) (hk : 0<k)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.codeChunk_length
-#print axioms Agafonov.Algthermo.codeChunks_flatten
-#print axioms Agafonov.Algthermo.cutoff_chunk_decomposition
-#print axioms Agafonov.Algthermo.phaseGaleLog_lower_chunks

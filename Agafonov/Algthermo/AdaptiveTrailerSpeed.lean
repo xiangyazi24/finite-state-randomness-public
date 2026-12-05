@@ -486,5 +486,3 @@ theorem trailerSpeed : TrailerSpeedStatement := by
     _ ≤ (G.position x n 0 : ℝ) := hdiv
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trailerSpeed

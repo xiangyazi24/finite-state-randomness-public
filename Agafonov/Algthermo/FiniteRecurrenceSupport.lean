@@ -163,11 +163,3 @@ theorem sparseRecurrentTrailerLetter {b q : ℕ}
     exact hs (positiveDensity_mono hd (fun _ hn => hn.1))
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteUniformCutoff
-#print axioms Agafonov.Algthermo.recurrentValue_of_frequent
-#print axioms Agafonov.Algthermo.eventually_recurrentValue
-#print axioms Agafonov.Algthermo.unboundedMonotoneClock
-#print axioms Agafonov.Algthermo.notPositiveDensity_small
-#print axioms Agafonov.Algthermo.sparseFrequency_subsequence
-#print axioms Agafonov.Algthermo.sparseRecurrentTrailerLetter

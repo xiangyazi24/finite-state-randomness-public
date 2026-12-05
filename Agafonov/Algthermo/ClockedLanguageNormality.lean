@@ -266,12 +266,3 @@ theorem clockedLanguageSelection : ClockedLanguageSelectionStatement := by
 
 end
 end Agafonov.Algthermo
-
-#check (Agafonov.Algthermo.clockedLanguageSelection :
-  Agafonov.Algthermo.ClockedLanguageSelectionStatement)
-#print axioms Agafonov.Algthermo.exists_positiveOneHead_exponentialGain
-#print axioms Agafonov.Algthermo.history_reindexedOblivious
-#print axioms Agafonov.Algthermo.clockedSelectionBets_capital
-#print axioms Agafonov.Algthermo.exists_window_length_of_exponential_bound
-#print axioms Agafonov.Algthermo.not_exponentialGain_clockedVirtualCapital
-#print axioms Agafonov.Algthermo.clockedLanguageSelection

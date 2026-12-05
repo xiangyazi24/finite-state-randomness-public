@@ -75,7 +75,3 @@ theorem allHeadGambling : AllHeadGamblingStatement :=
   allHeadGambling_of_affineGambling affineGambling
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.dimMH_eq_one_iff_all_dimH_eq_one
-#print axioms Agafonov.Algthermo.allHeadGambling_of_affineGambling
-#print axioms Agafonov.Algthermo.allHeadGambling

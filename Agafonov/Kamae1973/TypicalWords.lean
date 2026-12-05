@@ -267,6 +267,3 @@ theorem finite_mean_ergodic_typical_words
   linarith
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.mem_goodWords_iff
-#print axioms Agafonov.Kamae1973.finite_mean_ergodic_typical_words

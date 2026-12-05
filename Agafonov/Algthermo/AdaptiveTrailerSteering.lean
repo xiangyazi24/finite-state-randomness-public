@@ -438,14 +438,3 @@ theorem exists_actual_trailer_steering {b q : ℕ}
   · exact (he ⟨n + w.length, hr⟩).elim
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trailerVertexStep_actual
-#print axioms Agafonov.Algthermo.trailerVertex_state_succ
-#print axioms Agafonov.Algthermo.trailerVertex_position_succ
-#print axioms Agafonov.Algthermo.trailerWalk_append
-#print axioms Agafonov.Algthermo.trailerWalk_oneAdvance
-#print axioms Agafonov.Algthermo.actualTrailerWalk
-#print axioms Agafonov.Algthermo.trailerWalk_realized
-#print axioms Agafonov.Algthermo.trailerCovered_extend
-#print axioms Agafonov.Algthermo.exists_common_trailer_word
-#print axioms Agafonov.Algthermo.exists_actual_trailer_steering

@@ -299,16 +299,3 @@ theorem empiricalFiberSquaredError_perturbation {D : Type*} (I : Finset ℕ)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.empiricalFiberMean_centered
-#print axioms Agafonov.Algthermo.empiricalFiberMean_unit
-#print axioms Agafonov.Algthermo.empiricalCentered_weighted_sum
-#print axioms Agafonov.Algthermo.empiricalFiberSquaredError_nonneg
-#print axioms Agafonov.Algthermo.empiricalFiberSquaredError_decomposition
-#print axioms Agafonov.Algthermo.empiricalFiberSquaredError_le_predictor
-#print axioms Agafonov.Algthermo.empiricalFiberSquaredError_refinement
-#print axioms Agafonov.Algthermo.empiricalFiberSquaredError_refinement_le
-#print axioms Agafonov.Algthermo.empiricalCentered_self_correlation
-#print axioms Agafonov.Algthermo.empiricalFiberSquaredError_binary_le
-#print axioms Agafonov.Algthermo.empiricalFiberSquaredError_perturbation_le
-#print axioms Agafonov.Algthermo.empiricalFiberSquaredError_perturbation

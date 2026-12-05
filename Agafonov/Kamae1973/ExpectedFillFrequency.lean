@@ -329,5 +329,3 @@ theorem expectedWordFrequency_tendsto
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.expectedWordFrequency_tendsto

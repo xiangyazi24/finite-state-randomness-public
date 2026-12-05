@@ -551,5 +551,3 @@ theorem empiricalBits_factor {A C D : Type*}
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.empiricalBits_factor

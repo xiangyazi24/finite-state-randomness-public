@@ -315,10 +315,3 @@ theorem connectingPartition_logBounds (Z : ℕ→ℝ)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.connectingPartition_nonneg
-#print axioms Agafonov.Algthermo.connectingPartition_pos
-#print axioms Agafonov.Algthermo.connectingPartition_submultiplicative
-#print axioms Agafonov.Algthermo.connectingPartition_sum_lower
-#print axioms Agafonov.Algthermo.connectingPartition_product_lower
-#print axioms Agafonov.Algthermo.connectingPartition_logBounds

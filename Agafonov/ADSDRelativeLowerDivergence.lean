@@ -52,5 +52,3 @@ theorem relativeLowerDivergence_le_relativeUpperDivergence {b : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.relativeLowerDivergence_le_relativeUpperDivergence

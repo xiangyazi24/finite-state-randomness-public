@@ -280,7 +280,3 @@ theorem ADSD_sameIndex_blockLaw_gale_succeeds {b : ℕ}
 end
 
 end Agafonov
-
-#print axioms Agafonov.ADSD_sameIndex_blockLaw_gale_exponential
-#print axioms Agafonov.ADSD_sameIndex_blockLaw_gale_succeeds
-

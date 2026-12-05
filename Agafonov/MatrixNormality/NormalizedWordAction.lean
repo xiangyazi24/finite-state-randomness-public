@@ -81,8 +81,5 @@ theorem normalizedWordAction_rowMass {q m : ℕ}
   simp only [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
   exact inv_mul_cancel₀ hu
 
-#print axioms Agafonov.normalizedWordAction_continuousOn
-#print axioms Agafonov.normalizedWordAction_continuousAt
-#print axioms Agafonov.normalizedWordAction_rowMass
 
 end Agafonov

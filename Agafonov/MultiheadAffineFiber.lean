@@ -355,18 +355,3 @@ theorem conditional_union_exponential_tail_le
   union_exponential_tail_le (B u) (g u) (hg u) (hsum u) hML η
 
 end Agafonov.MultiheadAffineFiber
-
-#print axioms Agafonov.MultiheadAffineFiber.TriangularBlock.injective
-#print axioms Agafonov.MultiheadAffineFiber.TriangularBlock.card_domain
-#print axioms Agafonov.MultiheadAffineFiber.TriangularBlock.weighted_sum_le
-#print axioms Agafonov.MultiheadAffineFiber.TriangularBlock.average_le
-#print axioms Agafonov.MultiheadAffineFiber.TriangularBlock.tail_card_mul_le
-#print axioms Agafonov.MultiheadAffineFiber.TriangularBlock.tail_card_le
-#print axioms Agafonov.MultiheadAffineFiber.TriangularBlock.tail_fraction_le
-#print axioms Agafonov.MultiheadAffineFiber.conditional_weighted_sum_le
-#print axioms Agafonov.MultiheadAffineFiber.conditional_sum_le
-#print axioms Agafonov.MultiheadAffineFiber.union_tail_card_le
-#print axioms Agafonov.MultiheadAffineFiber.union_tail_fraction_le
-#print axioms Agafonov.MultiheadAffineFiber.exponent_identity
-#print axioms Agafonov.MultiheadAffineFiber.union_exponential_tail_le
-#print axioms Agafonov.MultiheadAffineFiber.conditional_union_exponential_tail_le

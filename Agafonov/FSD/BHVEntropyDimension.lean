@@ -189,17 +189,6 @@ theorem strongDimensionBlockEntropy_holds : strongDimensionBlockEntropyStatement
 theorem dimensionBlockEntropy_holds : dimensionBlockEntropyStatement :=
   dimensionBlockEntropy_of_classCompression classDimensionCompression_holds
 
-#print axioms classDimensionBlockEntropy_holds
-#print axioms dimensionCompression_holds
-#print axioms strongDimensionZivLempel_holds
-#print axioms strongDimensionBlockEntropy_holds
-#print axioms dimensionBlockEntropy_holds
-#print axioms classCompression_eq_entropy
-#print axioms classDimensionBlockEntropy_of_classCompression
-#print axioms dimensionBlockEntropy_of_classCompression
-#print axioms strongDimensionBlockEntropy_of_classCompression
-#print axioms strongDimensionZivLempel_of_classCompression
-#print axioms dimensionCompression_of_classCompression
 
 end
 end Agafonov.FSD.BHV

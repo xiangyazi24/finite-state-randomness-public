@@ -387,20 +387,3 @@ def c2Statement : Prop :=
 end
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.yr_langPal_subset_fields
-#print axioms Agafonov.MultiheadLanguage.yr_threshold_pos
-#print axioms Agafonov.MultiheadLanguage.yr_lang_complement_empty_mem
-#print axioms Agafonov.MultiheadLanguage.yr_lang_mismatch_on_fields
-#print axioms Agafonov.MultiheadLanguage.yr_lang_mismatch_empty_not_mem
-#print axioms Agafonov.MultiheadLanguage.yr_lang_mismatch_example
-#print axioms Agafonov.MultiheadLanguage.yr_slice_not_mismatch
-#print axioms Agafonov.MultiheadLanguage.yr_tagged_field_parse
-#print axioms Agafonov.MultiheadLanguage.yr_tagged_field_unique
-#print axioms Agafonov.MultiheadLanguage.yr_tagged_word_parse
-#print axioms Agafonov.MultiheadLanguage.yr_tagged_word_field_count
-#print axioms Agafonov.MultiheadLanguage.yr_tagged_word_unique
-#print axioms Agafonov.MultiheadLanguage.yr_tagged_shape_count
-#print axioms Agafonov.MultiheadLanguage.yr_lang_tag_empty_not_mem
-#print axioms Agafonov.MultiheadLanguage.yr_lang_tag_nonempty
-#print axioms Agafonov.MultiheadLanguage.yr_rd_subset_r

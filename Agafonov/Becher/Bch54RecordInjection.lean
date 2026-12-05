@@ -532,21 +532,3 @@ theorem acceptedPrefixes_ncard_le {b : ℕ} (hb : 2 ≤ b) (C : Transducer b 2)
     _ ≤ C.size * (K * n + 1) * b ^ N := hcard
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.splicePrefix_of_lt
-#print axioms Agafonov.Becher.splicePrefix_of_ge
-#print axioms Agafonov.Becher.Transducer.next_pos_mono
-#print axioms Agafonov.Becher.Transducer.config_pos_mono
-#print axioms Agafonov.Becher.Transducer.next_out_prefix
-#print axioms Agafonov.Becher.Transducer.config_out_prefix
-#print axioms Agafonov.Becher.Transducer.next_primary_suffix_congr
-#print axioms Agafonov.Becher.Transducer.config_primary_suffix_congr
-#print axioms Agafonov.Becher.Transducer.config_primary_prefix_congr
-#print axioms Agafonov.Becher.acceptedOutput_witness
-#print axioms Agafonov.Becher.list_getElem_eq_of_prefix
-#print axioms Agafonov.Becher.Transducer.acceptedOutput_computes
-#print axioms Agafonov.Becher.Transducer.computes_output_get
-#print axioms Agafonov.Becher.Transducer.acceptedOutput_eq_of_common_suffix
-#print axioms Agafonov.Becher.Transducer.accepts_of_primary_splice
-#print axioms Agafonov.Becher.acceptedPrefixRecord_injective
-#print axioms Agafonov.Becher.acceptedPrefixes_ncard_le

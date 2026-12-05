@@ -26,6 +26,5 @@ theorem wallClassII_ssubset_classI (r : ℕ) (hr : 2 ≤ r) :
           exact wallPeriodic_classI r hr
         exact hmem)⟩
 
-#print axioms Agafonov.Wall1949.wallClassII_ssubset_classI
 
 end Agafonov.Wall1949

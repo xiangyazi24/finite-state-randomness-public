@@ -358,21 +358,7 @@ theorem regComp_dcRunOut_of_packed {labN : ℕ → ℕ → ℕ} {H P Bd : ℕ �
   simp only [dcPackedOut, Fin.init_snoc, Fin.snoc_last]
   rw [hrun, hdecode]
 
-#print axioms Agafonov.Holzer.regComp_packDigits
-#print axioms Agafonov.Holzer.regComp_descentRadix
-#print axioms Agafonov.Holzer.regComp_dcInitPack
-#print axioms Agafonov.Holzer.dcPack_digit
-#print axioms Agafonov.Holzer.dcUnpack_dcPack
-#print axioms Agafonov.Holzer.dcRun_pack_lt
-#print axioms Agafonov.Holzer.dcPackedRun_eq
-#print axioms Agafonov.Holzer.regComp_dcRunOut_of_packed
-#print axioms Agafonov.Holzer.dcRun_pack_iterBound
-#print axioms Agafonov.Holzer.regComp_dcPackedStep
-#print axioms Agafonov.Holzer.regComp_dcPackedOut
-#print axioms Agafonov.Holzer.DCReg.step
-#print axioms Agafonov.Holzer.DCReg.out
 
 end
 
 end Agafonov.Holzer
-

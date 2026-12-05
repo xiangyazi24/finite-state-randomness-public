@@ -55,5 +55,3 @@ theorem finiteStateTransitions_iff_endpoint_wordBound {b : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.finiteStateTransitions_iff_endpoint_wordBound

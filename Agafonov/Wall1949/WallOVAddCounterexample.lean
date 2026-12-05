@@ -103,9 +103,3 @@ theorem not_classV_integer_translation_closed :
   simpa using h R x hx 1
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.classV_integer_translation_counterexample
-#print axioms Agafonov.Wall1949.not_classV_integer_translation_closed
-
-#check Agafonov.Wall1949.classV_integer_translation_counterexample
-#check Agafonov.Wall1949.not_classV_integer_translation_closed

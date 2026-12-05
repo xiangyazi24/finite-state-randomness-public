@@ -191,11 +191,3 @@ theorem exitPair_markov {E B : Type*} [Fintype E] [Fintype B]
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.causalWordMultiplier_nonneg
-#print axioms Agafonov.Algthermo.causalWordMultiplier_sum
-#print axioms Agafonov.Algthermo.freshQuery_multiplier_mean
-#print axioms Agafonov.Algthermo.exitPair_mean_bound
-#print axioms Agafonov.Algthermo.exitPair_freshMultiplier_bound
-#print axioms Agafonov.Algthermo.exitPair_event_bound
-#print axioms Agafonov.Algthermo.exitPair_markov

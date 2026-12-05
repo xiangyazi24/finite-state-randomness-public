@@ -750,12 +750,3 @@ theorem twelveCounterCopyStatement_holds : twelveCounterCopyStatement :=
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveRoutineMachine_det
-#print axioms Agafonov.MultiheadLanguage.twelveRoutineMachine_step
-#print axioms Agafonov.MultiheadLanguage.twelveRoutineMachine_terminal
-#print axioms Agafonov.MultiheadLanguage.twelveUnaryLetter_left_iff
-#print axioms Agafonov.MultiheadLanguage.twelveUnaryLetter_right_iff
-#print axioms Agafonov.MultiheadLanguage.twelveUnitCounter_correct
-#print axioms Agafonov.MultiheadLanguage.twelveCopyMachine_correct
-#print axioms Agafonov.MultiheadLanguage.twelveCounterCopyStatement_holds

@@ -254,13 +254,3 @@ theorem exists_unionGambler_of_shift
   exact hshift s x c₁ c₂ hc₁ hc₂
 end Multihead
 end Agafonov
-#print axioms Agafonov.MultiheadGambler.reindexControls_positionState
-#print axioms Agafonov.MultiheadGambler.reindexControls_position
-#print axioms Agafonov.MultiheadGambler.reindexControls_betState
-#print axioms Agafonov.MultiheadGambler.reindexControls_finiteBetState
-#print axioms Agafonov.MultiheadGambler.reindexControls_finiteNormalizedCapital
-#print axioms Agafonov.MultiheadGambler.reindexControls_gale
-#print axioms Agafonov.MultiheadGambler.castTrailing_gale
-#print axioms Agafonov.MultiheadGambler.exists_finControls
-#print axioms Agafonov.MultiheadGambler.exists_reindexedUnionMachine
-#print axioms Agafonov.Multihead.exists_unionGambler_of_shift

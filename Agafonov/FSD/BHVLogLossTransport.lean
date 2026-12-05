@@ -340,11 +340,6 @@ theorem uniformStrongDimension_holds : uniformStrongDimensionStatement := by
     simp_rw [he]
     exact strongly_succeeds_of_upperLoss_lt P.predictor S hs hP
 
-#print axioms ofWeightedGambler_loss_le
-#print axioms exists_unit_account_of_predictor
-#print axioms exists_predictor_of_unit_account
-#print axioms logLossDimension_holds
-#print axioms uniformStrongDimension_holds
 
 end
 end Agafonov.FSD.BHV

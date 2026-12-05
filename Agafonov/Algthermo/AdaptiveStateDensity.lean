@@ -271,8 +271,3 @@ theorem stateRecurrence : StateRecurrenceStatement := by
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.exponentialGain_of_sparseVisit_cost
-#print axioms Agafonov.Algthermo.trialCandidates_exponentialGain
-#print axioms Agafonov.Algthermo.sparseTrailerVertex_exponentialGain
-#print axioms Agafonov.Algthermo.stateRecurrence

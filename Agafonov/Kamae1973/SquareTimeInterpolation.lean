@@ -201,7 +201,5 @@ theorem tendsto_avg_of_tendsto_avg_sq
   rw [Real.norm_eq_abs]
   exact hN
 
-#print axioms abs_avg_le_sqrtAvg_add
-#print axioms tendsto_avg_of_tendsto_avg_sq
 
 end Agafonov.Kamae1973

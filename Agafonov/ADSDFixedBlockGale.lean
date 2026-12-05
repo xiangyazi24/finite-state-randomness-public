@@ -280,8 +280,5 @@ theorem ADSD_fixedBlock_success_exponents_on_interval
   refine ⟨le_of_lt (lt_of_lt_of_le hs₀ hs),
     ⟨BlockPrefixState b k, inferInstance, G, hsuccess.1, hsuccess.2 s hs hs1⟩⟩
 
-#print axioms ADSD_blockLawGambler_log_galeValue_rate
-#print axioms ADSD_fixedBlock_gambler_succeeds_on_interval
-#print axioms ADSD_fixedBlock_success_exponents_on_interval
 
 end Agafonov

@@ -267,12 +267,3 @@ theorem typeVec_mem_pattern (ty : ℕ → ℕ) (ρ : List (Config k q)) (c : Con
   | cons e l => exact pb_aux_cover ty e l c hc
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.run_pos_mono
-#print axioms Agafonov.MultiheadLanguage.pattern_sublist
-#print axioms Agafonov.MultiheadLanguage.pattern_head
-#print axioms Agafonov.MultiheadLanguage.pattern_typeVec_mono
-#print axioms Agafonov.MultiheadLanguage.pattern_typeVec_ne
-#print axioms Agafonov.MultiheadLanguage.pattern_typeVec_ne_of_lt
-#print axioms Agafonov.MultiheadLanguage.pattern_length_le
-#print axioms Agafonov.MultiheadLanguage.typeVec_mem_pattern

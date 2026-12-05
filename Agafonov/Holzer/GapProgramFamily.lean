@@ -92,7 +92,6 @@ theorem HolzerGapProgramStatement_holds : HolzerGapProgramStatement := by
   exact ⟨by omega, gapFamily det, 3, 4, 2, by omega, by omega,
     gapFamily_bounds det, gapFamily_correct det⟩
 
-#print axioms HolzerGapProgramStatement_holds
 
 end
 

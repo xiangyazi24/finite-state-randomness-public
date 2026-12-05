@@ -152,8 +152,3 @@ theorem losslessProductiveStatement_holds : losslessProductiveStatement := by
   omega
 
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.alignedNormalityStatement_holds
-#print axioms Agafonov.Becher.A2.reachableRecordStatement_holds
-#print axioms Agafonov.Becher.A2.finalStateTagStatement_holds
-#print axioms Agafonov.Becher.A2.losslessProductiveStatement_holds

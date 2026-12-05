@@ -261,16 +261,3 @@ theorem sum_universalBlockMass (k n : ℕ) :
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.countWager_pos
-#print axioms Agafonov.Algthermo.sum_countWager
-#print axioms Agafonov.Algthermo.countWager_product_le_universalBlockMass
-#print axioms Agafonov.Algthermo.universalBlockMass_pos
-#print axioms Agafonov.Algthermo.universalBlockMass_empty
-#print axioms Agafonov.Algthermo.sum_universalBlockMass_snoc
-#print axioms Agafonov.Algthermo.sum_observedCount
-#print axioms Agafonov.Algthermo.empiricalLikelihood_le_universalBlockMass
-#print axioms Agafonov.Algthermo.universalBlockMass_entropy_bound
-#print axioms Agafonov.Algthermo.countWager_rational
-#print axioms Agafonov.Algthermo.universalBlockMass_rational
-#print axioms Agafonov.Algthermo.sum_universalBlockMass

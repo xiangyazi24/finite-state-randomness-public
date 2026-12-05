@@ -119,6 +119,5 @@ theorem jumpWinnerMagnitude (B : ℕ) (h : Fin (n + 1)) :
     · exact (asgRun_mem _ _ hI _ (jumpMagnitudeMem.mpr (Or.inl rfl))).trans (jumpMagValue h hd)
     · exact (asgRun_mem _ _ hI _ (jumpMagnitudeMem.mpr (Or.inr rfl))).trans (jumpMagValue h hd)
 
-#print axioms jumpWinnerMagnitude
 
 end Agafonov.Holzer.Alg

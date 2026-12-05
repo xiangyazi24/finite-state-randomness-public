@@ -8,7 +8,6 @@ A stage is an `RT` program whose ghost record `c` contains the state `st c` it s
 sequence; the second ghost record is built from the first one and the intermediate state.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

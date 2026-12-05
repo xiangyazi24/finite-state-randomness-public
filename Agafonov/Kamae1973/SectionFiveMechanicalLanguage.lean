@@ -259,7 +259,5 @@ theorem mechanicalLanguage_ncard_le
         (mechanicalLanguageCode a n) hmap hinj hTfinite
     _ = n + 1 := hTcard
 
-#print axioms Agafonov.Kamae1973.mechanicalLanguage_finite
-#print axioms Agafonov.Kamae1973.mechanicalLanguage_ncard_le
 
 end Agafonov.Kamae1973

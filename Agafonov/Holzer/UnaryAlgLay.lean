@@ -9,7 +9,6 @@ provides assignments of expressions, tests through a flag register, a switch on 
 sequential iteration over a list.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer
 

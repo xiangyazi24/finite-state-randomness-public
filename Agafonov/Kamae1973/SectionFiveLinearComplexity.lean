@@ -179,5 +179,3 @@ theorem completelyDeterministic_of_factorComplexity_le_linear
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.completelyDeterministic_of_factorComplexity_le_linear

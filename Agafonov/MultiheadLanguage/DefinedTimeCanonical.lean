@@ -187,8 +187,5 @@ theorem theorem12_of_terminal_at_right (α : Type) [Fintype α] {k q : ℕ} (hk 
     language false A ∈ RDiTwoWay α 3 false :=
   theorem12 α inferInstance k hk _ ⟨q, A, hd, oneWayDataIndependent_of_terminal_at_right hP hRight, rfl⟩
 
-#print axioms exists_definedTime_canonical_shortfall
-#print axioms oneWayDataIndependent_of_terminal_at_right
-#print axioms theorem12_of_terminal_at_right
 
 end Agafonov.MultiheadLanguage

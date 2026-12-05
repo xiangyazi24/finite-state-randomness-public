@@ -312,8 +312,3 @@ theorem wall_classVI_empty :
 
 end
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_positive_prescribed_intervals_unbounded
-#print axioms Agafonov.Wall1949.wall_positive_prescribed_intervals_infinite
-#print axioms Agafonov.Wall1949.wall_signed_prescribed_intervals_infinite
-#print axioms Agafonov.Wall1949.wall_classVI_empty

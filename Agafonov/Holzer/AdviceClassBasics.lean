@@ -312,18 +312,3 @@ theorem holzerAdviceLogspaceToBP_holds : HolzerAdviceLogspaceToBPStatement := by
     (holzerAdvicePoly_polySize_subset det)
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerLogspace_subset_polySize
-#print axioms Agafonov.Holzer.adviceDagSpecialize_size
-#print axioms Agafonov.Holzer.adviceDagSpecialize_edge
-#print axioms Agafonov.Holzer.adviceDagSpecialize_ordered
-#print axioms Agafonov.Holzer.adviceDagSpecialize_det
-#print axioms Agafonov.Holzer.adviceDagSpecialize_step
-#print axioms Agafonov.Holzer.adviceDagSpecialize_reach
-#print axioms Agafonov.Holzer.adviceDagSpecialize_accepts
-#print axioms Agafonov.Holzer.adviceDagAssignment_append
-#print axioms Agafonov.Holzer.adviceDagSpecialize_word
-#print axioms Agafonov.Holzer.adviceDag_size_bound
-#print axioms Agafonov.Holzer.holzerPolySize_prefix_closed
-#print axioms Agafonov.Holzer.holzerAdvicePoly_polySize_subset
-#print axioms Agafonov.Holzer.holzerAdviceLogspaceToBP_holds

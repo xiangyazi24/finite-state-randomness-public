@@ -404,18 +404,3 @@ theorem quotaReplayRegister_step {b : ℕ} (x : ℕ → Fin b) (P : ℕ → Prop
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.quotaEqualIntervalBound
-#print axioms Agafonov.Algthermo.replayConsumption_interval
-#print axioms Agafonov.Algthermo.replayConsumption_le
-#print axioms Agafonov.Algthermo.replayConsumption_adaptive
-#print axioms Agafonov.Algthermo.quotaReplayCursor_step
-#print axioms Agafonov.Algthermo.quotaReplayCursor_le
-#print axioms Agafonov.Algthermo.quotaReplayCursor_ready
-#print axioms Agafonov.Algthermo.quotaReplayCursor_capacity
-#print axioms Agafonov.Algthermo.quotaReplayCursor_invariant
-#print axioms Agafonov.Algthermo.quotaReplayContents_length
-#print axioms Agafonov.Algthermo.quotaReplayContents_scan
-#print axioms Agafonov.Algthermo.quotaReplayContents_read
-#print axioms Agafonov.Algthermo.quotaReplayContents_step
-#print axioms Agafonov.Algthermo.quotaReplayRegister_step

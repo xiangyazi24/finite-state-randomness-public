@@ -218,7 +218,3 @@ theorem grouped_affine_macro_normal {b h r : ℕ} (hb : 0 < b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.affine_macro_normal
-#print axioms Agafonov.Algthermo.grouped_fresh_coordinates
-#print axioms Agafonov.Algthermo.grouped_affine_macro_normal

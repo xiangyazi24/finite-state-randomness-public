@@ -209,9 +209,3 @@ theorem extendedFiniteStateDimensions_eq_top_of_dirac_constant
 
 end
 end Agafonov
-
-#print axioms
-  Agafonov.extendedFiniteStateSuccessExponents_eq_empty_of_dirac_constant
-#print axioms
-  Agafonov.extendedFiniteStateDimensions_eq_top_of_dirac_constant
-

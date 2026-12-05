@@ -636,17 +636,3 @@ theorem packetCoord_correct {q m : ℕ} {I : T36InputCode q m}
   exact c.root_eq_decode hcert
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.ofInteger_eval
-#print axioms Agafonov.T36Exact.compose_eval
-#print axioms Agafonov.T36Exact.intervalHornerReal_continuous
-#print axioms Agafonov.T36Exact.intervalHornerReal_diag
-#print axioms Agafonov.T36Exact.intervalHornerReal_rat
-#print axioms Agafonov.T36Exact.intervalHorner_sound
-#print axioms Agafonov.T36Exact.derivative_polynomial
-#print axioms Agafonov.T36Exact.evalReal_deriv
-#print axioms Agafonov.T36Exact.evalReal_continuous
-#print axioms Agafonov.T36Exact.packetRoot_existsUnique
-#print axioms Agafonov.T36Exact.packetTheta_root
-#print axioms Agafonov.T36Exact.packetRoot_simple
-#print axioms Agafonov.T36Exact.packetCoord_correct

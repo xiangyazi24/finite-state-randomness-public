@@ -742,9 +742,3 @@ theorem wallDeBruijn_prefix_bound
     (wallDeBruijn_second_moment n k hk hkn c hc w)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallDeBruijn_uniform_sum
-#print axioms Agafonov.Wall1949.wallUniform_window_counts
-#print axioms Agafonov.Wall1949.wallUniform_second_moment
-#print axioms Agafonov.Wall1949.wallDeBruijn_second_moment
-#print axioms Agafonov.Wall1949.wallDeBruijn_prefix_bound

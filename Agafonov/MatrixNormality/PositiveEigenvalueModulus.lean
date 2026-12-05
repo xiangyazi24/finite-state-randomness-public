@@ -241,5 +241,3 @@ theorem positiveMatrix_eigenvalue_norm_le
   exact (not_lt_of_ge hbound) (mul_lt_mul_of_pos_right hlt hpos)
 
 end Agafonov
-
-#print axioms Agafonov.positiveMatrix_eigenvalue_norm_le

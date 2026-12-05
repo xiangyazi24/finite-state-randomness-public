@@ -246,5 +246,3 @@ theorem finiteLawEntropy_le_code_add_bad
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.finiteLawEntropy_le_code_add_bad

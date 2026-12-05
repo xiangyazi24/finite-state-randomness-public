@@ -470,15 +470,3 @@ theorem universalStateFair_of_edgeFair {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
   exact hs
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.CompleteDriver.stateFrequency_eq_sum_edges
-#print axioms Agafonov.Becher.A3.CompleteDriver.edgeFair_localBalanced
-#print axioms Agafonov.Becher.A3.CompleteDriver.incoming_eq_successor
-#print axioms Agafonov.Becher.A3.CompleteDriver.successor_sub_state_tendsto
-#print axioms Agafonov.Becher.A3.CompleteDriver.stationary_of_localBalanced_limit
-#print axioms Agafonov.Becher.A3.CompleteDriver.localBalanced_enters_class
-#print axioms Agafonov.Becher.A3.CompleteDriver.localBalanced_class_tendsto
-#print axioms Agafonov.Becher.A3.CompleteDriver.localBalanced_fair
-#print axioms Agafonov.Becher.A3.balancedClosedClassStatement_holds
-#print axioms Agafonov.Becher.A3.universalEdgeFair_iff_localBalance
-#print axioms Agafonov.Becher.A3.universalStateFair_of_edgeFair

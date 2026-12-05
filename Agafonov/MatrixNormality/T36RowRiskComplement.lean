@@ -125,6 +125,3 @@ theorem t36_caseOnePolynomial_iff_not_caseTwoPolynomial {q m : ℕ}
       (fun hTwoRisk => hNotTwoPoly (hTwo.mp hTwoRisk)))
 
 end Agafonov
-
-#print axioms Agafonov.t36_caseOneRisk_iff_not_caseTwoRisk
-#print axioms Agafonov.t36_caseOnePolynomial_iff_not_caseTwoPolynomial

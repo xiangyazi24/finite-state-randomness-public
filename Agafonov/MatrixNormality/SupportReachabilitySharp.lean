@@ -210,7 +210,3 @@ theorem caseZero_bounded_paths_sharp {q m : ℕ}
       exact hcase i E hwithin hclosed
 
 end Agafonov
-
-#print axioms Agafonov.supportSelector_step_empty
-#print axioms Agafonov.supportReachability_finite_bound_sharp
-#print axioms Agafonov.caseZero_bounded_paths_sharp

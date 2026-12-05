@@ -649,8 +649,3 @@ theorem HolzerCorollaryFourStatement_holds : HolzerCorollaryFourStatement := by
   exact ⟨holzerUniformDiClass_eq α k mode oneWay,holzerNuDiClass_eq α k mode oneWay⟩
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.holzerUniformSubsetClaim_holds
-#print axioms Agafonov.Holzer.HolzerLemmaThreeStatement_holds
-#print axioms Agafonov.Holzer.holzerUniformDiClass_eq
-#print axioms Agafonov.Holzer.HolzerCorollaryFourStatement_holds

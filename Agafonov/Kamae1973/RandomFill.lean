@@ -48,6 +48,3 @@ theorem exists_normal_randomFill
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.randomFill_normal
-#print axioms Agafonov.Kamae1973.exists_normal_randomFill

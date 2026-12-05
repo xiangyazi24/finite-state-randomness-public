@@ -251,6 +251,3 @@ theorem ADSD_finiteState_dimension_chain_supported {b : ℕ}
 end
 
 end Agafonov
-
-#print axioms Agafonov.ADSD_exists_rational_supported_strong_gale_above_one
-#print axioms Agafonov.ADSD_finiteState_dimension_chain_supported

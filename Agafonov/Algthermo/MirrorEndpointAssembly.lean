@@ -206,6 +206,3 @@ end
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.mirrorHalfMacros_cell
-#print axioms Agafonov.Algthermo.Storage.mirrorEndpoint_window

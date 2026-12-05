@@ -223,5 +223,3 @@ theorem gibbsCylinderProduct : GibbsCylinderProductStatement := by
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.gibbsCylinderProduct

@@ -36,6 +36,5 @@ theorem holzerCorollarySixteen_iii_implies_i
   rw [← h25] at h1
   exact hbp h1
 
-#print axioms Agafonov.Holzer.holzerCorollarySixteen_iii_implies_i
 
 end Agafonov.Holzer

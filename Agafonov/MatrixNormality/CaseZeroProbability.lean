@@ -210,8 +210,3 @@ theorem caseZero_conclusion {q m : ℕ}
             mul_nonneg (Real.exp_nonneg _) (rowLive_nonneg M v hv))
 
 end Agafonov
-
-#print axioms Agafonov.prefixEvent_measurableSet
-#print axioms Agafonov.wordProb_eventually_of_ae
-#print axioms Agafonov.caseZero_probability
-#print axioms Agafonov.caseZero_conclusion

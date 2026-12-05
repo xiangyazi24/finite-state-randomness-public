@@ -274,14 +274,3 @@ theorem t36PairClauseBool_correct {q m : ℕ}
       (listPseudoMixesBool_correct C F w).mpr hMix⟩
 
 end Agafonov
-
-#print axioms Agafonov.t36AllSupports_complete
-#print axioms Agafonov.listPseudoMixesBool_correct
-#print axioms Agafonov.t36ReachesBetweenBool_full_correct
-#print axioms Agafonov.t36ReachesBetweenBool_decoded_correct
-#print axioms Agafonov.t36ReachesBetweenBool_path_correct
-#print axioms Agafonov.t36ReachesWithinBool_path_correct
-#print axioms Agafonov.t36HasPseudoMixerBool_correct
-#print axioms Agafonov.t36BottomComponentCertificateBool_correct
-#print axioms Agafonov.t36SupportWordPairsTable_complete
-#print axioms Agafonov.t36PairClauseBool_correct

@@ -205,9 +205,3 @@ theorem selectorCycleBalance_iff_normalDiscrepancy {q : ℕ}
     normalDiscrepancy_implies_selectorBalance S⟩
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectorBalance_implies_normalDiscrepancy
-#print axioms Agafonov.Algthermo.discrepancy_interval
-#print axioms Agafonov.Algthermo.selectorClass_discrepancy_cycles
-#print axioms Agafonov.Algthermo.normalDiscrepancy_implies_selectorBalance
-#print axioms Agafonov.Algthermo.selectorCycleBalance_iff_normalDiscrepancy

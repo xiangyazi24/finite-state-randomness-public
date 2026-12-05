@@ -184,8 +184,3 @@ def selectorNormalCharacterizationStatement : Prop :=
 
 end
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.all_noNonselectingCycle
-#print axioms Agafonov.Becher.A2.none_hasNonselectingCycle
-#print axioms Agafonov.Becher.A2.complement_keep
-#print axioms Agafonov.Becher.A2.selectorPrefixRate_zero

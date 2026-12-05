@@ -76,8 +76,3 @@ theorem t36SymbolicLetterMatrix_apply {q m : ℕ}
     t36SymbolicLetterMatrix P a i j = P.coord a i j := rfl
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.t36SymbolicLetterMatrix_eval
-#print axioms Agafonov.T36Exact.t36SymbolicMatrixAdd_eval
-#print axioms Agafonov.T36Exact.t36SymbolicMatrixScale_eval
-#print axioms Agafonov.T36Exact.t36SymbolicLetterMatrix_apply

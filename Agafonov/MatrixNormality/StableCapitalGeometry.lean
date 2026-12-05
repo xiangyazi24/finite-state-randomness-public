@@ -403,13 +403,3 @@ theorem rowLive_subadditive {q m : ℕ}
   linarith
 
 end Agafonov
-
-#print axioms Agafonov.stableRow_zero
-#print axioms Agafonov.stableRow_add
-#print axioms Agafonov.stableRow_smul
-#print axioms Agafonov.stableMax_exists
-#print axioms Agafonov.rowLive_eq_residualMass
-#print axioms Agafonov.rowLive_nonneg
-#print axioms Agafonov.rowLive_eq_zero_iff
-#print axioms Agafonov.rowLive_homogeneous
-#print axioms Agafonov.rowLive_subadditive

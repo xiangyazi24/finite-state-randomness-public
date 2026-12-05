@@ -9,7 +9,6 @@ whose index is not in `T` and on every slot not in `J`.  The primitive commands 
 register machine (`popLow`, `pushTop1`, `dec`, `inc`) are wrapped as `RT` programs.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

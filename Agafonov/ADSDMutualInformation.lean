@@ -269,5 +269,3 @@ theorem klBits_joint_eq_entropy_identity {b c : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.klBits_joint_eq_entropy_identity

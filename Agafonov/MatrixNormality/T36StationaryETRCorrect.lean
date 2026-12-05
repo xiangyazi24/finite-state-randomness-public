@@ -450,6 +450,3 @@ theorem t36StationaryETR_iff_caseTwoSentence {q m : ℕ}
     (t36_caseTwoSentence_iff_stationary I).symm
 
 end Agafonov
-
-#print axioms Agafonov.t36StationaryETR_correct
-#print axioms Agafonov.t36StationaryETR_iff_caseTwoSentence

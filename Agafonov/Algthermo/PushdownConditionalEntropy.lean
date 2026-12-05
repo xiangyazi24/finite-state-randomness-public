@@ -318,8 +318,3 @@ theorem logBits_sum_of_total_bound {I : Type*} (S : Finset I)
 end
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.sampleKernel_entropy_le_weighted
-#print axioms Agafonov.Algthermo.Storage.pushdown_entropy_le_segmentEntropy
-
-#print axioms Agafonov.Algthermo.Storage.logBits_sum_of_total_bound

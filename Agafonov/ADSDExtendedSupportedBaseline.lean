@@ -163,6 +163,3 @@ theorem extendedFiniteStateStrongDimension_le_one_of_supported
 
 end
 end Agafonov
-
-#print axioms Agafonov.extendedFiniteStateStrongSuccessExponents_contains_above_one_of_supported
-#print axioms Agafonov.extendedFiniteStateStrongDimension_le_one_of_supported

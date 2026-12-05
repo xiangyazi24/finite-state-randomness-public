@@ -174,14 +174,3 @@ theorem eval_toMvPolynomial {n : ℕ} (p : T36Poly n)
 end T36Poly
 
 end Agafonov
-
-#print axioms Agafonov.T36Poly.eval_const
-#print axioms Agafonov.T36Poly.eval_var
-#print axioms Agafonov.T36Poly.eval_add
-#print axioms Agafonov.T36Poly.eval_mul
-#print axioms Agafonov.T36Poly.eval_neg
-#print axioms Agafonov.T36Poly.eval_sub
-#print axioms Agafonov.T36Poly.eval_sumFin
-#print axioms Agafonov.T36Poly.eval_matrixOne
-#print axioms Agafonov.T36Poly.eval_matrixMul
-#print axioms Agafonov.T36Poly.eval_toMvPolynomial

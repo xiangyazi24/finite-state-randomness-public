@@ -502,11 +502,3 @@ theorem imbalanceCoding_of_row_compiler (hc : RowGainCompilerStatement) :
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.coding_row_entropy_gain
-#print axioms Agafonov.Becher.A3.coding_defect_score
-#print axioms Agafonov.Becher.A3.coding_defect_productive
-#print axioms Agafonov.Becher.A3.imbalanceCoding_of_row_compiler
-
-#print axioms Agafonov.Becher.A3.codingPrimaryRowScore_common
-#print axioms Agafonov.Becher.A3.coding_primary_defect_score

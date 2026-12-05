@@ -74,7 +74,3 @@ theorem compactRandomFill_measurable
   · simpa [compactRandomFill, hk] using (measurable_pi_apply k)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.compactRandomFill_selected
-#print axioms Agafonov.Kamae1973.compactRandomFill_quantize
-#print axioms Agafonov.Kamae1973.compactRandomFill_measurable

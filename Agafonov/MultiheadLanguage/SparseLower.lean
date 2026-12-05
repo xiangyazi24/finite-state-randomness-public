@@ -722,5 +722,3 @@ theorem sparse_lower_bound : sparseLowerBoundStatement := by
     (run f) (run g) hpat hunc
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.sparse_lower_bound

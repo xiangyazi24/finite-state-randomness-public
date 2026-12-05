@@ -1,0 +1,32 @@
+import Agafonov.Closing.Pushdown.SelectionPushdownMass
+import Agafonov.Closing.Pushdown.SelectionPushdownStable
+import Agafonov.Closing.Pushdown.SelectionDimension
+
+/-! Theorem 8.2: positive-density pushdown selection transfers
+finite-state success to the original input. -/
+
+namespace Agafonov.Closing.Pushdown
+
+open Agafonov Agafonov.Algthermo.Storage
+
+/-- The admitted product has the exact selected-word mass. -/
+theorem timedSelectionProductMass : SelectionProductMass := by
+  intro P Q hQ F W x hd hW
+  letI : Fintype Q := hQ
+  obtain ⟨G,hG,hm⟩ := pdSelection_admitted P F.start F.step W x hd
+  refine ⟨G,hG,?_⟩
+  intro n
+  rw [hm n]
+  exact pdSelectionGambler_mass_eq P F W x hd hW n
+
+end Agafonov.Closing.Pushdown
+
+namespace Agafonov.Algthermo.Storage
+
+/-- The pushdown selection inequality with positive lower density,
+both snapshot conventions and the unbounded gambler class. -/
+theorem pushdownSelection_holds : pushdownSelectionStatement :=
+  Agafonov.Closing.Pushdown.pushdownSelection_of_productMass
+    Agafonov.Closing.Pushdown.timedSelectionProductMass
+
+end Agafonov.Algthermo.Storage

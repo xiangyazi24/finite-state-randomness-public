@@ -204,6 +204,3 @@ theorem wall_powers_offdiag_sum_le (ρ : ℝ) (hρ : 1 < ρ) (N : ℕ) :
       field_simp [ne_of_gt hρsub]
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_exp_interval_integral_norm_le
-#print axioms Agafonov.Wall1949.wall_powers_offdiag_sum_le

@@ -719,17 +719,3 @@ theorem returnEntropyRate_le_ageConditionalEntropy
     (returnFinitePastErrorBound_holds μ p K A)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnFiniteHistoryJoint_is_coarsening
-#print axioms Agafonov.Kamae1973.returnBinaryPastConditionalEntropy_eq_increment
-#print axioms Agafonov.Kamae1973.returnFiniteHistoryJoint_normalized
-#print axioms Agafonov.Kamae1973.returnBinaryPastEntropy_le_finiteHistory
-
-#print axioms Agafonov.Kamae1973.returnFinitePast_suffix_cylinder
-#print axioms Agafonov.Kamae1973.returnOmittedHistoryMass_le_shortage
-#print axioms Agafonov.Kamae1973.returnOmittedCappedHistoryMass_le_shortage
-#print axioms Agafonov.Kamae1973.returnOmittedCappedHistoryMass_le_uniform
-#print axioms Agafonov.Kamae1973.returnFiniteHistoryJoint_error_le
-#print axioms Agafonov.Kamae1973.returnFiniteHistoryJoint_tendsto
-#print axioms Agafonov.Kamae1973.returnFiniteHistoryConditionalEntropy_tendsto
-#print axioms Agafonov.Kamae1973.returnEntropyRate_le_ageConditionalEntropy

@@ -182,11 +182,3 @@ end Calls
 
 end
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_path_idle
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_path_fetch
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_path_advance
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_call_idle
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_call_terminal
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_path_append
-#print axioms Agafonov.MultiheadLanguage.twelveMotion_call_path

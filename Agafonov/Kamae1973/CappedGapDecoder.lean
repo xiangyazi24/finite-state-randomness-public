@@ -332,6 +332,3 @@ theorem decodeCappedGapBlock_selectedStartWord
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.spanBadCode_selectedStartWord
-#print axioms Agafonov.Kamae1973.decodeCappedGapBlock_selectedStartWord

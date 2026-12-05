@@ -148,17 +148,3 @@ theorem normal_fsDim_one (x : Tape) (hx : IsNormal x) :
   (finiteStateDimension_uniform_eq_one_iff_normal (by decide : 2 ≤ 2) x).2 hx
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.lexStage_length
-#print axioms Agafonov.Algthermo.Storage.mirrorStage_length
-#print axioms Agafonov.Algthermo.Storage.stageAssembly_succ
-#print axioms Agafonov.Algthermo.Storage.stageAssembly_extend
-#print axioms Agafonov.Algthermo.Storage.stageAssembly_length_ge
-#print axioms Agafonov.Algthermo.Storage.concatenate_agrees_assembly
-#print axioms Agafonov.Algthermo.Storage.concatenate_stage_symbol
-#print axioms Agafonov.Algthermo.Storage.lexStageAssembly_length_ge
-#print axioms Agafonov.Algthermo.Storage.mirrorStageAssembly_length_ge
-#print axioms Agafonov.Algthermo.Storage.lexStageAssembly_last
-#print axioms Agafonov.Algthermo.Storage.lexStage_macro_dvd
-#print axioms Agafonov.Algthermo.Storage.lexStage_reverse_macro_dvd
-#print axioms Agafonov.Algthermo.Storage.normal_fsDim_one

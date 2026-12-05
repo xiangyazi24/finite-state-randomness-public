@@ -170,7 +170,7 @@ private theorem integerPatternEvent_measure (b h J : ℕ)
       rw [show (1 / 5 : ℝ) = 2 / 10 by norm_num, div_pow]
       rw [hp]
       field_simp
-      ring
+      ring_nf
     · have he : integerPatternEvent b h J i = ∅ := by
         ext x
         simp [integerPatternEvent, htop]
@@ -366,15 +366,3 @@ theorem metric_integer_separation : MetricIntegerSeparation := by
     exact hbad.trans hthreshold
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.finiteSignedTruncation_sublevel_distance
-#print axioms Agafonov.Wall1949.finiteSignedTruncation_sublevel_measure
-
-#print axioms Agafonov.Wall1949.metric_integer_separation
-
-#print axioms Agafonov.Wall1949.integerPatternDigits_signed
-#print axioms Agafonov.Wall1949.exists_integerPattern_of_top
-#print axioms Agafonov.Wall1949.finiteSignedPolynomial_zero_or_pattern
-#print axioms Agafonov.Wall1949.integerLeadingBad_measure
-#print axioms Agafonov.Wall1949.ae_eventually_integerLeadingBad
-#print axioms Agafonov.Wall1949.integerPattern_coincidence_bounds

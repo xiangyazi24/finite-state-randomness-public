@@ -54,10 +54,5 @@ theorem initCutoff_heads {n B e : ℕ} (he : Odd e) : n ≤ initCutoff n B e := 
   have hn : n ≤ initScale n B := (show n ≤ n + 100 by omega).trans (scale_lower n B)
   exact hn.trans (hp.trans (Nat.le_mul_of_pos_right _ (pow_pos he.pos _)))
 
-#print axioms initCutoff_ge
-#print axioms initCutoff_heads
-#print axioms widthSeed_reg
-#print axioms widthSeed_update
-#print axioms widthSeed_cap
 
 end Agafonov.Holzer.Alg

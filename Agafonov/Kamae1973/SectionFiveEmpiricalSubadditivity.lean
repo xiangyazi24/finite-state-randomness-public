@@ -187,5 +187,3 @@ theorem empiricalEntropyLimsup_subadditive
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.empiricalEntropyLimsup_subadditive

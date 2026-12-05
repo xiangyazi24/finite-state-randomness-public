@@ -288,15 +288,3 @@ end WeightedEdges
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.WeightedEdges.mem_tropicalWeights
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWeights_finite
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWeights_nonempty
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalEnergy_eq_sup
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRunWeight_le_energy
-#print axioms Agafonov.Algthermo.WeightedEdges.exists_tropicalMaximizer
-#print axioms Agafonov.Algthermo.WeightedEdges.exists_tropicalEdgeBound
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalRunWeight_bound
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalEnergy_linear
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalEnergy_subadditive
-#print axioms Agafonov.Algthermo.WeightedEdges.tropical_isWordEnergy

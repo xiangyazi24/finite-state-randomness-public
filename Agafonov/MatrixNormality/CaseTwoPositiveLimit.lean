@@ -524,11 +524,3 @@ theorem caseTwo_positive_limit_of_nonextinct
   exact ⟨ℓ, C, β, lt_of_lt_of_le hsMass hlimitLower, hC, hβ, hT, herr⟩
 
 end Agafonov
-
-#print axioms Agafonov.caseTwo_surviving_basis_trajectory
-#print axioms Agafonov.caseTwo_synchronizer_occurrence
-#print axioms Agafonov.caseTwo_reverse_support_path
-#print axioms Agafonov.caseTwo_transport_stable_reference_row
-#print axioms Agafonov.caseTwo_positive_scaling_below_basis_trajectory
-#print axioms Agafonov.caseTwo_stable_subrow_of_nonextinct
-#print axioms Agafonov.caseTwo_positive_limit_of_nonextinct

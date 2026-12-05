@@ -160,7 +160,5 @@ theorem positiveMatrix_eigenvector_not_positive
     linarith [hcross i]
   exact hcoord
 
-#print axioms Agafonov.positiveMatrix_eigenrow_eigenspace_rank_one
-#print axioms Agafonov.positiveMatrix_eigenvector_not_positive
 
 end Agafonov

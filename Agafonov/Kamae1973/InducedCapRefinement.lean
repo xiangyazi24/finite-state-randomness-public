@@ -262,8 +262,3 @@ theorem inducedCappedLaw_cap_factor
   exact hsmall.symm.trans (hsame.trans hlarge)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.returnGapCapTuple_recap
-#print axioms Agafonov.Kamae1973.inducedCappedLaw_comp_summable
-#print axioms Agafonov.Kamae1973.inducedCappedLaw_tsum_comp
-#print axioms Agafonov.Kamae1973.inducedCappedLaw_cap_factor

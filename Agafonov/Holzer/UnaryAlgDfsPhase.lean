@@ -310,23 +310,5 @@ theorem readPort_spec {W Z e : ℕ} (h : RowBounds n W Z e) (ρ : Fin (Rn n) →
     rfl
 
 
-#print axioms Agafonov.Holzer.Alg.DfsRows.searchSource_q
-#print axioms Agafonov.Holzer.Alg.DfsRows.PhaseRegs.congr
-#print axioms Agafonov.Holzer.Alg.DfsRows.PhaseRegs.update
-#print axioms Agafonov.Holzer.Alg.DfsRows.PhaseRegs.markerCheck
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowBounds.number_le
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowCorrect.seq
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowCorrect.ifZ_yes
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowCorrect.ifZ_no
-#print axioms Agafonov.Holzer.Alg.DfsRows.scanIndex_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.probeIndex_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.emitScanZero
-#print axioms Agafonov.Holzer.Alg.DfsRows.leftMoves_legal
-#print axioms Agafonov.Holzer.Alg.DfsRows.enterRow_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.emitNumeral
-#print axioms Agafonov.Holzer.Alg.DfsRows.initRow_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.testLeftRow_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowBounds.lookupFields
-#print axioms Agafonov.Holzer.Alg.DfsRows.readPort_spec
 
 end Agafonov.Holzer.Alg.DfsRows

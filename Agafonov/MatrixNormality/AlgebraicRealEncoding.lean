@@ -389,16 +389,3 @@ theorem algebraicSuperfairMatrixFamilyCode_decoded_spec
 
 
 end Agafonov
-
-#print axioms Agafonov.AlgebraicRealCode.decode_isRoot
-#print axioms Agafonov.AlgebraicRealCode.root_eq_decode
-#print axioms Agafonov.AlgebraicRealCode.decode_sign
-#print axioms Agafonov.AlgebraicRealCode.decode_pos_iff_sign_positive
-#print axioms Agafonov.AlgebraicRealCode.decode_zero_iff_sign_zero
-#print axioms Agafonov.AlgebraicRealCode.decode_neg_iff_sign_negative
-#print axioms Agafonov.AlgebraicRealCode.sameValue_iff_decode_eq
-#print axioms Agafonov.decodeAlgebraicMatrixFamily_nonnegative
-#print axioms Agafonov.decodeAlgebraicSquareMatrix_positive
-#print axioms Agafonov.superfairRows_iff_superfairEntryCondition
-#print axioms Agafonov.algebraicSuperfairMatrixFamilyCode_decoded_spec
-

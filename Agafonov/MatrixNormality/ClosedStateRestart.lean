@@ -363,6 +363,3 @@ theorem closedState_restart_occupation_ae {b ell : ℕ} (hb : 0 < b)
   exact hfreq
 
 end Agafonov
-
-#print axioms Agafonov.closedState_entrance_ae
-#print axioms Agafonov.closedState_restart_occupation_ae

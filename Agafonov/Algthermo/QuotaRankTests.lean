@@ -293,8 +293,3 @@ theorem quotaMacro_rankTest {b s : ℕ} (hb : 0 < b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.quotaFrequency_removeShift
-#print axioms Agafonov.Algthermo.quotaEncodedWindow_law
-#print axioms Agafonov.Algthermo.quotaEncodedWindow_projection
-#print axioms Agafonov.Algthermo.quotaMacro_rankTest

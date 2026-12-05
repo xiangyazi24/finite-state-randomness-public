@@ -155,7 +155,5 @@ theorem jumpSlotResidues (B : ℕ) (j : Fin n) :
   · rw [hv', reg_setReg_ne (i := 72) (k := 71) (by omega) (by omega) (by decide), hu', reg_setReg_self]
   · rw [hv', reg_setReg_self]
 
-#print axioms jumpSubMod_eq
-#print axioms jumpSlotResidues
 
 end Agafonov.Holzer.Alg

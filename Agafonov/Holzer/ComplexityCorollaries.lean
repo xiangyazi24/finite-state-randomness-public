@@ -71,5 +71,3 @@ theorem HolzerCorollarySixteenStatement_holds : HolzerCorollarySixteenStatement 
     exact hsub hgap
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.HolzerCorollarySixteenStatement_holds

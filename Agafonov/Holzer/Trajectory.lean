@@ -388,9 +388,5 @@ def HolzerTheoremNineteenStatement : Prop :=
         HolzerUniformClass Bool k true false) →
     NCone = Logspace
 
-#print axioms HolzerF_implies_P
-#print axioms HolzerU_implies_F
-#print axioms HolzerUniformDi_det_subset
-#print axioms HolzerNuDi_det_subset
 
 end Agafonov.Holzer

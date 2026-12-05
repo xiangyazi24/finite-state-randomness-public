@@ -147,10 +147,3 @@ theorem pushdownSuccess_mass_pos (G : PushdownGambler)
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.storageMass_eq_causal_of_defined
-#print axioms Agafonov.Algthermo.Storage.storageMass_le_causal
-#print axioms Agafonov.Algthermo.Storage.storageMass_level_le_one
-#print axioms Agafonov.Algthermo.Storage.storageMass_tape_mono
-#print axioms Agafonov.Algthermo.Storage.pushdownMass_tape_mono
-#print axioms Agafonov.Algthermo.Storage.pushdownSuccess_mass_pos

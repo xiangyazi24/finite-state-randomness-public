@@ -313,9 +313,3 @@ theorem wall_classV_integer_translate_ae (R : WallRealBaseFamily) :
   exact ae_all_iff.2 hshift
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallUD_add_integer_for_integer_base
-#print axioms Agafonov.Wall1949.WallShiftAsymptoticallyIntegral
-#print axioms Agafonov.Wall1949.wallUD_add_integer_of_asymptotically_integral
-#print axioms Agafonov.Wall1949.wall_classV_add_integer_of_asymptotically_integral
-#print axioms Agafonov.Wall1949.wall_classV_integer_translate_ae

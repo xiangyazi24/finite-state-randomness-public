@@ -127,7 +127,3 @@ theorem not_tendsto_of_subsequence_tendsto_ne
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.rangeOneCount_subseq_tendsto_atTop
-#print axioms Agafonov.Kamae1973.selected_letter_frequency_tendsto
-#print axioms Agafonov.Kamae1973.not_tendsto_of_subsequence_tendsto_ne

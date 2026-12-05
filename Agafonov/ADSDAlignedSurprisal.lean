@@ -216,7 +216,3 @@ theorem ADSD_empirical_surprisal_identity {b : ℕ}
       hscaled.symm
 
 end Agafonov
-
-#print axioms Agafonov.aligned_prefix_log_wordMass
-#print axioms Agafonov.aligned_log_sum_eq_counts
-#print axioms Agafonov.ADSD_empirical_surprisal_identity

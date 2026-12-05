@@ -47,6 +47,3 @@ theorem hierarchyStream_eq_repaired (h : ℕ) (R : ℕ → Bool) :
     (by rw [hierarchyPrimeSchedule]; simp only [transformSubset_univ])
 
 end Agafonov
-
-#print axioms Agafonov.transformSubset_univ
-#print axioms Agafonov.hierarchyStream_eq_repaired

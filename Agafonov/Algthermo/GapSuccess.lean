@@ -120,8 +120,3 @@ theorem exists_phaseGambler_of_margin {b m : ℕ} (hb : 0<b) (hm : 0<m)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.galeSucceeds_of_frequent_margin
-#print axioms Agafonov.Algthermo.gale_tendsto_of_eventual_margin
-#print axioms Agafonov.Algthermo.phaseGale_pos
-#print axioms Agafonov.Algthermo.exists_phaseGambler_of_margin

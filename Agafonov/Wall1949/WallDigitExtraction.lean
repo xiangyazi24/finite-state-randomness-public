@@ -404,6 +404,3 @@ theorem wallEveryKthDigit_projectedCounts
 end
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallDigitsReal_digit
-#print axioms Agafonov.Wall1949.wallEveryKthDigit_projectedCounts

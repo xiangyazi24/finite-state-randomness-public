@@ -265,7 +265,5 @@ theorem sepWord_hybrid_not_mem (h d a : ℕ) (hd : 0 < d)
                   (sep_replicate_blank_empty_or_cons l) hRunsV
               exact huv (sepBits_injective hRunV.symm)
 
-#print axioms Agafonov.MultiheadLanguage.sepWord_hybrid_not_mem
 
 end Agafonov.MultiheadLanguage
-

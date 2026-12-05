@@ -342,10 +342,3 @@ theorem moveMassToGood_lOne_le {U V : Type*}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.moveMassToGood_nonneg
-#print axioms Agafonov.Kamae1973.moveMassToGood_sum
-#print axioms Agafonov.Kamae1973.moveMassToGood_snd
-#print axioms Agafonov.Kamae1973.moveMassToGood_support
-#print axioms Agafonov.Kamae1973.moveMassToGood_lOne_eq
-#print axioms Agafonov.Kamae1973.moveMassToGood_lOne_le

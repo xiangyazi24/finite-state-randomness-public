@@ -164,8 +164,5 @@ theorem not_partialShufflerInverseTrace : ¬ partialShufflerInverseTraceStatemen
     some es at he
   simp at he
 
-#print axioms computableIndependentPair_holds
-#print axioms not_partialShufflerInverseTrace
-#print axioms not_unrestrictedLookaheadConnectivity
 
 end Agafonov.Becher.A3

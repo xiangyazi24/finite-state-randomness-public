@@ -786,6 +786,3 @@ theorem commonSerialRatioStatement_holds : commonSerialRatioStatement :=
 end
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.serial_recode_holds
-#print axioms Agafonov.Becher.A3.commonSerialRatioStatement_holds

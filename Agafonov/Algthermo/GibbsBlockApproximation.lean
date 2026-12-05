@@ -428,16 +428,3 @@ theorem positiveWordEnergy_equilibrium {b : ℕ} (hb : 2 ≤ b)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.slidingWordEnergy_bound
-#print axioms Agafonov.Algthermo.cyclicWordEnergy_bound
-#print axioms Agafonov.Algthermo.cyclicBlockFamily_meanEnergy_ge
-#print axioms Agafonov.Algthermo.blockEntropy_multiple_bound
-#print axioms Agafonov.Algthermo.cyclicBlockFamily_entropyRatio_ge
-#print axioms Agafonov.Algthermo.finiteWordGibbs_pos
-#print axioms Agafonov.Algthermo.finiteWordGibbs_sum
-#print axioms Agafonov.Algthermo.finiteWordGibbs_freeEnergy
-#print axioms Agafonov.Algthermo.gibbsWordLength_pos
-#print axioms Agafonov.Algthermo.gibbsWordLength_tendsto
-#print axioms Agafonov.Algthermo.gibbsCyclicFamily_approximation
-#print axioms Agafonov.Algthermo.positiveWordEnergy_equilibrium

@@ -780,19 +780,3 @@ theorem adaptiveLogCapital_le_imbalance {q k : ℕ}
     (adaptiveBinaryLogMean_nonpos G hpositive s)
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.monotoneTracking
-#print axioms Agafonov.Algthermo.oneHeadDimension
-#print axioms Agafonov.Algthermo.adaptiveState_frequency_eq
-#print axioms Agafonov.Algthermo.adaptiveReweight_run
-#print axioms Agafonov.Algthermo.adaptiveReweight_betState
-#print axioms Agafonov.Algthermo.adaptiveSmoothBet_fair
-#print axioms Agafonov.Algthermo.adaptiveSmoothBet_pos
-#print axioms Agafonov.Algthermo.adaptiveSmoothBet_lower
-#print axioms Agafonov.Algthermo.adaptiveTiltBet_fair
-#print axioms Agafonov.Algthermo.adaptiveTiltBet_pos
-#print axioms Agafonov.Algthermo.adaptiveLogCapital
-#print axioms Agafonov.Algthermo.adaptiveStateReward_counts
-#print axioms Agafonov.Algthermo.adaptiveBinaryLogMean_nonpos
-#print axioms Agafonov.Algthermo.binaryReward_le_imbalance
-#print axioms Agafonov.Algthermo.adaptiveLogCapital_le_imbalance

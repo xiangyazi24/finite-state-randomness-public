@@ -307,15 +307,3 @@ theorem caseTwo_choosePositivePseudoMixer_path
 
 end
 end Agafonov
-
-#print axioms Agafonov.pseudoMixingConfigurationFintype
-#print axioms Agafonov.pseudoMixingConfiguration_finite
-#print axioms Agafonov.pseudoMixingConfigurationStep_spec
-#print axioms Agafonov.pseudoMixingConfigurationTransition_unique
-#print axioms Agafonov.pseudoMixingTerminalDecidable
-#print axioms Agafonov.pseudoMixingConfiguration_run_support
-#print axioms Agafonov.pseudoMixingConfiguration_run_singleton
-#print axioms Agafonov.pseudoMixingConfiguration_run_initial_support
-#print axioms Agafonov.pseudoMixingConfiguration_run_initial_singleton
-#print axioms Agafonov.pseudoMixingConfiguration_path_iff_listPseudoMixes
-#print axioms Agafonov.caseTwo_choosePositivePseudoMixer_path

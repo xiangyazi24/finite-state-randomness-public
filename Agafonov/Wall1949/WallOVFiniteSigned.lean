@@ -123,6 +123,3 @@ theorem finiteSignedTruncation_top_bounds
 
 end Wall1949
 end Agafonov
-
-#print axioms Agafonov.Wall1949.finiteSignedTruncation_derivative
-#print axioms Agafonov.Wall1949.finiteSignedTruncation_top_bounds

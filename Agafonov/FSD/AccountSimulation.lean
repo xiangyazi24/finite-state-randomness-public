@@ -327,12 +327,6 @@ theorem oneAccountDimension_holds : oneAccountDimensionStatement := by
   exact csInf_le ((exponents_bddBelow X).mono hs)
     (mem_oneAccountExponents_of_dim_lt (lt_add_of_pos_right _ hη))
 
-#print axioms Compressor.Buffer.word_ofWord
-#print axioms Compressor.Buffer.word_length_lt
-#print axioms buffer_card
-#print axioms accountSimulation_holds
-#print axioms mem_oneAccountExponents_of_dim_lt
-#print axioms oneAccountDimension_holds
 
 end
 

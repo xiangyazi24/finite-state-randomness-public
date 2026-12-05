@@ -451,13 +451,3 @@ theorem commonSerialRatioStatement_of_compilers
     exact (not_lt_of_ge (rhoCond_le_serial_common ha S x y hS hacc)) hr
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.serialMask_next
-#print axioms Agafonov.Becher.A3.serialMask_run
-#print axioms Agafonov.Becher.A3.serialMask_accepts
-#print axioms Agafonov.Becher.A3.serialMask_computes
-#print axioms Agafonov.Becher.A3.serialMask_compressor
-#print axioms Agafonov.Becher.A3.serialMask_ratio
-#print axioms Agafonov.Becher.A3.rhoCond_le_serial_common
-#print axioms Agafonov.Becher.A3.serialRhoCond_le_serial_candidate
-#print axioms Agafonov.Becher.A3.commonSerialRatioStatement_of_compilers

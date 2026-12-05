@@ -196,8 +196,3 @@ theorem boundedClockRecurrence {b q : ℕ}
   · exact boundedTrailerGapRecurrence hb G x s hn hg hr
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.dimensionNormal_isNormal
-#print axioms Agafonov.Algthermo.eventuallyConstantLagRecurrence
-#print axioms Agafonov.Algthermo.boundedTrailerGapRecurrence
-#print axioms Agafonov.Algthermo.boundedClockRecurrence

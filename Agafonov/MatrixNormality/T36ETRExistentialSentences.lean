@@ -257,19 +257,3 @@ theorem t36CaseTwoETR_existentialPositive {q m : ℕ}
     (t36CaseTwoAtETR_existentialPositive I p.1 p.2)
 
 end Agafonov
-
-#print axioms Agafonov.t36PosSupportFormula_quantifierFree
-#print axioms Agafonov.t36NonnegRowFormula_quantifierFree
-#print axioms Agafonov.t36MassFormula_quantifierFree
-#print axioms Agafonov.t36EigenvaluePosFormula_quantifierFree
-#print axioms Agafonov.t36EigenrowFormula_quantifierFree
-#print axioms Agafonov.t36EntryEncoding_quantifierFree
-#print axioms Agafonov.t36EntryEncodingFormula_quantifierFree
-#print axioms Agafonov.t36CloseFormula_existentialPositive
-#print axioms Agafonov.t36CloseFormula_quantifierFree
-#print axioms Agafonov.t36CaseOneDefectFormula_quantifierFree
-#print axioms Agafonov.t36CaseTwoDefectFormula_quantifierFree
-#print axioms Agafonov.t36CaseOneAtETR_existentialPositive
-#print axioms Agafonov.t36CaseTwoAtETR_existentialPositive
-#print axioms Agafonov.t36CaseOneETR_existentialPositive
-#print axioms Agafonov.t36CaseTwoETR_existentialPositive

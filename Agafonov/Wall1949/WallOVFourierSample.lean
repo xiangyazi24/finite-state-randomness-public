@@ -304,5 +304,3 @@ theorem exists_fourier_sample {β : ℝ} (W : FourierWitness β)
   exact ⟨y, hy, by simpa only [centeredCharacter, sub_zero] using havg⟩
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.exists_fourier_sample

@@ -104,6 +104,5 @@ theorem round_of_far {B : ℕ} (hfar : FarSpec n B) : RoundBlockSpec n B := by
     obtain ⟨t, ht, he⟩ := ho W M a a.st u hu hrep' (Or.inr ⟨hck, rfl⟩) (by omega)
     exact ⟨t, ht, RMExec.seq hl (RMExec.ifZ_z hd he)⟩
 
-#print axioms round_of_far
 
 end Agafonov.Holzer.Alg

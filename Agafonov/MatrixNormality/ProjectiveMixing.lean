@@ -426,7 +426,5 @@ theorem pseudoMixes_contraction {m : ℕ}
     _ ≤ τ * HilbertDist E u v :=
       mul_le_mul_of_nonneg_left hForward (le_of_lt hτpos)
 
-#print axioms pseudoMixes_vecMul_support
-#print axioms pseudoMixes_contraction
 
 end Agafonov

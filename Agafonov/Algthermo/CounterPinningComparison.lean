@@ -388,9 +388,3 @@ theorem free_pinning_pressure_eq {ε : ℝ} (he : 0<ε) (β : ℝ) :
 
 end
 end Agafonov.Algthermo.PinningEstimate
-
-#print axioms Agafonov.Algthermo.PinningEstimate.pinning_partition_upper
-#print axioms Agafonov.Algthermo.PinningEstimate.pinning_partition_lower
-#print axioms Agafonov.Algthermo.PinningEstimate.pinning_partition_nonpos
-#print axioms Agafonov.Algthermo.PinningEstimate.free_pinning_limit
-#print axioms Agafonov.Algthermo.PinningEstimate.free_pinning_pressure_eq

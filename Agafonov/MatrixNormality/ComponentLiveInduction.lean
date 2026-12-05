@@ -305,7 +305,7 @@ theorem coordLeak_hasEvenLiveRate {q m : ℕ}
           rowLive M v := by
         congr 1
         push_cast
-        ring
+        ring_nf
   have hbudget :
       1 - (2 * (m : ℝ) + 2) * δ = 1 - η := by
     dsimp [δ]
@@ -629,13 +629,3 @@ theorem componentLive_contraction {q m : ℕ}
   claimTen_liveContraction hq M hM hsf
 
 end Agafonov
-
-#print axioms Agafonov.coordNonLeak_goodWord
-#print axioms Agafonov.coordNonLeak_hasLiveRate
-#print axioms Agafonov.coordLeak_hasEvenLiveRate
-#print axioms Agafonov.coordWordMatrix_snoc
-#print axioms Agafonov.coordWordProb_evenPrefix
-#print axioms Agafonov.coordEvenRate_toFull
-#print axioms Agafonov.coordHasLiveRate_by_dimension
-#print axioms Agafonov.claimTen_liveContraction
-#print axioms Agafonov.componentLive_contraction

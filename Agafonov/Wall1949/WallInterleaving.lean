@@ -339,6 +339,3 @@ theorem wallClassIII_of_interleaved
   exact wallUD_of_interleaved r x k ℓ hk hℓ (h k hk)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallUD_of_interleaved
-#print axioms Agafonov.Wall1949.wallClassIII_of_interleaved

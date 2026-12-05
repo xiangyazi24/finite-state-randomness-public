@@ -60,7 +60,5 @@ theorem compactConditionOne_implies_conditionFour
   exact collectiveImpliesCD (quantizationLetterLaw P q) τ hτ
     (quantizationLetterLaw_nonpoint P q hnontrivial) hfinite
 
-#print axioms Agafonov.Kamae1973.compactConditionOne_implies_finiteConditionOne
-#print axioms Agafonov.Kamae1973.compactConditionOne_implies_conditionFour
 
 end Agafonov.Kamae1973

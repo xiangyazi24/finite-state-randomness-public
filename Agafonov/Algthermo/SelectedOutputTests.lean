@@ -151,12 +151,3 @@ theorem normalOutput_of_entropy_and_bias
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.singletonBlock_frequency
-#print axioms Agafonov.Algthermo.normalSelectedLetter_limsup
-#print axioms Agafonov.Algthermo.selectedLetter_bias_not_normal
-#print axioms Agafonov.Algthermo.conditionalBits_const
-#print axioms Agafonov.Algthermo.pastEntropy_const
-#print axioms Agafonov.Algthermo.identity_rangeIndicator
-#print axioms Agafonov.Algthermo.identity_normalOutput
-#print axioms Agafonov.Algthermo.normalOutput_of_entropy_and_bias

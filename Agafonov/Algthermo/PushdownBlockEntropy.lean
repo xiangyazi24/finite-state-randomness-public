@@ -617,22 +617,3 @@ theorem pushdownBlockKernel_product_mass (G : PushdownGambler)
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.stackExtend_advance
-#print axioms Agafonov.Algthermo.Storage.segment_trace_locality
-#print axioms Agafonov.Algthermo.Storage.segment_snapshot_locality
-#print axioms Agafonov.Algthermo.Storage.pushdownRead_data
-#print axioms Agafonov.Algthermo.Storage.snapshotClock_mono_of_defined
-#print axioms Agafonov.Algthermo.Storage.block_minHeight_le_at
-#print axioms Agafonov.Algthermo.Storage.block_local_start
-#print axioms Agafonov.Algthermo.Storage.pushdownBlockWager_agrees
-#print axioms Agafonov.Algthermo.Storage.pushdownBlockKernel_nonneg
-#print axioms Agafonov.Algthermo.Storage.pushdownBlockKernel_sum
-#print axioms Agafonov.Algthermo.Storage.pushdownMass_product
-#print axioms Agafonov.Algthermo.Storage.pushdownReadWeight_bounds
-#print axioms Agafonov.Algthermo.Storage.pushdownReadWeight_pos
-#print axioms Agafonov.Algthermo.Storage.readCost_eq_weight
-#print axioms Agafonov.Algthermo.Storage.readCost_nonneg_of_pos
-#print axioms Agafonov.Algthermo.Storage.readCost_sum_eq_logMass
-#print axioms Agafonov.Algthermo.Storage.pushdownBlockKernel_agrees
-#print axioms Agafonov.Algthermo.Storage.pushdownBlockKernel_product_mass

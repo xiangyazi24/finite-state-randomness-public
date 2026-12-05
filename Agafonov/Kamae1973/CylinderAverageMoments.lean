@@ -299,8 +299,3 @@ theorem cylinder_cross_moment {C : Type*} [Fintype C] [DecidableEq C]
   field_simp
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.cylinder_prefix_indicator_mass
-#print axioms Agafonov.Kamae1973.cylinder_extend_deviation
-#print axioms Agafonov.Kamae1973.cylinderL2DeviationSq_eq_pair
-#print axioms Agafonov.Kamae1973.cylinder_cross_moment

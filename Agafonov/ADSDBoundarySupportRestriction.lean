@@ -280,16 +280,3 @@ theorem boundaryGambler_fin_reindex {Q : Type*} [Fintype Q]
 
 end
 end Agafonov
-
-#print axioms Agafonov.adsdBoundaryP_pos
-#print axioms Agafonov.adsdBoundaryP_lt_one
-#print axioms Agafonov.adsdBoundaryP_irrational
-#print axioms Agafonov.adsdBoundaryAlpha3_prob_zero
-#print axioms Agafonov.adsdBoundaryAlpha3_embed_prob
-#print axioms Agafonov.adsdBoundaryAlpha2_fullSupport
-#print axioms Agafonov.restrictBoundaryGambler_capital
-#print axioms Agafonov.restrictBoundaryGambler_rationalWagers
-#print axioms Agafonov.boundaryGambler_rationalSupportWagers
-#print axioms Agafonov.boundaryGambler_support_nonneutral
-#print axioms Agafonov.boundaryGambler_factor_bound
-#print axioms Agafonov.boundaryGambler_fin_reindex

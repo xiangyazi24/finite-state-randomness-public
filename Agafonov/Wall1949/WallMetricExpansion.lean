@@ -194,6 +194,3 @@ theorem wallWeylSum_powers_sq_integral (ρ : ℝ) (h : ℤ) (N : ℕ) (a b : ℝ
               exact wallMetricKernel_integrable ρ h m n a b
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallWeylSum_powers_norm_sq
-#print axioms Agafonov.Wall1949.wallWeylSum_powers_sq_integral

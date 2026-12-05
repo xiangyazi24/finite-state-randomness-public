@@ -279,10 +279,3 @@ theorem matrixConnected_positiveNormal_all {b d : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.connectingMass_exists_gibbsLaw
-#print axioms Agafonov.Algthermo.matrixComponentPressure_gibbs
-#print axioms Agafonov.Algthermo.matrixComponentPressure_le_full
-#print axioms Agafonov.Algthermo.matrixComponentMass_eq_fullEnergy
-#print axioms Agafonov.Algthermo.matrixComponentPressure_eq_full
-#print axioms Agafonov.Algthermo.matrixConnected_positiveNormal_all

@@ -626,8 +626,3 @@ theorem markovPoisson_second_moment
           ring
 
 end Agafonov
-
-#print axioms Agafonov.markovPoissonDifference_abs_le
-#print axioms Agafonov.markovMartingale
-#print axioms Agafonov.markovPoisson_cross_term
-#print axioms Agafonov.markovPoisson_second_moment

@@ -186,11 +186,3 @@ theorem selectorUnbalanced_class {q : ℕ}
     · exact (he ⟨C, hC, hreach, hkeep, hratio⟩).elim
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.positiveDensityGale_transfer
-#print axioms Agafonov.Algthermo.positiveDensitySuccess_transfer
-#print axioms Agafonov.Algthermo.selectorBounded_preservation
-#print axioms Agafonov.Algthermo.selectorBalance_preserves_dimension
-#print axioms Agafonov.Algthermo.selectorBalance_preserves_random
-#print axioms Agafonov.Algthermo.selectorBalance_preserves_allHeadNormal
-#print axioms Agafonov.Algthermo.selectorUnbalanced_class

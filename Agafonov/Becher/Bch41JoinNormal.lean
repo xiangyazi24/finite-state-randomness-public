@@ -38,6 +38,3 @@ theorem join_normal : joinNormalStatement := by
   exact lt_irrefl _ hlt
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.normal_iff_incompressible
-#print axioms Agafonov.Becher.join_normal

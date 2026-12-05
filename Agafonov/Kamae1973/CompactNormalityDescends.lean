@@ -174,7 +174,5 @@ theorem compactCollective_quantize
     Tendsto.congr (fun N => by rw [hcount N]) hfreq
   simpa [quantizationLetterLaw, quantizationMass] using hfreq'
 
-#print axioms compactNormal_quantize
-#print axioms compactCollective_quantize
 
 end Agafonov.Kamae1973

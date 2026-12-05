@@ -267,16 +267,3 @@ theorem finiteStateDimensionJump_of_cyclicPartitionPolynomial
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.mass_nonneg
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.mass_le_full
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.pressure_tendsto
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.pressure_le_full
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.pressure_continuousAt
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.gibbs
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.partition_nonneg
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.partition_upper
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.pressureCover_of_polynomial
-#print axioms Agafonov.Algthermo.CyclicComponentFamily.endpoint_of_pressureCover
-#print axioms Agafonov.Algthermo.finiteStateDimensionJump_of_cyclicPressureCover
-#print axioms Agafonov.Algthermo.finiteStateDimensionJump_of_cyclicPartitionPolynomial

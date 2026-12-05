@@ -98,7 +98,3 @@ theorem wordRisk_eq_zero_iff_all_wordDefects_zero {q m : ℕ}
     unfold wordRisk
     rw [if_neg hypos.ne', if_neg hdead, hlogs, hgap]
     simp
-
-#print axioms Agafonov.riskDefectVector
-#print axioms Agafonov.matrixDeficit_eq_mulVec_one_sub
-#print axioms Agafonov.wordRisk_eq_zero_iff_all_wordDefects_zero

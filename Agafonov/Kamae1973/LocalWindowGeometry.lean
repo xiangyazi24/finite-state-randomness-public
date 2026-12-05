@@ -287,6 +287,3 @@ theorem cappedGaps_determine_selected_offsets
     exact htarget.symm
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.localSelectedOffset_strictMono
-#print axioms Agafonov.Kamae1973.cappedGaps_determine_selected_offsets

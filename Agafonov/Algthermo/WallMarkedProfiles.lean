@@ -366,11 +366,3 @@ theorem wallProfile_entropyRate (x : ℕ → Fin 2) (hx : StaysAboveWall x)
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.wallHeight_window
-#print axioms Agafonov.Algthermo.wallWindow_reconstruct
-#print axioms Agafonov.Algthermo.wallEmpirical_invalid_zero
-#print axioms Agafonov.Algthermo.wallProfile_invalid_zero
-#print axioms Agafonov.Algthermo.wallProfile_firstMarginal
-#print axioms Agafonov.Algthermo.wallProfile_blockEntropy
-#print axioms Agafonov.Algthermo.wallProfile_entropyRate

@@ -7,7 +7,6 @@ Part A: after the lookup program the register file is `lkF a`; it still satisfie
 invariant, and it agrees with the old file on every register that `Rep` mentions.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer.Alg
 

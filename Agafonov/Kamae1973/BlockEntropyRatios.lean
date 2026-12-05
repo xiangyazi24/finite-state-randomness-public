@@ -40,5 +40,3 @@ theorem entropyRate_le_blockRatio {C : Type*} [Fintype C]
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.entropyRate_le_blockRatio

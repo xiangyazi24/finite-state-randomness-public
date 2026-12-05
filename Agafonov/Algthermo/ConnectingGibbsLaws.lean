@@ -423,8 +423,3 @@ theorem uniformPartition_exists_gibbsLaw {b : ℕ} (ψ : List (Fin b) → ℝ)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.massPhaseLaw_eq_cylinder
-#print axioms Agafonov.Algthermo.massCyclicFamily_upper_uniform
-#print axioms Agafonov.Algthermo.massCyclicFamily_lower_uniform
-#print axioms Agafonov.Algthermo.uniformPartition_exists_gibbsLaw

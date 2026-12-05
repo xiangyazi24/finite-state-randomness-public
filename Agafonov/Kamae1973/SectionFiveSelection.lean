@@ -72,5 +72,3 @@ theorem completelyDeterministic_selection
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.completelyDeterministic_selection

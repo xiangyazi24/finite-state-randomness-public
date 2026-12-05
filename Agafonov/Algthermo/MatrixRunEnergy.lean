@@ -390,23 +390,3 @@ theorem matrixWordEnergy {b d : ℕ} (M : WeightedEdges b d)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.matrixEdgeMass_nonneg
-#print axioms Agafonov.Algthermo.matrixTupleMass_nonneg
-#print axioms Agafonov.Algthermo.matrixTupleMass_eq
-#print axioms Agafonov.Algthermo.matrixMassFrom_eq_sum
-#print axioms Agafonov.Algthermo.matrixMass_eq_tupleSum
-#print axioms Agafonov.Algthermo.matrixMassFrom_nonneg
-#print axioms Agafonov.Algthermo.matrixMass_nonneg
-#print axioms Agafonov.Algthermo.matrixMass_pos
-#print axioms Agafonov.Algthermo.matrixRunSize_eq_logMass
-#print axioms Agafonov.Algthermo.matrixMassFrom_append_le
-#print axioms Agafonov.Algthermo.matrixMass_append_le
-#print axioms Agafonov.Algthermo.matrixEnergy_append_le
-#print axioms Agafonov.Algthermo.matrixEdgeBound_nonneg
-#print axioms Agafonov.Algthermo.matrixWeight_abs_le
-#print axioms Agafonov.Algthermo.matrixTupleWeight_abs_le
-#print axioms Agafonov.Algthermo.matrixComplete_states_pos
-#print axioms Agafonov.Algthermo.matrixMass_bounds
-#print axioms Agafonov.Algthermo.matrixEnergy_linear
-#print axioms Agafonov.Algthermo.matrixWordEnergy

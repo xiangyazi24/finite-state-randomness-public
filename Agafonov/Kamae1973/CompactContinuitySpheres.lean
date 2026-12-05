@@ -27,5 +27,3 @@ theorem countable_positive_sphere_radii
   exact Measure.countable_meas_level_set_pos (μ := P) hdist
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.countable_positive_sphere_radii

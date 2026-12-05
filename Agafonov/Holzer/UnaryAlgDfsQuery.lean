@@ -440,25 +440,5 @@ theorem dfsRow_uniform (n B : ℕ) : ∃ cmd : RMCmd (Rn n) n,
   · intro r hr
     exact dfsRow_preserves Z s.reg hr
 
-#print axioms Agafonov.Holzer.Alg.DfsRows.ScalarTerm.reg
-#print axioms Agafonov.Holzer.Alg.DfsRows.ScalarTerm.const
-#print axioms Agafonov.Holzer.Alg.DfsRows.ltGuard_safe
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowCorrect.ltYes
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowCorrect.ltNo
-#print axioms Agafonov.Holzer.Alg.DfsRows.splitRow_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.PhaseRegs.split
-#print axioms Agafonov.Holzer.Alg.DfsRows.split_vertex
-#print axioms Agafonov.Holzer.Alg.DfsRows.split_port
-#print axioms Agafonov.Holzer.Alg.DfsRows.QueryRegs.test
-#print axioms Agafonov.Holzer.Alg.DfsRows.QueryRegs.stateTerm
-#print axioms Agafonov.Holzer.Alg.DfsRows.QueryRegs.enterLimit
-#print axioms Agafonov.Holzer.Alg.DfsRows.search_state_flatten
-#print axioms Agafonov.Holzer.Alg.DfsRows.transform_act_at
-#print axioms Agafonov.Holzer.Alg.DfsRows.dispatchScan_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.dispatchProbe_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.smallStates_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.dfsRow_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.rowCount_eq_totalStateCount
-#print axioms Agafonov.Holzer.Alg.DfsRows.dfsRow_uniform
 
 end Agafonov.Holzer.Alg.DfsRows

@@ -182,7 +182,3 @@ theorem selected_letter_count_eq_pair_wordCount {b : ℕ}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.rangeOneCount_eq_wordCount
-#print axioms Agafonov.Kamae1973.rangeOneCount_ratio_eq_empiricalLaw
-#print axioms Agafonov.Kamae1973.selected_letter_count_eq_pair_wordCount

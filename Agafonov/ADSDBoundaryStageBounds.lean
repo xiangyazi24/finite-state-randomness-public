@@ -122,6 +122,3 @@ theorem adsdBoundaryCode_capital_le_pow
           ring
 
 end Agafonov
-
-#print axioms Agafonov.adsdBoundaryCode_uniform_support_loss
-#print axioms Agafonov.adsdBoundaryCode_capital_le_pow

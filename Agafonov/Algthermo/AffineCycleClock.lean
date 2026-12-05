@@ -182,9 +182,3 @@ theorem capital_bddAbove_of_cycle_bound {b t q k : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.exists_clock_return
-#print axioms Agafonov.Algthermo.clock_return_phase
-#print axioms Agafonov.Algthermo.position_return_phase
-#print axioms Agafonov.Algthermo.exists_affine_cycle_positions
-#print axioms Agafonov.Algthermo.capital_bddAbove_of_cycle_bound

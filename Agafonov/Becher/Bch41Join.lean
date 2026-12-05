@@ -521,7 +521,3 @@ theorem join_not_normal_defect {b : ℕ} (hb : 2 ≤ b) {x y : ℕ → Fin b}
   · simpa only [pairFrequency, sampleFrequency, sampleCount, Prod.mk.injEq] using hcell c'
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.isNormal_join_left
-#print axioms Agafonov.Becher.isNormal_join_right
-#print axioms Agafonov.Becher.join_not_normal_defect

@@ -10,7 +10,6 @@ computes the value and leaves every other register unchanged.  `assign` stores t
 into a destination register.
 -/
 
-set_option maxHeartbeats 1600000
 
 namespace Agafonov.Holzer
 

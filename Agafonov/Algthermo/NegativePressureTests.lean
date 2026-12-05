@@ -168,7 +168,3 @@ theorem negativeNormal_deficitFamily {b : ℕ} (hb : 2 ≤ b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.negativePressure_ge_finitePartition
-#print axioms Agafonov.Algthermo.negativeNormal_finitePartition
-#print axioms Agafonov.Algthermo.negativeNormal_deficitFamily

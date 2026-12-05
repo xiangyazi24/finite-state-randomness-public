@@ -237,14 +237,3 @@ theorem matrix_superfairRows {m : ℕ}
 end ProbabilisticBettingAutomaton
 end
 end Agafonov
-
-#print axioms Agafonov.ProbabilisticBettingAutomaton.matrix_nonneg
-#print axioms Agafonov.ProbabilisticBettingAutomaton.betting_le_alphabet
-#print axioms Agafonov.ProbabilisticBettingAutomaton.matrix_family_fair
-#print axioms Agafonov.ProbabilisticBettingAutomaton.stateCapital_succ
-#print axioms Agafonov.ProbabilisticBettingAutomaton.stateCapital_nonneg
-#print axioms Agafonov.ProbabilisticBettingAutomaton.stateCapital_eq_vecMul
-#print axioms Agafonov.ProbabilisticBettingAutomaton.expectedCapital_eq_matrixMass
-#print axioms Agafonov.ProbabilisticBettingAutomaton.expectedCapital_nonneg
-#print axioms Agafonov.ProbabilisticBettingAutomaton.matrix_superfairRows
-

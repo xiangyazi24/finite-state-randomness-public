@@ -174,12 +174,3 @@ theorem t36EntryEncoding_satisfiable {q m : ℕ}
   simp
 
 end Agafonov
-
-#print axioms Agafonov.T36ETREval_and
-#print axioms Agafonov.T36ETREval_or
-#print axioms Agafonov.T36ETREval_not
-#print axioms Agafonov.T36ETREval_exists
-#print axioms Agafonov.t36IntegerPolynomialPoly_eval
-#print axioms Agafonov.t36EntryEncoding_sound
-#print axioms Agafonov.t36EntryEncoding_complete
-#print axioms Agafonov.t36EntryEncoding_satisfiable

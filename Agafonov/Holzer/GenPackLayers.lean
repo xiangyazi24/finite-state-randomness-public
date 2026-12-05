@@ -186,13 +186,6 @@ theorem holzerPackNumberProgram_det {β : Type} {n : ℕ} {S : Type} [Fintype S]
   | split l r => exact hv
   | relay r => trivial
 
-#print axioms holzerPackPath_one
-#print axioms holzerPackPath_append
-#print axioms holzerPackPath_relay
-#print axioms holzerPackNumberNode_step
-#print axioms holzerPackNumberProgram_reach
-#print axioms holzerPackNumberProgram_accepts
-#print axioms holzerPackNumberProgram_det
 
 end
 

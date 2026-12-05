@@ -192,7 +192,3 @@ theorem positiveLowerDensity_rangeIndicator_growth
 
 end Kamae1973
 end Agafonov
-
-#print axioms Agafonov.Kamae1973.positiveLowerDensity_infiniteOnes
-#print axioms Agafonov.Kamae1973.positiveLowerDensity_kthOne_growth
-#print axioms Agafonov.Kamae1973.positiveLowerDensity_rangeIndicator_growth

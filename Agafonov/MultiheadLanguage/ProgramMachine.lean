@@ -581,7 +581,3 @@ theorem progMachine_mem_RD {k : ℕ} (P : List (Instr k)) :
   ⟨P.length + 2, progMachine P, progMachine_deterministic P, rfl⟩
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.progMachine_deterministic
-#print axioms Agafonov.MultiheadLanguage.mem_language_progMachine_iff
-#print axioms Agafonov.MultiheadLanguage.progMachine_mem_RD

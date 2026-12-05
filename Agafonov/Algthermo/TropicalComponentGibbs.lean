@@ -343,9 +343,3 @@ theorem tropicalEndpoint_of_componentCover {b d : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalComponent_gibbs
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalComponent_continuousAt
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalWordMass_le_of_embedding
-#print axioms Agafonov.Algthermo.WeightedEdges.tropicalComponent_le_pressure
-#print axioms Agafonov.Algthermo.tropicalEndpoint_of_componentCover

@@ -208,15 +208,5 @@ theorem holzerPack_image_iff {α : Type} {n k : ℕ}
     refine ⟨List.ofFn (holzerPackData a hk x), hy, ?_⟩
     rw [holzerPackWord_ofFn, ← holzerPackFormat_eq_vector a hk x hf]
 
-#print axioms holzerPack_length_injective
-#print axioms holzerPackMark_interior
-#print axioms holzerPackMark_ofFn
-#print axioms holzerPackWord_ofFn
-#print axioms holzerPackVector_base
-#print axioms holzerPackData_vector
-#print axioms holzerPackFormat_vector
-#print axioms holzerPackFormat_eq_vector
-#print axioms holzerPack_ofFn_cast
-#print axioms holzerPack_image_iff
 
 end Agafonov.Holzer

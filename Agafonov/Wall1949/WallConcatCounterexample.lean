@@ -420,5 +420,3 @@ theorem wall_unrestricted_concat_counterexample :
     exact wallRapidStream_not_classII
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wall_unrestricted_concat_counterexample

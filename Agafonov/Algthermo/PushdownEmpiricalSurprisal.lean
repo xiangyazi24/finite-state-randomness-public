@@ -349,7 +349,7 @@ theorem alignedEntropy_eq_empiricalSurprisal
 
 /-- Entropy is bounded by wager cost, a finite-control header, and the entropy
 of the stack segments that the blocks consume. -/
-theorem pushdown_entropy_le_segmentEntropy
+theorem pushdown_empiricalEntropy_le_segmentEntropy
     (G : PushdownGambler) (k N : ℕ) (w : Word)
     (hN : 1 ≤ N) (hw : w.length = N * k)
     (hpos : 0 < G.wordMass w) :

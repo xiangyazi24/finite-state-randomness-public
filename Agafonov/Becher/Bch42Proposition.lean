@@ -20,5 +20,3 @@ theorem proposition_four_two {b : ℕ} (hb : 2 ≤ b) (x y : ℕ → Fin b)
   exact lt_irrefl _ hlt
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.proposition_four_two

@@ -335,8 +335,3 @@ theorem productiveStreamInjectionStatement_holds : productiveStreamInjectionStat
   exact prepend_all_injective ha u v (equal_record_streams C hall hinj u v he)
 
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.unaryRunCorrespondenceStatement_holds
-#print axioms Agafonov.Becher.A2.unaryTotalCompatibilityStatement_holds
-#print axioms Agafonov.Becher.A2.unaryRateCompatibilityStatement_holds
-#print axioms Agafonov.Becher.A2.productiveStreamInjectionStatement_holds

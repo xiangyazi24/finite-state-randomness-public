@@ -251,6 +251,5 @@ theorem rationalExactFrequency_dim_ge (a : ℚ) (ha : 0 < (a : ℝ)) (ha' : (a :
   have hrat : S ∈ RationalSequences := blockStream_rational G hn pick
   exact (blockStream_fails G hG hs0 hn pick hbet) (hsucc S ⟨hfreq, hrat⟩)
 
-#print axioms rationalExactFrequency_dim_ge
 
 end Agafonov.FSD

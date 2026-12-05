@@ -206,7 +206,5 @@ theorem widthProg_spec (B : ℕ) (hB : 0 < B) (hBbig : 2 ≤ B) (j : Fin n)
   · exact ho
   · exact ho
 
-#print axioms widthProg_det
-#print axioms widthProg_spec
 
 end Agafonov.Holzer.Alg

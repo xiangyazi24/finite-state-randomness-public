@@ -249,7 +249,3 @@ theorem ADSD_relative_universal_zero_iff_supported_normal {b : ℕ}
 
 end
 end Agafonov
-
-#print axioms Agafonov.ADSD_exists_supported_isWeightedNormal
-#print axioms Agafonov.ADSD_relative_universal_zero_iff_supported_normal_at
-#print axioms Agafonov.ADSD_relative_universal_zero_iff_supported_normal

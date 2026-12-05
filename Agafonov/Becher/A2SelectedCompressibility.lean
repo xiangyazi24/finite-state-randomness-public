@@ -17,5 +17,3 @@ theorem selectedCompressibilityStatement_holds : selectedCompressibilityStatemen
     twoOutputCompilerStatement_holds compressibilityInfimumStatement_holds
 
 end Agafonov.Becher.A2
-
-#print axioms Agafonov.Becher.A2.selectedCompressibilityStatement_holds

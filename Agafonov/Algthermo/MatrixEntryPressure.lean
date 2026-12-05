@@ -437,11 +437,3 @@ theorem matrixPressure_le_of_returnBounds {b d : ℕ} (hb : 2≤b)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.matrixMassReaches_refl
-#print axioms Agafonov.Algthermo.matrixMassReaches_trans
-#print axioms Agafonov.Algthermo.matrixEntryPartition_nonneg
-#print axioms Agafonov.Algthermo.matrixEntryPartition_eq_zero_of_not_reaches
-#print axioms Agafonov.Algthermo.matrixEntryPartition_append_le
-#print axioms Agafonov.Algthermo.matrixPressure_le_of_weightedBlock
-#print axioms Agafonov.Algthermo.matrixPressure_le_of_returnBounds

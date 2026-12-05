@@ -93,7 +93,7 @@ def macroSelector : PushdownSelector :=
          | none => false
          | some v => decide (v (2 : Fin 3) = 0)) }
 
-private def packConfig (q : MirrorMacroState 3) (s : List Macro) :
+def packConfig (q : MirrorMacroState 3) (s : List Macro) :
     macroSelector.toPushdown.Config :=
   match s with
   | [] => ⟨stateCode3 q, symbolCode3 none, []⟩
@@ -158,7 +158,7 @@ private theorem advance_pack (q : MirrorMacroState 3) (s : List Macro) (b : Bit)
   rw [Ez, EqTail]
   rfl
 
-private theorem advance_pack_continue (i : Fin 3) (v : Macro) (s : List Macro) (b : Bit)
+theorem advance_pack_continue (i : Fin 3) (v : Macro) (s : List Macro) (b : Bit)
     (h : i.val + 1 < 3) :
     macroSelector.toPushdown.control.advance (packConfig (i,v) s) (some b) =
       some (packConfig (⟨i.val + 1,h⟩,Function.update v i b) s) := by
@@ -166,7 +166,7 @@ private theorem advance_pack_continue (i : Fin 3) (v : Macro) (s : List Macro) (
   simp only [mirrorMacroTransition, dif_pos h]
   cases s <;> rfl
 
-private theorem advance_pack_finish (i : Fin 3) (v : Macro) (s : List Macro) (b : Bit)
+theorem advance_pack_finish (i : Fin 3) (v : Macro) (s : List Macro) (b : Bit)
     (h : ¬ i.val + 1 < 3) :
     macroSelector.toPushdown.control.advance (packConfig (i,v) s) (some b) =
       some (boundaryConfig (mirrorMacroStep macroWordReverse (Function.update v i b) s).1) := by
@@ -185,13 +185,13 @@ private theorem advance_pack_finish (i : Fin 3) (v : Macro) (s : List Macro) (b 
       rw [if_neg E, mirrorMacroStep, if_neg (show ¬(a::s).head? = _ from E)]
       rfl
 
-private theorem updated_macro (a : Macro) :
+theorem updated_macro (a : Macro) :
     Function.update (Function.update (Function.update (fun _ : Fin 3 => (0 : Bit))
       (0 : Fin 3) (a 0)) 1 (a 1)) 2 (a 2) = a := by
   funext i
   fin_cases i <;> simp [Function.update]
 
-private theorem ofFn_three (a : Macro) : List.ofFn a = [a 0, a 1, a 2] := rfl
+theorem ofFn_three (a : Macro) : List.ofFn a = [a 0, a 1, a 2] := rfl
 
 theorem readWord_one_macro (s : List Macro) (a : Macro) :
     readWord macroSelector.toPushdown.control (boundaryConfig s) (List.ofFn a) =

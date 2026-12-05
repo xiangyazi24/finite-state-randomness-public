@@ -104,5 +104,3 @@ theorem joining_lift_along
   exact this
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.joining_lift_along

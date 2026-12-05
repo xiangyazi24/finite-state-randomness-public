@@ -59,7 +59,5 @@ theorem rangeIndicator_comp_kthOne_eq_pointwiseAnd
     _ = pointwiseAnd α (rangeIndicator τ) :=
       (pointwiseAnd_rangeIndicator_eq_writeAlong α τ hτ).symm
 
-#print axioms Agafonov.Kamae1973.pointwiseAnd_rangeIndicator_eq_writeAlong
-#print axioms Agafonov.Kamae1973.rangeIndicator_comp_kthOne_eq_pointwiseAnd
 
 end Agafonov.Kamae1973

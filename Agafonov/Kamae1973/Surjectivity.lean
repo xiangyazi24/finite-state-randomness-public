@@ -54,6 +54,3 @@ theorem surjectivity : SurjectivityStatement := by
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.normal_preimage
-#print axioms Agafonov.Kamae1973.surjectivity

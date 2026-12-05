@@ -6,9 +6,7 @@ noncomputable section
 namespace DoobSelection
 open MeasureTheory Set
 open scoped BigOperators ENNReal
-set_option linter.unusedSectionVars false
-variable {α : Type*} {Q : Type*} [Fintype α] [DecidableEq α]
-variable [MeasurableSpace α] [MeasurableSingletonClass α]
+variable {α : Type*} {Q : Type*}
 
 /-- A total representative used only to define the measurable partial pushforward.
 Outside the true domain it returns the chosen constant default stream. -/
@@ -16,16 +14,23 @@ def totalOutput (M : Selector α Q) (a : α) (x : ℕ → α) : ℕ → α := by
   classical
   exact if h : M.InfiniteOutput x then Classical.choose h.exists_produces else fun _ => a
 
-theorem totalOutput_produces (M : Selector α Q) (a : α) {x : ℕ → α}
+theorem totalOutput_produces [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α]
+    (M : Selector α Q) (a : α) {x : ℕ → α}
     (h : M.InfiniteOutput x) : M.Produces x (totalOutput M a x) := by
   simpa only [totalOutput, dif_pos h] using Classical.choose_spec h.exists_produces
 
-theorem produces_getElem? (M : Selector α Q) {x y : ℕ → α} (h : M.Produces x y)
+theorem produces_getElem? [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α]
+    (M : Selector α Q) {x y : ℕ → α} (h : M.Produces x y)
     (n k : ℕ) (hk : k < (M.select M.start (prefixList x n)).length) :
     (M.select M.start (prefixList x n))[k]? = some (y k) := by
   rw [h n]
   simp only [prefixList] at hk
   simp [prefixList, hk]
+
+section PartialLaw
+variable [Fintype α] [DecidableEq α] [MeasurableSpace α] [MeasurableSingletonClass α]
 
 theorem totalOutput_eq_iff (M : Selector α Q) (a : α) {x : ℕ → α}
     (h : M.InfiniteOutput x) (k : ℕ) (b : α) :
@@ -97,7 +102,11 @@ instance partialLaw_isFinite (μ : Measure α) [IsProbabilityMeasure μ]
   unfold partialLaw
   infer_instance
 
-theorem prefixList_isPrefix (x : ℕ → α) {n m : ℕ} (h : n ≤ m) :
+end PartialLaw
+
+theorem prefixList_isPrefix [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α]
+    (x : ℕ → α) {n m : ℕ} (h : n ≤ m) :
     (prefixList x n).IsPrefix (prefixList x m) := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [prefix_add]
@@ -105,7 +114,8 @@ theorem prefixList_isPrefix (x : ℕ → α) {n m : ℕ} (h : n ≤ m) :
 
 /-- Cylinder bound for the genuine partial pushforward, including selectors
 which terminate on a positive-measure set. -/
-theorem partialLaw_atom_le (μ : Measure α) [IsProbabilityMeasure μ]
+theorem partialLaw_atom_le [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] (μ : Measure α) [IsProbabilityMeasure μ]
     (M : Selector α Q) (a : α) (n : ℕ) (w : Fin n → α) :
     partialLaw μ M a (atom n w) ≤ bernoulli μ (atom n w) := by
   rw [partialLaw_apply μ M a (measurableSet_atom n w), bernoulli_atom]
@@ -122,8 +132,5 @@ theorem partialLaw_atom_le (μ : Measure α) [IsProbabilityMeasure μ]
   rw [← hw]
   exact prefixList_isPrefix _ hm
 
-#print axioms partialLaw_atom_le
-#print axioms measurable_totalOutput
-#print axioms partialLaw_default_independent
 end DoobSelection
 end

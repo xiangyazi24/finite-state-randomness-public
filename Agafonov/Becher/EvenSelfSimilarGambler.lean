@@ -308,8 +308,3 @@ theorem even_self_similar_normal_dimensions (x : ℕ → Fin 2) (hn : IsNormal x
 
 end
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.even_self_similar_half_speed_gambler
-#print axioms Agafonov.Becher.even_self_similar_strong_parameter
-#print axioms Agafonov.Becher.even_self_similar_two_head_bounds
-#print axioms Agafonov.Becher.even_self_similar_normal_dimensions

@@ -595,9 +595,5 @@ theorem langSep_mem_RD : langSep ∈ RD (Fin 3) 2 false := by
   exact ⟨7, sepMachine, sepMachine_deterministic,
     Set.Subset.antisymm sepMachine_language_subset langSep_subset_sepMachine_language⟩
 
-#print axioms sepMachine_deterministic
-#print axioms sepMachine_language_subset
-#print axioms langSep_subset_sepMachine_language
-#print axioms langSep_mem_RD
 
 end Agafonov.MultiheadLanguage

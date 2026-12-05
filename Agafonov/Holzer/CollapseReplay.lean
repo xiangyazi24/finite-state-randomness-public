@@ -203,8 +203,3 @@ theorem collapseReplay_synchronized {σ : Type} [Fintype σ] {k : ℕ}
     exact (hblocked w t c hc.1).mp hc.2
 
 end Agafonov.Holzer
-
-#print axioms Agafonov.Holzer.collapseStationary_motion
-#print axioms Agafonov.Holzer.collapseUpdate_motion
-#print axioms Agafonov.Holzer.collapseWalk_motion
-#print axioms Agafonov.Holzer.collapseReplay_synchronized

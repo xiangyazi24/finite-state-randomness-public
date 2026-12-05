@@ -167,7 +167,3 @@ theorem coding_split_prefix_code {a k : ℕ} (ha : 2 ≤ a) (hk : 0 < k)
 
 end
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.coding_short_record_count
-#print axioms Agafonov.Becher.A3.coding_uniform_record_charge
-#print axioms Agafonov.Becher.A3.coding_split_prefix_code

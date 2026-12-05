@@ -600,7 +600,3 @@ theorem localCorrection_product_mean_zero
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.abs_localCorrection_le_one
-#print axioms Agafonov.Kamae1973.cappedGap_profile_support_pos
-#print axioms Agafonov.Kamae1973.localCorrection_product_mean_zero

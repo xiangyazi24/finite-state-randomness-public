@@ -103,5 +103,3 @@ theorem observed_phase_log_pool {C K k m N : ℕ} {A : Type*}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.observed_phase_log_pool

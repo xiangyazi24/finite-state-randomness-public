@@ -335,17 +335,6 @@ theorem state_law_stationary (m : ℕ) (w : Fin m → Bool) :
               rw [snoc_cons_init_last]
         _ = μ.law (n + 1) w := μ.shift_invariant (n + 1) w
 
-#print axioms maxCoupling_nonneg
-#print axioms maxCoupling_sum_snd
-#print axioms maxCoupling_sum_fst
-#print axioms maxCoupling_sum
-#print axioms maxCoupling_aStar_true
-#print axioms predictor_nonneg
-#print axioms predictor_le_one
-#print axioms law_mul_predictor
-#print axioms law_mul_one_sub_predictor
-#print axioms law_mul_transition
-#print axioms state_law_stationary
 
 end
 end Agafonov.Kamae1973

@@ -32,5 +32,3 @@ theorem injected_window_order {m r : ℕ} (f : Fin r → Fin m) (hf : Function.I
   exact E.symm
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.injected_window_order

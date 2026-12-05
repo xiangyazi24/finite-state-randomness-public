@@ -163,8 +163,3 @@ theorem mirrorMacroListProduct_reflected_dyadic (t : ℕ)
 
 end
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.macroPositionWeight_full_ge
-#print axioms Agafonov.Algthermo.Storage.dyadic_pop_budget
-#print axioms Agafonov.Algthermo.Storage.mirrorMacroListProduct_reflected_dyadic
-

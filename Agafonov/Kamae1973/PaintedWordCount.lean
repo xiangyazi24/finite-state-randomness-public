@@ -750,6 +750,3 @@ theorem painted_superblock_count_le
           4 * (L : ℝ) + (k : ℝ) := by ring
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.painted_superblock_count_le
-

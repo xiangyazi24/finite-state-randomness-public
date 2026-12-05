@@ -37,7 +37,7 @@ structure HolzerLogtimeConfig (M : HolzerLogtimeMachine) where
 /-- Read the finite binary address up to the first non-bit symbol.
 The finite support bound is only an evaluator bound on cells that
 can have been written by actual preceding steps. -/
-private def holzerLogtimeAddress (t : ℕ) (cell : ℕ → Option (Bool ⊕ Fin g)) : ℕ :=
+def holzerLogtimeAddress (t : ℕ) (cell : ℕ → Option (Bool ⊕ Fin g)) : ℕ :=
   ((List.range (t + 1)).map cell |>.takeWhile (fun x => match x with
     | some (.inl _) => true
     | _ => false)).foldl (fun n x => match x with
@@ -46,19 +46,19 @@ private def holzerLogtimeAddress (t : ℕ) (cell : ℕ → Option (Bool ⊕ Fin 
 
 /-- Initial work tapes for the symbol predicate, with the binary output
 address on tape one and the random-access address on tape zero. -/
-private def holzerLogtimeInitial (M : HolzerLogtimeMachine) (address : List Bool)
+def holzerLogtimeInitial (M : HolzerLogtimeMachine) (address : List Bool)
     (candidate : Option Bool) : HolzerLogtimeConfig M :=
   ⟨M.start candidate, fun _ => 0, fun i p =>
     if i.val = 1 then address[p]?.map Sum.inl else none⟩
 
 /-- Evaluate the actual local instruction of a random-access machine. -/
-private def holzerLogtimeAction (M : HolzerLogtimeMachine) (w : List Bool)
+def holzerLogtimeAction (M : HolzerLogtimeMachine) (w : List Bool)
     (t : ℕ) (c : HolzerLogtimeConfig M) :=
   M.next c.state (fun i => c.cells i (c.head i))
     (if M.query c.state then some w[holzerLogtimeAddress t (c.cells 0)]? else none)
 
 /-- Execute exactly the indicated number of local instructions. -/
-private def holzerLogtimeRun (M : HolzerLogtimeMachine) (w address : List Bool)
+def holzerLogtimeRun (M : HolzerLogtimeMachine) (w address : List Bool)
     (candidate : Option Bool) : ℕ → Option (HolzerLogtimeConfig M)
   | 0 => some (holzerLogtimeInitial M address candidate)
   | t + 1 => (holzerLogtimeRun M w address candidate t).bind fun c =>
@@ -349,7 +349,5 @@ theorem holzerLogtimeLemmaSevenStatement_false : ¬ HolzerLogtimeLemmaSevenState
   rw [holzerLogtimeReduction_output_empty hf I.word] at he
   exact layerGap_nil_rejected he
 
-#print axioms holzerLogtimeReduction_output_empty
-#print axioms holzerLogtimeLemmaSevenStatement_false
 
 end Agafonov.Holzer

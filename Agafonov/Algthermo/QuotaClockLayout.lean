@@ -231,10 +231,3 @@ theorem quotaLayoutSlopes_card {s k : ℕ} (a : Fin s → ℕ) (L : ℕ)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.quotaLayout_position_le
-#print axioms Agafonov.Algthermo.clockedQuota_layout
-#print axioms Agafonov.Algthermo.quotaLayout_macroOffset
-#print axioms Agafonov.Algthermo.quotaLayoutSlope_mem
-#print axioms Agafonov.Algthermo.quotaLayoutSlope_positive
-#print axioms Agafonov.Algthermo.quotaLayoutSlopes_card

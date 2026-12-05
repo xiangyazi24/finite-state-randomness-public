@@ -109,6 +109,3 @@ theorem t36CaseTwoDefectFormula_eval {q m : ℕ}
     exact h w a
 
 end Agafonov
-
-#print axioms Agafonov.t36CaseOneDefectFormula_eval
-#print axioms Agafonov.t36CaseTwoDefectFormula_eval

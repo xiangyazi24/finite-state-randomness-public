@@ -218,6 +218,3 @@ theorem wallSparse_not_classII (r : ℕ) (hr : 2 ≤ r) (a : ℕ → Bool)
     (wallClassII_implies_classI r hr (wallSparseValue r a) h)
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallSparse_not_classI
-#print axioms Agafonov.Wall1949.wallSparse_not_classII

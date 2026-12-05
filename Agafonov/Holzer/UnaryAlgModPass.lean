@@ -8,8 +8,6 @@ import Agafonov.Holzer.UnaryAlgHensRT
 slot unchanged.
 -/
 
-set_option maxHeartbeats 1600000
-set_option linter.unusedSimpArgs false
 
 namespace Agafonov.Holzer
 
@@ -48,12 +46,12 @@ theorem mCoreR_eval (L : Fin 12 ↪ Fin R) (B D : ℕ) (X : Fin R → ℕ)
     asgRun (mCoreR L B) X (L 1) = X (L 1) ∧
     ∀ r, r ≠ L 3 → r ≠ L 5 → r ≠ L 6 → asgRun (mCoreR L B) X r = X r := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · simp [mCoreR, asgRun, Ex.eval, Function.update_apply, h7]
-  · simp [mCoreR, asgRun, Ex.eval, Function.update_apply, h7, mδ]
-  · simp [mCoreR, asgRun, Ex.eval, Function.update_apply, h7]
-  · simp [mCoreR, asgRun, Ex.eval, Function.update_apply]
+  · simp [mCoreR, asgRun, Ex.eval, h7]
+  · simp [mCoreR, asgRun, Ex.eval, h7, mδ]
+  · simp [mCoreR, asgRun, Ex.eval, h7]
+  · simp [mCoreR, asgRun, Ex.eval]
   · intro r h3 h5 h6
-    simp [mCoreR, asgRun, Ex.eval, Function.update_apply, h3, h5, h6]
+    simp [mCoreR, asgRun, Ex.eval, h3, h5, h6]
 
 theorem mCoreR_ok (L : Fin 12 ↪ Fin R) (B D W : ℕ) (X : Fin R → ℕ)
     (h7 : X (L 7) = D) (hD : 0 < D)
@@ -78,7 +76,7 @@ theorem mCoreR_ok (L : Fin 12 ↪ Fin R) (B D W : ℕ) (X : Fin R → ℕ)
   have n16 : L 1 ≠ L 6 := fun h => absurd (L.injective h) (by decide)
   simp only [mCoreR, asgOk, Ex.ok, Ex.eval, Function.update_self, Function.update_of_ne n73,
     Function.update_of_ne n76, Function.update_of_ne n63, Function.update_of_ne n53,
-    Function.update_of_ne n56, Function.update_of_ne n16, h7, eq_self_iff_true, if_true]
+    Function.update_of_ne n56, Function.update_of_ne n16, h7]
   have hDD : D ≤ D * D := Nat.le_mul_of_pos_left D hD
   repeat' apply And.intro
   all_goals first | omega | trivial
@@ -124,11 +122,11 @@ theorem mCore1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (
   set ρ' := upd (upd ρ (L 0) (ρ (L 0) - 1)) (L 1) a with hρ'
   have h1 : ρ' (L 1) = a := by simp [hρ']
   have h5 : ρ' (L 5) = ρ (L 5) := by
-    simp [hρ', Function.update_apply, hne 5 0 (by decide), hne 5 1 (by decide)]
+    simp [hρ', hne 5 0 (by decide), hne 5 1 (by decide)]
   have h7 : ρ' (L 7) = D := by
-    simp [hρ', Function.update_apply, hne 7 0 (by decide), hne 7 1 (by decide), i7]
+    simp [hρ', hne 7 0 (by decide), hne 7 1 (by decide), i7]
   have hfr : ∀ r, (∀ i, r ≠ L i) → ρ' r = ρ r := fun r hr => by
-    simp [hρ', Function.update_apply, hr 0, hr 1]
+    simp [hρ', hr 0, hr 1]
   have hcl' : Ex.Clean E 0 ρ' := clean_of_frameR hpl hcl hfr
   obtain ⟨e3, e5, e7, e1, ef⟩ := mCoreR_eval L B D ρ' h7
   have hok := mCoreR_ok L B D W ρ' h7 hD0 hcap (by rw [h1]; exact ha) (by rw [h5]; exact hc)
@@ -204,7 +202,7 @@ theorem setMs_eval (n : ℕ) (ρ : Fin (Rn n) → ℕ) :
        simp [setMs, asgRun_cons, asgRun_nil, Function.update_apply, Ex.eval, hr 0, hr 5,
          hr 7])
     | simp (disch := omega) [setMs, asgRun_cons, asgRun_nil, Function.update_apply, Ex.eval,
-        rg_eq_Lr, Lr_eq_rg, ne_Lr_rWd, ne_Lr_rDv]
+        rg_eq_Lr]
 
 theorem setMs_ok (W : ℕ) (ρ : Fin (Rn n) → ℕ) (hreg : ∀ i, ρ i ≤ W) (hW : 1 ≤ W)
     (hD0 : 0 < ρ (rDv n)) : asgOk W (setMs n) ρ := by

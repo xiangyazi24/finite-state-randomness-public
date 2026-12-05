@@ -311,8 +311,3 @@ theorem wallGroupedCount_general
         · simp [hs]
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallWordIndex_lt_pow
-#print axioms Agafonov.Wall1949.wallGroupedDigit
-#print axioms Agafonov.Wall1949.wallGroupedCount_exact
-#print axioms Agafonov.Wall1949.wallGroupedCount_general

@@ -394,13 +394,3 @@ theorem t36StationaryRowsRP_eval {q m : ℕ}
       (t36WordsUpTo (q := q) (m - 1))]
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.t36SymbolicMatrixMul_entry_eval
-#print axioms Agafonov.T36Exact.t36SymbolicMatrixMul_eval
-#print axioms Agafonov.T36Exact.t36SymbolicIdentity_eval
-#print axioms Agafonov.T36Exact.t36SymbolicWordMatrix_eval
-#print axioms Agafonov.T36Exact.t36SymbolicMatrixSum_eval
-#print axioms Agafonov.T36Exact.t36SymbolicAverage_eval
-#print axioms Agafonov.T36Exact.t36SymbolicDefectVector_eval
-#print axioms Agafonov.T36Exact.t36SymbolicDefectColumn_eval
-#print axioms Agafonov.T36Exact.t36StationaryRowsRP_eval

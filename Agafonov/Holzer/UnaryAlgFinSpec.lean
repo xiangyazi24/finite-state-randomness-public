@@ -50,7 +50,5 @@ def MainLoopSpec (n B : ℕ) : Prop :=
     (fun W M e s => MainLoopEntry n B W M e s)
     (fun W M e s => SourceLoopExit n B W M e s)
 
-#print axioms diagRadix_prime
-#print axioms diagRadix_pack
 
 end Agafonov.Holzer.Alg

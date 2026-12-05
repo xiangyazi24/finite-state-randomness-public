@@ -176,8 +176,3 @@ theorem average_selectorSpan_limsup_le (τ : ℕ → ℕ) (hτ : StrictMono τ)
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.selectedDensity_mem_Icc
-#print axioms Agafonov.Kamae1973.exists_positive_linear_bound
-#print axioms Agafonov.Kamae1973.selectedDensity_eventually_ge
-#print axioms Agafonov.Kamae1973.average_selectorSpan_limsup_le

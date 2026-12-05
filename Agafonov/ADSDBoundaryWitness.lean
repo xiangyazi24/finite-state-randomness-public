@@ -158,10 +158,3 @@ theorem adsdBoundary_exists_supported_normal :
   LetterDistribution.exists_isWeightedNormal adsdBoundaryAlpha2
 
 end Agafonov
-
-#print axioms Agafonov.adsdBoundaryWitnessGambler
-#print axioms Agafonov.adsdBoundaryWitnessGambler_rationalWagers
-#print axioms Agafonov.adsdBoundaryWitnessGambler_burst_capital
-#print axioms Agafonov.adsdBoundaryWitnessGambler_burst_capital_empty
-#print axioms Agafonov.adsdBoundaryWitnessGambler_capital_pos
-#print axioms Agafonov.adsdBoundary_exists_supported_normal

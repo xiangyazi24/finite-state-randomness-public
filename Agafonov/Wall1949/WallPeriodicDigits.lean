@@ -42,6 +42,5 @@ theorem wallDigit_wallPeriodicReal (r : ℕ) (hr : 2 ≤ r) :
     wallDigitsReal_digit r hr (wallPeriodicDigits r hr)
       (wallPeriodicDigits_not_eventually_max r hr) q
 
-#print axioms Agafonov.Wall1949.wallDigit_wallPeriodicReal
 
 end Agafonov.Wall1949

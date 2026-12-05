@@ -590,8 +590,3 @@ theorem riskCont_risk_continuity {q m : ℕ}
   linarith
 
 end Agafonov
-
-#print axioms Agafonov.riskCont_same_support
-#print axioms Agafonov.riskCont_mass_ratio
-#print axioms Agafonov.riskCont_risk_lipschitz
-#print axioms Agafonov.riskCont_risk_continuity

@@ -202,6 +202,3 @@ theorem caseOne_claimTwo_concentration {q m : ℕ}
   simpa only [not_lt] using hgood
 
 end Agafonov
-
-#print axioms Agafonov.caseOne_basis_compensated_bounds
-#print axioms Agafonov.caseOne_claimTwo_concentration

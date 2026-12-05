@@ -167,6 +167,3 @@ theorem splice_preserves_stochastic
   linarith
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.stochastic_count_uniform_subprefix
-#print axioms Agafonov.Kamae1973.splice_preserves_stochastic

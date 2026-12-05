@@ -253,6 +253,3 @@ theorem badSpanFraction_limsup_le
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.badSpanFraction_le_average
-#print axioms Agafonov.Kamae1973.badSpanFraction_limsup_le

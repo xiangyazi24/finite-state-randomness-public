@@ -284,12 +284,3 @@ theorem boundedTrailerGap_eventually_position {b q : ℕ}
   omega
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.trailerPosition_monotone
-#print axioms Agafonov.Algthermo.trailerGap_monotone
-#print axioms Agafonov.Algthermo.positiveDensity_mono
-#print axioms Agafonov.Algthermo.stationaryTrailerRecurrence
-#print axioms Agafonov.Algthermo.boundedTrailer_eventually_constant
-#print axioms Agafonov.Algthermo.eventuallyStationaryTrailerRecurrence
-#print axioms Agafonov.Algthermo.boundedTrailerRecurrence
-#print axioms Agafonov.Algthermo.boundedTrailerGap_eventually_position

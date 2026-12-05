@@ -318,9 +318,5 @@ theorem jumpCoefficients (B : ℕ) (h : Fin (n + 1)) (l : JumpLayout) :
       have hmem : jumpCoeffAssignment h l i ∈ jumpCoeffList h l := jumpCoeffMember.mpr ⟨i, rfl⟩
       exact (asgRun_mem _ _ hi _ hmem).trans (jumpCoeffValue h l i a.entry.reg)
 
-#print axioms JumpParts.inRegs_eval
-#print axioms jump_normalized
-#print axioms jumpParts_bound
-#print axioms jumpCoefficients
 
 end Agafonov.Holzer.Alg

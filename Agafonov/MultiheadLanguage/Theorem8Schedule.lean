@@ -152,15 +152,5 @@ theorem theorem8_phase_next_candidate (K : ℕ) (hK : 3 ≤ K)
   apply Fin.ext
   simp [theorem8PhaseCandidateHead, theorem8OrdinaryHead]
 
-#print axioms theorem8_length_period_identity
-#print axioms theorem8_tail_plus_block_identity
-#print axioms theorem8_phase_speed_le_period
-#print axioms theorem8_preface_clock_position
-#print axioms theorem8_preface_candidate_position
-#print axioms theorem8_preface_control_position
-#print axioms theorem8_preface_ordinary_position
-#print axioms theorem8_phase_candidate_becomes_control
-#print axioms theorem8_phase_next_candidate
 
 end Agafonov.MultiheadLanguage
-

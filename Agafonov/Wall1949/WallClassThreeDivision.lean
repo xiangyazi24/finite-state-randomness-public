@@ -219,7 +219,3 @@ theorem wallClassIII_div
       rwa [Int.cast_neg, Int.cast_one] at hm1
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallClassIII_div_prime
-#print axioms Agafonov.Wall1949.wallClassIII_int_mul
-#print axioms Agafonov.Wall1949.wallClassIII_div

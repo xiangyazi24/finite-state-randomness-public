@@ -444,10 +444,3 @@ theorem joiningLift_pair_count_on_block
   rw [hword]
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.joiningLift_sum_prod_pi_mul_at
-#print axioms Agafonov.Kamae1973.joiningLift_valid_slot_sum
-#print axioms Agafonov.Kamae1973.joiningLiftExpectedCount_eq_admissible_sum
-#print axioms Agafonov.Kamae1973.joiningLiftBalancedChoice
-#print axioms Agafonov.Kamae1973.joiningLiftSequence_on_block
-#print axioms Agafonov.Kamae1973.joiningLift_pair_count_on_block

@@ -742,8 +742,3 @@ OracleBlockBound C y v and oracle_use_rate are not declared here.
 -/
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.runFrom_shift_control
-#print axioms Agafonov.Becher.maximality_excludes_oracle_only_block
-#print axioms Agafonov.Becher.primary_read_count
-#print axioms Agafonov.Becher.count_primary_read_charges

@@ -366,6 +366,3 @@ theorem exists_typicalWord {b L R : ℕ}
   linarith
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_large_typical_length
-#print axioms Agafonov.Kamae1973.exists_typicalWord

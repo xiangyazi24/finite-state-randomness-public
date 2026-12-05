@@ -445,8 +445,3 @@ theorem finiteMarkov_occupation_ae
   exact hae
 
 end Agafonov
-
-#print axioms Agafonov.markovPoissonSum_div_tendsto_zero
-#print axioms Agafonov.markovPoisson_telescope
-#print axioms Agafonov.finiteMarkov_occupation_ae
-

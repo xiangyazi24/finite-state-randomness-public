@@ -59,7 +59,7 @@ private theorem cost_of_nat_power (G : PushdownGambler) (x : Tape) (n b : ℕ)
 
 /-- Uniform endpoint cost for any positive stage schedule with
 sufficiently late dyadically aligned half-words. -/
-theorem mirrorEndpointCost (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
+theorem _root_.Agafonov.Closing.Pushdown.mirrorEndpointCost_realtime (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
     (t J₀ : ℕ) (hd : ∀ J≥J₀, (2^t:ℕ) ∣ (u (J+1)).length) (τ : Timing) :
     let st := fun j => mirror (u j)
     let x := concatenate st
@@ -67,6 +67,8 @@ theorem mirrorEndpointCost (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
     ∃ G : PushdownGambler, (∀ bounded, G.InClass τ bounded) ∧
       (∀ n, G.toPushdown.control.Defined G.timing (prefixList x n)) ∧
       (∀ q a b, 0<((G.bet q a).weight b:ℝ)) ∧
+      (∀ c, G.toPushdown.control.silent c = false) ∧ G.start.tail = [] ∧
+      (∀ (w : Word) r, r ≤ w.length → ∃ c, G.toPushdown.control.trace w r = some (c,r)) ∧
       ∀ J≥J₀, cutReadCost G x (H J)≤mirrorEndpointRate t*(H J:ℝ)+(t+1:ℝ)*H J₀ := by
   intro st x H
   let k : ℕ := 2^t
@@ -80,10 +82,14 @@ theorem mirrorEndpointCost (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
   obtain ⟨phase,hphase⟩ := mirrorMacroGambler_aligned_start k hk ε he hle τ (H J₀)
   let G := mirrorMacroGambler k hk phase ε he hle τ
   refine ⟨G,mirrorMacroGambler_inClass k hk phase ε he hle τ,fun n =>
-    mirrorMacroGambler_defined k hk phase ε he hle τ _,?_,?_⟩
+    mirrorMacroGambler_defined k hk phase ε he hle τ _,?_,
+    mirrorMacroGambler_noSilent k hk phase ε he hle τ,rfl,?_,?_⟩
   · intro q a b
     change (0:ℝ)<(mirrorWagerWeight ε _ b:ℝ)
     exact (Rat.cast_pos (K:=ℝ)).2 (mirrorWagerWeight_pos ε he hle _ _)
+  · intro w r hr
+    obtain ⟨c,hc,_⟩ := mirrorMacroGambler_trace k hk phase ε he hle τ w r hr
+    exact ⟨c,hc⟩
   · intro J hj
     obtain ⟨D,rfl⟩ := Nat.exists_eq_add_of_le hj
     let W := prefixList x (H (J₀+D))
@@ -114,7 +120,22 @@ theorem mirrorEndpointCost (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
         push_cast
         nlinarith [mul_nonneg (mirrorEndpointRate_nonneg t) (Nat.cast_nonneg (α:=ℝ) (H J₀))]
 
-private theorem mirrorEndpointSuccess (G : PushdownGambler) (x : Tape)
+/-- Endpoint cost with the original public witness interface. -/
+theorem mirrorEndpointCost (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
+    (t J₀ : ℕ) (hd : ∀ J≥J₀, (2^t:ℕ) ∣ (u (J+1)).length) (τ : Timing) :
+    let st := fun j => mirror (u j)
+    let x := concatenate st
+    let H := fun J => (stageJoin st J).length
+    ∃ G : PushdownGambler, (∀ bounded, G.InClass τ bounded) ∧
+      (∀ n, G.toPushdown.control.Defined G.timing (prefixList x n)) ∧
+      (∀ q a b, 0<((G.bet q a).weight b:ℝ)) ∧
+      ∀ J≥J₀, cutReadCost G x (H J)≤mirrorEndpointRate t*(H J:ℝ)+(t+1:ℝ)*H J₀ := by
+  intro st x H
+  obtain ⟨G,hG,hd,hbet,_,_,_,hb⟩ :=
+    Agafonov.Closing.Pushdown.mirrorEndpointCost_realtime u hu t J₀ hd τ
+  exact ⟨G,hG,hd,hbet,hb⟩
+
+theorem mirrorEndpointSuccess (G : PushdownGambler) (x : Tape)
     (P : ℕ → ℕ) (hP : Tendsto P atTop atTop)
     (ρ d s : ℝ) (hρs : ρ<s) (J₀ : ℕ)
     (hpos : ∀ n,0<G.wordMass (prefixList x n))
@@ -219,8 +240,3 @@ theorem strongNormalMirror_holds : strongNormalMirrorStatement := by
 
 end
 end Agafonov.Algthermo.Storage
-
-#check Agafonov.Algthermo.Storage.normalMirror_holds
-#check Agafonov.Algthermo.Storage.strongNormalMirror_holds
-#print axioms Agafonov.Algthermo.Storage.normalMirror_holds
-#print axioms Agafonov.Algthermo.Storage.strongNormalMirror_holds

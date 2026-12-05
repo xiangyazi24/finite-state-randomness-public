@@ -198,17 +198,5 @@ theorem tbar_viewLegal {k : ℕ} {t : Tab k} {s d : ℕ} {v m : Fin k → Fin 3}
     · cases h
 
 
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowBounds.zle
-#print axioms Agafonov.Holzer.Alg.DfsRows.RowBounds.two_le
-#print axioms Agafonov.Holzer.Alg.DfsRows.Q_pos
-#print axioms Agafonov.Holzer.Alg.DfsRows.A_pos
-#print axioms Agafonov.Holzer.Alg.DfsRows.b_pos
-#print axioms Agafonov.Holzer.Alg.DfsRows.bSucc_le_P
-#print axioms Agafonov.Holzer.Alg.DfsRows.Q_le_P
-#print axioms Agafonov.Holzer.Alg.DfsRows.scan_le_P
-#print axioms Agafonov.Holzer.Alg.DfsRows.probe_le_P
-#print axioms Agafonov.Holzer.Alg.DfsRows.phaseBounds_spec
-#print axioms Agafonov.Holzer.Alg.DfsRows.transformTable_act
-#print axioms Agafonov.Holzer.Alg.DfsRows.tbar_viewLegal
 
 end Agafonov.Holzer.Alg.DfsRows

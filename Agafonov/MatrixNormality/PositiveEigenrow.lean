@@ -189,8 +189,3 @@ theorem positiveMatrix_unique_positive_eigenrow
     hm A hA x y hx hy hxMass hyMass c μ hc hxEigen hyEigen
 
 end Agafonov
-
-#print axioms Agafonov.positiveMatrix_pseudoMixes
-#print axioms Agafonov.positiveMatrix_positive_eigenvalue
-#print axioms Agafonov.positiveMatrix_normalized_eigenrow_unique
-#print axioms Agafonov.positiveMatrix_unique_positive_eigenrow

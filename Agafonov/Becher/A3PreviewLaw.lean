@@ -356,10 +356,6 @@ theorem preview_expectation_stationary {a b q : ℕ} (M : CompleteDriver a b (Fi
     rw [← preview_row_weighted, coding_stationary_average M π hπ, ih]
     ring
 
-#print axioms record_class_preview
-#print axioms preview_average_comm
-#print axioms preview_average_eq_expectation
-#print axioms preview_expectation_stationary
 
 end
 

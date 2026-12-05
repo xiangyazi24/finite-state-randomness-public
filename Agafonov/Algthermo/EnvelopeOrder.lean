@@ -35,5 +35,3 @@ theorem exists_increasing_cutoffs {Good : ℕ → ℕ → Prop}
 
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.exists_increasing_cutoffs

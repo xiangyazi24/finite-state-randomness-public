@@ -126,7 +126,5 @@ theorem relativeCenteredSquareAverage_ae
     ae_tendsto_div_sq_of_secondMoment_le μ S hint C hCbound
   simpa [μ] using hresult
 
-#print axioms Agafonov.Kamae1973.relativeCenteredSquareAverage_ae
 
 end Agafonov.Kamae1973
-

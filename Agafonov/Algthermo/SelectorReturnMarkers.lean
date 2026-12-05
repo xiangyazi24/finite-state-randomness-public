@@ -257,9 +257,3 @@ theorem selectorUnbalanced_returnMarkers {q : ℕ}
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.selectorClass_positiveReturn
-#print axioms Agafonov.Algthermo.selectorClass_ratio_of_base
-#print axioms Agafonov.Algthermo.selectorClass_distinctReturnRatios
-#print axioms Agafonov.Algthermo.selectorClass_equalCountMarkers
-#print axioms Agafonov.Algthermo.selectorUnbalanced_returnMarkers

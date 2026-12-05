@@ -584,8 +584,3 @@ theorem splice_wordCount_error
   exact hdiffBound
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.spliceRank_bijOn_D
-#print axioms Agafonov.Kamae1973.spliceRank_bijOn_compl
-#print axioms Agafonov.Kamae1973.exceptionalStarts_card_le
-#print axioms Agafonov.Kamae1973.splice_wordCount_error

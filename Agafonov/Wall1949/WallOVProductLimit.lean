@@ -229,5 +229,3 @@ theorem exists_finite_product_limit (β : ℝ) (hβ : β ∈ G) :
     (fun t => rawChar_tendsto_of_top_sum (habs t) (rawChar_eq_top_sum β t J0))⟩
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.exists_finite_product_limit

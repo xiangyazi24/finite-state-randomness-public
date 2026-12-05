@@ -77,10 +77,5 @@ theorem holzerDefinedTime_theoremNineteen_of_upper
   rw [he]
   exact holzerUniform_det_mono hk (holzerUniformClass_oneWay_subset 2 true hA)
 
-#print axioms holzerUniformNC_subset_definedTime
-#print axioms holzerDefinedTime_subset_logspace
-#print axioms holzerDefinedTime_corollaryNine_forward
-#print axioms holzerDefinedTime_corollaryNine_of_upper
-#print axioms holzerDefinedTime_theoremNineteen_of_upper
 
 end Agafonov.Holzer

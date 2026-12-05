@@ -45,8 +45,6 @@ theorem finitePushforward_sum
   intro a _
   simp
 
-#print axioms finitePushforward_nonneg
-#print axioms finitePushforward_sum
 
 end
 

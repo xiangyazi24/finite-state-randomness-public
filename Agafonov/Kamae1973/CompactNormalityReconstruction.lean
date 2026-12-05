@@ -314,6 +314,3 @@ theorem compactNormal_iff_all_quantized
     exact compactNormal_of_all_quantized P Q ξ hξ
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.compactNormal_of_all_quantized
-#print axioms Agafonov.Kamae1973.compactNormal_iff_all_quantized

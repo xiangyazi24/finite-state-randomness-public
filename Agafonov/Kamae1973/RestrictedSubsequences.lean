@@ -99,6 +99,3 @@ theorem tendsto_on_smaller_infinite_subset
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.exists_tendsto_on_infinite_subset
-#print axioms Agafonov.Kamae1973.tendsto_on_smaller_infinite_subset

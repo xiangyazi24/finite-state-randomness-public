@@ -588,10 +588,3 @@ theorem exists_commonRootCertificate {q m : ℕ}
   }⟩
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.polynomialArray_exists
-#print axioms Agafonov.T36Exact.arrayRemainder_zero_of_dvd
-#print axioms Agafonov.T36Exact.rationalBracket_of_eventually
-#print axioms Agafonov.T36Exact.exists_commonRootCertificate
-
-

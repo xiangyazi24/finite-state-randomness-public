@@ -187,6 +187,3 @@ theorem independentPairs_of_null
   exact measure_mono_null hsub (almostSure_pair_deficits_null hnull hb)
 
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.oracleDoesNotHelp_of_null
-#print axioms Agafonov.Becher.independentPairs_of_null

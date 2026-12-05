@@ -443,10 +443,3 @@ theorem smoothing_bound {α : Type*} [Fintype α] [Nonempty α] (q : α → ℝ)
 
 end
 end Agafonov.Becher
-
-#print axioms Agafonov.Becher.kraft_exists_prefix_free
-#print axioms Agafonov.Becher.flatMap_cancel
-#print axioms Agafonov.Becher.exists_prefix_code_of_weights
-#print axioms Agafonov.Becher.entropy_le_log_card
-#print axioms Agafonov.Becher.entropy_lt_log_card
-#print axioms Agafonov.Becher.smoothing_bound

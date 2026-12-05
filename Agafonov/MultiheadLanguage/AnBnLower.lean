@@ -429,5 +429,3 @@ theorem anbn_lower : anbnLowerStatement := by
       (by omega) (by omega) (arrivals j) (arrivals i) hstate
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.anbn_lower

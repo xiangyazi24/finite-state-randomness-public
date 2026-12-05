@@ -514,18 +514,3 @@ theorem evalReal_zero_of_squarefree_factor
 
 end T36RationalPolynomialArray
 end Agafonov
-
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_sub
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_scale
-#print axioms Agafonov.T36RationalPolynomialArray.divRem_evalRat_identity
-#print axioms Agafonov.T36RationalPolynomialArray.divRem_identity
-#print axioms Agafonov.T36RationalPolynomialArray.divRemAux_identity
-#print axioms Agafonov.T36RationalPolynomialArray.divRem_evalReal_identity
-#print axioms Agafonov.T36RationalPolynomialArray.divRem_zero_divisor
-#print axioms Agafonov.T36RationalPolynomialArray.extendedGcd_g_nil_of_both_nil
-#print axioms Agafonov.T36RationalPolynomialArray.squarefreePart_nil_of_trim_nil
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_gcd_zero_of_bezout
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_left_zero_of_gcd_divisibility
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_right_zero_of_gcd_divisibility
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_gcd_iff_of_certificates
-#print axioms Agafonov.T36RationalPolynomialArray.evalReal_zero_of_squarefree_factor

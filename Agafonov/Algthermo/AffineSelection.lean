@@ -423,7 +423,3 @@ theorem pastRefinement : PastRefinementStatement := by
 end
 
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.progressionRanks
-#print axioms Agafonov.Algthermo.pastObservationProjection
-#print axioms Agafonov.Algthermo.pastRefinement

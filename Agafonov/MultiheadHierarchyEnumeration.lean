@@ -199,9 +199,3 @@ theorem fromG_finiteCapital {k t q : ℕ}
     (fromG G eta hη).G.finiteCapital 1 w =
       G.finiteCapital 1 w := by
   exact MultiheadGambler.finiteCapital_congr G (fromG G eta hη).G rfl rfl rfl rfl rfl rfl 1 w
-
-#print axioms Agafonov.Code.G
-#print axioms Agafonov.fromG
-#print axioms Agafonov.enumerate
-#print axioms Agafonov.enumerate_surjective
-#print axioms Agafonov.fromG_finiteCapital

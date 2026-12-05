@@ -268,16 +268,6 @@ theorem holzerPackProgram_accepts {α : Type} [Fintype α] {n k : ℕ}
       · exact (holzerPackPath_one x _ _ _).mpr rfl
       · exact (holzerPackSimPath a hk B x _).mpr ⟨u, rfl, hu⟩
 
-#print axioms holzerPackSimStep
-#print axioms holzerPackSimLayers_length
-#print axioms holzerPackSimPrefix
-#print axioms holzerPackSimPath
-#print axioms holzerPackSimPath_none
-#print axioms holzerPackSimLayers_det
-#print axioms holzerPackProgram_width
-#print axioms holzerPackProgram_depth
-#print axioms holzerPackProgram_det
-#print axioms holzerPackProgram_accepts
 
 end
 

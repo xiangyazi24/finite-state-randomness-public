@@ -294,12 +294,3 @@ theorem preservesOrder_of_notBiasedKernel (e : ℕ → ℕ) (he : StrictMono e)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.nullKernel_correlation_tendsto
-#print axioms Agafonov.Algthermo.selectedWindowTerm_of_noKernelBias
-#print axioms Agafonov.Algthermo.selectedWindowSum_of_noKernelBias
-#print axioms Agafonov.Algthermo.shortSelectedRank_of_noKernelBias
-#print axioms Agafonov.Algthermo.selectedRank_centered_of_noKernelBias
-#print axioms Agafonov.Algthermo.selectedWord_scaled_of_noKernelBias
-#print axioms Agafonov.Algthermo.normalOutput_of_noKernelBias
-#print axioms Agafonov.Algthermo.preservesOrder_of_notBiasedKernel

@@ -59,5 +59,3 @@ theorem exists_instabilityStream_pair_dimensions (h : ℕ) (hh : 2 ≤ h) :
     le_antisymm (Multihead.DimH_le_one (by decide) hhpos X) hStrong⟩
 
 end Agafonov
-
-#print axioms Agafonov.exists_instabilityStream_pair_dimensions

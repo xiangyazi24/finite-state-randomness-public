@@ -719,10 +719,3 @@ theorem wallDeBruijn_local_prefix_bound_of_exceptional
       linarith
 
 end Agafonov.Wall1949
-
-#print axioms Agafonov.Wall1949.wallUniform_disjoint_tail_of_mgf
-#print axioms Agafonov.Wall1949.wallUniform_residue_windows_disjoint
-#print axioms Agafonov.Wall1949.wallUniform_movingMean_tail_of_residue_tails
-#print axioms Agafonov.Wall1949.wallDeBruijn_prefix_meanAbs
-#print axioms Agafonov.Wall1949.wallDeBruijn_exceptional_starts_of_uniform_tail
-#print axioms Agafonov.Wall1949.wallDeBruijn_local_prefix_bound_of_exceptional

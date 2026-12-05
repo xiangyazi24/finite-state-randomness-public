@@ -135,7 +135,5 @@ theorem startTable_run {n B W M e : ℕ} (hq : 0 < codeQ e) (hg : paddedCutoff n
   · have hzero := startScalar_zero (n := n) W e 69 (by omega) (by omega) (by omega) (by omega) (by omega)
     simpa (disch := omega) [z, y, x, s, Function.update_apply, Agafonov.Holzer.rg_eq_iff] using hzero
 
-#print axioms encoder_capacity
-#print axioms startTable_run
 
 end Agafonov.Holzer.Alg

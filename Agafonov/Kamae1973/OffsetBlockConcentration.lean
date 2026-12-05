@@ -747,6 +747,3 @@ theorem randomOffsets_exist_lOne {B : Type*}
 end
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.randomOffset_variance
-#print axioms Agafonov.Kamae1973.randomOffsets_exist_lOne

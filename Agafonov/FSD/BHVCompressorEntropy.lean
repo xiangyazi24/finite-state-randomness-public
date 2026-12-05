@@ -526,19 +526,6 @@ theorem upperBlockEntropyRate_le_zivLempelRatio (S : Sequence) :
         c + Real.logb 2 (((l + 1 : ℕ) : ℝ) + 1) by simp only [c]; ring]
   exact hL.le
 
-#print axioms bitEquiv
-#print axioms empirical_probability_eq_kernel
-#print axioms entropy_eq_kernel
-#print axioms aligned_entropy_le_length_charge
-#print axioms empirical_entropy_bounds
-#print axioms entropy_le_compressor_max_output
-#print axioms compressorBlockEntropyBound_holds
-#print axioms entropy_le_compressor_of_output_le
-#print axioms exists_horizon_minimizer
-#print axioms entropy_le_horizon_minimum
-#print axioms block_rate_bounds
-#print axioms logarithmic_penalty_tendsto
-#print axioms upperBlockEntropyRate_le_zivLempelRatio
 
 end
 end Agafonov.FSD.BHV

@@ -344,17 +344,3 @@ theorem exists_uncovered_sep_pair {h q : ℕ}
     (by simpa [τ, N, sepTotalLength, f] using hpair.2)⟩
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.sepPairCount_gt_choose
-#print axioms Agafonov.MultiheadLanguage.sepLeftEnd_le_right
-#print axioms Agafonov.MultiheadLanguage.sepRightEnd_le_total
-#print axioms Agafonov.MultiheadLanguage.sepGapLength_pos
-#print axioms Agafonov.MultiheadLanguage.sepTailLength_pos
-#print axioms Agafonov.MultiheadLanguage.sepGap_add
-#print axioms Agafonov.MultiheadLanguage.sepTail_add
-#print axioms Agafonov.MultiheadLanguage.sepBits_length
-#print axioms Agafonov.MultiheadLanguage.sepBits_no_blank
-#print axioms Agafonov.MultiheadLanguage.sepPrefix_length
-#print axioms Agafonov.MultiheadLanguage.sepWord_length
-#print axioms Agafonov.MultiheadLanguage.sepWord_yes_mem
-#print axioms Agafonov.MultiheadLanguage.exists_uncovered_sep_pair

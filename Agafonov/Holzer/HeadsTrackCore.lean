@@ -71,8 +71,16 @@ inductive HeadsLabel (k q : ℕ)
   | stop (b : Bool)
   deriving DecidableEq
 
-set_option synthInstance.maxSize 1024 in
-instance (k q : ℕ) : Fintype (HeadsLabel k q) := derive_fintype% (HeadsLabel k q)
+instance (k q : ℕ) : Fintype (HeadsLabel k q) := by
+  let e := proxy_equiv% (HeadsLabel k q)
+  -- The proxy is a sum of the constructor argument types. Synthesize each summand separately.
+  have sumFintype (α β : Type) (hα : Fintype α) (hβ : Fintype β) : Fintype (α ⊕ β) := by
+    letI := hα
+    letI := hβ
+    infer_instance
+  letI : Fintype (HeadsLabel.proxyType k q) := by
+    repeat' first | apply sumFintype | infer_instance
+  exact Fintype.ofEquiv _ e
 
 abbrev HeadsConfig (k q : ℕ) :=
   TrackConfig (HeadsRegister k q) (HeadsLabel k q)

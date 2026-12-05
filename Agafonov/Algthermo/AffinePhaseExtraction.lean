@@ -117,9 +117,3 @@ theorem exponentialGain_of_affine_log_rate (D : ℕ → ℝ)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.frequency_eq_affineEventCount
-#print axioms Agafonov.Algthermo.affineEventCount_phases
-#print axioms Agafonov.Algthermo.frequency_of_all_parameter_phases
-#print axioms Agafonov.Algthermo.exists_failed_parameter_phase
-#print axioms Agafonov.Algthermo.exponentialGain_of_affine_log_rate

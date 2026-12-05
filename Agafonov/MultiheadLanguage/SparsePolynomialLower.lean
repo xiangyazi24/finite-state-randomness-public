@@ -699,5 +699,3 @@ theorem polynomial_sparse_lower_bound (α : Type) (r : ℕ) (L : Set (List α))
     (run f) (run g) hpat hunc
 
 end Agafonov.MultiheadLanguage
-
-#print axioms Agafonov.MultiheadLanguage.polynomial_sparse_lower_bound

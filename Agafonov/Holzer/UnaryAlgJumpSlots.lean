@@ -164,6 +164,5 @@ theorem jumpSlot (B : ℕ) (hB : 2 ≤ B) (h : Fin (n + 1)) (l : JumpLayout) (j 
   refine ⟨s'', ⟨(hf.trans hfd).mono (fun _ h => h) (fun _ h => h.elim False.elim id), hq⟩,
     RMExec.seq he hed⟩
 
-#print axioms jumpSlot
 
 end Agafonov.Holzer.Alg

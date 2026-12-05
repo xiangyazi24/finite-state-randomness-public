@@ -73,5 +73,3 @@ theorem not_isCollective_of_correlated_pair {b : ℕ}
   exact hnot (hcollective aStar)
 
 end Agafonov.Kamae1973
-
-#print axioms Agafonov.Kamae1973.not_isCollective_of_correlated_pair

@@ -280,7 +280,3 @@ def propositionFourteenStatement : Prop :=
         IsNormal x ∧ IsNormal z ∧ FSIndependent x z
 
 end Agafonov.Becher.A3
-
-#print axioms Agafonov.Becher.A3.CompleteDriver.stateFrequency_zero
-#print axioms Agafonov.Becher.A3.inverseTrace_empty
-#print axioms Agafonov.Becher.A3.inverseTrace_unique

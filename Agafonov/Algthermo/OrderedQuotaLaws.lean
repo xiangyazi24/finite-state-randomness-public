@@ -169,7 +169,3 @@ theorem quotaBlockTuple_sum {b : ℕ} {Q : Type} (M : Selector (Fin b) Q)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.orderedQuotaLaw_sum
-#print axioms Agafonov.Algthermo.quotaBlockTuple_word
-#print axioms Agafonov.Algthermo.quotaBlockTuple_sum

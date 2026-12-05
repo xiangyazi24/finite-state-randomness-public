@@ -31,6 +31,3 @@ theorem produceCommonRoot_check {q m : ℕ} (I : T36InputCode q m) :
   (produceCommonRoot I).property
 
 end Agafonov.T36Exact
-
-#print axioms Agafonov.T36Exact.validPacket_exists
-#print axioms Agafonov.T36Exact.produceCommonRoot_check

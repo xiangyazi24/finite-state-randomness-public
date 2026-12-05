@@ -133,9 +133,3 @@ theorem boundedInclusionEarlyOfStable
     (earlyMassSubsetOfStableStarts hstable) hfinite
 
 end Agafonov.Algthermo.Storage
-
-#print axioms Agafonov.Algthermo.Storage.lateMassSubset
-#print axioms Agafonov.Algthermo.Storage.earlyInClassOfStableStart
-#print axioms Agafonov.Algthermo.Storage.earlyMassSubsetOfStableStarts
-#print axioms Agafonov.Algthermo.Storage.boundedInclusionLateOfFinite
-#print axioms Agafonov.Algthermo.Storage.boundedInclusionEarlyOfStable

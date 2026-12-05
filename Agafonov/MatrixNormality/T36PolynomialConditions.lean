@@ -629,21 +629,3 @@ theorem caseTwoPolynomialFormula_iff_riskFormula {q m : ℕ}
         hq M hM hsf x hx).mp hrisk⟩
 
 end Agafonov
-
-#print axioms Agafonov.positiveEigenrowPolynomialSystem_iff_eigenrow
-#print axioms Agafonov.positiveEigenrowPolynomialFormula_iff
-#print axioms Agafonov.positiveEigenrowPolynomialFormula_exists_unique
-#print axioms Agafonov.positiveEigenrowPolynomialFormula_exists_unique_of_algebraic
-#print axioms Agafonov.positiveEigenrowSystem_eigenspace_rank_one
-#print axioms Agafonov.positiveEigenrowSystem_spectral_bound
-#print axioms Agafonov.pseudoMixerEigenrowPolynomialConditions_exists
-#print axioms Agafonov.lemma25_bottom_component_witness
-#print axioms Agafonov.nonnullBottom_has_nonempty_pseudoMixer
-#print axioms Agafonov.nonnullBottom_has_polynomial_eigenrow
-#print axioms Agafonov.t36DefectPolynomialValue_eq_massDifference
-#print axioms Agafonov.caseZeroPolynomialConditions_iff_caseZero
-#print axioms Agafonov.caseTwoPolynomialConditions_iff_riskZero
-#print axioms Agafonov.caseOnePolynomialConditions_iff_positiveRisk
-#print axioms Agafonov.caseOnePolynomialFormula_iff_riskFormula
-#print axioms Agafonov.caseTwoPolynomialFormula_iff_riskFormula
-

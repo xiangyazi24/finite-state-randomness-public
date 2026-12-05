@@ -267,17 +267,3 @@ theorem matrixComponentMass_power_suppliers {b d : ℕ} (M : WeightedEdges b d)
 
 end
 end Agafonov.Algthermo
-
-#print axioms Agafonov.Algthermo.matrixComponentMass_nil
-#print axioms Agafonov.Algthermo.matrixComponentMass_of_ne_nil
-#print axioms Agafonov.Algthermo.matrixComponentMass_nonneg
-#print axioms Agafonov.Algthermo.matrixComponentMass_le_raw
-#print axioms Agafonov.Algthermo.matrixComponentMass_append_le
-#print axioms Agafonov.Algthermo.matrixComponentMass_connecting
-#print axioms Agafonov.Algthermo.matrixMassFrom_pos_at_length
-#print axioms Agafonov.Algthermo.matrixMassFrom_append_ge
-#print axioms Agafonov.Algthermo.matrixComponentMass_boundedExtension
-#print axioms Agafonov.Algthermo.matrixComponentMass_pos_at_length
-#print axioms Agafonov.Algthermo.matrixEdgeMass_pos_of_some
-#print axioms Agafonov.Algthermo.matrixComponentMass_le_energy
-#print axioms Agafonov.Algthermo.matrixComponentMass_power_suppliers

@@ -561,8 +561,5 @@ theorem holzerDagWidthCorollaryEleven_implies_collapse
     obtain ⟨k, hk, hNu⟩ := (h det L).mpr (holzerPolySize_subset_dagWidth 0 det hL)
     rwa [HolzerTheoremFiveTwoStatement_holds k hk det .definedTime] at hNu
 
-#print axioms holzerPolySize_subset_dagWidth
-#print axioms holzerDagWidthLemmaTwelve_implies_collapse
-#print axioms holzerDagWidthCorollaryEleven_implies_collapse
 
 end Agafonov.Holzer
