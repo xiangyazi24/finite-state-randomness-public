@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.ClassProjection
-import Agafonov.Closing.StorGibbs.SubstochasticCesaro
+module
+public import Agafonov.Closing.StorGibbs.ClassProjection
+public import Agafonov.Closing.StorGibbs.SubstochasticCesaro
+@[expose] public section
 
 /-!
 # Stationary rows after removing competing closed classes
@@ -79,7 +81,7 @@ theorem submatrix_stationary_transient_zero {d : ℕ} (P A : Matrix (Fin d) (Fin
         · simp only [pow_succ',Matrix.mul_apply]
           apply Finset.sum_le_sum
           intro k _
-          exact mul_le_mul (by simpa only [T, outsideRows_apply, if_neg hi] using hLe i k)
+          exact mul_le_mul (by simpa only [T, outsideRows_apply, ite_eq_right hi] using hLe i k)
             (ih k) (Matrix.pow_apply_nonneg hA n k j) (ht _ _)
   obtain ⟨L,r,_,_,hr₁,hR⟩ := outsideRows_uniform_pow P hP
   have hMass (i : Fin d) : (∑ j ∈ C, (A^L) i j) ≤ r := by
@@ -155,7 +157,7 @@ theorem otherClasses_stationary_support {b d : ℕ}
     have hne : K ≠ J := fun h => hi (h ▸ hiK)
     have hiF : i ∈ F := Finset.mem_biUnion.mpr ⟨K,Finset.mem_erase.mpr ⟨hne,hK⟩,hiK⟩
     have hzero (j : Fin d) : A j i = 0 := by
-      simp only [A, restricted_hiddenTransition_apply, if_pos (.inr hiF : j ∈ F ∨ i ∈ F)]
+      simp only [A, restricted_hiddenTransition_apply, ite_eq_left (.inr hiF : j ∈ F ∨ i ∈ F)]
     have h := congrFun hstat i
     change (∑ j, v j * A j i) = v i at h
     simp only [hzero,mul_zero,Finset.sum_const_zero] at h

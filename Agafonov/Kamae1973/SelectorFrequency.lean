@@ -1,13 +1,15 @@
-import Agafonov.Kamae1973.SelectorWindowLimit
-import Agafonov.Kamae1973.SelectedPrefixCounts
-import Agafonov.Kamae1973.LimitProfiles
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.List.OfFn
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.SelectorWindowLimit
+public import Agafonov.Kamae1973.SelectedPrefixCounts
+public import Agafonov.Kamae1973.LimitProfiles
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Selector frequencies from product limit profiles

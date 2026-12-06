@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadDigitSweep
+module
+public import Agafonov.Holzer.HeadDigitSweep
+@[expose] public section
 
 /-!
 # Concrete radix-register programs
@@ -139,7 +141,7 @@ private theorem carry_return {k d : ℕ} (up : Bool) (R : HeadReg k (d+1))
     HeadExec w (headCarry up (d+1) R) p f v := by
   rw [headCarry,headExec_bind_iff]
   refine ⟨_,p,HeadExec.read (R 0) p,?_⟩
-  rw [if_pos h,headExec_seq_iff]
+  rw [ite_eq_left h,headExec_seq_iff]
   exact ⟨q,hs,hr⟩
 
 private theorem carry_stop {k d : ℕ} (up : Bool) (R : HeadReg k (d+1))
@@ -149,7 +151,7 @@ private theorem carry_stop {k d : ℕ} (up : Bool) (R : HeadReg k (d+1))
     HeadExec w (headCarry up (d+1) R) p false q := by
   rw [headCarry,headExec_bind_iff]
   refine ⟨_,p,HeadExec.read (R 0) p,?_⟩
-  rw [if_neg h,headExec_seq_iff]
+  rw [ite_eq_right h,headExec_seq_iff]
   exact ⟨q,hs,HeadExec.ret false q⟩
 
 private theorem carry_balance_lift (b U x y a : ℕ) (f : Bool)
@@ -293,7 +295,7 @@ private theorem test_exists {k : ℕ} (up : Bool) (d : ℕ) (R : HeadReg k d)
         refine ⟨f,?_,?_⟩
         · rw [headDigitTest,headExec_bind_iff]
           refine ⟨_,p,HeadExec.read (R 0) p,?_⟩
-          rw [if_pos h]
+          rw [ite_eq_left h]
           exact hf
         · rw [he]
           constructor
@@ -304,7 +306,7 @@ private theorem test_exists {k : ℕ} (up : Bool) (d : ℕ) (R : HeadReg k d)
       · refine ⟨false,?_,?_⟩
         · rw [headDigitTest,headExec_bind_iff]
           refine ⟨_,p,HeadExec.read (R 0) p,?_⟩
-          rw [if_neg h]
+          rw [ite_eq_right h]
           exact HeadExec.ret false p
         · constructor
           · intro hf

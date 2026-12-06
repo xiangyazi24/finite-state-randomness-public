@@ -1,6 +1,8 @@
-import Agafonov.Closing.Pushdown.SelectionBatchReward
-import Agafonov.Algthermo.MirrorSelectionCounts
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Closing.Pushdown.SelectionBatchReward
+public import Agafonov.Algthermo.MirrorSelectionCounts
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-! Exact averages of the reflected-macro selection rewards over complete
 batches. The cancellation of the selected excess uses a coordinate flip,
@@ -115,19 +117,25 @@ theorem macroPopReward_mean (s : List Macro) :
           rw [ha, macroWordReverse_involutive]
       by_cases ha : a = macroWordReverse b
       · have hb : some b = (some (macroWordReverse a) : Option Macro) := congrArg some (E.mpr ha)
-        simp only [macroPopReward, mirrorMacroStep, List.head?_cons, if_pos hb, if_pos ha,
-          Bool.toNat_true, Nat.cast_one]
+        simp only [ite_eq_left ha]
+        calc
+          _ = (Bool.true.toNat : ℝ) :=
+            congrArg (fun p : List Macro × Bool => (p.2.toNat : ℝ)) (ite_eq_left hb)
+          _ = 1 := by norm_num
       · have hn : (some b : Option Macro) ≠ some (macroWordReverse a) :=
           fun hb => ha (E.mp (Option.some.inj hb))
-        simp only [macroPopReward, mirrorMacroStep, List.head?_cons, if_neg hn, if_neg ha,
-          Bool.toNat_false, Nat.cast_zero]
-    simp only [h, Finset.sum_ite_eq', Finset.mem_univ, if_true, le_refl]
+        simp only [ite_eq_right ha]
+        calc
+          _ = (Bool.false.toNat : ℝ) :=
+            congrArg (fun p : List Macro × Bool => (p.2.toNat : ℝ)) (ite_eq_right hn)
+          _ = 0 := by norm_num
+    simp only [h, Finset.sum_ite_eq', Finset.mem_univ, ite_true, le_refl]
 
 theorem macroExcessReward_mean (s : List Macro) :
     (macroAlphabet.map (macroExcessReward s)).sum = (macroAlphabet.length : ℝ) * 0 := by
   rw [macroAlphabet_sum, macroAlphabet_length]
   by_cases hs : keepStack s = true
-  · simp only [macroExcessReward, hs, if_true, Finset.sum_sub_distrib,
+  · simp only [macroExcessReward, hs, ite_true, Finset.sum_sub_distrib,
       ← Finset.mul_sum, macroCoordinateZero_sum, Finset.sum_const, Finset.card_univ,
       macroAlphabet_card]
     norm_num

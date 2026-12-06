@@ -1,8 +1,10 @@
-import Agafonov.YaoRivest.ConsequenceTagGrammar
-import Agafonov.YaoRivest.ClosureRegular
-import Mathlib.Tactic.DeriveFintype
-import Mathlib.Tactic.FinCases
-import Init.Data.List.Nat.TakeDrop
+module
+public import Agafonov.YaoRivest.ConsequenceTagGrammar
+public import Agafonov.YaoRivest.ClosureRegular
+public import Mathlib.Tactic.DeriveFintype
+public import Mathlib.Tactic.FinCases
+public import Init.Data.List.Nat.TakeDrop
+@[expose] public section
 
 /-!
 # Two-head tagged-field comparison
@@ -20,7 +22,11 @@ namespace Agafonov.MultiheadLanguage
 /-- The seven control phases of the comparison branch. -/
 inductive UpperTagPhase
   | seekLeft | skipLeft | seekRight | skipRight | tags | values | accept
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype UpperTagPhase where
+  elems := {.seekLeft, .skipLeft, .seekRight, .skipRight, .tags, .values, .accept}
+  complete x := by cases x <;> simp
 
 /-- A binary observation, as opposed to either separator or the endmarker. -/
 def upperTagBit : Option yrSigmaFour → Prop :=

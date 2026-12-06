@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3Coding
-import Agafonov.GamblingConverse
+module
+public import Agafonov.Becher.A3Coding
+public import Agafonov.GamblingConverse
+@[expose] public section
 
 /-!
 # Normality of typed serial selections
@@ -146,11 +148,11 @@ private theorem monitor_mean_nonpos {a b q : ℕ} {R : Type} [Fintype R]
       (∑ c : Fin b, codingLaw (selectorMonitor S G) π (s,.inr c) *
       Real.log (G.capital r (S.emit p (.inr c)))) ≤ 0
     simp only [codingLaw, CompleteDriver.allowed, CompleteDriver.degree, htable, ht,
-      if_true, if_false, zero_mul, Finset.sum_const_zero, add_zero, hw, ← Finset.mul_sum]
+      ite_true, ite_false, zero_mul, Finset.sum_const_zero, add_zero, hw, ← Finset.mul_sum]
     cases keep p with
     | false => simp [PositiveGambler.capital]
     | true =>
-      simp only [if_true, PositiveGambler.capital, mul_one]
+      simp only [ite_true, PositiveGambler.capital, mul_one]
       exact mul_nonpos_of_nonneg_of_nonpos (div_nonneg (hn s) (Nat.cast_nonneg _))
         (finite_log_row G r)
   | inr f =>
@@ -191,7 +193,7 @@ theorem mixed_selections_of_balance {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
   intro q S hS z hz
   apply isNormal_of_no_exponential_growth ha z
   intro R inst G ε hε
-  letI : Fintype R := inst
+  let : Fintype R := inst
   let H := selectorMonitor S G
   let e := Fintype.equivFin (Fin q × R)
   let w := codingOutput S x y
@@ -253,7 +255,7 @@ theorem mixed_selections_of_balance {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
         simp [CompleteDriver.allowed, CompleteDriver.readLabel, hs]
     have hpos : 0 < codingLaw H π j := by
       unfold codingLaw
-      rw [if_pos hlegal]
+      rw [ite_eq_left hlegal]
       exact div_pos (hπ.2.1 j.1 hmem)
         (Nat.cast_pos.mpr (H.degree_pos (by omega) (by omega) j.1))
     have hN : 0 < N j := by

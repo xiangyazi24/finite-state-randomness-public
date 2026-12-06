@@ -1,6 +1,8 @@
-import Agafonov.Closing.Affine.IdentityWindowCoordinates
-import Agafonov.Closing.Affine.IndicatorEntropy
-import Mathlib.Data.Rat.Defs
+module
+public import Agafonov.Closing.Affine.IdentityWindowCoordinates
+public import Agafonov.Closing.Affine.IndicatorEntropy
+public import Mathlib.Data.Rat.Defs
+@[expose] public section
 
 /-!
 # Interior coordinates for the identity-window upper bound
@@ -211,12 +213,12 @@ theorem identityUpper_pastRead_previous {A : Type*} (z : ℕ → A) (C : PastCon
     have hjN : (identityWindowIndex D R j).1 * n ≤ N := by
       rw [hj]
       exact (Nat.mul_le_mul_right n (horder.elim Nat.le_of_lt (fun h => Nat.le_of_eq h.1))).trans haN
-    rw [identityWindowLetter, if_pos hjN, pastRead_eq_some_of_address z p (address_lt_of_large hij hn) he]
+    rw [identityWindowLetter, ite_eq_left hjN, pastRead_eq_some_of_address z p (address_lt_of_large hij hn) he]
   · refine Or.inl (fun n => ?_)
     have hd : (p.slope * (identityWindowAddress D R i n : ℚ) + p.offset).den ≠ 1 :=
       translated_base_den_ne_one (n := n) hb hq
     unfold pastRead
-    simp only [hd, false_and, if_false]
+    simp only [hd, false_and, ite_false]
 
 /-- The phase can be coded by the number of cuts to the left of the parameter. -/
 noncomputable def identityUpperPhaseCode (C : PastContext) (D : Finset ℕ) (N t : ℕ) :
@@ -349,7 +351,7 @@ private theorem sampleConditionalBitSum_guard {A C : Type*} (N : ℕ) (S : Finse
     · simp [hs,ht]
     · simp [hs,ht] at he
     · simp [hs,ht] at he
-    · simp only [if_neg hs, if_neg ht, Sum.inl.injEq] at he
+    · simp only [ite_eq_right hs, ite_eq_right ht, Sum.inl.injEq] at he
       exact ⟨by simp [hs,ht],fun _ => he⟩
   have hfilter : (Finset.Icc 1 N).filter (· ∈ S) = S := by
     ext t
@@ -361,9 +363,9 @@ private theorem sampleConditionalBitSum_guard {A C : Type*} (N : ℕ) (S : Finse
     (fun s _ t _ ht he => congrArg x ((hpartition s t he).2 ht)), hfilter]
   apply sampleConditionalBitSum_congr S x x G c
   · intro s hs t ht
-    simp only [G, hs, ht, if_true, Sum.inr.injEq]
+    simp only [G, hs, ht, ite_true, Sum.inr.injEq]
   · intro s hs t ht
-    simp only [G, hs, ht, if_true, Prod.mk.injEq, Sum.inr.injEq]
+    simp only [G, hs, ht, ite_true, Prod.mk.injEq, Sum.inr.injEq]
 
 private theorem sampleConditionalBitSum_refines_on {A C D : Type*} (N : ℕ)
     (S : Finset ℕ) (hS : S ⊆ Finset.Icc 1 N) (x : ℕ → A) (fine : ℕ → C) (coarse : ℕ → D)
@@ -375,13 +377,13 @@ private theorem sampleConditionalBitSum_refines_on {A C D : Type*} (N : ℕ)
   apply conditionalBits_antitone_of_refines
   intro s t he
   by_cases hs : s ∈ S <;> by_cases ht : t ∈ S
-  · simp only [hs, ht, if_true, Sum.inr.injEq] at he ⊢
+  · simp only [hs, ht, ite_true, Sum.inr.injEq] at he ⊢
     exact h s hs t ht he
-  · simp only [hs, ht, if_true, if_false] at he
+  · simp only [hs, ht, ite_true, ite_false] at he
     cases he
-  · simp only [hs, ht, if_true, if_false] at he
+  · simp only [hs, ht, ite_true, ite_false] at he
     cases he
-  · simp only [hs, ht, if_false, Sum.inl.injEq] at he ⊢
+  · simp only [hs, ht, ite_false, Sum.inl.injEq] at he ⊢
     exact he
 
 /-- Conditioning for the upper chain rule: refined source phase and the
@@ -463,7 +465,7 @@ theorem identityUpper_goodCoordinate_le {A : Type*} (z : ℕ → A) (C : PastCon
     · intro s _ t _ ht he
       have hs := mt (hactive s t he).mp ht
       change (if a * s ≤ N then _ else _) = (if a * t ≤ N then _ else _)
-      rw [if_neg hs, if_neg ht]
+      rw [ite_eq_right hs, ite_eq_right ht]
   have hcond : sampleConditionalBitSum U x f ≤ sampleConditionalBitSum U x d := by
     apply sampleConditionalBitSum_refines_on N U hUS x f d
     intro s hs t ht h
@@ -478,7 +480,7 @@ theorem identityUpper_goodCoordinate_le {A : Type*} (z : ℕ → A) (C : PastCon
     intro s hs t ht
     have hs' : (identityWindowIndex D R i).1 * s ≤ N := (Finset.mem_filter.mp hs).2
     have ht' : (identityWindowIndex D R i).1 * t ≤ N := (Finset.mem_filter.mp ht).2
-    simp only [x, identityWindowLetter, if_pos hs', if_pos ht', Prod.mk.injEq, Option.some.injEq]
+    simp only [x, identityWindowLetter, ite_eq_left hs', ite_eq_left ht', Prod.mk.injEq, Option.some.injEq]
   have hreindex : U = (Finset.Icc 1 (N/a)).filter (fun n => M ≤ n) := by
     rw [← activeSample_eq (hD a haD)]
     ext n
@@ -607,14 +609,14 @@ theorem identityUpper_coordinate_le {A : Type*} [Fintype A] (z : ℕ → A) (C :
     · intro s _ t _ ht he
       have hs := mt (hactive s t he).mp ht
       change (if a * s ≤ N then _ else _) = (if a * t ≤ N then _ else _)
-      rw [if_neg hs, if_neg ht]
+      rw [ite_eq_right hs, ite_eq_right ht]
   have hrep : sampleConditionalBitSum T x f =
       sampleConditionalBitSum T (fun n => z (identityWindowAddress D R i n)) f := by
     apply sampleConditionalBitSum_congr T x _ f f (fun _ _ _ _ => Iff.rfl)
     intro s hs t ht
     have hs' : (identityWindowIndex D R i).1 * s ≤ N := (Finset.mem_filter.mp hs).2
     have ht' : (identityWindowIndex D R i).1 * t ≤ N := (Finset.mem_filter.mp ht).2
-    simp only [x, identityWindowLetter, if_pos hs', if_pos ht', Prod.mk.injEq, Option.some.injEq]
+    simp only [x, identityWindowLetter, ite_eq_left hs', ite_eq_left ht', Prod.mk.injEq, Option.some.injEq]
   have hcard : T.card = N / a := by
     change ((Finset.Icc 1 N).filter (fun n => a * n ≤ N)).card = N / a
     rw [activeSample_eq (hD a haD)]

@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.ConnectingPartitionBounds
-import Agafonov.Algthermo.PressureLimits
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.ConnectingPartitionBounds
+public import Agafonov.Algthermo.PressureLimits
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Partition growth and finite pressure envelopes
@@ -80,7 +82,7 @@ theorem partitionTupleSum_le {I : Type*} [Fintype I]
       exact_mod_cast hu
     calc
       _ ≤ ∏ j : Fin s, B*(2 : ℝ)^(((u.2 j).val : ℝ)*r) :=
-        Finset.prod_le_prod (fun j _ => hZ (u.1 j) (u.2 j).val)
+        Finset.prod_le_prod₀ (fun j _ => hZ (u.1 j) (u.2 j).val)
           (fun j _ => hupper (u.1 j) (u.2 j).val)
       _ = _ := by
         rw [Finset.prod_mul_distrib]
@@ -96,9 +98,9 @@ theorem partitionTupleSum_le {I : Type*} [Fintype I]
       apply Finset.sum_le_sum
       intro u _
       by_cases hu : (∑ j : Fin s, (u.2 j).val) = n
-      · rw [if_pos hu]
+      · rw [ite_eq_left hu]
         exact hprod u hu
-      · rw [if_neg hu]
+      · rw [ite_eq_right hu]
         exact hnonneg
     _ = (Fintype.card T : ℝ) * (B^s * (2 : ℝ)^((n : ℝ)*r)) := by
       simp

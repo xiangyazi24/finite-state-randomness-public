@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.GroupConcentration
+module
+public import Agafonov.Closing.Order.GroupConcentration
+@[expose] public section
 
 /-!
 # Finite queries of a tape sampled in independent groups

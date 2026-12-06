@@ -1,5 +1,7 @@
-import Agafonov.Holzer.BranchingProgram
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.BranchingProgram
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # Nonuniform data-independent head collapse

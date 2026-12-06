@@ -18,7 +18,7 @@ theorem totalOutput_produces [Fintype α] [DecidableEq α]
     [MeasurableSpace α] [MeasurableSingletonClass α]
     (M : Selector α Q) (a : α) {x : ℕ → α}
     (h : M.InfiniteOutput x) : M.Produces x (totalOutput M a x) := by
-  simpa only [totalOutput, dif_pos h] using Classical.choose_spec h.exists_produces
+  simpa only [totalOutput, dite_eq_left h] using Classical.choose_spec h.exists_produces
 
 theorem produces_getElem? [Fintype α] [DecidableEq α]
     [MeasurableSpace α] [MeasurableSingletonClass α]
@@ -55,7 +55,7 @@ theorem measurable_totalOutput (M : Selector α Q) (a : α) : Measurable (totalO
       ({x | ¬ M.InfiniteOutput x} ∩ {x | a = b}) := by
     ext x
     by_cases hx : M.InfiniteOutput x
-    · simp only [mem_preimage, mem_singleton_iff, mem_union, mem_inter_iff, mem_setOf_eq,
+    · simp only [mem_preimage, mem_singleton_iff, mem_union, mem_inter_iff, Set.mem_ofPred_eq,
         hx, not_true_eq_false, false_and, or_false, true_and, mem_iUnion]
       exact totalOutput_eq_iff M a hx k b
     · simp [totalOutput, hx]

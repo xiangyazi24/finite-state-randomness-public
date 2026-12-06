@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryMacros
+module
+public import Agafonov.Holzer.UnaryMacros
+@[expose] public section
 
 /-!
 # The power test for Monien's unary padding
@@ -12,7 +14,7 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer
 
-private def paddingPowerStep {K : ℕ} (b : ℕ) (hb : 0 < b) (i s : Fin K)
+def paddingPowerStep {K : ℕ} (b : ℕ) (hb : 0 < b) (i s : Fin K)
     (t : Fin b) : HeadProg K (Fin b ⊕ Bool) :=
   headBind (divRemC 2 (by omega) i s) fun r =>
     headBind (.read i) fun a =>
@@ -104,12 +106,12 @@ private theorem ct_paddingPowerStep {K : ℕ} (b : ℕ) (hb : 0 < b) (i s : Fin 
       exact hs
     · rw [hframe j hji hjs, hzero j hji]
   by_cases hrun : r.val = 0 ∧ a ≠ .leftEnd
-  · rw [if_pos hrun]
+  · rw [ite_eq_left hrun]
     have hpos : 0 < c' i := Nat.pos_of_ne_zero (fun h => hrun.2 (hleft.mpr h))
     have hdouble : c i = 2 * c' i := by omega
     refine ct_ret ⟨⟨hzero', (paddingPower_even b t.val (c' i)).trans ?_⟩, by omega⟩
     simpa only [hdouble] using hpower
-  · rw [if_neg hrun]
+  · rw [ite_eq_right hrun]
     have hstop : r.val ≠ 0 ∨ c' i = 0 := by
       by_cases hrzero : r.val = 0
       · refine Or.inr (hleft.mp ?_)

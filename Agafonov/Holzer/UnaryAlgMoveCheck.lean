@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgStep
+module
+public import Agafonov.Holzer.UnaryAlgStep
+@[expose] public section
 
 /-!
 # Move checks in the ordinary step of the unary simulation

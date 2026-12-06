@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.Statements
-import Mathlib.Probability.ProductMeasure
+module
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Probability.ProductMeasure
+@[expose] public section
 
 /-!
 # Kamae (1973): the random-fill statement

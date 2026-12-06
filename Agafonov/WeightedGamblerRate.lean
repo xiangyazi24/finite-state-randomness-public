@@ -1,5 +1,7 @@
-import Agafonov.WeightedGambler
-import Agafonov.WeightedRecurrent
+module
+public import Agafonov.WeightedGambler
+public import Agafonov.WeightedRecurrent
+@[expose] public section
 
 /-! Weighted log capital, bottom-component reduction, and the normal-input dichotomy. -/
 namespace Agafonov

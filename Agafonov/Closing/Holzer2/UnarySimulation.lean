@@ -1,8 +1,10 @@
-import Agafonov.Holzer.GenPackValidator
-import Agafonov.Holzer.HeadDigitMotion
-import Agafonov.Holzer.HeadRegisterTransfer
-import Agafonov.Holzer.SubsetKernel
-import Agafonov.Holzer.UnaryHeadProg
+module
+public import Agafonov.Holzer.GenPackValidator
+public import Agafonov.Holzer.HeadDigitMotion
+public import Agafonov.Holzer.HeadRegisterTransfer
+public import Agafonov.Holzer.SubsetKernel
+public import Agafonov.Holzer.UnaryHeadProg
+@[expose] public section
 
 /-!
 # Nondeterministic simulation on unary tapes
@@ -195,7 +197,7 @@ local instance unarySimulationDirectionFintype : Fintype HolzerDir where
 local instance unarySimulationSymbolFintype : Fintype (HolzerTapeSym (Fin 1)) :=
   holzerPackTapeFintype (Fin 1)
 
-private def unaryEnabledActions (M : HolzerMachine (Fin 1) k q) (s : Fin q)
+def unaryEnabledActions (M : HolzerMachine (Fin 1) k q) (s : Fin q)
     (v : HolzerView (Fin 1) k) : Finset (HolzerAction k q) := by
   classical
   exact (M.instruction s v).filter fun a => HolzerLegal v a.2
@@ -206,7 +208,7 @@ private theorem mem_unaryEnabledActions (M : HolzerMachine (Fin 1) k q)
   classical
   simp only [unaryEnabledActions, Finset.mem_filter, HolzerEnabled]
 
-private def unarySimulationChoice [Fintype σ] (M : HolzerMachine (Fin 1) k q)
+def unarySimulationChoice [Fintype σ] (M : HolzerMachine (Fin 1) k q)
     (move : σ → HolzerAction k q → HeadProg j σ)
     (s : σ) (state : Fin q) (view : HolzerView (Fin 1) k) : HeadProg j (σ ⊕ Bool) :=
   let S := unaryEnabledActions M state view
@@ -258,7 +260,7 @@ private theorem unarySimulationChoice_iff [Fintype σ]
         headBind (.pick S) (fun a => headBind (move s a) (fun t => .ret (.inl t)))
       else .ret (.inr (decide (state ∈ M.final)))) u r v ↔ _
   by_cases hs : S.Nonempty
-  · rw [if_pos hs, headExec_bind_iff]
+  · rw [ite_eq_left hs, headExec_bind_iff]
     cases r with
     | inl t =>
         constructor
@@ -285,7 +287,7 @@ private theorem unarySimulationChoice_iff [Fintype σ]
           cases hf.1
         · rintro ⟨hn, _, _⟩
           exact (hn (hnonempty.mp hs)).elim
-  · rw [if_neg hs, headExec_ret_iff]
+  · rw [ite_eq_right hs, headExec_ret_iff]
     cases r with
     | inl t =>
         constructor

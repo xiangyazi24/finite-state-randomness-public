@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.QuotaReplayCompiler
-import Agafonov.Algthermo.DiscrepancyCapitalTransfer
+module
+public import Agafonov.Algthermo.QuotaReplayCompiler
+public import Agafonov.Algthermo.DiscrepancyCapitalTransfer
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

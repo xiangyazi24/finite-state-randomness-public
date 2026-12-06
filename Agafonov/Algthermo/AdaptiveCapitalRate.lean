@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

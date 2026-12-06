@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgRep
+module
+public import Agafonov.Holzer.UnaryAlgRep
+@[expose] public section
 
 /-!
 # Bounded inspection of a slot near a marker (Holzer, Theorem 17)
@@ -24,7 +26,7 @@ def markerDistance (N : ℕ) (right : Bool) (x : ℕ) : ℕ :=
 def markerPosition (right : Bool) (x k : ℕ) : ℕ :=
   if right then x + k else x - k
 
-private def markerMove (j : Fin n) (right : Bool) : RMCmd (Rn n) n :=
+def markerMove (j : Fin n) (right : Bool) : RMCmd (Rn n) n :=
   if right then .slotInc j else .slotDec j
 
 private theorem markerMove_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
@@ -34,7 +36,7 @@ private theorem markerMove_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
   · exact RMExec.slotDec hd
   · exact RMExec.slotInc (by change 0 < B * M - s.slot j at hd; omega)
 
-private def markerTest (j : Fin n) (right : Bool) (hit miss : RMCmd (Rn n) n) :
+def markerTest (j : Fin n) (right : Bool) (hit miss : RMCmd (Rn n) n) :
     RMCmd (Rn n) n :=
   if right then .ifSlot j miss hit miss else .ifSlot j hit miss miss
 
@@ -47,18 +49,18 @@ private theorem markerTest_run (j : Fin n) (right : Bool) (hit miss : RMCmd (Rn 
   · change RMExec B W M (if s.slot j = 0 then hit else miss) s t at hr
     change RMExec B W M (.ifSlot j hit miss miss) s t
     by_cases hz : s.slot j = 0
-    · rw [if_pos hz] at hr
+    · rw [ite_eq_left hz] at hr
       exact RMExec.ifSlot_0 hz hr
-    · rw [if_neg hz] at hr
+    · rw [ite_eq_right hz] at hr
       by_cases hmax : s.slot j = B * M
       · exact RMExec.ifSlot_N hmax hr
       · exact RMExec.ifSlot_m hz hmax hr
   · change RMExec B W M (if B * M - s.slot j = 0 then hit else miss) s t at hr
     change RMExec B W M (.ifSlot j miss hit miss) s t
     by_cases hmax : s.slot j = B * M
-    · rw [if_pos (by omega : B * M - s.slot j = 0)] at hr
+    · rw [ite_eq_left (by omega : B * M - s.slot j = 0)] at hr
       exact RMExec.ifSlot_N hmax hr
-    · rw [if_neg (by omega : B * M - s.slot j ≠ 0)] at hr
+    · rw [ite_eq_right (by omega : B * M - s.slot j ≠ 0)] at hr
       by_cases hz : s.slot j = 0
       · exact RMExec.ifSlot_0 hz hr
       · exact RMExec.ifSlot_m hz hmax hr
@@ -111,18 +113,18 @@ theorem markerTravel_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
     have huv : u.slot j = markerPosition right (s.slot j) i := hslot i
     have hcap : u.slot j ≤ B * M := by
       rw [huv]
-      cases right <;> simp only [markerPosition, Bool.false_eq_true, if_false, if_true,
+      cases right <;> simp only [markerPosition, Bool.false_eq_true, ite_false, ite_true,
         markerDistance] at hd ⊢ <;> omega
     have hpos : 0 < markerDistance (B * M) right (u.slot j) := by
       rw [huv]
       cases right <;> simp only [markerPosition, markerDistance, Bool.false_eq_true,
-        if_false, if_true] at hd ⊢ <;> omega
+        ite_false, ite_true] at hd ⊢ <;> omega
     refine RMExec.seq (RMExec.dec _ _) ?_
     have hm := markerMove_run (B := B) (W := W) (M := M) j right u hcap hpos
     refine (show u.setSlot j (markerPosition right (u.slot j) 1) = f (i + 1) from ?_) ▸ hm
     have hcoord : markerPosition right (u.slot j) 1 = markerPosition right (s.slot j) (i + 1) := by
       rw [huv]
-      cases right <;> simp only [markerPosition, Bool.false_eq_true, if_false, if_true] <;> omega
+      cases right <;> simp only [markerPosition, Bool.false_eq_true, ite_false, ite_true] <;> omega
     apply RMState.ext'
     · change upd (upd s.reg (rC n) (k - i)) (rC n) ((f i).reg (rC n) - 1) =
         upd s.reg (rC n) (k - (i + 1))
@@ -136,7 +138,7 @@ theorem markerTravel_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
   rw [hzero] at h
   simpa only [markerTravel, f, k, Nat.sub_self] using h
 
-private def markerScanBody (j : Fin n) (right : Bool) : RMCmd (Rn n) n :=
+def markerScanBody (j : Fin n) (right : Bool) : RMCmd (Rn n) n :=
   .seq (.dec (rC n)) (markerTest j right .skip (.seq (markerMove j right) (.inc (rX n))))
 
 private theorem markerScanLoop_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
@@ -190,7 +192,7 @@ private theorem markerScanLoop_run (j : Fin n) (right : Bool) (s : RMState (Rn n
     by_cases hnear : d ≤ i
     · have hm : min i d = d := min_eq_right hnear
       have hm' : min (i + 1) d = d := min_eq_right (by omega)
-      rw [if_pos (by rw [htest, hm, Nat.sub_self])]
+      rw [ite_eq_left (by rw [htest, hm, Nat.sub_self])]
       have heq : u = f (i + 1) := by
         apply RMState.ext'
         · funext r
@@ -211,7 +213,7 @@ private theorem markerScanLoop_run (j : Fin n) (right : Bool) (s : RMState (Rn n
     · have hm : min i d = i := min_eq_left (by omega)
       have hm' : min (i + 1) d = i + 1 := min_eq_left (by omega)
       have hd : 0 < markerDistance (B * M) right (u.slot j) := by rw [htest, hm]; omega
-      rw [if_neg (Nat.ne_of_gt hd)]
+      rw [ite_eq_right (Nat.ne_of_gt hd)]
       let v := u.setSlot j (markerPosition right (u.slot j) 1)
       have hvX : v.reg (rX n) = i := huX.trans hm
       have hv : v.reg (rX n) < W := by rw [hvX]; omega
@@ -221,7 +223,7 @@ private theorem markerScanLoop_run (j : Fin n) (right : Bool) (s : RMState (Rn n
       refine (show v.setReg (rX n) (v.reg (rX n) + 1) = f (i + 1) from ?_) ▸ hinc
       have hcoord : markerPosition right (u.slot j) 1 = markerPosition right (s.slot j) (i + 1) := by
         rw [huSlot, hslot, hm]
-        cases right <;> simp only [markerPosition, Bool.false_eq_true, if_false, if_true] <;> omega
+        cases right <;> simp only [markerPosition, Bool.false_eq_true, ite_false, ite_true] <;> omega
       apply RMState.ext'
       · funext r
         by_cases hr : r = rX n

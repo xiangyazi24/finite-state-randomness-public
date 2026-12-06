@@ -1,8 +1,10 @@
-import Agafonov.FSD.DilutionSlots
-import Agafonov.FSD.DilutionMachines
-import Agafonov.FSD.SetDimension
-import Agafonov.FSD.UniformGambler
-import Agafonov.ADSDDimensionCounterexample
+module
+public import Agafonov.FSD.DilutionSlots
+public import Agafonov.FSD.DilutionMachines
+public import Agafonov.FSD.SetDimension
+public import Agafonov.FSD.UniformGambler
+public import Agafonov.ADSDDimensionCounterexample
+@[expose] public section
 
 /-!
 # Dilution scales finite-state dimension
@@ -39,11 +41,11 @@ private theorem padded_prefix_block (a b : ℕ) (hab : a ≤ b) (S : Sequence) (
     rw [he, diluteBlocks_slot a b S t i hib]
     by_cases h : i < a
     · have hi' : i < (pref (fun j => S (a * t + j)) a).length := by simpa only [pref_length]
-      rw [if_pos h, List.getElem_append_left hi']
+      rw [ite_eq_left h, List.getElem_append_left hi']
       simp [pref]
     · have hi' : (pref (fun j => S (a * t + j)) a).length ≤ i := by
         simpa only [pref_length] using Nat.le_of_not_gt h
-      rw [if_neg h, List.getElem_append_right hi', List.getElem_replicate]
+      rw [ite_eq_right h, List.getElem_append_right hi', List.getElem_replicate]
 
 private theorem source_prefix_block (a : ℕ) (S : Sequence) (t : ℕ) :
     pref S (a * (t + 1)) = pref S (a * t) ++ pref (fun i => S (a * t + i)) a := by
@@ -273,7 +275,7 @@ theorem dilutionDimension_holds : dilutionDimensionStatement := by
     · have hsame : diluteBlocks a b S = S := by
         funext n
         unfold diluteBlocks
-        rw [heq, if_pos (Nat.mod_lt n hb), Nat.add_comm, Nat.mod_add_div]
+        rw [heq, ite_eq_left (Nat.mod_lt n hb), Nat.add_comm, Nat.mod_add_div]
       rw [hsame, heq, div_self (show (b : ℝ) ≠ 0 by exact_mod_cast hb.ne'), one_mul]
     · exact dilution_dim_interior a b (Nat.pos_of_ne_zero ha) hlt S
 

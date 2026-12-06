@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussComposition
-import Agafonov.Closing.Holzer2.BussLengthRuler
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+public import Agafonov.Closing.Holzer2.BussLengthRuler
+@[expose] public section
 
 /-!
 # Moving a Buss tape head using the length ruler
@@ -32,22 +34,22 @@ private theorem movePosition_add (dir : Move) (a b p : ℕ) :
       bussRulerMovePosition dir (a + b) p := by
   cases dir <;> simp only [bussRulerMovePosition] <;> omega
 
-private abbrev MovePhase (C : ℕ) := Fin 4 ⊕ Fin (C + 1)
+abbrev MovePhase (C : ℕ) := Fin 4 ⊕ Fin (C + 1)
 
-private def moveEnter {C : ℕ} : MovePhase C := .inl 0
-private def moveScan {C : ℕ} : MovePhase C := .inl 1
-private def moveRestore {C : ℕ} : MovePhase C := .inl 2
-private def moveHalt {C : ℕ} : MovePhase C := .inl 3
+def moveEnter {C : ℕ} : MovePhase C := .inl 0
+def moveScan {C : ℕ} : MovePhase C := .inl 1
+def moveRestore {C : ℕ} : MovePhase C := .inl 2
+def moveHalt {C : ℕ} : MovePhase C := .inl 3
 
-private def moveTail (C j : ℕ) : MovePhase C :=
+def moveTail (C j : ℕ) : MovePhase C :=
   .inr ⟨j % (C + 1), Nat.mod_lt _ (Nat.succ_pos C)⟩
 
-private def moveCode (C : ℕ) : MovePhase C ≃ Fin (Fintype.card (MovePhase C)) :=
+def moveCode (C : ℕ) : MovePhase C ≃ Fin (Fintype.card (MovePhase C)) :=
   Fintype.equivFin _
 
-private abbrev MoveCell := Option (Bool ⊕ Fin 1)
+abbrev MoveCell := Option (Bool ⊕ Fin 1)
 
-private def moveCommand {C : ℕ} (dir : Move) (s : MovePhase C) (seen : MoveCell) :
+def moveCommand {C : ℕ} (dir : Move) (s : MovePhase C) (seen : MoveCell) :
     Option (MovePhase C × Move × Move) :=
   match s with
   | .inl p =>
@@ -63,7 +65,7 @@ private def moveCommand {C : ℕ} (dir : Move) (s : MovePhase C) (seen : MoveCel
       if j.val = 0 then some (moveRestore, .stay, .stay)
       else some (moveTail C (j.val - 1), .stay, dir)
 
-private def moveHeadAction {t : ℕ} (target : Fin (t + 2)) (rm tm : Move)
+def moveHeadAction {t : ℕ} (target : Fin (t + 2)) (rm tm : Move)
     (i : Fin (t + 2)) : Move :=
   if i = 0 then rm else if i = target then tm else .stay
 

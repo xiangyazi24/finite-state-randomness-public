@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformRegCall
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Holzer.UniformRegCall
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Composition of register programs

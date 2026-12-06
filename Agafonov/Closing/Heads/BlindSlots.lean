@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.ToggleNeutrality
+module
+public import Agafonov.Closing.Heads.ToggleNeutrality
+@[expose] public section
 
 /-!
 # Guarded slots and independent source-center coordinates

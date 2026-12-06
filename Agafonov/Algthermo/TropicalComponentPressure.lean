@@ -1,9 +1,11 @@
 -- Agafonov/Algthermo/TropicalComponentPressure.lean
-import Agafonov.Algthermo.TropicalConnectingMass
-import Agafonov.Algthermo.ConnectingPartitionBounds
-import Agafonov.Algthermo.ComponentGibbsEquilibria
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.TropicalConnectingMass
+public import Agafonov.Algthermo.ConnectingPartitionBounds
+public import Agafonov.Algthermo.ComponentGibbsEquilibria
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Pressure of a connected tropical component

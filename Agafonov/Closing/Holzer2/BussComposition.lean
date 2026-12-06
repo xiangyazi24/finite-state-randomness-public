@@ -1,7 +1,9 @@
-import Agafonov.Holzer.LogtimeAccessibility
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
+module
+public import Agafonov.Holzer.LogtimeAccessibility
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+@[expose] public section
 
 /-!
 # Sequential composition of Buss routines
@@ -108,13 +110,13 @@ noncomputable section
 
 variable {g t c d : ℕ}
 
-private abbrev ComposeStates (c d : ℕ) := Option Bool × (Fin c ⊕ Fin d)
+abbrev ComposeStates (c d : ℕ) := Option Bool × (Fin c ⊕ Fin d)
 
-private def composeCode (c d : ℕ) :
+def composeCode (c d : ℕ) :
     ComposeStates c d ≃ Fin (Fintype.card (ComposeStates c d)) :=
   Fintype.equivFin _
 
-private def composeTable (F : BussRoutine g t c) (G : BussRoutine g t d)
+def composeTable (F : BussRoutine g t c) (G : BussRoutine g t d)
     (z : ComposeStates c d) (seen : Fin (t + 2) → Option (Bool ⊕ Fin g))
     (response : Option (Option Bool)) :
     Option (Fin (Fintype.card (ComposeStates c d)) ×

@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AffineNormality
-import Agafonov.Algthermo.AffineTestGambling
-import Agafonov.MultiheadHierarchyBadFamily
-import Agafonov.MultiheadHierarchyUpper
+module
+public import Agafonov.Algthermo.AffineNormality
+public import Agafonov.Algthermo.AffineTestGambling
+public import Agafonov.MultiheadHierarchyBadFamily
+public import Agafonov.MultiheadHierarchyUpper
+@[expose] public section
 
 /-!
 # Dimension-level separation for affine normality

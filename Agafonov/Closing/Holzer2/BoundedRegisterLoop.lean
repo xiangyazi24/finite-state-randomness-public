@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformRegToIndexed
-import Agafonov.Holzer.UniformRegSearch
+module
+public import Agafonov.Holzer.UniformRegToIndexed
+public import Agafonov.Holzer.UniformRegSearch
+@[expose] public section
 
 /-!
 # Ordered register scans
@@ -13,7 +15,7 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer
 
-private def registerScanStep {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
+def registerScanStep {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
     (index limit : Fin m) (body : HeadProg K Unit) (_ : Unit) :
     HeadProg K (Unit ⊕ Unit) :=
   headBind ((RCond.lt index limit).compile L) fun more =>

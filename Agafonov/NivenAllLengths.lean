@@ -1,4 +1,6 @@
-import Agafonov.WeightedProduct
+module
+public import Agafonov.WeightedProduct
+@[expose] public section
 
 /-! All-length, all-phase finite-word concentration for HLMS Lemma 7.9. -/
 namespace Agafonov

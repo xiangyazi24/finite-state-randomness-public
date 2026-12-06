@@ -1,11 +1,13 @@
 -- Agafonov/Becher/EvenSelfSimilarGambler.lean
-import Agafonov.MultiheadPredimension
-import Agafonov.NormalityDimension
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadPredimension
+public import Agafonov.NormalityDimension
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # A half-speed predictor for an even-position fixed point
@@ -51,7 +53,7 @@ private def halfSpeedMachine :
   bet_sum := by
     intro q
     rw [Fin.sum_univ_two]
-    fin_cases q <;> norm_num [halfSpeedWager, halfSpeedCache] <;> decide
+    fin_cases q <;> norm_num [halfSpeedWager, halfSpeedCache]
   startPosition := 0
   startBet := 0
   initialCapital := 1
@@ -119,14 +121,14 @@ private theorem halfSpeed_cache_step (x : ℕ → Fin 2) {n j : ℕ}
   change (if halfSpeedMachine.betState x n = 0 then
     halfSpeedCache (x (halfSpeedMachine.position n 0)) else 0) =
       halfSpeedCache (x j)
-  rw [hs, if_pos rfl, hp]
+  rw [hs, ite_eq_left rfl, hp]
 
 private theorem halfSpeed_reset_step (x : ℕ → Fin 2) {n : ℕ} {a : Fin 2}
     (hs : halfSpeedMachine.betState x n = halfSpeedCache a) :
     halfSpeedMachine.betState x (n+1) = 0 := by
   change (if halfSpeedMachine.betState x n = 0 then
     halfSpeedCache (x (halfSpeedMachine.position n 0)) else 0) = 0
-  rw [hs, if_neg (halfSpeedCache_ne_zero a)]
+  rw [hs, ite_eq_right (halfSpeedCache_ne_zero a)]
 
 private theorem halfSpeed_even_bet (x : ℕ → Fin 2) (j : ℕ) :
     halfSpeedMachine.betState x (2*j) = 0 := by
@@ -146,15 +148,15 @@ private theorem halfSpeed_odd_bet (x : ℕ → Fin 2) (j : ℕ) :
 private theorem halfSpeed_neutral_factor (a : Fin 2) :
     halfSpeedMachine.factor 0 a = 1 := by
   change (Fintype.card (Fin 2) : ℝ) * (halfSpeedWager 0 a : ℝ) = 1
-  rw [Fintype.card_fin, halfSpeedWager, if_pos rfl]
+  rw [Fintype.card_fin, halfSpeedWager, ite_eq_left rfl]
   norm_num
 
 private theorem halfSpeed_cache_factor (a : Fin 2) :
     halfSpeedMachine.factor (halfSpeedCache a) a = 2 := by
   change (Fintype.card (Fin 2) : ℝ) *
     (halfSpeedWager (halfSpeedCache a) a : ℝ) = 2
-  rw [Fintype.card_fin, halfSpeedWager, if_neg (halfSpeedCache_ne_zero a),
-    if_pos rfl]
+  rw [Fintype.card_fin, halfSpeedWager, ite_eq_right (halfSpeedCache_ne_zero a),
+    ite_eq_left rfl]
   norm_num
 
 private theorem halfSpeed_capital_hold (x : ℕ → Fin 2) (j : ℕ) :

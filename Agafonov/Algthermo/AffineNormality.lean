@@ -1,12 +1,14 @@
-import Agafonov.NivenEquivalence
-import Agafonov.RealNormality
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
-import Agafonov.AdaptiveEmbedding
-import Agafonov.FiniteKLSeparation
-import Agafonov.RationalLogScore
+module
+public import Agafonov.NivenEquivalence
+public import Agafonov.RealNormality
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+public import Agafonov.AdaptiveEmbedding
+public import Agafonov.FiniteKLSeparation
+public import Agafonov.RationalLogScore
+@[expose] public section
 
 /-!
 # Affine block tests and multi-head capital
@@ -245,7 +247,7 @@ theorem conditionalPrediction : ConditionalPredictionStatement := by
     by_cases ht : t = i
     · subst t
       simpa [Q] using hqr_sum
-    · simp only [Q, if_neg ht]
+    · simp only [Q, ite_eq_right ht]
       have hconst : (∑ v : Fin k, (1 : ℚ)) = (k : ℚ) := by
         simp
       calc

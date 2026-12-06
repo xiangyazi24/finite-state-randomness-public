@@ -1,5 +1,7 @@
-import Agafonov.StreamBlockCounts
-import Agafonov.KamaeWeissTarget
+module
+public import Agafonov.StreamBlockCounts
+public import Agafonov.KamaeWeissTarget
+@[expose] public section
 
 namespace Agafonov.Selector
 

@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.UniformWordConcentration
-import Agafonov.Algthermo.NullKernelGroupLaw
-import Agafonov.AdaptiveMultihead
+module
+public import Agafonov.MatrixNormality.UniformWordConcentration
+public import Agafonov.Algthermo.NullKernelGroupLaw
+public import Agafonov.AdaptiveMultihead
+@[expose] public section
 
 /-!
 # Concentration for predictable sign weights
@@ -62,7 +64,7 @@ theorem predictableSignReward_of_prefix_coeff (f : (ℕ → Fin 2) → ℕ → �
       rw [prefix_length]
       apply h
       intro i hi
-      simp only [prefixList,List.getElem?_ofFn,dif_pos hi,Option.getD_some]
+      simp only [prefixList,List.getElem?_ofFn,dite_eq_left hi,Option.getD_some]
     rw [H]
 
 /-- Reversing each coefficient reverses the entire predictable reward. -/

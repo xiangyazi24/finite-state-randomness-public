@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingExcursionPartition
-import Agafonov.Closing.Heads.PairingRankGeometry
+module
+public import Agafonov.Closing.Heads.PairingExcursionPartition
+public import Agafonov.Closing.Heads.PairingRankGeometry
+@[expose] public section
 
 /-!
 # The additive walk in pairing rank order

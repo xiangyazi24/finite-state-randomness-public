@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindStageExperiment
-import Agafonov.Closing.Heads.BlindPermissionTransfer
-import Agafonov.Closing.Heads.BlindPhysicalWriter
+module
+public import Agafonov.Closing.Heads.BlindStageExperiment
+public import Agafonov.Closing.Heads.BlindPermissionTransfer
+public import Agafonov.Closing.Heads.BlindPhysicalWriter
+@[expose] public section
 
 /-!
 # Permission losses on the common finite stage experiment
@@ -26,7 +28,7 @@ theorem blindFiniteStage_sourceDraw_preserving (H N d : ℕ) (hH : N/2 ≤ H) (h
       ((fun i : Fin (N/2) => z.1.2 ⟨i.val,i.isLt.trans_le hH⟩),z.1.1))
       (finiteUniformLaw (BlindFiniteStageSample H N d))
       (finiteUniformLaw ((Fin (N/2) → Fin 2) × (Fin (N/2-5) → Fin (2*d)))) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let L := N/2-5
   let A := Fin L → Fin (2*d)
   let B := Fin H → Fin 2
@@ -50,7 +52,7 @@ private theorem blindSourceDraw_event_sum (U L d : ℕ) (hd : 0 < d)
     finiteUniformLaw ((Fin U → Fin 2) × (Fin L → Fin (2*d))) {z | P z.1 z.2} =
       ENNReal.ofReal (∑ src : Fin U → Fin 2, ∑ draw : Fin L → Fin (2*d),
         (1/(2*(d : ℝ)))^L*(if P src draw then (1/2 : ℝ)^U else 0)) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   rw [finiteUniform_event_sum,Fintype.sum_prod_type]
   have heq : (Fintype.card ((Fin U → Fin 2) × (Fin L → Fin (2*d))) : ℝ)⁻¹ =
       (1/(2*(d : ℝ)))^L*(1/2 : ℝ)^U := by
@@ -62,7 +64,7 @@ private theorem blindSourceDraw_event_sum (U L d : ℕ) (hd : 0 < d)
   apply Finset.sum_congr rfl
   intro draw _
   rw [heq]
-  by_cases h : P src draw <;> simp only [h,if_true,if_false,mul_zero]
+  by_cases h : P src draw <;> simp only [h,ite_true,ite_false,mul_zero]
 
 private theorem blindFiniteStage_target_projected_event {m : ℕ}
     (k : Fin m → ℕ) (F : ∀ j, FeedbackTable (k j))
@@ -83,7 +85,7 @@ private theorem blindFiniteStage_target_projected_event {m : ℕ}
       test (causalEmitWord (blindNoisyStep (blindFiniteTargetChoice slots
         (blindPrescribedTargetPermit k F e R N) z.1))
         (finiteEmissionDraws (fun i => blindUniformDraw b (z.2 i))) L)} := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   intro L slots
   let permit := blindPrescribedTargetPermit k F e R N
   let P (src : Fin (N/2) → Fin 2) (draw : Fin L → Fin (2*d)) :=
@@ -98,7 +100,7 @@ private theorem blindFiniteStage_target_projected_event {m : ℕ}
   have he (z : BlindFiniteStageSample H N d) :
       (fun i : Fin (N/2) => finiteEmissionDraws z.1.2 i.val) = (f z).1 := by
     funext i
-    simp only [finiteEmissionDraws,dif_pos (i.isLt.trans_le hH),f]
+    simp only [finiteEmissionDraws,dite_eq_left (i.isLt.trans_le hH),f]
   have htarget (z : BlindFiniteStageSample H N d) := blindQualifiedTarget_eq_causal (L := N/2)
     k F e N R slots L (finiteEmissionDraws z.1.2) (finiteEmissionDraws (fun i => blindUniformDraw b (z.1.1 i)))
   have hset : {z : BlindFiniteStageSample H N d |
@@ -109,7 +111,7 @@ private theorem blindFiniteStage_target_projected_event {m : ℕ}
       let target := blindTargetWrite raw src slots (blindQualifiedTargetPermit raw src slots allow)
       test (prefixList target L)} = f ⁻¹' E := by
     ext z
-    simp only [Set.mem_setOf_eq,Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq,Set.mem_preimage]
     have hz := htarget z
     dsimp only at hz
     rw [hz,he z]
@@ -137,7 +139,7 @@ private theorem blindFiniteStage_target_event_sum {m : ℕ}
           (blindPrescribedTargetPermit k F e R N) src))
           (finiteEmissionDraws (fun i => blindUniformDraw b (draw i))) L)
         then (1/2 : ℝ)^(N/2) else 0)) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   intro L slots
   exact (blindFiniteStage_target_projected_event k F H N d b hH hd e R test).trans
     (blindSourceDraw_event_sum (N/2) L d hd (fun src draw =>
@@ -170,7 +172,7 @@ theorem blindFiniteStage_permission_tail {m : ℕ} (k : Fin m → ℕ) (F : ∀ 
   obtain ⟨M,hM,B,hB,hprob⟩ := blindPermissionCount_uniform_tail (k j) (blindDriftTable (F j))
   refine ⟨M,hM,B,hB,?_⟩
   intro H N d b hN hH hd hb e R p n stride hR hstride hsum t ht
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   intro L slots κ
   let permit := blindPrescribedTargetPermit k F e R N
   let T (w : List (Fin 2)) :=

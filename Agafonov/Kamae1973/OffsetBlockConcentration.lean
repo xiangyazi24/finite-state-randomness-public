@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.OffsetBlockExpectation
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.OffsetBlockExpectation
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Concentration for random macroblock offsets
@@ -208,7 +210,7 @@ private theorem offsetAverage_coordinate {H L : ℕ}
       (∑ r : Fin L, f r) / (L : ℝ) := by
   classical
   let Rest := {j : Fin H // j ≠ i} → Fin L
-  letI : Nonempty Rest := ⟨fun _ => ⟨0, hL⟩⟩
+  let : Nonempty Rest := ⟨fun _ => ⟨0, hL⟩⟩
   have hrestNat : Fintype.card Rest ≠ 0 := Fintype.card_ne_zero
   have hrest : (Fintype.card Rest : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.mpr hrestNat
@@ -255,7 +257,7 @@ private theorem offsetAverage_pair_coordinate {H L : ℕ}
         ((∑ r : Fin L, g r) / (L : ℝ)) := by
   classical
   let Rest := {k : Fin H // k ≠ i ∧ k ≠ j} → Fin L
-  letI : Nonempty Rest := ⟨fun _ => ⟨0, hL⟩⟩
+  let : Nonempty Rest := ⟨fun _ => ⟨0, hL⟩⟩
   have hrestNat : Fintype.card Rest ≠ 0 := Fintype.card_ne_zero
   have hrest : (Fintype.card Rest : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.mpr hrestNat
@@ -570,7 +572,7 @@ private theorem uniformOffsetLaw_sum_eq_one {H L : ℕ} (hL : 0 < L) :
     ∑ offset : Fin H → Fin L,
       uniformOffsetLaw (H := H) (L := L) offset = 1 := by
   classical
-  letI : Nonempty (Fin H → Fin L) := ⟨fun _ => ⟨0, hL⟩⟩
+  let : Nonempty (Fin H → Fin L) := ⟨fun _ => ⟨0, hL⟩⟩
   have hcardNat : Fintype.card (Fin H → Fin L) ≠ 0 := Fintype.card_ne_zero
   have hcard : (Fintype.card (Fin H → Fin L) : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.mpr hcardNat
@@ -596,13 +598,13 @@ theorem randomOffsets_exist_lOne {B : Type*}
   classical
   cases isEmpty_or_nonempty B with
   | inl hB =>
-      letI : IsEmpty B := hB
-      letI : IsEmpty (Fin L → B) :=
+      let : IsEmpty B := hB
+      let : IsEmpty (Fin L → B) :=
         ⟨fun f => isEmptyElim (f ⟨0, hL⟩)⟩
       refine ⟨fun _ => ⟨0, hL⟩, ?_⟩
       simpa [finiteLOne] using hβ.le
   | inr hB =>
-      letI : Nonempty B := hB
+      let : Nonempty B := hB
       let C : ℝ := (Fintype.card B : ℝ) ^ L
       let ε : ℝ := β / C
       let E : (Fin L → B) → (Fin H → Fin L) → Prop := fun v offset =>

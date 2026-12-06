@@ -1,5 +1,7 @@
-import Agafonov.NonnegativeGambler
-import Agafonov.WeightedGambler
+module
+public import Agafonov.NonnegativeGambler
+public import Agafonov.WeightedGambler
+@[expose] public section
 
 /-!
 A source-presentation adapter, independent of any normality theorem.
@@ -60,8 +62,8 @@ def normalized (M : MultiplierPresentation A Q) : MultiplierPresentation A Q whe
   factor q a := if M.Live q then M.factor q a else 1
   factor_nonneg q a := by
     by_cases h : M.Live q
-    · simpa only [if_pos h] using M.factor_nonneg q a
-    · simp only [if_neg h, zero_le_one]
+    · simpa only [ite_eq_left h] using M.factor_nonneg q a
+    · simp only [ite_eq_right h, zero_le_one]
 
 theorem normalized_run (M : MultiplierPresentation A Q) (q : Q) (w : List A) :
     M.normalized.run q w = M.run q w := rfl
@@ -73,7 +75,7 @@ theorem capital_mul_normalized_factor (M : MultiplierPresentation A Q)
   rw [M.capital_append]
   simp only [capital, mul_one]
   by_cases h : M.Live (M.run M.start u)
-  · simp only [normalized, if_pos h]
+  · simp only [normalized, ite_eq_left h]
   · rw [M.capital_eq_zero_of_not_live u h]
     simp
 
@@ -128,7 +130,7 @@ def toNonnegativeGambler (M : MultiplierPresentation A Q) (hM : M.IsUniformMarti
   factor_nonneg := M.normalized.factor_nonneg
   fair q := by
     by_cases hq : M.Live q
-    · simpa only [normalized, if_pos hq] using M.fair_of_live hM q hq
+    · simpa only [normalized, ite_eq_left hq] using M.fair_of_live hM q hq
     · simp [normalized, hq]
 
 theorem toNonnegativeGambler_run (M : MultiplierPresentation A Q)
@@ -183,7 +185,7 @@ def toWeightedGambler (M : MultiplierPresentation (Fin b) Q)
   factor_nonneg := M.normalized.factor_nonneg
   fair q := by
     by_cases hq : M.Live q
-    · simpa only [normalized, if_pos hq] using M.weighted_fair_of_live p hM q hq
+    · simpa only [normalized, ite_eq_left hq] using M.weighted_fair_of_live p hM q hq
     · simpa [normalized, hq] using p.sum_eq_one
 
 theorem toWeightedGambler_run (M : MultiplierPresentation (Fin b) Q)

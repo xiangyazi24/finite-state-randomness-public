@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindStageSpeedLaw
+module
+public import Agafonov.Closing.Heads.BlindStageSpeedLaw
+@[expose] public section
 
 /-!
 # Maximal predictable disparity on a short source block

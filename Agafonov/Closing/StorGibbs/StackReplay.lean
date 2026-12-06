@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.StackSweeps
+module
+public import Agafonov.Closing.StorGibbs.StackSweeps
+@[expose] public section
 
 /-!
 # Two-stack replay invariants

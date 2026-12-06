@@ -1,6 +1,8 @@
-import Agafonov.Becher.A2Records
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Order.Filter.AtTopBot.Basic
+module
+public import Agafonov.Becher.A2Records
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Order.Filter.AtTopBot.Basic
+@[expose] public section
 
 /-!
 # Emission bounds and sampling compression rates
@@ -55,7 +57,7 @@ private theorem prefix_ratio_bound {a b d q : ℕ} (C : SequentialTable a b d q)
   · subst n
     rw [SequentialTable.prefixRatio_zero]
     exact zero_le
-  · rw [SequentialTable.prefixRatio, if_neg hn]
+  · rw [SequentialTable.prefixRatio, ite_eq_right hn]
     have hbound := hM (prefixList x n)
     rw [prefix_length] at hbound
     have hnz : (n : ℝ≥0∞) ≠ 0 := by exact_mod_cast hn
@@ -158,7 +160,7 @@ private theorem stride_error {a b d q : ℕ} (C : SequentialTable a b d q)
   have hmul : P * ((m : ℝ≥0∞)*I) =
       (C.totalLength (prefixList x m) : ℝ≥0∞) := by
     change C.prefixRatio ha hb x m * ((m : ℝ≥0∞)*I) = _
-    rw [SequentialTable.prefixRatio, if_neg (Nat.ne_of_gt hm)]
+    rw [SequentialTable.prefixRatio, ite_eq_right (Nat.ne_of_gt hm)]
     exact ENNReal.div_mul_cancel (denominator_nonzero m I hm hI)
       (denominator_finite m I hIt)
   have hrem : P * ((s : ℝ≥0∞)*I) ≤ ((M*r : ℕ) : ℝ≥0∞) := by
@@ -184,7 +186,7 @@ private theorem stride_error {a b d q : ℕ} (C : SequentialTable a b d q)
     ((M*r : ℕ) : ℝ≥0∞) / ((n : ℝ≥0∞)*I)
   have hnratio : C.prefixRatio ha hb x n =
       (C.totalLength (prefixList x n) : ℝ≥0∞) / ((n : ℝ≥0∞)*I) := by
-    rw [SequentialTable.prefixRatio, if_neg (Nat.ne_of_gt hn')]
+    rw [SequentialTable.prefixRatio, ite_eq_right (Nat.ne_of_gt hn')]
   rw [hnratio, ← ENNReal.add_div]
   exact (ENNReal.le_div_iff_mul_le
     (Or.inl (denominator_nonzero n I hn' hI))

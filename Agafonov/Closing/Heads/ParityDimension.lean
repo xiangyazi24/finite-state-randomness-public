@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AffineTestGambling
-import Agafonov.Algthermo.NullKernelBlockTests
-import Agafonov.Algthermo.NullKernelGroupLaw
+module
+public import Agafonov.Algthermo.AffineTestGambling
+public import Agafonov.Algthermo.NullKernelBlockTests
+public import Agafonov.Algthermo.NullKernelGroupLaw
+@[expose] public section
 
 /-!
 # Output dimension from affine parity bias

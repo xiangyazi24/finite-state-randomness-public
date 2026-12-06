@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.CounterSaturation
-import Agafonov.ADSDSupportedComparator
-import Agafonov.NormalityDimension
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.Algthermo.CounterSaturation
+public import Agafonov.ADSDSupportedComparator
+public import Agafonov.NormalityDimension
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Finite-state controllers as counter controllers

@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.T36CommonRootPacket
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.Rat.Defs
+module
+public import Agafonov.MatrixNormality.T36CommonRootPacket
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.Rat.Defs
+@[expose] public section
 
 /-!
 # Certified finite common-root search for Theorem 36

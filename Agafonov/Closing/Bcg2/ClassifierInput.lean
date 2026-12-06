@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg2.InputEncoding
-import Agafonov.Closing.Bcg2.StationaryEncoding
-import Agafonov.Closing.Bcg2.SupportMasks
+module
+public import Agafonov.Closing.Bcg2.InputEncoding
+public import Agafonov.Closing.Bcg2.StationaryEncoding
+public import Agafonov.Closing.Bcg2.SupportMasks
+@[expose] public section
 
 /-!
 # Classifier queries from the binary input
@@ -14,7 +16,7 @@ namespace Agafonov.Closing.Bcg2
 
 open Canny.ETR
 
-private def isolatedRootFormula {q m : ℕ} (e : EntryPayload)
+def isolatedRootFormula {q m : ℕ} (e : EntryPayload)
     (a : Fin q) (i j : Fin m) : T36ETRFormula (t36StationaryVars q m) :=
   let k := t36StationaryEntryVar a i j
   .and
@@ -23,7 +25,7 @@ private def isolatedRootFormula {q m : ℕ} (e : EntryPayload)
       (.ltZero (T36Poly.sub (.const e.lower) (.var k))))
     (.ltZero (T36Poly.sub (.var k) (.const e.upper)))
 
-private def entriesFormula (x : InputPayload) :
+def entriesFormula (x : InputPayload) :
     T36ETRFormula (t36StationaryVars x.letters x.dimension) :=
   t36StationaryAndFin fun a : Fin x.letters =>
     t36StationaryAndFin fun i : Fin x.dimension =>
@@ -54,10 +56,12 @@ def InputPayload.positiveTable (x : InputPayload) : T36PositiveTable x.letters x
 private theorem payload_positiveTable {q m : ℕ} (I : T36InputCode q m) :
     (InputPayload.ofCode I).positiveTable = t36PositiveTable I.entries.entries := by
   funext a i j
+  change Fin q at a
+  change Fin m at i j
   change (match (InputPayload.ofCode I).entry? a.val i.val j.val with
           | some e => decide (e.sign = AlgebraicRealSign.positive)
           | none => false) = _
-  rw [InputPayload.entry?_ofCode]
+  rw [InputPayload.entry?_ofCode I a i j]
   change decide ((I.entries.entries a i j).sign = AlgebraicRealSign.positive) =
     (match (I.entries.entries a i j).sign with
     | .positive => true
@@ -74,7 +78,9 @@ private theorem payload_entriesFormula {q m : ℕ} (I : T36InputCode q m) :
   funext i
   congr 1
   funext j
-  rw [InputPayload.entry?_ofCode]
+  change Fin q at a
+  change Fin m at i j
+  rw [InputPayload.entry?_ofCode I a i j]
   rfl
 
 private theorem payload_stationaryBits {q m : ℕ} (I : T36InputCode q m) :

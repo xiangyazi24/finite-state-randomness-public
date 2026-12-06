@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryDiagDfsNumber
-import Agafonov.Holzer.UnaryAlgLoopPadding
+module
+public import Agafonov.Holzer.UnaryDiagDfsNumber
+public import Agafonov.Holzer.UnaryAlgLoopPadding
+@[expose] public section
 
 /-!
 # The code produced by numbering reverse-search states
@@ -104,7 +106,7 @@ theorem transformCode_spec {n B e : ℕ} (hq : 0 < codeQ e) :
   rw [hsize] at hlt
   refine ⟨ho, hcount.trans hsize, ?_, fun N hN => ?_⟩
   · unfold paddedCutoff
-    rw [if_neg (Nat.ne_of_gt hq)]
+    rw [ite_eq_right (Nat.ne_of_gt hq)]
     exact le_trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hlt.le 12)) (le_max_right _ _)
   · have hyes := accTab_congr (t' := codeTab (n + 1) (codeNum t)) N hT hcount.symm (fun a v => (ha a v).symm) hf
     have hno := blocksNon_congr (t' := codeTab (n + 1) (codeNum t)) N hT hcount.symm (fun a v => (ha a v).symm) hf

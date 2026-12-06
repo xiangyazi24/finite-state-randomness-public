@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorStageReplaySchedule
-import Agafonov.Closing.Heads.SelectorActualParityClass
-import Agafonov.Closing.Heads.SelectorPairInterfaceBounds
+module
+public import Agafonov.Closing.Heads.SelectorStageReplaySchedule
+public import Agafonov.Closing.Heads.SelectorActualParityClass
+public import Agafonov.Closing.Heads.SelectorPairInterfaceBounds
+@[expose] public section
 
 /-!
 # Actual synchronized pair times in an open copy stage

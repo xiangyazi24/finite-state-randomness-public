@@ -1,10 +1,12 @@
-import Agafonov.MultiheadHierarchyFullSelection
-import Agafonov.MultiheadGamblerAlphabet
-import Agafonov.MultiheadGamblerReindex
-import Agafonov.MultiheadPredimension
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadHierarchyFullSelection
+public import Agafonov.MultiheadGamblerAlphabet
+public import Agafonov.MultiheadGamblerReindex
+public import Agafonov.MultiheadPredimension
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The upper bound for the multi-head hierarchy stream

@@ -1,9 +1,11 @@
-import Agafonov.Wall1949.WallClassThree
-import Agafonov.Wall1949.WallDigitGrouping
-import Agafonov.Wall1949.WallSparseDigitSeries
-import Mathlib.Analysis.Real.OfDigits
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallClassThree
+public import Agafonov.Wall1949.WallDigitGrouping
+public import Agafonov.Wall1949.WallSparseDigitSeries
+public import Mathlib.Analysis.Real.OfDigits
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Digit extraction (Wall 1949, Section 3, Theorem 7: first steps)
@@ -201,7 +203,7 @@ def wallSuperblockCount (r : ℕ) (hr : 2 ≤ r) (x : ℝ)
   exact ((Finset.range Q).filter (fun t =>
     ∀ i : Fin K, wallDigit r hr x (A + K * t + i.val) = v i)).card
 
-private def wallRetainPlace (k L : ℕ) (hk : 0 < k) (i : Fin L) :
+def wallRetainPlace (k L : ℕ) (hk : 0 < k) (i : Fin L) :
     Fin (k * L) :=
   ⟨k * i.val, Nat.mul_lt_mul_of_pos_left i.isLt hk⟩
 

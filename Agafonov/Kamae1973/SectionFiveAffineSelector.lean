@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SectionFiveSelectorGrowth
-import Mathlib.Algebra.Order.Floor.Ring
+module
+public import Agafonov.Kamae1973.SectionFiveSelectorGrowth
+public import Mathlib.Algebra.Order.Floor.Ring
+@[expose] public section
 
 /-!
 # Affine-floor selectors

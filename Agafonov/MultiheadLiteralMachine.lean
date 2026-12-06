@@ -1,5 +1,7 @@
-import Agafonov.MultiheadGambler
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.MultiheadGambler
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-! A counterexample to the literal Appendix A machine of arXiv:2509.22912v2,
 not to the dimension theorem. The model's pre-read betting convention is unchanged. -/

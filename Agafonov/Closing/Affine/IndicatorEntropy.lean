@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.WindowEntropy
+module
+public import Agafonov.Closing.Affine.WindowEntropy
+@[expose] public section
 
 /-!
 # Conditional subadditivity for finite empirical observations

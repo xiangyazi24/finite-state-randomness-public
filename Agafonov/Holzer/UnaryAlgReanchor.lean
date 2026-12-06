@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgMarkerScan
+module
+public import Agafonov.Holzer.UnaryAlgMarkerScan
+@[expose] public section
 
 /-!
 # Change the anchor to a slot near a marker (Holzer, Theorem 17)
@@ -14,7 +16,7 @@ open Agafonov.Holzer Agafonov.Holzer.Diag
 
 variable {n B W M : ℕ}
 
-private def anchorCopy (d r : Fin (Rn n)) : RMCmd (Rn n) n :=
+def anchorCopy (d r : Fin (Rn n)) : RMCmd (Rn n) n :=
   assign (envR n) d (.reg r)
 
 private theorem anchorCopy_run (s : RMState (Rn n) n) {d r : Fin (Rn n)}
@@ -34,7 +36,7 @@ private theorem anchorRegSelf (s : RMState (Rn n) n) (r : Fin (Rn n)) (v : ℕ) 
 private theorem anchorRegOther (s : RMState (Rn n) n) {r d : Fin (Rn n)} (h : r ≠ d) (v : ℕ) :
     (s.setReg d v).reg r = s.reg r := Function.update_of_ne h _ _
 
-private def storeOldAnchor (j : Fin n) : RMCmd (Rn n) n :=
+def storeOldAnchor (j : Fin n) : RMCmd (Rn n) n :=
   .seq (anchorCopy (rC n) (rE n)) <|
     .ifZ (rAl n) (.seq (.slotClr j) (markerTravel j true))
       (.seq (.slotFill j) (markerTravel j false))
@@ -105,10 +107,10 @@ private theorem near_side {N q x : ℕ} (right : Bool) (hN : 10 * (q + 1) ≤ N)
   cases right
   · change x ≤ 2 * q + 2 at hd
     have h : ¬ N - x < x := by omega
-    exact ⟨Or.inl hd, decide_eq_false h, if_neg h⟩
+    exact ⟨Or.inl hd, decide_eq_false h, ite_eq_right h⟩
   · change N - x ≤ 2 * q + 2 at hd
     have h : N - x < x := by omega
-    exact ⟨Or.inr hd, decide_eq_true h, if_pos h⟩
+    exact ⟨Or.inr hd, decide_eq_true h, ite_eq_left h⟩
 
 /-- The re-anchoring command returns a representation of the unchanged simulated
 configuration with a new anchor and a reset step counter. -/

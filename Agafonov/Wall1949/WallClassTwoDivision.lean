@@ -1,11 +1,13 @@
-import Agafonov.Wall1949.WallWeylKoksma
-import Agafonov.Wall1949.WallClassThree
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.Ring.Int.Parity
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallWeylKoksma
+public import Agafonov.Wall1949.WallClassThree
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.Ring.Int.Parity
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Division in Wall's Class II

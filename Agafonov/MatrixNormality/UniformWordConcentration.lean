@@ -1,13 +1,15 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.List.OfFn
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Concentration for the uniform finite-word law
@@ -160,8 +162,8 @@ private theorem hit_sum_le {q : ℕ} (D : List (Fin q) → ℝ)
       rw [heq]
       simp only [pow_zero, one_mul]
       by_cases hc : C ≤ D w
-      · simpa only [if_pos hc] using hc
-      · simpa only [if_neg hc] using hnn w
+      · simpa only [ite_eq_left hc] using hc
+      · simpa only [ite_eq_right hc] using hnn w
   | succ n ih =>
       intro w
       by_cases hc : C ≤ D w
@@ -176,7 +178,7 @@ private theorem hit_sum_le {q : ℕ} (D : List (Fin q) → ℝ)
             _ = ∑ z : Fin (n + 1) → Fin q, (C : ℝ) := by
               apply Finset.sum_congr rfl
               intro z _
-              exact if_pos (ha z)
+              exact ite_eq_left (ha z)
             _ = (q : ℝ) ^ (n + 1) * C := by
               simp
         rw [heq]
@@ -197,7 +199,7 @@ private theorem hit_sum_le {q : ℕ} (D : List (Fin q) → ℝ)
             · simp [hz, he.mpr hz]
             · have hno : ¬ Hits D C w (a :: List.ofFn z) :=
                 fun h => hz (he.mp h)
-              simp only [if_neg hno, if_neg hz]
+              simp only [ite_eq_right hno, ite_eq_right hz]
           _ ≤ ∑ a : Fin q, (q : ℝ) ^ n * D (w ++ [a]) := by
             exact Finset.sum_le_sum (fun a _ => ih (w ++ [a]))
           _ = (q : ℝ) ^ n * ∑ a : Fin q, D (w ++ [a]) := by
@@ -218,7 +220,7 @@ theorem wordSupermartingale_maximal {q : ℕ} (hq : 0 < q)
   classical
   let P : (Fin n → Fin q) → Prop :=
     fun w => ∃ k ≤ n, C ≤ D (wordPrefix w k)
-  letI : DecidablePred P := Classical.decPred P
+  let : DecidablePred P := Classical.decPred P
   have hiff (z : Fin n → Fin q) :
       Hits D C [] (List.ofFn z) ↔ P z := by
     simp [Hits, P, wordPrefix]
@@ -231,8 +233,8 @@ theorem wordSupermartingale_maximal {q : ℕ} (hq : 0 < q)
         apply Finset.sum_congr rfl
         intro z _
         by_cases hz : P z
-        · rw [if_pos ((hiff z).mpr hz), if_pos hz]
-        · rw [if_neg (fun h => hz ((hiff z).mp h)), if_neg hz]
+        · rw [ite_eq_left ((hiff z).mpr hz), ite_eq_left hz]
+        · rw [ite_eq_right (fun h => hz ((hiff z).mp h)), ite_eq_right hz]
       _ = _ := by
         rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
   have hbound := hit_sum_le D hD hnn C n []
@@ -395,7 +397,7 @@ theorem wordSupermartingale_azuma {q : ℕ} (hq : 0 < q)
   have hlam : 0 ≤ lam := (div_pos hθ hV).le
   let P : (Fin n → Fin q) → Prop :=
     fun w => θ < D (List.ofFn w) - D []
-  letI : DecidablePred P := Classical.decPred P
+  let : DecidablePred P := Classical.decPred P
   have hterm (w : Fin n → Fin q) :
       (if P w then Real.exp (lam * θ) else 0) ≤
         Real.exp (lam * (D (List.ofFn w) - D [])) := by

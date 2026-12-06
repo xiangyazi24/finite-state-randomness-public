@@ -1,7 +1,9 @@
-import Agafonov.MultiheadHierarchyCommon
-import Agafonov.MultiheadHierarchyEnumeration
-import Agafonov.MultiheadEventualAvoidance
-import Agafonov.MultiheadHierarchySummable
+module
+public import Agafonov.MultiheadHierarchyCommon
+public import Agafonov.MultiheadHierarchyEnumeration
+public import Agafonov.MultiheadEventualAvoidance
+public import Agafonov.MultiheadHierarchySummable
+@[expose] public section
 
 /-!
 # Almost-sure hierarchy streams from summable bad-prefix families

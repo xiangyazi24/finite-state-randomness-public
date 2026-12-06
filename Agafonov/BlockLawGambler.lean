@@ -1,6 +1,8 @@
-import Agafonov.BlockPrefixLaw
-import Agafonov.BlockPrefixState
-import Agafonov.FiniteStateDimension
+module
+public import Agafonov.BlockPrefixLaw
+public import Agafonov.BlockPrefixState
+public import Agafonov.FiniteStateDimension
+@[expose] public section
 
 namespace Agafonov
 open scoped BigOperators
@@ -75,7 +77,7 @@ theorem blockLawGambler_capital_partial (α : LetterDistribution b) (hα : α.Fu
         omega
       have hs : G.step q a = q' := by
         change blockPrefixStep hk q a = q'
-        rw [blockPrefixStep, dif_pos h]
+        rw [blockPrefixStep, dite_eq_left h]
       rw [hs, ih q' hv']
       have hm' := ne_of_gt (β.blockPrefixMass_pos hβ α.alphabet_pos q'.val q'.property.le)
       change ((β.blockPrefixMass (q.val ++ [a]) / β.blockPrefixMass q.val) / α.prob a) *

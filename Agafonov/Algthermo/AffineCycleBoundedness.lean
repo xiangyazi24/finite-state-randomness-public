@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineCycleAlphabet
-import Agafonov.Algthermo.AffineCapitalDimension
+module
+public import Agafonov.Algthermo.AffineCycleAlphabet
+public import Agafonov.Algthermo.AffineCapitalDimension
+@[expose] public section
 
 /-!
 # Bounded capital from joint affine normality

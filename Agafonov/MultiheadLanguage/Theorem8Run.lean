@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Theorem8Machine
+module
+public import Agafonov.MultiheadLanguage.Theorem8Machine
+@[expose] public section
 
 /-!
 # The run of the cell-equation recognizer

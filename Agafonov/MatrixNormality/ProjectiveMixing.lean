@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.HilbertProjectiveMetric
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.MatrixNormality.HilbertProjectiveMetric
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 namespace Agafonov
 

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.RandomFill
-import Agafonov.Kamae1973.Preservation
+module
+public import Agafonov.Kamae1973.RandomFill
+public import Agafonov.Kamae1973.Preservation
+@[expose] public section
 
 /-!
 # Surjectivity of selector images

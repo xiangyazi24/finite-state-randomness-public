@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Theorem8Run
+module
+public import Agafonov.MultiheadLanguage.Theorem8Run
+@[expose] public section
 
 /-!
 # Phase claims for the cell-equation recognizer

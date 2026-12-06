@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadsTrackPaths
+module
+public import Agafonov.Holzer.HeadsTrackPaths
+@[expose] public section
 
 /-!
 # Heads to logspace: initialization of the numeric track machine
@@ -119,7 +121,7 @@ theorem heads_count_tick (M : HolzerMachine Bool k q) (w : List Bool)
       change (z = headsAt (if decide (j + 1 = 2 ^ v) then .countGrow else .lengthScan)
         v (Function.update (headsInitReg 0 j) .count ((j + 1) % 2 ^ v))
         (j + 1)) ↔ z = y
-      simp only [hc, decide_true, if_true, Nat.mod_self, headsInitReg_count, y]
+      simp only [hc, decide_true, ite_true, Nat.mod_self, headsInitReg_count, y]
     have hz : ∀ z, (headsTrackMachine M).Step w y z ↔ z = headsCountCfg (j + 1) := by
       intro z
       have hop : (headsTrackMachine M).op y.label = .extend .count .lengthScan := rfl
@@ -140,7 +142,7 @@ theorem heads_count_tick (M : HolzerMachine Bool k q) (w : List Bool)
       change (z = headsAt (if decide (j + 1 = 2 ^ v) then .countGrow else .lengthScan)
         v (Function.update (headsInitReg 0 j) .count ((j + 1) % 2 ^ v)) (j + 1)) ↔
           z = headsAt .lengthScan (headsBits (j + 1)) (headsInitReg 0 (j + 1)) (j + 1)
-      simp only [hc, decide_false, Bool.false_eq_true, if_false, Nat.mod_eq_of_lt hlt,
+      simp only [hc, decide_false, Bool.false_eq_true, ite_false, Nat.mod_eq_of_lt hlt,
         headsInitReg_count, headsBits_nocarry j hlt, v]
     exact ⟨2, by decide, .more hx (.more hy (.done _))⟩
 
@@ -222,7 +224,7 @@ theorem heads_init_positions (M : HolzerMachine Bool k q) (w : List Bool)
         have hop : (headsTrackMachine M).op (C j).label =
             .inc (.pos i) (fun _ => .initPos u) := by
           change headsTrackOp M (.initPos j) = _
-          simp only [headsTrackOp, dif_pos hjk]
+          simp only [headsTrackOp, dite_eq_left hjk]
           rfl
         have hs : ∀ z, (headsTrackMachine M).Step w (C j) z ↔ z = C u := by
           intro z

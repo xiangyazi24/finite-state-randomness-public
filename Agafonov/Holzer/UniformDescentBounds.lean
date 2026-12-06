@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformDescentCode
+module
+public import Agafonov.Holzer.UniformDescentCode
+@[expose] public section
 
 /-!
 # Invariants of the coded descent

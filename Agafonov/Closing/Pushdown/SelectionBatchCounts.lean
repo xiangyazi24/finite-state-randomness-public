@@ -1,7 +1,9 @@
-import Agafonov.Closing.Pushdown.SelectionMacroBatch
-import Agafonov.Algthermo.LexStageCounts
-import Agafonov.Kamae1973.TypicalWordExpectation
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.Closing.Pushdown.SelectionMacroBatch
+public import Agafonov.Algthermo.LexStageCounts
+public import Agafonov.Kamae1973.TypicalWordExpectation
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-! Complete macro batches enumerate the same multiset as all binary words
 of the corresponding length. Summing internal occurrence counts therefore

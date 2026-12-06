@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.ParityLikelihoodOscillation
+module
+public import Agafonov.Algthermo.ParityLikelihoodOscillation
+@[expose] public section
 
 /-!
 # Sharpness of parity likelihood convergence
@@ -58,10 +60,10 @@ theorem parityLikelihoodSharpness_holds : ParityLikelihoodSharpnessStatement := 
   dsimp only
   obtain ⟨νA,hprobA,hA⟩ := parityLikelihood_phase_law_exists p q hp hq 0
   obtain ⟨νB,hprobB,hB⟩ := parityLikelihood_phase_law_exists p q hp hq 1
-  letI : IsProbabilityMeasure νA := hprobA
-  letI : IsProbabilityMeasure νB := hprobB
+  let : IsProbabilityMeasure νA := hprobA
+  let : IsProbabilityMeasure νB := hprobB
   let μ := parityLikelihoodMixture p q νA νB
-  letI : IsProbabilityMeasure μ :=
+  let : IsProbabilityMeasure μ :=
     parityLikelihood_mixture_probability p q hp hq νA νB
   have hmass : ParityLikelihoodCylinderLaw p q μ :=
     parityLikelihood_mixture_cylinders p q hp hq νA νB hA hB

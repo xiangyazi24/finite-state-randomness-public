@@ -1,8 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Multiplicative dilation boxes

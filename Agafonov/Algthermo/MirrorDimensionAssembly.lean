@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.PushdownHalfBarrier
-import Agafonov.Algthermo.PushdownDimension
-import Agafonov.Algthermo.MirrorStageGeometry
-import Agafonov.Algthermo.CutMirrorNormality
+module
+public import Agafonov.Algthermo.PushdownHalfBarrier
+public import Agafonov.Algthermo.PushdownDimension
+public import Agafonov.Algthermo.MirrorStageGeometry
+public import Agafonov.Algthermo.CutMirrorNormality
+@[expose] public section
 
 /-! The normal-input half barrier reduces the mirror dimension
 identities to normality and explicit upper success witnesses. -/

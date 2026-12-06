@@ -1,4 +1,6 @@
-import Agafonov.BlockDivergence
+module
+public import Agafonov.BlockDivergence
+@[expose] public section
 
 /-!
 # Prefix marginals of a finite block law
@@ -56,10 +58,10 @@ private theorem sum_next_prefix_indicator (u v : List (Fin b))
     cases z with
     | nil => simp at huv
     | cons a z => simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply Finset.sum_eq_zero
     intro a _
-    apply if_neg
+    apply ite_eq_right
     intro ha
     exact h ((List.prefix_append u [a]).trans ha)
 

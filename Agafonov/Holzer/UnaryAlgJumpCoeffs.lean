@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgJumpAffine
-import Agafonov.Holzer.UnaryAlgOrbAsg
+module
+public import Agafonov.Holzer.UnaryAlgJumpAffine
+public import Agafonov.Holzer.UnaryAlgOrbAsg
+@[expose] public section
 
 /-!
 # Register coefficients for exact jump updates (Holzer, Theorem 17)

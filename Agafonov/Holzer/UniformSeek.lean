@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformInputRead
-import Agafonov.Holzer.UniformRegLangRun
+module
+public import Agafonov.Holzer.UniformInputRead
+public import Agafonov.Holzer.UniformRegLangRun
+@[expose] public section
 
 /-!
 # Seeking the reading head, and finite dispatch on a register
@@ -156,9 +158,9 @@ theorem rChainV_det (L : UniformRegLayout k d (m + 2)) :
       unfold rChainV
       refine HeadDet.bind (uniformZero_det _) fun z => ?_
       by_cases hz : z = true
-      · rw [if_pos hz]
+      · rw [ite_eq_left hz]
         exact HeadDet.ret _
-      · rw [if_neg hz]
+      · rw [ite_eq_right hz]
         exact headSeq_det (uniformShift_det _ _) (rChainV_det L n _)
 
 theorem rChainV_exists (L : UniformRegLayout k d (m + 2)) (w : List Bool) :

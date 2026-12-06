@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.VectorInformation
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.ADSDRelativePinsker
+module
+public import Agafonov.Algthermo.VectorInformation
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.ADSDRelativePinsker
+@[expose] public section
 
 /-!
 # Information packing for affine tests
@@ -64,8 +66,8 @@ private theorem uniform_coordinate_projection
       apply Finset.sum_congr rfl
       intro w _
       by_cases hw : w ∘ f = v
-      · simpa only [hw, if_true, projected_law] using hu w
-      · simp only [hw, if_false]
+      · simpa only [hw, ite_true, projected_law] using hu w
+      · simp only [hw, ite_false]
     _ = _ := h
 
 private theorem uniform_entropy_additive

@@ -1,5 +1,7 @@
-import Agafonov.FiniteKLRisk
-import Agafonov.PositiveRiskDichotomy
+module
+public import Agafonov.FiniteKLRisk
+public import Agafonov.PositiveRiskDichotomy
+@[expose] public section
 
 /-! A quantitative risk theorem after a constructed reset cutoff. The original
 extended cumulative risk is never subtracted from itself. -/

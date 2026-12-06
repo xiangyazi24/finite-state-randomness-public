@@ -1,8 +1,10 @@
-import Agafonov.Holzer.UniformIndexEncoding
-import Agafonov.Holzer.UniformStatement
-import Agafonov.Holzer.GapReduction
-import Agafonov.Holzer.BarringtonBackward
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UniformIndexEncoding
+public import Agafonov.Holzer.UniformStatement
+public import Agafonov.Holzer.GapReduction
+public import Agafonov.Holzer.BarringtonBackward
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Indexed literal projections
@@ -49,7 +51,7 @@ theorem holzerDecodeLiteral_code {n : ℕ} (l : HolzerGapLiteral n) :
         some (HolzerGapLiteral.literal ⟨(2*i.val+1)/2,h'⟩
           (decide ((2*i.val+1)%2=0))) else none) = some (.literal i false)
       have hb : decide ((2*i.val+1)%2=0) = false := by simp only [hp, decide_false]
-      rw [dif_pos h,he,hb]
+      rw [dite_eq_left h,he,hb]
     | true =>
       have h : (2*i.val)/2<n := by omega
       have he : (⟨(2*i.val)/2,h⟩ : Fin n) = i := Fin.ext (show (2*i.val)/2 = i.val by omega)
@@ -58,7 +60,7 @@ theorem holzerDecodeLiteral_code {n : ℕ} (l : HolzerGapLiteral n) :
         some (HolzerGapLiteral.literal ⟨(2*i.val)/2,h'⟩
           (decide ((2*i.val)%2=0))) else none) = some (.literal i true)
       have hb : decide ((2*i.val)%2=0) = true := by simp only [hp, decide_true]
-      rw [dif_pos h,he,hb]
+      rw [dite_eq_left h,he,hb]
 
 /-- The code is injective at every input length. -/
 theorem holzerLiteralCode_injective {n : ℕ} :
@@ -84,9 +86,9 @@ theorem holzerDecodeLiteral_valid_iff (n c : ℕ) :
         some (HolzerGapLiteral.literal ⟨k/2,h⟩ (decide (k%2=0)))
         else none) = some l) ↔ k+2≤2*n+1
       by_cases h : k/2<n
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         exact ⟨fun _ => by omega,fun _ => ⟨_,rfl⟩⟩
-      · rw [dif_neg h]
+      · rw [dite_eq_right h]
         constructor
         · rintro ⟨l,hl⟩
           cases hl

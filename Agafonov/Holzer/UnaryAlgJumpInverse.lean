@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgJumpFactor
-import Agafonov.Holzer.UnaryAlgJumpSlots
+module
+public import Agafonov.Holzer.UnaryAlgJumpFactor
+public import Agafonov.Holzer.UnaryAlgJumpSlots
+@[expose] public section
 
 /-!
 # Inverse search for the reduced jump divisor

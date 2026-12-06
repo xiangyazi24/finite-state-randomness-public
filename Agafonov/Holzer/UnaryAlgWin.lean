@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgWinPair
-import Agafonov.Holzer.UnaryAlgJumpSt
+module
+public import Agafonov.Holzer.UnaryAlgWinPair
+public import Agafonov.Holzer.UnaryAlgJumpSt
+@[expose] public section
 
 /-!
 # Selecting a checkpoint winner (Theorem 17, upper bound)
@@ -203,7 +205,7 @@ private theorem magExpr_dep (h : Fin (n + 1)) (p : Bool) : (magExpr h p).dep ≤
 private theorem magExpr_reads {h : Fin (n + 1)} {p : Bool} {r : Fin (Rn n)}
     (hr : r ∈ (magExpr h p).regs) :
     r = rDp n h.val ∨ r = rDn n h.val := by
-  cases p <;> simp only [magExpr, Bool.false_eq_true, if_false, if_true, Ex.regs,
+  cases p <;> simp only [magExpr, Bool.false_eq_true, ite_false, ite_true, Ex.regs,
     List.mem_append, List.mem_singleton] at hr <;> tauto
 
 private theorem magExpr_plain (h : Fin (n + 1)) (p : Bool) : (envR n).RegsOk (magExpr h p) := by
@@ -337,7 +339,7 @@ private theorem coordDist {B W M : ℕ} {a : WinInput n} {s : RMState (Rn n) n}
   | cast i =>
     have hs : s.slot i = a.st.xs i := (congrFun h.2.slots i).trans (h.1.slots i)
     rw [lp_cast] at hf
-    simp only [reverseAt, winSite, Fin.lastCases_castSucc, Option.isSome, if_true,
+    simp only [reverseAt, winSite, Fin.lastCases_castSucc, Option.isSome, ite_true,
       winCoord, Option.elim, lp_cast, hs]
     exact ⟨by omega, trivial⟩
 
@@ -355,9 +357,9 @@ private theorem oriented {B W M : ℕ} {a : WinInput n} {s : RMState (Rn n) n}
   refine ⟨hd, ?_, ?_, hg⟩
   · cases p
     · change winDrift a i < 0 at hp
-      simp only [winDist, Bool.false_eq_true, if_false, hV, show ¬ 0 < winDrift a i by omega]
+      simp only [winDist, Bool.false_eq_true, ite_false, hV, show ¬ 0 < winDrift a i by omega]
     · change 0 < winDrift a i at hp
-      simp only [winDist, if_true, hV, if_pos hp]
+      simp only [winDist, ite_true, hV, ite_eq_left hp]
   · exact sign_ne hp
 
 private def Better (N : ℕ) (a : WinInput n) (i j : Fin (n + 1)) : Prop :=
@@ -446,7 +448,7 @@ private theorem compareSide {B : ℕ} {P : ℕ → ℕ → WinInput n → RMStat
     · have hh := read W M a s hp.1
       have hn := hp.2
       cases hside : a.st.α with
-      | false => simp only [hside, Bool.false_eq_true, if_false] at hh; omega
+      | false => simp only [hside, Bool.false_eq_true, ite_false] at hh; omega
       | true => rfl
     · rintro _ _ _ _ _ ⟨hr, ht, s₀, hp, hl⟩
       exact ⟨hr, ht, s₀, hp.1, hl⟩

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.ParityMarginals
+module
+public import Agafonov.Closing.Heads.ParityMarginals
+@[expose] public section
 
 /-!
 # Finite-window shielding for a parity tape
@@ -23,9 +25,9 @@ private theorem parityAddress_injective {d : ℕ} (hd : 0 < d) (embed : ℕ × F
   have hslot := congrArg Prod.snd h
   by_cases hn : n ∈ Set.range embed <;> by_cases hm : m ∈ Set.range embed
   · have hef : (Classical.choose hn).1 = (Classical.choose hm).1 := by
-      simpa only [parityTapeLabel, dif_pos hn, dif_pos hm, Sum.inl.injEq] using hlabel
+      simpa only [parityTapeLabel, dite_eq_left hn, dite_eq_left hm, Sum.inl.injEq] using hlabel
     have hes : (Classical.choose hn).2 = (Classical.choose hm).2 := by
-      simpa only [parityTapeSlot, dif_pos hn, dif_pos hm] using hslot
+      simpa only [parityTapeSlot, dite_eq_left hn, dite_eq_left hm] using hslot
     exact (Classical.choose_spec hn).symm.trans
       ((congrArg embed (Prod.ext hef hes)).trans (Classical.choose_spec hm))
   · simp [parityTapeLabel, hn, hm] at hlabel
@@ -63,7 +65,7 @@ private theorem label_cylinder_fair {d : ℕ} (hd : 0 < d) (embed : ℕ × Fin d
     have hi : parityTapeSlot hd embed t ∈ L :=
       Finset.mem_image.mpr ⟨t, Finset.mem_filter.mpr ⟨ht,hj⟩, rfl⟩
     change (if hi : parityTapeSlot hd embed t ∈ L then _ else 0) = word t
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     obtain ⟨hu, hl, hs⟩ := Classical.choose_spec (hget (parityTapeSlot hd embed t) hi)
     rw [parityAddress_injective hd embed (Prod.ext (hl.trans hj.symm) hs)]
   have hset : queriedLabelEvent (parityTapeLabel embed)

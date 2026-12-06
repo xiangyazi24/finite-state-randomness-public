@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.RandomFillDependence
-import Mathlib.Probability.BorelCantelli
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.PSeries
+module
+public import Agafonov.Kamae1973.RandomFillDependence
+public import Mathlib.Probability.BorelCantelli
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.PSeries
+@[expose] public section
 
 /-!
 # Square-time concentration for the random fill
@@ -139,7 +141,7 @@ private theorem squareDeviationEvent_subset_sq
       ((squareTime m : ℝ) / ((r + 1 : ℕ) : ℝ)) ^ 2 ≤
         |centeredFillSum P τ y (squareTime m) w z| ^ 2 :=
     pow_le_pow_left₀ hthreshold hz.le 2
-  rw [Set.mem_setOf_eq]
+  rw [Set.mem_ofPred_eq]
   simpa only [sq_abs] using hsq
 
 /-- The algebraic quotient produced by Markov's inequality is the stated
@@ -263,7 +265,7 @@ theorem tsum_squareDeviationEvent_lt_top
     (∑' m : ℕ,
       randomFillMeasure P (squareDeviationEvent P τ y w r m)) < ∞ := by
   refine lt_of_le_of_lt
-    (ENNReal.tsum_le_tsum fun m => measure_squareDeviationEvent_le P τ y hq w r m)
+    (tsum_le_tsum fun m => measure_squareDeviationEvent_le P τ y hq w r m)
     ?_
   exact (squareDeviationBound_summable q r).tsum_ofReal_lt_top
 

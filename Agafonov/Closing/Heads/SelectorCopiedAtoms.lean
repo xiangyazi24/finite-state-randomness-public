@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorCopiedWindow
-import Agafonov.Closing.Heads.SelectorTimeAtoms
+module
+public import Agafonov.Closing.Heads.SelectorCopiedWindow
+public import Agafonov.Closing.Heads.SelectorTimeAtoms
+@[expose] public section
 
 /-!
 # Point masses under selector rank copying

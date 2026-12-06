@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Mathlib.Data.Rat.Cast.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Mathlib.Data.Rat.Cast.Defs
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Rational algebraic input codes for Theorem 36
@@ -21,7 +23,7 @@ arXiv:2604.12457v1, pp. 32--35.
 namespace Agafonov
 
 /-- A linear integer polynomial whose only real root is the rational `r`. -/
-private def t36RatLinearPolynomial (r : ℚ) : IntegerPolynomial :=
+def t36RatLinearPolynomial (r : ℚ) : IntegerPolynomial :=
   .add (.multiply (.constant (r.den : ℤ)) .indeterminate)
     (.negate (.constant r.num))
 
@@ -31,7 +33,7 @@ private theorem t36RatLinearPolynomial_eval (r : ℚ) (x : ℝ) :
   simp [t36RatLinearPolynomial, IntegerPolynomial.eval, sub_eq_add_neg]
 
 /-- The linear polynomial has exactly the prescribed rational real root. -/
-private theorem t36RatLinearPolynomial_root (r : ℚ) (x : ℝ) :
+theorem t36RatLinearPolynomial_root (r : ℚ) (x : ℝ) :
     (t36RatLinearPolynomial r).eval x = 0 ↔ x = (r : ℝ) := by
   rw [t36RatLinearPolynomial_eval]
   have hdenpos : 0 < (r.den : ℝ) := by
@@ -53,7 +55,7 @@ private theorem t36RatLinearPolynomial_root (r : ℚ) (x : ℝ) :
     rw [h, hmul, sub_self]
 
 /-- The open interval from `r - 1` to `r + 1` contains its root. -/
-private theorem t36RatCode_root (r : ℚ) :
+theorem t36RatCode_root (r : ℚ) :
     IsRootIn (t36RatLinearPolynomial r) (r - 1) (r + 1) (r : ℝ) := by
   refine ⟨?_, ?_, ?_⟩
   · have h : r - 1 < r := sub_lt_self r (by norm_num)
@@ -63,27 +65,27 @@ private theorem t36RatCode_root (r : ℚ) :
   · exact (t36RatLinearPolynomial_root r (r : ℝ)).2 rfl
 
 /-- The sign of a rational, computed using decidable rational comparisons. -/
-private def t36RatSign (r : ℚ) : AlgebraicRealSign :=
+def t36RatSign (r : ℚ) : AlgebraicRealSign :=
   if r < 0 then .negative else if r = 0 then .zero else .positive
 
-private theorem t36RatSign_correct (r : ℚ) :
+theorem t36RatSign_correct (r : ℚ) :
     (t36RatSign r).HasSign (r : ℝ) := by
   by_cases hneg : r < 0
-  · simp only [t36RatSign, if_pos hneg, AlgebraicRealSign.HasSign]
+  · simp only [t36RatSign, ite_eq_left hneg, AlgebraicRealSign.HasSign]
     exact_mod_cast hneg
   · by_cases hzero : r = 0
-    · simp only [t36RatSign, if_neg hneg, if_pos hzero,
+    · simp only [t36RatSign, ite_eq_right hneg, ite_eq_left hzero,
         AlgebraicRealSign.HasSign]
       exact_mod_cast hzero
     · have hpos : (0 : ℚ) < r := by
         rcases eq_or_lt_of_le (le_of_not_gt hneg) with heq | hp
         · exact False.elim (hzero heq.symm)
         · exact hp
-      simp only [t36RatSign, if_neg hneg, if_neg hzero,
+      simp only [t36RatSign, ite_eq_right hneg, ite_eq_right hzero,
         AlgebraicRealSign.HasSign]
       exact_mod_cast hpos
 
-private theorem t36RatSign_nonnegative (r : ℚ)
+theorem t36RatSign_nonnegative (r : ℚ)
     (hr : 0 ≤ (r : ℝ)) :
     t36RatSign r = .zero ∨ t36RatSign r = .positive := by
   by_cases hneg : r < 0
@@ -171,13 +173,13 @@ See the exact controls in the Theorem 36 fidelity review. -/
 def t36RatCaseOneFamily : Fin 2 → Matrix (Fin 1) (Fin 1) ℚ :=
   fun a _ _ => if a = 0 then (1 / 2 : ℚ) else (3 / 2 : ℚ)
 
-private theorem t36RatCaseOne_nonnegative :
+theorem t36RatCaseOne_nonnegative :
     ∀ a i j, 0 ≤ (t36RatCaseOneFamily a i j : ℝ) := by
   intro a i j
   fin_cases a <;> fin_cases i <;> fin_cases j <;>
     norm_num [t36RatCaseOneFamily]
 
-private theorem t36RatCaseOne_superfair :
+theorem t36RatCaseOne_superfair :
     SuperfairRows (fun a i j => (t36RatCaseOneFamily a i j : ℝ)) := by
   apply (superfairRows_iff_superfairEntryCondition
     (fun a i j => (t36RatCaseOneFamily a i j : ℝ))).2
@@ -185,15 +187,20 @@ private theorem t36RatCaseOne_superfair :
   fin_cases i
   norm_num [t36RatCaseOneFamily, Fin.sum_univ_two, Fin.sum_univ_one]
 
-private theorem t36RatCaseOne_star :
+theorem t36RatCaseOne_star :
     StarCondition (fun a i j => (t36RatCaseOneFamily a i j : ℝ)) := by
   intro i j
   refine ⟨[0], ?_⟩
-  have hp : 0 < (t36RatCaseOneFamily (0 : Fin 2) i j : ℝ) := by
+  have hp : 0 < t36RatCaseOneFamily (0 : Fin 2) i j := by
     fin_cases i
     fin_cases j
     norm_num [t36RatCaseOneFamily]
-  simpa [wordMatrixList] using hp
+  have hm : wordMatrixList (fun a i j => (t36RatCaseOneFamily a i j : ℝ)) [0] =
+      (fun i j => (t36RatCaseOneFamily 0 i j : ℝ)) := by
+    unfold wordMatrixList
+    exact List.prod_singleton
+  rw [hm]
+  exact (Rat.cast_pos (K := ℝ)).mpr hp
 
 /-- Exact Theorem 36 input for the 1/2, 3/2 family (Case 1). -/
 def t36RatCaseOneInput : T36InputCode 2 1 :=
@@ -205,12 +212,12 @@ def t36RatCaseOneInput : T36InputCode 2 1 :=
 def t36RatCaseTwoFamily : Fin 2 → Matrix (Fin 1) (Fin 1) ℚ :=
   fun _ _ _ => 1
 
-private theorem t36RatCaseTwo_nonnegative :
+theorem t36RatCaseTwo_nonnegative :
     ∀ a i j, 0 ≤ (t36RatCaseTwoFamily a i j : ℝ) := by
   intro _a _i _j
   norm_num [t36RatCaseTwoFamily]
 
-private theorem t36RatCaseTwo_superfair :
+theorem t36RatCaseTwo_superfair :
     SuperfairRows (fun a i j => (t36RatCaseTwoFamily a i j : ℝ)) := by
   apply (superfairRows_iff_superfairEntryCondition
     (fun a i j => (t36RatCaseTwoFamily a i j : ℝ))).2
@@ -218,13 +225,18 @@ private theorem t36RatCaseTwo_superfair :
   fin_cases i
   norm_num [t36RatCaseTwoFamily, Fin.sum_univ_two, Fin.sum_univ_one]
 
-private theorem t36RatCaseTwo_star :
+theorem t36RatCaseTwo_star :
     StarCondition (fun a i j => (t36RatCaseTwoFamily a i j : ℝ)) := by
   intro i j
   refine ⟨[0], ?_⟩
-  have hp : 0 < (t36RatCaseTwoFamily (0 : Fin 2) i j : ℝ) := by
+  have hp : 0 < t36RatCaseTwoFamily (0 : Fin 2) i j := by
     norm_num [t36RatCaseTwoFamily]
-  simpa [wordMatrixList] using hp
+  have hm : wordMatrixList (fun a i j => (t36RatCaseTwoFamily a i j : ℝ)) [0] =
+      (fun i j => (t36RatCaseTwoFamily 0 i j : ℝ)) := by
+    unfold wordMatrixList
+    exact List.prod_singleton
+  rw [hm]
+  exact (Rat.cast_pos (K := ℝ)).mpr hp
 
 /-- Exact Theorem 36 input for the 1, 1 family (Case 2). -/
 def t36RatCaseTwoInput : T36InputCode 2 1 :=

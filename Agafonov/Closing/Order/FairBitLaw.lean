@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NullKernelGroupLaw
-import Mathlib.Probability.ProbabilityMassFunction.Integrals
+module
+public import Agafonov.Algthermo.NullKernelGroupLaw
+public import Mathlib.Probability.ProbabilityMassFunction.Integrals
+@[expose] public section
 
 /-!
 # Fair binary labels

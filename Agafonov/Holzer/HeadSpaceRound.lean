@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadSpaceRoundRegisters
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Holzer.HeadSpaceRoundRegisters
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # One round of the reverse space simulation
@@ -140,7 +142,7 @@ private theorem roundDispatch {M : Logspace.Machine} {k d g : ℕ}
   unfold headRound
   rw [execReadBind, ha]
   by_cases hs : M.transition r.1 a r.2 = ∅
-  · rw [if_pos hs, execRet]
+  · rw [ite_eq_left hs, execRet]
     constructor
     · intro h
       exact Or.inl ⟨hs, h.1, h.2⟩
@@ -148,7 +150,7 @@ private theorem roundDispatch {M : Logspace.Machine} {k d g : ℕ}
       · exact ⟨ho, hq⟩
       · rw [hs] at hu
         exact (Finset.notMem_empty u hu).elim
-  · rw [if_neg hs, execBind]
+  · rw [ite_eq_right hs, execBind]
     constructor
     · rintro ⟨u, v, hp, hr⟩
       obtain ⟨hu, he⟩ := (execPick w _ p v u).mp hp
@@ -369,28 +371,28 @@ private theorem workCorrect {M : Logspace.Machine} {k d g s : ℕ}
         · simp [hb]
         · simp [hb, turnProg]
       by_cases hb : z.workHead = 0
-      · rw [if_pos hb] at h
+      · rw [ite_eq_left hb] at h
         have hw' : (M.execute w z a).workHead = z.workHead := by omega
         have hret := retWorkResult C L w _ p _
           (stationaryResult C L w z a p hp hi hs hw' h.1 h.2.1 h.2.2)
         obtain ⟨o, v, hv⟩ := hret.1
         refine ⟨⟨o, v, (he o v).mpr ?_⟩, ?_⟩
-        · rw [if_pos hb]
+        · rw [ite_eq_left hb]
           exact hv
         · intro r u hu
           have hh := (he r u).mp hu
-          rw [if_pos hb] at hh
+          rw [ite_eq_left hb] at hh
           exact hret.2 r u hh
-      · rw [if_neg hb] at h
+      · rw [ite_eq_right hb] at h
         have hturn := leftWork C L O hO w z a p hp hi hs (Nat.pos_of_ne_zero hb)
           hw hcr h.1 h.2.1 h.2.2
         obtain ⟨o, v, hv⟩ := hturn.1
         refine ⟨⟨o, v, (he o v).mpr ?_⟩, ?_⟩
-        · rw [if_neg hb]
+        · rw [ite_eq_right hb]
           exact hv
         · intro r u hu
           have hh := (he r u).mp hu
-          rw [if_neg hb] at hh
+          rw [ite_eq_right hb] at hh
           exact hturn.2 r u hh
 
 private theorem actionCorrect {M : Logspace.Machine} {k g c : ℕ}

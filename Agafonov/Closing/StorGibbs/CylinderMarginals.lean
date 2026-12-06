@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.GibbsErgodicity
+module
+public import Agafonov.Closing.StorGibbs.GibbsErgodicity
+@[expose] public section
 
 /-!
 # Prefix and suffix cylinder marginals

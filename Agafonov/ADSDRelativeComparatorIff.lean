@@ -1,4 +1,6 @@
-import Agafonov.ADSDRelativeNormality
+module
+public import Agafonov.ADSDRelativeNormality
+@[expose] public section
 
 /-!
 # Relative-comparator characterizations of weighted normality

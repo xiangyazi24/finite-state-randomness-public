@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineSelection
-import Mathlib.Data.Rat.Cast.Order
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Mathlib.Data.Rat.Cast.Order
+@[expose] public section
 
 /-!
 # Pulling back affine past coordinates

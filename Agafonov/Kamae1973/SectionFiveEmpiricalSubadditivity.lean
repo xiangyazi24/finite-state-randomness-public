@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SectionFiveEmpiricalSplitLaw
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+public import Agafonov.Kamae1973.SectionFiveEmpiricalSplitLaw
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Subadditivity of empirical entropy limsups

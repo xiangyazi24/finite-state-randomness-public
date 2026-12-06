@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.CaseZeroProbability
-import Agafonov.MatrixNormality.CaseOneConclusion
-import Agafonov.MatrixNormality.CaseTwoConclusion
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.ProjectiveConvergence
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+public import Agafonov.MatrixNormality.CaseZeroProbability
+public import Agafonov.MatrixNormality.CaseOneConclusion
+public import Agafonov.MatrixNormality.CaseTwoConclusion
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.ProjectiveConvergence
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Mathlib.Analysis.SpecialFunctions.Exp
+@[expose] public section
 
 /-!
 # Proposition 33: uniform live-capital contraction under the star condition

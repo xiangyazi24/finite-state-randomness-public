@@ -1,6 +1,8 @@
-import Agafonov.FSD.StatementsDLLM
-import Agafonov.BlockEntropy
-import Mathlib.Data.Nat.Digits.Defs
+module
+public import Agafonov.FSD.StatementsDLLM
+public import Agafonov.BlockEntropy
+public import Mathlib.Data.Nat.Digits.Defs
+@[expose] public section
 
 /-!
 # Log loss, compression and block-entropy rates

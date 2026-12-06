@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnTupleCylinders
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Closing.Energy.ReturnTupleCylinders
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Comparing return rates with deterministic uniform means
@@ -49,9 +51,9 @@ private theorem returnRate_finiteMean_le {ι : Type*} [Fintype ι]
           apply Finset.sum_le_sum
           intro x _
           by_cases hx : x ∈ E
-          · rw [if_pos hx]
+          · rw [ite_eq_left hx]
             linarith only [hC x hx]
-          · simpa only [if_neg hx, add_zero] using hB x
+          · simpa only [ite_eq_right hx, add_zero] using hB x
         _ = _ := by
           rw [Finset.sum_add_distrib, ← Finset.sum_filter]
           simp only [Finset.filter_mem_eq_inter, Finset.univ_inter, Finset.sum_const,

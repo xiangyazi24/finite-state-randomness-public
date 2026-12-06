@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3PreviewLaw
-import Agafonov.Becher.A3RecordsBound
+module
+public import Agafonov.Becher.A3PreviewLaw
+public import Agafonov.Becher.A3RecordsBound
+@[expose] public section
 
 /-!
 # Conditional record costs on different alphabets

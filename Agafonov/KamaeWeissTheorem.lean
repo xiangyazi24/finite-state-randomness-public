@@ -1,5 +1,7 @@
-import Agafonov.FiniteSelectedStates
-import Agafonov.KamaeWeissSource
+module
+public import Agafonov.FiniteSelectedStates
+public import Agafonov.KamaeWeissSource
+@[expose] public section
 
 namespace Agafonov
 

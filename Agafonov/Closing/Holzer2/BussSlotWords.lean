@@ -1,7 +1,9 @@
-import Agafonov.Closing.Holzer2.BussFieldCompare
-import Agafonov.Closing.Holzer2.BussFieldPredecessor
-import Agafonov.Closing.Holzer2.BussFieldValue
-import Agafonov.Closing.Holzer2.DyadicConfigDecode
+module
+public import Agafonov.Closing.Holzer2.BussFieldCompare
+public import Agafonov.Closing.Holzer2.BussFieldPredecessor
+public import Agafonov.Closing.Holzer2.BussFieldValue
+public import Agafonov.Closing.Holzer2.DyadicConfigDecode
+@[expose] public section
 
 /-!
 # The words used by the dyadic slot reader

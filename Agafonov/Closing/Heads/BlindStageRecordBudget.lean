@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindStageCoefficients
+module
+public import Agafonov.Closing.Heads.BlindStageCoefficients
+@[expose] public section
 
 /-!
 # Combining a blind record's centered and visibility budgets

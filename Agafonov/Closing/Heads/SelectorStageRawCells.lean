@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorActualPairInterface
+module
+public import Agafonov.Closing.Heads.SelectorActualPairInterface
+@[expose] public section
 
 /-!
 # Fresh cells outside the eligible copied odd ranks
@@ -77,12 +79,12 @@ theorem selectorGatedTape_raw_of_noCopy {q : ℕ} (R : SelectionRule 2 1 (Fin q)
         retained F A ≤ 2*sparseSelectorSource P (output x F) (retained F n/2) ∧
         2*sparseSelectorSource P (output x F) (retained F n/2) < retained F (A+W/2) then _ else raw n) at H
       apply H.trans
-      apply if_neg
+      apply ite_eq_right
       rintro ⟨hgate,hf,hodd,hs,he⟩
       apply hno
       have hcount₀ := retainedMonotone F (le_of_not_gt hmid)
       have hcount₁ := retainedMonotone F (Nat.succ_le_of_lt hstop)
-      rw [retained_succ,if_pos hf] at hcount₁
+      rw [retained_succ,ite_eq_left hf] at hcount₁
       refine ⟨hf,hodd,hgate,?_,?_,hs,he⟩
       · change retained F (A+W/2) ≤ 2*(retained F n/2)+1
         omega

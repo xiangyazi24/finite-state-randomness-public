@@ -1,9 +1,11 @@
-import Mathlib.Order.Filter.Cofinite
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Algebra.Monoid.Defs
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fin.Tuple.Basic
+module
+public import Mathlib.Order.Filter.Cofinite
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Monoid.Defs
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 /-!
 # Stationary block marginals
@@ -31,7 +33,7 @@ theorem stationary_letter_marginal
     rw [Finset.sum_eq_single (fun _ : Fin 1 => a)]
     · simp
     · intro w _ hn
-      apply if_neg
+      apply ite_eq_right
       intro he
       apply hn
       funext j
@@ -128,7 +130,7 @@ theorem tendsto_of_infinite_refinement {V : Type*} [TopologicalSpace V]
     have hS : S.Infinite := Set.not_finite.mp fun hf =>
       hgood (Nat.cofinite_eq_atTop ▸ Filter.mem_cofinite.mpr hf)
     obtain ⟨T, hTS, hT, hlim⟩ := refineLimit S hS
-    letI : NeBot (atTop ⊓ Filter.principal T) :=
+    let : NeBot (atTop ⊓ Filter.principal T) :=
       Nat.cofinite_eq_atTop ▸ hT.cofinite_inf_principal_neBot
     have hp : ∀ᶠ n in atTop ⊓ Filter.principal T, n ∈ T :=
       mem_inf_of_right (Filter.mem_principal_self T)

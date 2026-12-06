@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CappedGapDecoder
-import Agafonov.Kamae1973.LinearGrowthSpans
+module
+public import Agafonov.Kamae1973.CappedGapDecoder
+public import Agafonov.Kamae1973.LinearGrowthSpans
+@[expose] public section
 
 /-!
 # Bounds for bad selector spans

@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgEx
-import Agafonov.Holzer.UnaryAlgBnd
-import Agafonov.Holzer.UnaryDiag
+module
+public import Agafonov.Holzer.UnaryAlgEx
+public import Agafonov.Holzer.UnaryAlgBnd
+public import Agafonov.Holzer.UnaryDiag
+@[expose] public section
 
 /-!
 # Table lookup on registers (Theorem 17, register layer)

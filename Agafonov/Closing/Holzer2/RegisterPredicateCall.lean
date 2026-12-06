@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformRegToIndexed
-import Agafonov.Holzer.UniformRegSearch
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.Holzer.UniformRegToIndexed
+public import Agafonov.Holzer.UniformRegSearch
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-!
 # Register predicates with a private workspace

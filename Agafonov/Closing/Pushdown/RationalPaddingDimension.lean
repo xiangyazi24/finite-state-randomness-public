@@ -1,7 +1,9 @@
-import Agafonov.Closing.Pushdown.RationalPaddingRealtimeMass
-import Agafonov.Closing.Pushdown.RationalPaddingFiniteDimension
-import Agafonov.Closing.Pushdown.RationalOptimalityAssembly
-import Agafonov.Algthermo.MirrorUpperAssembly
+module
+public import Agafonov.Closing.Pushdown.RationalPaddingRealtimeMass
+public import Agafonov.Closing.Pushdown.RationalPaddingFiniteDimension
+public import Agafonov.Closing.Pushdown.RationalOptimalityAssembly
+public import Agafonov.Algthermo.MirrorUpperAssembly
+@[expose] public section
 
 /-! Periodic padding realizes every positive rational point on the
 half-barrier line, for both pushdown wager timings (Corollary 4.4). -/

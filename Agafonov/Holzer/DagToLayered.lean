@@ -1,5 +1,7 @@
-import Agafonov.Holzer.ComplexityStatement
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Ordered branching programs as layered branching programs
@@ -171,9 +173,9 @@ private theorem dagLayered_wait {n : ℕ} (B : HolzerDagProgram n)
               congrArg (fun v : Fin B.size => v.val) hmatch
             exact (show False by omega).elim
           · rcases hterm with ha | ha
-            · simp only [dagLayerNode, if_pos hmatch, dagActive, ha, HolzerBranchStep]
-            · simp only [dagLayerNode, if_pos hmatch, dagActive, ha, HolzerBranchStep]
-        · simp only [dagLayerNode, if_neg hmatch, HolzerBranchStep]
+            · simp only [dagLayerNode, ite_eq_left hmatch, dagActive, ha, HolzerBranchStep]
+            · simp only [dagLayerNode, ite_eq_left hmatch, dagActive, ha, HolzerBranchStep]
+        · simp only [dagLayerNode, ite_eq_right hmatch, HolzerBranchStep]
 
 /-- Execute a real DAG edge precisely at the source's numbered layer
 (Theorem 13). -/
@@ -185,7 +187,7 @@ private theorem dagLayered_step_at {n : ℕ} (B : HolzerDagProgram n)
   refine ⟨u.isLt,u,hr,?_⟩
   change HolzerBranchStep x (dagLayerNode B ⟨u.val,u.isLt⟩ u) v
   have he : (⟨u.val,u.isLt⟩ : Fin B.size) = u := Fin.ext rfl
-  rw [dagLayerNode, if_pos he]
+  rw [dagLayerNode, ite_eq_left he]
   exact dagActive_step B x u v h
 
 /-- Completeness at the node's own layer. Each actual edge strictly

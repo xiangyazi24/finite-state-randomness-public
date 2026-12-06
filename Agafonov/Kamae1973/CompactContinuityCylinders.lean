@@ -1,11 +1,13 @@
-import Agafonov.Kamae1973.CompactQuantizationAlgebra
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.Probability.ProductMeasure
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.Topology.Continuous
-import Mathlib.Data.ENNReal.BigOperators
+module
+public import Agafonov.Kamae1973.CompactQuantizationAlgebra
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.Topology.Continuous
+public import Mathlib.Basic.ENNReal.BigOperators
+@[expose] public section
 
 namespace Agafonov.Kamae1973
 

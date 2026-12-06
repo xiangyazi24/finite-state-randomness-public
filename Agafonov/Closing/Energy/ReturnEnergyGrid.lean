@@ -1,7 +1,9 @@
-import Agafonov.Closing.Energy.CompleteCellMass
-import Agafonov.Closing.Energy.CoarseEnergyRates
-import Agafonov.Closing.Energy.ReturnLengthConcentration
-import Agafonov.Closing.Energy.ReturnClusterMeanRates
+module
+public import Agafonov.Closing.Energy.CompleteCellMass
+public import Agafonov.Closing.Energy.CoarseEnergyRates
+public import Agafonov.Closing.Energy.ReturnLengthConcentration
+public import Agafonov.Closing.Energy.ReturnClusterMeanRates
+@[expose] public section
 
 /-!
 # A deterministic grid estimate for return energy
@@ -57,7 +59,7 @@ theorem returnMacroConcat_ne_nil {b p : ℕ} {v : List (Fin b)}
     obtain ⟨u, hx⟩ := returnMacroLetterWord_markerSuffix hp x
     intro hz
     have h := (List.append_eq_nil_iff.mp hz).1
-    have hword : returnMacroLetterWord x = u ++ v := by first | exact hx | exact hx.symm
+    have hword : returnMacroLetterWord x = u ++ v := hx.symm
     rw [hword] at h
     exact hv (List.append_eq_nil_iff.mp h).2
 
@@ -156,7 +158,7 @@ theorem returnEnergy_grid_le {b d p L k : ℕ} (M : WeightedEdges b d)
     have hd : cells.get i = y ++ (((Y.map List.ofFn).flatten).map Subtype.val).flatten := by
       rw [returnMacroConcat_eq, hget, List.ofFn_succ, List.map_cons, List.flatten_cons]
     rw [hd]
-    simp only [reduceCtorEq, if_false, add_zero]
+    simp only [reduceCtorEq, ite_false, add_zero]
     have hf := completeCellMass_le_returnClusterEnergy M hM mode (hs J rfl) hv
       (returnMacroLetterWord_markerSuffix hp (X (idx i) 0))
       (Y.map List.ofFn).flatten hw E (fun C hC => hcluster (idx i) J C (hs J rfl) hC)

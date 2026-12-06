@@ -1,11 +1,13 @@
-import Agafonov.MultiheadGales
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadGales
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Backward partition and exponential gale decay
@@ -29,7 +31,7 @@ namespace Agafonov.MultiheadHierarchyChaining
 
 open Filter Topology
 
-private theorem backwardBase_nonempty (n0 : ℕ) :
+theorem backwardBase_nonempty (n0 : ℕ) :
     (Finset.range (max 1 n0 + 1)).Nonempty :=
   ⟨0, Finset.mem_range.mpr (by omega)⟩
 
@@ -125,7 +127,7 @@ theorem backwardPartitionBound
           backwardPartitionConstant D η n0 := by
     intro N
     induction N using Nat.strong_induction_on with
-    | h N ih =>
+    | ind N ih =>
         by_cases hbase : N ≤ max 1 n0
         · exact backwardBase_le D η n0 N hbase
         · cases N with

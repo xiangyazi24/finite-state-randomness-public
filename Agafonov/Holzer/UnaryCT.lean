@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryPow2
+module
+public import Agafonov.Holzer.UnaryPow2
+@[expose] public section
 
 /-!
 # Counter-vector Hoare triples for structured head programs
@@ -151,11 +153,11 @@ theorem ct_wNZ {K : ℕ} {w : List Bool} (i : Fin K) (body : HeadProg K Unit)
   by_cases ha : a = .leftEnd
   · have hz : c' i = 0 := h2.mp ha
     have : ¬ (decide (a ≠ InputSymbol.leftEnd) = true) := by simp [ha]
-    rw [if_neg this]
+    rw [ite_eq_right this]
     exact ct_ret ⟨hI, hz⟩
   · have hz : c' i ≠ 0 := fun h => ha (h2.mpr h)
     have : decide (a ≠ InputSymbol.leftEnd) = true := by simp [ha]
-    rw [if_pos this]
+    rw [ite_eq_left this]
     refine ct_seq (hbody c' hb hI hz) ?_
     intro c'' _ hh
     exact ct_ret hh
@@ -175,11 +177,11 @@ theorem ct_wNN {K : ℕ} {w : List Bool} (i : Fin K) (body : HeadProg K Unit)
   by_cases ha : a = .rightEnd
   · have hz : c' i = w.length + 1 := h3.mp ha
     have : ¬ (decide (a ≠ InputSymbol.rightEnd) = true) := by simp [ha]
-    rw [if_neg this]
+    rw [ite_eq_right this]
     exact ct_ret ⟨hI, hz⟩
   · have hz : c' i ≠ w.length + 1 := fun h => ha (h3.mpr h)
     have : decide (a ≠ InputSymbol.rightEnd) = true := by simp [ha]
-    rw [if_pos this]
+    rw [ite_eq_left this]
     refine ct_seq (hbody c' hb hI hz) ?_
     intro c'' _ hh
     exact ct_ret hh

@@ -1,8 +1,10 @@
-import Agafonov.Wall1949.WallGreedyOrbit
-import Agafonov.Wall1949.WallDeBruijnConcat
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Wall1949.WallGreedyOrbit
+public import Agafonov.Wall1949.WallDeBruijnConcat
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # The greedy de Bruijn cycle begins with ones after rotation
@@ -54,7 +56,7 @@ theorem wallGreedyVisited_mem_iff (n j : ℕ)
           subst k
           exact Or.inl hp.symm
 
-private theorem wallNat_lt_two_pow (n : ℕ) : n < 2 ^ n := by
+theorem wallNat_lt_two_pow (n : ℕ) : n < 2 ^ n := by
   induction n with
   | zero => norm_num
   | succ n ih =>
@@ -101,7 +103,7 @@ theorem wallGreedy_initial_values (n : ℕ) :
           change 2 * (if (wallGreedy n j).val < H then
             (wallGreedy n j).val else (wallGreedy n j).val - H) + 1 =
               2 ^ (j + 1) - 1
-          rw [if_pos hlow, hstate, pow_succ]
+          rw [ite_eq_left hlow, hstate, pow_succ]
           omega
         have hnot :
             wallOdd H (wallGreedy n j) ∉ wallGreedyVisited n j := by
@@ -121,7 +123,7 @@ theorem wallGreedy_initial_values (n : ℕ) :
             omega
           omega
         have hstep := wallGreedy_step n j
-        rw [if_neg hnot] at hstep
+        rw [ite_eq_right hnot] at hstep
         have hval := congrArg Fin.val hstep
         change (wallGreedy n (j + 1)).val =
           (wallOdd H (wallGreedy n j)).val at hval

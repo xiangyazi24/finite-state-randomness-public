@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.PaintedInternalPairLaw
+module
+public import Agafonov.Closing.Umbrella.PaintedInternalPairLaw
+@[expose] public section
 
 /-!
 # Finite-stage pair-law estimate
@@ -27,7 +29,7 @@ private theorem selectedInternalLaw_eq_rescaled_internalWindow {A B : Type*}
           internalWindowLaw L r
             (selectedPairLaw t a L Q H offset label) w := by
   classical
-  letI : Nonempty (SelectedBlock H Q) :=
+  let : Nonempty (SelectedBlock H Q) :=
     ⟨⟨⟨0, hH⟩, ⟨0, by omega⟩⟩⟩
   have hblock : (Fintype.card (SelectedBlock H Q) : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.mpr Fintype.card_ne_zero

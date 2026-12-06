@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgInitState
+module
+public import Agafonov.Holzer.UnaryAlgInitState
+@[expose] public section
 
 /-!
 # Decode the unary diagonal code and its table header
@@ -14,13 +16,13 @@ open Agafonov.Holzer Agafonov.Holzer.Diag
 
 variable {n B W M : ℕ}
 
-private def evenFlag (r : Fin (Rn n)) : Ex (Rn n) :=
+def evenFlag (r : Fin (Rn n)) : Ex (Rn n) :=
   .sub (.const 1) (.mod (.reg r) (.const 2))
 
-private def oddFlag (r : Fin (Rn n)) : Ex (Rn n) :=
+def oddFlag (r : Fin (Rn n)) : Ex (Rn n) :=
   .mod (.reg r) (.const 2)
 
-private def halve (r : Fin (Rn n)) : Ex (Rn n) :=
+def halve (r : Fin (Rn n)) : Ex (Rn n) :=
   .div (.reg r) (.const 2)
 
 private theorem headerAssign {w e q x f : ℕ} {d : Fin (Rn n)}
@@ -64,7 +66,7 @@ private theorem halveCode_run (w e f : ℕ) (hW : 2 ≤ W) (he : e ≤ W) :
       omega)
   simpa only [halve, Ex.eval, headerRegs_code, headerRegs_update_code] using h
 
-private def oddLoop (n : ℕ) : RMCmd (Rn n) n :=
+def oddLoop (n : ℕ) : RMCmd (Rn n) n :=
   .whileNZ (rV n) (.seq (assign (envR n) (rE0 n) (halve (rE0 n)))
     (assign (envR n) (rV n) (evenFlag (rE0 n))))
 
@@ -123,7 +125,7 @@ private theorem oddFlag_run (w e q x f : ℕ) (hW : 2 ≤ W) (hx : x ≤ W) :
       omega)
   simpa only [oddFlag, Ex.eval, headerRegs_bits, headerRegs_update_flag] using h
 
-private def countBody (n : ℕ) : RMCmd (Rn n) n :=
+def countBody (n : ℕ) : RMCmd (Rn n) n :=
   .seq (.inc (rQ n)) (.seq (assign (envR n) (rX n) (halve (rX n)))
     (assign (envR n) (rV n) (oddFlag (rX n))))
 
@@ -134,7 +136,7 @@ private theorem countLoop_run (w e x q : ℕ) (hW : 2 ≤ W) (hx : x ≤ W)
   induction x using Nat.strong_induction_on generalizing q with
   | _ x ih =>
     by_cases ho : x % 2 = 1
-    · have hs : ones x = ones (x / 2) + 1 := by rw [ones, dif_pos ho]
+    · have hs : ones x = ones (x / 2) + 1 := by rw [ones, dite_eq_left ho]
       have hlt : q < W := by omega
       have hinc : RunR B W M (.inc (rQ n) : RMCmd (Rn n) n)
           (headerRegs n w e q x (x % 2)) (headerRegs n w e (q + 1) x (x % 2)) := by
@@ -148,7 +150,7 @@ private theorem countLoop_run (w e x q : ℕ) (hW : 2 ≤ W) (hx : x ≤ W)
         (RunR.seq (halveBits_run w e (q + 1) x _ hW hx)
           (oddFlag_run w e (q + 1) (x / 2) _ hW (by omega)))) hy⟩
     · have hzero : x % 2 = 0 := by omega
-      have hs : ones x = 0 := by rw [ones, dif_neg ho]
+      have hs : ones x = 0 := by rw [ones, dite_eq_right ho]
       rw [hs, Nat.add_zero, hzero]
       exact ⟨x, RunR.while_done (by simp)⟩
 

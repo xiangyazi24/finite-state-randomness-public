@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.BlindBlockExposure
-import Agafonov.Closing.Heads.BlindPhysicalStage
-import Agafonov.Closing.Heads.BlindPrefixTests
-import Agafonov.Closing.Heads.BlindReplayRecords
+module
+public import Agafonov.Closing.Heads.BlindBlockExposure
+public import Agafonov.Closing.Heads.BlindPhysicalStage
+public import Agafonov.Closing.Heads.BlindPrefixTests
+public import Agafonov.Closing.Heads.BlindReplayRecords
+@[expose] public section
 
 /-!
 # Visible records on a copied target prefix
@@ -29,11 +31,11 @@ private theorem blindRecordReplayTape_agrees (x old : ℕ → Fin 2) (start t a 
     blindRecordReplayTape start old (prefixList (fun i => x (start+i)) t) p = x p := by
   unfold blindRecordReplayTape
   by_cases hs : p < start
-  · rw [if_pos hs,hold p hs hout]
-  · rw [if_neg hs]
+  · rw [ite_eq_left hs,hold p hs hout]
+  · rw [ite_eq_right hs]
     have hindex : p-start < t := by omega
     unfold blindWordTape
-    simp only [prefixList,List.getElem?_ofFn,dif_pos hindex,Option.getD_some,
+    simp only [prefixList,List.getElem?_ofFn,dite_eq_left hindex,Option.getD_some,
       Nat.add_sub_of_le (Nat.le_of_not_gt hs)]
 
 /-- With a matching behavioral entrance, every record in a
@@ -91,8 +93,8 @@ theorem blindTransportPilot_outside_source (old source source' transport : ℕ �
   intro p hp
   unfold blindTransportPilot
   by_cases hN : p < N
-  · simp only [if_pos hN]
-  · simp only [if_neg hN]
+  · simp only [ite_eq_left hN]
+  · simp only [ite_eq_right hN]
     split
     · exact h (p-N) (by omega)
     · rfl
@@ -120,7 +122,7 @@ theorem blindRecordReplay_from_pilot {m : ℕ} (k : Fin m → ℕ) (F : ∀ h, F
   intro p hp hout
   have H : x p = pilot p := by
     change (if p < T then pilot p else target (p-T)) = pilot p
-    exact if_pos hp
+    exact ite_eq_left hp
   rw [H]
   exact blindTransportPilot_outside_source old src changed transport N a b hsrc p hout
 

@@ -1,6 +1,8 @@
-import Agafonov.MultiheadUnionMachine
-import Agafonov.MultiheadUnionRounding
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadUnionMachine
+public import Agafonov.MultiheadUnionRounding
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Normalized capital of the finite-state union machine

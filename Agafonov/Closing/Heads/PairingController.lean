@@ -1,6 +1,9 @@
-import Agafonov.Closing.Heads.PairingMaskAddress
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.AdaptiveEmbedding
+module
+public import Agafonov.Closing.Heads.PairingMaskAddress
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.AdaptiveEmbedding
+public import Mathlib.Data.Bool.Basic
+@[expose] public section
 
 /-!
 # The three-head pairing controller
@@ -123,12 +126,12 @@ private theorem pairingMachine_four_steps (A B U V : ℕ → Fin 2) (j : ℕ) :
     change ((5,f,m,false),pairPositions (4*i+2+u+u) (4*l+3+v+v)) = _
     rw [show 4*i+2+u+u=4*i+2+2*u by omega, show 4*l+3+v+v=4*l+3+2*v by omega]
   have ha : (if m.1 then x (4*i+2+2*u) else A i) = A (i+u) := by
-    cases h : m.1 <;> simp only [Bool.false_eq_true,if_false,if_true] <;> dsimp [u] <;> rw [h]
+    cases h : m.1 <;> simp only [Bool.false_eq_true,ite_false,ite_true] <;> dsimp [u] <;> rw [h]
     · simp
     · rw [show 4*i+2+2*true.toNat = 4*(i+1) by simp; omega]
       exact (pairingTape_roles A B U V (i+1)).1
   have hb : (if m.2 then x (4*l+3+2*v) else B l) = B (l+v) := by
-    cases h : m.2 <;> simp only [Bool.false_eq_true,if_false,if_true] <;> dsimp [v] <;> rw [h]
+    cases h : m.2 <;> simp only [Bool.false_eq_true,ite_false,ite_true] <;> dsimp [v] <;> rw [h]
     · simp
     · rw [show 4*l+3+2*true.toNat = 4*(l+1)+1 by simp; omega]
       exact (pairingTape_roles A B U V (l+1)).2.1
@@ -149,7 +152,7 @@ private theorem pairingMachine_four_steps (A B U V : ℕ → Fin 2) (j : ℕ) :
     have hnotice : (m.1 && m.2) = roundNotice A B (j+1) := by
       rw [roundNotice_next, pairMove_both]
       change decide (A i = B l) = decide (pairingSync A B j)
-      simp [pairingSync,i,l]
+      exact @Bool.decide_congr (A i = B l) (pairingSync A B j) _ _ Iff.rfl
     simp only [pairingMachine, pairStep, pairPositions_advance, hnotice]
     congr 2 <;> dsimp [u,v] <;> omega
   exact ⟨hadd1,hadd2,hadd3,hadd4⟩
@@ -206,7 +209,7 @@ private theorem pairingAlarm_iff (A B U V : ℕ → Fin 2) (j : ℕ) :
   by_cases hpow : ∃ e : ℕ, s.2.2 = 2^e
   · have hne : ∀ u b : Fin 2, u ≠ u + b ↔ b = 1 := by
       decide
-    simp only [hpow, if_true, true_and, hne]
+    simp only [hpow, ite_true, true_and, hne]
   · simp [hpow]
 
 private theorem pairingAlarm_leader (A B U V : ℕ → Fin 2) (j : ℕ) :
@@ -232,7 +235,7 @@ private theorem pairingMachine_factor_alarm (A B U V : ℕ → Fin 2) (n : ℕ) 
   · have hnone : ¬ pairingAlarmAt A B n := by
       rintro ⟨_,⟨j,hj,_,_⟩,_⟩
       omega
-    rw [if_neg hnone]
+    rw [ite_eq_right hnone]
     interval_cases n <;> norm_num [AdaptiveMultiheadGambler.factor, AdaptiveMultiheadGambler.betState,
       AdaptiveMultiheadGambler.run, pairingMachine, pairStep, pairBet]
   · let j := (n-3)/4
@@ -266,22 +269,22 @@ private theorem pairingMachine_factor_alarm (A B U V : ℕ → Fin 2) (n : ℕ) 
     unfold AdaptiveMultiheadGambler.factor AdaptiveMultiheadGambler.betState
     interval_cases p
     · have hrem : (3+4*j+0)%4 ≠ 0 := by omega
-      rw [if_neg (fun h => hrem h.1), Nat.add_zero, hr]
+      rw [ite_eq_right (fun h => hrem h.1), Nat.add_zero, hr]
       norm_num [pairingMachine,pairBet]
     · rw [ha.1]
       by_cases hal : alarm = true
-      · rw [if_pos (haddress.mpr hal)]
+      · rw [ite_eq_left (haddress.mpr hal)]
         have hw := hgood hal
         simp only [alarm, Bool.and_eq_true, decide_eq_true_eq, x, s] at hal
         norm_num [pairingMachine,pairBet,hal,hw]
-      · rw [if_neg (fun h => hal (haddress.mp h))]
+      · rw [ite_eq_right (fun h => hal (haddress.mp h))]
         simp only [alarm, Bool.and_eq_true, decide_eq_true_eq, x, s] at hal
         norm_num [pairingMachine,pairBet,hal]
     · have hrem : (3+4*j+2)%4 ≠ 0 := by omega
-      rw [if_neg (fun h => hrem h.1), ha.2.1]
+      rw [ite_eq_right (fun h => hrem h.1), ha.2.1]
       norm_num [pairingMachine,pairBet]
     · have hrem : (3+4*j+3)%4 ≠ 0 := by omega
-      rw [if_neg (fun h => hrem h.1), ha.2.2.1]
+      rw [ite_eq_right (fun h => hrem h.1), ha.2.2.1]
       norm_num [pairingMachine,pairBet]
 
 /-- The normalized capital doubles exactly at the winning alarm cells. -/
@@ -319,9 +322,9 @@ theorem pairingTape_exists_monotone_capital :
   intro n
   rw [hG,hG,retained_succ]
   by_cases h : pairingAlarmAt A B n
-  · rw [if_pos h,pow_succ]
+  · rw [ite_eq_left h,pow_succ]
     nlinarith only [show 0 ≤ (2 : ℝ)^retained (pairingAlarmAt A B) n by positivity]
-  · rw [if_neg h,Nat.add_zero]
+  · rw [ite_eq_right h,Nat.add_zero]
 
 end
 end Agafonov.Closing.Heads

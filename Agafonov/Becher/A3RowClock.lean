@@ -1,6 +1,8 @@
-import Agafonov.Becher.A3RowGain
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Becher.A3RowGain
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Exact execution of the row clock
@@ -16,31 +18,12 @@ namespace Agafonov.Becher.A3
 noncomputable section
 
 /-!
-The finite enumeration and buffer operations in A3RowGain are
-private. The following local expressions use precisely their
-definitions, including the choice of Fintype.ofInjective. The
-definitional equality clock_machine_view certifies that the
-machine being analyzed is the existing numbered machine.
+Use the exact finite enumeration from A3RowGain, rather than constructing a
+second Fintype instance. Its cardinal and equivalence are part of the numbered
+machine's type, so retaining that instance is necessary for dependent equality.
 -/
 
-private def clockBufferIndex {a k : ℕ} (b : RowBuffer a k) :
-    Fin k × RowRecord a k := by
-  have hp := b.property.1
-  have hlen := b.property.2
-  exact (⟨b.val.1,hp⟩,rowEncode b.val.2.1 b.val.2.2 (by omega) (by omega))
-
-private theorem clock_buffer_index_inj {a k : ℕ} :
-    Function.Injective (clockBufferIndex (a := a) (k := k)) := by
-  intro b c h
-  have hp : b.val.1 = c.val.1 :=
-    congrArg (fun z : Fin k × RowRecord a k => z.1.val) h
-  have hw := congrArg (fun z : Fin k × RowRecord a k => rowDecode z.2) h
-  have hw' : b.val.2 = c.val.2 := by
-    simpa only [clockBufferIndex,row_decode_encode] using hw
-  exact Subtype.ext (Prod.ext hp hw')
-
-local instance (a k : ℕ) : Fintype (RowBuffer a k) :=
-  Fintype.ofInjective clockBufferIndex clock_buffer_index_inj
+attribute [local instance] instFintypeRowBuffer
 
 private def clockEmpty {a k : ℕ} (hk : 0 < k) : RowBuffer a k :=
   ⟨(0,([],[])),hk,Nat.zero_le _⟩
@@ -58,9 +41,9 @@ private theorem clock_append_length {a base q : ℕ} (p s : Fin q) (c : Fin a �
   cases c with
   | inl z =>
       by_cases hp : s=p
-      · simp only [clockAppend,if_pos hp,List.length_append,List.length_singleton]
+      · simp only [clockAppend,ite_eq_left hp,List.length_append,List.length_singleton]
         omega
-      · simp only [clockAppend,if_neg hp,List.length_append,List.length_singleton]
+      · simp only [clockAppend,ite_eq_right hp,List.length_append,List.length_singleton]
         omega
   | inr z =>
       exact Nat.le_succ _
@@ -160,8 +143,8 @@ private theorem clock_words_front {a base q : ℕ}
   cases ht : M.table c.state with
   | inl f =>
       by_cases hp : c.state=p
-      · simp only [clockWords,rowBlock,CompleteDriver.readLabel,ht,clockPrepend,if_pos hp]
-      · simp only [clockWords,rowBlock,CompleteDriver.readLabel,ht,clockPrepend,if_neg hp]
+      · simp only [clockWords,rowBlock,CompleteDriver.readLabel,ht,clockPrepend,ite_eq_left hp]
+      · simp only [clockWords,rowBlock,CompleteDriver.readLabel,ht,clockPrepend,ite_eq_right hp]
   | inr f =>
       simp only [clockWords,rowBlock,CompleteDriver.readLabel,ht,clockPrepend]
 
@@ -173,8 +156,8 @@ private theorem clock_cursor_front {a base q : ℕ}
   cases ht : M.table c.state with
   | inl f =>
       by_cases hp : c.state=p
-      · simp only [rowBlock,ht,if_pos hp]
-      · simp only [rowBlock,ht,if_neg hp]
+      · simp only [rowBlock,ht,ite_eq_left hp]
+      · simp only [rowBlock,ht,ite_eq_right hp]
   | inr f => simp only [rowBlock,ht]
 
 private theorem clock_prepend_empty {a base q : ℕ} (p s : Fin q)
@@ -183,9 +166,9 @@ private theorem clock_prepend_empty {a base q : ℕ} (p s : Fin q)
   cases c with
   | inl z =>
       by_cases hp : s=p
-      · simp only [clockPrepend,clockAppend,if_pos hp]
+      · simp only [clockPrepend,clockAppend,ite_eq_left hp]
         rfl
-      · simp only [clockPrepend,clockAppend,if_neg hp]
+      · simp only [clockPrepend,clockAppend,ite_eq_right hp]
         rfl
   | inr z => rfl
 
@@ -201,11 +184,11 @@ private theorem clock_prepend_append {a base q : ℕ} (p s t : Fin q)
       | inl u =>
           by_cases hs : s=p
           · by_cases ht : t=p
-            · simp only [clockPrepend,clockAppend,if_pos hs,if_pos ht,List.cons_append]
-            · simp only [clockPrepend,clockAppend,if_pos hs,if_neg ht]
+            · simp only [clockPrepend,clockAppend,ite_eq_left hs,ite_eq_left ht,List.cons_append]
+            · simp only [clockPrepend,clockAppend,ite_eq_left hs,ite_eq_right ht]
           · by_cases ht : t=p
-            · simp only [clockPrepend,clockAppend,if_neg hs,if_pos ht]
-            · simp only [clockPrepend,clockAppend,if_neg hs,if_neg ht,List.cons_append]
+            · simp only [clockPrepend,clockAppend,ite_eq_right hs,ite_eq_left ht]
+            · simp only [clockPrepend,clockAppend,ite_eq_right hs,ite_eq_right ht,List.cons_append]
 
 /-- Appending the next scheduled primary letter gives the exact
 two words of a segment extended by one physical transition. -/
@@ -287,7 +270,7 @@ private theorem clock_advance_inside {a base q k : ℕ} (hk : 0 < k)
     (he : d.val = (b.val.1+1,clockAppend p s c b.val.2)) :
     clockAdvance hk p s code b c = (d,[]) := by
   unfold clockAdvance
-  rw [dif_neg (Nat.ne_of_lt hh)]
+  rw [dite_eq_right (Nat.ne_of_lt hh)]
   apply congrArg (fun z : RowBuffer a k => (z,([] : List (Fin a))))
   exact Subtype.ext he.symm
 
@@ -300,7 +283,7 @@ private theorem clock_advance_carry {a base q k : ℕ} (hk : 0 < k)
     clockAdvance hk p s code b c =
       (clockEmpty hk,code (clockRecord (clockAppend p s c b.val.2) hb)) := by
   unfold clockAdvance
-  rw [dif_pos hh]
+  rw [dite_eq_left hh]
   unfold clockRecord
   rfl
 

@@ -1,4 +1,6 @@
-import Agafonov.ADSDSameIndexGaleEstimates
+module
+public import Agafonov.ADSDSameIndexGaleEstimates
+@[expose] public section
 
 /-!
 # Same-index block-law gale criterion

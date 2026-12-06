@@ -1,7 +1,9 @@
-import Agafonov.Closing.Order.RankLabels
-import Agafonov.Closing.Order.AffineGroupNormality
-import Agafonov.Algthermo.NullKernelBlockTests
-import Agafonov.Closing.Order.FairBitLaw
+module
+public import Agafonov.Closing.Order.RankLabels
+public import Agafonov.Closing.Order.AffineGroupNormality
+public import Agafonov.Algthermo.NullKernelBlockTests
+public import Agafonov.Closing.Order.FairBitLaw
+@[expose] public section
 
 /-!
 # The geometric obstruction to affine preservation
@@ -34,8 +36,8 @@ private theorem fair_cylinder {k : ℕ} (l : Fin k → ℕ) (hl : Function.Injec
     by_cases h : ∀ i, z (l i) = w i
     · simp [h]
     · obtain ⟨i, hi⟩ := not_forall.mp h
-      exact (if_neg (not_forall.mpr ⟨i, hi⟩)).trans
-        (Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)).symm
+      exact (ite_eq_right (not_forall.mpr ⟨i, hi⟩)).trans
+        (Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)).symm
   simp_rw [hprod]
   rw [integral_label_product fairLabels l (fun i a => if a = w i then 1 else 0),
     Finset.prod_image (fun _ _ _ _ h => hl h)]
@@ -57,7 +59,7 @@ private theorem fair_pair_product (i j : ℕ) :
       ∂Measure.infinitePi fairLabels) = if i = j then 1 else 0 := by
   by_cases h : i = j
   · subst j
-    simp only [letterSign_squared, integral_const, probReal_univ, smul_eq_mul, one_mul, if_true]
+    simp only [letterSign_squared, integral_const, probReal_univ, smul_eq_mul, one_mul, ite_true]
   · let μ := Measure.infinitePi fairLabels
     have hc : iIndepFun (fun k (z : ℕ → Fin 2) => z k) μ :=
       iIndepFun_infinitePi (P := fairLabels) (X := fun _ (a : Fin 2) => a) (fun _ => measurable_id)
@@ -75,7 +77,7 @@ private theorem fair_pair_product (i j : ℕ) :
     rw [H.integral_fun_mul_eq_mul_integral
       (hme.comp (measurable_pi_apply i)).aestronglyMeasurable
       (hme.comp (measurable_pi_apply j)).aestronglyMeasurable,
-      hcalc i, hcalc j, mul_zero, if_neg h]
+      hcalc i, hcalc j, mul_zero, ite_eq_right h]
 
 private def rankPairForms (q : ℕ) (hq : 0 < q) (i : Fin 2) : AffineForm :=
   ⟨if i = 0 then 1 else q, by split_ifs <;> omega, 0⟩
@@ -105,7 +107,7 @@ private theorem jointNormal_pair_sign {x : ℕ → Fin 2} (hx : JointNormal 2 x)
     (kernelGroupParity_sum (by decide : 0 < 2))
   have h0 (t : ℕ) : (f 0).cell t = t := by simp [f, rankPairForms, AffineForm.cell]
   have h1 (t : ℕ) : (f 1).cell t = q * t := by
-    simp only [f, rankPairForms, if_neg (show (1 : Fin 2) ≠ 0 by decide), AffineForm.cell,
+    simp only [f, rankPairForms, ite_eq_right (show (1 : Fin 2) ≠ 0 by decide), AffineForm.cell,
       add_zero, ← Nat.cast_mul, Int.toNat_natCast]
   simpa only [kernelGroupParity, Fin.prod_univ_two, y, h0, h1] using H
 
@@ -143,7 +145,7 @@ theorem exists_jointAll_not_jointTwo_of_not_comparable {e : ℕ → ℕ}
     have H := (Finset.mem_filter.mp ht).2.trans (Finset.mem_filter.mp ht').2.symm
     by_cases hi : i = 0
     · exact he.injective (by simpa [Q, hi] using H)
-    · have heq : e (q * t) = e (q * t') := by simpa only [Q, if_neg hi] using H
+    · have heq : e (q * t) = e (q * t') := by simpa only [Q, ite_eq_right hi] using H
       exact Nat.eq_of_mul_eq_mul_left (show 0 < q by omega) (he.injective heq)
   have hψ (u : Fin 2 → Fin 2) : |ψ u| ≤ 1 := (kernelGroupParity_abs u).le
   have H := ae_centered_tape_query_average fairLabels L (fun _ (a : Fin 2) => a)
@@ -158,7 +160,7 @@ theorem exists_jointAll_not_jointTwo_of_not_comparable {e : ℕ → ℕ}
     have h1 : (1 : Fin 2) ≠ 0 := by decide
     change Tendsto (fun N : ℕ => (∑ t ∈ Finset.range N, (Z t - E t)) / (N : ℝ)) atTop (𝓝 0)
     simpa only [Z, E, μ, Q, ψ, kernelGroupParity, Fin.prod_univ_two,
-      Fin.zero_eta, if_true, h1, if_false] using hZ
+      Fin.zero_eta, ite_true, h1, ite_false] using hZ
   have hlim : Tendsto (scalarCesaro E) atTop (𝓝 0) := by
     have H' := hmean.sub hdev
     rw [sub_zero] at H'

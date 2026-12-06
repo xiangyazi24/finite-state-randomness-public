@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.RankMatching
+module
+public import Agafonov.Closing.Order.RankMatching
+@[expose] public section
 
 /-!
 # Independent labels for a rank matching
@@ -27,7 +29,7 @@ theorem matchedLabel_upper {e : ℕ → ℕ} (he : StrictMono e)
   have h' := he.injective (Classical.choose_spec h).2
   have heq : Classical.choose h = t := Nat.eq_of_mul_eq_mul_left hq h'
   unfold matchedLabel
-  rw [dif_pos h, heq]
+  rw [dite_eq_left h, heq]
 
 /-- A matched lower endpoint keeps its own label. -/
 theorem matchedLabel_lower {e : ℕ → ℕ} (he : StrictMono e) (q : ℕ)
@@ -35,7 +37,7 @@ theorem matchedLabel_lower {e : ℕ → ℕ} (he : StrictMono e) (q : ℕ)
     matchedLabel e q S (e t) = e t := by
   classical
   unfold matchedLabel
-  apply dif_neg
+  apply dite_eq_right
   rintro ⟨s, hs, heq⟩
   exact hS s hs (he.injective heq ▸ ht)
 
@@ -47,21 +49,21 @@ theorem matchedLabel_collision {e : ℕ → ℕ} (he : StrictMono e)
   classical
   unfold matchedLabel at h
   by_cases hm : ∃ t, S t ∧ e (q * t) = m
-  · rw [dif_pos hm] at h
+  · rw [dite_eq_left hm] at h
     by_cases hn : ∃ t, S t ∧ e (q * t) = n
-    · rw [dif_pos hn] at h
+    · rw [dite_eq_left hn] at h
       have hh := he.injective h
       exact (hne ((Classical.choose_spec hm).2.symm.trans
         (hh ▸ (Classical.choose_spec hn).2))).elim
-    · rw [dif_neg hn] at h
+    · rw [dite_eq_right hn] at h
       exact ⟨Classical.choose hm, (Classical.choose_spec hm).1,
         Or.inr ⟨h.symm, (Classical.choose_spec hm).2.symm⟩⟩
-  · rw [dif_neg hm] at h
+  · rw [dite_eq_right hm] at h
     by_cases hn : ∃ t, S t ∧ e (q * t) = n
-    · rw [dif_pos hn] at h
+    · rw [dite_eq_left hn] at h
       exact ⟨Classical.choose hn, (Classical.choose_spec hn).1,
         Or.inl ⟨h, (Classical.choose_spec hn).2.symm⟩⟩
-    · rw [dif_neg hn] at h
+    · rw [dite_eq_right hn] at h
       exact (hne h).elim
 
 /-- Each independent label supplies at most two cells. -/
@@ -75,7 +77,7 @@ theorem matchedLabel_finite_fibers {e : ℕ → ℕ} (he : StrictMono e) (q : �
   intro n
   unfold matchedLabel
   by_cases H : ∃ t, S t ∧ e (q * t) = n
-  · rw [dif_pos H]
+  · rw [dite_eq_left H]
     let t := Classical.choose H
     have hS := (Classical.choose_spec H).1
     have ht := (Classical.choose_spec H).2
@@ -83,9 +85,9 @@ theorem matchedLabel_finite_fibers {e : ℕ → ℕ} (he : StrictMono e) (q : �
     have he' := he.injective (Classical.choose_spec hh).2
     have hmate : mate (e t) = n := by
       dsimp only [mate]
-      rw [dif_pos hh, he', ht]
+      rw [dite_eq_left hh, he', ht]
     exact Finset.mem_insert_of_mem (Finset.mem_singleton.mpr hmate.symm)
-  · rw [dif_neg H]
+  · rw [dite_eq_right H]
     exact Finset.mem_insert_self _ _
 
 /-- On the selected pair test the two labels agree precisely at

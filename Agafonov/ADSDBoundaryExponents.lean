@@ -1,6 +1,8 @@
-import Agafonov.ADSDBoundarySchedule
-import Agafonov.FiniteStateDimension
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.ADSDBoundarySchedule
+public import Agafonov.FiniteStateDimension
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Exponent sets of the boundary counterexample
@@ -191,7 +193,7 @@ theorem adsdBoundary_strongSuccessExponents_eq_empty
   constructor
   · intro hs
     rcases hs with ⟨_hsnonneg, Q, hQ, G, hG, hstrong⟩
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     by_cases heq : s = 1
     · subst s
       exact (adsdBoundary_no_strong_success_at_one S G hG) hstrong

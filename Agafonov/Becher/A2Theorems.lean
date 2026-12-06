@@ -1,5 +1,7 @@
-import Agafonov.Becher.A2Statements
-import Agafonov.Becher.Bch41JoinNormal
+module
+public import Agafonov.Becher.A2Statements
+public import Agafonov.Becher.Bch41JoinNormal
+@[expose] public section
 
 /-!
 # Finite-record compression characterization

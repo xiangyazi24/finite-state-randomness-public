@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorDiscardForcing
-import Agafonov.Closing.Heads.FiniteUniformLaw
-import Agafonov.WeightedNormalAlmostSure
+module
+public import Agafonov.Closing.Heads.SelectorDiscardForcing
+public import Agafonov.Closing.Heads.FiniteUniformLaw
+public import Agafonov.WeightedNormalAlmostSure
+@[expose] public section
 
 /-!
 # Linear supply of retentions in the causal selector source
@@ -53,7 +55,7 @@ theorem selectorDiscardMatch_ae_linear {I : Type*} (addr : ℕ → I)
   let α := LetterDistribution.uniform 2 (by decide)
   let f (x : I → Fin 2) (i : ℕ) := x (addr i)
   have hm : MeasurePreserving f (fairRootLaw I) α.bernoulli := by
-    refine ⟨measurable_pi_lambda _ (fun i => measurable_pi_apply (addr i)),?_⟩
+    refine ⟨Measurable.of_eval (fun i => measurable_pi_apply (addr i)),?_⟩
     rw [← fairRootNat_eq_bernoulli]
     unfold fairRootLaw
     exact Measure.map_infinitePi_infinitePi_of_inj ha

@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.PrependStationarity
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+public import Agafonov.Closing.StorGibbs.PrependStationarity
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 /-!
 # Reverse cylinder identities

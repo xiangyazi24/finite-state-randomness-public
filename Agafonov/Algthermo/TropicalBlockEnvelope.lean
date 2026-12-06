@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.TropicalReachability
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.TropicalReachability
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Block pressure envelopes

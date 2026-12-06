@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallPeriodicClassOne
-import Agafonov.Wall1949.WallPeriodicNotClassTwo
+module
+public import Agafonov.Wall1949.WallPeriodicClassOne
+public import Agafonov.Wall1949.WallPeriodicNotClassTwo
+@[expose] public section
 
 /-!
 # Class II is a proper subclass of Class I

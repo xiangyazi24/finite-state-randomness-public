@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CompactPreservationTransfer
-import Agafonov.Kamae1973.RandomFillStatement
+module
+public import Agafonov.Kamae1973.CompactPreservationTransfer
+public import Agafonov.Kamae1973.RandomFillStatement
+@[expose] public section
 
 /-!
 # Coordinatewise random filling on a compact alphabet
@@ -39,7 +41,7 @@ theorem compactRandomFill_selected
     apply hτ.injective
     exact Classical.choose_spec hmem
   unfold compactRandomFill
-  rw [dif_pos hmem, hchoose]
+  rw [dite_eq_left hmem, hchoose]
 
 /-- Coordinatewise quantization commutes with compact random filling.
 The same range test chooses either the prescribed or auxiliary sequence

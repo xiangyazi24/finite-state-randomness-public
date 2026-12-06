@@ -1,11 +1,13 @@
-import Agafonov.Becher.A3TheoremOne
-import Agafonov.Becher.A3SerialRecode
-import Agafonov.Becher.A3RowClock
-import Agafonov.Becher.A3Records
-import Agafonov.Becher.A3RecordsBound
-import Agafonov.Becher.A3Defect
-import Agafonov.Becher.A3PathLaw
-import Agafonov.Becher.A3LineFair
+module
+public import Agafonov.Becher.A3TheoremOne
+public import Agafonov.Becher.A3SerialRecode
+public import Agafonov.Becher.A3RowClock
+public import Agafonov.Becher.A3Records
+public import Agafonov.Becher.A3RecordsBound
+public import Agafonov.Becher.A3Defect
+public import Agafonov.Becher.A3PathLaw
+public import Agafonov.Becher.A3LineFair
+@[expose] public section
 
 /-!
 # Theorem 1 of Alvarez, Becher and Carton, unconditionally

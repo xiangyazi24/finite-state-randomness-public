@@ -1,8 +1,10 @@
-import Agafonov.Becher.A3AlphabetStatements
-import Agafonov.Becher.A3MixedDefect
-import Agafonov.Becher.A3MixedRecordCost
-import Agafonov.Becher.A3MixedSelectionNormal
-import Agafonov.Becher.A3RowClock
+module
+public import Agafonov.Becher.A3AlphabetStatements
+public import Agafonov.Becher.A3MixedDefect
+public import Agafonov.Becher.A3MixedRecordCost
+public import Agafonov.Becher.A3MixedSelectionNormal
+public import Agafonov.Becher.A3RowClock
+@[expose] public section
 
 /-!
 # The characterization on two alphabet sizes
@@ -73,7 +75,7 @@ private theorem copy_slice {a b : ℕ} : (alternatingCopier a b).SliceCompressor
   change prefixList x' (i+1) = prefixList z (prefixList x' (i+1)).length at h₂
   rw [prefix_length] at h₁ h₂
   have he := congrArg (fun w : List (Fin a) => w[i]?) (h₁.trans h₂.symm)
-  simp only [prefixList, List.getElem?_ofFn, dif_pos (Nat.lt_succ_self i)] at he
+  simp only [prefixList, List.getElem?_ofFn, dite_eq_left (Nat.lt_succ_self i)] at he
   exact Option.some.inj he
 
 private theorem copy_rate {a b : ℕ} (ha : 2 ≤ a)
@@ -83,7 +85,7 @@ private theorem copy_rate {a b : ℕ} (ha : 2 ≤ a)
   have hlog : Real.log (a : ℝ) ≠ 0 := (Real.log_pos
     (by exact_mod_cast (show 1 < a by omega))).ne'
   unfold SerialTransducer.normalizedRatio
-  rw [if_pos (copy_accepts x y)]
+  rw [ite_eq_left (copy_accepts x y)]
   refine (Filter.liminf_congr ?_).trans (Filter.liminf_const (1 : ℝ≥0∞))
   filter_upwards [eventually_ge_atTop (1 : ℕ)] with t ht
   let n := t/2
@@ -91,10 +93,10 @@ private theorem copy_rate {a b : ℕ} (ha : 2 ≤ a)
   rcases h with he | he
   · have hn : n ≠ 0 := by omega
     rw [he, (copy_run_at x y n).1]
-    simp only [if_neg hn, div_self hlog, ENNReal.ofReal_one, one_mul, prefix_length]
+    simp only [ite_eq_right hn, div_self hlog, ENNReal.ofReal_one, one_mul, prefix_length]
     exact ENNReal.div_self (by exact_mod_cast hn) (ENNReal.natCast_ne_top n)
   · rw [he, (copy_run_at x y n).2]
-    simp only [if_neg (Nat.succ_ne_zero n), div_self hlog, ENNReal.ofReal_one, one_mul,
+    simp only [ite_eq_right (Nat.succ_ne_zero n), div_self hlog, ENNReal.ofReal_one, one_mul,
       prefix_length]
     exact ENNReal.div_self (by positivity) (ENNReal.natCast_ne_top (n+1))
 

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.PressureWordDeficits
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.PressureWordDeficits
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Pressure estimates from large families of low-energy words

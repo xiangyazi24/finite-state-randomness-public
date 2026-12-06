@@ -1,7 +1,9 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Option
+module
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 /-!
 # Finite initial descriptions for clock zero tests
@@ -38,7 +40,7 @@ def clockIncrementWord (x : ℕ → ℤ) (n L : ℕ) : Fin L → ℤ :=
 
 /-- Sum the increments before the requested index. The totalized lookup
 also defines the sum when the given cutoff exceeds the word length. -/
-private def clockIncrementSum {L : ℕ} (δ : Fin L → ℤ) (r : ℕ) : ℤ :=
+def clockIncrementSum {L : ℕ} (δ : Fin L → ℤ) (r : ℕ) : ℤ :=
   ∑ j ∈ Finset.range r, if h : j < L then δ ⟨j, h⟩ else 0
 
 /-- Decode each zero test from the initial description and the increment
@@ -57,7 +59,7 @@ private theorem clockIncrementSum_eq (x : ℕ → ℤ) (n L r : ℕ) (hr : r ≤
     _ = ∑ j ∈ Finset.range r, (x (n + (j + 1)) - x (n + j)) := by
       apply Finset.sum_congr rfl
       intro j hj
-      rw [dif_pos ((Finset.mem_range.mp hj).trans_le hr), clockIncrementWord]
+      rw [dite_eq_left ((Finset.mem_range.mp hj).trans_le hr), clockIncrementWord]
     _ = x (n + r) - x n := by
       simpa only [Nat.add_zero] using (Finset.sum_range_sub (fun j => x (n + j)) r)
 
@@ -74,7 +76,7 @@ private theorem abs_clockDisplacement_le (x : ℕ → ℤ) (D n r : ℕ)
     _ ≤ ∑ _j ∈ Finset.range r, (D : ℤ) := by
       apply Finset.sum_le_sum
       intro j hj
-      rw [dif_pos (Finset.mem_range.mp hj)]
+      rw [dite_eq_left (Finset.mem_range.mp hj)]
       simpa only [clockIncrementWord, Nat.add_assoc] using hx (n + j)
     _ = (D : ℤ) * (r : ℤ) := by
       simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_comm]
@@ -89,7 +91,7 @@ theorem clockZeroDecode_eq (x : ℕ → ℤ) (D n L : ℕ)
   by_cases h : |x n| ≤ ((D * L : ℕ) : ℤ)
   · have hends := abs_le.mp h
     have hstart : 0 ≤ x n + ((D * L : ℕ) : ℤ) := by omega
-    simp only [clockInitialCode, dif_pos h, clockZeroDecode,
+    simp only [clockInitialCode, dite_eq_left h, clockZeroDecode,
       clockIncrementSum_eq x n L j.val j.isLt.le, Int.toNat_of_nonneg hstart]
     have heq : x n + ((D * L : ℕ) : ℤ) - ((D * L : ℕ) : ℤ) +
         (x (n + j.val) - x n) = x (n + j.val) := by omega
@@ -103,7 +105,7 @@ theorem clockZeroDecode_eq (x : ℕ → ℤ) (D n L : ℕ)
       intro hz
       rw [hz, zero_sub, abs_neg] at hdisp
       exact h hdisp
-    simp only [clockInitialCode, dif_neg h, clockZeroDecode, hnz, decide_false]
+    simp only [clockInitialCode, dite_eq_right h, clockZeroDecode, hnz, decide_false]
 
 /-- The simultaneous initial descriptions of finitely many clocks have the
 product of the individual alphabet sizes. -/

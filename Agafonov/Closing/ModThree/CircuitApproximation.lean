@@ -1,7 +1,9 @@
-import Agafonov.Closing.ModThree.BooleanDegree
-import Agafonov.Closing.ModThree.LinearTests
-import Agafonov.FSD.CircuitEvaluation
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.Closing.ModThree.BooleanDegree
+public import Agafonov.Closing.ModThree.LinearTests
+public import Agafonov.FSD.CircuitEvaluation
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-!
 # Low-degree approximation of bounded-depth circuits
@@ -154,7 +156,7 @@ private theorem circuitApprox_degree {α : Type*} [Fintype α] {m t : ℕ} (C : 
     have hi := (C.wire_increases _ _ i.property).trans_eq hg
     refine degreeSpace_mono ?_ (ih _ hi i.val rfl)
     dsimp [a]
-    rw [if_neg (by omega : l ≠ 0)]
+    rw [ite_eq_right (by omega : l ≠ 0)]
     exact Nat.pow_le_pow_right ht (by omega)
 
 private theorem eval_disjunction {m : ℕ} (C : BooleanCircuit m) (x : Fin m → Bool)

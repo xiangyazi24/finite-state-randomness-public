@@ -1,4 +1,6 @@
-import Agafonov.WeightedNormality
+module
+public import Agafonov.WeightedNormality
+@[expose] public section
 
 /-! Exact zero-based count conventions for the weighted Niven equivalence. -/
 namespace Agafonov

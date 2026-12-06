@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.StagePaint
-import Agafonov.Kamae1973.StationaryInternalWindows
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.StagePaint
+public import Agafonov.Kamae1973.StationaryInternalWindows
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Internal pair laws of painted blocks
@@ -12,7 +14,7 @@ namespace Agafonov.Kamae1973
 open scoped BigOperators
 noncomputable section
 
-private def internalWord {C : Type*} {L r : ℕ}
+def internalWord {C : Type*} {L r : ℕ}
     (u : Fin L → C) (j : Fin (L + 1 - r)) (hrL : r ≤ L) : Fin r → C :=
   fun i => u ⟨j.val + i.val, by omega⟩
 
@@ -25,7 +27,7 @@ private theorem segment_eq_internalWord {C : Type*} {L r : ℕ}
   · intro n hnLeft hnRight
     simp [internalWord]
 
-private def assignedPairBlock {A B : Type*}
+def assignedPairBlock {A B : Type*}
     (t : ℕ → B) (a L Q H : ℕ) (offset : Fin H → Fin L)
     (label : SelectedBlock H Q → Fin L → A)
     (j : SelectedBlock H Q) : Fin L → A × B :=
@@ -326,7 +328,7 @@ theorem selectedInternalLaw_scaled_le_interval {b : ℕ}
       selectedInternalLaw t a param.blockLength param.blocksPerMacro
         data.macroblocks r hrL data.offsets data.labels w ≤
       intervalEmpiricalLaw (fun n => (x n, t n)) a T r w := by
-  letI : Nonempty
+  let : Nonempty
       (SelectedBlock data.macroblocks param.blocksPerMacro ×
         Fin (param.blockLength + 1 - r)) :=
     selectedInternalDomain_nonempty data.macroblocks
@@ -385,7 +387,7 @@ theorem selectedInternalLaw_sum_eq_one {A B : Type*}
     (label : SelectedBlock H Q → Fin L → A) :
     ∑ w, selectedInternalLaw t a L Q H r hrL offset label w = 1 := by
   classical
-  letI : Nonempty (SelectedBlock H Q × Fin (L + 1 - r)) :=
+  let : Nonempty (SelectedBlock H Q × Fin (L + 1 - r)) :=
     selectedInternalDomain_nonempty H Q L r hH hQ hr hrL
   have hcountNat :=
     sum_card_fibers (fun z : SelectedBlock H Q × Fin (L + 1 - r) =>
@@ -435,11 +437,11 @@ private theorem sum_cast_fiber_card_on_event
       intro u _
       rw [cast_card_filter_eq_sum_ite]
       by_cases hu : E u
-      · rw [if_pos hu]
+      · rw [ite_eq_left hu]
         apply Finset.sum_congr rfl
         intro i _
         by_cases hi : f i = u <;> simp [hu, hi]
-      · rw [if_neg hu]
+      · rw [ite_eq_right hu]
         symm
         apply Finset.sum_eq_zero
         intro i _
@@ -450,7 +452,7 @@ private theorem sum_cast_fiber_card_on_event
       apply Finset.sum_congr rfl
       intro i _
       by_cases hi : E (f i)
-      · rw [if_pos hi]
+      · rw [ite_eq_left hi]
         calc
           (∑ u : U, if E u ∧ f i = u then (1 : ℝ) else 0) =
               ∑ u : U, if u = f i then (1 : ℝ) else 0 := by
@@ -464,7 +466,7 @@ private theorem sum_cast_fiber_card_on_event
                 exact hfu h.symm
               simp [hfu, huf]
           _ = 1 := by simp
-      · rw [if_neg hi]
+      · rw [ite_eq_right hi]
         apply Finset.sum_eq_zero
         intro u _
         by_cases hfu : f i = u
@@ -641,11 +643,11 @@ theorem internalWindowLaw_selectedPair_eq {A B : Type*}
         simp only [List.ofFn_inj]
       by_cases hsegment : ((List.ofFn u).drop j.val).take r = List.ofFn w
       · have hinternal : internalWord u j hrL = w := hiff.mp hsegment
-        rw [if_pos hsegment, if_pos hinternal]
+        rw [ite_eq_left hsegment, ite_eq_left hinternal]
       · have hinternal : internalWord u j hrL ≠ w := by
           intro h
           exact hsegment (hiff.mpr h)
-        rw [if_neg hsegment, if_neg hinternal]
+        rw [ite_eq_right hsegment, ite_eq_right hinternal]
     _ = (∑ j : Fin (L + 1 - r),
         (((((Finset.univ : Finset (SelectedBlock H Q)).filter fun k =>
           internalWord

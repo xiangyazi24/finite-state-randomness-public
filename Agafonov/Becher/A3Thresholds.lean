@@ -1,18 +1,20 @@
-import Agafonov.Becher.A3Concentration
-import Agafonov.Becher.A3Emission
-import Agafonov.NivenSourceConventions
-import Agafonov.Becher.A3Enumeration
-import Agafonov.NivenWindowCounting
-import Mathlib.Data.Nat.Find
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Becher.A3Concentration
+public import Agafonov.Becher.A3Emission
+public import Agafonov.NivenSourceConventions
+public import Agafonov.Becher.A3Enumeration
+public import Agafonov.NivenWindowCounting
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Finite good mass and explicit thresholds
@@ -178,7 +180,7 @@ already fits the repaired prefactor, using the sharper Lemma 16. -/
 theorem finiteGoodMassStatement_holds : finiteGoodMassStatement := by
   intro a t l n ha ε ht h
   classical
-  letI : IsProbabilityMeasure (pairMeasure a ha) := by
+  let : IsProbabilityMeasure (pairMeasure a ha) := by
     unfold pairMeasure unifMeasure
     infer_instance
   have hl := h.2.1
@@ -522,7 +524,7 @@ theorem analytic_schedule_estimates (a n : ℕ) (ha : 2 ≤ a) (hn : a^96 ≤ n)
     change (2*Real.sqrt (Real.log N*u/N))^2*N = _
     rw [mul_pow,Real.sq_sqrt hrootarg,← huL]
     field_simp [hN.ne']
-    all_goals ring
+    ring
   have hεhi : ε ≤ (A^l)⁻¹ := by
     have hAp : 0 < A^l := pow_pos haP _
     have hh : ε^2*(A^l)^2 ≤ 1 := by
@@ -599,7 +601,7 @@ theorem analyticThresholdStatement_holds : analyticThresholdStatement := by
   intro a n ha h hn
   obtain ⟨hr,hpow,hexp⟩ := analytic_schedule_estimates a n h hn
   refine ⟨hr,?_⟩
-  rw [analyticGood,if_neg (Nat.ne_of_gt hr.2.1)]
+  rw [analyticGood,ite_eq_right (Nat.ne_of_gt hr.2.1)]
   exact good_mass_of_exponent a n (analyticLength a n) ha _ hr hpow hexp
 
 /-! ## Passing from tested horizons to bounded domination -/
@@ -608,7 +610,7 @@ private theorem contained_prefix_nonempty {a : ℕ} (z : ℕ → Fin a)
     (w : List (Fin a)) (hw : 0 < w.length) (n : ℕ) :
     containedCount w (prefixList z n) = containedBlockCount z w n := by
   have hn : w ≠ [] := List.ne_nil_of_length_pos hw
-  rw [containedCount, if_neg hn, finiteSlidingCount, prefix_length,
+  rw [containedCount, ite_eq_right hn, finiteSlidingCount, prefix_length,
     containedBlockCount, blockCount_eq_sum]
   apply Finset.sum_congr rfl
   intro i hi

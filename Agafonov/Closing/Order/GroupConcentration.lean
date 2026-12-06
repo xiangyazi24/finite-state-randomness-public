@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.SquareTimeStrongLaw
-import Agafonov.Kamae1973.SquareTimeInterpolation
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Independence.Integration
+module
+public import Agafonov.Kamae1973.SquareTimeStrongLaw
+public import Agafonov.Kamae1973.SquareTimeInterpolation
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Independence.Integration
+@[expose] public section
 
 /-!
 # Concentration for finite queries of independent labels
@@ -111,7 +113,7 @@ theorem ae_centered_group_average {I A : Type*} [DecidableEq I]
       (∫ z, Y n z * Y j z ∂μ) ≤ if ¬ Disjoint (s n) (s j) then C ^ 2 else 0 := by
     by_cases h : Disjoint (s n) (s j)
     · simp [h, hcov n j h]
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       calc
         _ ≤ ∫ _ : I → A, C ^ 2 ∂μ := integral_mono (hprod n j) (integrable_const _)
           (fun z => (le_abs_self _).trans (productBound (hYb n z) (hYb j z) hC))

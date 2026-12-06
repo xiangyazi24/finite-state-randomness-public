@@ -1,11 +1,13 @@
-import Agafonov.Wall1949.WallFourierCriterion
-import Agafonov.Wall1949.WallTrigApprox
-import Agafonov.Wall1949.WallPeriodicRamps
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallFourierCriterion
+public import Agafonov.Wall1949.WallTrigApprox
+public import Agafonov.Wall1949.WallPeriodicRamps
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Weyl's criterion, converse half and equivalence
@@ -63,7 +65,7 @@ private theorem wallWeyl_character_integral (h : ℤ) :
   by_cases hh : h = 0
   · subst h
     simp [intervalIntegral.integral_const]
-  · rw [if_neg hh]
+  · rw [ite_eq_right hh]
     let c : ℂ := 2 * (Real.pi : ℂ) * Complex.I * (h : ℂ)
     have hpi : (Real.pi : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr Real.pi_ne_zero

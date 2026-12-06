@@ -1,9 +1,11 @@
-import Agafonov.Closing.Energy.ActiveMix
-import Agafonov.Closing.Energy.ActiveMixSeparation
-import Agafonov.Closing.Energy.BoundedChannelVariance
-import Agafonov.Closing.Energy.ReturnBoundedMix
-import Agafonov.Closing.Energy.ReturnVarianceWindow
-import Agafonov.Closing.Energy.ReturnDeficits
+module
+public import Agafonov.Closing.Energy.ActiveMix
+public import Agafonov.Closing.Energy.ActiveMixSeparation
+public import Agafonov.Closing.Energy.BoundedChannelVariance
+public import Agafonov.Closing.Energy.ReturnBoundedMix
+public import Agafonov.Closing.Energy.ReturnVarianceWindow
+public import Agafonov.Closing.Energy.ReturnDeficits
+@[expose] public section
 
 /-!
 # The active-channel variance criterion
@@ -66,7 +68,7 @@ theorem sublinearChannelVariance_of_wordBound {b d : ℕ} (M : WeightedEdges b d
     fun c => if hc : c ∈ S then σ ⟨c,hc⟩ else 0
   have hτsub (c : ↥S) : τ c.val = σ c := by
     change (if hc : c.val ∈ S then σ ⟨c.val,hc⟩ else 0) = σ c
-    exact dif_pos c.property
+    exact dite_eq_left c.property
   have hτ (c) (hc : c ∈ S) : 0 ≤ τ c := by
     rw [hτsub ⟨c,hc⟩]
     exact hσ _

@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.BinaryOneSiteMass
-import Agafonov.Kamae1973.SelectedRatioLimit
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.BinaryOneSiteMass
+public import Agafonov.Kamae1973.SelectedRatioLimit
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Correlation contradicts collectivity

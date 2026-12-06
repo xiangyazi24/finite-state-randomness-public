@@ -1,12 +1,14 @@
-import Agafonov.MatrixNormality.ProjectiveMixing
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.MatrixNormality.ProjectiveMixing
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # A fixed direction for the normalized matrix iteration
@@ -290,7 +292,7 @@ private theorem pmHilbertLeOfPairwise {m : ℕ}
   change (if h : E.Nonempty then
     E.sup' h (fun i => Real.log (u i / v i)) -
       E.inf' h (fun i => Real.log (u i / v i)) else 0) ≤ D
-  simp only [dif_pos hE]
+  simp only [dite_eq_left hE]
   change E.sup' hE f - E.inf' hE f ≤ D
   linarith
 
@@ -307,7 +309,7 @@ private theorem pmHilbertPairLe {m : ℕ}
   change (if h : E.Nonempty then
     E.sup' h (fun k => Real.log (u k / v k)) -
       E.inf' h (fun k => Real.log (u k / v k)) else 0) ≤ D at hD
-  simp only [dif_pos hE] at hD
+  simp only [dite_eq_left hE] at hD
   change E.sup' hE f - E.inf' hE f ≤ D at hD
   linarith
 

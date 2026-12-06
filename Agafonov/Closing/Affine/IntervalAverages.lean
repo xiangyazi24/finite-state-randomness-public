@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NullKernelProgressions
-import Mathlib.Order.Interval.Finset.Nat
+module
+public import Agafonov.Algthermo.NullKernelProgressions
+public import Mathlib.Order.Interval.Finset.Nat
+@[expose] public section
 
 /-!
 # Affine statistics on moving intervals

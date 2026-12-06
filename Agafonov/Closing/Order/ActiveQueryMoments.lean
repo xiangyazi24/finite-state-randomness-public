@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.GroupQueries
-import Agafonov.Closing.Order.PerturbedGroupLaw
+module
+public import Agafonov.Closing.Order.GroupQueries
+public import Agafonov.Closing.Order.PerturbedGroupLaw
+@[expose] public section
 
 /-!
 # Cylinder and contrast expectations across independent groups
@@ -48,7 +50,7 @@ theorem queriedWord_apply {label : J → I} {slot : J → K}
     (w : J → A) (i : I) (j : J) (hj : j ∈ queryFiber label i) :
     queriedWord label slot w i (slot j) = w j := by
   let H : slot j ∈ queriedSlots label slot i := Finset.mem_image_of_mem _ hj
-  rw [queriedWord, dif_pos H]
+  rw [queriedWord, dite_eq_left H]
   obtain ⟨hj', he⟩ := Classical.choose_spec (Finset.mem_image.mp H)
   rw [slot_injOn h i hj' hj he]
 
@@ -94,8 +96,8 @@ theorem activeQuery_cylinder (S : Finset K) (hS : S.Nonempty)
     by_cases H : ∀ j, z (label j) (slot j) = w j
     · simp [H]
     · obtain ⟨j, hj⟩ := not_forall.mp H
-      exact (if_neg (not_forall.mpr ⟨j, hj⟩)).trans
-        (Finset.prod_eq_zero (Finset.mem_univ j) (if_neg hj)).symm
+      exact (ite_eq_right (not_forall.mpr ⟨j, hj⟩)).trans
+        (Finset.prod_eq_zero (Finset.mem_univ j) (ite_eq_right hj)).symm
   simp_rw [partition]
   rw [integral_label_product p label (fun j a => if a (slot j) = w j then 1 else 0)]
   change (∏ i ∈ Finset.univ.image label,
@@ -177,8 +179,8 @@ theorem activeQuery_contrast (S : Finset K) (hS : S.Nonempty)
       · exact Finset.singleton_subset_iff.mpr hiU
     simp [hUeq, hi, mul_comm]
   · have hz (i : I) (hi : i ∈ U) : S ≠ queriedSlots label slot i := fun H' => hx ⟨i, hi, H'⟩
-    rw [Finset.prod_congr rfl (fun i hi => if_neg (hz i hi)),
-      Finset.sum_congr rfl (fun i hi => if_neg (hz i hi))]
+    rw [Finset.prod_congr rfl (fun i hi => ite_eq_right (hz i hi)),
+      Finset.sum_congr rfl (fun i hi => ite_eq_right (hz i hi))]
     obtain ⟨i, hi⟩ := hU
     rw [Finset.prod_eq_zero hi (show (0 : ℝ) = 0 from rfl)]
     simp

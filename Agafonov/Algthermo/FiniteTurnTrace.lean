@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.FiniteTurnDimension
+module
+public import Agafonov.Algthermo.FiniteTurnDimension
+@[expose] public section
 
 /-!
 # Finite input windows and monotone stack tails

@@ -1,5 +1,7 @@
-import Agafonov.WeightedStateFrequencies
-import Agafonov.WeightedGamblerRate
+module
+public import Agafonov.WeightedStateFrequencies
+public import Agafonov.WeightedGamblerRate
+@[expose] public section
 
 /-!
 # Capital as a product over state-letter counts

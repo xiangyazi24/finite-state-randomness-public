@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AffinePhaseExtraction
-import Agafonov.Algthermo.OrderedTrackMarginals
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.Algthermo.AffinePhaseExtraction
+public import Agafonov.Algthermo.OrderedTrackMarginals
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -23,21 +25,21 @@ theorem frequency_init_track {r k : ℕ}
     apply Finset.sum_congr rfl
     intro t _
     by_cases h : Fin.init (y t) = u
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hword : y t = Fin.snoc u (y t (Fin.last r)) := by
         rw [← h, Fin.snoc_init_self]
       rw [Finset.sum_eq_single (y t (Fin.last r))]
-      · rw [if_pos hword]
+      · rw [ite_eq_left hword]
       · intro a _ ha
         have hne : y t ≠ Fin.snoc u a := by
           intro he
           apply ha
           have he' := congrFun he (Fin.last r)
           simpa using he'.symm
-        rw [if_neg hne]
+        rw [ite_eq_right hne]
       · intro hn
         exact (hn (Finset.mem_univ _)).elim
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       symm
       apply Finset.sum_eq_zero
       intro a _
@@ -45,7 +47,7 @@ theorem frequency_init_track {r k : ℕ}
         intro he
         apply h
         simpa using congrArg (fun w : Fin (r + 1) → Fin k => Fin.init w) he
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
   simp only [frequency_eq_affineEventCount, E, Nat.cast_sum, Finset.sum_div]
 
 /-- A coordinatewise limiting law remains the limiting law after the

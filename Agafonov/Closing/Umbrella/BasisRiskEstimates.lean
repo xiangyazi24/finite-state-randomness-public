@@ -1,13 +1,15 @@
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Agafonov.MatrixNormality.UniformWordConcentration
-import Agafonov.NivenEquivalence
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Agafonov.MatrixNormality.UniformWordConcentration
+public import Agafonov.NivenEquivalence
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Risk estimates for basis rows

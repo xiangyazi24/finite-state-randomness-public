@@ -1,4 +1,6 @@
-import Agafonov.WeightedOccupationMoment
+module
+public import Agafonov.WeightedOccupationMoment
+@[expose] public section
 
 /-! Uniform finite-word typicality, before any normal-input transfer. -/
 namespace Agafonov

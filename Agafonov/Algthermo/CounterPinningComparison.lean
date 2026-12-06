@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.CounterPinningTransfer
-import Mathlib.Data.List.TakeDrop
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.Algthermo.CounterPinningTransfer
+public import Mathlib.Data.List.TakeDrop
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-! Comparison of free-start binary paths to hard-wall paths. -/
 
@@ -254,7 +256,7 @@ theorem pinning_partition_upper (ε β : ℝ) (hε : 0 ≤ ε) (hβ : 0 ≤ β) 
       intro j jB
       exact wallImage_admissible _ _ (K w) j (by simpa only [List.length_ofFn] using jB)
     change _ ≤ (2 : ℝ) ^ (β*ε) * (if _ then _ else 0)
-    rw [if_pos H,←Real.rpow_add (by norm_num : 0<(2:ℝ))]
+    rw [ite_eq_left H,←Real.rpow_add (by norm_num : 0<(2:ℝ))]
     apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
     have b : ((pinTimes (List.ofFn w)).card : ℝ) ≤
         (pinTimes (image w)).card + 1 := by exact_mod_cast wallImage_contact_bound _ _ (K w)
@@ -315,11 +317,11 @@ private theorem hardWall_pos_for_free (ε β : ℝ) (n : ℕ) :
     have E : a=1 := by
       obtain ⟨i,eq⟩ := List.mem_ofFn.mp (List.mem_of_mem_take mem)
       exact eq.symm
-    rw [E,if_neg (by decide : (1:Fin 2)≠0)]
+    rw [E,ite_eq_right (by decide : (1:Fin 2)≠0)]
     exact zero_le_one
   unfold hardWallPartition
   apply lt_of_lt_of_le _ (Finset.single_le_sum (a:=v) (fun i _=>?_) (Finset.mem_univ _))
-  · rw [if_pos W]
+  · rw [ite_eq_left W]
     exact Real.rpow_pos_of_pos (by norm_num) _
   · split
     · exact Real.rpow_nonneg (by norm_num) _
@@ -366,7 +368,7 @@ theorem free_pinning_limit {ε : ℝ} (he : 0<ε) (β : ℝ) :
     apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
     exact h.trans_eq (by ring)
   · have hc : β≤1/ε := (le_of_not_ge hb).trans (div_nonneg zero_le_one he.le)
-    have p : pinningFreePressure ε β=1 := if_pos hc
+    have p : pinningFreePressure ε β=1 := ite_eq_left hc
     rw [p]
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' ((p ▸ hardWall_pinning_limit he β)) tendsto_const_nhds
       (Eventually.of_forall low)

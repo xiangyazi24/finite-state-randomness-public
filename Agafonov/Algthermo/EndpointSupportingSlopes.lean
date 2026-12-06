@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.EquilibriumApproximation
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+public import Agafonov.Algthermo.EquilibriumApproximation
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

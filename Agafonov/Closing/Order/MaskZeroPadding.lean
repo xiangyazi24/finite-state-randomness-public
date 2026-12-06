@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.MaskFiniteTraces
+module
+public import Agafonov.Closing.Order.MaskFiniteTraces
+@[expose] public section
 
 /-!
 # Complete determinism of a mask placed on a residue

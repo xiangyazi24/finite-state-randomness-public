@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HeadDigitPrograms
-import Agafonov.Holzer.HeadRegisterTransfer
-import Mathlib.Tactic.DeriveFintype
+module
+public import Agafonov.Holzer.HeadDigitPrograms
+public import Agafonov.Holzer.HeadRegisterTransfer
+public import Mathlib.Tactic.DeriveFintype
+@[expose] public section
 /-! # Guarded bounded-register arithmetic
 Holzer (2002), Lemma 7 and Theorem 8, numerical-program infrastructure.
 All program parameters are fixed embeddings; no run-time natural is stored in control. -/
@@ -62,10 +64,10 @@ theorem uniformRegValue_exists {k d n : ℕ} (R : HeadReg k d) (p : HeadPos k n)
   let q : HeadPos k n := fun i => if h : ∃ j, R j=i then f (Classical.choose h) else p i
   refine ⟨q,?_,?_⟩
   · intro i hi
-    change (if h : ∃ j, R j=i then f (Classical.choose h) else p i)=p i; exact dif_neg (show ¬ (∃ j, R j=i) from hi)
+    change (if h : ∃ j, R j=i then f (Classical.choose h) else p i)=p i; exact dite_eq_right (show ¬ (∃ j, R j=i) from hi)
   · have hd (j : Fin d) : q (R j)=f j := by
       have hj : ∃ l, R l=R j := ⟨j,rfl⟩
-      change (if h : ∃ l, R l=R j then f (Classical.choose h) else p (R j))=f j; rw [dif_pos hj,R.injective (Classical.choose_spec hj)]
+      change (if h : ∃ l, R l=R j then f (Classical.choose h) else p (R j))=f j; rw [dite_eq_left hj,R.injective (Classical.choose_spec hj)]
     have he : (fun j => q (R j))=f := funext hd
     change headRadixValue (n+2) (fun j => q (R j))=a; rw [he,hf]
 /-- Three in-capacity values have a common framed endpoint (Lemma 7). -/
@@ -118,7 +120,7 @@ private theorem zero_bind_iff {k d : ℕ} {ρ : Type} (X : HeadReg k d) (w : Lis
     exact ⟨_,p,(uniformZero_iff X w p p _).mpr ⟨rfl,rfl⟩,h⟩
 private theorem fail_inv {k : ℕ} {ρ : Type} {w : List Bool} {p q : HeadPos k w.length}
     {r : ρ} (h : HeadExec w (.fail : HeadProg k ρ) p r q) : False := by cases h
-private def requireNoFlag {k : ℕ} (P : HeadProg k Bool) : HeadProg k Unit := headBind P (fun f => if f then .fail else .ret ())
+def requireNoFlag {k : ℕ} (P : HeadProg k Bool) : HeadProg k Unit := headBind P (fun f => if f then .fail else .ret ())
 private theorem noFlag_iff {k : ℕ} (P : HeadProg k Bool) (w : List Bool) (p q : HeadPos k w.length) :
     HeadExec w (requireNoFlag P) p () q ↔ HeadExec w P p false q := by
   unfold requireNoFlag; rw [headExec_bind_iff]; constructor
@@ -201,7 +203,7 @@ private theorem seq_ret_iff {k : ℕ} {ρ : Type} (P : HeadProg k Unit) (w : Lis
   · rintro ⟨ha,h⟩
     subst a
     exact ⟨q,h,HeadExec.ret r q⟩
-private def repeatBody {k d : ℕ} (X : HeadReg k d) (P : HeadProg k Unit) (_ : Unit) :
+def repeatBody {k d : ℕ} (X : HeadReg k d) (P : HeadProg k Unit) (_ : Unit) :
     HeadProg k (Unit⊕Unit) := headBind (uniformZero X) fun b =>
     if b then .ret (.inr ()) else headSeq (headSeq (uniformShift false X) P) (.ret (.inl ()))
 /-- While X is nonzero, decrement X, then execute P (Holzer, Lemma 7). -/
@@ -217,34 +219,34 @@ private theorem repeatBody_iff {k d : ℕ} (X : HeadReg k d) (P : HeadProg k Uni
     HeadExec w (repeatBody X P s) p r q ↔ if V X p=0 then r=.inr () ∧ q=p else r=.inl () ∧ HeadExec w (headSeq (uniformShift false X) P) p () q := by
   unfold repeatBody; rw [zero_bind_iff]
   by_cases hz : V X p=0
-  · rw [if_pos hz,if_pos (decide_eq_true hz),headExec_ret_iff]
+  · rw [ite_eq_left hz,ite_eq_left (decide_eq_true hz),headExec_ret_iff]
   · have hn : ¬ decide (V X p=0)=true := by simp [hz]
-    rw [if_neg hz,if_neg hn,seq_ret_iff]
+    rw [ite_eq_right hz,ite_eq_right hn,seq_ret_iff]
 /-- One exact unrolling of the counted loop, including failure of its body (Lemma 7). -/
 theorem uniformRepeat_unroll {k d : ℕ} (X : HeadReg k d) (P : HeadProg k Unit)
     (w : List Bool) (p q : HeadPos k w.length) :
     HeadExec w (uniformRepeat X P) p () q ↔ if V X p=0 then q=p else ∃ u, HeadExec w (headSeq (uniformShift false X) P) p () u ∧ HeadExec w (uniformRepeat X P) u () q := by
   unfold uniformRepeat; rw [loop_iff]
   by_cases hz : V X p=0
-  · rw [if_pos hz]
+  · rw [ite_eq_left hz]
     constructor
     · rintro (h | ⟨s,u,h,_hr⟩)
-      · have he := (repeatBody_iff X P w p q () _).mp h; rw [if_pos hz] at he; exact he.2
-      · have he := (repeatBody_iff X P w p u () (.inl s)).mp h; rw [if_pos hz] at he
+      · have he := (repeatBody_iff X P w p q () _).mp h; rw [ite_eq_left hz] at he; exact he.2
+      · have he := (repeatBody_iff X P w p u () (.inl s)).mp h; rw [ite_eq_left hz] at he
         cases he.1
     · intro h; apply Or.inl; apply (repeatBody_iff X P w p q () _).mpr
-      rw [if_pos hz]; exact ⟨rfl,h⟩
-  · rw [if_neg hz]
+      rw [ite_eq_left hz]; exact ⟨rfl,h⟩
+  · rw [ite_eq_right hz]
     constructor
     · rintro (h | ⟨s,u,h,hr⟩)
-      · have he := (repeatBody_iff X P w p q () (.inr ())).mp h; rw [if_neg hz] at he
+      · have he := (repeatBody_iff X P w p q () (.inr ())).mp h; rw [ite_eq_right hz] at he
         cases he.1
       · cases s
-        have he := (repeatBody_iff X P w p u () _).mp h; rw [if_neg hz] at he
+        have he := (repeatBody_iff X P w p u () _).mp h; rw [ite_eq_right hz] at he
         exact ⟨u,he.2,hr⟩
     · rintro ⟨u,h,hr⟩
       refine Or.inr ⟨(),u,?_,hr⟩
-      apply (repeatBody_iff X P w p u () _).mpr; rw [if_neg hz]; exact ⟨rfl,h⟩
+      apply (repeatBody_iff X P w p u () _).mpr; rw [ite_eq_right hz]; exact ⟨rfl,h⟩
 /-- Exact relational powers of the decrement-then-body step (Lemma 7). -/
 def UniformCountedSteps {k : ℕ} (w : List Bool) (P : HeadProg k Unit) :
     ℕ → HeadPos k w.length → HeadPos k w.length → Prop
@@ -257,9 +259,9 @@ theorem uniformRepeat_iff {k d : ℕ} (X : HeadReg k d) (P : HeadProg k Unit) (w
     HeadExec w (uniformRepeat X P) p () q ↔ UniformCountedSteps w (headSeq (uniformShift false X) P) (V X p) p q := by
   have aux : ∀ n (u v : HeadPos k w.length), V X u=n → (HeadExec w (uniformRepeat X P) u () v ↔ UniformCountedSteps w (headSeq (uniformShift false X) P) n u v) := by
     intro n; induction n with
-    | zero => intro u v hu; rw [uniformRepeat_unroll,if_pos hu,UniformCountedSteps]
+    | zero => intro u v hu; rw [uniformRepeat_unroll,ite_eq_left hu,UniformCountedSteps]
     | succ n ih =>
-        intro u v hu; rw [uniformRepeat_unroll,if_neg (by omega : V X u≠0),UniformCountedSteps]
+        intro u v hu; rw [uniformRepeat_unroll,ite_eq_right (by omega : V X u≠0),UniformCountedSteps]
         have hcount : ∀ t, HeadExec w (headSeq (uniformShift false X) P) u () t → V X t=n := by
           intro t ht
           obtain ⟨s,hs,hb⟩ := (headExec_seq_iff w _ _ u t ()).mp ht
@@ -292,7 +294,7 @@ theorem uniformRepeat_frame_zero {k d : ℕ} (X : HeadReg k d) (P : HeadProg k U
         obtain ⟨hv,hz⟩ := ih t v (by omega) hr
         exact ⟨transfer_frame_trans (transfer_frame_trans (transfer_frame_left hf) (transfer_frame_right (hframe s t hb))) hv,hz⟩
   exact aux _ p q rfl ((uniformRepeat_iff X P w hval p q).mp h)
-private def tripleStep {k d : ℕ} (L : UniformRegTriple k d) (up : Bool) : HeadProg k Unit := headSeq (uniformShift false L.x) (headSeq (uniformShift up L.y) (uniformShift true L.z))
+def tripleStep {k d : ℕ} (L : UniformRegTriple k d) (up : Bool) : HeadProg k Unit := headSeq (uniformShift false L.x) (headSeq (uniformShift up L.y) (uniformShift true L.z))
 private theorem tripleStep_det {k d : ℕ} (L : UniformRegTriple k d) (up : Bool) :
     HeadDet (tripleStep L up) := headSeq_det (uniformShift_det false L.x) (headSeq_det (uniformShift_det up L.y) (uniformShift_det true L.z))
 private theorem tripleStep_sound {k d : ℕ} (L : UniformRegTriple k d) (up : Bool)
@@ -336,12 +338,12 @@ theorem uniformConsume_iff {k d : ℕ} (L : UniformRegTriple k d) (up : Bool) (w
   have aux : ∀ n (p q : HeadPos k w.length), V L.x p=n → (HeadExec w (uniformConsume L up) p () q ↔ HeadFrame L.heads p q ∧ V L.x q=0 ∧ (V L.y q:ℤ)=(V L.y p:ℤ)+uniformDelta up n ∧ V L.z q=V L.z p+n) := by
     intro n; induction n with
     | zero =>
-        intro p q hn; rw [uniformConsume,uniformRepeat_unroll,if_pos hn,delta_zero]; constructor
+        intro p q hn; rw [uniformConsume,uniformRepeat_unroll,ite_eq_left hn,delta_zero]; constructor
         · intro h; subst q; exact ⟨transfer_frame_refl _ _,hn,by omega,by omega⟩
         · rintro ⟨hf,hx,hy,hz⟩
           exact uniformTriple_unique L hf (transfer_frame_refl _ _) (by omega) (by omega) (by omega)
     | succ n ih =>
-        intro p q hn; rw [uniformConsume,uniformRepeat_unroll,if_neg (by omega : V L.x p≠0)]
+        intro p q hn; rw [uniformConsume,uniformRepeat_unroll,ite_eq_right (by omega : V L.x p≠0)]
         have hd := delta_succ up n
         constructor
         · rintro ⟨u,hu,hr⟩
@@ -362,7 +364,7 @@ theorem uniformConsume_iff {k d : ℕ} (L : UniformRegTriple k d) (up : Bool) (w
             ⟨transfer_frame_trans (frame_symm hf') hf,hx,by omega,by omega⟩⟩
   exact aux _ p q rfl
 -- The restoration transfer is invoked only where its capacity guard is proved.
-private def restore {k d : ℕ} (L : UniformRegTriple k d) : HeadProg k Unit := transferScaled (uniformZero L.z) (headCarry false d L.z) (headCarry true d L.x) 1
+def restore {k d : ℕ} (L : UniformRegTriple k d) : HeadProg k Unit := transferScaled (uniformZero L.z) (headCarry false d L.z) (headCarry true d L.x) 1
 private theorem restore_det {k d : ℕ} (L : UniformRegTriple k d) : HeadDet (restore L) := transfer_scaled_det _ _ _ (uniformZero_det L.z) (headCarry_det false d L.z) (headCarry_det true d L.x) 1
 private theorem restore_iff {k d : ℕ} (L : UniformRegTriple k d) (w : List Bool)
     (p q : HeadPos k w.length) (hc : V L.z p+V L.x p<headCap w.length d) :
@@ -465,12 +467,20 @@ theorem uniformSub_iff {k d : ℕ} (L : UniformRegTriple k d) (w : List Bool)
   · rintro ⟨hc,hf,hx,hy,hz⟩; exact ⟨hf,hy,by omega,hz⟩
 /-- A finite comparison result, independent of register capacity (Lemma 7). -/
 inductive UniformRegOrder where | less | equal | greater
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- The comparison result has exactly three values. -/
+instance : Fintype UniformRegOrder where
+  elems := {.less, .equal, .greater}
+  complete := by
+    intro x
+    cases x <;> simp
+
 def uniformOrder (x y : ℕ) : UniformRegOrder := if x<y then .less else if x=y then .equal else .greater
-private def compareBody {k d : ℕ} (L : UniformRegTriple k d) (_ : Unit) : HeadProg k (Unit⊕UniformRegOrder) := headBind (uniformZero L.x) fun a => headBind (uniformZero L.y) fun b =>
+def compareBody {k d : ℕ} (L : UniformRegTriple k d) (_ : Unit) : HeadProg k (Unit⊕UniformRegOrder) := headBind (uniformZero L.x) fun a => headBind (uniformZero L.y) fun b =>
     if a then .ret (.inr (if b then .equal else .less))
     else if b then .ret (.inr .greater) else headSeq (tripleStep L false) (.ret (.inl ()))
-private def compareRaw {k d : ℕ} (L : UniformRegTriple k d) : HeadProg k UniformRegOrder := .loop (inferInstance : Fintype Unit) (compareBody L) ()
+def compareRaw {k d : ℕ} (L : UniformRegTriple k d) : HeadProg k UniformRegOrder := .loop (inferInstance : Fintype Unit) (compareBody L) ()
 private theorem compareRaw_det {k d : ℕ} (L : UniformRegTriple k d) : HeadDet (compareRaw L) := by
   unfold compareRaw; apply HeadDet.loop; intro _; unfold compareBody; apply HeadDet.bind (uniformZero_det L.x); intro a; apply HeadDet.bind (uniformZero_det L.y); intro b
   cases a <;> cases b <;> first | exact HeadDet.ret _ | exact headSeq_det (tripleStep_det L false) (HeadDet.ret _)
@@ -503,18 +513,18 @@ private theorem compareRaw_returns {k d : ℕ} (L : UniformRegTriple k d) (w : L
     obtain ⟨hvu,hb⟩ := hb
     subst v
     by_cases hxu : V L.x u=0 <;> by_cases hyu : V L.y u=0
-    · rw [ha,hb,if_pos (decide_eq_true hxu),if_pos (decide_eq_true hyu)]
+    · rw [ha,hb,ite_eq_left (decide_eq_true hxu),ite_eq_left (decide_eq_true hyu)]
       apply transfer_returns_ret; exact ⟨⟨hf,hx,hy⟩,by rw [← hord]; simp [uniformOrder,hxu,hyu]⟩
-    · rw [ha,hb,if_pos (decide_eq_true hxu),if_neg (by simp [hyu])]
+    · rw [ha,hb,ite_eq_left (decide_eq_true hxu),ite_eq_right (by simp [hyu])]
       apply transfer_returns_ret
       have hlt : V L.x u<V L.y u := by omega
       exact ⟨⟨hf,hx,hy⟩,by rw [← hord]; simp [uniformOrder,hlt]⟩
-    · rw [ha,hb,if_neg (by simp [hxu]),if_pos (decide_eq_true hyu)]
+    · rw [ha,hb,ite_eq_right (by simp [hxu]),ite_eq_left (decide_eq_true hyu)]
       apply transfer_returns_ret
       have hn : ¬ V L.x u<V L.y u := by omega
       have he : V L.x u≠V L.y u := by omega
       exact ⟨⟨hf,hx,hy⟩,by rw [← hord]; simp [uniformOrder,hn,he]⟩
-    · rw [ha,hb,if_neg (by simp [hxu]),if_neg (by simp [hyu])]
+    · rw [ha,hb,ite_eq_right (by simp [hxu]),ite_eq_right (by simp [hyu])]
       have hp := headRegValue_bound L.x p
       have hq := headRegValue_bound L.y u
       have hs : TransferReturns w (tripleStep L false) u (fun _ v =>

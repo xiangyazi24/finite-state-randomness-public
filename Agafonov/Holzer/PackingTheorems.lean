@@ -1,8 +1,10 @@
-import Agafonov.Holzer.PackingStatement
-import Agafonov.Holzer.HolzerGenLemmaTwelveHolds
-import Agafonov.Holzer.GenPackBackward
-import Agafonov.Holzer.GenPackForward
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.PackingStatement
+public import Agafonov.Holzer.HolzerGenLemmaTwelveHolds
+public import Agafonov.Holzer.GenPackBackward
+public import Agafonov.Holzer.GenPackForward
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Packing and propagation of nonuniform head equalities
@@ -37,10 +39,10 @@ head count for the tuple alphabet. Both directions follow from
 the general-alphabet version of Lemma 12 and exact BP packing. -/
 theorem HolzerLemmaTwentyStatement_holds : HolzerLemmaTwentyStatement := by
   intro α hα hn k l hk hl det L
-  letI : Fintype α := hα
-  letI : Nonempty α := hn
-  letI : Fintype (HolzerTupleAlphabet α k) := holzerPackTupleFintype α k
-  letI : Nonempty (HolzerTupleAlphabet α k) := holzerPackTupleNonempty α k
+  let : Fintype α := hα
+  let : Nonempty α := hn
+  let : Fintype (HolzerTupleAlphabet α k) := holzerPackTupleFintype α k
+  let : Nonempty (HolzerTupleAlphabet α k) := holzerPackTupleNonempty α k
   have horig : HolzerNuClass α (k*l) det false =
       HolzerGenBPClass α (k*l) det :=
     HolzerGenLemmaTwelveStatement_holds α (k*l) (Nat.mul_pos hk hl) det
@@ -56,10 +58,10 @@ theorem HolzerLemmaTwentyStatement_holds : HolzerLemmaTwentyStatement := by
 one additional head over the packed alphabet. -/
 theorem HolzerLemmaTwentyOneStatement_holds : HolzerLemmaTwentyOneStatement := by
   intro α hα hn k l hk hl det L
-  letI : Fintype α := hα
-  letI : Nonempty α := hn
-  letI : Fintype (HolzerTupleAlphabet α k) := holzerPackTupleFintype α k
-  letI : Nonempty (HolzerTupleAlphabet α k) := holzerPackTupleNonempty α k
+  let : Fintype α := hα
+  let : Nonempty α := hn
+  let : Fintype (HolzerTupleAlphabet α k) := holzerPackTupleFintype α k
+  let : Nonempty (HolzerTupleAlphabet α k) := holzerPackTupleNonempty α k
   have horig : HolzerNuClass α (k*l+1) det false =
       HolzerGenBPClass α (k*l+1) det :=
     HolzerGenLemmaTwelveStatement_holds α (k*l+1) (Nat.succ_pos (k*l)) det
@@ -75,9 +77,9 @@ alphabet scales by a positive factor. Apply the equality to the
 tuple alphabet between the two applications of Lemma 20. -/
 theorem HolzerTheoremTwentyTwoStatement_holds : HolzerTheoremTwentyTwoStatement := by
   intro k l r hk hl hr det he α hα hn
-  letI : Fintype α := hα
-  letI : Fintype (HolzerTupleAlphabet α k) := holzerPackTupleFintype α k
-  letI : Nonempty (HolzerTupleAlphabet α k) := holzerPackTupleNonempty α k
+  let : Fintype α := hα
+  let : Fintype (HolzerTupleAlphabet α k) := holzerPackTupleFintype α k
+  let : Nonempty (HolzerTupleAlphabet α k) := holzerPackTupleNonempty α k
   have hpacked : HolzerNuClass (HolzerTupleAlphabet α k) l det false =
       HolzerNuClass (HolzerTupleAlphabet α k) r det false :=
     he (HolzerTupleAlphabet α k) inferInstance inferInstance
@@ -152,8 +154,8 @@ and over every finite nonempty alphabet. Sandwich a given level
 between the original level and an equal dyadic multiple. -/
 theorem HolzerCorollaryTwentyThreeStatement_holds : HolzerCorollaryTwentyThreeStatement := by
   intro k hk det he j hkj α hα hn
-  letI : Fintype α := hα
-  letI : Nonempty α := hn
+  let : Fintype α := hα
+  let : Nonempty α := hn
   have hj : 0 < j := lt_of_lt_of_le hk hkj
   have hbound : j ≤ (2 : ℕ)^j*k := holzerPackDyadicBound k hk j
   have hdyadic : HolzerNuClass α k det false =

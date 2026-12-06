@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.DefinedTimeStatements
-import Agafonov.MultiheadLanguage.Theorem12MotionCompiler
+module
+public import Agafonov.MultiheadLanguage.DefinedTimeStatements
+public import Agafonov.MultiheadLanguage.Theorem12MotionCompiler
+@[expose] public section
 
 /-!
 # Canonical runs and right-marker halts
@@ -161,11 +163,11 @@ theorem oneWayDataIndependent_of_terminal_at_right {α : Type} {k q : ℕ}
   intro w t c hpad i
   change c.pos i = (if Live w.length t then g w.length t i else w.length)
   rcases padded_reach_or_blocked hpad with hc | ⟨s, hs, hc, hb⟩
-  · rw [if_pos (show Live w.length t from ⟨w, c, rfl, hc⟩)]
+  · rw [ite_eq_left (show Live w.length t from ⟨w, c, rfl, hc⟩)]
     exact hg w t c hc i
   · rw [hRight w s c hc hb i]
     by_cases h : Live w.length t
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       obtain ⟨v, d, hw, hd⟩ := h
       have hupper : g w.length t i ≤ w.length := by
         rw [← hw, ← hg v t d hd i]
@@ -176,7 +178,7 @@ theorem oneWayDataIndependent_of_terminal_at_right {α : Type} {k q : ℕ}
           _ = g w.length s i := hg w s c hc i
           _ ≤ g w.length t i := hm w.length i hs
       exact le_antisymm hlower hupper
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
 
 /-- Theorem 12 for a source with defined-time agreement whose finite
 maximal computations all end with every head on the right marker. -/

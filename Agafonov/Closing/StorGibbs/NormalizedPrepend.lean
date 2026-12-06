@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.PrependContinuity
+module
+public import Agafonov.Closing.StorGibbs.PrependContinuity
+@[expose] public section
 
 /-!
 # Normalized word prepend laws
@@ -110,8 +112,8 @@ theorem normalizedPrependMeasure_probability {b : ℕ} (φ h : (ℕ → Fin b) �
     IsProbabilityMeasure (normalizedPrependMeasure φ h p n x) := by
   constructor
   unfold normalizedPrependMeasure
-  rw [Measure.finsetSum_apply]
-  simp only [Measure.smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
+  rw [_root_.sum_apply]
+  simp only [smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_sum_of_nonneg (fun w _ => (normalizedPrependWeight_pos φ h p hpos _ _).le),
     normalizedPrependWeight_sum φ h p hpos hh, ENNReal.ofReal_one]
 

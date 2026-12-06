@@ -1,8 +1,10 @@
-import Agafonov.Holzer.ComplexityStatement
-import Agafonov.Holzer.BranchingProgramProof
-import Agafonov.Holzer.SubsetKernel
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Agafonov.Holzer.BranchingProgramProof
+public import Agafonov.Holzer.SubsetKernel
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Uniform machines as polynomial nonuniform machines

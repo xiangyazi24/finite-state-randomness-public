@@ -1,9 +1,11 @@
-import Agafonov.Wall1949.WallOVTopGapMetric
-import Agafonov.Wall1949.WallOVMetricInteger
-import Agafonov.Wall1949.WallOVMetricBase
-import Agafonov.Wall1949.WallOVProductLimit
-import Agafonov.Wall1949.WallOVFourierSample
-import Agafonov.Wall1949.WallOVSampleTranslation
+module
+public import Agafonov.Wall1949.WallOVTopGapMetric
+public import Agafonov.Wall1949.WallOVMetricInteger
+public import Agafonov.Wall1949.WallOVMetricBase
+public import Agafonov.Wall1949.WallOVProductLimit
+public import Agafonov.Wall1949.WallOVFourierSample
+public import Agafonov.Wall1949.WallOVSampleTranslation
+@[expose] public section
 
 /-!
 # Integer translation can destroy membership in Wall's Class V
@@ -59,7 +61,7 @@ private theorem all_test_envelopes {β : ℝ} {W : FourierWitness β} {J0 : ℕ}
 theorem classV_integer_translation_counterexample :
     ∃ R : WallRealBaseFamily, ∃ x : ℝ,
       x ∈ Ioo (0 : ℝ) 1 ∧ WallClassV R x ∧ ¬ WallClassV R (x+1) := by
-  letI : IsProbabilityMeasure (volume.restrict G) := ⟨by
+  let : IsProbabilityMeasure (volume.restrict G) := ⟨by
     rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter, Real.volume_Ioo]
     norm_num [G]⟩
   have hall : ∀ᵐ β ∂(volume.restrict G), β ∈ G ∧ WallUD (fun n : ℕ => β^n) ∧

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorClockMacroBlock
-import Agafonov.Closing.Heads.PairedMacroAtoms
+module
+public import Agafonov.Closing.Heads.SelectorClockMacroBlock
+public import Agafonov.Closing.Heads.PairedMacroAtoms
+@[expose] public section
 
 /-!
 # Bounded root support for the paired selector's physical markers
@@ -117,14 +119,14 @@ theorem selectorPairedBlock_of_marker {q : ℕ} (R : SelectionRule 2 1 (Fin q))
     intro i
     have hi : selectorPairedHistoryQueries R s.1.val.val.1 false m.source i ∈ Q := hQ
       (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
-    simpa only [x,selectorMarkerPatch,dif_pos hi] using h i
+    simpa only [x,selectorMarkerPatch,dite_eq_left hi] using h i
   have hv : selectorPairedWord R s.2.val.val.1 true x m.front.length = m.front := by
     apply (selectorPairedHistory_iff R s.2.val.val.1 true m.front x).mpr
     have h := (selectorPairedHistory_iff R s.2.val.val.1 true m.front m.roots).mp m.frontRealizes
     intro i
     have hi : selectorPairedHistoryQueries R s.2.val.val.1 true m.front i ∈ Q := hQ
       (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
-    simpa only [x,selectorMarkerPatch,dif_pos hi] using h i
+    simpa only [x,selectorMarkerPatch,dite_eq_left hi] using h i
   unfold selectorPairedBlock
   rw [selectorClockBlock_of_word R D hD false s.1 t.1 B H x m.source hsource hu m.sourceExit m.sourceTags,
     selectorClockBlock_of_word R D hD true s.2 t.2 B H x m.front hfront hv m.frontExit m.frontTags]

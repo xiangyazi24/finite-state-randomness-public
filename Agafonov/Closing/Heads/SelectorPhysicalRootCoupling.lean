@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPhysicalTrailerRoots
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalTrailerRoots
+@[expose] public section
 
 /-!
 # Physical-to-free root-cylinder coupling in the adaptive corridor

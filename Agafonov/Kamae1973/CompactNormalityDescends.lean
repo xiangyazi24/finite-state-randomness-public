@@ -1,9 +1,11 @@
-import Agafonov.Kamae1973.CompactContinuityCylinders
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Agafonov.WeightedNormality
-import Agafonov.Kamae1973.CompactEmpiricalFrequency
-import Mathlib.Data.Finset.Card
-import Mathlib.Order.Interval.Finset.Nat
+module
+public import Agafonov.Kamae1973.CompactContinuityCylinders
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Agafonov.WeightedNormality
+public import Agafonov.Kamae1973.CompactEmpiricalFrequency
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Order.Interval.Finset.Nat
+@[expose] public section
 
 /-!
 # Normality descends through finite continuity quantizations
@@ -160,7 +162,8 @@ theorem compactCollective_quantize
           (fun i => ξ (τ i) ∈ quantizationCell q a)).card := by
     rw [wordCount_eq_filter_card]
     apply congrArg Finset.card
-    ext i
+    apply Finset.filter_congr
+    intro i _
     simp [prefixList, quantizeSequence, quantizationCell]
   have hfreq :=
     compactCollective_frequency_tendsto P ξ τ hξ

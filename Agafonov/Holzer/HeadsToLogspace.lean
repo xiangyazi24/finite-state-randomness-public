@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HeadsTrack
-import Agafonov.Holzer.TrackCompile
-import Agafonov.Holzer.UniformCorollaries
+module
+public import Agafonov.Holzer.HeadsTrack
+public import Agafonov.Holzer.TrackCompile
+public import Agafonov.Holzer.UniformCorollaries
+@[expose] public section
 
 /-!
 # Holzer, Theorem 6 (Hartmanis), forward half: heads to logspace

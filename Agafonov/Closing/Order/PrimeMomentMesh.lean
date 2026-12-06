@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NullKernelProgressions
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.Algthermo.NullKernelProgressions
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 /-!
 # Interpolation between dyadic moment cutoffs

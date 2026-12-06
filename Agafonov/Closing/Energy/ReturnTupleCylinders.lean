@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnTupleUngrouping
-import Agafonov.Algthermo.UniformProjection
+module
+public import Agafonov.Closing.Energy.ReturnTupleUngrouping
+public import Agafonov.Algthermo.UniformProjection
+@[expose] public section
 
 /-!
 # Finite-horizon cylinders of return tuples
@@ -308,11 +310,11 @@ theorem returnTupleCylinders_compl_mass {b n H : ℕ} (hb : 2 ≤ b) {v : List (
     · unfold outside
       split_ifs <;> first | exact hq0 Y | exact le_rfl
   have hit : (∑' Y, inside Y) = ∑ Y ∈ T, q Y := by
-    rw [tsum_eq_sum (s := T) (fun Y hY => by simp only [inside, if_neg hY])]
-    exact Finset.sum_congr rfl fun Y hY => if_pos hY
+    rw [tsum_eq_sum (s := T) (fun Y hY => by simp only [inside, ite_eq_right hY])]
+    exact Finset.sum_congr rfl fun Y hY => ite_eq_left hY
   have hsum : (∑' Y, outside Y) + (∑' Y, inside Y) = 1 := by
     rw [← ho.tsum_add hi, ← hq.tsum_eq]
-    exact tsum_congr fun Y => by by_cases h : Y ∈ T <;> simp only [inside, outside, h, if_true, if_false,
+    exact tsum_congr fun Y => by by_cases h : Y ∈ T <;> simp only [inside, outside, h, ite_true, ite_false,
       add_zero, zero_add]
   change (∑' Y, outside Y) = _
   rw [returnTupleCylinders_mass (show 0 < b by omega) T hH]

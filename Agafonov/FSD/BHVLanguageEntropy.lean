@@ -1,4 +1,6 @@
-import Agafonov.FSD.StatementsBHV
+module
+public import Agafonov.FSD.StatementsBHV
+@[expose] public section
 
 /-!
 # Prefix covers and finite-state genericity
@@ -114,7 +116,7 @@ theorem genericAvoidsNowhereDense_holds : genericAvoidsNowhereDenseStatement := 
     rw [List.length_append, show (pref S n).length = n by simp [pref]] at hc
     exact hc hn
   · intro h M
-    by_contra! hm
+    by_contra hm
     apply h {S} _ rfl
     refine ⟨M, ?_⟩
     intro w T hT hw

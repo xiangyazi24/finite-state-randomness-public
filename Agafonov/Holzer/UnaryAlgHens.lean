@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgAffRT
-import Agafonov.Holzer.UnaryPassTrans
+module
+public import Agafonov.Holzer.UnaryAlgAffRT
+public import Agafonov.Holzer.UnaryPassTrans
+@[expose] public section
 
 /-!
 # Hensel division of a slot by a register (Theorem 17, register layer)
@@ -200,9 +202,9 @@ theorem hPass1_exec (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L 
         if wr then ∑ l ∈ range w, henq B D inv (fun l => dg B x l) l * B ^ l else x := by
       rw [hc0]
       cases wr
-      · simp only [hO, Bool.false_eq_true, if_false]
+      · simp only [hO, Bool.false_eq_true, ite_false]
         rw [sum_dg, Nat.mod_eq_of_lt hx]
-      · simp only [hO, if_true]
+      · simp only [hO, ite_true]
     rw [e1] at hex
     exact hex
 

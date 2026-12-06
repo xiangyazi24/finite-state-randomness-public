@@ -1,5 +1,7 @@
-import Agafonov.WeightedSchnorrStimm
-import Agafonov.WeightedNormality
+module
+public import Agafonov.WeightedSchnorrStimm
+public import Agafonov.WeightedNormality
+@[expose] public section
 
 /-!
 # Finite-state martingale characterization of normality

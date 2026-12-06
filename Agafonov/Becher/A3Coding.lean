@@ -1,14 +1,16 @@
-import Agafonov.Becher.A3CodingDefect
-import Agafonov.Becher.A3CodingCount
-import Agafonov.Becher.A3TheoremOne
-import Agafonov.Becher.A3SerialRatio
-import Agafonov.Becher.A3LineFair
-import Agafonov.Becher.A2PrefixCodes
-import Agafonov.Becher.Bch54AcceptedRecords
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3CodingDefect
+public import Agafonov.Becher.A3CodingCount
+public import Agafonov.Becher.A3TheoremOne
+public import Agafonov.Becher.A3SerialRatio
+public import Agafonov.Becher.A3LineFair
+public import Agafonov.Becher.A2PrefixCodes
+public import Agafonov.Becher.Bch54AcceptedRecords
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Coding estimates for finite serial schedules
@@ -90,7 +92,7 @@ private theorem coding_law_pos {a b q : ℕ}
     (hc : M.allowed p c) : 0 < codingLaw M π (p,c) := by
   classical
   unfold codingLaw
-  rw [if_pos hc]
+  rw [ite_eq_left hc]
   exact div_pos hp (Nat.cast_pos.mpr (M.degree_pos ha hb p))
 
 private theorem coding_edge_limit {a b q : ℕ}
@@ -109,7 +111,7 @@ private theorem coding_edge_limit {a b q : ℕ}
         atTop (𝓝 (π p / (M.degree p : ℝ))) := by
       simpa only [sub_add_cancel, zero_add] using h
     unfold codingLaw
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     exact hl.congr (fun t => (coding_frequency_eq M x y p c t).symm)
   · have hnone : ¬ ∃ t, codingObservation M x y t = (p,c) := by
       rintro ⟨t,ht⟩
@@ -117,7 +119,7 @@ private theorem coding_edge_limit {a b q : ℕ}
       rw [ht] at h
       exact hc h
     unfold codingLaw
-    rw [if_neg hc]
+    rw [ite_eq_right hc]
     apply tendsto_const_nhds.congr
     intro t
     rw [coding_frequency_eq, coding_edge_unseen M x y p c hnone]
@@ -149,7 +151,7 @@ theorem coding_class_limit {a b q : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
   obtain ⟨π,hπ⟩ := M.exists_componentLaw hpa hpb K hK
   exact ⟨K,π,T,hK,hπ,hT,M.localBalanced_class_tendsto hpa hpb x y hB K hK T hT π hπ⟩
 
-private def codingPrimary {a b : ℕ} (c : Fin a ⊕ Fin b) : ℕ :=
+def codingPrimary {a b : ℕ} (c : Fin a ⊕ Fin b) : ℕ :=
   match c with
   | .inl _ => 1
   | .inr _ => 0
@@ -379,7 +381,7 @@ theorem coding_stationary_ratio {a b d q : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (h
     ENNReal.tendsto_ofReal (tendsto_const_nhds.mul hr)
   refine ⟨hA,?_⟩
   unfold SerialTransducer.normalizedRatio
-  rw [if_pos hacc]
+  rw [ite_eq_left hacc]
   calc
     _ = liminf (fun t => ENNReal.ofReal (u *
         ((((codingOutput C x y t).length : ℝ)/(t : ℝ)) /
@@ -400,7 +402,7 @@ theorem coding_stationary_ratio {a b d q : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (h
           ENNReal.ofReal u *
             (((codingOutput C x y t).length : ℝ≥0∞) /
               ((M.run x y t).left : ℝ≥0∞))) = _
-      rw [if_neg hl.ne']
+      rw [ite_eq_right hl.ne']
       have hquot :
           (((codingOutput C x y t).length : ℝ)/(t : ℝ)) /
             (((M.run x y t).left : ℝ)/(t : ℝ)) =
@@ -518,11 +520,11 @@ theorem balancedCoding_of_stationary (hcost : StationarySliceCostStatement) :
 
 /-! ### Uniform finite paths and stationary expectations -/
 
-private def codingNext {a q : ℕ} (M : CompleteDriver a a (Fin q))
+def codingNext {a q : ℕ} (M : CompleteDriver a a (Fin q))
     (p : Fin q) (c : Fin a) : Fin q :=
   (M.table p).elim (fun f => f c) (fun f => f c)
 
-private def codingEdge {a q : ℕ} (M : CompleteDriver a a (Fin q))
+def codingEdge {a q : ℕ} (M : CompleteDriver a a (Fin q))
     (p : Fin q) (c : Fin a) : Fin q × (Fin a ⊕ Fin a) :=
   (p,(M.table p).elim (fun _ => .inl c) (fun _ => .inr c))
 

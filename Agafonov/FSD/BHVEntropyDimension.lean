@@ -1,5 +1,7 @@
-import Agafonov.FSD.BHVClassCompression
-import Agafonov.FSD.BHVUniformBlockCode
+module
+public import Agafonov.FSD.BHVClassCompression
+public import Agafonov.FSD.BHVUniformBlockCode
+@[expose] public section
 
 /-!
 # Class compression and aligned entropy
@@ -33,7 +35,7 @@ private theorem infimum_supremum_eq_of_uniform {A C : Type*} [Nonempty C]
     (⨅ c, ⨆ x, r c x) = ⨅ l, ⨆ x, h l x := by
   classical
   by_cases hn : Nonempty A
-  · letI : Nonempty A := hn
+  · let : Nonempty A := hn
     let R (c : C) := ⨆ x, r c x
     let H (l : ℕ) := ⨆ x, h l x
     have hrBdd (c : C) : BddAbove (Set.range (r c)) := by
@@ -66,7 +68,7 @@ private theorem infimum_supremum_eq_of_uniform {A C : Type*} [Nonempty C]
         simpa only [Function.comp_def, add_zero] using hl.le
       refine (ciInf_le hH l).trans (ciSup_le (fun x => (hd l x).trans ?_))
       exact add_le_add (le_ciSup (hrBdd c) x) hL
-  · letI : IsEmpty A := not_nonempty_iff.mp hn
+  · let : IsEmpty A := not_nonempty_iff.mp hn
     simp only [supremum_empty, ciInf_const]
 
 /-- The class compression infima equal the corresponding class entropy
@@ -77,7 +79,7 @@ theorem classCompression_eq_entropy (X : Set Sequence) :
     (⨅ C : {C : Compressor // C.IL}, ⨆ S : X, upperRatio C.1 S.1) =
       (⨅ l : ℕ, ⨆ S : X, upperBlockRate S.1 (l + 1)) := by
   obtain ⟨C, hC, _⟩ := exists_uniform_block_compressor 1 Nat.one_pos 1 zero_lt_one
-  letI : Nonempty {C : Compressor // C.IL} := ⟨⟨C, hC⟩⟩
+  let : Nonempty {C : Compressor // C.IL} := ⟨⟨C, hC⟩⟩
   constructor
   · apply infimum_supremum_eq_of_uniform
     · exact fun C S => (compressor_rates_bounded C.val S.val).1.1
@@ -111,7 +113,7 @@ theorem classDimensionBlockEntropy_of_classCompression
 private theorem singleton_supremum (S : Sequence) (f : Sequence → ℝ) :
     (⨆ T : ({S} : Set Sequence), f T.val) = f S := by
   let T : ({S} : Set Sequence) := ⟨S, rfl⟩
-  letI : Nonempty ({S} : Set Sequence) := ⟨T⟩
+  let : Nonempty ({S} : Set Sequence) := ⟨T⟩
   have he (U : ({S} : Set Sequence)) : U.val = S := U.property
   have hb : BddAbove (Set.range (fun U : ({S} : Set Sequence) => f U.val)) :=
     ⟨f S, Set.forall_mem_range.mpr (fun U => (congrArg f (he U)).le)⟩

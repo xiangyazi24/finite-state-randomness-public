@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownBlockEntropy
+module
+public import Agafonov.Algthermo.PushdownBlockEntropy
+@[expose] public section
 
 /-! Empirical conditioning for the local probability kernels of pushdown blocks. -/
 

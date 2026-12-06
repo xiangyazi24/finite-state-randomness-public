@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindFiniteExperiment
-import Agafonov.Closing.Heads.BlindUniformDraws
-import Agafonov.MatrixNormality.UniformWordConcentration
+module
+public import Agafonov.Closing.Heads.BlindFiniteExperiment
+public import Agafonov.Closing.Heads.BlindUniformDraws
+public import Agafonov.MatrixNormality.UniformWordConcentration
+@[expose] public section
 
 /-!
 # Centered target fluctuation in the blind stage
@@ -18,7 +20,7 @@ open scoped BigOperators ENNReal Classical
 
 noncomputable section
 
-private def blindCenteredStep {d : ℕ} (k : ℕ) (choice : List (Fin 2) → Option (Fin 2))
+def blindCenteredStep {d : ℕ} (k : ℕ) (choice : List (Fin 2) → Option (Fin 2))
     (coeff : List (Fin 2) → ℝ) (s : List (Fin 2) × ℝ) (a : Fin (2*d)) : List (Fin 2) × ℝ :=
   let b := blindNoisyStep choice s.1 (blindUniformDraw k a)
   let V := bitSign b-blindNoisySignMean ((k : ℝ)/d) (choice s.1)
@@ -130,7 +132,7 @@ theorem blindCenteredTrace_max_tail {d k : ℕ} (hd : 0 < d) (hk : k ≤ d)
     finiteUniformLaw (Fin L → Fin (2*d)) {v | ∃ n ≤ L,
       b < |(blindCenteredTrace k choice coeff ((List.ofFn v).take n)).2|} ≤
       (2*(L+1 : ℕ) : ℝ≥0∞)*ENNReal.ofReal (Real.exp (-b^2/(8*(L : ℝ)))) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let μ := finiteUniformLaw (Fin L → Fin (2*d))
   let Q := ENNReal.ofReal (Real.exp (-b^2/(8*(L : ℝ))))
   let E (n : Fin (L+1)) : Set (Fin L → Fin (2*d)) :=
@@ -157,7 +159,7 @@ theorem blindCenteredTrace_max_tail {d k : ℕ} (hd : 0 < d) (hk : k ≤ d)
         · intro i hi₀ hi₁
           simp [List.getElem_take,read,addr]
       have hset : {v : Fin L → Fin (2*d) | b < (blindCenteredTrace k choice f ((List.ofFn v).take n)).2} =
-        read ⁻¹' {v | b < (blindCenteredTrace k choice f (List.ofFn v)).2} := by ext v; simp only [Set.mem_setOf_eq,Set.mem_preimage,he]
+        read ⁻¹' {v | b < (blindCenteredTrace k choice f (List.ofFn v)).2} := by ext v; simp only [Set.mem_ofPred_eq,Set.mem_preimage,he]
       rw [hset,← Measure.map_apply hr.measurable (Set.toFinite _).measurableSet,hr.map_eq,
         finiteUniform_wordProb (by omega)]
       apply ENNReal.ofReal_le_ofReal
@@ -172,8 +174,8 @@ theorem blindCenteredTrace_max_tail {d k : ℕ} (hd : 0 < d) (hk : k ≤ d)
       intro v hv
       change b < |(blindCenteredTrace k choice coeff ((List.ofFn v).take n.val)).2| at hv
       rcases le_or_gt 0 (blindCenteredTrace k choice coeff ((List.ofFn v).take n.val)).2 with hp|hp
-      · exact Or.inl (by simpa only [A,Set.mem_setOf_eq,abs_of_nonneg hp] using hv)
-      · exact Or.inr (by simpa only [B,Set.mem_setOf_eq,blindCenteredTrace_neg,abs_of_neg hp] using hv)
+      · exact Or.inl (by simpa only [A,Set.mem_ofPred_eq,abs_of_nonneg hp] using hv)
+      · exact Or.inr (by simpa only [B,Set.mem_ofPred_eq,blindCenteredTrace_neg,abs_of_neg hp] using hv)
     exact (measure_mono hsub).trans ((measure_union_le _ _).trans (add_le_add
       (hrow coeff hcoeff n.val (Nat.le_of_lt_succ n.isLt))
       (hrow (fun u => -coeff u) (fun u => by simpa only [abs_neg] using hcoeff u) n.val (Nat.le_of_lt_succ n.isLt))))

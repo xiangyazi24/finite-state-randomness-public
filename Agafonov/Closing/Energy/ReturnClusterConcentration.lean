@@ -1,7 +1,9 @@
-import Agafonov.Closing.Energy.ReturnClusterMeanRates
-import Agafonov.Closing.Energy.ChannelBlockRates
-import Agafonov.Closing.Energy.TupleProbabilities
-import Agafonov.Closing.Energy.ReturnTupleUngrouping
+module
+public import Agafonov.Closing.Energy.ReturnClusterMeanRates
+public import Agafonov.Closing.Energy.ChannelBlockRates
+public import Agafonov.Closing.Energy.TupleProbabilities
+public import Agafonov.Closing.Energy.ReturnTupleUngrouping
+@[expose] public section
 
 /-!
 # Concentration of grouped return-cluster energies
@@ -90,9 +92,9 @@ theorem tupleProbability_ungrouping {Ω : Type*} {ℓ : Ω → ℝ}
   apply tsum_congr
   intro X
   by_cases h : P (returnTupleUngrouping n k X)
-  · simp only [h, if_true, plantingTupleWeight, plantingIIDTupleLaw]
+  · simp only [h, ite_true, plantingTupleWeight, plantingIIDTupleLaw]
     exact (returnTupleUngrouping_prod μ.mass X).symm
-  · simp only [h, if_false]
+  · simp only [h, ite_false]
 
 private theorem centered_length_sq_summable {Ω : Type*} {ℓ : Ω → ℝ}
     (p : PlantingLaw Ω ℓ) (h₂ : Summable (fun x => p.mass x * (ℓ x)^2))
@@ -195,8 +197,8 @@ private theorem finiteChannel_deviation_on_multiples {Ω I : Type*} [Fintype I] 
         intro y
         by_cases hy : G (List.ofFn y) s ≤ (n : ℝ) * (lo - K - δ) ∨
             (n : ℝ) * (hi + δ) ≤ G (List.ofFn y) s
-        · simp only [Q, hy, if_true]
-        · simp only [Q, hy, if_false]
+        · simp only [Q, hy, ite_true]
+        · simp only [Q, hy, ite_false]
       _ ≤ _ := channelBlockRate_deviation ν hlen step G m lo hi K V δ hδ hzeroG hmean
         hcenter hsq hvarV hcutG n hn s
   rw [tupleProbability_ungrouping μ hℓ n k]

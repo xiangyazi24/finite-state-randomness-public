@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectionCriterion
-import Agafonov.Relabel
+module
+public import Agafonov.Closing.Heads.SelectionCriterion
+public import Agafonov.Relabel
+@[expose] public section
 
 /-!
 # A one-head selector with a prescribed entrance prefix
@@ -22,7 +24,7 @@ noncomputable section
 entrance letter, or runs the finite continuation. -/
 abbrev GuardState (M : ℕ) (Q : Type) := Option (Fin M ⊕ Q)
 
-private def guardEntrance {M : ℕ} {Q : Type} (start : Q) (i : ℕ) : GuardState M Q :=
+def guardEntrance {M : ℕ} {Q : Type} (start : Q) (i : ℕ) : GuardState M Q :=
   if hi : i<M then some (Sum.inl ⟨i,hi⟩) else some (Sum.inr start)
 
 /-- Check the entrance prefix while using its original acceptance
@@ -53,7 +55,7 @@ private theorem entranceGuard_check_step {M : ℕ} {Q : Type}
     (keep : Q → Bool) (i : ℕ) (hi : i < M) (a : Fin 2) :
     (entranceGuard (M:=M) x preKeep start step keep).step (guardEntrance start i) a =
       if a = x i then guardEntrance start (i+1) else none := by
-  simp only [entranceGuard,guardEntrance,dif_pos hi]
+  simp only [entranceGuard,guardEntrance,dite_eq_left hi]
 
 /-- A continuation that starts with the required prefix reaches the
 designated state after exactly that prefix. -/
@@ -68,7 +70,7 @@ theorem entranceGuard_correct_prefix {M : ℕ} {Q : Type}
   | succ n ih =>
     rw [selector_run_prefix_succ,ih (by omega) (fun i hi => h i (by omega))]
     exact (entranceGuard_check_step x preKeep start step keep n (by omega) (y n)).trans
-      (if_pos (h n (by omega)))
+      (ite_eq_left (h n (by omega)))
 
 /-- With the correct entrance letters, the first live continuation
 state is reached at the entrance cutoff. -/
@@ -77,7 +79,7 @@ theorem entranceGuard_after_prefix {M : ℕ} {Q : Type}
     (keep : Q → Bool) (h : ∀ i < M, y i = x i) :
     let S := entranceGuard (M:=M) x preKeep start step keep
     S.run S.start (prefixList y M) = some (Sum.inr start) := by
-  simpa only [guardEntrance,dif_neg (Nat.lt_irrefl M)] using
+  simpa only [guardEntrance,dite_eq_right (Nat.lt_irrefl M)] using
     entranceGuard_correct_prefix x y preKeep start step keep M le_rfl h
 
 /-- The guard emits the recorded prefix flags on any matching input. -/
@@ -87,7 +89,7 @@ theorem entranceGuard_flag_before {M : ℕ} {Q : Type}
     selectorPhysicalFlag (entranceGuard (M:=M) x preKeep start step keep) y n ↔ preKeep n = true := by
   unfold selectorPhysicalFlag
   rw [entranceGuard_correct_prefix x y preKeep start step keep n hn.le h]
-  simp only [entranceGuard,guardEntrance,dif_pos hn]
+  simp only [entranceGuard,guardEntrance,dite_eq_left hn]
 
 /-- Positive selection density excludes the dead state at every time,
 regardless of the chosen continuation. -/
@@ -129,10 +131,10 @@ theorem entranceGuard_proper_prefix {M : ℕ} {Q : Type} (x y : ℕ → Fin 2)
     have hr := entranceGuard_correct_prefix (M:=M) x y preKeep start step keep n hn.le hpre
     apply hnd (n+1)
     rw [selector_run_prefix_succ,hr]
-    exact (entranceGuard_check_step x preKeep start step keep n hn (y n)).trans (if_neg hne)
+    exact (entranceGuard_check_step x preKeep start step keep n hn (y n)).trans (ite_eq_right hne)
   intro n hn
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     exact hnext n hn (fun i hi => ih i hi (hi.trans hn))
 
 private theorem selectorPhysicalFlag_relabel {Q P : Type*} (S : Selector (Fin 2) Q)

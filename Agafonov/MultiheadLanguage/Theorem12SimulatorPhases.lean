@@ -1,11 +1,13 @@
-import Agafonov.MultiheadLanguage.Theorem12Horizon
-import Agafonov.MultiheadLanguage.Theorem12Orbit
-import Agafonov.MultiheadLanguage.Theorem12Guards
-import Agafonov.MultiheadLanguage.Theorem12Counters
-import Agafonov.MultiheadLanguage.Theorem12Certificates
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadLanguage.Theorem12Horizon
+public import Agafonov.MultiheadLanguage.Theorem12Orbit
+public import Agafonov.MultiheadLanguage.Theorem12Guards
+public import Agafonov.MultiheadLanguage.Theorem12Counters
+public import Agafonov.MultiheadLanguage.Theorem12Certificates
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Phase execution for the three-head simulation
 Ďuriš, Královič and Pardubská, JCSS 114 (2020), Theorem 12.
@@ -204,7 +206,7 @@ theorem twelve_source_tick_trace (A : Machine α h q) (hA : Deterministic A)
   · obtain ⟨z, hz, hstate⟩ := twelve_enabled_of_step A w hs
     have hex : ∃ z, TwelveSourceEnabled A (twelvePaddedTrace A w t).state
         (observe false w (twelvePaddedTrace A w t)) z := ⟨z, hz⟩
-    rw [twelveSourceTick, dif_pos hex]
+    rw [twelveSourceTick, dite_eq_left hex]
     have hchosen := Classical.choose_spec hex
     have heq := hA _ _ _ _ hchosen.2.1 hz.2.1
     rw [heq]
@@ -213,7 +215,7 @@ theorem twelve_source_tick_trace (A : Machine α h q) (hA : Deterministic A)
         (observe false w (twelvePaddedTrace A w t)) z := by
       rintro ⟨z, hz⟩
       exact hdead _ (twelve_step_of_enabled A w _ (twelvePaddedTrace_pos_le A w t) z hz)
-    rw [twelveSourceTick, dif_neg hn, he]
+    rw [twelveSourceTick, dite_eq_right hn, he]
 /-- Execute the abstract finite source-control updates of one phase.
 This recursion specifies the effect of the physical phase loop;
 it is not itself a finite automaton with a length oracle. -/
@@ -300,7 +302,7 @@ theorem twelve_guard_selector (D : List (TwelveDescriptor h q)) :
       (U i).test ((U i).state n) = true ↔ (D[i.val]'i.isLt).guard.holds n :=
     Classical.choose_spec (twelveUnaryGuardStatement_holds (D[i.val]'i.isLt).guard) n
   let S := (i : Fin D.length) → Fin (U i).size
-  letI : Fintype S := inferInstanceAs (Fintype ((i : Fin D.length) → Fin (U i).size))
+  let : Fintype S := inferInstanceAs (Fintype ((i : Fin D.length) → Fin (U i).size))
   let s : S := fun i => (U i).start
   let tick : S → S := fun x i => (U i).tick (x i)
   let f : ℕ → S := fun n i => (U i).state n
@@ -322,20 +324,20 @@ theorem twelve_guard_selector (D : List (TwelveDescriptor h q)) :
     by_cases hb : ∃ j, (U j).test (f n j) = true
     · change (if e : ∃ j, (U j).test (f n j) = true
         then some (Classical.choose e) else none) = some i at hi
-      rw [dif_pos hb] at hi
+      rw [dite_eq_left hb] at hi
       have ht := Classical.choose_spec hb
       rw [Option.some.inj hi] at ht
       exact (hU i n).mp ht
     · change (if e : ∃ j, (U j).test (f n j) = true
         then some (Classical.choose e) else none) = some i at hi
-      rw [dif_neg hb] at hi
+      rw [dite_eq_right hb] at hi
       cases hi
   · rintro ⟨i, hi⟩
     have hb : ∃ j, (U j).test (f n j) = true := ⟨i, (hU i n).mpr hi⟩
     refine ⟨Classical.choose hb, ?_⟩
     change (if e : ∃ j, (U j).test (f n j) = true
         then some (Classical.choose e) else none) = _
-    rw [dif_pos hb]
+    rw [dite_eq_left hb]
 /-- For a complete certificate family every positive length receives
 a selected descriptor, and every returned descriptor is valid. -/
 theorem twelve_select_valid (A : Machine α h q) (a : α)
@@ -524,7 +526,7 @@ theorem twelve_step_events_effect (A : Machine α h q) (w : List α)
     funext i
     have hm : i ∈ is := List.mem_ofFn.mpr ⟨i, rfl⟩
     have hh := hf.2 i
-    rw [if_pos hm] at hh
+    rw [ite_eq_left hm] at hh
     exact hh
   have hx : xs = List.ofFn (fun i : Fin h => TwelveReadEvent.fetch i (letters i)) := by
     change (List.ofFn (id : Fin h → Fin h)).map

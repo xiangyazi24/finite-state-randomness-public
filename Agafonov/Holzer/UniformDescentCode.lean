@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformDescentDefs
+module
+public import Agafonov.Holzer.UniformDescentDefs
+@[expose] public section
 
 /-!
 # Numerical code of the descent
@@ -26,7 +28,7 @@ theorem uniformCodeMap_code (f : BarringtonPerm → BarringtonPerm) (a : Barring
     uniformCodeMap f (uniformPermCode a) = uniformPermCode (f a) := by
   have h : ∃ b, uniformPermCode b = uniformPermCode a := ⟨a, rfl⟩
   unfold uniformCodeMap
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   congr 1
   rw [uniformPermCode_injective h.choose_spec]
 
@@ -156,7 +158,7 @@ theorem dcStep_code (lab : ℕ → ℕ) (σ : DescState) :
         simp [descCode, hk]
       · right
         exact hk
-    simp only [dcStep, descStep, if_pos hk, if_pos hk']
+    simp only [dcStep, descStep, ite_eq_left hk, ite_eq_left hk']
     rfl
   · have hk' : ¬ ((descCode σ).k = 1 ∨ (descCode σ).big < 8) := by
       intro h
@@ -166,42 +168,42 @@ theorem dcStep_code (lab : ℕ → ℕ) (σ : DescState) :
         simpa [descCode] using h
       · right
         exact h
-    simp only [dcStep, descStep, if_neg hk, if_neg hk']
+    simp only [dcStep, descStep, ite_eq_right hk, ite_eq_right hk']
     have hl : (descCode σ).p = σ.p := rfl
     have hb : (descCode σ).big = σ.big := rfl
     have hj : (descCode σ).j = σ.j := rfl
     rw [hl, hb, hj]
     by_cases h3 : lab σ.p = 3
-    · rw [if_pos h3]
+    · rw [ite_eq_left h3]
       simp only [h3]
       by_cases h0 : σ.j / (σ.big / 8) = 0
-      · simp only [if_pos h0]
+      · simp only [ite_eq_left h0]
         have he : 1 - (descCode σ).e = (!σ.e).toNat := by
           cases hh : σ.e <;> simp [descCode, hh]
         have h := dcMove_code σ (2 * σ.p) σ.a (!σ.e) (σ.j % (σ.big / 8)) false
         rw [← he] at h
         exact h
-      · simp only [if_neg h0]
+      · simp only [ite_eq_right h0]
         simp [descCode]
-    · rw [if_neg h3]
+    · rw [ite_eq_right h3]
       by_cases h4 : lab σ.p = 4
-      · rw [if_pos h4]
+      · rw [ite_eq_left h4]
         simp only [h4]
         cases he : σ.e
         · simpa [he, descCode] using dcAnd_code σ (σ.big / 8) (σ.j / (σ.big / 8))
             (σ.j % (σ.big / 8)) false
         · simpa [he, descCode] using dcOr_code σ (σ.big / 8) (σ.j / (σ.big / 8))
             (σ.j % (σ.big / 8)) false
-      · rw [if_neg h4]
+      · rw [ite_eq_right h4]
         by_cases h5 : lab σ.p = 5
-        · rw [if_pos h5]
+        · rw [ite_eq_left h5]
           simp only [h5]
           cases he : σ.e
           · simpa [he, descCode] using dcOr_code σ (σ.big / 8) (σ.j / (σ.big / 8))
               (σ.j % (σ.big / 8)) true
           · simpa [he, descCode] using dcAnd_code σ (σ.big / 8) (σ.j / (σ.big / 8))
               (σ.j % (σ.big / 8)) true
-        · rw [if_neg h5]
+        · rw [ite_eq_right h5]
           have h3' : ¬ lab σ.p = 3 := h3
           simp [descCode]
 
@@ -245,15 +247,15 @@ theorem dcOut_code (lab : ℕ → ℕ) (σ : DescState) :
   rw [hs, he, ha, hp, hj, hk]
   by_cases hkst : σ.kst = true
   · have h1 := hq σ.s true
-    simp only [hkst, Bool.toNat_true, if_true] at h1 ⊢
+    simp only [hkst, Bool.toNat_true, ite_true] at h1 ⊢
     rw [h1]
   · have hkf : σ.kst = false := by simpa using hkst
     simp only [hkf, Bool.toNat_false]
-    simp only [zero_ne_one, if_false]
+    simp only [zero_ne_one, ite_false]
     by_cases hj0 : σ.j = 0
-    · simp only [hj0, ne_eq, not_true_eq_false, if_false]
+    · simp only [hj0, ne_eq, not_true_eq_false, ite_false]
       by_cases hl : lab σ.p = 1 ∨ lab σ.p = 2
-      · simp only [hl, if_true]
+      · simp only [hl, ite_true]
         have h1 := hq σ.s (uniformBarringtonXor (decide (lab σ.p = 2)) σ.e)
         have h2 : (uniformBarringtonXor (decide (lab σ.p = 2)) σ.e).toNat =
             (if lab σ.p = 2 then 1 - σ.e.toNat else σ.e.toNat) := by
@@ -261,9 +263,9 @@ theorem dcOut_code (lab : ℕ → ℕ) (σ : DescState) :
         rw [h2] at h1
         simp only [h1]
         cases hx : uniformBarringtonXor (decide (lab σ.p = 2)) σ.e <;> simp
-      · simp only [hl, if_false]
+      · simp only [hl, ite_false]
         by_cases h6 : 6 ≤ lab σ.p
-        · simp only [h6, if_true]
+        · simp only [h6, ite_true]
           have h1 := hq σ.s (uniformBarringtonXor false σ.e)
           have h2 := hq σ.s (uniformBarringtonXor true σ.e)
           have h3 : (uniformBarringtonXor false σ.e).toNat = σ.e.toNat := by

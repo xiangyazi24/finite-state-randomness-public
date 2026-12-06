@@ -1,7 +1,9 @@
 -- Agafonov/Algthermo/ConnectingPartitionBounds.lean
-import Agafonov.Algthermo.PartitionConcatenation
-import Mathlib.Analysis.Subadditive
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.PartitionConcatenation
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

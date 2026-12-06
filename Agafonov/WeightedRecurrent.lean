@@ -1,5 +1,7 @@
-import Agafonov.WeightedStateFrequencies
-import Agafonov.PostnikovaSuffix
+module
+public import Agafonov.WeightedStateFrequencies
+public import Agafonov.PostnikovaSuffix
+@[expose] public section
 
 /-! Closed recurrent components for full-support Bernoulli normal inputs. -/
 namespace Agafonov

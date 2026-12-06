@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.ReturnGapMass
-import Agafonov.Kamae1973.ReturnGapTails
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Kamae1973.ReturnGapMass
+public import Agafonov.Kamae1973.ReturnGapTails
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Finite shortage of completed returns
@@ -152,7 +154,7 @@ theorem returnShortageMass_empty
     (μ : BlockFamily Bool) (R : ℕ) :
     returnShortageMass μ 0 R = 0 := by
   classical
-  letI : Fintype (ReturnGapTuple 0) :=
+  let : Fintype (ReturnGapTuple 0) :=
     Fintype.ofSubsingleton (fun i : Fin 0 => i.elim0)
   have hall : returnShortageSet 0 R = Finset.univ := by
     ext d

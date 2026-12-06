@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.SquareTimeInterpolation
-import Agafonov.Kamae1973.SquareTimeStrongLaw
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Independence.Integration
+module
+public import Agafonov.Kamae1973.SquareTimeInterpolation
+public import Agafonov.Kamae1973.SquareTimeStrongLaw
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Independence.Integration
+@[expose] public section
 
 /-!
 # Strong law for finite coordinate statistics

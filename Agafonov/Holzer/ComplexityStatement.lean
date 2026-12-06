@@ -1,8 +1,10 @@
-import Agafonov.Holzer.CollapseStatement
-import Agafonov.Holzer.BranchingProgram
-import Agafonov.Holzer.Trajectory
-import Mathlib.Logic.Relation
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.Holzer.CollapseStatement
+public import Agafonov.Holzer.BranchingProgram
+public import Agafonov.Holzer.Trajectory
+public import Mathlib.Logic.Relation
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 /-!
 # Nonuniform complexity classes behind the Holzer comparison results

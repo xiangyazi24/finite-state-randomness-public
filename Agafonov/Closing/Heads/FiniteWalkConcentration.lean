@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FiniteWalkDrift
-import Agafonov.MatrixNormality.WordProbBasics
+module
+public import Agafonov.Closing.Heads.FiniteWalkDrift
+public import Agafonov.MatrixNormality.WordProbBasics
+@[expose] public section
 
 /-!
 # Uniform physical-time count concentration in a free class
@@ -38,7 +40,7 @@ theorem freeWalkReward_azuma {Q : Type} [Fintype Q] {b : ℕ} (hb : 0 < b)
       ∀ s : Q, ∀ n : ℕ, 0 < n → ∀ τ σ : ℝ, 0 < τ → |σ| ≤ 1 →
         Agafonov.wordProb n (fun w => τ+2*M < σ*(freeWalkReward step r s (List.ofFn w)-δ*n)) ≤
           Real.exp (-τ^2/(2*(n : ℝ)*B^2)) := by
-  letI : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
   obtain ⟨δ,hδ,h,he⟩ := freeWalk_exists_positive_drift step reach r hr t ht
   let M := ∑ s : Q, |h s|
   let A := ∑ s : Q, |r s|

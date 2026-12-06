@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingTape
+module
+public import Agafonov.Closing.Heads.PairingTape
+@[expose] public section
 
 /-!
 # Mask and alarm addresses on the pairing tape

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindStageProbability
+module
+public import Agafonov.Closing.Heads.BlindStageProbability
+@[expose] public section
 
 /-!
 # One successful sample for all stage constraints
@@ -61,7 +63,7 @@ theorem blindStageJoint_exists {m : ℕ} (k l : Fin m → ℕ) (F : ∀ j, Feedb
   obtain ⟨J,hJ,hsmall⟩ := blindStageFailureBound_small k M δ hδ
   refine ⟨M,B,hMB,J,hJ,?_⟩
   intro K hK N d b hN hscale hscale' hM hd hb old R L S H hH
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let μ := finiteUniformLaw (BlindFiniteStageSample H N d)
   let A : Set (BlindFiniteStageSample H N d) := {z |
     ¬ blindStageSupplyGood (toggleRun old N) N (blindFiniteStageStreams b z)}

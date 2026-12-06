@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindStageCriterion
-import Agafonov.AdaptiveMultihead
+module
+public import Agafonov.Closing.Heads.BlindStageCriterion
+public import Agafonov.AdaptiveMultihead
+@[expose] public section
 
 /-!
 # Recording a successful physical stage as a prepared extension

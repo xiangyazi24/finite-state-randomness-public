@@ -1,11 +1,13 @@
-import Agafonov.Algthermo.CompressorEntropyBlocks
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.CompressorEntropyBlocks
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! Slice decoding from a one-cell initial stack, at most two raw
 boundary bits, and the output between selected interior snapshots. -/
@@ -129,7 +131,7 @@ private theorem slice_readWord_boundary (w : Word) (a b : ℕ)
         w.take a ++ (w[a]?).toList :=
       (compressor_readWord_append w a (a+1) (Nat.le_succ a) hb).trans
         List.take_add_one
-    rw [List.append_cancel_left hjoin, if_pos h]
+    rw [List.append_cancel_left hjoin, ite_eq_left h]
     cases w[a]? <;> rfl
   · have he : b = a := by omega
     subst b
@@ -213,7 +215,7 @@ theorem compressor_middle_snapshot_bounds (G : PushdownGambler) (w : Word)
         by_contra! hn
         have hdef : b = max a (v-1) := by
           change max a (if snapshotClock G w v ≤ e then v else v-1) = _
-          rw [if_neg (not_le_of_gt hn)]
+          rw [ite_eq_right (not_le_of_gt hn)]
         omega
       simpa only [hbv] using hvclock
   exact ⟨hsa, snapshotClock_mono_of_defined G w hd hr.2.1 hbw, hbe⟩

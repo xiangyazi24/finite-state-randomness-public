@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.RejoiningAtomMeasure
-import Agafonov.Closing.Heads.RejoiningActiveCounts
-import Agafonov.Closing.Heads.MixedCountAtoms
+module
+public import Agafonov.Closing.Heads.RejoiningAtomMeasure
+public import Agafonov.Closing.Heads.RejoiningActiveCounts
+public import Agafonov.Closing.Heads.MixedCountAtoms
+@[expose] public section
 
 /-!
 # Uniform local atoms of the erased-chain displacement
@@ -62,7 +64,7 @@ theorem rejoiningLocalAtom_le {W Q : Type*} [DecidableEq W] [Fintype W] [Nonempt
   let base (a : Fin n → W) := (∑ i ∈ Finset.range n,
     if active a i then wt (q a i) (u (q a i)) else wt (q a i) (w a i)) + terminal (q a n)
   let μ := finiteUniformLaw (Fin n → W)
-  have hm : Measurable read := measurable_pi_lambda _ (fun i => measurable_pi_apply i.val)
+  have hm : Measurable read := Measurable.of_eval (fun i => measurable_pi_apply i.val)
   have hE : MeasurableSet {p : (Fin n → W) × (ℕ → Fin 2) | P p.1 (read p.2)} := by
     have hT : MeasurableSet {p : (Fin n → W) × (Fin n → Fin 2) | P p.1 p.2} :=
       (Set.toFinite _).measurableSet
@@ -74,7 +76,7 @@ theorem rejoiningLocalAtom_le {W Q : Type*} [DecidableEq W] [Fintype W] [Nonempt
     have he : rejoiningWordList step u v s (List.ofFn (fun i : Fin n => (a i,read b i))) =
         List.ofFn (fun i : Fin n => rejoiningEmittedWord step u v s (w a) b i.val) := by
       have H := rejoiningWordList_eq_vector step u v s (w a) b n
-      simpa only [w,extendBlockVector,Fin.isLt,dif_pos,read] using H
+      simpa only [w,extendBlockVector,Fin.isLt,dite_eq_left,read] using H
     have hd := rejoiningEmitted_displacement step wt u v hjoin δ hinc s (w a) b n
     have heq : rejoiningPathWeight step wt terminal s
         (List.ofFn (fun i : Fin n => rejoiningEmittedWord step u v s (w a) b i.val)) =
@@ -94,7 +96,7 @@ theorem rejoiningLocalAtom_le {W Q : Type*} [DecidableEq W] [Fintype W] [Nonempt
     rfl
   have hcount (a : Fin n → W) : (S a).card = causalHitCount (rejoiningHit step u v s) [] (List.ofFn a) := by
     have H := (rejoiningHit_card step u v s (w a) n).symm
-    simpa only [S,active,q,prefixList,w,extendBlockVector,Fin.isLt,dif_pos] using H
+    simpa only [S,active,q,prefixList,w,extendBlockVector,Fin.isLt,dite_eq_left] using H
   have hcut : μ {a | (S a).card < K} ≤ ENNReal.ofReal (Real.exp (-(n : ℝ)/(2*(c : ℝ)))) := by
     simp only [μ,hcount]
     rw [finiteUniform_event,Fintype.card_fun,Fintype.card_fin,Nat.cast_pow]

@@ -1,6 +1,8 @@
-import Agafonov.Becher.A3SerialRatio
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Becher.A3SerialRatio
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Serialization of a two-input mask transducer
@@ -165,8 +167,8 @@ private theorem pair_input {a : ℕ} (M : Transducer a 2)
       (fun i => if i.val = 0 then x (c.pos 0) else y (c.pos 1)) := by
   funext i
   rcases tape_cases i.val with h | h
-  · rw [h, if_pos (rfl : (0 : Fin 2) = 0)]; rfl
-  · rw [h, if_neg (by decide : (1 : Fin 2) ≠ 0)]; rfl
+  · rw [h, ite_eq_left (rfl : (0 : Fin 2) = 0)]; rfl
+  · rw [h, ite_eq_right (by decide : (1 : Fin 2) ≠ 0)]; rfl
 
 private theorem serial_left_only {a : ℕ} (M : Transducer a 2)
     (x y : ℕ → Fin a) (c : Config M)
@@ -177,7 +179,7 @@ private theorem serial_left_only {a : ℕ} (M : Transducer a 2)
   have hrow : serialActions M (.inl c.state) =
       Sum.inl (fun u => (M.step c.state (fun _ => u)).map
         (fun z => (Sum.inl z.1,z.2))) := by
-    simp only [serialActions,if_pos hl,if_neg hr]
+    simp only [serialActions,ite_eq_left hl,ite_eq_right hr]
   change (rowMachine (memoryEquiv M) (.inl M.start) (serialActions M)).next x y
     (rowConfig (memoryEquiv M) (.inl c.state) (c.pos 0) (c.pos 1) c.out) = _
   rw [row_left _ _ _ x y _ _ _ _ _ hrow]
@@ -192,7 +194,7 @@ private theorem serial_left_only {a : ℕ} (M : Transducer a 2)
           (if (0 : Fin 2) ∈ M.mask c.state then c.pos 0+1 else c.pos 0)
           (if (1 : Fin 2) ∈ M.mask c.state then c.pos 1+1 else c.pos 1)
           (c.out ++ z.2))
-      rw [if_pos hl,if_neg hr]
+      rw [ite_eq_left hl,ite_eq_right hr]
 
 private theorem serial_right_only {a : ℕ} (M : Transducer a 2)
     (x y : ℕ → Fin a) (c : Config M)
@@ -203,7 +205,7 @@ private theorem serial_right_only {a : ℕ} (M : Transducer a 2)
   have hrow : serialActions M (.inl c.state) =
       Sum.inr (fun v => (M.step c.state (fun _ => v)).map
         (fun z => (Sum.inl z.1,z.2))) := by
-    simp only [serialActions,if_neg hl,if_pos hr]
+    simp only [serialActions,ite_eq_right hl,ite_eq_left hr]
   change (rowMachine (memoryEquiv M) (.inl M.start) (serialActions M)).next x y
     (rowConfig (memoryEquiv M) (.inl c.state) (c.pos 0) (c.pos 1) c.out) = _
   rw [row_right _ _ _ x y _ _ _ _ _ hrow]
@@ -218,7 +220,7 @@ private theorem serial_right_only {a : ℕ} (M : Transducer a 2)
           (if (0 : Fin 2) ∈ M.mask c.state then c.pos 0+1 else c.pos 0)
           (if (1 : Fin 2) ∈ M.mask c.state then c.pos 1+1 else c.pos 1)
           (c.out ++ z.2))
-      rw [if_neg hl,if_pos hr]
+      rw [ite_eq_right hl,ite_eq_left hr]
 
 private theorem serial_empty_mask {a : ℕ} (M : Transducer a 2)
     (x y : ℕ → Fin a) (c : Config M)
@@ -228,7 +230,7 @@ private theorem serial_empty_mask {a : ℕ} (M : Transducer a 2)
       (M.next (input2 x y) c).map (boundary M) := by
   have hrow : serialActions M (.inl c.state) =
       Sum.inr (fun _ => none) := by
-    simp only [serialActions,if_neg hl,if_neg hr]
+    simp only [serialActions,ite_eq_right hl,ite_eq_right hr]
   have hn : ¬ (M.mask c.state).Nonempty := by
     rintro ⟨i,hi⟩
     rcases tape_cases i with h | h
@@ -256,7 +258,7 @@ private theorem serial_pair_left {a : ℕ} (M : Transducer a 2)
     (serialized M).next x y (boundary M c) = some (buffered M x c) := by
   have hrow : serialActions M (.inl c.state) =
       Sum.inl (fun u => some (Sum.inr (c.state,u),[])) := by
-    simp only [serialActions,if_pos hl,if_pos hr]
+    simp only [serialActions,ite_eq_left hl,ite_eq_left hr]
   change (rowMachine (memoryEquiv M) (.inl M.start) (serialActions M)).next x y
     (rowConfig (memoryEquiv M) (.inl c.state) (c.pos 0) (c.pos 1) c.out) = _
   rw [row_left _ _ _ x y _ _ _ _ _ hrow]
@@ -291,7 +293,7 @@ private theorem serial_pair_right {a : ℕ} (M : Transducer a 2)
           (if (0 : Fin 2) ∈ M.mask c.state then c.pos 0+1 else c.pos 0)
           (if (1 : Fin 2) ∈ M.mask c.state then c.pos 1+1 else c.pos 1)
           (c.out ++ z.2))
-      rw [if_pos hl,if_pos hr]
+      rw [ite_eq_left hl,ite_eq_left hr]
 
 private theorem serial_single {a : ℕ} (M : Transducer a 2)
     (x y : ℕ → Fin a) (c : Config M)
@@ -358,7 +360,7 @@ private theorem serial_boundary_run {a : ℕ} (M : Transducer a 2)
           · change (serialized M).run x y
               (s + (if (0 : Fin 2) ∈ M.mask c.state ∧ (1 : Fin 2) ∈ M.mask c.state
                 then 2 else 1)) = (M.next (input2 x y) c).map (boundary M)
-            rw [if_pos h]
+            rw [ite_eq_left h]
             have hm : (serialized M).run x y (s+1) = some (buffered M x c) := by
               change ((serialized M).run x y s).bind ((serialized M).next x y) = _
               rw [hs]
@@ -369,7 +371,7 @@ private theorem serial_boundary_run {a : ℕ} (M : Transducer a 2)
           · change (serialized M).run x y
               (s + (if (0 : Fin 2) ∈ M.mask c.state ∧ (1 : Fin 2) ∈ M.mask c.state
                 then 2 else 1)) = (M.next (input2 x y) c).map (boundary M)
-            rw [if_neg h]
+            rw [ite_eq_right h]
             change ((serialized M).run x y s).bind ((serialized M).next x y) = _
             rw [hs]
             exact serial_single M x y c h
@@ -522,7 +524,7 @@ private theorem serialized_ratio {a : ℕ} (ha : 2 ≤ a) (M : Transducer a 2)
     intro n
     exact ⟨n,fun m hm => hm.trans (serialClock_ge M x y m)⟩
   unfold SerialTransducer.normalizedRatio
-  rw [if_pos hs]
+  rw [ite_eq_left hs]
   unfold Transducer.ratio
   refine (ht.liminf_le_liminf_comp (u := _)).trans (le_of_eq ?_)
   congr 1
@@ -536,8 +538,9 @@ private theorem serialized_ratio {a : ℕ} (ha : 2 ≤ a) (M : Transducer a 2)
       unfold Transducer.ratioAt
       rw [show c.pos ⟨0, Nat.two_pos⟩ = c.pos 0 from rfl]
       by_cases hz : c.pos 0 = 0
-      · simp only [boundary, rowConfig, if_pos hz]
-      · simp only [boundary, rowConfig, if_neg hz, hf, one_mul]
+      · simp only [boundary, rowConfig, ite_eq_left hz]
+        exact ite_eq_left hz
+      · simp only [boundary, rowConfig, ite_eq_right hz, hf, one_mul]
 
 /-- Definitions 4–5: simultaneous reads can be serialized, preserving
 the accepting slice and bounding the normalized output rate above by

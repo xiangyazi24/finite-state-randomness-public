@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.CompactQuantizationLaw
+module
+public import Agafonov.Kamae1973.CompactQuantizationLaw
+@[expose] public section
 
 /-!
 # Algebra of finite quantizations

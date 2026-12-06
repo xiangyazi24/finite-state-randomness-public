@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.FiniteWordEmpiricalEntropy
-import Agafonov.Algthermo.FiniteWordSilentTime
-import Agafonov.Algthermo.FiniteWordDescriptions
+module
+public import Agafonov.Algthermo.FiniteWordEmpiricalEntropy
+public import Agafonov.Algthermo.FiniteWordSilentTime
+public import Agafonov.Algthermo.FiniteWordDescriptions
+@[expose] public section
 
 /-! Segment entropy, uniform logarithmic overhead, and the finite-word inequality. -/
 
@@ -75,7 +77,7 @@ theorem segmentEntropy_le_pushCost
       decode (desc i) = some (consumedSegment G w k i) ∧
         0 < p (desc i) ∧
         logBits (1/p (desc i)) ≤ blockDescriptionCharge G w k i := by
-    simpa only [desc, dif_pos hi] using Classical.choose_spec (hdesc i hi)
+    simpa only [desc, dite_eq_left hi] using Classical.choose_spec (hdesc i hi)
   obtain ⟨hp, hsum⟩ := sliceDescriptionWeight_subprob G k T
   have hlist := finiteDescriptionListWeight_subprob
     (sliceDescriptionWeight G k T) hp hsum N

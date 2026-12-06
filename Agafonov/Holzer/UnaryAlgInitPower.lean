@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgInitWidth
+module
+public import Agafonov.Holzer.UnaryAlgInitWidth
+@[expose] public section
 
 /-!
 # Input width for the unary hierarchy
@@ -32,13 +34,13 @@ private theorem rmCnt_widthZero (n : ℕ) :
     (primeLayout n (Rn n)).enc (widthSeed n 0).reg = 1 := by
   simp [widthSeed, RegLayout.enc]
 
-private def powerCell (j : Fin n) (x : ℕ) : HeadProg (n + 2) (Unit ⊕ Bool) :=
+def powerCell (j : Fin n) (x : ℕ) : HeadProg (n + 2) (Unit ⊕ Bool) :=
   headBind (.read (slotIdx j)) fun a =>
     if a = .leftEnd ∧ x = 1 then
       headSeq (mvH (slotIdx j) .right) (.ret (.inr true))
     else .ret (.inr false)
 
-private noncomputable def widthBody (B : ℕ) (hB : 0 < B) (j : Fin n) :
+noncomputable def widthBody (B : ℕ) (hB : 0 < B) (j : Fin n) :
     Unit → HeadProg (n + 2) (Unit ⊕ Bool) := fun _ =>
   headBind (divRemC B hB (slotIdx j) (sIdx n)) fun r =>
     if r.val = 0 then
@@ -56,14 +58,14 @@ theorem widthProg_det (B : ℕ) (hB : 0 < B) (j : Fin n) : HeadDet (widthProg B 
   intro u
   refine HeadDet.bind (divRemC_det _ _ _ _) (fun r => ?_)
   by_cases hz : r.val = 0
-  · rw [if_pos hz]
+  · rw [ite_eq_left hz]
     exact headSeq_det (regInc_det _ _) (HeadDet.ret _)
-  · rw [if_neg hz]
+  · rw [ite_eq_right hz]
     refine HeadDet.bind (HeadDet.read _) (fun a => ?_)
     by_cases ha : a = .leftEnd ∧ r.val = 1
-    · rw [if_pos ha]
+    · rw [ite_eq_left ha]
       exact headSeq_det (det_mvH _ _) (HeadDet.ret _)
-    · rw [if_neg ha]
+    · rw [ite_eq_right ha]
       exact HeadDet.ret _
 
 /-- The successful power test supplies the exponent and its packed state. -/
@@ -97,7 +99,7 @@ private theorem widthBody_spec (B : ℕ) (hB : 0 < B) (hBbig : 2 ≤ B) (j : Fin
     rw [hframe _ (fun h => hij (slotIdx_inj h)) (slotIdx_ne_s i), rmCnt_slot]
     simp [s, RMState.setSlot, widthSeed, hij]
   by_cases hr : r.val = 0
-  · rw [if_pos hr]
+  · rw [ite_eq_left hr]
     have heq : B * (x / B) = x := by
       have h := Nat.div_add_mod x B
       rw [← hrem, hr, Nat.add_zero] at h
@@ -135,13 +137,13 @@ private theorem widthBody_spec (B : ℕ) (hB : 0 < B) (hBbig : 2 ≤ B) (j : Fin
       · simpa [RMState.setSlot, widthSeed, hij] using hother i hij
     · rw [hf _ (slotIdx_ne_a j) (slotIdx_ne_s j), hquot, hs]
       exact Nat.div_lt_self hx (by omega)
-  · rw [if_neg hr]
+  · rw [ite_eq_right hr]
     unfold powerCell
     refine ct_bind (ct_read (slotIdx j) c') ?_
     rintro a c'' _ ⟨heq, hleft, _⟩
     subst c''
     by_cases ha : a = .leftEnd ∧ r.val = 1
-    · rw [if_pos ha]
+    · rw [ite_eq_left ha]
       have hq : c' (slotIdx j) = 0 := hleft.mp ha.1
       have hxe : x = 1 := by
         have h := Nat.div_add_mod x B
@@ -159,7 +161,7 @@ private theorem widthBody_spec (B : ℕ) (hB : 0 < B) (hBbig : 2 ≤ B) (j : Fin
           simp only [Function.update_self, hq, Nat.zero_add, widthSeed]
         · rw [Function.update_of_ne (fun h => hij (slotIdx_inj h)), hother _ hij]
           rfl
-    · rw [if_neg ha]
+    · rw [ite_eq_right ha]
       refine ct_ret (show ¬ ∃ t, w.length + 1 = B ^ t from ?_)
       rintro ⟨t, ht⟩
       obtain ⟨m, hm⟩ := power_tail hBbig hx (hN.symm.trans ht)

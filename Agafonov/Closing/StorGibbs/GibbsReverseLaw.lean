@@ -1,7 +1,9 @@
-import Agafonov.Closing.StorGibbs.CylinderMeasure
-import Agafonov.Closing.StorGibbs.GibbsErgodicity
-import Agafonov.Closing.StorGibbs.ReverseRatio
-import Mathlib.Dynamics.Ergodic.Extreme
+module
+public import Agafonov.Closing.StorGibbs.CylinderMeasure
+public import Agafonov.Closing.StorGibbs.GibbsErgodicity
+public import Agafonov.Closing.StorGibbs.ReverseRatio
+public import Mathlib.Dynamics.Ergodic.Extreme
+@[expose] public section
 
 /-!
 # Reverse cylinder limits for a Hölder–Gibbs reference law
@@ -25,8 +27,8 @@ theorem stationaryPrepend_shiftPreserving {b : ℕ}
       (∫ y, normalizedPrependOperator φ h p f y ∂ν) = ∫ y, f y ∂ν) :
     MeasurePreserving (tapeShift 1) ν ν := by
   have hm : Measurable (tapeShift (b := b) 1) := (continuous_tapeShift 1).measurable
-  letI : IsProbabilityMeasure (Measure.map (tapeShift 1) ν) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
+  let : IsProbabilityMeasure (Measure.map (tapeShift 1) ν) :=
+    inferInstance
   refine ⟨hm,?_⟩
   apply wordCylinder_measure_ext
   intro w
@@ -62,7 +64,7 @@ theorem holderGibbs_reverseRatios {b : ℕ} (hb : 2 ≤ b)
     ∃ l : ℝ, 0 < l ∧ Tendsto (fun n : ℕ =>
       cylinderProbability μ (u++prefixList z n) / cylinderProbability μ (prefixList z n)) atTop (𝓝 l) := by
   obtain ⟨hμ,hShift,φ,p,C,θ,K,hC,hθ,hθ₁,hK,hVar,hBound⟩ := hG
-  letI : IsProbabilityMeasure μ := hμ
+  let : IsProbabilityMeasure μ := hμ
   obtain ⟨h,hEigen,hBounds,hReg⟩ := gibbsTransfer_exists_eigenfunction hx φ p C θ K hC hθ hθ₁ hK hVar hBound
   have hφ : Continuous φ := continuous_of_holderVariation φ C θ hθ hθ₁ hVar
   have hc : Continuous h := continuous_of_prependDistortion h C θ K hC hθ hθ₁
@@ -71,7 +73,7 @@ theorem holderGibbs_reverseRatios {b : ℕ} (hb : 2 ≤ b)
     (one_div_pos.mpr (zero_lt_one.trans_le hK)).trans_le (hBounds w).1
   obtain ⟨q,hstat⟩ := exists_prependStationary φ h p hφ hc hp hEigen x
   let ν : Measure (ℕ → Fin b) := q
-  letI : IsProbabilityMeasure ν := q.prop
+  let : IsProbabilityMeasure ν := q.prop
   have hν : MeasurePreserving (tapeShift 1) ν ν :=
     stationaryPrepend_shiftPreserving φ h p hp hEigen ν hstat
   have hDom : ν ≪ μ :=

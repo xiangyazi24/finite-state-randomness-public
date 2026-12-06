@@ -1,4 +1,6 @@
-import Agafonov.Selector
+module
+public import Agafonov.Selector
+@[expose] public section
 
 namespace Agafonov.Selector
 variable {α : Type u} {Q : Type v}

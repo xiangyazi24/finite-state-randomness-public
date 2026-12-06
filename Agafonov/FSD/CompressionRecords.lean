@@ -1,4 +1,6 @@
-import Agafonov.FSD.StatementsDLLM
+module
+public import Agafonov.FSD.StatementsDLLM
+@[expose] public section
 
 /-!
 # Finite lossless records
@@ -235,7 +237,8 @@ private theorem run_groups (a : ℕ) :
   induction a with
   | zero => rfl
   | succ a ih =>
-    rw [show 4*(a+1) = 4+4*a by omega, List.replicate_add, runFrom_append]
+    rw [show 4*(a+1) = 4+4*a by omega, List.replicate_add,
+      runFrom_append zeroRun (0 : Fin 4) (List.replicate 4 false) (List.replicate (4*a) false)]
     change ([false] ++ (zeroRun.runFrom (0 : Fin 4) (List.replicate (4*a) false)).1,
       (zeroRun.runFrom (0 : Fin 4) (List.replicate (4*a) false)).2) = _
     rw [ih]
@@ -249,7 +252,9 @@ private theorem zeroRun_zeros (n : ℕ) :
     zeroRun.runFrom (0 : Fin 4) (List.replicate n false) =
       (List.replicate (n/4) false, (⟨n%4,Nat.mod_lt _ (by decide)⟩ : Fin 4)) := by
   have hn : 4*(n/4)+n%4 = n := by omega
-  conv_lhs => rw [← hn, List.replicate_add, runFrom_append, run_groups,
+  conv_lhs => rw [← hn, List.replicate_add,
+    runFrom_append zeroRun (0 : Fin 4) (List.replicate (4*(n/4)) false)
+      (List.replicate (n%4) false), run_groups (n/4),
     run_remainder _ (Nat.mod_lt _ (by decide : 0<4))]
   simp only [List.append_nil]
   rfl
@@ -258,7 +263,8 @@ private theorem zeroRun_segment (n : ℕ) (w : Word) :
     zeroRun.runFrom (0 : Fin 4) (List.replicate n false ++ true :: w) =
       (List.replicate (n/4) false ++ (true :: (List.replicate (n%4) false ++
         (true :: (zeroRun.runFrom (0 : Fin 4) w).1))), (zeroRun.runFrom (0 : Fin 4) w).2) := by
-  rw [runFrom_append, zeroRun_zeros]
+  rw [runFrom_append zeroRun (0 : Fin 4) (List.replicate n false) (true :: w),
+    zeroRun_zeros n]
   change (List.replicate (n/4) false ++
     ((true :: List.replicate (n%4) false ++ [true]) ++
       (zeroRun.runFrom (0 : Fin 4) w).1), (zeroRun.runFrom (0 : Fin 4) w).2) = _
@@ -278,7 +284,7 @@ private theorem split_true (w : Word) :
 private theorem decodeRun_inverse (w : Word) :
     decodeRun (zeroRun.endState w).val 0 none (zeroRun.encode w) = w := by
   induction hlen : w.length using Nat.strong_induction_on generalizing w with
-  | h len ih =>
+  | ind len ih =>
     obtain ⟨n, rfl | ⟨v,rfl⟩⟩ := split_true w
     · change decodeRun (zeroRun.runFrom (0 : Fin 4) (List.replicate n false)).2.val 0 none
         (zeroRun.runFrom (0 : Fin 4) (List.replicate n false)).1 = _

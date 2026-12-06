@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Model
+module
+public import Agafonov.MultiheadLanguage.Model
+@[expose] public section
 
 /-!
 # Corollary 11 of Duris, Kralovic and Pardubska (statement contract)

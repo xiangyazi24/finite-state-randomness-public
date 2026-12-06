@@ -1,20 +1,22 @@
 -- Agafonov/Becher/Bch42BlockDefect.lean
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch33PrefixCodes
-import Agafonov.Becher.Bch33BlockMachine
-import Agafonov.Becher.Bch33ConditionalCode
-import Agafonov.Becher.Bch41Join
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch33PrefixCodes
+public import Agafonov.Becher.Bch33BlockMachine
+public import Agafonov.Becher.Bch33ConditionalCode
+public import Agafonov.Becher.Bch41Join
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Conditional coding for aligned blocks
@@ -718,7 +720,7 @@ private theorem conditional_block_ratio_lt_one {b r : ℕ}
     change (if t n = 0 then (0 : ℝ≥0∞) else
       ((blockOut K code (input2 x y) (t n)).length : ℝ≥0∞) /
         (t n : ℝ≥0∞)) ≤ ENNReal.ofReal B
-    rw [if_neg (Nat.ne_of_gt htn), ← he]
+    rw [ite_eq_right (Nat.ne_of_gt htn), ← he]
     exact ENNReal.ofReal_le_ofReal (hreal'.trans hn.le)
   have hfreq : ∃ᶠ n : ℕ in atTop, v n ≤ ENNReal.ofReal B := by
     apply frequently_atTop.mpr

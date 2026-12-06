@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.PrependCylinderIdentity
+module
+public import Agafonov.Closing.StorGibbs.PrependCylinderIdentity
+@[expose] public section
 
 /-!
 # Limits of reverse cylinder ratios
@@ -55,7 +57,7 @@ theorem cylinderIntegral_ratio_tendsto {b : ℕ} (ν : Measure (ℕ → Fin b)) 
     (hF.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace F)).integrableOn
   have hbounds (y : ℕ → Fin b) (hy : y ∈ W) : F z - ε/2 ≤ F y ∧ F y ≤ F z + ε/2 := by
     have he : prefixList y n = prefixList z n := by
-      simpa only [W, u, wordCylinder, Set.mem_setOf_eq, prefix_length] using hy
+      simpa only [W, u, wordCylinder, Set.mem_ofPred_eq, prefix_length] using hy
     have hc := hn y he
     rw [Real.dist_eq, abs_lt] at hc
     exact ⟨by linarith only [hc.1], by linarith only [hc.2]⟩

@@ -1,9 +1,11 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch54AcceptedRecords
-import Mathlib.Data.List.Infix
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch54AcceptedRecords
+public import Mathlib.Data.List.Infix
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Accepted-prefix records for conditional compression

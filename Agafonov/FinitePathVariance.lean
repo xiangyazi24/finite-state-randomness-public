@@ -1,5 +1,7 @@
-import Agafonov.WeightedWordExpectation
-import Agafonov.Selector
+module
+public import Agafonov.WeightedWordExpectation
+public import Agafonov.Selector
+@[expose] public section
 
 /-! Explicit finite-word second moments for zero-mean transition rewards. -/
 namespace Agafonov

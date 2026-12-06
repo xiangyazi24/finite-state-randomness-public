@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.NumberField.House
-import Mathlib.NumberTheory.NumberField.Norm
-import Mathlib.Tactic.Linarith
+module
+public import Mathlib.NumberTheory.NumberField.House
+public import Mathlib.NumberTheory.NumberField.Norm
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Separation of nonzero algebraic integers from zero

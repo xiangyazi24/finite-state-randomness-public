@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.EntranceLimits
-import Agafonov.Closing.StorGibbs.GenericShifts
+module
+public import Agafonov.Closing.StorGibbs.EntranceLimits
+public import Agafonov.Closing.StorGibbs.GenericShifts
+@[expose] public section
 
 /-!
 # First entrances into a matching class
@@ -81,7 +83,7 @@ theorem matchingEntrance_tendsto {b : ℕ} {I : Type*} [Fintype I]
     apply (tendsto_add_atTop_iff_nat t).mp
     refine (hsum.div hTa ha.ne').congr (fun n => ?_)
     dsimp only [Function.comp_apply,A]
-    rw [if_pos (by omega : t ≤ n+t), show n+t-t = n by omega]
+    rw [ite_eq_left (by omega : t ≤ n+t), show n+t-t = n by omega]
     rw [show prefixList x (n+t) = u++prefixList z n by rw [Nat.add_comm]; exact prefix_add x t n]
     change ((∑ i, κ t i * (N i (prefixList z n) / P (prefixList z n))) /
       (P (u ++ prefixList z n) / P (prefixList z n))) = _
@@ -96,7 +98,7 @@ theorem matchingEntrance_tendsto {b : ℕ} {I : Type*} [Fintype I]
   have htn : t ≤ n := by
     have := Finset.mem_range.mp ht
     omega
-  simp only [A, if_pos htn]
+  simp only [A, ite_eq_left htn]
 
 end
 

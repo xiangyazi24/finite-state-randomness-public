@@ -1,9 +1,11 @@
-import Agafonov.MultiheadGambler
-import Agafonov.MultiheadFiniteWord
-import Agafonov.MultiheadHierarchyExpansion
-import Agafonov.MultiheadGales
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadGambler
+public import Agafonov.MultiheadFiniteWord
+public import Agafonov.MultiheadHierarchyExpansion
+public import Agafonov.MultiheadGales
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite guessed-state block betting for Theorem 5.1
@@ -266,12 +268,12 @@ private theorem reports_correct
   change observation b c external past seen (b + r) pos
     i (x (b + r)) = x pos
   by_cases hlo : pos < b - c
-  · simpa only [observation, dif_pos hlo] using
+  · simpa only [observation, dite_eq_left hlo] using
       hext (b + r) i (by omega) htime hlo
   · by_cases hbefore : pos < b
     · have hidx : pos - (b - c) < c := by omega
-      simp only [observation, dif_neg hlo,
-        dif_pos hbefore, dif_pos hidx]
+      simp only [observation, dite_eq_right hlo,
+        dite_eq_left hbefore, dite_eq_left hidx]
       calc
         past ⟨pos - (b - c), hidx⟩ =
             x (b - c + (pos - (b - c))) := hpast _
@@ -281,19 +283,20 @@ private theorem reports_correct
     · by_cases hprev : pos - b < r
       · have hprev' : pos - b < seen.length := by
           simpa only [hlen] using hprev
-        simp only [observation, dif_neg hlo,
-          dif_neg hbefore, dif_pos hprev']
+        simp only [observation, dite_eq_right hlo,
+          dite_eq_right hbefore, dite_eq_left hprev']
         have hget : seen.get ⟨pos - b, hprev'⟩ = x pos := by
           subst hseen
-          simp only [prefixList, List.get_ofFn, Fin.cast_mk]
-          congr 1
-          omega
+          calc
+            _ = x (b + (pos - b)) :=
+              List.getElem_ofFn (f := fun j : Fin r => x (b + j.val)) hprev'
+            _ = x pos := congrArg x (by omega)
         exact hget
       · have hnow : pos = b + r := by omega
         have hprev' : ¬ pos - b < seen.length := by
           simpa only [hlen] using hprev
-        simp only [observation, dif_neg hlo,
-          dif_neg hbefore, dif_neg hprev']
+        simp only [observation, dite_eq_right hlo,
+          dite_eq_right hbefore, dite_eq_right hprev']
         rw [hnow]
 
 /-- Correctness on the genuine stream at every intermediate prefix. -/

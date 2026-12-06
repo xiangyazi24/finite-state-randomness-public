@@ -1,9 +1,11 @@
-import Agafonov.YaoRivest.ConsequenceUpperMismatch
-import Agafonov.YaoRivest.ConsequenceUpperTag
-import Agafonov.YaoRivest.ConsequenceLower
-import Agafonov.YaoRivest.ConsequenceTag
-import Agafonov.YaoRivest.ClosureRegular
-import Agafonov.YaoRivest.ClosureComplement
+module
+public import Agafonov.YaoRivest.ConsequenceUpperMismatch
+public import Agafonov.YaoRivest.ConsequenceUpperTag
+public import Agafonov.YaoRivest.ConsequenceLower
+public import Agafonov.YaoRivest.ConsequenceTag
+public import Agafonov.YaoRivest.ClosureRegular
+public import Agafonov.YaoRivest.ClosureComplement
+@[expose] public section
 
 /-!
 # Theorems 3 and 4 of Yao and Rivest

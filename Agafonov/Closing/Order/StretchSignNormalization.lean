@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.MultiplicativeMoments
-import Agafonov.Closing.Order.StretchRootCounts
+module
+public import Agafonov.Closing.Order.MultiplicativeMoments
+public import Agafonov.Closing.Order.StretchRootCounts
+@[expose] public section
 
 /-!
 # Common-slope sign reads in a multiplicative stretch

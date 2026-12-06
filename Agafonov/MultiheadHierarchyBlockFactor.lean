@@ -1,7 +1,9 @@
-import Agafonov.MultiheadHierarchyBlockBets
-import Agafonov.MultiheadHierarchyExpansion
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+public import Agafonov.MultiheadHierarchyBlockBets
+public import Agafonov.MultiheadHierarchyExpansion
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 /-!
 # The block factor of a hierarchy block

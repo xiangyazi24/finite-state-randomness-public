@@ -1,7 +1,9 @@
-import Agafonov.Closing.Affine.AffineTestOrder
-import Agafonov.Closing.Affine.PhaseMesh
-import Agafonov.Closing.Affine.PullbackContexts
-import Agafonov.Closing.Affine.ResidualBlocks
+module
+public import Agafonov.Closing.Affine.AffineTestOrder
+public import Agafonov.Closing.Affine.PhaseMesh
+public import Agafonov.Closing.Affine.PullbackContexts
+public import Agafonov.Closing.Affine.ResidualBlocks
+@[expose] public section
 
 /-!
 # Conditional variance and affine moments on one stage
@@ -170,7 +172,7 @@ theorem stageResidual_correlation {B : Type*} (P : ℕ → Prop) (z : ℕ → B)
   let c := C.observe z N
   let cut := κ * (N : ℝ)
   let early : ℕ × Finset ℝ × List (Option B) → Prop := fun x => cut ∉ x.2.1
-  letI : DecidablePred (fun t : ℕ => early (c t)) := fun _ => Classical.propDecidable _
+  let : DecidablePred (fun t : ℕ => early (c t)) := fun _ => Classical.propDecidable _
   have hcut' : cut ∈ exactPhaseCuts C.pairs N := by
     unfold exactPhaseCuts
     exact Finset.mem_image.mpr ⟨(κ, 0), hcut, by simp [cut, mul_comm]⟩
@@ -208,10 +210,10 @@ theorem stageResidual_correlation {B : Type*} (P : ℕ → Prop) (z : ℕ → B)
   rw [not_le] at he
   by_cases hh : κ * (N : ℝ) < (t : ℝ)
   · have hp := he.mpr hh
-    simp only [if_pos hp, stageResidual, if_pos (And.intro ht hh), c, I]
+    simp only [ite_eq_left hp, stageResidual, ite_eq_left (And.intro ht hh), c, I]
   · have hp : ¬ ¬ early (c t) := fun h => hh (he.mp h)
     have hlate : ¬ (t ∈ Finset.Icc 1 N ∧ κ * (N : ℝ) < (t : ℝ)) := fun h => hh h.2
-    simp only [if_neg hp, stageResidual, if_neg hlate, zero_mul]
+    simp only [ite_eq_right hp, stageResidual, ite_eq_right hlate, zero_mul]
 
 /-- On the finite sample, an exact observation and the indicator value
 specify the residual, including whether the address belongs to the late block. -/
@@ -261,9 +263,9 @@ theorem prefix_weight_agreement {D : Type*} {m N T : ℕ} (hm : 0 < m) (hN : 0 <
     linarith
   by_cases h₁ : s < T
   · have h₂ : t < T := lt_of_not_ge fun hh => (not_le_of_gt hsT) (hnear s t hs h₁ hh he)
-    simpa only [if_pos h₁, if_pos h₂] using hu s hs t ht he
+    simpa only [ite_eq_left h₁, ite_eq_left h₂] using hu s hs t ht he
   · have h₂ : ¬t < T := fun hh => (not_le_of_gt htT) (hnear t s ht hh (le_of_not_gt h₁) he.symm)
-    simp only [if_neg h₁, if_neg h₂]
+    simp only [ite_eq_right h₁, ite_eq_right h₂]
 
 /-- A bounded fine-fiber test on a prefix is controlled by the
 width of a mesh cell and the adjacent variance drop. -/
@@ -452,7 +454,7 @@ theorem stageLowerWeight_agreement {B : Type*}
   have he := stageTopCell_agreement G.unclippedTop hstart hphase hmod
   by_cases h : stageTopCell a κ N K s
   · have h' := he.mp h
-    simp only [stageLowerWeight, dif_pos h, dif_pos h']
+    simp only [stageLowerWeight, dite_eq_left h, dite_eq_left h']
     apply Finset.prod_congr rfl
     intro b hb
     let n := Classical.choose h.2
@@ -470,7 +472,7 @@ theorem stageLowerWeight_agreement {B : Type*}
       hbz hbz' hba hba' hns hnt
       (fun p hp => ⟨G.lowerPast b hb n hn p hp, G.lowerPast b hb n' hn' p hp⟩)
       (hnEq.symm ▸ hnEq'.symm ▸ H)
-  · simp only [stageLowerWeight, dif_neg h, dif_neg (fun h' => h (he.mpr h'))]
+  · simp only [stageLowerWeight, dite_eq_right h, dite_eq_right (fun h' => h (he.mpr h'))]
 
 end
 
@@ -518,10 +520,10 @@ theorem stageTestSum_reindex {B : Type*} (z : ℕ → B) (P : B → Prop)
     apply Finset.sum_congr rfl
     intro n _
     by_cases h : V (a.cell n)
-    · rw [if_pos h]
-    · rw [if_neg h]
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right h]
       change ¬ (a.cell n ∈ Finset.Icc 1 N ∧ κ * (N : ℝ) < (a.cell n : ℝ)) at h
-      have hw : w (a.cell n) = 0 := by simp only [w, stageResidual, if_neg h]
+      have hw : w (a.cell n) = 0 := by simp only [w, stageResidual, ite_eq_right h]
       rw [hw, zero_mul]
   have he₂ : (∑ t ∈ Finset.Icc 1 N,
         (if t < a.cell M then w t * stageLowerWeight a S κ N K w t else 0)) =
@@ -530,9 +532,9 @@ theorem stageTestSum_reindex {B : Type*} (z : ℕ → B) (P : B → Prop)
     apply Finset.sum_congr rfl
     intro t _
     by_cases h : t < a.cell M
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       by_cases hh : stageTopCell a κ N K t
-      · rw [if_pos ⟨h, hh⟩]
+      · rw [ite_eq_left ⟨h, hh⟩]
       · simp [h, hh, stageLowerWeight]
     · simp [h]
   rw [he₁, he₂]
@@ -557,7 +559,7 @@ theorem stageTestSum_reindex {B : Type*} (z : ℕ → B) (P : B → Prop)
       ⟨(Finset.mem_filter.mp hn).2.2, n, hk n hn, rfl⟩
     have hspec := Classical.choose_spec htop.2
     have he := hmono.injOn hspec.1 (hk n hn) hspec.2
-    simp only [stageLowerWeight, dif_pos htop, he]
+    simp only [stageLowerWeight, dite_eq_left htop, he]
 
 end
 

@@ -1,4 +1,6 @@
-import Agafonov.WeightedGamblerRate
+module
+public import Agafonov.WeightedGamblerRate
+@[expose] public section
 
 /-! Finite base-two KL risk under strictly positive multipliers. For the public
 full-support reference law these are exactly positive wagers. Infinite risk is

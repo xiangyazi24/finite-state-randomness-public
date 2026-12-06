@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg2.InputEncoding
-import Agafonov.Closing.Bcg2.SupportMasks
-import Agafonov.Closing.Bcg2.EncodingSize
+module
+public import Agafonov.Closing.Bcg2.InputEncoding
+public import Agafonov.Closing.Bcg2.SupportMasks
+public import Agafonov.Closing.Bcg2.EncodingSize
+@[expose] public section
 
 /-!
 # Query bounds in the actual input bit length

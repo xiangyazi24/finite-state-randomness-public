@@ -1,11 +1,13 @@
-import Agafonov.Holzer.TrackMachine
-import Agafonov.Holzer.UniformStatement
-import Agafonov.Holzer.LemmaTwelveRouting
-import Mathlib.Data.Nat.Find
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Sum
+module
+public import Agafonov.Holzer.TrackMachine
+public import Agafonov.Holzer.UniformStatement
+public import Agafonov.Holzer.LemmaTwelveRouting
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.Sum
+@[expose] public section
 
 /-!
 # Heads to logspace: the numeric track machine of a head machine
@@ -191,7 +193,7 @@ theorem headsTrack_det {k q : ℕ} (M : HolzerMachine Bool k q)
       by_cases hj : j.val < k + q <;> simp [headsTrackOp, headsJump, hj] at h
   | moveHead a j =>
       by_cases hj : j.val < k
-      · simp only [headsTrackOp, dif_pos hj] at h
+      · simp only [headsTrackOp, dite_eq_left hj] at h
         cases hd : a.2 ⟨j.val, hj⟩ <;> simp [hd, headsJump] at h
       · simp [headsTrackOp, headsJump, hj] at h
   | _ => simp [headsTrackOp, headsJump] at h

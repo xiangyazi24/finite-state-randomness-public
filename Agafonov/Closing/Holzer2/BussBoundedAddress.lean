@@ -1,7 +1,9 @@
-import Agafonov.Closing.Holzer2.BussComposition
-import Agafonov.Closing.Holzer2.BussDivideThree
-import Agafonov.Closing.Holzer2.BussLengthRuler
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+public import Agafonov.Closing.Holzer2.BussDivideThree
+public import Agafonov.Closing.Holzer2.BussLengthRuler
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # A bounded Buss address sweep
@@ -64,9 +66,9 @@ def bussCapCommand {F C : ℕ} (phase : BussCapState F C) (origin : Bool)
           else some ⟨.exit r true, none, false⟩
   | .exit _ _ => none
 
-private abbrev CapCell := Option (Bool ⊕ Fin 1)
+abbrev CapCell := Option (Bool ⊕ Fin 1)
 
-private def capTapeActions {F C : ℕ} (seen : Fin 5 → CapCell)
+def capTapeActions {F C : ℕ} (seen : Fin 5 → CapCell)
     (cmd : BussCapCommand F C) : Fin 5 → CapCell × Move :=
   fun i =>
     if i = 4 then
@@ -77,11 +79,11 @@ private def capTapeActions {F C : ℕ} (seen : Fin 5 → CapCell)
     else if i = 3 then (seen i, if cmd.moveMirror then .left else .stay)
     else (seen i, .stay)
 
-private def capBit : CapCell → Option Bool
+def capBit : CapCell → Option Bool
   | some (.inl b) => some b
   | _ => none
 
-private def capCode (F C : ℕ) :
+def capCode (F C : ℕ) :
     BussCapState F C ≃ Fin (Fintype.card (BussCapState F C)) :=
   Fintype.equivFin _
 
@@ -349,7 +351,7 @@ private theorem capTail_run {F C : ℕ} (w address : List Bool) (e mirror : ℕ)
             some (capAt address (used ++ [b]) e mirror (fun r => .tail r left')) := by
           unfold capAt
           rw [bussCapStep_exact, capRead_suffix _ _ _ hadd, capDigits_snoc]
-          simp only [bussCapCommand, List.getElem?_cons_zero, if_pos hp]
+          simp only [bussCapCommand, List.getElem?_cons_zero, ite_eq_left hp]
           rfl
         rw [← hleft]
         exact capFinishes_cons hs (ih (used ++ [b]) (time + 1) left' (by
@@ -379,14 +381,14 @@ private theorem capBlock_progress {F C : ℕ} (w address used : List Bool) (b : 
       omega
     · unfold capAt
       rw [bussCapStep_exact, capRead_suffix _ _ _ hadd, capDigits_snoc]
-      simp only [bussCapCommand, decide_eq_false hm, List.getElem?_cons_zero, dif_pos h]
+      simp only [bussCapCommand, decide_eq_false hm, List.getElem?_cons_zero, dite_eq_left h]
       rfl
   · refine ⟨mirror - 1, 0, ?_, ?_⟩
     · change (F + 1) * (mirror - 1) - 0 + 1 = (F + 1) * mirror - j.val
       omega
     · unfold capAt
       rw [bussCapStep_exact, capRead_suffix _ _ _ hadd, capDigits_snoc]
-      simp only [bussCapCommand, decide_eq_false hm, List.getElem?_cons_zero, dif_neg h]
+      simp only [bussCapCommand, decide_eq_false hm, List.getElem?_cons_zero, dite_eq_right h]
       rfl
 
 private theorem capBlock_origin_run {F C : ℕ} (w address used rest : List Bool)

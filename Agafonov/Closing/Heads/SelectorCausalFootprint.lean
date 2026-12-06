@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorCausalShift
+module
+public import Agafonov.Closing.Heads.SelectorCausalShift
+@[expose] public section
 
 /-!
 # The used part of the two causal source streams
@@ -39,7 +41,7 @@ theorem selectorCausalWord_congr_of_counts {q : ℕ} (S : Selector (Fin 2) (Fin 
       have hv : y k = y' k := hy k (by change k < k+1; omega)
       rw [hs,selectorCausalWord,← hp]
       change w++[a] = w++[selectorCausalLetter S s y' z' w]
-      simp only [a,selectorCausalLetter,if_pos hkeep,show (S.select s w).length = k from rfl,hv]
+      simp only [a,selectorCausalLetter,ite_eq_left hkeep,show (S.select s w).length = k from rfl,hv]
     · have hsel : S.select (S.run s w) [a] = [] := by simp [Selector.select,hkeep]
       simp only [hsel,List.append_nil] at hy hz
       have hp : w = selectorCausalWord S s y' z' n := ih hy
@@ -47,7 +49,7 @@ theorem selectorCausalWord_congr_of_counts {q : ℕ} (S : Selector (Fin 2) (Fin 
       have hv : z (n-k) = z' (n-k) := hz (n-k) (by change n-k < n+1-k; omega)
       rw [hs,selectorCausalWord,← hp]
       change w++[a] = w++[selectorCausalLetter S s y' z' w]
-      simp only [a,selectorCausalLetter,if_neg hkeep,hw,show (S.select s w).length = k from rfl,hv]
+      simp only [a,selectorCausalLetter,ite_eq_right hkeep,hw,show (S.select s w).length = k from rfl,hv]
 
 /-- The read-before position of a given selected rank in a causal tape. -/
 def selectorCausalAtRank {q : ℕ} (S : Selector (Fin 2) (Fin q))

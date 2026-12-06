@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.ProbabilisticCapitalConvergence
-import Agafonov.MatrixNormality.DiracBettingEmbedding
+module
+public import Agafonov.MatrixNormality.ProbabilisticCapitalConvergence
+public import Agafonov.MatrixNormality.DiracBettingEmbedding
+@[expose] public section
 
 /-!
 # Normality characterized by probabilistic betting automata

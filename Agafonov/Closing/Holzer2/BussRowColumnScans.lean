@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussBitScan
-import Agafonov.Closing.Holzer2.BussControlResume
-import Agafonov.Closing.Holzer2.BussFiniteTests
+module
+public import Agafonov.Closing.Holzer2.BussBitScan
+public import Agafonov.Closing.Holzer2.BussControlResume
+public import Agafonov.Closing.Holzer2.BussFiniteTests
+@[expose] public section
 
 /-!
 # Finite scans of the row and column fields
@@ -34,14 +36,14 @@ def BussFieldMetadata.lowValue (s : BussFieldMetadata) : Fin 3 := s.cutoff.1
 /-- Test whether the low portion represents zero. -/
 def BussFieldMetadata.lowZero (s : BussFieldMetadata) : Bool := decide (s.lowValue.val = 0)
 
-private def fieldMetadataInitial : BussFieldMetadata := ⟨true, true, none, (0, 1)⟩
+def fieldMetadataInitial : BussFieldMetadata := ⟨true, true, none, (0, 1)⟩
 
-private def fieldMetadataCommit (s : BussFieldMetadata) : Fin 3 × Fin 3 :=
+def fieldMetadataCommit (s : BussFieldMetadata) : Fin 3 × Fin 3 :=
   match s.last with
   | none => s.cutoff
   | some b => bussFiniteCutoffStep 2 s.cutoff b
 
-private def fieldMetadataStep (s : BussFieldMetadata) (b : Bool) : BussFieldMetadata :=
+def fieldMetadataStep (s : BussFieldMetadata) (b : Bool) : BussFieldMetadata :=
   ⟨s.isZero && !b, s.allOnes && b, some b, fieldMetadataCommit s⟩
 
 /-- The metadata recorded by the finite scan of one field. -/
@@ -120,21 +122,21 @@ theorem bussFieldMetadata_spec (bits : List Bool) :
 
 noncomputable section
 
-private abbrev PositionHeads := Fin 9 → ℕ
-private abbrev PositionCells := Fin 9 → ℕ → Option (Bool ⊕ Fin 1)
-private abbrev PositionPair := BussFieldMetadata × BussFieldMetadata
+abbrev PositionHeads := Fin 9 → ℕ
+abbrev PositionCells := Fin 9 → ℕ → Option (Bool ⊕ Fin 1)
+abbrev PositionPair := BussFieldMetadata × BussFieldMetadata
 
-private def rowMetadataStep (s : PositionPair) (b : Bool) : PositionPair :=
+def rowMetadataStep (s : PositionPair) (b : Bool) : PositionPair :=
   (s.1, fieldMetadataStep s.2 b)
 
-private abbrev columnRoutine : BussRoutine 1 7 (Fintype.card (Bool × BussFieldMetadata)) :=
+abbrev columnRoutine : BussRoutine 1 7 (Fintype.card (Bool × BussFieldMetadata)) :=
   bussBitScan 5 (fun _ => fieldMetadataInitial) fieldMetadataStep (fun _ => false)
 
-private abbrev rowRoutine : BussRoutine 1 7 (Fintype.card (Bool × PositionPair)) :=
+abbrev rowRoutine : BussRoutine 1 7 (Fintype.card (Bool × PositionPair)) :=
   bussBitScan 6 (fun _ => (fieldMetadataInitial, fieldMetadataInitial)) rowMetadataStep
     (fun _ => false)
 
-private def positionHandoff (_ : Option Bool) (s : Fin (Fintype.card (Bool × BussFieldMetadata))) :
+def positionHandoff (_ : Option Bool) (s : Fin (Fintype.card (Bool × BussFieldMetadata))) :
     Fin (Fintype.card (Bool × PositionPair)) :=
   bussBitScanCode PositionPair
     (false, ((bussBitScanCode BussFieldMetadata).symm s).2, fieldMetadataInitial)
@@ -143,12 +145,12 @@ private def positionHandoff (_ : Option Bool) (s : Fin (Fintype.card (Bool × Bu
 abbrev bussRowColumnScan : HolzerLogtimeMachine :=
   bussControlCompose columnRoutine rowRoutine positionHandoff
 
-private def columnAt (heads : PositionHeads) (cells : PositionCells) (pos : ℕ)
+def columnAt (heads : PositionHeads) (cells : PositionCells) (pos : ℕ)
     (halted : Bool) (s : BussFieldMetadata) : HolzerLogtimeConfig columnRoutine.toMachine :=
   bussBitScanConfig 5 (fun _ => fieldMetadataInitial) fieldMetadataStep (fun _ => false)
     (Function.update heads 6 0) cells pos halted s
 
-private def rowAt (heads : PositionHeads) (cells : PositionCells) (pos : ℕ)
+def bussRowScanAt (heads : PositionHeads) (cells : PositionCells) (pos : ℕ)
     (halted : Bool) (s : PositionPair) : HolzerLogtimeConfig rowRoutine.toMachine :=
   bussBitScanConfig 6 (fun _ => (fieldMetadataInitial, fieldMetadataInitial)) rowMetadataStep
     (fun _ => false) heads cells pos halted s
@@ -166,7 +168,7 @@ def bussRowColumnScanExit (candidate : Option Bool) (heads : Fin 9 → ℕ)
     HolzerLogtimeConfig bussRowColumnScan :=
   let z := columnAt heads cells column.length true (bussFieldMetadata column)
   bussControlComposeRight columnRoutine rowRoutine positionHandoff candidate
-    (rowAt z.head cells row.length true (bussFieldMetadata column, bussFieldMetadata row))
+    (bussRowScanAt z.head cells row.length true (bussFieldMetadata column, bussFieldMetadata row))
 
 /-- Decode the finished column and row metadata in that order. -/
 def bussRowColumnScanResult (s : Fin bussRowColumnScan.control) :
@@ -186,7 +188,7 @@ private theorem positionRestart (candidate : Option Bool) (heads : PositionHeads
     let s := bussFieldMetadata column
     let z := columnAt heads cells column.length true s
     bussControlRestart rowRoutine positionHandoff candidate z =
-      rowAt z.head cells 0 false (s, fieldMetadataInitial) := by
+      bussRowScanAt z.head cells 0 false (s, fieldMetadataInitial) := by
   let s := bussFieldMetadata column
   let z := columnAt heads cells column.length true s
   have hz : z.head 6 = 0 := by
@@ -216,7 +218,7 @@ theorem bussRowColumnScan_continue (w : List Bool) (time : ℕ) (candidate : Opt
       some (bussRowColumnScanExit candidate heads cells column row) := by
   let z₀ := columnAt heads cells 0 false fieldMetadataInitial
   let z := columnAt heads cells column.length true (bussFieldMetadata column)
-  let v := rowAt z.head cells row.length true (bussFieldMetadata column, bussFieldMetadata row)
+  let v := bussRowScanAt z.head cells row.length true (bussFieldMetadata column, bussFieldMetadata row)
   have hc : bussContinue columnRoutine.toMachine w time (some z₀) (column.length + 1) = some z := by
     have h := bussBitScan_continue (T := 7) 5 (fun _ => fieldMetadataInitial) fieldMetadataStep
       (fun _ => false)
@@ -236,11 +238,11 @@ theorem bussRowColumnScan_continue (w : List Bool) (time : ℕ) (candidate : Opt
       (bussFieldMetadata column, fieldMetadataInitial) (by simpa only [Nat.zero_add] using hrow)
     calc
       _ = bussContinue rowRoutine.toMachine w (time + (column.length + 1) + 1)
-          (some (rowAt z.head cells 0 false (bussFieldMetadata column, fieldMetadataInitial)))
+          (some (bussRowScanAt z.head cells 0 false (bussFieldMetadata column, fieldMetadataInitial)))
           (row.length + 1) :=
         congrArg (fun a => bussContinue rowRoutine.toMachine w (time + (column.length + 1) + 1)
           (some a) (row.length + 1)) (positionRestart candidate heads cells column)
-      _ = _ := h.trans (congrArg₂ (fun p s => some (rowAt z.head cells p true s))
+      _ = _ := h.trans (congrArg₂ (fun p s => some (bussRowScanAt z.head cells p true s))
         (Nat.zero_add _) (rowMetadataFold row (bussFieldMetadata column) fieldMetadataInitial))
   rw [show column.length + row.length + 3 = (column.length + 1) + 1 + (row.length + 1) by omega]
   exact bussControlCompose_continue columnRoutine rowRoutine positionHandoff w candidate time
@@ -264,7 +266,7 @@ theorem bussRowColumnScanExit_result (candidate : Option Bool) (heads : Fin 9 �
       some (bussFieldMetadata column, bussFieldMetadata row) := by
   let s : PositionPair := (bussFieldMetadata column, bussFieldMetadata row)
   let z := columnAt heads cells column.length true s.1
-  let v := rowAt z.head cells row.length true s
+  let v := bussRowScanAt z.head cells row.length true s
   let observe (p : Bool × PositionPair) : Option PositionPair :=
     if p.1 then some p.2 else none
   let decode (q : Fin (Fintype.card (Bool × PositionPair))) : Option PositionPair :=

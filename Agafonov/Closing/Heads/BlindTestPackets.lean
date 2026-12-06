@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindTestRates
+module
+public import Agafonov.Closing.Heads.BlindTestRates
+@[expose] public section
 
 /-!
 # Finite packets of blind and ordinary tests
@@ -19,14 +21,14 @@ noncomputable section
 abbrev BlindStageTest := (List (Fin 2)) ⊕
   (Σ k : ℕ, Σ l : ℕ, {F : FeedbackTable k // SourceBlind F} × FeedbackWindow l × Fin 2)
 
-private theorem blindStageTest_countable : Countable BlindStageTest := by
+theorem blindStageTest_countable : Countable BlindStageTest := by
   classical
   let e : FeedbackRecord ≃ Fin 2 × Fin 2 × Bool :=
     ⟨fun r => (r.trailer,r.leader,r.move),fun r => ⟨r.1,r.2.1,r.2.2⟩,
       fun r => by cases r; rfl,fun r => by rfl⟩
-  letI : Fintype FeedbackRecord := Fintype.ofEquiv (Fin 2 × Fin 2 × Bool) e.symm
-  letI : ∀ k, Fintype (FeedbackTable k) := fun _ => inferInstance
-  letI : ∀ l, Fintype (FeedbackWindow l) := fun _ => inferInstance
+  let : Fintype FeedbackRecord := Fintype.ofEquiv (Fin 2 × Fin 2 × Bool) e.symm
+  let : ∀ k, Fintype (FeedbackTable k) := fun _ => inferInstance
+  let : ∀ l, Fintype (FeedbackWindow l) := fun _ => inferInstance
   infer_instance
 
 /-- A single injective index places every test in some finite
@@ -38,8 +40,8 @@ def blindStageCode : BlindStageTest → ℕ :=
 
 /-- No two distinct tests have the same packet index. -/
 theorem blindStageCode_injective : Function.Injective blindStageCode := by
-  letI := blindStageTest_countable
-  letI := Encodable.ofCountable BlindStageTest
+  let := blindStageTest_countable
+  let := Encodable.ofCountable BlindStageTest
   exact Encodable.encode_injective
 
 /-- Only finitely many tests are active at each packet level. -/

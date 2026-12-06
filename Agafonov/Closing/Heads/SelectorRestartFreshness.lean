@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPairedRestart
+module
+public import Agafonov.Closing.Heads.SelectorPairedRestart
+@[expose] public section
 
 /-!
 # Jointly unused coordinates at a paired pre-read rank cut
@@ -110,7 +112,7 @@ private theorem selectorPairedRoot_privateSide (p : Bool) (a : SelectorFreeRoots
   rcases a with ((⟨i,j⟩|a)|(a|a))
   · by_cases h' : i = p.toNat
     · simp [selectorPairedRoot,h'] at h
-    · simp only [selectorPairedRoot,h',if_false,Sum.inr.injEq] at h
+    · simp only [selectorPairedRoot,h',ite_false,Sum.inr.injEq] at h
       exact (congrArg Prod.fst h).symm
   · exact (congrArg Prod.fst (Sum.inr.inj h)).symm
   · exact (congrArg Prod.fst (Sum.inr.inj h)).symm

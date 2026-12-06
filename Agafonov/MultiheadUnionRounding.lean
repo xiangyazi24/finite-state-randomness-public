@@ -1,10 +1,12 @@
-import Mathlib.Data.Rat.Floor
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Rational rounding and capital budgets for Theorem 7.1
 Huang--Li--Lutz--Lutz, *Multi-Head Finite-State Dimension*,
@@ -113,8 +115,8 @@ private theorem roundCore_eq_if {α : Type*} [Field α] [LinearOrder α] [IsStri
       else (Nat.floor ((D r : α) * u) : α) / (D r : α)
   rw [hc]
   by_cases hh : u ≤ (1 / 2 : α)
-  · simp only [if_pos hh]
-  · simp only [if_neg hh]
+  · simp only [ite_eq_left hh]
+  · simp only [ite_eq_right hh]
 /-- Both rounded component weights dominate their unrounded shares. -/
 private theorem roundCore_bounds {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
     [FloorSemiring α] [DecidableLE α]
@@ -138,7 +140,7 @@ private theorem roundCore_bounds {α : Type*} [Field α] [LinearOrder α] [IsStr
   have hfrac : 0 ≤ (2 : α) / z := div_nonneg (by norm_num) hz.le
   simp only [roundCore_eq_if r u hu0 hu1]
   by_cases hhalf : u ≤ (1 / 2 : α)
-  · simp only [if_pos hhalf]
+  · simp only [ite_eq_left hhalf]
     have hn : Nat.ceil (z * u) ≤ D r := (Nat.ceil_le).mpr hcap
     have hceil : z * u ≤ (Nat.ceil (z * u) : α) := Nat.le_ceil _
     have hch : (Nat.ceil (z * u) : α) ≤ z * u + 1 :=
@@ -183,7 +185,7 @@ private theorem roundCore_bounds {α : Type*} [Field α] [LinearOrder α] [IsStr
             1 - (1 - (1 - 2 / z) * (1 - u)) := by ring
         _ ≤ 1 - ((Nat.ceil (z * u) : α) / z) :=
           sub_le_sub_left hright 1
-  · simp only [if_neg hhalf]
+  · simp only [ite_eq_right hhalf]
     have hlow : (Nat.floor (z * u) : α) ≤ z * u := Nat.floor_le hi
     have hhigh : z * u < (Nat.floor (z * u) : α) + 1 :=
       Nat.lt_floor_add_one _
@@ -254,7 +256,7 @@ theorem roundWeight_half (r : ℕ) (hr : 2 ≤ r) : roundWeight r (1 / 2) = 1 / 
     ring
   change (roundNat r (1 / 2 : ℚ) : ℚ) / (D r : ℚ) = 1 / 2
   rw [roundCore_eq_if r (1 / 2 : ℚ) (by norm_num) (by norm_num)]
-  simp only [if_pos le_rfl, hh, Nat.ceil_natCast]
+  simp only [ite_eq_left le_rfl, hh, Nat.ceil_natCast]
   apply (div_eq_iff hd).mpr
   rw [D_half r (by omega)]
   push_cast

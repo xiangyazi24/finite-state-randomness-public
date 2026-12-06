@@ -1,6 +1,9 @@
-import Agafonov.FSD.CompressionRecords
-import Agafonov.FSD.SetDimension
-import Mathlib.Data.List.Induction
+module
+public import Agafonov.FSD.CompressionRecords
+public import Agafonov.FSD.SetDimension
+public import Mathlib.Data.List.Induction
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+@[expose] public section
 
 /-!
 # Betting from lossless output lengths
@@ -101,7 +104,7 @@ private theorem clock_factor (C : Compressor) {k : ℕ} (G : Gambler)
       C.blockWeightAfter q b (k-i.val-1) / C.blockWeight q (k-i.val) := by
   rw [hb]
   cases b
-  · simp only [Bool.false_eq_true, if_false, clockBet]
+  · simp only [Bool.false_eq_true, ite_false, clockBet]
     have hd := (C.blockWeight_pos q (k-i.val)).ne'
     have he : k-i.val = k-i.val-1+1 := by have := i.isLt; omega
     have hsum : C.blockWeight q (k-i.val) =
@@ -199,7 +202,7 @@ private theorem exists_tuple_of_word (u : Word) {k : ℕ} (h : u.length = k) :
 theorem Compressor.exists_blocks {k : ℕ} (hk : 0 < k) (w : Word) (hw : k ∣ w.length) :
     ∃ bs : List (Compressor.Block k), bs.flatMap List.ofFn = w := by
   induction hn : w.length using Nat.strong_induction_on generalizing w with
-  | h n ih =>
+  | ind n ih =>
     cases w with
     | nil => exact ⟨[],rfl⟩
     | cons b w =>
@@ -316,7 +319,7 @@ theorem compressorGamblerAligned_holds : compressorGamblerAlignedStatement := by
         ((2 : ℝ)^C.blockPenalty k)^bs.length := by
       rw [Finset.prod_const, Finset.card_range]
     rw [← hconst]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _
       exact_mod_cast (C.blockWeight_pos (C.endState ((bs.take i).flatMap List.ofFn)) k).le
     · intro i _

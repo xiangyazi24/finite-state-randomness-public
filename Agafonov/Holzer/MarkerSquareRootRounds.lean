@@ -1,7 +1,9 @@
-import Agafonov.Holzer.MarkerCounterArithmetic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Holzer.MarkerCounterArithmetic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # The odd-sum square-root schedule
@@ -34,7 +36,17 @@ inductive MarkerSquarePhase where
   | incrementYCheck
   | success
   | failure
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- The finite set of all constructors of MarkerSquarePhase. -/
+instance : Fintype MarkerSquarePhase where
+  elems := {.precheck, .precheckOne, .resetM, .resetT, .resetX,
+    .resetY, .initializeM, .initializeY, .round, .roundCheck,
+    .addOneConsume, .addOneRestore, .addTwoConsume, .addTwoRestore, .incrementY,
+    .incrementYCheck, .success, .failure}
+  complete := by
+    intro x
+    cases x <;> simp
 
 /-- A stationary move of all five physical heads. -/
 def markerSquareStay : BpMotion 5 := fun _ => .stay
@@ -196,7 +208,7 @@ theorem marker_square_sweep_right_path {E : Type} (P : MarkerPlan E 5)
       have hplan : P loop (fun j => markerStatusAt n (p j)) =
           some (next,markerSquareStay) := by
         rw [hsweep]
-        rw [if_pos hr]
+        rw [ite_eq_left hr]
       rw [hupdate]
       exact marker_timed_single (marker_square_step_stay hplan hp)
   | succ d ih =>
@@ -217,7 +229,7 @@ theorem marker_square_sweep_right_path {E : Type} (P : MarkerPlan E 5)
       have hplan : P loop (fun j => markerStatusAt n (p j)) =
           some (loop,markerSquareMove i .right) := by
         rw [hsweep]
-        rw [if_neg hr]
+        rw [ite_eq_right hr]
       have hpiq : p' i+1=p i := by rw [hpi',hpi]
       have hq : ∀ j, j≠i → p' j=p j := by
         intro j hj
@@ -327,13 +339,13 @@ theorem marker_square_round_probe {n i s : ℕ}
   by_cases heq : i*i=n
   · refine Or.inl ⟨heq,hback .success ?_⟩
     change (if markerStatusAt n (i*i+1) = .left then _ else _) = _
-    rw [if_pos ((marker_status_left n (i*i+1)).mpr (by omega))]
+    rw [ite_eq_left ((marker_status_left n (i*i+1)).mpr (by omega))]
   · refine Or.inr ⟨by omega,hback .addOneConsume ?_⟩
     have hn : markerStatusAt n (i*i+1) ≠ .left := fun h => by
       have hh := (marker_status_left n (i*i+1)).mp h
       omega
     change (if markerStatusAt n (i*i+1) = .left then _ else _) = _
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
 
 /-- A successful odd-sum round computes the next square and increments
 the base counter. The exact duration is 4*i+8 real unit steps. -/
@@ -376,7 +388,7 @@ theorem marker_square_round_continue {n i s : ℕ}
         have hh := (marker_status_left n (i*i+2*i+1)).mp h
         omega
       change (if markerStatusAt n (i*i+2*i+1) = .left then _ else _) = _
-      rw [if_neg hn]
+      rw [ite_eq_right hn]
     · exact ⟨by omega,by simp only [HolzerOffset]; omega⟩
     · omega
     · omega
@@ -439,7 +451,7 @@ theorem marker_square_round_fail {n i s : ℕ}
           (markerSquareState .failure i 0 0 (i*i+2*i+1) s) := by
         apply marker_square_stay_step
         · change (if markerStatusAt n (i*i+2*i+1) = .left then _ else _) = _
-          rw [if_pos ((marker_status_left n _).mpr (by omega))]
+          rw [ite_eq_left ((marker_status_left n _).mpr (by omega))]
         · omega
         · omega
         · omega

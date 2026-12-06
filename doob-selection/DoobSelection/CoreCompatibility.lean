@@ -1,5 +1,7 @@
-import Agafonov.StreamExistence
-import DoobSelection.StreamExistence
+module
+public import Agafonov.StreamExistence
+public import DoobSelection.StreamExistence
+@[expose] public section
 
 /-!
 # Compatibility with the accepted Agafonov selector

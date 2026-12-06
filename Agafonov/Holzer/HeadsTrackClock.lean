@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadsTrackRead
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.HeadsTrackRead
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Heads to logspace: the step clock
@@ -73,18 +75,18 @@ private theorem headsDigit_update (r : HeadsRegister k q → ℕ)
       if j = i.val then u else headsDigit r j := by
   by_cases he : j = i.val
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     unfold headsDigit
-    rw [dif_pos i.isLt]
+    rw [dite_eq_left i.isLt]
     exact Function.update_self _ _ _
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     unfold headsDigit
     by_cases hj : j < k + q
-    · rw [dif_pos hj, dif_pos hj]
+    · rw [dite_eq_left hj, dite_eq_left hj]
       exact Function.update_of_ne (by
         intro h
         exact he (congrArg Fin.val (HeadsRegister.clk.inj h))) _ _
-    · rw [dif_neg hj, dif_neg hj]
+    · rw [dite_eq_right hj, dite_eq_right hj]
 
 private theorem headsClockPrefix_update (A : ℕ) (r : HeadsRegister k q → ℕ)
     (i : Fin (k + q)) (u j : ℕ) :
@@ -99,27 +101,27 @@ private theorem headsClockPrefix_update (A : ℕ) (r : HeadsRegister k q → ℕ
       by_cases hi : i.val < j
       · have hne : j ≠ i.val := by omega
         have hs : i.val < j + 1 := by omega
-        simp only [if_pos hi] at ih
-        simp only [if_pos hs, headsClockPrefix, headsDigit_update, if_neg hne]
+        simp only [ite_eq_left hi] at ih
+        simp only [ite_eq_left hs, headsClockPrefix, headsDigit_update, ite_eq_right hne]
         omega
-      · simp only [if_neg hi] at ih
+      · simp only [ite_eq_right hi] at ih
         by_cases he : j = i.val
         · have hs : i.val < j + 1 := by omega
           have hd : headsDigit r j = r (.clk i) := by
             subst j
             simp [headsDigit, i.isLt]
-          simp only [if_pos hs, headsClockPrefix, headsDigit_update, if_pos he, ih, hd]
+          simp only [ite_eq_left hs, headsClockPrefix, headsDigit_update, ite_eq_left he, ih, hd]
           rw [he]
           omega
         · have hs : ¬ i.val < j + 1 := by omega
-          simp only [if_neg hs, headsClockPrefix, headsDigit_update, if_neg he, ih]
+          simp only [ite_eq_right hs, headsClockPrefix, headsDigit_update, ite_eq_right he, ih]
 
 theorem headsClockValue_update (A : ℕ) (r : HeadsRegister k q → ℕ)
     (i : Fin (k + q)) (u : ℕ) :
     headsClockValue A (Function.update r (.clk i) u) + A ^ i.val * r (.clk i) =
       headsClockValue A r + A ^ i.val * u := by
   have h := headsClockPrefix_update A r i u (k + q)
-  rw [if_pos i.isLt] at h
+  rw [ite_eq_left i.isLt] at h
   exact h
 
 /-- The frame condition excludes only the clock digits. -/
@@ -218,7 +220,7 @@ theorem heads_clock_chain (M : HolzerMachine Bool k q) (w : List Bool)
             (headsAt (.clock s v j) W r 0).label =
               .inc (.clk i) (fun b => if b then .clock s v u else .select s v) := by
           change headsTrackOp M (.clock s v j) = _
-          simp only [headsTrackOp, dif_pos hjr]
+          simp only [headsTrackOp, dite_eq_left hjr]
           rfl
         by_cases hc : x + 1 = A
         · let r' := Function.update r (.clk i) 0
@@ -229,7 +231,7 @@ theorem heads_clock_chain (M : HolzerMachine Bool k q) (w : List Bool)
             rw [TrackMachine.Step, hop]
             change (z = headsAt (if decide (x + 1 = A) then .clock s v u else .select s v)
               W (Function.update r (.clk i) ((x + 1) % A)) 0) ↔ _
-            simp only [hc, decide_true, if_true, Nat.mod_self, r']
+            simp only [hc, decide_true, ite_true, Nat.mod_self, r']
           have hframe := headsClockFrame_update r i 0
           have hdigits := headsDigits_update A r i 0 hr hA
           have hval : headsClockValue A r' + A ^ i.val * x =
@@ -260,7 +262,7 @@ theorem heads_clock_chain (M : HolzerMachine Bool k q) (w : List Bool)
             rw [TrackMachine.Step, hop]
             change (z = headsAt (if decide (x + 1 = A) then .clock s v u else .select s v)
               W (Function.update r (.clk i) ((x + 1) % A)) 0) ↔ _
-            simp only [hc, decide_false, Bool.false_eq_true, if_false, Nat.mod_eq_of_lt hlt, r']
+            simp only [hc, decide_false, Bool.false_eq_true, ite_false, Nat.mod_eq_of_lt hlt, r']
           have hd := headsDigits_update A r i (x + 1) hr hlt
           have hval : headsClockValue A r' + A ^ i.val * x =
               headsClockValue A r + A ^ i.val * (x + 1) :=

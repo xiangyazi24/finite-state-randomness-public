@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.CausalRootCylinders
-import Agafonov.Closing.Heads.FairRootPredictable
+module
+public import Agafonov.Closing.Heads.CausalRootCylinders
+public import Agafonov.Closing.Heads.FairRootPredictable
+@[expose] public section
 
 /-!
 # Fresh continuation at a causal stopping prefix
@@ -52,10 +54,10 @@ theorem causalRootCylinder_test_mass {I : Type*} [DecidableEq I] (read : List (F
     have he : P = ⋂ j : Fin w.length, {z | z (read (prefixList x j.val)) = x j.val} := by
       ext z
       change freshQueryWord read z w.length = w ↔ _
-      simp only [Set.mem_iInter,Set.mem_setOf_eq]
+      simp only [Set.mem_iInter,Set.mem_ofPred_eq]
       have H := Iff.of_eq (congrArg (fun S : Set (I → Fin 2) => z ∈ S)
         (causalRootCylinder_eq read x w.length))
-      simpa only [x,paddedWord_prefix,Set.mem_setOf_eq] using H
+      simpa only [x,paddedWord_prefix,Set.mem_ofPred_eq] using H
     rw [he]
     exact MeasurableSet.iInter (fun i => by
       change MeasurableSet ((fun z : I → Fin 2 => z (read (prefixList x i.val))) ⁻¹' {x i.val})
@@ -64,7 +66,7 @@ theorem causalRootCylinder_test_mass {I : Type*} [DecidableEq I] (read : List (F
   have hQ (u : Fin d → Fin 2) : MeasurableSet (Q u) := by
     have he : {z : I → Fin 2 | ∀ i : Fin d, z (a i) = u i} = ⋂ i : Fin d, {z | z (a i) = u i} := by
       ext z
-      simp only [Set.mem_setOf_eq,Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq,Set.mem_iInter]
     have hu : MeasurableSet {z : I → Fin 2 | ∀ i : Fin d, z (a i) = u i} := by
       rw [he]
       exact MeasurableSet.iInter (fun i => by
@@ -78,7 +80,7 @@ theorem causalRootCylinder_test_mass {I : Type*} [DecidableEq I] (read : List (F
   have hE : {z : I → Fin 2 | freshQueryWord read z w.length = w ∧ accept (fun i => z (a i))} =
       ⋃ u ∈ B, Q u := by
     ext z
-    simp only [Set.mem_iUnion,Set.mem_setOf_eq,Q,B,Finset.mem_filter,Finset.mem_univ,true_and]
+    simp only [Set.mem_iUnion,Set.mem_ofPred_eq,Q,B,Finset.mem_filter,Finset.mem_univ,true_and]
     constructor
     · rintro ⟨h₁,h₂⟩
       exact ⟨_,h₂,h₁,fun _ => rfl⟩
@@ -130,7 +132,7 @@ theorem causalStopped_test_mass {I : Type*} [DecidableEq I] (read : List (Fin 2)
       hz _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
     have hz₂ : (fun i => z (a u.val i)) = (fun i => z' (a u.val i)) := funext (fun i =>
       hz _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))))
-    simp only [E,Set.mem_setOf_eq]
+    simp only [E,Set.mem_ofPred_eq]
     have he (z₀ : I → Fin 2) : freshQueryWord read z₀ u.val.length = u.val ↔
         ∀ j : Fin u.val.length, z₀ (read (prefixList x j.val)) = x j.val :=
       Iff.of_eq (congrArg (fun S : Set (I → Fin 2) => z₀ ∈ S) H)
@@ -139,7 +141,7 @@ theorem causalStopped_test_mass {I : Type*} [DecidableEq I] (read : List (Fin 2)
   have he : {z : I → Fin 2 | ∃ u, stop u ∧ freshQueryWord read z u.length = u ∧
       test u (fun i => z (a u i))} = ⋃ u, E u := by
     ext z
-    simp only [E,Set.mem_setOf_eq,Set.mem_iUnion,Subtype.exists]
+    simp only [E,Set.mem_ofPred_eq,Set.mem_iUnion,Subtype.exists]
     constructor
     · rintro ⟨u,hu,h₁,h₂⟩
       exact ⟨u,hu,h₁,h₂⟩

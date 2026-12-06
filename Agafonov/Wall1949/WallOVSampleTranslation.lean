@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallOVProduct
-import Agafonov.Wall1949.WallTranslationMetric
+module
+public import Agafonov.Wall1949.WallOVProduct
+public import Agafonov.Wall1949.WallTranslationMetric
+@[expose] public section
 
 /-!
 # Passing from a Fourier sample to a Class V counterexample

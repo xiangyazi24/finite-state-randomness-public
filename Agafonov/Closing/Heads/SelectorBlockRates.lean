@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorBlockUnion
-import Agafonov.Closing.Heads.SelectorPhaseGrid
+module
+public import Agafonov.Closing.Heads.SelectorBlockUnion
+public import Agafonov.Closing.Heads.SelectorPhaseGrid
+@[expose] public section
 
 /-!
 # Summable noncontact block failures
@@ -127,7 +129,14 @@ private theorem selectorRegularBlockBad_tail {q r k : ℕ} (S : Selector (Fin 2)
     have hT : 1/Real.exp (γ*(flagBlockLength R : ℝ)) =
         Real.exp (-γ*(flagBlockLength R : ℝ)) := by rw [neg_mul,Real.exp_neg,one_div]
     rw [he] at H
-    refine (measure_mono (fun x hx => hx.2)).trans (H.trans_eq ?_)
+    have hsub : selectorRegularBlockBad S s G initial c γ b ⊆
+        {x | ∃ τ N m, τ ≤ N ∧ N ≤ U ∧ m ≤ 2*p ∧
+          ∃ midEntry endEntry state pos, (∀ i, pos i ≤ initial.length+U) ∧
+            x ∈ selectorBlockExcess S s midEntry endEntry G state pos selectorCycleLag initial
+              (selectorPhaseLag j) R p τ N m (Real.exp (γ*(flagBlockLength R : ℝ)))} := by
+      intro x hx
+      exact hx.2
+    refine (measure_mono hsub).trans (H.trans_eq ?_)
     rw [hT]
     exact selectorBlockCoefficient U p q r k initial.length _
   · have he : selectorRegularBlockBad S s G initial c γ b = ∅ := Set.eq_empty_iff_forall_notMem.mpr (fun _ h => hreg h.1)
@@ -153,7 +162,7 @@ theorem selectorBlock_ae_no_excess {q r k : ℕ} (S : Selector (Fin 2) (Fin q))
   let Bad := selectorRegularBlockBad S s G initial c γ
   have hs := selectorBlockUnion_summable q r k initial.length c γ hγ
   have hn : (∑' b, fairRootLaw SelectorCopyRoots (Bad b)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum (selectorRegularBlockBad_tail S s G initial c γ))
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum (selectorRegularBlockBad_tail S s G initial c γ))
   filter_upwards [ae_eventually_notMem (μ := fairRootLaw SelectorCopyRoots) hn] with x hx
   filter_upwards [hx] with b hb
   intro R j U p T hreg τ N m hτ hN hm midEntry endEntry state pos hpos he

@@ -1,9 +1,11 @@
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Pure digit-stream arithmetic
@@ -107,22 +109,22 @@ theorem cmpS_spec {B : ℕ} (hB : 0 < B) {dP dQ : ℕ → ℕ} (hP : ∀ l, dP l
     unfold cmpNext cmp3
     by_cases h1 : dP n < dQ n
     · have : (dP n + 1) * B ^ n ≤ dQ n * B ^ n := Nat.mul_le_mul_right _ h1
-      rw [if_pos h1, if_pos]
+      rw [ite_eq_left h1, ite_eq_left]
       nlinarith
     · by_cases h2 : dQ n < dP n
       · have : (dQ n + 1) * B ^ n ≤ dP n * B ^ n := Nat.mul_le_mul_right _ h2
-        rw [if_neg h1, if_pos h2, if_neg, if_neg]
+        rw [ite_eq_right h1, ite_eq_left h2, ite_eq_right, ite_eq_right]
         · nlinarith
         · nlinarith
       · have h3 : dP n = dQ n := by omega
-        rw [if_neg h1, if_neg h2, h3]
+        rw [ite_eq_right h1, ite_eq_right h2, h3]
         by_cases h4 : (∑ l ∈ range n, dP l * B ^ l) < ∑ l ∈ range n, dQ l * B ^ l
-        · rw [if_pos h4, if_pos]; omega
+        · rw [ite_eq_left h4, ite_eq_left]; omega
         · by_cases h5 : (∑ l ∈ range n, dP l * B ^ l) = ∑ l ∈ range n, dQ l * B ^ l
-          · rw [if_neg h4, if_pos h5, if_neg, if_pos]
+          · rw [ite_eq_right h4, ite_eq_left h5, ite_eq_right, ite_eq_left]
             · omega
             · omega
-          · rw [if_neg h4, if_neg h5, if_neg, if_neg]
+          · rw [ite_eq_right h4, ite_eq_right h5, ite_eq_right, ite_eq_right]
             · omega
             · omega
 
@@ -152,8 +154,8 @@ theorem sub_digit {B : ℕ} (hB : 0 < B) {dP dQ : ℕ → ℕ} (hP : ∀ l, dP l
   unfold subd
   show dP n + B * (if dP n < dQ n + brw dP dQ n then 1 else 0) = _
   by_cases h : dP n < dQ n + brw dP dQ n
-  · rw [if_pos h, Nat.mod_eq_of_lt (by omega)]; omega
-  · rw [if_neg h]
+  · rw [ite_eq_left h, Nat.mod_eq_of_lt (by omega)]; omega
+  · rw [ite_eq_right h]
     have : dP n + B - (dQ n + brw dP dQ n) = (dP n - (dQ n + brw dP dQ n)) + B := by omega
     rw [this, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
     omega
@@ -284,7 +286,7 @@ theorem hen_final {B D inv w x : ℕ} (hB : 2 ≤ B) (hD : 0 < D) (hinv : D * in
 
 theorem exists_inv {B D : ℕ} (hB : 2 ≤ B) (hcop : Nat.Coprime D B) :
     ∃ inv, D * inv % B = 1 := by
-  haveI : NeZero B := ⟨by omega⟩
+  have : NeZero B := ⟨by omega⟩
   refine ⟨(((ZMod.unitOfCoprime D hcop)⁻¹ : (ZMod B)ˣ) : ZMod B).val, ?_⟩
   have h : ((D * (((ZMod.unitOfCoprime D hcop)⁻¹ : (ZMod B)ˣ) : ZMod B).val : ℕ) : ZMod B)
       = ((1 : ℕ) : ZMod B) := by

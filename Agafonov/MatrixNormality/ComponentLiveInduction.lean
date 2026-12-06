@@ -1,15 +1,17 @@
-import Agafonov.MatrixNormality.ComponentTwoBlockEvents
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Agafonov.MatrixNormality.WordProbBasics
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.List.OfFn
-import Mathlib.Algebra.BigOperators.Group.List.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.MatrixNormality.ComponentTwoBlockEvents
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Agafonov.MatrixNormality.WordProbBasics
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Component live induction
@@ -548,7 +550,7 @@ theorem coordHasLiveRate_by_dimension :
       ComponentHasLiveRate M := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
       intro q _hq M hM hsf
       by_cases hstar : StarCondition M
       · exact coordStar_hasLiveRate _hq M hM hsf hstar

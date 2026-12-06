@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.SparseRowsK
+module
+public import Agafonov.MultiheadLanguage.SparseRowsK
+@[expose] public section
 
 /-!
 # Membership and nonmembership of the sparse words
@@ -108,7 +110,7 @@ theorem bits_eq_of_mem (K d : ℕ) (hK : 3 ≤ K) (hd : 0 < d)
           have hb : base K d (false, i) = 2 * (a K * d) * i.val := by
             calc
               base K d (false, i) = B K * i.val * d := by
-                simp only [base, Bool.false_eq_true, if_false, if_pos hm]
+                simp only [base, Bool.false_eq_true, ite_false, ite_eq_left hm]
               _ = (B K * d) * i.val := by ring
               _ = 2 * (a K * d) * i.val := by rw [actualBlock]
           have hs : span K d (false, i) = 2 * (a K * d) := by
@@ -153,17 +155,17 @@ theorem bits_eq_of_mem (K d : ℕ) (hK : 3 ≤ K) (hd : 0 < d)
           have hscale := scale_length (y i.val) (coeff K j) hypos
           rw [hyl] at hscale
           have hspan : span K d (false, i) = B K * d * coeff K j := by
-            simp only [span, Bool.false_eq_true, if_false, if_neg hm]
+            simp only [span, Bool.false_eq_true, ite_false, ite_eq_right hm]
             rw [← hjdef]
           rw [hspan]
           exact hscale
         · intro p hp' hl hu
           have hb : base K d (false, i) =
               2 * (a K * d) * (1 + j * (j - 1) / 2) := by
-            simp only [base, Bool.false_eq_true, if_false, if_neg hm]
+            simp only [base, Bool.false_eq_true, ite_false, ite_eq_right hm]
             rw [← hjdef, actualOrigin]
           have htop : base K d (false, i) + span K d (false, i) = Y K * d := by
-            simp only [base, span, Bool.false_eq_true, if_false, if_neg hm]
+            simp only [base, span, Bool.false_eq_true, ite_false, ite_eq_right hm]
             rw [← hjdef]
             calc
               origin K j * d + B K * d * coeff K j =

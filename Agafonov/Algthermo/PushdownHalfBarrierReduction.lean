@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownDimension
+module
+public import Agafonov.Algthermo.PushdownDimension
+@[expose] public section
 
 /-! The passage from a finite-word entropy bound to the half-barrier
 inequalities for arbitrary and named mass classes. -/

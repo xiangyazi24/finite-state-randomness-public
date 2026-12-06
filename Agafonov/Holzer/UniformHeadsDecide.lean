@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HeadsToLogspace
-import Agafonov.Holzer.HeadProgramPaths
-import Agafonov.Holzer.HeadProgramNumbering
+module
+public import Agafonov.Holzer.HeadsToLogspace
+public import Agafonov.Holzer.HeadProgramPaths
+public import Agafonov.Holzer.HeadProgramNumbering
+@[expose] public section
 
 /-!
 # Deterministic head programs decide logarithmic-space languages

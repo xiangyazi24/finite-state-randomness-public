@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorSparseScore
+module
+public import Agafonov.Closing.Heads.SelectorSparseScore
+@[expose] public section
 
 /-!
 # Tested copies within a separated adaptive stage
@@ -25,7 +27,7 @@ private theorem retained_between_selected (P : ℕ → Prop) (t a b : ℕ) (ht :
   refine ⟨?_,?_⟩
   · by_contra! h
     have H := hm (t+1) a (Nat.succ_le_of_lt h)
-    rw [retained_succ,if_pos ht] at H
+    rw [retained_succ,ite_eq_left ht] at H
     omega
   · by_contra! h
     exact (not_le_of_gt hb) (hm b t h)
@@ -57,7 +59,7 @@ theorem selectorSparseCopyBlock {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K M P
     y (2*(p+k)+1) = y (2*sparseSelectorSource P y (p+k))
   have H (k : ℕ) : k < d → Good k := by
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro hk
       let r := 2*(p+k)+1
       have hp (i : ℕ) (hi : i < k) : y (2*(p+i)+1) = y (2*sparseSelectorSource P y (p+i)) :=
@@ -100,9 +102,9 @@ theorem selectorCopiedTest_of_matching_rank {q : ℕ} (R : SelectionRule 2 1 (Fi
     selectorCopiedTest R K M P (prefixList x t) := by
   have H := selectorSparseNext_reward R P x t
   change _ = (if adaptiveFlag R x t then _ else 0) at H
-  rw [if_pos hflag,hr,sparseSelectorReward] at H
+  rw [ite_eq_left hflag,hr,sparseSelectorReward] at H
   have hhalf : (2*i+1)/2 = i := by omega
-  rw [hhalf,if_pos ⟨by omega,hP⟩,if_pos hmatch] at H
+  rw [hhalf,ite_eq_left ⟨by omega,hP⟩,ite_eq_left hmatch] at H
   refine ⟨hcopy,?_⟩
   cases h : selectorSparseNext R P (prefixList x t) with
   | none => simp [h] at H

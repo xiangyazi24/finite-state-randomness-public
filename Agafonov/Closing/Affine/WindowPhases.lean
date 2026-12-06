@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.WindowVectors
+module
+public import Agafonov.Closing.Affine.WindowVectors
+@[expose] public section
 
 /-!
 # Activity phases of truncated affine windows

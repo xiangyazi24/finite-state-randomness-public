@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorReturnMarkers
+module
+public import Agafonov.Algthermo.SelectorReturnMarkers
+@[expose] public section
 
 /-!
 # Causal realization of a prescribed selected stream
@@ -80,7 +82,7 @@ theorem selectorCausalWord_selected {q : ℕ}
       by_cases h : S.keep (S.run s w) = true
       · have hs : S.select (S.run s w) [a] = [a] := by
           simp [Selector.select, h]
-        have ha : a = y (S.select s w).length := if_pos h
+        have ha : a = y (S.select s w).length := ite_eq_left h
         rw [hs, List.length_append, List.length_singleton,
           AdaptiveMultiheadGambler.prefixList_snoc', ha]
         exact congrArg (fun v => v ++ [y (S.select s w).length]) ih
@@ -117,7 +119,7 @@ theorem selectorCausalTape_initial {q : ℕ}
   · exact prefix_length _ _
   · intro i _ hi
     simp only [prefixList, List.getElem_ofFn]
-    exact (dif_pos hi : (if hn : i < u.length then u[i]
+    exact (dite_eq_left hi : (if hn : i < u.length then u[i]
       else selectorCausalTail S (S.run S.start u) y z (i-u.length)) = u[i])
 
 theorem selectorCausalTape_tail {q : ℕ}
@@ -196,7 +198,7 @@ theorem selectorCausalTape_output_tail {q : ℕ}
           retained (selectorPhysicalFlag S x) u.length
         rw [selectorRetained_eq_length, selectorRetained_eq_length]
         exact S.select_prefix_length_mono S.start x hle
-      rw [retained_succ, if_pos ht, hrank, hinit] at hm
+      rw [retained_succ, ite_eq_left ht, hrank, hinit] at hm
       omega
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hge
   let w := selectorCausalWord S (S.run S.start u) y z n
@@ -224,7 +226,7 @@ theorem selectorCausalTape_output_tail {q : ℕ}
     change (if S.keep (S.run (S.run S.start u) w) then
       y (S.select (S.run S.start u) w).length
       else z (w.length-(S.select (S.run S.start u) w).length)) = y j
-    rw [if_pos hkeep,hindex]
+    rw [ite_eq_left hkeep,hindex]
   change output x P (k+j) = y j
   calc
     _ = output x P (retained P (u.length+n)) :=

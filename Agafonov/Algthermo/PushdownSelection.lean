@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.StorageAlternatives
+module
+public import Agafonov.Algthermo.StorageAlternatives
+@[expose] public section
 
 /-! Positive-density selection by pushdown and counter machines and the deterministic
 context-free counterexample in the half-barrier theorem. A decision is taken at the

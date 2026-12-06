@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindVisibilityFiber
+module
+public import Agafonov.Closing.Heads.BlindVisibilityFiber
+@[expose] public section
 
 /-!
 # Reindexing the blind visibility sum by physical source centers
@@ -57,7 +59,7 @@ theorem blindCenterContribution_sum (raw : ℕ → Fin 2) (m K : ℕ) (f : ℕ �
     apply Finset.sum_subset (Finset.filter_subset _ _)
     intro c hc hcv
     have H : ¬ ∃ t, blindTargetSourceAt raw m t = some c := fun h => hcv (Finset.mem_filter.mpr ⟨hc,h⟩)
-    simp only [blindCenterContribution,dif_neg H]
+    simp only [blindCenterContribution,dite_eq_right H]
   have hA : U.image addr = V := by
     ext c
     constructor
@@ -89,7 +91,7 @@ theorem blindCenterContribution_sum (raw : ℕ → Fin 2) (m K : ℕ) (f : ℕ �
   obtain ⟨c,hc,he⟩ := (Finset.mem_filter.mp ht).2
   let h : ∃ u, blindTargetSourceAt raw m u = some c := ⟨t,he⟩
   have hfind : Nat.find h = t := blindTargetSourceAt_unique raw m _ t c (Nat.find_spec h) he
-  simp only [addr,he,Option.getD_some,g,Option.elim_some,if_pos hc,blindCenterContribution,dif_pos h,hfind]
+  simp only [addr,he,Option.getD_some,g,Option.elim_some,ite_eq_left hc,blindCenterContribution,dite_eq_left h,hfind]
 
 private theorem blindBlockSource_recover (a R r : ℕ) (src : ℕ → Fin 2) :
     blindBlockSource a R r src (fun j => src (blindResidueAddress a r j)) = src := by
@@ -149,15 +151,15 @@ theorem blindCenterContribution_residue_eq (a R r m : ℕ) (hr : r < 3) (src raw
       unfold blindCenterContribution blindBlockCoefficient
       change (if e : ∃ t, blindTargetSourceAt raw m t = some c then f (Nat.find e) c else 0) =
         (if e : c < a+R ∧ 2 ≤ c ∧ ∃ t, blindTargetSourceAt raw m t = some c then _ else 0)*_
-      rw [dif_pos h,dif_pos H,blindBlockSource_recover]
+      rw [dite_eq_left h,dite_eq_left H,blindBlockSource_recover]
       exact (hmatch (Nat.find h) c (by dsimp [c,blindResidueAddress]; omega) hc
         (by dsimp [c,blindResidueAddress]; omega) hmin hrequest).symm
     · have H : ¬ (c < a+R ∧ 2 ≤ c ∧ ∃ t, blindTargetSourceAt raw m t = some c) := fun e => hmin e.2.1
-      simp only [blindCenterContribution,dif_pos h,blindBlockCoefficient,
-        show a+r+3*j = c from rfl,dif_neg H,zero_mul,hsmall _ _ (lt_of_not_ge hmin) hrequest]
+      simp only [blindCenterContribution,dite_eq_left h,blindBlockCoefficient,
+        show a+r+3*j = c from rfl,dite_eq_right H,zero_mul,hsmall _ _ (lt_of_not_ge hmin) hrequest]
   · have H : ¬ (c < a+R ∧ 2 ≤ c ∧ ∃ t, blindTargetSourceAt raw m t = some c) := fun e => h e.2.2
-    simp only [blindCenterContribution,dif_neg h,blindBlockCoefficient,
-      show a+r+3*j = c from rfl,dif_neg H,zero_mul]
+    simp only [blindCenterContribution,dite_eq_right h,blindBlockCoefficient,
+      show a+r+3*j = c from rfl,dite_eq_right H,zero_mul]
 
 end
 end Agafonov.Closing.Heads

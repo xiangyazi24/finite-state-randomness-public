@@ -1,23 +1,24 @@
-import Mathlib.Data.Nat.Choose.Multinomial
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Data.Rat.BigOperators
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Rat.Cast.Order
-import Agafonov.Algthermo.LaplaceStatements
-import Agafonov.Normality
+module
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Rat.Cast.Order
+public import Agafonov.Algthermo.LaplaceStatements
+public import Agafonov.Normality
+@[expose] public section
 /-! Finite-word and dimension inequalities for pushdown storage, information-lossless
 compression, and the two explicit normal sequences of the half-barrier theorem. -/
 namespace Agafonov.Algthermo.Storage
 open Filter
 open scoped BigOperators ENNReal Classical
 noncomputable section
-
 /-- The entropy inequality before passing to an infinite tape or fixing a class. -/
 def finiteWordEntropyStatement : Prop :=
   ∀ G : PushdownGambler, ∃ c : ℝ, 0 ≤ c ∧ ∀ (k N : ℕ) (w : Word),
@@ -143,7 +144,7 @@ private theorem cylinder_ge_completion {k : ℕ} (weight : Block k→ℚ) (pos :
     · exact pos c
     · exact le_rfl
   have H : g b ≤ ∑ c : Block k, g c := Finset.single_le_sum nonneg (Finset.mem_univ b)
-  have E : g b=weight b := if_pos inCylinder
+  have E : g b=weight b := ite_eq_left inCylinder
   rw [E] at H
   exact H
 private theorem cylinder_ge_one {k : ℕ} (weight : Block k→ℚ) (pos : ∀ b, 1 ≤ weight b) {u : Word} (len : u.length≤k) : 1≤cylinder weight u := by
@@ -180,8 +181,8 @@ private theorem cylinder_split {k : ℕ} (weight : Block k→ℚ) (u : Word) (le
         have M : a::v=c::t := List.append_cancel_left (by simpa only [List.append_assoc,List.singleton_append] using E.trans T.symm)
         exact ne (List.cons.inj M).1.symm
       rcases ab with rfl|rfl
-      · rw [if_pos inside,if_neg (outside 1 (by decide)),add_zero,if_pos ⟨_,E⟩]
-      · rw [if_pos inside,if_neg (outside 0 (by decide)),zero_add,if_pos ⟨_,E⟩]
+      · rw [ite_eq_left inside,ite_eq_right (outside 1 (by decide)),add_zero,ite_eq_left ⟨_,E⟩]
+      · rw [ite_eq_left inside,ite_eq_right (outside 0 (by decide)),zero_add,ite_eq_left ⟨_,E⟩]
   · have h0 : ¬u++[(0:Bit)] <+: spelling b := fun H => h ((List.prefix_append u [0]).trans H)
     have h1 : ¬u++[(1:Bit)] <+: spelling b := fun H => h ((List.prefix_append u [1]).trans H)
     simp [h,h0,h1]
@@ -207,7 +208,7 @@ private theorem count_sum {k : ℕ} (hist : List (Block k)) : ∑ b : Block k, h
     simp only [List.count_cons,Finset.sum_add_distrib,ih,List.length_cons]
     simp [BEq.beq,eq_comm, Nat.add_comm]
 private theorem cylinder_empty {k : ℕ} (hist : List (Block k)) : cylinder (smoothed hist) []=(hist.length : ℚ)+(2 : ℚ)^k := by
-  simp only [cylinder,List.nil_prefix,if_true,smoothed,Finset.sum_add_distrib]
+  simp only [cylinder,List.nil_prefix,ite_true,smoothed,Finset.sum_add_distrib]
   rw [←Nat.cast_sum,count_sum]
   simp
 private abbrev LaplaceState (k M : ℕ) := BoundedWord (Block k) M × BoundedWord Bit k
@@ -248,8 +249,8 @@ private theorem laplace_rational {k M : ℕ} (hk : 0<k) (hM : 0<M) : (laplaceGam
   rw [←mul_assoc]
   norm_num
 private theorem laplaceMass_mem {k M : ℕ} (hk : 0<k) (hM : 0<M) : finiteMass (laplaceGambler hk hM) ∈ fsMasses := by
-  letI : Fintype (BoundedWord (Block k) M) := boundedFintype (fun _=>0) M
-  letI : Fintype (BoundedWord Bit k) := boundedFintype 0 k
+  let : Fintype (BoundedWord (Block k) M) := boundedFintype (fun _=>0) M
+  let : Fintype (BoundedWord Bit k) := boundedFintype 0 k
   exact ⟨LaplaceState k M,inferInstance,laplaceGambler hk hM,laplace_rational hk hM,rfl⟩
 private def laplaceProduct {k M : ℕ} (hk : 0<k) (hM : 0<M) : LaplaceState k M → Word → ℚ
   | _,[] => 1
@@ -280,7 +281,7 @@ private theorem laplaceProduct_cylinder {k M : ℕ} (hk : 0<k) (hM : 0<M) (q : L
         omega
       have stepEq : laplaceStep hk hM q a=(q.1,⟨q.2.val++[a],Lt⟩) := by
         unfold laplaceStep
-        exact dif_pos Lt
+        exact dite_eq_left Lt
       rw [laplaceProduct,stepEq,ih]
       · simp only [laplaceWager]
         rw [List.append_assoc]
@@ -314,7 +315,7 @@ private theorem laplaceRun_complete {k M : ℕ} (hk : 0<k) (hM : 0<M) (q : Lapla
     | nil =>
       unfold laplaceStep completeBlock
       have H : ¬(q.2.val++[b]).length<k := Nat.not_lt_of_ge (Nat.le_of_eq L.symm)
-      rw [dif_neg H]
+      rw [dite_eq_right H]
       rfl
     | cons c v =>
       have h : (q.2.val++[b]).length<k := by
@@ -322,7 +323,7 @@ private theorem laplaceRun_complete {k M : ℕ} (hk : 0<k) (hM : 0<M) (q : Lapla
         omega
       have stepEq : laplaceStep hk hM q b=(q.1,⟨q.2.val++[b],h⟩) := by
         unfold laplaceStep
-        exact dif_pos h
+        exact dite_eq_left h
       rw [stepEq,ih]
       · simp only [List.append_assoc,List.singleton_append]
       · simpa only [List.append_assoc,List.singleton_append] using L
@@ -419,7 +420,7 @@ private theorem laplaceProduct_group {k M : ℕ} (hk : 0<k) (hM : 0<M) (q : Lapl
         omega
       have D : completeBlock hk hM q.1 b=(⟨b::q.1.val,lt⟩,⟨[],hk⟩) := by
         unfold completeBlock
-        exact dif_pos lt
+        exact dite_eq_left lt
       rw [D,ih _ rfl (by simp only [List.length_cons] at capacity ⊢; omega)]
       rfl
 private theorem laplaceRun_fullGroup {k M : ℕ} (hk : 0<k) (hM : 0<M) (q : LaplaceState k M) (empty : q.2.val=[]) (blocks : List (Block k))
@@ -449,14 +450,14 @@ private theorem laplaceRun_fullGroup {k M : ℕ} (hk : 0<k) (hM : 0<M) (q : Lapl
         omega
       change completeBlock hk hM q.1 b=laplaceInitial hk hM
       unfold completeBlock
-      exact dif_neg H
+      exact dite_eq_right H
     | cons c bs =>
       have H : (b::q.1.val).length<M := by
         simp only [List.length_cons] at capacity ⊢
         omega
       have Q : completeBlock hk hM q.1 b=(⟨b::q.1.val,H⟩,⟨[],hk⟩) := by
         unfold completeBlock
-        exact dif_pos H
+        exact dite_eq_left H
       rw [Q]
       exact ih _ rfl (by simp only [List.length_cons] at capacity ⊢; omega)
 private theorem exact_block_spelling (k n : ℕ) (w : Word) (W : w.length=n*k) : ∃ bs : List (Block k), w=spellBlocks bs ∧ bs.length=n := by

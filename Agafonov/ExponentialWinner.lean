@@ -1,4 +1,6 @@
-import Agafonov.GamblingConverse
+module
+public import Agafonov.GamblingConverse
+@[expose] public section
 
 namespace Agafonov
 
@@ -16,7 +18,7 @@ theorem exists_positive_exponential_winner {b : ℕ} (hb : 2 ≤ b)
     fun h => hx (isNormal_of_no_exponential_growth hb x h)
   push Not at hnot
   obtain ⟨Q, inst, G, η, hη, hrec⟩ := hnot
-  letI := inst
+  let := inst
   refine ⟨Q, inst, G, Real.exp (η / 2), ?_, fun N => ?_⟩
   · simpa using Real.exp_lt_exp.mpr (show 0 < η / 2 by positivity)
   · obtain ⟨n, hn, hg⟩ := hrec (N + 1)

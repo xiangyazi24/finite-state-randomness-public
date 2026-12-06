@@ -1,16 +1,18 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+module
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Hilbert distance on a common finite support
@@ -45,7 +47,7 @@ private theorem finOsc_nonneg {ι : Type*} (E : Finset ι)
   have hE' : E.Nonempty := ⟨i, hi⟩
   have hmax := Finset.le_sup' f hi
   have hmin := Finset.inf'_le f hi
-  simpa only [finOsc, dif_pos hE'] using
+  simpa only [finOsc, dite_eq_left hE'] using
     (sub_nonneg.mpr (hmin.trans hmax))
 
 /-- Oscillation is bounded exactly when every pairwise difference is bounded.
@@ -59,7 +61,7 @@ theorem finOsc_pairwise {ι : Type*} (E : Finset ι)
   · intro h i hi j hj
     have hi' := Finset.le_sup' f hi
     have hj' := Finset.inf'_le f hj
-    simp only [finOsc, dif_pos hE] at h
+    simp only [finOsc, dite_eq_left hE] at h
     linarith
   · intro h
     have hbelow (i : ι) (hi : i ∈ E) :
@@ -71,7 +73,7 @@ theorem finOsc_pairwise {ι : Type*} (E : Finset ι)
       apply Finset.sup'_le hE f
       intro i hi
       linarith [hbelow i hi]
-    simp only [finOsc, dif_pos hE]
+    simp only [finOsc, dite_eq_left hE]
     linarith [habove]
 
 private theorem finOsc_congr {ι : Type*} (E : Finset ι)
@@ -83,7 +85,7 @@ private theorem finOsc_congr {ι : Type*} (E : Finset ι)
       Finset.sup'_congr hE rfl h
     have hi : E.inf' hE f = E.inf' hE g :=
       Finset.inf'_congr hE rfl h
-    simp only [finOsc, dif_pos hE, hs, hi]
+    simp only [finOsc, dite_eq_left hE, hs, hi]
   · simp [finOsc, hE]
 
 private theorem finOsc_neg {ι : Type*} (E : Finset ι) (f : ι → ℝ) :
@@ -376,6 +378,6 @@ theorem hilbert_lone_le {m : ℕ} (E : Finset (Fin m))
           (mul_le_mul_of_nonneg_left hnMass (neg_nonneg.mpr hB))
       _ = A - B := by ring
   change (∑ i : Fin m, |u i - v i|) ≤ finOsc E f
-  simpa only [finOsc, dif_pos hE, A, B] using htotal
+  simpa only [finOsc, dite_eq_left hE, A, B] using htotal
 
 end Agafonov

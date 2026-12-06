@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryDiagTbar
+module
+public import Agafonov.Holzer.UnaryDiagTbar
+@[expose] public section
 
 /-!
 # Acceptance of a table is reachability of the drained root
@@ -32,11 +34,11 @@ theorem stepS_state_lt {N : ℕ} {t : Tab k} (ht : TabOk t) {c c' : Cfg k}
       rw [ha] at h
       dsimp only at h
       by_cases hL : Legal N m c.2
-      · rw [if_pos hL] at h
+      · rw [ite_eq_left hL] at h
         have h1 : (s', fun i => mvp (m i) (c.2 i)) = c' := Option.some.inj h
         subst h1
         exact ht.2.1 _ _ _ _ ha
-      · rw [if_neg hL] at h
+      · rw [ite_eq_right hL] at h
         cases h
 
 /-- A run of `t` is a run of `tbar t`, staying below the draining state. -/
@@ -97,18 +99,18 @@ theorem run_lead {N : ℕ} (hN : 1 ≤ N) {t : Tab k} (ht : TabOk t) (n : ℕ) :
             | none =>
                 rw [hs, Option.none_or] at h'
                 by_cases hf : t.fin c1.1 = true
-                · rw [if_pos hf] at h'
+                · rw [ite_eq_left hf] at h'
                   have h3 : (t.q, c1.2) = c := Option.some.inj h'
                   subst h3
                   exact Or.inr ⟨rfl, n, c1, h2, hs, hf⟩
-                · rw [if_neg hf] at h'
+                · rw [ite_eq_right hf] at h'
                   cases h'
           · have hc : c1 = (t.q, c1.2) := Prod.ext h1 rfl
             rw [hc, stepS_tbar_drain] at h'
             by_cases hz : ∀ i, c1.2 i = 0
-            · rw [if_pos hz] at h'
+            · rw [ite_eq_left hz] at h'
               cases h'
-            · rw [if_neg hz] at h'
+            · rw [ite_eq_right hz] at h'
               have h3 : (t.q, fun i => c1.2 i - 1) = c := Option.some.inj h'
               subst h3
               exact Or.inr ⟨rfl, h2⟩
@@ -133,7 +135,7 @@ theorem sweep_reach (N : ℕ) (t : Tab k) (j : ℕ) :
         rfl
       · obtain ⟨m, hm⟩ := ih (fun i => x i - 1) (fun i => by have := hx i; omega)
         refine ⟨m + 1, ?_⟩
-        rw [runS_first, stepS_tbar_drain, if_neg hz]
+        rw [runS_first, stepS_tbar_drain, ite_eq_right hz]
         exact hm
 
 theorem exists_bound {n : ℕ} (x : Fin n → ℕ) : ∃ j, ∀ i, x i ≤ j :=
@@ -146,7 +148,7 @@ theorem accTab_iff_reach {N : ℕ} (hN : 1 ≤ N) {t : Tab k} (ht : TabOk t) :
   · rintro ⟨n, c, hr, hs, hf⟩
     obtain ⟨h1, h2⟩ := run_follow hN ht n c hr
     have hstep : stepS N (tbar t) c = some (t.q, c.2) := by
-      rw [stepS_tbar_lt hN t c h2, hs, Option.none_or, if_pos hf]
+      rw [stepS_tbar_lt hN t c h2, hs, Option.none_or, ite_eq_left hf]
     obtain ⟨j, hj⟩ := exists_bound c.2
     obtain ⟨m, hm⟩ := sweep_reach N t j c.2 hj
     refine ⟨n + 1 + m, ?_⟩

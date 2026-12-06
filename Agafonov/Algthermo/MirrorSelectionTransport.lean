@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.MirrorSelectionReset
-import Agafonov.Algthermo.SelectionPrefixFold
+module
+public import Agafonov.Algthermo.MirrorSelectionReset
+public import Agafonov.Algthermo.SelectionPrefixFold
+@[expose] public section
 
 /-! Selection across a reflected stage boundary is the concatenation of
 the selections on the two sides of the boundary. -/

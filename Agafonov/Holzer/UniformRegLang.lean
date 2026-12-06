@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegProduct
+module
+public import Agafonov.Holzer.UniformRegProduct
+@[expose] public section
 
 /-!
 # A guarded register language over head registers
@@ -170,14 +172,14 @@ theorem RCond.compile_det (L : UniformRegLayout k d (m + 2)) (b : RCond m) :
   | lt i j =>
       simp only [RCond.compile]
       by_cases h : i = j
-      · rw [dif_pos h]; exact HeadDet.ret _
-      · rw [dif_neg h]
+      · rw [dite_eq_left h]; exact HeadDet.ret _
+      · rw [dite_eq_right h]
         exact HeadDet.bind (uniformCompare_det _) fun _ => HeadDet.ret _
   | eq i j =>
       simp only [RCond.compile]
       by_cases h : i = j
-      · rw [dif_pos h]; exact HeadDet.ret _
-      · rw [dif_neg h]
+      · rw [dite_eq_left h]; exact HeadDet.ret _
+      · rw [dite_eq_right h]
         exact HeadDet.bind (uniformCompare_det _) fun _ => HeadDet.ret _
 
 theorem rChain_det (L : UniformRegLayout k d (m + 2)) :
@@ -188,9 +190,9 @@ theorem rChain_det (L : UniformRegLayout k d (m + 2)) :
       unfold rChain
       refine HeadDet.bind (uniformZero_det _) fun z => ?_
       by_cases hz : z = true
-      · rw [if_pos hz]
+      · rw [ite_eq_left hz]
         exact headSeq_det (uniformClear_det _) (hf _)
-      · rw [if_neg hz]
+      · rw [ite_eq_right hz]
         exact headSeq_det (uniformShift_det _ _)
           (rChain_det L n _ fun c => hf c.succ)
 
@@ -205,28 +207,28 @@ theorem RCmd.compile_det (L : UniformRegLayout k d (m + 2)) (c : RCmd m) :
   | copy i j =>
       unfold RCmd.compile
       by_cases h : j = i
-      · rw [dif_pos h]; exact HeadDet.fail
-      · rw [dif_neg h]; exact uniformCopy_det _
+      · rw [dite_eq_left h]; exact HeadDet.fail
+      · rw [dite_eq_right h]; exact uniformCopy_det _
   | add i j =>
       unfold RCmd.compile
       by_cases h : i = j
-      · rw [dif_pos h]; exact HeadDet.fail
-      · rw [dif_neg h]; exact uniformAdd_det _
+      · rw [dite_eq_left h]; exact HeadDet.fail
+      · rw [dite_eq_right h]; exact uniformAdd_det _
   | sub i j =>
       unfold RCmd.compile
       by_cases h : i = j
-      · rw [dif_pos h]; exact HeadDet.fail
-      · rw [dif_neg h]; exact uniformSub_det _
+      · rw [dite_eq_left h]; exact HeadDet.fail
+      · rw [dite_eq_right h]; exact uniformSub_det _
   | ite b c e ihc ihe =>
       refine HeadDet.bind (b.compile_det L) fun v => ?_
       by_cases hv : v = true
-      · rw [if_pos hv]; exact ihc
-      · rw [if_neg hv]; exact ihe
+      · rw [ite_eq_left hv]; exact ihc
+      · rw [ite_eq_right hv]; exact ihe
   | repeatWhile b c ih =>
       refine HeadDet.loop () fun _ => HeadDet.bind (b.compile_det L) fun v => ?_
       by_cases hv : v = true
-      · rw [if_pos hv]; exact headSeq_det ih (HeadDet.ret _)
-      · rw [if_neg hv]; exact HeadDet.ret _
+      · rw [ite_eq_left hv]; exact headSeq_det ih (HeadDet.ret _)
+      · rw [ite_eq_right hv]; exact HeadDet.ret _
   | cases i n f ih =>
       exact headSeq_det (uniformCopy_det _) (rChain_det L _ _ ih)
 

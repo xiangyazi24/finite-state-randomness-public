@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.Closing.Order.AffineQueries
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.Closing.Order.AffineQueries
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 /-!
 # Matchings of incomparable ranks
@@ -98,8 +100,8 @@ private theorem exists_matching_color {q : ℕ} (hq : 2 ≤ q) (P : ℕ → Prop
   classical
   let A : ℕ → Prop := fun t => P t ∧ Nat.log q t % 2 = 0
   let B : ℕ → Prop := fun t => P t ∧ Nat.log q t % 2 ≠ 0
-  letI : DecidablePred A := fun t => Classical.propDecidable (A t)
-  letI : DecidablePred B := fun t => Classical.propDecidable (B t)
+  let : DecidablePred A := fun t => Classical.propDecidable (A t)
+  let : DecidablePred B := fun t => Classical.propDecidable (B t)
   have hpart (N : ℕ) : frequency A N + frequency B N = frequency P N := by
     have hc := Finset.card_filter_add_card_filter_not (s := (Finset.range N).filter P)
       (fun t => Nat.log q t % 2 = 0)

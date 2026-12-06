@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgFinSpec
-import Agafonov.Holzer.UnaryAlgAff
+module
+public import Agafonov.Holzer.UnaryAlgFinSpec
+public import Agafonov.Holzer.UnaryAlgAff
+@[expose] public section
 
 /-!
 # Entry bounds for the unary simulation

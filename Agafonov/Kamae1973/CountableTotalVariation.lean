@@ -1,6 +1,8 @@
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+@[expose] public section
 
 /-!
 # Countable probability limits in total variation
@@ -185,12 +187,12 @@ private theorem restricted_mass_summable
   refine Summable.of_nonneg_of_le ?_ ?_ hs
   · intro x
     by_cases hx : x ∈ E
-    · simpa only [if_pos hx] using hp x
-    · simp only [if_neg hx, le_refl]
+    · simpa only [ite_eq_left hx] using hp x
+    · simp only [ite_eq_right hx, le_refl]
   · intro x
     by_cases hx : x ∈ E
-    · simp only [if_pos hx, le_refl]
-    · simpa only [if_neg hx] using hp x
+    · simp only [ite_eq_left hx, le_refl]
+    · simpa only [ite_eq_right hx] using hp x
 
 private theorem restricted_mass_abs_sub_le
     {α : Type*} (p q : α → ℝ)
@@ -215,8 +217,8 @@ private theorem restricted_mass_abs_sub_le
         (fun x : α => if x ∈ E then p x - q x else 0) := by
       funext x
       by_cases hx : x ∈ E
-      · simp only [if_pos hx]
-      · simp only [if_neg hx, sub_self]
+      · simp only [ite_eq_left hx]
+      · simp only [ite_eq_right hx, sub_self]
     rw [← heq]
     exact hpE.sub hqE
   have habs : Summable (fun x : α => |p x - q x|) :=
@@ -235,8 +237,8 @@ private theorem restricted_mass_abs_sub_le
     refine hdiff.tsum_le_tsum ?_ habs
     intro x
     by_cases hx : x ∈ E
-    · simpa only [if_pos hx] using le_abs_self (p x - q x)
-    · simpa only [if_neg hx] using abs_nonneg (p x - q x)
+    · simpa only [ite_eq_left hx] using le_abs_self (p x - q x)
+    · simpa only [ite_eq_right hx] using abs_nonneg (p x - q x)
   have hlower :
       -(∑' x : α, |p x - q x|) ≤
         (∑' x : α, if x ∈ E then p x - q x else 0) := by
@@ -246,8 +248,8 @@ private theorem restricted_mass_abs_sub_le
       refine habs.neg.tsum_le_tsum ?_ hdiff
       intro x
       by_cases hx : x ∈ E
-      · simpa only [if_pos hx] using neg_abs_le (p x - q x)
-      · simpa only [if_neg hx] using
+      · simpa only [ite_eq_left hx] using neg_abs_le (p x - q x)
+      · simpa only [ite_eq_right hx] using
           (neg_nonpos.mpr (abs_nonneg (p x - q x)))
     simpa only [tsum_neg] using hle
   rw [hsumdiff] at hupper hlower

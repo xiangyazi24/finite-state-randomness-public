@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.MaskKernelCorrelation
+module
+public import Agafonov.Algthermo.MaskKernelCorrelation
+@[expose] public section
 
 /-!
 # Affine query families and their cylinder tests

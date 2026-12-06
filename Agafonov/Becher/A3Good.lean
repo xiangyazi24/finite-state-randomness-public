@@ -1,7 +1,9 @@
-import Agafonov.Becher.A3Enumeration
-import Agafonov.Becher.A3TheoremOne
-import Mathlib.Data.List.OfFn
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Becher.A3Enumeration
+public import Agafonov.Becher.A3TheoremOne
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Good sets and greedy cylinders
@@ -88,21 +90,21 @@ private theorem fold_preferred {a : ℕ} (score : Fin a → ℕ) (L : List (Fin 
       have hv : ∀ z ∈ L, v.val ≤ z.val := by
         intro z hz
         by_cases h : score b < score u
-        · simp only [v,if_pos h]
+        · simp only [v,ite_eq_left h]
           exact hpair.1 z hz
-        · simp only [v,if_neg h]
+        · simp only [v,ite_eq_right h]
           exact hb z (List.mem_cons_of_mem _ hz)
       have hvb : preferred score v b := by
         by_cases h : score b < score u
-        · simp only [v,if_pos h]
+        · simp only [v,ite_eq_left h]
           exact ⟨h.le,fun he => (h.ne he).elim⟩
-        · simp only [v,if_neg h]
+        · simp only [v,ite_eq_right h]
           exact preferred_refl score b
       have hvu : preferred score v u := by
         by_cases h : score b < score u
-        · simp only [v,if_pos h]
+        · simp only [v,ite_eq_left h]
           exact preferred_refl score u
-        · simp only [v,if_neg h]
+        · simp only [v,ite_eq_right h]
           exact ⟨le_of_not_gt h,fun _ => hbu⟩
       have hres := ih hpair.2 v hv
       rw [List.foldl_cons,hstep]

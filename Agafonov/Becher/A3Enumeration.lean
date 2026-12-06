@@ -1,9 +1,11 @@
-import Agafonov.Becher.A3Construction
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Becher.A3Construction
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Exhaustive radix enumeration and rational tests
@@ -83,7 +85,7 @@ private theorem radix_indexed {I : Type} (b n : ℕ) (hb : 0 < b)
   have h : ∃ j, idx j = idx i := ⟨i,rfl⟩
   have hg : g (idx i) = f i := by
     change (if h : ∃ j, idx j = idx i then f (Classical.choose h) else ⟨0,hb⟩) = f i
-    rw [dif_pos h,hinj (Classical.choose_spec h)]
+    rw [dite_eq_left h,hinj (Classical.choose_spec h)]
   rw [hg]
 
 private def transitionIndex (a q : ℕ) (p : Fin (q+1) × Fin a) : ℕ :=
@@ -246,7 +248,7 @@ private theorem locateCode_covers (a q : ℕ) :
       | succ fuel =>
           change (if B+i < B then (s,B+i)
             else locateCode a fuel (s+1) (B+i-B)) = (s+(q+1),c)
-          rw [if_neg (by omega : ¬ B+i < B),Nat.add_sub_cancel_left,
+          rw [ite_eq_right (by omega : ¬ B+i < B),Nat.add_sub_cancel_left,
             hall fuel (by omega),hidx]
 
 /-- Definition 15 and Algorithm 5.22: the specified enumeration, not an arbitrary enumeration of finite

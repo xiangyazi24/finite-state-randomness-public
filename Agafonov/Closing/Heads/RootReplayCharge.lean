@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.RootReplayCapital
+module
+public import Agafonov.Closing.Heads.RootReplayCapital
+@[expose] public section
 /-!
 # Charging repeated data roots to the block capital
 
@@ -56,7 +58,7 @@ theorem rootReplayDataCapital_le {I : Type*} {q k : ℕ} (G : AdaptiveMultiheadG
               Finset.single_le_sum (fun c _ => G.factor_nonneg a c) (Finset.mem_univ b)
             _ = _ := by simpa only [Fintype.card_fin,Nat.cast_ofNat] using G.sum_factor a
         simpa only [f,g,χ,rootReplayDataFactor,rootReplayFactor,repeatedReplayCell,h,ha,a,
-          not_false_eq_true,and_self,if_true,if_false,pow_one,one_mul] using H
+          not_false_eq_true,and_self,ite_true,ite_false,pow_one,one_mul] using H
       · simp [f,g,χ,rootReplayDataFactor,rootReplayFactor,repeatedReplayCell,h,ha]
   change causalWordMultiplier f u w ≤ causalWordMultiplier g u w * _
   induction w generalizing u with

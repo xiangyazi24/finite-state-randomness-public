@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussLengthRuler
-import Agafonov.Closing.Holzer2.BussDivideThree
-import Agafonov.Closing.Holzer2.BussComposition
+module
+public import Agafonov.Closing.Holzer2.BussLengthRuler
+public import Agafonov.Closing.Holzer2.BussDivideThree
+public import Agafonov.Closing.Holzer2.BussComposition
+@[expose] public section
 
 /-!
 # Binary predecessor on the Buss index tape
@@ -25,7 +27,7 @@ private theorem bussBorrowDigit_balance (b borrow : Bool) :
       (bussBorrowDigit b borrow).1.toNat + borrow.toNat := by
   cases b <;> cases borrow <;> rfl
 
-private def bussBorrowAcc (s : List Bool × Bool) (b : Bool) : List Bool × Bool :=
+def bussBorrowAcc (s : List Bool × Bool) (b : Bool) : List Bool × Bool :=
   let d := bussBorrowDigit b s.2
   (d.1 :: s.1, d.2)
 
@@ -122,7 +124,7 @@ theorem bussBorrow_predecessor (bits : List Bool) :
       · intro hfalse
         cases hfalse
 
-private abbrev BorrowCell := Option (Bool ⊕ Fin 1)
+abbrev BorrowCell := Option (Bool ⊕ Fin 1)
 
 private def bussAddressDigit {g : ℕ} (x : Option (Bool ⊕ Fin g)) : Bool :=
   match x with
@@ -163,10 +165,10 @@ theorem bussAddressTape_value {g t : ℕ} (bits : List Bool) (ht : bits.length �
   rw [bussAddressDigits bits _ ht, List.foldl_map]
   rfl
 
-private def borrowCode : Bool × Bool ≃ Fin 4 := by
+def borrowCode : Bool × Bool ≃ Fin 4 := by
   exact Fintype.equivFin _
 
-private def borrowActions (seen : Fin 4 → BorrowCell) (digit origin : Bool) :
+def borrowActions (seen : Fin 4 → BorrowCell) (digit origin : Bool) :
     Fin 4 → BorrowCell × Move :=
   fun i => (if i = 0 then some (.inl digit) else seen i,
     if !origin && (decide (i = 0) || decide (i = 3)) then .left else .stay)
@@ -232,7 +234,7 @@ private theorem bussBorrow_step (w : List Bool) (time : ℕ)
   rw [show bussDecrement.next (borrowCode (false, borrow)) seen none =
     some (borrowCode (decide (bs.length = 0), (bussBorrowDigit b borrow).2),
       borrowActions seen (bussBorrowDigit b borrow).1 (decide (bs.length = 0))) by
-    simp only [bussDecrement, Equiv.symm_apply_apply, Bool.false_eq_true, if_false, hb, hm]]
+    simp only [bussDecrement, Equiv.symm_apply_apply, Bool.false_eq_true, ite_false, hb, hm]]
   apply congrArg some
   refine bussConfig_eq ?_ ?_ ?_
   · rfl

@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.ProfileLikelihood
-import Agafonov.FiniteStateDimension
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Agafonov.Target
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+public import Agafonov.Algthermo.ProfileLikelihood
+public import Agafonov.FiniteStateDimension
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Agafonov.Target
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+@[expose] public section
 
 /-!
 # Pressure, cylinder laws and equilibrium sequences

@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.RestrictedStationary
+module
+public import Agafonov.Closing.StorGibbs.RestrictedStationary
+@[expose] public section
 
 /-!
 # Stationary rows on the retained class
@@ -47,7 +49,7 @@ theorem exists_classStationary :
     ∃ π : Fin (Fintype.card {i // i ∈ J}) → ℝ,
       FiniteMarkov.IsStationary (hiddenTransition (classEmission M J)) π ∧ ∀ i, 0 < π i := by
   obtain ⟨i,hi⟩ := hJ.1
-  letI : Nonempty (Fin (Fintype.card {i // i ∈ J})) := ⟨classStateCode J ⟨i,hi⟩⟩
+  let : Nonempty (Fin (Fintype.card {i // i ∈ J})) := ⟨classStateCode J ⟨i,hi⟩⟩
   obtain ⟨π,hπ⟩ := FiniteMarkov.exists_stationary
     (hiddenTransition_rowStochastic _ (classEmission_nonneg M J hM)
       (classEmission_stochastic M J hM hS hJ))
@@ -109,7 +111,7 @@ theorem restrictedStationary_class_vector (π : Fin (Fintype.card {i // i ∈ J}
     funext i
     have he (j : Fin (Fintype.card {i // i ∈ J})) : B j i = A (classOriginal J j) (classOriginal J i) := by
       simp only [B, A, classEmission_hiddenTransition, Matrix.submatrix_apply,
-        restricted_hiddenTransition_apply, if_neg (not_or.mpr ⟨hF j,hF i⟩)]
+        restricted_hiddenTransition_apply, ite_eq_right (not_or.mpr ⟨hF j,hF i⟩)]
     change (∑ j, u j * B j i) = u i
     simp_rw [he]
     unfold u

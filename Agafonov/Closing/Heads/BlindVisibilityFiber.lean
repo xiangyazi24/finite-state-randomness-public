@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindFiniteExperiment
-import Agafonov.Closing.Heads.BlindVisibilityResidues
-import Agafonov.Closing.Heads.UniformRootFiberTest
+module
+public import Agafonov.Closing.Heads.BlindFiniteExperiment
+public import Agafonov.Closing.Heads.BlindVisibilityResidues
+public import Agafonov.Closing.Heads.UniformRootFiberTest
+@[expose] public section
 
 /-!
 # Probability of a blind visibility failure on a source residue
@@ -125,8 +127,8 @@ theorem blindResidue_fiber_tail (H a R r m : ℕ) (hH : a+R+2 ≤ H) (hr : r < 3
       have hjd := Finset.mem_range.mp hj
       rw [show f x j = f (blindResidueFree (fun i : Fin d => x i.val)) j from
         blindBlockCoefficient_predictable a R r m hr _ _ _ _ _ _ _ (fun i hi => by
-          simp only [blindResidueFree,dif_pos (hi.trans hjd)])]
-      simp only [blindResidueFree,dif_pos hjd]
+          simp only [blindResidueFree,dite_eq_left (hi.trans hjd)])]
+      simp only [blindResidueFree,dite_eq_left hjd]
     rwa [Hsum]
   refine (measure_mono ?_).trans (fairRoot_fiberTest_le Q A hA hnew T B hT)
   intro src hs
@@ -147,12 +149,12 @@ theorem blindResidue_fiber_tail (H a R r m : ℕ) (hH : a+R+2 ≤ H) (hr : r < 3
       have hj := (blindResidueAddress_lt a R r ((c-a)/3) hr).1 (haddr.symm ▸ hinside.2.1)
       change u ((c-a)/3) = blindResidueFree w ((c-a)/3)
       unfold blindResidueFree
-      rw [dif_pos (show (c-a)/3 < d from hj)]
+      rw [dite_eq_left (show (c-a)/3 < d from hj)]
     next houtside =>
       have hcQ : c ∈ Q := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (hc.trans_le hH),houtside⟩
       change src c = blindResidueOutsideTape H a R r v c
       unfold blindResidueOutsideTape
-      rw [dif_pos (show c ∈ blindResidueOutside H a R r from hcQ)]
+      rw [dite_eq_left (show c ∈ blindResidueOutside H a R r from hcQ)]
   change T v w
   unfold T
   change b < |∑ j ∈ Finset.range d, blindBlockCoefficient a R r m src raw allow (test v) u j*
@@ -164,7 +166,7 @@ theorem blindResidue_fiber_tail (H a R r m : ℕ) (hH : a+R+2 ≤ H) (hr : r < 3
     apply Finset.sum_congr rfl
     intro j hj
     rw [blindBlockCoefficient_source_congr a R r m src u _ _ raw allow (test v) hsrc]
-    simp only [blindResidueFree,dif_pos (Finset.mem_range.mp hj),w,A,u]
+    simp only [blindResidueFree,dite_eq_left (Finset.mem_range.mp hj),w,A,u]
   rwa [Hsum] at hs
 
 /-- The residue event depends on no source coordinate beyond
@@ -221,7 +223,7 @@ theorem blindResidue_finite_tail (H a R r m : ℕ) (hH : a+R+2 ≤ H) (hr : r < 
     ext x
     apply hlocal
     intro i hi
-    simp only [source,finiteEmissionDraws,dif_pos hi]
+    simp only [source,finiteEmissionDraws,dite_eq_left hi]
   have H' := blindResidue_fiber_tail H a R r m hH hr raw allow test htest b hb
   change fairRootLaw ℕ {x | P x} ≤ _ at H'
   rw [he,fairRoot_finiteVector_event H (fun v : Fin H → Fin 2 => P (source v))] at H'

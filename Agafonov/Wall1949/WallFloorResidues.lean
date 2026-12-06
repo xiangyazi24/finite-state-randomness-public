@@ -1,8 +1,10 @@
-import Agafonov.Wall1949.WallPrescribedIntervals
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallPrescribedIntervals
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Prescribing floor residues along a real exponential orbit
@@ -164,7 +166,7 @@ theorem wall_floor_residue_prescription_infinite
       ∀ n : ℕ, 1 ≤ n →
         (Int.floor (β * ρ ^ n) : ZMod c) = b n} := by
   classical
-  letI : NeZero c := ⟨by omega⟩
+  let : NeZero c := ⟨by omega⟩
   rcases lt_trichotomy β 0 with hneg | hzero | hpos
   · let r : ℕ → ℕ := fun n => ((-b n - 1 : ZMod c).val)
     have hr : ∀ n, r n < c := fun n => ZMod.val_lt _

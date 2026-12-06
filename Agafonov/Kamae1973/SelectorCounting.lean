@@ -1,9 +1,11 @@
-import Agafonov.Kamae1973.Statements
-import Agafonov.Kamae1973.LimitProfiles
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Max
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import Mathlib.Order.Interval.Finset.Nat
+module
+public import Agafonov.Kamae1973.Statements
+public import Agafonov.Kamae1973.LimitProfiles
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import Mathlib.Order.Interval.Finset.Nat
+@[expose] public section
 
 /-!
 # Counting along a selector (Kamae 1973, Lemma 4.1)

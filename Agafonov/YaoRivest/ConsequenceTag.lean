@@ -1,5 +1,7 @@
-import Agafonov.YaoRivest.ConsequenceLower
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.YaoRivest.ConsequenceLower
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Tagged-language lower bound
@@ -161,7 +163,7 @@ private theorem tag_code_injective {b : ℕ} : Function.Injective (tagCode (b :=
   unfold tagCode at h
   have he := congrFun (List.ofFn_injective h) a
   by_contra hn
-  rw [if_pos (rfl : a = a),if_neg hn] at he
+  rw [ite_eq_left (rfl : a = a),ite_eq_right hn] at he
   exact (by decide : (1 : Fin 2) ≠ 0) he
 
 private def tagBits {n : ℕ} (f : Fin n → Bool) : List (Fin 2) :=
@@ -214,8 +216,8 @@ private theorem tagged_tape_get_congr (b n : ℕ) (hb : 1 ≤ b)
 private theorem tag_slice_value (b n : ℕ) (f : Fin b → Fin n → Bool)
     (i : Fin (2*b)) : sliceTuple b n f i = f (tagPair b i) := by
   by_cases hi : i.val < b
-  · simp only [sliceTuple,tagPair,dif_pos hi]
-  · simp only [sliceTuple,tagPair,dif_neg hi]
+  · simp only [sliceTuple,tagPair,dite_eq_left hi]
+  · simp only [sliceTuple,tagPair,dite_eq_right hi]
 
 /-- Theorem 4: the reflected tagged slice is in the full complement,
 because equal tags force equal values. The grammar determines b. -/
@@ -256,10 +258,10 @@ private theorem tagged_mix_mem (b n : ℕ) (hb : 1 ≤ b)
   have hj : ¬ j.val < b := by change ¬ 2*b-1-a.val < b; omega
   have hip : tagPair b i = a := by
     unfold tagPair
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
   have hjp : tagPair b j = a := by
     unfold tagPair
-    rw [dif_neg hj]
+    rw [dite_eq_right hj]
     apply Fin.ext
     change 2*b-1-(2*b-1-a.val) = a.val
     omega
@@ -270,7 +272,7 @@ private theorem tagged_mix_mem (b n : ℕ) (hb : 1 ≤ b)
     rw [mixTuple_eq_left b n f g a i hnepos,tag_slice_value b n f i,hip]
   have hr : mixTuple b n f g a j = g a := by
     unfold mixTuple
-    rw [if_pos (show j.val = 2*b-1-a.val from rfl)]
+    rw [ite_eq_left (show j.val = 2*b-1-a.val from rfl)]
   refine ⟨b,hb,(fun r => tagCode (tagPair b r)),
     (fun r => tagBits (mixTuple b n f g a r)),rfl,i,j,
     congrArg tagCode (hip.trans hjp.symm),?_⟩
@@ -472,7 +474,7 @@ private theorem tag_lower_decode_encode {k q : ℕ} (A : Machine yrSigmaFour k q
     change (∀ i, pos i ≤ N) at hc
     change Config.mk (if h : state.val < q then ⟨state.val, h⟩ else A.start)
       (fun i => min (pos i) N) = ⟨state, pos⟩
-    rw [dif_pos state.isLt]
+    rw [dite_eq_left state.isLt]
     have hp : (fun i => min (pos i) N) = pos :=
       funext (fun i => Nat.min_eq_left (hc i))
     rw [hp]
@@ -583,7 +585,7 @@ private theorem tag_lower_bound_heads (k b : ℕ) (hb : 1 ≤ b) (h : yrLangTag�
   have hC : 2 ≤ Fintype.card C := tag_lower_code_card_two A N
   obtain ⟨hfinite, hcard⟩ := card_patterns_lt startCode hC T hT
   have hfin : S.Finite := hfinite
-  letI : Fintype S := hfin.fintype
+  let : Fintype S := hfin.fintype
   have hcount : Fintype.card S < Fintype.card (Fin n → Bool) := by
     calc
       Fintype.card S = Nat.card S := Nat.card_eq_fintype_card.symm

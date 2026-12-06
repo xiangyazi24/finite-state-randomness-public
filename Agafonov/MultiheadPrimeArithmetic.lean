@@ -1,5 +1,7 @@
-import Agafonov.MultiheadRepairedGrowth
-import Mathlib.Data.Nat.Factorization.Basic
+module
+public import Agafonov.MultiheadRepairedGrowth
+public import Mathlib.Data.Nat.Factorization.Basic
+@[expose] public section
 
 /-!
 # Prime arithmetic for Multi-Head Finite-State Dimension
@@ -134,7 +136,7 @@ def primePowerIndex (i : ℕ+) (n : ℕ+) : ℕ+ :=
   ⟨(primeNumber i) ^ primeValuation i n,
     Nat.pow_pos (primeNumber_prime i).pos⟩
 
-private theorem primePower_dvd (i : ℕ+) (n : ℕ+) :
+theorem primePower_dvd (i : ℕ+) (n : ℕ+) :
     (primeNumber i) ^ primeValuation i n ∣ n.val := by
   change (primeNumber i) ^ n.val.factorization (primeNumber i) ∣ n.val
   exact (Nat.Prime.pow_dvd_iff_le_factorization

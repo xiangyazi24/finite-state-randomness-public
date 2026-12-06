@@ -1,8 +1,10 @@
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.PSeries
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Topology.Instances.Real.Lemmas
+@[expose] public section
 
 /-!
 # A square-time strong law from a second-moment estimate
@@ -108,7 +110,7 @@ private theorem squareTimeBadSet_tsum_ne_top
   have hle :
       (∑' k, μ (squareTimeBadSet S m k)) ≤
         ∑' k : ℕ, ENNReal.ofReal (D * ((k + 1 : ℝ) ^ 2)⁻¹) := by
-    apply ENNReal.tsum_le_tsum
+    apply tsum_le_tsum
     intro k
     simpa [D] using
       squareTimeBadSet_measure_le μ S hint C hC hC_nonneg m k

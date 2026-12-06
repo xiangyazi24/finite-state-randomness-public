@@ -1,6 +1,8 @@
-import Agafonov.PositiveDensity
-import Agafonov.FiniteOutput
-import Mathlib.Order.Filter.ENNReal
+module
+public import Agafonov.PositiveDensity
+public import Agafonov.FiniteOutput
+public import Mathlib.Order.Filter.ENNReal
+@[expose] public section
 
 open scoped ENNReal
 open Filter
@@ -99,7 +101,7 @@ theorem outputTime_succ_eq_iff (h : M.InfiniteOutput x) (k n : ℕ) :
     simpa only [he, Nat.add_sub_cancel] using And.intro hc hk
   · rintro ⟨hc, hk⟩
     have hj := M.select_prefix_length_jump M.start x n
-    rw [hc, hk, if_pos rfl] at hj
+    rw [hc, hk, ite_eq_left rfl] at hj
     have hle := (outputTime_le_iff h (k + 1) (n + 1)).mpr (le_of_eq hj.symm)
     have hgt : n < outputTime h (k + 1) := by
       by_contra hbad

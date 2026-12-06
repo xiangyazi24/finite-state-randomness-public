@@ -1,5 +1,7 @@
-import Agafonov.PositiveGambler
-import Agafonov.Stream
+module
+public import Agafonov.PositiveGambler
+public import Agafonov.Stream
+@[expose] public section
 
 namespace Agafonov.PositiveGambler
 open scoped BigOperators Classical
@@ -55,10 +57,10 @@ theorem log_capital_eq_sum_state_contributions [Fintype Q] (G : PositiveGambler 
       rw [visitSelector_select_cons]
       by_cases hp : p = q
       · subst q
-        rw [if_pos rfl, if_pos rfl, frozen_capital_cons,
+        rw [ite_eq_left rfl, ite_eq_left rfl, frozen_capital_cons,
           Real.log_mul (ne_of_gt (G.factor_pos p a))
             (ne_of_gt ((G.frozen p).capital_pos () _))]
-      · rw [if_neg hp, if_neg hp, zero_add]
+      · rw [ite_eq_right hp, ite_eq_right hp, zero_add]
     calc
       Real.log (G.factor p a) +
           ∑ q, Real.log ((G.frozen q).capital () ((G.visitSelector q).select (G.step p a) u)) =

@@ -1,7 +1,9 @@
-import Agafonov.Closing.Holzer2.BussControlCarry
-import Agafonov.Closing.Holzer2.BussControlResume
-import Agafonov.Closing.Holzer2.BussLayerScans
-import Agafonov.Closing.Holzer2.BussRowColumnScans
+module
+public import Agafonov.Closing.Holzer2.BussControlCarry
+public import Agafonov.Closing.Holzer2.BussControlResume
+public import Agafonov.Closing.Holzer2.BussLayerScans
+public import Agafonov.Closing.Holzer2.BussRowColumnScans
+@[expose] public section
 
 /-!
 # Scan all four address fields
@@ -16,28 +18,28 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private abbrev addressLayerRoutine (H : ℕ) (hH : 0 < H) :
+abbrev addressLayerRoutine (H : ℕ) (hH : 0 < H) :
     BussRoutine 1 7 (bussLayerScan H hH).control :=
   BussRoutine.ofMachine (bussLayerScan H hH)
 
-private abbrev addressPositionRoutine : BussRoutine 1 7 bussRowColumnScan.control :=
+abbrev addressPositionRoutine : BussRoutine 1 7 bussRowColumnScan.control :=
   BussRoutine.ofMachine bussRowColumnScan
 
-private def addressCarryInitial (H : ℕ) (hH : 0 < H) (candidate : Option Bool) :
+def addressCarryInitial (H : ℕ) (hH : 0 < H) (candidate : Option Bool) :
     Fin (bussLayerScan H hH).control :=
   (bussLayerScan H hH).start candidate
 
-private abbrev addressCarryRoutine (H : ℕ) (hH : 0 < H) :
+abbrev addressCarryRoutine (H : ℕ) (hH : 0 < H) :
     BussRoutine 1 7 (Fintype.card (Fin (bussLayerScan H hH).control × Fin bussRowColumnScan.control)) :=
   addressPositionRoutine.carry (α := Fin (bussLayerScan H hH).control) (addressCarryInitial H hH)
 
-private def addressHandoff (H : ℕ) (hH : 0 < H) (candidate : Option Bool)
+def addressHandoff (H : ℕ) (hH : 0 < H) (candidate : Option Bool)
     (s : Fin (bussLayerScan H hH).control) :
     Fin (Fintype.card (Fin (bussLayerScan H hH).control × Fin bussRowColumnScan.control)) :=
   bussCarryState (Fin (bussLayerScan H hH).control) bussRowColumnScan.control
     s (bussRowColumnScan.start candidate)
 
-private def addressScansCarryConfig (H : ℕ) (hH : 0 < H)
+def addressScansCarryConfig (H : ℕ) (hH : 0 < H)
     (z : HolzerLogtimeConfig (bussLayerScan H hH)) (v : HolzerLogtimeConfig bussRowColumnScan) :
     HolzerLogtimeConfig (addressCarryRoutine H hH).toMachine :=
   ⟨bussCarryState (Fin (bussLayerScan H hH).control) bussRowColumnScan.control
@@ -48,7 +50,7 @@ the full completed layer control. -/
 abbrev bussAddressScans (H : ℕ) (hH : 0 < H) : HolzerLogtimeMachine :=
   bussControlCompose (addressLayerRoutine H hH) (addressCarryRoutine H hH) (addressHandoff H hH)
 
-private def addressScanHeads (heads : Fin 9 → ℕ) : Fin 9 → ℕ :=
+def addressScanHeads (heads : Fin 9 → ℕ) : Fin 9 → ℕ :=
   Function.update (Function.update heads 5 0) 6 0
 
 /-- Begin with the four field heads at their origins. -/
@@ -107,7 +109,7 @@ dispatch between each pair of neighboring scans. -/
 def bussAddressScansSteps (column row low high : List Bool) : ℕ :=
   (low.length + high.length + 3) + 1 + (column.length + row.length + 3)
 
-private def addressScansRead (H : ℕ) (hH : 0 < H)
+def addressScansRead (H : ℕ) (hH : 0 < H)
     (q : Fin (Fintype.card (Fin (bussLayerScan H hH).control × Fin bussRowColumnScan.control))) :
     Option ((ℕ × ℕ × ℕ) × (BussFieldMetadata × BussFieldMetadata)) :=
   let p := bussCarryRead (Fin (bussLayerScan H hH).control) bussRowColumnScan.control q

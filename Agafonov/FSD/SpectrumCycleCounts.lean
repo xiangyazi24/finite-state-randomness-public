@@ -1,5 +1,7 @@
-import Agafonov.FSD.SpectrumStageLimits
-import Agafonov.FSD.SpectrumRowBits
+module
+public import Agafonov.FSD.SpectrumStageLimits
+public import Agafonov.FSD.SpectrumRowBits
+@[expose] public section
 
 /-!
 # Sliding word counts in a complete spectrum cycle
@@ -53,7 +55,7 @@ private theorem spectrum_cycle_bit (r : ℚ) (m t : ℕ)
   rw [hidx, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hit,
     Nat.add_mul_div_left _ _ hB, Nat.div_eq_of_lt hit, zero_add]
   split_ifs with hi
-  · exact (Nat.testBit_two_pow_mul_add t q.isLt i).trans (if_pos hi)
+  · exact (Nat.testBit_two_pow_mul_add t q.isLt i).trans (ite_eq_left hi)
   · rfl
 
 private theorem lane_data_sum {k : ℕ} (r : ℚ) (m t i : ℕ) (w : Fin k → Fin 2)
@@ -75,7 +77,7 @@ private theorem lane_data_sum {k : ℕ} (r : ℚ) (m t i : ℕ) (w : Fin k → F
     have hj : i + j.val < spectrumDataWidth r m := by omega
     have hB : i + j.val < spectrumWidth m := hj.trans_le ha
     have hbit := spectrum_cycle_bit r m t q (i + j.val) hB hfit
-    rw [if_pos hj] at hbit
+    rw [ite_eq_left hj] at hbit
     have he : spectrumStageStart m + (t * spectrumCycleLength r m +
         (i + spectrumWidth m * q.val)) + j.val =
         spectrumStageStart m + (t * spectrumCycleLength r m +
@@ -104,7 +106,7 @@ private theorem lane_padding_sum {k : ℕ} (r : ℚ) (m t i : ℕ) (w : Fin k �
           (i + spectrumWidth m * q.val)) + j.val =
           spectrumStageStart m + (t * spectrumCycleLength r m +
             (i + j.val + spectrumWidth m * q.val)) := by omega
-      rw [he, spectrum_cycle_bit r m t q (i + j.val) hj hfit, if_neg hn]
+      rw [he, spectrum_cycle_bit r m t q (i + j.val) hj hfit, ite_eq_right hn]
       rfl
     unfold spectrumHit
     simp only [hf, eq_comm (a := fun _ : Fin k => (0 : Fin 2))]

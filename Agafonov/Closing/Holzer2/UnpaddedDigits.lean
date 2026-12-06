@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadDigitPrograms
-import Agafonov.Holzer.UnaryMacros
+module
+public import Agafonov.Holzer.HeadDigitPrograms
+public import Agafonov.Holzer.UnaryMacros
+@[expose] public section
 
 /-!
 # Radix digits for Monien's unpadding simulation
@@ -22,7 +24,7 @@ def UnpaddedBound {K d : ℕ} (n : ℕ) (D : HeadReg K d) (c : Fin K → ℕ) : 
 def UnpaddedFrame {K d : ℕ} (D : HeadReg K d) (c q : Fin K → ℕ) : Prop :=
   ∀ j, j ∉ headRegHeads D → q j = c j
 
-private def unpaddedDigits {K d : ℕ} (n : ℕ) (hn : 0 < n)
+def unpaddedDigits {K d : ℕ} (n : ℕ) (hn : 0 < n)
     (D : HeadReg K d) (c : Fin K → ℕ) : Fin d → Fin n :=
   fun j => ⟨c (D j) % n, Nat.mod_lt _ hn⟩
 
@@ -108,7 +110,7 @@ private theorem unpaddedTail_frame {K d n : ℕ} (up : Bool) (hn : 0 < n)
   change q (D j.succ) % n = c (D j.succ) % n
   rw [hf _ (unpaddedTail_ne D j)]
 
-private def unpaddedDigitMax {K : ℕ} (i : Fin K) : HeadProg K Bool :=
+def unpaddedDigitMax {K : ℕ} (i : Fin K) : HeadProg K Bool :=
   headSeq (incN i 2) <| headBind (.read i) fun a =>
     headSeq (moveLeftSteps i 2) (.ret (decide (a = .rightEnd)))
 
@@ -132,7 +134,7 @@ private theorem ct_unpaddedDigitMax {K : ℕ} {w : List Bool} (i : Fin K)
   · rw [decide_eq_true_iff, hr]
     omega
 
-private def unpaddedDigitEnd {K : ℕ} (up : Bool) (i : Fin K) : HeadProg K Bool :=
+def unpaddedDigitEnd {K : ℕ} (up : Bool) (i : Fin K) : HeadProg K Bool :=
   if up then unpaddedDigitMax i else isLeftH i
 
 private theorem unpaddedDigitEnd_det {K : ℕ} (up : Bool) (i : Fin K) :
@@ -159,7 +161,7 @@ private theorem ct_unpaddedDigitEnd {K : ℕ} {w : List Bool} (up : Bool) (i : F
     change c i = 0 ↔ w.length - 1 - c i + 1 = w.length
     omega
 
-private def unpaddedDigitReset {K : ℕ} (up : Bool) (i : Fin K) : HeadProg K Unit :=
+def unpaddedDigitReset {K : ℕ} (up : Bool) (i : Fin K) : HeadProg K Unit :=
   if up then clrH i else headSeq (fillH i) (moveLeftSteps i 2)
 
 private theorem unpaddedDigitReset_det {K : ℕ} (up : Bool) (i : Fin K) :
@@ -188,7 +190,7 @@ private theorem ct_unpaddedDigitReset {K : ℕ} {w : List Bool} (hn : 0 < w.leng
     change w.length - 1 - q i = 0
     omega
 
-private def unpaddedDigitMove {K : ℕ} (up : Bool) (i : Fin K) : HeadProg K Unit :=
+def unpaddedDigitMove {K : ℕ} (up : Bool) (i : Fin K) : HeadProg K Unit :=
   mvH i (if up then .right else .left)
 
 private theorem ct_unpaddedDigitMove {K : ℕ} {w : List Bool} (up : Bool) (i : Fin K)
@@ -273,7 +275,7 @@ private theorem ct_unpaddedCarryBalance {K : ℕ} {w : List Bool} (hn : 0 < w.le
     rintro f v hcap ⟨hv, hmax⟩
     subst v
     by_cases hf : f = true
-    · rw [if_pos hf]
+    · rw [ite_eq_left hf]
       refine ct_seq (ct_unpaddedDigitReset hn up (D 0) c hcap) ?_
       rintro v _ ⟨hvlow, hvzero, hvframe⟩
       have hvtail : UnpaddedBound w.length (headRegTail D) v := by
@@ -293,7 +295,7 @@ private theorem ct_unpaddedCarryBalance {K : ℕ} {w : List Bool} (hn : 0 < w.le
           hqlow, hvzero, Nat.zero_add, pow_succ']
         rw [unpaddedTail_frame up hn D hvframe] at hbal
         exact unpaddedBalance_lift g (hmax.mp hf) hbal
-    · rw [if_neg hf]
+    · rw [ite_eq_right hf]
       refine ct_seq (ct_unpaddedDigitMove up (D 0) c (hc 0) (fun he => hf (hmax.mpr he))) ?_
       rintro q _ ⟨hqlow, hqstep, hqframe⟩
       have hqtail : UnpaddedBound w.length (headRegTail D) q := by
@@ -370,13 +372,13 @@ private theorem ct_unpaddedEndDigits {K : ℕ} {w : List Bool} (up : Bool)
     rintro f v _ ⟨hv, hf⟩
     subst v
     by_cases ht : f = true
-    · rw [if_pos ht]
+    · rw [ite_eq_left ht]
       refine ct_weaken (ih (headRegTail D) (fun j => hc j.succ)) ?_
       rintro g q ⟨hq, hg⟩
       refine ⟨hq, ⟨fun he j => Fin.cases (hf.mp ht) (hg.mp he) j, ?_⟩⟩
       intro he
       exact hg.mpr (fun j => he j.succ)
-    · rw [if_neg ht]
+    · rw [ite_eq_right ht]
       refine ct_ret ⟨rfl, ⟨fun h => (Bool.false_ne_true h).elim, fun h => ?_⟩⟩
       exact (ht (hf.mpr (h 0))).elim
 

@@ -1,10 +1,12 @@
-import Agafonov.Wall1949.WallDeBruijnMoment
-import Mathlib.Data.Nat.Find
-import Mathlib.Data.Nat.Count
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDeBruijnMoment
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Nat.Count
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Concatenation of cyclic de Bruijn words
@@ -56,7 +58,7 @@ private theorem wallBlockStart_mono (n : ℕ → ℕ) :
           rw [wallBlockStart_succ]
           exact Nat.le_add_right _ _
 
-private theorem wallBlockIndex_exists (n : ℕ → ℕ) (t : ℕ) :
+theorem wallBlockIndex_exists (n : ℕ → ℕ) (t : ℕ) :
     ∃ i : ℕ, t < wallBlockStart n (i + 1) := by
   refine ⟨t, ?_⟩
   have h := wallBlockStart_ge n (t + 1)
@@ -145,8 +147,13 @@ private theorem wallConcat_blockCount (n : ℕ → ℕ)
   apply congrArg (fun p : ℕ → Bool => (List.range N).countP p)
   funext t
   apply Bool.eq_iff_iff.mpr
-  simp [wallConcatMatches, Agafonov.prefixList, List.ofFn_inj]
-  exact funext_iff
+  rw [beq_iff_eq]
+  have H : prefixList (fun j => wallConcatStream n c (t + j)) (List.ofFn w).length =
+      List.ofFn w ↔ wallConcatMatches n c w t := by
+    simp only [List.length_ofFn, prefixList, List.ofFn_inj]
+    exact funext_iff
+  exact H.trans (@decide_eq_true_iff (wallConcatMatches n c w t)
+    (Classical.propDecidable _)).symm
 
 private theorem wallCyclicPrefixCount_eq_count (n k : ℕ)
     (c : Fin (2 ^ n) → Fin 2) (w : Fin k → Fin 2) (L : ℕ) :
@@ -412,7 +419,7 @@ theorem wallConcatCycleError_bound
         (L : ℝ) / (2 : ℝ) ^ k| ≤ wallConcatCycleError n k := by
   classical
   by_cases hkn : k ≤ n
-  · simpa only [wallConcatCycleError, if_pos hkn] using
+  · simpa only [wallConcatCycleError, ite_eq_left hkn] using
       wallDeBruijn_prefix_bound n k L hk hkn hL c hc w
   · have hcount :
         wallCyclicPrefixCount n k c w L ≤ L := by
@@ -449,7 +456,7 @@ theorem wallConcatCycleError_bound
           (L : ℝ) / (2 : ℝ) ^ k| ≤ ((2 ^ n : ℕ) : ℝ) := by
       apply abs_le.mpr
       constructor <;> linarith
-    simpa only [wallConcatCycleError, if_neg hkn] using habs
+    simpa only [wallConcatCycleError, ite_eq_right hkn] using habs
 
 private theorem wallConcat_abs_sum_le
     (f g E : ℕ → ℝ) (i : ℕ)

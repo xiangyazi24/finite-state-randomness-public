@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindFiniteCentering
-import Agafonov.Closing.Heads.BlindWrittenPrefix
+module
+public import Agafonov.Closing.Heads.BlindFiniteCentering
+public import Agafonov.Closing.Heads.BlindWrittenPrefix
+@[expose] public section
 
 /-!
 # Matching the finite centered trace to the physical target
@@ -45,7 +47,7 @@ theorem blindFiniteTargetTrace_matches {m H N d : ℕ} (k : Fin m → ℕ) (F : 
       ∑ i ∈ Finset.range n, coeff x (start+i)*
         (bitSign (x (start+i))-blindSignedMean ((b : ℝ)/d) x (fun j => (toggleRun x j).2) (fun j => j ∈ C) (start+i)) := by
   intro src transport input pilot start slots x C hstart
-  letI : Inhabited (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Inhabited (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let draw := finiteEmissionDraws z.1.1
   have hstart' : start ≤ 6*N := by have H' := blindTransportCut_le pilot N; unfold start; omega
   let e := fun j => blindBehavioralEntranceAt (F j) pilot start (6*N) hstart'
@@ -58,15 +60,15 @@ theorem blindFiniteTargetTrace_matches {m H N d : ℕ} (k : Fin m → ℕ) (F : 
   have hfinite (i : Fin (N/2)) : x (N+i.val) = finite i := by
     have hxsrc : x (N+i.val) = src i.val := hsrc i.val i.isLt
     rw [hxsrc]
-    simp only [src,finiteEmissionDraws,dif_pos (i.isLt.trans_le hH),finite]
+    simp only [src,finiteEmissionDraws,dite_eq_left (i.isLt.trans_le hH),finite]
   have he : (fun j => blindBehavioralEntranceAt (F j) x start (6*N) hstart') = e := by
     funext j
     exact blindBehavioralEntrance_prefix_eq (F j) x pilot start _ hstart' hpilot
   have hsrc' : (fun i : Fin (N/2) => src i.val) = finite := by
     funext i
-    simp only [src,finiteEmissionDraws,dif_pos (i.isLt.trans_le hH),finite]
+    simp only [src,finiteEmissionDraws,dite_eq_left (i.isLt.trans_le hH),finite]
   have hin (i : ℕ) (hi : i < N/2-5) : input i = blindUniformDraw b (draw i) := by
-    simp only [input,draw,finiteEmissionDraws,dif_pos hi]
+    simp only [input,draw,finiteEmissionDraws,dite_eq_left hi]
   have hword (j : ℕ) (hj : j ≤ N/2-5) :
       prefixList (fun i => x (start+i)) j = causalEmitWord (blindNoisyStep choice) (fun i => blindUniformDraw b (draw i)) j := by
     rw [hwrite]
@@ -79,7 +81,7 @@ theorem blindFiniteTargetTrace_matches {m H N d : ℕ} (k : Fin m → ℕ) (F : 
     · simp only [List.length_take,List.length_ofFn,prefix_length,min_eq_left hn]
     · intro i hi hi'
       have h : i < N/2-5 := (by rwa [prefix_length] at hi' : i < n).trans_le hn
-      simp only [List.getElem_take,List.getElem_ofFn,prefixList,draw,finiteEmissionDraws,dif_pos h]
+      simp only [List.getElem_take,List.getElem_ofFn,prefixList,draw,finiteEmissionDraws,dite_eq_left h]
   change (blindCenteredTrace b choice c ((List.ofFn z.1.1).take n)).2 = _
   rw [hprefix,blindCenteredTrace_eq_emit b choice c draw n]
   dsimp only
@@ -107,8 +109,8 @@ theorem blindFiniteTargetTrace_matches {m H N d : ℕ} (k : Fin m → ℕ) (F : 
   rw [hcoeff,hletter,hchoice]
   unfold blindSignedMean
   by_cases hm : start+i ∈ C
-  · simp only [if_pos hm,blindNoisySignMean,Option.elim_some]
-  · simp only [if_neg hm,blindNoisySignMean,Option.elim_none]
+  · simp only [ite_eq_left hm,blindNoisySignMean,Option.elim_some]
+  · simp only [ite_eq_right hm,blindNoisySignMean,Option.elim_none]
 
 end
 end Agafonov.Closing.Heads

@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.CaseTwoPositiveLimit
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.StronglyConnectedCapital
+module
+public import Agafonov.MatrixNormality.CaseTwoPositiveLimit
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.StronglyConnectedCapital
+@[expose] public section
 
 /-!
 # Positive limiting mass from the bottom-component setup

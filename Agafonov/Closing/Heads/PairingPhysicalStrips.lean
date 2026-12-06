@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingStripCutoff
-import Agafonov.Closing.Heads.StrideRowOccupancy
+module
+public import Agafonov.Closing.Heads.PairingStripCutoff
+public import Agafonov.Closing.Heads.StrideRowOccupancy
+@[expose] public section
 
 /-!
 # Transferring the pairing walk bounds to physical gaps

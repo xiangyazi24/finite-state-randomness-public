@@ -1,10 +1,12 @@
-import Agafonov.Kamae1973.FiniteStagePainting
-import Agafonov.Kamae1973.PaintingSchedule
-import Agafonov.Kamae1973.FastProfileSubsequence
-import Agafonov.Kamae1973.StageLawTransfer
-import Agafonov.Kamae1973.StageAssembly
-import Agafonov.Kamae1973.PaintedPairConvergence
-import Agafonov.Kamae1973.PaintedWeightedNormality
+module
+public import Agafonov.Kamae1973.FiniteStagePainting
+public import Agafonov.Kamae1973.PaintingSchedule
+public import Agafonov.Kamae1973.FastProfileSubsequence
+public import Agafonov.Kamae1973.StageLawTransfer
+public import Agafonov.Kamae1973.StageAssembly
+public import Agafonov.Kamae1973.PaintedPairConvergence
+public import Agafonov.Kamae1973.PaintedWeightedNormality
+@[expose] public section
 
 /-!
 # Pair-generic weighted-normal painting
@@ -96,7 +98,7 @@ theorem exists_weightedNormal_pair_generic {b : ℕ}
       (hselectorStage k)
       hfst hsnd
   choose stage hpairRaw hprefixRaw using hpainting
-  letI : Nonempty (Fin b) := ⟨P.positiveLetter⟩
+  let : Nonempty (Fin b) := ⟨P.positiveLetter⟩
   obtain ⟨x, _hinitial, hextends⟩ :=
     exists_sequence_extending_stages N hN P.positiveLetter stage
   have htolSixteenth :

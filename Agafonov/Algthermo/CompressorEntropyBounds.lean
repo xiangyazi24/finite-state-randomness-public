@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.CompressorEntropySlices
+module
+public import Agafonov.Algthermo.CompressorEntropySlices
+@[expose] public section
 
 /-! Coding the consumed segment by a list of slices, summing its
 output and duration charges, and absorbing logarithmic overhead. -/
@@ -84,7 +86,7 @@ private theorem compressorBounds_positive_sum {R : Type} [AddCommMonoid R]
         if j < i ∧ slicePositions G w k i (j+1) ≠ [] then f i (j+1) else 0 := by
       apply Finset.sum_subset (Finset.range_subset_range.mpr hiN.le)
       intro j _ hj
-      exact if_neg (fun h => hj (Finset.mem_range.mpr h.1))
+      exact ite_eq_right (fun h => hj (Finset.mem_range.mpr h.1))
 
 private theorem compressorBounds_map_collision {A B D E : Type}
     (l : List A) (r : List B) (f : A → D) (g : B → D)

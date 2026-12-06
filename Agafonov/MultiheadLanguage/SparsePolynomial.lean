@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.SparseFamily
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.MultiheadLanguage.SparseFamily
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Polynomial bounds for nested sparse families

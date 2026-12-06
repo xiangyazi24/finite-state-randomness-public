@@ -1,5 +1,7 @@
-import Agafonov.YaoRivest.ClosureRegular
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.YaoRivest.ClosureRegular
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-!
 # Complement of deterministic one-way multi-head languages
@@ -311,7 +313,7 @@ private theorem complement_choice_properties (A : Machine α k q)
   classical
   by_cases hacc : complementLocalAccept A (c1View sense w p) s
   · have he : a = (.inr false, c1Stay k) := by
-      rw [ha, complementChoice, if_pos hacc]
+      rw [ha, complementChoice, ite_eq_left hacc]
     rw [he]
     refine ⟨?_, ?_, ?_⟩
     · change ∀ i, c1Moved p (c1Stay k) i ≤ w.length
@@ -331,7 +333,7 @@ private theorem complement_choice_properties (A : Machine α k q)
       have hb : complementLocalAdvance A (c1View sense w p) s b :=
         Classical.choose_spec hex
       have he : a = (.inl b.1, b.2) := by
-        rw [ha, complementChoice, if_neg hacc, dif_pos hex]
+        rw [ha, complementChoice, ite_eq_right hacc, dite_eq_left hex]
       have hr := complement_local_advance_sound A sense w s p hp b hb
       obtain ⟨_, _, _, _, hmove, hlegal⟩ := hb
       have hbound := complement_bound_of_legal sense w p b.2 hp hlegal
@@ -343,7 +345,7 @@ private theorem complement_choice_properties (A : Machine α k q)
       · intro _ _
         exact complement_fuel_decreases w p b.2 hbound hmove
     · have he : a = (.inr true, c1Stay k) := by
-        rw [ha, complementChoice, if_neg hacc, dif_neg hex]
+        rw [ha, complementChoice, ite_eq_right hacc, dite_eq_right hex]
       have hn : ¬ complementCanAccept A sense w ⟨s, p⟩ := by
         intro h
         exact (complement_local_complete A sense w s p h).elim hacc hex

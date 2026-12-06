@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorHolePrefixView
+module
+public import Agafonov.Closing.Heads.SelectorHolePrefixView
+@[expose] public section
 
 /-!
 # Noncontact capital on the actual geometric selector stage
@@ -145,7 +147,7 @@ theorem selectorNoncontactStage_tail {q r k : ℕ} (R : SelectionRule 2 1 (Fin q
     have hlt : i < d+(L+1) := by omega
     let z : Fin d := ⟨i,hi⟩
     change paddedRetainedInput (fun j : Fin (d+(L+1)) => w (j.natAdd (L+1))) i = _
-    rw [paddedRetainedInput,dif_pos hlt]
+    rw [paddedRetainedInput,dite_eq_left hlt]
     change w ((z.castAdd (L+1)).natAdd (L+1)) = _
     simp only [w,addr,selectorHoleAddress,Fin.addCases_right,Fin.addCases_left,z]
     exact (selectorGatedTape_firstHalf_fresh R K M P (j+1) (by omega) u raw (a+i)
@@ -191,9 +193,9 @@ theorem selectorNoncontactStage_tail {q r k : ℕ} (R : SelectionRule 2 1 (Fin q
     rw [selectedWord_length]
     by_cases hf : F (t+i)
     · have haccept : R.accepts (R.run x (t+i)).1 = true := hf
-      rw [if_pos haccept,selectorStageReplaySchedule,if_neg (fun h => hN ⟨hf,h.1,h.2⟩)]
+      rw [ite_eq_left haccept,selectorStageReplaySchedule,ite_eq_right (fun h => hN ⟨hf,h.1,h.2⟩)]
     · have haccept : ¬ R.accepts (R.run x (t+i)).1 = true := hf
-      rw [if_neg haccept]
+      rw [ite_eq_right haccept]
   have hword := selectorPreparedBlockWord_actual R x raw (fun i => extRaw v (sourceTail+i))
     (fun i => extRaw v (frontTail+i)) a t d L copy w hSourceSide hFrontSide hSourceRaw hFrontRaw
     (by rw [← hm.rankMatch.1,hr]; omega) hCopy hFresh

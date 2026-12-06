@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.CausalRootCylinders
+module
+public import Agafonov.Closing.Heads.CausalRootCylinders
+@[expose] public section
 
 /-!
 # Restarting the selector at a consumed-source boundary

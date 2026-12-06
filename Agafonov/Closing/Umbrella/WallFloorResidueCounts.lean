@@ -1,15 +1,17 @@
-import Agafonov.Wall1949.WallRationalOperations
-import Agafonov.Wall1949.WallFloorResidues
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.Wall1949.WallRationalOperations
+public import Agafonov.Wall1949.WallFloorResidues
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Radix orbit counts and floor residues
@@ -204,7 +206,7 @@ theorem wall_floor_mod_iff_fract_cell
       (b.val : ℝ) / (c : ℝ) ≤ Int.fract (y / (c : ℝ)) ∧
         Int.fract (y / (c : ℝ)) <
           ((b.val : ℝ) + 1) / (c : ℝ) := by
-  letI : NeZero c := ⟨Nat.ne_of_gt hc⟩
+  let : NeZero c := ⟨Nat.ne_of_gt hc⟩
   have hcR : (0 : ℝ) < c := by exact_mod_cast hc
   have hcne : (c : ℝ) ≠ 0 := ne_of_gt hcR
   have hbval : b.val < c := ZMod.val_lt b

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.CommonMarker
-import Agafonov.Algthermo.TropicalReachability
+module
+public import Agafonov.Closing.Energy.CommonMarker
+public import Agafonov.Algthermo.TropicalReachability
+@[expose] public section
 
 /-!
 # Complete components of a complete automaton

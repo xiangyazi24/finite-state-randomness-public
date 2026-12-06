@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HeadProgramPaths
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Option
+module
+public import Agafonov.Holzer.HeadProgramPaths
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 namespace Agafonov.Holzer
 

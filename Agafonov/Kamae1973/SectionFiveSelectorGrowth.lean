@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.Statements
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Linear growth under selector composition

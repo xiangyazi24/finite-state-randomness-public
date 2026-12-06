@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgHens
+module
+public import Agafonov.Holzer.UnaryAlgHens
+@[expose] public section
 
 /-!
 # The Hensel division pass on the register machine (Theorem 17)

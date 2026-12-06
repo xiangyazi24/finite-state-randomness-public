@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformRegDivision
-import Agafonov.Holzer.HeadDigitSweep
+module
+public import Agafonov.Holzer.UniformRegDivision
+public import Agafonov.Holzer.HeadDigitSweep
+@[expose] public section
 
 /-!
 # Actual-input access by a reserved head
@@ -95,7 +97,7 @@ theorem uniformInputRewind_iff {k : ℕ} (i : Fin k) (w : List Bool)
 
 /-- The counting sweep stops at the Right marker, incrementing once per
 ordinary input cell (Holzer, Theorem 8). -/
-private def uniformLengthSweepBody {k d : ℕ} (R : HeadReg k d)
+def uniformLengthSweepBody {k d : ℕ} (R : HeadReg k d)
     (i : Fin k) (_ : Unit) : HeadProg k (Unit ⊕ Unit) :=
   headBind (.read i) fun a =>
     if a = .rightEnd then
@@ -153,7 +155,7 @@ private theorem uniformLengthSweep_exists {k d : ℕ}
         unfold uniformLengthSweepBody
         rw [headExec_bind_iff]
         refine ⟨.rightEnd, p, hread, ?_⟩
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         exact HeadExec.ret (Sum.inr ()) p
       refine ⟨p, HeadExec.loopDone hbody, ?_, ?_, hrightPos⟩
       · exact transfer_frame_refl _ _
@@ -215,7 +217,7 @@ private theorem uniformLengthSweep_exists {k d : ℕ}
         unfold uniformLengthSweepBody
         rw [headExec_bind_iff]
         refine ⟨.bit b, p, hread, ?_⟩
-        rw [if_neg (by simp)]
+        rw [ite_eq_right (by simp)]
         rw [headExec_seq_iff]
         refine ⟨u, hshift, ?_⟩
         rw [headExec_seq_iff]

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.WallFloorResidueCounts
+module
+public import Agafonov.Closing.Umbrella.WallFloorResidueCounts
+@[expose] public section
 
 /-!
 # Floor residues and Class IV corollaries
@@ -110,7 +112,7 @@ private theorem wallGrid_prefix_frequency
         (wallIntervalCount f N 0 ((B : ℝ) / (c : ℝ)) : ℝ) /
           (N : ℝ))
       atTop (𝓝 ((B : ℝ) / (c : ℝ))) := by
-  letI : NeZero c := ⟨Nat.ne_of_gt hc⟩
+  let : NeZero c := ⟨Nat.ne_of_gt hc⟩
   have hterm (i : ℕ) (hi : i ∈ Finset.range B) :
       Tendsto
         (fun N : ℕ =>
@@ -340,7 +342,7 @@ theorem wallClassIII_iff_floorResidueFrequency
     have hcR : (0 : ℝ) < c := by exact_mod_cast hcpos
     have hcne : (c : ℤ) ≠ 0 := by
       exact_mod_cast (Nat.ne_of_gt hcpos)
-    letI : NeZero c := ⟨Nat.ne_of_gt hcpos⟩
+    let : NeZero c := ⟨Nat.ne_of_gt hcpos⟩
     have hdiv : WallClassIII r hr (x / (c : ℝ)) := by
       simpa only [Int.cast_natCast] using
         (wallClassIII_div r hr x hx (c : ℤ) hcne)

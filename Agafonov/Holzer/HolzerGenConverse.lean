@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HolzerGenSource
-import Mathlib.Data.List.FinRange
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.HolzerGenSource
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # General-alphabet branching programs as nonuniform multi-head machines
@@ -152,7 +154,7 @@ theorem holzerGenLayers_length {k C n : ℕ} (B : HolzerGenProgram α n)
   | zero => simp [holzerGenLayers]
   | succ t ih =>
       have hlt : t < B.depth := by omega
-      rw [holzerGenLayers, dif_pos hlt, List.length_append, holzerGenLayer_length, ih hlt.le]
+      rw [holzerGenLayers, dite_eq_left hlt, List.length_append, holzerGenLayer_length, ih hlt.le]
       ring
 
 theorem holzerGenLayers_functional {k C n : ℕ} (B : HolzerGenProgram α n)
@@ -167,9 +169,9 @@ theorem holzerGenLayers_functional {k C n : ℕ} (B : HolzerGenProgram α n)
       rcases List.mem_append.mp hd with hm | hm
       · exact ih δ hm
       · by_cases ht : t < B.depth
-        · rw [dif_pos ht] at hm
+        · rw [dite_eq_left ht] at hm
           exact holzerGenLayer_functional B head e ⟨t,ht⟩ h δ hm
-        · rw [dif_neg ht] at hm
+        · rw [dite_eq_right ht] at hm
           cases hm
 
 theorem holzerGenLayers_correct {k C : ℕ} (w : List α) (B : HolzerGenProgram α w.length)
@@ -188,7 +190,7 @@ theorem holzerGenLayers_correct {k C : ℕ} (w : List α) (B : HolzerGenProgram 
         exact hd
   | succ t ih =>
       have hlt : t < B.depth := by omega
-      rw [holzerGenLayers, dif_pos hlt, holzerGenExec_append]
+      rw [holzerGenLayers, dite_eq_left hlt, holzerGenExec_append]
       constructor
       · rintro ⟨c,hc,hd⟩
         obtain ⟨s,hs,rfl⟩ := (ih (d := c) hlt.le).mp hc
@@ -342,7 +344,7 @@ theorem holzerGenSim_correct {k C : ℕ} (w : List α) (B : HolzerGenProgram α 
     refine ⟨s,hs,(holzerGenAcceptList_mem B s).mp ?_⟩
     by_contra hn
     change (if (holzerGenPending : HolzerGenPhase α) = holzerGenPending ∧ s ∈ holzerGenAcceptList B then holzerGenDone else holzerGenPending) = holzerGenDone at ha
-    rw [if_neg (fun h => hn h.2)] at ha
+    rw [ite_eq_right (fun h => hn h.2)] at ha
     exact holzerGenPending_ne_done ha
   · rintro ⟨s,hs,hf⟩
     have hm := (holzerGenAcceptList_mem B s).mpr hf
@@ -433,7 +435,7 @@ theorem holzerGenBP_subset_nu (α : Type) [Finite α] [Nonempty α] (k : ℕ) (h
     HolzerGenBPClass α k det ⊆ HolzerNuClass α k det false := by
   classical
   intro L hL
-  letI : Fintype α := Fintype.ofFinite α
+  let : Fintype α := Fintype.ofFinite α
   obtain ⟨_,_,_,B,C,D,e,hC,_hD,hB,hL⟩ := hL
   let emb (n : ℕ) : Fin (B n).width ↪ ProgramSlot k C n :=
     Classical.choice (bp_address_embedding k C n (B n).width (hB n).1)

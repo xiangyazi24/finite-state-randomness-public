@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnCode
-import Agafonov.Algthermo.NegativePressureTests
+module
+public import Agafonov.Closing.Energy.ReturnCode
+public import Agafonov.Algthermo.NegativePressureTests
+@[expose] public section
 
 /-!
 # Energy deficits on return concatenations
@@ -136,7 +138,7 @@ theorem negativeNormal_returnTuples_lengthRange {b : ℕ} (hb : 2 ≤ b)
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro Y hY
-    rw [Finset.sum_ite_eq, if_pos (Finset.mem_range.mpr (Nat.lt_succ_of_le (hlen Y hY)))]
+    rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_range.mpr (Nat.lt_succ_of_le (hlen Y hY)))]
   calc
     _ = ∑ n ∈ Finset.range (B + 1), ∑ Y ∈ T.filter (fun Y => L Y = n), q Y := hsum
     _ ≤ ∑ _n ∈ Finset.range (B + 1), (2 : ℝ)^(β * D) := by

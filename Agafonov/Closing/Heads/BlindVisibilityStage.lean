@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindVisibilityRecords
-import Agafonov.Closing.Heads.BlindVisibilityCenters
-import Agafonov.Closing.Heads.BlindStageCoefficients
+module
+public import Agafonov.Closing.Heads.BlindVisibilityRecords
+public import Agafonov.Closing.Heads.BlindVisibilityCenters
+public import Agafonov.Closing.Heads.BlindStageCoefficients
+@[expose] public section
 
 /-!
 # Assembling the record visibility bound on one physical stage
@@ -118,9 +120,9 @@ theorem blindStageVisibility_charge {m M l : ℕ} (k : Fin m → ℕ) (F : ∀ j
           simp [hprefix.1,hprefix.2,hm,hnot]
       · have hno : ¬ (l ≤ t ∧ t < cutoff ∧ start+t ∈ T) :=
           fun h => hprefix ⟨h.1,h.2.1⟩
-        rw [show f t c = 0 from if_neg hno]
+        rw [show f t c = 0 from ite_eq_right hno]
         unfold test blindStageVisibilityTest blindVisibilityRecordTest
-        rw [if_neg (fun h => hprefix ⟨h.2.1,h.1⟩),zero_mul]
+        rw [ite_eq_right (fun h => hprefix ⟨h.2.1,h.1⟩),zero_mul]
   have hsum := blindVisibility_residue_charge R S (blindCenterContribution raw slots f) B hpiece
   rw [blindCenterContribution_sum] at hsum
   let U := (Finset.range (16*slots)).filter (fun t => l ≤ t ∧ t < cutoff ∧ start+t ∈ T)
@@ -147,7 +149,7 @@ theorem blindStageVisibility_charge {m M l : ℕ} (k : Fin m → ℕ) (F : ∀ j
   apply Finset.sum_congr rfl
   intro t ht
   by_cases h : l ≤ t ∧ t < cutoff ∧ start+t ∈ T
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     obtain ⟨i,hi,he⟩ := Finset.mem_image.mp h.2.2
     have hguard₀ := ((Finset.mem_filter.mp (Finset.mem_filter.mp hi).1).2).1
     have hi' := Finset.mem_range.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hi).1).1
@@ -156,19 +158,19 @@ theorem blindStageVisibility_charge {m M l : ℕ} (k : Fin m → ℕ) (F : ∀ j
     let c := blindVirtualCenter raw i
     have hc : blindTargetSourceAt raw slots t = some c := by
       unfold blindTargetSourceAt
-      rw [if_pos ⟨by omega,by omega,by simpa only [show t/16 = i by omega] using hraw⟩]
+      rw [ite_eq_left ⟨by omega,by omega,by simpa only [show t/16 = i by omega] using hraw⟩]
       rw [show t/16 = i by omega]
     obtain ⟨j',hj',haddr,hcap,_⟩ := hcan t c hc
-    rw [hc,Option.elim_some,if_pos (by omega : c < S*R)]
+    rw [hc,Option.elim_some,ite_eq_left (by omega : c < S*R)]
     unfold f
-    rw [if_pos h]
+    rw [ite_eq_left h]
     rw [← hsrc c (by omega)]
     dsimp only [φ]
     change _ * bitSign (x (toggleRun x (start+t)).2) =
       _ * bitSign (x (N+c))
     rw [← haddr,hj']
     simp only [blindSlotSource,Nat.add_assoc]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     cases blindTargetSourceAt raw slots t <;> simp [f,h]
 
 end

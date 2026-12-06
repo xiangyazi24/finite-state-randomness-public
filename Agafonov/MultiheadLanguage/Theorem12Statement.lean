@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.TwoWay
-import Mathlib.Data.Int.Basic
+module
+public import Agafonov.MultiheadLanguage.TwoWay
+public import Mathlib.Data.Int.Basic
+@[expose] public section
 
 /-!
 # The three-head simulation contract

@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.LetterMeasureFacts
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+public import Agafonov.Kamae1973.LetterMeasureFacts
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 /-!
 # Biased independent letter laws
@@ -38,7 +40,7 @@ theorem abs_letterContrast_le_one {b : ℕ} (hb : 2 ≤ b) (d a : Fin b) :
   have hp : 0 < (b : ℝ) - 1 := zero_lt_one.trans_le hs
   by_cases h : a = d
   · simp [letterContrast, h]
-  · rw [letterContrast, if_neg h, abs_neg, abs_of_nonneg (div_nonneg zero_le_one hp.le)]
+  · rw [letterContrast, ite_eq_right h, abs_neg, abs_of_nonneg (div_nonneg zero_le_one hp.le)]
     exact (div_le_iff₀ hp).2 (by simpa only [one_mul] using hs)
 
 /-- The compensating changes on the other letters sum to minus the change
@@ -60,7 +62,7 @@ theorem sum_letterContrast {b : ℕ} (hb : 2 ≤ b) (d : Fin b) :
           ∑ _a ∈ Finset.univ.erase d, -(1 / ((b : ℝ) - 1)) := by
         apply Finset.sum_congr rfl
         intro a ha
-        exact if_neg (Finset.mem_erase.mp ha).1
+        exact ite_eq_right (Finset.mem_erase.mp ha).1
       _ = -1 := by
         rw [Finset.sum_const, nsmul_eq_mul, hcard, hcast, mul_neg, div_eq_mul_inv, one_mul,
           mul_inv_cancel₀ hpos.ne']
@@ -109,7 +111,7 @@ theorem integral_letterPattern {b : ℕ} {I : Type*} [Fintype I]
     have he : ∃ j, e j = e i := ⟨i, rfl⟩
     have hi := e.injective (Classical.choose_spec he)
     unfold U
-    rw [dif_pos he, hi]
+    rw [dite_eq_left he, hi]
   have hE : E = Set.pi (s : Set ℕ) U := by
     ext ω
     change (∀ i, ω (e i) = v i) ↔ ∀ k ∈ (s : Set ℕ), ω k ∈ U k
@@ -130,7 +132,7 @@ theorem integral_letterPattern {b : ℕ} {I : Type*} [Fintype I]
       (fun ω : ℕ → Fin b => if ∀ i, ω (e i) = v i then (1 : ℝ) else 0) =
         E.indicator (1 : (ℕ → Fin b) → ℝ) := by
     funext ω
-    simp only [Set.indicator_apply, E, Set.mem_setOf_eq, Pi.one_apply]
+    simp only [Set.indicator_apply, E, Set.mem_ofPred_eq, Pi.one_apply]
   change (∫ ω : ℕ → Fin b, (if ∀ i, ω (e i) = v i then (1 : ℝ) else 0) ∂μ) = _
   rw [hind, integral_indicator_one hmeas, measureReal_def, hE]
   unfold μ

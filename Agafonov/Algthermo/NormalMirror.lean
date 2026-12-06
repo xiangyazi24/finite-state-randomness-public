@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.LexStageCounts
-import Agafonov.Algthermo.CutMirrorNormality
+module
+public import Agafonov.Algthermo.LexStageCounts
+public import Agafonov.Algthermo.CutMirrorNormality
+@[expose] public section
 
 /-! Normality of the concatenated lexicographic stages and their mirrors. -/
 
@@ -70,7 +72,7 @@ private theorem listedMirrorTape_forward (d : Bool) (j i : Nat)
   rw [concatenate_stage_symbol (listedMirrorStage d) (listedMirrorStage_pos d) j i hs]
   cases d
   · rfl
-  · simp only [listedMirrorStage, if_true, mirror]
+  · simp only [listedMirrorStage, ite_true, mirror]
     rw [List.getElem?_append_left hi]
 
 private theorem listedMirrorTape_reverse (j i : Nat)
@@ -84,7 +86,7 @@ private theorem listedMirrorTape_reverse (j i : Nat)
   unfold listedMirrorHorizon
   rw [Nat.add_assoc, concatenate_stage_symbol (listedMirrorStage true)
     (listedMirrorStage_pos true) j _ hs]
-  simp only [listedMirrorStage, if_true, mirror]
+  simp only [listedMirrorStage, ite_true, mirror]
   rw [List.getElem?_append_right (Nat.le_add_right _ _), Nat.add_sub_cancel_left]
 
 private def tapeHalfError (w : Word) : Nat := stageHalfError w + 2^w.length*w.length

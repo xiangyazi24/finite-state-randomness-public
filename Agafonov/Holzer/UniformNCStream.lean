@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformDescentDefs
+module
+public import Agafonov.Holzer.UniformDescentDefs
+@[expose] public section
 
 /-!
 # The constant-width stream of a uniform formula family
@@ -42,7 +44,7 @@ def uniformNCStreamSpec (F : (n : ℕ) → HolzerFormula n) (C : ℕ) :
     have hd : uniformStreamDescriptor F C n t =
         uniformInstrDescriptor (uniformBarringtonFamilyInstrAt F C n t) := by
       unfold uniformStreamDescriptor uniformFamilyDescriptor
-      rw [if_pos ht]
+      rw [ite_eq_left ht]
     simp only [hd]
     exact uniformInstrDescriptor_valid _
 
@@ -62,22 +64,23 @@ theorem uniformNCStream_apply (F : (n : ℕ) → HolzerFormula n) (C n : ℕ)
       uniformInstrDescriptor (uniformBarringtonFamilyInstrAt F C n t) := by
     change uniformStreamDescriptor F C n t = _
     unfold uniformStreamDescriptor uniformFamilyDescriptor
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
   have hdec : ∀ p : BarringtonPerm,
       cwMapDecodeNat (uniformNCStreamSpec F C).b (uniformPermCode p) = fun i => p i :=
     fun p => cwMapDecodeNat_permCode p
   have hlt : t < (uniformNCStreamSpec F C).depth n := ht
   unfold cwStreamInstruction
-  rw [if_pos hlt]
+  rw [ite_eq_left hlt]
   unfold cwStreamDecodeDescriptor
   generalize uniformBarringtonFamilyInstrAt F C n t = I at hd ⊢
   cases I with
   | constant p =>
       simp [hd, uniformInstrDescriptor, cwStreamApply, barringtonInstructionValue, hdec]
+      rfl
   | query i z o =>
       simp [hd, uniformInstrDescriptor, cwStreamApply, barringtonInstructionValue, hdec,
         i.isLt]
-      by_cases hx : x i = true <;> simp [hx]
+      by_cases hx : x i = true <;> simp [hx] <;> rfl
 
 /-- The stream fold over a prefix is the Barrington product of that prefix. -/
 theorem uniformNCStream_fold (F : (n : ℕ) → HolzerFormula n) (C n : ℕ)

@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.PseudoMixingConfiguration
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.List.TakeDrop
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.PseudoMixingConfiguration
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.List.TakeDrop
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # A finite bound for pseudo-mixing words
@@ -177,7 +179,7 @@ theorem pseudoMixingConfiguration_card_eq
     Fintype.card (PseudoMixingConfiguration E) =
       2 ^ (m * (E.card + 1)) := by
   classical
-  letI : Fintype {i : Fin m // i ∈ E} :=
+  let : Fintype {i : Fin m // i ∈ E} :=
     Fintype.ofFinite {i : Fin m // i ∈ E}
   let e : PseudoMixingConfiguration E ≃
       Finset (Fin m) ×

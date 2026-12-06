@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussLayerClock
+module
+public import Agafonov.Closing.Holzer2.BussLayerClock
+@[expose] public section
 
 /-!
 # Finite dispatch for the dyadic token grammar
@@ -156,11 +158,11 @@ theorem bussPreviousPhase_correct {H l : ℕ} (hH : 0 < H) (hl : 0 < l) :
     have hqeq : l / H = (l / H - 1) + 1 := by omega
     rw [hr, Nat.add_zero, hqeq, Nat.mul_add, Nat.mul_one] at hsplit
     have hshape : l - 1 = H - 1 + H * (l / H - 1) := by omega
-    rw [bussPreviousPhase, if_pos hr, hshape, Nat.add_mul_mod_self_left,
+    rw [bussPreviousPhase, ite_eq_left hr, hshape, Nat.add_mul_mod_self_left,
       Nat.mod_eq_of_lt (by omega)]
   · have hm := Nat.mod_lt l hH
     have hshape : l - 1 = l % H - 1 + H * (l / H) := by omega
-    rw [bussPreviousPhase, if_neg hr]
+    rw [bussPreviousPhase, ite_eq_right hr]
     conv_rhs => rw [hshape, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
 
 /-- The saturated high and low fields identify the numerical layer,
@@ -190,8 +192,8 @@ theorem bussLayerDispatch_correct {B H l : ℕ} (hB : 2 ≤ B) (hH : 0 < H) :
     omega
   simp only [bussLayerDispatch, hz, ha, ht]
   by_cases hl : l = 0
-  · simp only [if_pos hl]
-  · simp only [if_neg hl, bussPreviousPhase_correct hH (Nat.pos_of_ne_zero hl)]
+  · simp only [ite_eq_left hl]
+  · simp only [ite_eq_right hl, bussPreviousPhase_correct hH (Nat.pos_of_ne_zero hl)]
 
 /-- Evaluate an ordinary row using its structural tests and a single
 edge query at the selected target index. -/
@@ -242,21 +244,21 @@ theorem bussDispatchedToken_correct {B H : ℕ} (hB : 2 ≤ B) (hH : 0 < H)
     have hz : dyadicLayerTokenAt edge tag z =
         some (dyadicRowTokenAt (edge ⟨l, hl⟩ ⟨r, hr⟩) r c) := by
       unfold dyadicLayerTokenAt
-      rw [dif_pos hl, dif_pos hr]
+      rw [dite_eq_left hl, dite_eq_left hr]
     rw [hz]
     by_cases hzero : l = 0
-    · rw [if_pos hzero]
-      rw [dif_pos hl, dif_pos hr, hb]
-    · rw [if_neg hzero, if_pos hl]
-      rw [dif_pos hl, dif_pos hr, hb]
+    · rw [ite_eq_left hzero]
+      rw [dite_eq_left hl, dite_eq_left hr, hb]
+    · rw [ite_eq_right hzero, ite_eq_left hl]
+      rw [dite_eq_left hl, dite_eq_left hr, hb]
   · have hzero : l ≠ 0 := by omega
     by_cases he : l = B * H + 1
-    · rw [if_neg hzero, if_neg hl, if_pos he]
+    · rw [ite_eq_right hzero, ite_eq_right hl, ite_eq_left he]
       rw [dyadicTerminalClock_at he edge tag]
       have hshape : t = r * (2 * B) + c := (Nat.div_add_mod' t (dyadicRowStride B)).symm
       have hs := bussTerminalDispatch_correct hB r c hc
       exact hs.trans (congrArg (dyadicTerminalTokenAt tag) hshape.symm)
-    · rw [if_neg hzero, if_neg hl, if_neg he]
+    · rw [ite_eq_right hzero, ite_eq_right hl, ite_eq_right he]
       exact (dyadicTerminalClock_past hB (show B * H + 1 < l by omega) edge tag).symm
 
 

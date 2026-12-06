@@ -1,5 +1,7 @@
-import Agafonov.Holzer.LogtimeAccessibility
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Holzer.LogtimeAccessibility
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # An input-length ruler on the Buss tapes
@@ -16,26 +18,26 @@ namespace Agafonov.Closing.Holzer2
 open Agafonov.Holzer
 open Agafonov.Holzer.Logspace
 
-private abbrev RulerCell := Option (Bool ⊕ Fin 1)
-private abbrev RulerActions := Fin 4 → RulerCell × Move
+abbrev RulerCell := Option (Bool ⊕ Fin 1)
+abbrev RulerActions := Fin 4 → RulerCell × Move
 
-private def rulerInitialActions (seen : Fin 4 → RulerCell) : RulerActions :=
+def rulerInitialActions (seen : Fin 4 → RulerCell) : RulerActions :=
   fun i =>
     if i = 0 then (some (.inl true), .right)
     else if i = 3 then (some (.inr 0), .right)
     else (seen i, .stay)
 
-private def rulerExtendActions (seen : Fin 4 → RulerCell) : RulerActions :=
+def rulerExtendActions (seen : Fin 4 → RulerCell) : RulerActions :=
   fun i =>
     if i = 0 then (some (.inl false), .right)
     else if i = 2 then (some (.inr 0), .right)
     else if i = 3 then (seen i, .right)
     else (seen i, .stay)
 
-private def rulerExitActions (seen : Fin 4 → RulerCell) : RulerActions :=
+def rulerExitActions (seen : Fin 4 → RulerCell) : RulerActions :=
   fun i => (seen i, .stay)
 
-private def rulerTable (phase : Fin 3) (seen : Fin 4 → RulerCell)
+def rulerTable (phase : Fin 3) (seen : Fin 4 → RulerCell)
     (response : Option (Option Bool)) : Option (Fin 3 × RulerActions) :=
   if phase = 0 then some (1, rulerInitialActions seen)
   else if phase = 1 then
@@ -102,10 +104,10 @@ private theorem rulerIndexTape_lookup (e p : ℕ) :
       rw [List.getElem?_cons_succ, List.getElem?_replicate]
       by_cases hp : p < e
       · have hl : p + 1 ≤ e := Nat.succ_le_of_lt hp
-        simp only [bussRulerIndexTape, Nat.succ_ne_zero, if_false, if_pos hp, if_pos hl,
+        simp only [bussRulerIndexTape, Nat.succ_ne_zero, ite_false, ite_eq_left hp, ite_eq_left hl,
           Option.map_some]
       · have hl : ¬ p + 1 ≤ e := by omega
-        simp only [bussRulerIndexTape, Nat.succ_ne_zero, if_false, if_neg hp, if_neg hl,
+        simp only [bussRulerIndexTape, Nat.succ_ne_zero, ite_false, ite_eq_right hp, ite_eq_right hl,
           Option.map_none]
 
 private theorem rulerTakeBits (bits : List Bool) (m : ℕ) (hm : bits.length ≤ m) :
@@ -184,8 +186,8 @@ private theorem rulerIndexTape_extend (e : ℕ) :
   funext p
   by_cases hp : p = e + 1
   · subst p
-    simp only [Function.update_self, bussRulerIndexTape, Nat.succ_ne_zero, if_false, le_refl,
-      if_true]
+    simp only [Function.update_self, bussRulerIndexTape, Nat.succ_ne_zero, ite_false, le_refl,
+      ite_true]
   · rw [Function.update_of_ne hp]
     have hle : p ≤ e + 1 ↔ p ≤ e := by omega
     simp only [bussRulerIndexTape, hle]
@@ -195,7 +197,7 @@ private theorem rulerCountTape_extend (e : ℕ) :
   funext p
   by_cases hp : p = e
   · subst p
-    simp only [Function.update_self, bussRulerCountTape, Nat.lt_succ_self, if_true]
+    simp only [Function.update_self, bussRulerCountTape, Nat.lt_succ_self, ite_true]
   · rw [Function.update_of_ne hp]
     have hlt : p < e + 1 ↔ p < e := by omega
     simp only [bussRulerCountTape, hlt]
@@ -243,8 +245,8 @@ private theorem rulerAdvance_initial (address : List Bool) (candidate : Option B
       · change Function.update (fun _ : ℕ => (none : RulerCell)) 0 (some (.inl true)) p =
           bussRulerIndexTape 0 p
         have hle : ¬ p ≤ 0 := by omega
-        simp only [Function.update_of_ne hp, bussRulerIndexTape, if_neg hp,
-          if_neg hle]
+        simp only [Function.update_of_ne hp, bussRulerIndexTape, ite_eq_right hp,
+          ite_eq_right hle]
     · change Function.update (fun p => address[p]?.map (Sum.inl : Bool → Bool ⊕ Fin 1))
         0 (address[0]?.map Sum.inl) = (fun p => address[p]?.map Sum.inl)
       exact Function.update_eq_self _ _
@@ -258,7 +260,7 @@ private theorem rulerAdvance_initial (address : List Bool) (candidate : Option B
       by_cases hp : p = 0
       · subst p
         rfl
-      · simp only [Function.update_of_ne hp, bussRulerMirrorTape, if_neg hp]
+      · simp only [Function.update_of_ne hp, bussRulerMirrorTape, ite_eq_right hp]
 
 private theorem rulerAdvance_extend (address : List Bool) (e : ℕ) :
     rulerAdvance (bussRulerConfig address 1 e) 1
@@ -328,7 +330,7 @@ theorem bussLengthRuler_probe_run (w address : List Bool) (candidate : Option Bo
       rw [getElem?_pos w (2 ^ e) hp] at ha
       rw [rulerRun_succ hr ha, rulerAdvance_extend]
 
-private theorem bussRulerExponent_exists (n : ℕ) : ∃ e : ℕ, n ≤ 2 ^ e := by
+theorem bussRulerExponent_exists (n : ℕ) : ∃ e : ℕ, n ≤ 2 ^ e := by
   refine ⟨Nat.log 2 (n + 2) + 1, ?_⟩
   have h := Nat.lt_pow_succ_log_self (by decide : 1 < (2 : ℕ)) (n + 2)
   omega

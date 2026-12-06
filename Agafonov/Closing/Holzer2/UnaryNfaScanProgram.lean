@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.UnaryNfaPathProgram
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaPathProgram
+@[expose] public section
 
 /-!
 # Streaming marks in head registers
@@ -94,7 +96,7 @@ private theorem unaryNfaScanEdgeSpec_trivial {K m d N : ℕ} {L : UniformRegLayo
     UnaryNfaPathEdgeSpecAt L R.path w edge test (fun _ => True) :=
   fun a p x y hp _ => h a p x y hp
 
-private def unaryNfaScanInitCmd {m : ℕ} (R : UnaryNfaScanRegisters m) : RCmd m :=
+def unaryNfaScanInitCmd {m : ℕ} (R : UnaryNfaScanRegisters m) : RCmd m :=
   .seq (.clear R.marked) (.clear R.index)
 
 private def unaryNfaScanInitState {m : ℕ} (R : UnaryNfaScanRegisters m)
@@ -119,7 +121,7 @@ private theorem unaryNfaScanInit_returns {K m d : ℕ} (L : UniformRegLayout K d
   transfer_of_sound L w _ p hp (RRun.sound L w
     (.seq (.clear R.marked a) (.clear R.index (uniformRegWrite a R.marked 0))))
 
-private def unaryNfaScanAdvanceCmd {m : ℕ} (R : UnaryNfaScanRegisters m) (mark : Bool) : RCmd m :=
+def unaryNfaScanAdvanceCmd {m : ℕ} (R : UnaryNfaScanRegisters m) (mark : Bool) : RCmd m :=
   if mark then .seq (.inc R.marked) (.inc R.index) else .inc R.index
 
 private def unaryNfaScanAdvanceState {m : ℕ} (R : UnaryNfaScanRegisters m) (mark : Bool)
@@ -166,7 +168,7 @@ private theorem unaryNfaScanAdvance_returns {K m d : ℕ} (L : UniformRegLayout 
     rw [uniformRegWrite_ne _ _ (R.marked_ne 1).symm] at hrun
     exact transfer_of_sound L w _ p hp (RRun.sound L w hrun)
 
-private def unaryNfaScanBody {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
+def unaryNfaScanBody {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
     (R : UnaryNfaScanRegisters m) (edgeTest queryTest : HeadProg K Bool) (hit : Bool) :
     HeadProg K (Bool ⊕ Bool) :=
   headBind ((RCond.lt R.index R.path.limit).compile L) fun more =>
@@ -209,12 +211,12 @@ private theorem unaryNfaScanBody_sound {K m d N : ℕ} (L : UniformRegLayout K d
   have ⟨hindex, hcount⟩ := reachMarkScan_bounds hs
   cases more with
   | false =>
-    simp only [Bool.false_eq_true, if_false] at h
+    simp only [Bool.false_eq_true, ite_false] at h
     obtain ⟨rfl, rfl⟩ := (HeadRoundProof.execRet w _ _ _ _).mp h
     have hn : ¬ a R.index < a R.path.limit := fun he => Bool.false_ne_true (hcmp.mpr he)
     exact ⟨rfl, rfl, by omega⟩
   | true =>
-    simp only [if_true] at h
+    simp only [ite_true] at h
     have hlt : a R.index < a R.path.limit := hcmp.mp rfl
     have hltN : a R.index < N := hlimit ▸ hlt
     obtain ⟨mark, u, hpick, h⟩ := (headExec_bind_iff w _ _ _ _ _).mp h
@@ -222,7 +224,7 @@ private theorem unaryNfaScanBody_sound {K m d N : ℕ} (L : UniformRegLayout K d
     subst u
     cases mark with
     | false =>
-      simp only [Bool.false_eq_true, if_false] at h
+      simp only [Bool.false_eq_true, ite_false] at h
       obtain ⟨v, ha, hret⟩ := (headExec_seq_iff w _ _ _ _ _).mp h
       obtain ⟨rfl, rfl⟩ := (HeadRoundProof.execRet w _ _ _ _).mp hret
       refine ⟨_, (unaryNfaScanAdvance_returns L R false hp hlt hcount).2 () _ ha,
@@ -231,15 +233,15 @@ private theorem unaryNfaScanBody_sound {K m d N : ℕ} (L : UniformRegLayout K d
       rw [hi, hm, Bool.toNat_false, Nat.add_zero]
       exact .skip hltN hs
     | true =>
-      simp only [if_true] at h
+      simp only [ite_true] at h
       let x : Fin N := ⟨a R.index, hltN⟩
       obtain ⟨found, v, hpath, h⟩ := (headExec_bind_iff w _ _ _ _ _).mp h
       cases found with
       | false =>
-        simp only [Bool.false_eq_true, if_false] at h
+        simp only [Bool.false_eq_true, ite_false] at h
         exact (headExec_fail_false h).elim
       | true =>
-        simp only [if_true] at h
+        simp only [ite_true] at h
         obtain ⟨hx, b, hb, hpathFrame, _, _⟩ :=
           unaryNfaPathProgram_soundAt L R.path het (fun h => hstable (scanPath_frame h))
             ha start x hp hlimit hsource rfl hpath

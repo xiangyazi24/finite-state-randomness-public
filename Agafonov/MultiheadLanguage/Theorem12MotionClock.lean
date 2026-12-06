@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.Theorem12MotionCountdown
-import Agafonov.MultiheadLanguage.Theorem12EmitterCounter
+module
+public import Agafonov.MultiheadLanguage.Theorem12MotionCountdown
+public import Agafonov.MultiheadLanguage.Theorem12EmitterCounter
+@[expose] public section
 
 /-!
 # Physical time increment and capacity

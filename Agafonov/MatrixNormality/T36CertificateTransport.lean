@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Agafonov.MatrixNormality.StronglyConnectedCapital
+module
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Agafonov.MatrixNormality.StronglyConnectedCapital
+@[expose] public section
 
 /-!
 # Transport of bottom-component certificates

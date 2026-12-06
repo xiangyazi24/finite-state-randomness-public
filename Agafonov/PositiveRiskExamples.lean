@@ -1,4 +1,6 @@
-import Agafonov.PositiveRiskDichotomy
+module
+public import Agafonov.PositiveRiskDichotomy
+@[expose] public section
 
 /-! Exact neutral and positive-transient counterexamples to the unqualified ADSD
 strict risk bound. These are separate from, and do not change, the source text. -/
@@ -73,7 +75,7 @@ theorem transient_prefix_capital (x : ℕ → Fin 2) (hx : x 0 = 0) (n : ℕ) :
     transient.capital transient.start (prefixList x (n + 1)) = 3 / 2 := by
   rw [prefixList_succ, WeightedGambler.capital]
   change (if x 0 = 0 then (3/2 : ℝ) else 1/2) * transient.capital true _ = _
-  rw [if_pos hx, transient_tail_capital, mul_one]
+  rw [ite_eq_left hx, transient_tail_capital, mul_one]
 
 theorem transient_prefix_risk (x : ℕ → Fin 2) (n : ℕ) :
     transient.risk transient_positive transient.start (prefixList x (n + 1)) =

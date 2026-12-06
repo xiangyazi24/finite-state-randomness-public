@@ -1,6 +1,8 @@
 -- Agafonov/YaoRivest/NestedPairs.lean
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Sym.Card
+module
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Sym.Card
+@[expose] public section
 
 /-!
 # Monotone nested pairs

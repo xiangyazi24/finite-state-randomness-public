@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AffineNormality
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AffineNormality
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Ordered marginal laws and conditional defects

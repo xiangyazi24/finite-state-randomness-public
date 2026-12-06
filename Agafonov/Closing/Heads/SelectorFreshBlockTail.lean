@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorGatedSource
-import Agafonov.Closing.Heads.UniformRootFiberTest
-import Agafonov.Closing.Heads.WindowCapitalLaw
+module
+public import Agafonov.Closing.Heads.SelectorGatedSource
+public import Agafonov.Closing.Heads.UniformRootFiberTest
+public import Agafonov.Closing.Heads.WindowCapitalLaw
+@[expose] public section
 
 /-!
 # Capital tails on every completely raw leader window
@@ -41,7 +43,7 @@ theorem selectorGatedTape_freshBlock_tail {q r k : ℕ} (R : SelectionRule 2 1 (
   intro raw hraw
   let x := selectorGatedTape R K M P u raw
   let v := fun i : Q => raw i.val
-  have hcongr (i : ℕ) (hi : i < t) : extRaw v i = raw i := dif_pos (Finset.mem_range.mpr hi)
+  have hcongr (i : ℕ) (hi : i < t) : extRaw v i = raw i := dite_eq_left (Finset.mem_range.mpr hi)
   have hword : selectorGatedWord R K M P u (extRaw v) (t-u.length) = selectorGatedWord R K M P u raw (t-u.length) :=
     selectorGatedWord_congr_fresh R K M P u (extRaw v) raw _ (fun i hi => hcongr i (by omega))
   have hold : old v = prefixList x t := by

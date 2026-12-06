@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.SelectionOrder
-import Agafonov.Kamae1973.SelectorCounting
+module
+public import Agafonov.Algthermo.SelectionOrder
+public import Agafonov.Kamae1973.SelectorCounting
+@[expose] public section
 
 /-!
 # Geometry of the pair selector

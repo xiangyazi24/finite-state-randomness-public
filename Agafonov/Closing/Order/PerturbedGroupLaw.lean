@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.KernelGroupProcess
-import Mathlib.Probability.ProbabilityMassFunction.Integrals
-import Mathlib.Data.Fintype.Pi
+module
+public import Agafonov.Algthermo.KernelGroupProcess
+public import Mathlib.Probability.ProbabilityMassFunction.Integrals
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 /-!
 # Uniform group laws with one mixed moment prescribed
@@ -55,7 +57,7 @@ theorem perturbedGroupMass_nonneg {A J : Type*} [Fintype A] [Fintype J]
     0 ≤ perturbedGroupMass d a w := by
   have hw : |∏ i, d i (w i)| ≤ 1 := by
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun _ _ => hd _ _)
+    exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun _ _ => hd _ _)
   have hb : |a * ∏ i, d i (w i)| ≤ 1 := by
     rw [abs_mul]
     simpa using mul_le_mul ha hw (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
@@ -77,7 +79,7 @@ theorem perturbedGroupMass_product {A J : Type*} [Fintype A] [Fintype J] [Decida
   rw [perturbedGroupMass, Finset.prod_mul_distrib]
   ring
 
-private theorem perturbedGroupMass_sum {A J : Type*} [Fintype A] [Nonempty A] [Fintype J] [DecidableEq J]
+theorem perturbedGroupMass_sum {A J : Type*} [Fintype A] [Nonempty A] [Fintype J] [DecidableEq J]
     {d : J → A → ℝ} (i : J) (hd : ∑ x, d i x = 0) (a : ℝ) :
     ∑ w : J → A, perturbedGroupMass d a w = 1 := by
   have hzero : (∏ j, ∑ x, d j x) = 0 :=
@@ -136,9 +138,9 @@ private theorem prod_slot_weight {J : Type*} [Fintype J] [DecidableEq J]
     rw [hQ, Finset.card_univ] at h
     omega
   congr 1
-  · exact Finset.prod_congr rfl (fun j hj => if_pos hj)
+  · exact Finset.prod_congr rfl (fun j hj => ite_eq_left hj)
   · rw [← hcomp, ← Finset.prod_const]
-    exact Finset.prod_congr rfl (fun j hj => if_neg (Finset.mem_filter.mp hj).2)
+    exact Finset.prod_congr rfl (fun j hj => ite_eq_right (Finset.mem_filter.mp hj).2)
 
 private theorem normalize_slot_weight {A J : Type*} [Fintype A] [Nonempty A] [Fintype J]
     (Q : Finset J) :
@@ -193,7 +195,7 @@ theorem activeGroup_cylinder {A J : Type*} [Fintype A] [Nonempty A] [Fintype J]
       ext j
       simp only [Finset.mem_filter]
       exact ⟨And.right, fun h => ⟨H h, h⟩⟩
-    rw [if_pos H, hprod]
+    rw [ite_eq_left H, hprod]
     calc
       _ = (((Fintype.card A : ℝ)^Fintype.card J)⁻¹ *
               c^(Fintype.card J - Q.card)) * (1 + t * ∏ j ∈ S, d (v j)) := by ring
@@ -202,7 +204,7 @@ theorem activeGroup_cylinder {A J : Type*} [Fintype A] [Nonempty A] [Fintype J]
         if j ∈ Q then slotContrast S d j (v j) else if j ∈ S then 0 else c) = 0 := by
       obtain ⟨j, hj, hj'⟩ := Finset.not_subset.mp H
       exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [hj, hj'])
-    rw [hprod, if_neg H]
+    rw [hprod, ite_eq_right H]
     simpa [c] using normalize_slot_weight (A := A) Q
 
 /-- A nonempty product of contrasts has zero mean except on the exact
@@ -230,7 +232,7 @@ theorem activeGroup_contrast {A J : Type*} [Fintype A] [Nonempty A] [Fintype J]
           if j ∈ S then ∑ x, (d x)^2 else c := by
       by_cases h : j ∈ S <;> simp [slotContrast, h, c, pow_two]
     simp_rw [hp]
-    rw [if_true, prod_slot_weight, Finset.prod_const]
+    rw [ite_true, prod_slot_weight, Finset.prod_const]
     calc
       _ = t * (((Fintype.card A : ℝ)^Fintype.card J)⁻¹ *
           c^(Fintype.card J-S.card)) * (∑ x, (d x)^2)^S.card := by ring
@@ -244,7 +246,7 @@ theorem activeGroup_contrast {A J : Type*} [Fintype A] [Nonempty A] [Fintype J]
         exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [slotContrast, hj, hj', hd])
       · obtain ⟨j, hj, hj'⟩ := Finset.not_subset.mp h
         exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [slotContrast, hj, hj', hd])
-    rw [hp, if_neg H, mul_zero, mul_zero]
+    rw [hp, ite_eq_right H, mul_zero, mul_zero]
 
 end
 

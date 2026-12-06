@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.ReturnChannels
-import Agafonov.Algthermo.PressureWordDeficits
-import Agafonov.Algthermo.TropicalConnectingMass
-import Mathlib.Data.Finite.Prod
+module
+public import Agafonov.Algthermo.ReturnChannels
+public import Agafonov.Algthermo.PressureWordDeficits
+public import Agafonov.Algthermo.TropicalConnectingMass
+public import Mathlib.Basic.Finite.Prod
+@[expose] public section
 
 /-!
 # Common Boolean return markers
@@ -53,7 +55,7 @@ theorem restrictedRun_iff {b d : ℕ} (M : WeightedEdges b d)
     refine ⟨fun i => ?_, hstay _⟩
     change (if q i.castSucc ∈ J ∧ q i.succ ∈ J then
       M.weight (q i.castSucc) (w.get i) (q i.succ) else none).isSome = true
-    rw [if_pos ⟨hstay _, hstay _⟩]
+    rw [ite_eq_left ⟨hstay _, hstay _⟩]
     exact hlegal i
 
 /-- Internal Boolean supports compose at the word boundary, including
@@ -145,7 +147,7 @@ theorem exists_commonReturnMarker {b d : ℕ} (hb : 0 < b) (M : WeightedEdges b 
   classical
   let S := {R : Finset (Fin d) → Fin d → Fin d → Prop //
     ∃ w : List (Fin b), w ≠ [] ∧ supportFamily M w = R}
-  haveI : Fintype S := Fintype.ofFinite S
+  have : Fintype S := Fintype.ofFinite S
   let rep (R : S) : List (Fin b) := R.property.choose
   have hrep (R : S) : rep R ≠ [] ∧ supportFamily M (rep R) = R.val :=
     R.property.choose_spec

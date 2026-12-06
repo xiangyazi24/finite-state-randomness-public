@@ -1,6 +1,8 @@
-import Agafonov.Holzer.ComplexityCorollaries
-import Agafonov.Holzer.AdviceClosure
-import Agafonov.Holzer.AdviceHeadCharacterization
+module
+public import Agafonov.Holzer.ComplexityCorollaries
+public import Agafonov.Holzer.AdviceClosure
+public import Agafonov.Holzer.AdviceHeadCharacterization
+@[expose] public section
 
 /-!
 # Corollary 16, third part, without the matrix-encoded premise
@@ -28,7 +30,7 @@ theorem holzerCorollarySixteen_iii_implies_i
   have h25 := holzerCorollaryTwentyFive_holds.2 hA
   have hth := HolzerTheoremTwentyFourStatement_holds
   have hbp := holzerAdviceLogspaceToBP_holds true
-  simp only [if_true] at hbp
+  simp only [ite_true] at hbp
   apply Set.Subset.antisymm holzerPolySize_det_subset
   intro L hL
   have h1 := holzerAdviceBPToHeads_holds false hL

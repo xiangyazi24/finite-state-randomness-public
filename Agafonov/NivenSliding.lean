@@ -1,4 +1,6 @@
-import Agafonov.NivenWindowCounting
+module
+public import Agafonov.NivenWindowCounting
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

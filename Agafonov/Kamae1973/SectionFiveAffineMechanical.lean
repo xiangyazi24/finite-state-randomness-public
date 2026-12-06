@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SectionFiveAffineSelector
-import Agafonov.Kamae1973.SectionFiveAffineRangeCount
-import Mathlib.Algebra.Order.Floor.Ring
+module
+public import Agafonov.Kamae1973.SectionFiveAffineSelector
+public import Agafonov.Kamae1973.SectionFiveAffineRangeCount
+public import Mathlib.Algebra.Order.Floor.Ring
+@[expose] public section
 
 /-!
 # Affine mechanical words

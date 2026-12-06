@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingPrefixMass
-import Agafonov.Closing.Heads.PairingReferenceTape
+module
+public import Agafonov.Closing.Heads.PairingPrefixMass
+public import Agafonov.Closing.Heads.PairingReferenceTape
+@[expose] public section
 
 /-!
 # Comparing actual and independently masked pairing prefixes
@@ -43,7 +45,7 @@ theorem pairingPrefix_compare (A B : ℕ → Fin 2) (a b : Finset ℕ)
       obtain ⟨hij,hpow⟩ := (pairingReferenceAddress_link A B i.val j.val).mp he
       have hv := h i j ((pairingDataAddress_link A B i.val j.val).mpr hij)
       rwa [pairingDataMask_zero_of_unmasked A B j.val hpow] at hv
-    rw [if_pos h,if_pos h']
+    rw [ite_eq_left h,ite_eq_left h']
     let c := exteriorCopyRoots (pairingDataAddress A B) a b
     let d := exteriorCopyRoots (pairingReferenceAddress A B) a b
     have hsub : d ⊆ c ∪ b.filter (pairingPowerCopy A B) := by
@@ -54,7 +56,7 @@ theorem pairingPrefix_compare (A B : ℕ → Fin 2) (a b : Finset ℕ)
       · apply Finset.mem_union.mpr
         apply Or.inl
         refine Finset.mem_filter.mpr ⟨hb,fun i hi hroot => hleft i hi ?_⟩
-        simpa only [pairingReferenceAddress,if_neg hp] using hroot
+        simpa only [pairingReferenceAddress,ite_eq_right hp] using hroot
     have hcard : d.card ≤ c.card+k :=
       (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
     let f : ℝ≥0∞ := (2 : ℝ≥0∞)⁻¹
@@ -69,7 +71,7 @@ theorem pairingPrefix_compare (A B : ℕ → Fin 2) (a b : Finset ℕ)
       _ = P*f^c.card*((2 : ℝ≥0∞)^k*f^k) := by rw [htwo,mul_one]
       _ = (2 : ℝ≥0∞)^k*(P*f^(c.card+k)) := by rw [pow_add]; ac_rfl
       _ ≤ _ := by gcongr
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact zero_le
 
 /-- The reference data likelihood of a prescribed prefix depends

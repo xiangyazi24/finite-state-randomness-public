@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingBlockContacts
+module
+public import Agafonov.Closing.Heads.PairingBlockContacts
+@[expose] public section
 
 /-!
 # Data decay estimates on a fixed physical grid

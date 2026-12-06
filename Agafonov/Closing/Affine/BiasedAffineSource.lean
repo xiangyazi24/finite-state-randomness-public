@@ -1,11 +1,13 @@
-import Agafonov.Algthermo.MaskKernelCorrelation
-import Agafonov.Algthermo.SortedSlopeGroups
-import Agafonov.Algthermo.UniformProjection
-import Agafonov.Closing.Affine.AffineSampling
-import Agafonov.Closing.Affine.LetterLaws
-import Agafonov.Closing.Affine.PastCoordinates
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.MaskKernelCorrelation
+public import Agafonov.Algthermo.SortedSlopeGroups
+public import Agafonov.Algthermo.UniformProjection
+public import Agafonov.Closing.Affine.AffineSampling
+public import Agafonov.Closing.Affine.LetterLaws
+public import Agafonov.Closing.Affine.PastCoordinates
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Independent sources with affine moment cancellation
@@ -37,7 +39,7 @@ private theorem ae_affine_pattern_frequency {b : ℕ} {I : Type} [Fintype I]
         atTop (𝓝 (((b : ℝ) ^ Fintype.card I)⁻¹)) := by
   classical
   let ν (t : ℕ) := Kamae1973.letterMeasure (P t)
-  letI (t : ℕ) : IsProbabilityMeasure (ν t) := Kamae1973.letterMeasure_isProbabilityMeasure _
+  let (t : ℕ) : IsProbabilityMeasure (ν t) := Kamae1973.letterMeasure_isProbabilityMeasure _
   let F (_t : ℕ) (x : I → Fin b) : ℝ := if ∀ a, x a = v a then 1 else 0
   let p (t : ℕ) := ∫ ω, F t (fun a => ω (q a t)) ∂(Measure.infinitePi ν)
   have hp : Tendsto (scalarCesaro p) atTop (𝓝 (((b : ℝ) ^ Fintype.card I)⁻¹)) := by
@@ -189,7 +191,7 @@ private theorem ae_centered_biased_mask {b : ℕ} (hb : 2 ≤ b) (d : Fin b)
   classical
   let P (t : ℕ) := biasedLetterDistribution hb d (w t) (hunit t)
   let ν (t : ℕ) := Kamae1973.letterMeasure (P t)
-  letI (t : ℕ) : IsProbabilityMeasure (ν t) := Kamae1973.letterMeasure_isProbabilityMeasure _
+  let (t : ℕ) : IsProbabilityMeasure (ν t) := Kamae1973.letterMeasure_isProbabilityMeasure _
   let q (_ : Fin 1) (t : ℕ) := t
   let F (t : ℕ) (x : Fin 1 → Fin b) : ℝ :=
     if mask t then (if x 0 = d then 1 else 0) else 0
@@ -206,13 +208,25 @@ private theorem ae_centered_biased_mask {b : ℕ} (hb : 2 ≤ b) (d : Fin b)
         if mask t then (if ω t = d then 1 else 0) - (1 + w t) / (b : ℝ) else 0 := by
     by_cases hm : mask t = true
     · let e : Fin 1 ↪ ℕ := ⟨fun _ => t, fun _ _ _ => Subsingleton.elim _ _⟩
-      have h := integral_letterPattern P e (fun _ => d)
-      have htest (x : ℕ → Fin b) : (∀ _a : Fin 1, x t = d) ↔ x t = d :=
-        ⟨fun k => k 0, fun k _ => k⟩
-      simp only [Fin.prod_univ_one, e, Function.Embedding.coeFn_mk, P,
-        biasedLetterDistribution_prob, letterContrast_self, mul_one] at h
-      simp only [htest] at h
-      simp only [F, hm, if_true, q, ν, P, h]
+      have h : (∫ x : ℕ → Fin b, (if x t = d then (1 : ℝ) else 0) ∂(Measure.infinitePi ν)) =
+          (1 + w t) / (b : ℝ) := by
+        calc
+          _ = ∫ x : ℕ → Fin b, (@ite ℝ (∀ a, x (e a) = d)
+              Fintype.decidableForallFintype 1 0) ∂(Measure.infinitePi ν) := by
+            apply integral_congr_ae
+            filter_upwards with x
+            by_cases hx : x t = d
+            · have ha : ∀ a, x (e a) = d := fun _ => hx
+              rw [ite_eq_left hx, ite_eq_left ha]
+            · have ha : ¬ ∀ a, x (e a) = d := fun h => hx (h 0)
+              rw [ite_eq_right hx, ite_eq_right ha]
+          _ = ∏ i, (P (e i)).prob d := integral_letterPattern P e (fun _ => d)
+          _ = _ := by
+            rw [Fin.prod_univ_one]
+            change (biasedLetterDistribution hb d (w t) (hunit t)).prob d = _
+            simp [biasedLetterDistribution_prob]
+      simpa only [F, hm, ite_true, q] using
+        congrArg (fun z => (if ω t = d then (1 : ℝ) else 0) - z) h
     · simp [F, hm]
   filter_upwards [ae_centered_query_average_tendsto ν q hfiber F hF] with ω hω
   change Tendsto (fun N =>
@@ -283,7 +297,7 @@ theorem exists_jointAll_centered_letter_bias {b : ℕ} (hb : 2 ≤ b) (d : Fin b
   have hnormal := ae_jointAll_of_affine_letter_marginals P id affineCell_bounded_fibers
     (fun h => eventually_distinct_affineCell h) (biased_affine_pattern_mean hb d hw hunit)
   let μ := Measure.infinitePi (fun t => Kamae1973.letterMeasure (P t))
-  letI : (ae μ).NeBot := ae_neBot.2 (IsProbabilityMeasure.ne_zero _)
+  let : (ae μ).NeBot := ae_neBot.2 (IsProbabilityMeasure.ne_zero _)
   have hboth : ∀ᵐ ω ∂μ, JointAll ω ∧
       Tendsto (scalarCesaro fun t =>
         if mask t then (if ω t = d then 1 else 0) - (1 + w t) / (b : ℝ) else 0)

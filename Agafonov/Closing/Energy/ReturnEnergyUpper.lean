@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.ReturnEnergyGrid
-import Agafonov.Closing.Energy.CoarseCellEvents
-import Agafonov.Closing.Energy.ReturnClusterConcentration
+module
+public import Agafonov.Closing.Energy.ReturnEnergyGrid
+public import Agafonov.Closing.Energy.CoarseCellEvents
+public import Agafonov.Closing.Energy.ReturnClusterConcentration
+@[expose] public section
 
 /-!
 # The upper return-energy rate from good coarse cells

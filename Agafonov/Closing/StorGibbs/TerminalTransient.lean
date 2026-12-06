@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.EntranceProjection
-import Agafonov.Closing.StorGibbs.TransientSuppression
+module
+public import Agafonov.Closing.StorGibbs.EntranceProjection
+public import Agafonov.Closing.StorGibbs.TransientSuppression
+@[expose] public section
 
 /-!
 # The terminal transient contribution
@@ -31,13 +33,13 @@ private theorem wordClosed_to_outside_zero {b d : ℕ} (M : Fin b → Matrix (Fi
   ext i j
   simp only [mul_outsideProjection_apply,stateProjection_mul_apply,Matrix.zero_apply]
   by_cases hj : j ∈ S
-  · rw [if_pos hj]
-  · rw [if_neg hj]
+  · rw [ite_eq_left hj]
+  · rw [ite_eq_right hj]
     by_cases hi : i ∈ S
     · obtain ⟨J,hJ,hiJ⟩ := Finset.mem_biUnion.mp hi
       have hjJ : j ∉ J := fun h => hj (Finset.mem_biUnion.mpr ⟨J,hJ,h⟩)
-      rw [if_pos hi,classEmissionProduct_zero M J hM ((mem_closedClasses _).mp hJ) w i j hiJ hjJ]
-    · rw [if_neg hi]
+      rw [ite_eq_left hi,classEmissionProduct_zero M J hM ((mem_closedClasses _).mp hJ) w i j hiJ hjJ]
+    · rw [ite_eq_right hi]
 
 /-- A word ending outside all classes is evaluated by retaining
 only transient pretransition states, including when the word is empty. -/

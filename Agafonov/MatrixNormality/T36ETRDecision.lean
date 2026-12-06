@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.T36ETRDecisionInterface
-import Agafonov.MatrixNormality.T36ETRExistentialSentences
-import Agafonov.MatrixNormality.T36ETRSentence
+module
+public import Agafonov.MatrixNormality.T36ETRDecisionInterface
+public import Agafonov.MatrixNormality.T36ETRExistentialSentences
+public import Agafonov.MatrixNormality.T36ETRSentence
+@[expose] public section
 
 /-!
 # Conditional Theorem 36 decision correctness in the existential fragment

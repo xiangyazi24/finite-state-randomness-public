@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgRun
+module
+public import Agafonov.Holzer.UnaryAlgRun
+@[expose] public section
 
 /-!
 # The safe jump (Theorem 17, upper bound)
@@ -50,7 +52,7 @@ theorem exists_period {t : Tab k} (hv : t.Valid) {s : ℕ} (hl : Lookback t s) :
     ⟨p, hp0, by rw [← (frun_orb F p).1]; exact hps⟩
   have hj : jper t (orb t u t.q) = Nat.find hex := by
     unfold jper
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
   have hspec := Nat.find_spec hex
   have hmin : Nat.find hex ≤ p := Nat.find_min' hex ⟨hp0, by rw [← (frun_orb F p).1]; exact hps⟩
   refine ⟨F, ?_, ?_, ?_⟩

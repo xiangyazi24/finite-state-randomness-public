@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.MatrixComponentMass
-import Agafonov.Algthermo.ConnectingGibbsLaws
+module
+public import Agafonov.Algthermo.MatrixComponentMass
+public import Agafonov.Algthermo.ConnectingGibbsLaws
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

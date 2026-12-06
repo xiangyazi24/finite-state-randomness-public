@@ -1,9 +1,11 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.List.FinRange
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+@[expose] public section
 
 /-!
 # Computable polynomial expressions for Theorem 36

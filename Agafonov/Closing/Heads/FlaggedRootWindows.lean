@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FairRootCylinders
-import Agafonov.Closing.Heads.FlaggedCopyTape
-import Agafonov.Closing.Heads.RankCopyRoots
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Agafonov.Closing.Heads.FlaggedCopyTape
+public import Agafonov.Closing.Heads.RankCopyRoots
+@[expose] public section
 
 /-!
 # The finite conditional law of a flag-and-copy window
@@ -43,12 +45,12 @@ theorem flaggedCopyTape_data_root (g : ℕ → ℕ) (z : FlagCopyRoots → Fin 2
       (rankCopyTape g (fun j => z (Sum.inr (Sum.inl (Sum.inl j))))
         (fun j => z (Sum.inr (Sum.inl (Sum.inr j)))))
       (fun j => z (Sum.inr (Sum.inr j))) (2*n+1) = copyData g z n := by
-  rw [flaggedCopyTape, if_neg (by omega : (2*n+1)%2 ≠ 0), show (2*n+1)/2 = n by omega]
+  rw [flaggedCopyTape, ite_eq_right (by omega : (2*n+1)%2 ≠ 0), show (2*n+1)/2 = n by omega]
   unfold copyData flaggedPairRoot
   by_cases h : copyFlags z n = 1
-  · rw [if_pos h, if_pos h, rankCopyTape_at_root]
+  · rw [ite_eq_left h, ite_eq_left h, rankCopyTape_at_root]
     cases rankCopyRoot g (retained (fun j => copyFlags z j = 1) n) <;> rfl
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
 
 private theorem retained_flags_congr {f f' : ℕ → Fin 2} (n : ℕ)
     (h : ∀ j < n, f j = f' j) :
@@ -70,15 +72,15 @@ private theorem flaggedDataRoot_collision (g : ℕ → ℕ) (f : ℕ → Fin 2) 
       r%2=1 ∧ rankCopyCount g (r/2+1) ≠ rankCopyCount g (r/2) ∧
         retained (fun j => f j = 1) u = 2*rankCopyCount g (r/2) := by
   by_cases hu : f u = 1 <;> by_cases hv : f v = 1
-  · simp only [flaggedPairRoot, if_pos hu, if_pos hv, Sum.inl.injEq] at h
+  · simp only [flaggedPairRoot, ite_eq_left hu, ite_eq_left hv, Sum.inl.injEq] at h
     have hlt : retained (fun j => f j = 1) u < retained (fun j => f j = 1) v := by
       have hi := (retainedIntervalBound (fun j => f j = 1) (u+1) (v-(u+1))).1
-      rw [Nat.add_sub_of_le (by omega : u+1 ≤ v), retained_succ, if_pos hu] at hi
+      rw [Nat.add_sub_of_le (by omega : u+1 ≤ v), retained_succ, ite_eq_left hu] at hi
       omega
     exact ⟨hu,hv,rankCopyRoot_collision g _ _ hlt h⟩
   · simp [flaggedPairRoot,hu,hv] at h
   · simp [flaggedPairRoot,hu,hv] at h
-  · simp only [flaggedPairRoot, if_neg hu, if_neg hv, Sum.inr.injEq] at h
+  · simp only [flaggedPairRoot, ite_eq_right hu, ite_eq_right hv, Sum.inr.injEq] at h
     omega
 
 /-- Once the selected source addresses of the leader avoid all queried

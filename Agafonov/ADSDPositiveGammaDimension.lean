@@ -1,17 +1,19 @@
-import Agafonov.ADSDEq35Fraction
-import Agafonov.ADSDFixedBlockGale
-import Agafonov.ADSDNonposGamma
-import Agafonov.BlockEntropy
-import Agafonov.BlockDivergence
-import Agafonov.LowerDivergenceScoreCover
-import Agafonov.OrdinaryDimensionBound
-import Agafonov.DimensionBaseline
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.ADSDEq35Fraction
+public import Agafonov.ADSDFixedBlockGale
+public import Agafonov.ADSDNonposGamma
+public import Agafonov.BlockEntropy
+public import Agafonov.BlockDivergence
+public import Agafonov.LowerDivergenceScoreCover
+public import Agafonov.OrdinaryDimensionBound
+public import Agafonov.DimensionBaseline
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Positive-parameter case of the entropy-dimension theorem

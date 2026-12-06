@@ -1,8 +1,10 @@
-import Agafonov.RealNormality
-import Agafonov.StreamBlockCounts
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.List.OfFn
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+public import Agafonov.RealNormality
+public import Agafonov.StreamBlockCounts
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.RejoiningWordMix
-import Mathlib.Data.ENNReal.Operations
+module
+public import Agafonov.Closing.Heads.RejoiningWordMix
+public import Mathlib.Basic.ENNReal.Operations
+@[expose] public section
 
 /-!
 # Resampling rejoining branches along a free macro walk
@@ -30,7 +32,7 @@ def rejoiningMacroResample {Q W : Type*} [DecidableEq W] (step : Q → W → Q) 
   | _, [] => []
   | s, p::w => rejoiningWordSwitch (lo s) (hi s) p :: rejoiningMacroResample step lo hi (step s p.1) w
 
-private theorem rejoiningMacroResample_involutive {Q W : Type*} [DecidableEq W]
+theorem rejoiningMacroResample_involutive {Q W : Type*} [DecidableEq W]
     (step : Q → W → Q) (lo hi : Q → W) (hne : ∀ s, lo s ≠ hi s)
     (hstate : ∀ s, step s (lo s) = step s (hi s)) (s : Q) :
     Function.Involutive (rejoiningMacroResample step lo hi s) := by

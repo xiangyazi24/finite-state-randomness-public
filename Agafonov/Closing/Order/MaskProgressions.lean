@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.SampleEntropy
-import Agafonov.Kamae1973.CompleteDeterminism
-import Agafonov.Kamae1973.SectionFiveEmpiricalMultiples
+module
+public import Agafonov.Closing.Order.SampleEntropy
+public import Agafonov.Kamae1973.CompleteDeterminism
+public import Agafonov.Kamae1973.SectionFiveEmpiricalMultiples
+@[expose] public section
 
 /-!
 # Complete determinism under arithmetic sampling

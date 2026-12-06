@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPhaseGrid
+module
+public import Agafonov.Closing.Heads.SelectorPhaseGrid
+@[expose] public section
 
 /-!
 # Exceptional edges of the selected-rank phases

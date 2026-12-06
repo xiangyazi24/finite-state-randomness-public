@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Reitwiessner
 -/
 
-import Mathlib.Data.List.Basic
+module
+public import Mathlib.Data.List.Basic
+@[expose] public section
 
 /-!
 Source: lean-canny, commit 970f28a5ecefc1327402ade16c068aa4b1b2c183,

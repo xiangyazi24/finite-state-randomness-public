@@ -1,11 +1,13 @@
-import Agafonov.BlockEntropy
-import Agafonov.BlockDivergence
-import Agafonov.ADSDRelativeBlockKL
-import Agafonov.ADSDSupportedDimensionBaseline
-import Agafonov.ADSDSameIndexBlockLaw
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.BlockEntropy
+public import Agafonov.BlockDivergence
+public import Agafonov.ADSDRelativeBlockKL
+public import Agafonov.ADSDSupportedDimensionBaseline
+public import Agafonov.ADSDSameIndexBlockLaw
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # ADSD Theorem V.2 for nonpositive gamma

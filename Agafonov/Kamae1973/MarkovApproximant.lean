@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.CoupledMarkovPathLaw
+module
+public import Agafonov.Closing.Umbrella.CoupledMarkovPathLaw
+@[expose] public section
 
 /-!
 # Finite-state Markov approximants

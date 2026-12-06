@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallOVProduct
-import Agafonov.Wall1949.WallOVSignedBounds
-import Agafonov.Wall1949.WallRealFoundations
+module
+public import Agafonov.Wall1949.WallOVProduct
+public import Agafonov.Wall1949.WallOVSignedBounds
+public import Agafonov.Wall1949.WallRealFoundations
+@[expose] public section
 
 /-!
 # The three almost-everywhere properties of the base beta

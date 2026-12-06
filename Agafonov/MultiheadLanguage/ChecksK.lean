@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.Oblivious
-import Agafonov.MultiheadLanguage.DefinitionFive
+module
+public import Agafonov.MultiheadLanguage.Oblivious
+public import Agafonov.MultiheadLanguage.DefinitionFive
+@[expose] public section
 
 /-!
 # The equational form of the language `L_K`

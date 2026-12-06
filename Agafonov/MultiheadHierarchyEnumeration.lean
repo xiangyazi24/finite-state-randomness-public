@@ -1,9 +1,13 @@
-import Agafonov.MultiheadGambler
-import Agafonov.MultiheadFiniteWord
-import Mathlib.Logic.Encodable.Pi
-import Mathlib.Data.Rat.Encodable
-import Mathlib.Tactic.DeriveEncodable
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.MultiheadGambler
+public import Agafonov.MultiheadFiniteWord
+public import Mathlib.Logic.Encodable.Pi
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Data.Rat.Encodable
+public import Mathlib.Tactic.DeriveEncodable
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Enumeration of rational multi-head gamblers
@@ -39,7 +43,139 @@ structure RawTables (k t q : ℕ) where
   startPosition : Fin t
   startBet : Fin q
   eta : ℚ
-  deriving Encodable
+
+namespace Closing.Migrate.RawTablesCodec
+
+/-- A natural leaf and a cons with a natural leaf as its left child,
+in the s-expression encoding of the finite record. -/
+def wireLeaf (n : ℕ) : ℕ := Nat.pair 0 n
+
+def wireCell (a tail : ℕ) : ℕ := Nat.pair (wireLeaf a + 1) tail
+
+/-- Natural leaves terminated by the zero leaf. -/
+def wirePack : List ℕ → ℕ
+  | [] => wireLeaf 0
+  | a :: tail => wireCell a (wirePack tail)
+
+/-- Decode only cons nodes whose left child is a natural leaf. -/
+def wireUncell (n : ℕ) : Option (ℕ × ℕ) :=
+  match Nat.unpair n with
+  | (0, _) => none
+  | (p + 1, tail) =>
+    match Nat.unpair p with
+    | (0, a) => some (a, tail)
+    | _ => none
+
+@[simp] theorem wireUncell_cell (a tail : ℕ) :
+    wireUncell (wireCell a tail) = some (a, tail) := by
+  simp [wireUncell, wireCell, wireLeaf]
+
+/-- A successful cell decoding has the exact specified wire shape. -/
+theorem wireUncell_sound {n a tail : ℕ}
+    (h : wireUncell n = some (a, tail)) : wireCell a tail = n := by
+  cases hp : Nat.unpair n with
+  | mk p r =>
+    cases p with
+    | zero => simp [wireUncell, hp] at h
+    | succ p =>
+      cases hq : Nat.unpair p with
+      | mk s v =>
+        cases s with
+        | zero =>
+          have he : (v, r) = (a, tail) := Option.some.inj (by
+            simpa only [wireUncell, hp, hq] using h)
+          obtain ⟨ha, hb⟩ := Prod.mk.inj he
+          subst a
+          subst tail
+          unfold wireCell wireLeaf
+          rw [Nat.pair_eq_of_unpair_eq hq]
+          exact Nat.pair_eq_of_unpair_eq hp
+        | succ s => simp [wireUncell, hp, hq] at h
+
+/-- Parse exactly the designated number of leaves and reject extra data,
+early termination, or non-leaf branches. -/
+def wireUnpack : ℕ → ℕ → Option (List ℕ)
+  | 0, n => if n = wireLeaf 0 then some [] else none
+  | len + 1, n => do
+    let (a, tail) ← wireUncell n
+    let xs ← wireUnpack len tail
+    return a :: xs
+
+@[simp] theorem wireUnpack_pack (xs : List ℕ) :
+    wireUnpack xs.length (wirePack xs) = some xs := by
+  induction xs with
+  | nil => simp [wireUnpack, wirePack]
+  | cons a xs ih => simp [wireUnpack, wirePack, ih]
+
+/-- The parser accepts exactly the encoding of the specified number
+of leaves. This excludes malformed s-expression packets. -/
+theorem wireUnpack_sound {len n : ℕ} {xs : List ℕ}
+    (h : wireUnpack len n = some xs) :
+    xs.length = len ∧ wirePack xs = n := by
+  induction len generalizing n xs with
+  | zero =>
+    by_cases hn : n = wireLeaf 0
+    · simp [wireUnpack, hn] at h
+      subst xs
+      exact ⟨rfl, hn.symm⟩
+    · simp [wireUnpack, hn] at h
+  | succ len ih =>
+    cases hc : wireUncell n with
+    | none => simp [wireUnpack, hc] at h
+    | some cell =>
+      obtain ⟨a, tail⟩ := cell
+      cases ht : wireUnpack len tail with
+      | none => simp [wireUnpack, hc, ht] at h
+      | some rest =>
+        simp [wireUnpack, hc, ht] at h
+        subst xs
+        obtain ⟨hl, hw⟩ := ih ht
+        exact ⟨by simp [hl], by rw [wirePack, hw]; exact wireUncell_sound hc⟩
+
+/-- Field order, constructor tag and terminator match the derived
+record encoding. -/
+def wireEncode {k t q : ℕ} (r : RawTables k t q) : ℕ :=
+  wirePack [0, Encodable.encode r.nextPosition, Encodable.encode r.nextBet,
+    Encodable.encode r.move, Encodable.encode r.bet,
+    Encodable.encode r.startPosition, Encodable.encode r.startBet, Encodable.encode r.eta]
+
+/-- Decode the exact constructor and individual fields. -/
+def wireDecodeFields {k t q : ℕ} : List ℕ → Option (RawTables k t q)
+  | [0, a, b, c, d, e, f, g] => do
+    let a' ← Encodable.decode (α := Fin t → Fin t) a
+    let b' ← Encodable.decode (α := Fin q → (Fin k → Fin 2) → Fin 2 → Fin q) b
+    let c' ← Encodable.decode (α := Fin t → Fin k → Bool) c
+    let d' ← Encodable.decode (α := Fin q → Fin 2 → ℚ) d
+    let e' ← Encodable.decode (α := Fin t) e
+    let f' ← Encodable.decode (α := Fin q) f
+    let g' ← Encodable.decode (α := ℚ) g
+    return ⟨a', b', c', d', e', f', g'⟩
+  | _ => none
+
+/-- Reject a nonzero constructor tag, a malformed tree, or a field whose
+own Encodable decoder fails. -/
+def wireDecode {k t q : ℕ} (n : ℕ) : Option (RawTables k t q) :=
+  (wireUnpack 8 n).bind wireDecodeFields
+
+theorem wireDecode_encode {k t q : ℕ} (r : RawTables k t q) :
+    wireDecode (wireEncode r) = some r := by
+  cases r with
+  | mk a b c d e f g =>
+    let xs := [0, Encodable.encode a, Encodable.encode b, Encodable.encode c,
+      Encodable.encode d, Encodable.encode e, Encodable.encode f, Encodable.encode g]
+    have h : wireUnpack 8 (wirePack xs) = some xs := wireUnpack_pack xs
+    change (wireUnpack 8 (wirePack xs)).bind wireDecodeFields = some ⟨a, b, c, d, e, f, g⟩
+    rw [h]
+    simp only [Option.bind_some, xs, wireDecodeFields, Encodable.encodek]
+    rfl
+
+end Closing.Migrate.RawTablesCodec
+
+instance instEncodableRawTables {k t q : ℕ} : Encodable (RawTables k t q) where
+  encode := Closing.Migrate.RawTablesCodec.wireEncode
+  decode := Closing.Migrate.RawTablesCodec.wireDecode
+  encodek := Closing.Migrate.RawTablesCodec.wireDecode_encode
+
 
 /-- Raw rational data, with the state-space sizes included in the code. -/
 abbrev RawCode (k : ℕ) :=

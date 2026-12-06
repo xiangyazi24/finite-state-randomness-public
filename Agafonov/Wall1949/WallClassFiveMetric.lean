@@ -1,4 +1,6 @@
-import Agafonov.Wall1949.WallMetricPowers
+module
+public import Agafonov.Wall1949.WallMetricPowers
+@[expose] public section
 
 /-!
 # Theorem 3: almost every real is in Class V

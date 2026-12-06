@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.QuotaFiniteControl
-import Agafonov.Algthermo.QuotaReplayQueue
-import Agafonov.Algthermo.QuotaCapitalTransfer
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Option
+module
+public import Agafonov.Algthermo.QuotaFiniteControl
+public import Agafonov.Algthermo.QuotaReplayQueue
+public import Agafonov.Algthermo.QuotaCapitalTransfer
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 /-!
 # Finite-state replay of a quota selector
@@ -39,7 +41,7 @@ private def replayGroupAddress {b k : ℕ} {A : Type}
 
 /-- A full queue freezes the selector copy and all of its heads.
 The current output demand may consume a letter regardless of scanning. -/
-private def replayGroupAdvance {b k : ℕ} {A : Type}
+def replayGroupAdvance {b k : ℕ} {A : Type}
     (R : SelectionRule b k A) (C : ℕ)
     (s : A × ReplayRegister (Fin b) C)
     (obs : Option (Fin k) → Fin b) (consume : Bool) :
@@ -93,13 +95,13 @@ private theorem replayGroupAdvance_at {b k : ℕ} {A : Type}
   · have hs' := (quotaReplayContents_scan x P D C n hready).mp hs
     have hp : pn = p + 1 := by
       change quotaReplayCursor P D C (n + 1) = quotaReplayCursor P D C n + 1
-      rw [quotaReplayCursor, if_pos hs']
+      rw [quotaReplayCursor, ite_eq_left hs']
     constructor
     · apply Prod.ext
       · change (if (quotaReplayContents x P D C n).length < C then
           (R.step (R.run x p).1 (fun j => x ((R.run x p).2 j), x p)).1
           else (R.run x p).1) = (R.run x pn).1
-        (rw [if_pos hs, hp]; rfl)
+        (rw [ite_eq_left hs, hp]; rfl)
       · exact hw
     · intro j
       cases j with
@@ -111,18 +113,18 @@ private theorem replayGroupAdvance_at {b k : ℕ} {A : Type}
             (if (quotaReplayContents x P D C n).length < C then
               (R.step (R.run x p).1 (fun i => x ((R.run x p).2 i), x p)).2 j
               else false).toNat = (R.run x pn).2 j
-          (rw [if_pos hs, hp]; rfl)
+          (rw [ite_eq_left hs, hp]; rfl)
   · have hs' : ¬ retained P p < D n + C :=
       fun h => hs ((quotaReplayContents_scan x P D C n hready).mpr h)
     have hp : pn = p := by
       change quotaReplayCursor P D C (n + 1) = quotaReplayCursor P D C n
-      rw [quotaReplayCursor, if_neg hs']
+      rw [quotaReplayCursor, ite_eq_right hs']
     constructor
     · apply Prod.ext
       · change (if (quotaReplayContents x P D C n).length < C then
           (R.step (R.run x p).1 (fun j => x ((R.run x p).2 j), x p)).1
           else (R.run x p).1) = (R.run x pn).1
-        rw [if_neg hs, hp]
+        rw [ite_eq_right hs, hp]
       · exact hw
     · intro j
       cases j with
@@ -138,7 +140,7 @@ private theorem replayGroupAdvance_at {b k : ℕ} {A : Type}
 
 /-- The output controller reads the queues only during its transition.
 If the main selector rejects, neither its state nor its heads advance. -/
-private def replayOutputAdvance {b q h C : ℕ}
+def replayOutputAdvance {b q h C : ℕ}
     (G : AdaptiveMultiheadGambler (Fin b) (Fin q) h)
     (keep : Bool) (s : Fin q) (w : Fin h → ReplayRegister (Fin b) C)
     (a : Fin b) : Fin q × (Fin h → Bool) :=
@@ -147,7 +149,7 @@ private def replayOutputAdvance {b q h C : ℕ}
 
 /-- The grouped finite transition. The selector's own step never
 depends on the replay queues or the simulated output gambler. -/
-private def quotaReplayAdvance {b k q h : ℕ} {A : Type}
+def quotaReplayAdvance {b k q h : ℕ} {A : Type}
     (R : SelectionRule b k A)
     (G : AdaptiveMultiheadGambler (Fin b) (Fin q) h) (C : ℕ)
     (s : QuotaReplayState b q h C A)
@@ -182,9 +184,9 @@ def quotaReplayGambler {b k q h m : ℕ} {A : Type} [Fintype A]
     · exact inv_nonneg.mpr (Nat.cast_nonneg _)
   bet_sum s := by
     by_cases hs : R.accepts s.1 = true
-    · simp only [if_pos hs]
+    · simp only [ite_eq_left hs]
       exact G.bet_sum _
-    · simp only [if_neg hs]
+    · simp only [ite_eq_right hs]
       exact (uniformAdaptive hb m).bet_sum 0
 
 /-- A finite selector whose equal-duration intervals have uniformly
@@ -253,9 +255,9 @@ theorem finiteReplay_capital_of_intervalBound {b k q h m : ℕ} {A : Type} [Fint
           G.step (G.run y (retained P n)).1
             (fun i => (W i n).val.head?.getD (x n)) (x n)
           else ((G.run y (retained P n)).1, fun _ => false)) = _
-        rw [if_pos hf, hobs, ha]
+        rw [ite_eq_left hf, hobs, ha]
       have hr : retained P (n + 1) = retained P n + 1 := by
-        rw [retained_succ, if_pos hp]
+        rw [retained_succ, ite_eq_left hp]
       constructor
       · (rw [he, hr]; rfl)
       · intro i
@@ -268,9 +270,9 @@ theorem finiteReplay_capital_of_intervalBound {b k q h m : ℕ} {A : Type} [Fint
     · have hf : ¬ R.accepts (R.run x n).1 = true := hp
       have he : O n = ((G.run y (retained P n)).1, fun _ => false) := by
         change (if R.accepts (R.run x n).1 = true then _ else _) = _
-        rw [if_neg hf]
+        rw [ite_eq_right hf]
       have hr : retained P (n + 1) = retained P n := by
-        rw [retained_succ, if_neg hp, Nat.add_zero]
+        rw [retained_succ, ite_eq_right hp, Nat.add_zero]
       constructor
       · rw [he, hr]
       · intro i
@@ -361,13 +363,13 @@ theorem finiteReplay_capital_of_intervalBound {b k q h m : ℕ} {A : Type} [Fint
     by_cases hp : P n
     · have ht : R.accepts (R.run x n).1 = true := hp
       have ha : y (retained P n) = x n := output_at_selected x P n hp
-      rw [if_pos hp, ha]
+      rw [ite_eq_left hp, ha]
       unfold AdaptiveMultiheadGambler.factor
-      rw [hbet, if_pos ht]
+      rw [hbet, ite_eq_left ht]
     · have ht : ¬ R.accepts (R.run x n).1 = true := hp
-      rw [if_neg hp]
+      rw [ite_eq_right hp]
       unfold AdaptiveMultiheadGambler.factor
-      rw [hbet, if_neg ht, Fintype.card_fin, Rat.cast_inv, Rat.cast_natCast]
+      rw [hbet, ite_eq_right ht, Fintype.card_fin, Rat.cast_inv, Rat.cast_natCast]
       exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (by omega))
   have hcapital (n : ℕ) :
       H.finiteNormalizedCapital (prefixList x n) =
@@ -379,10 +381,10 @@ theorem finiteReplay_capital_of_intervalBound {b k q h m : ℕ} {A : Type} [Fint
         rw [AdaptiveMultiheadGambler.prefixList_snoc',
           H.finiteNormalizedCapital_snoc, ih, hf n]
         by_cases hp : P n
-        · rw [if_pos hp, retained_succ, if_pos hp,
+        · rw [ite_eq_left hp, retained_succ, ite_eq_left hp,
             AdaptiveMultiheadGambler.prefixList_snoc',
             G.finiteNormalizedCapital_snoc]
-        · rw [if_neg hp, mul_one, retained_succ, if_neg hp, Nat.add_zero]
+        · rw [ite_eq_right hp, mul_one, retained_succ, ite_eq_right hp, Nat.add_zero]
   let f := Fintype.equivFin (QuotaReplayState b q h C A)
   refine ⟨Fintype.card (QuotaReplayState b q h C A), reindexAdaptive H f, ?_⟩
   intro n
@@ -442,7 +444,7 @@ theorem quotaAdaptivePreservation {b g r : ℕ} (hb : 2 ≤ b)
   change (DimensionNormal (g*r) x → DimensionNormal r (output x P)) ∧
     (AdaptiveRandom (g*r) x → AdaptiveRandom r (output x P))
   obtain ⟨A,hA,S,hS,_⟩ := quotaFiniteSimulation R hF x hq
-  letI : Fintype A := hA
+  let : Fintype A := hA
   let P' : ℕ → Prop := fun n => S.accepts (S.run x n).1 = true
   have he : P' = P := by
     funext n

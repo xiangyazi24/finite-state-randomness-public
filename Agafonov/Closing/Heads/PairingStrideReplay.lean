@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingRange
-import Agafonov.Closing.Heads.PairingExcursionEvents
-import Agafonov.Closing.Heads.PairingStripLaw
+module
+public import Agafonov.Closing.Heads.PairingRange
+public import Agafonov.Closing.Heads.PairingExcursionEvents
+public import Agafonov.Closing.Heads.PairingStripLaw
+@[expose] public section
 
 /-!
 # Stride tests under the actual pairing flag law
@@ -163,11 +165,11 @@ theorem pairingStrideSample_tail {I : Type*} [DecidableEq I] (A B : ℕ → I)
       intro p
       simp only [P,pairingStrideSample_ofFn,R,hs,mul_ite,mul_zero]
     _ ≤ _ := by
-      rw [ENNReal.tsum_prod']
+      rw [tsum_prod']
       simp_rw [ENNReal.tsum_mul_left]
       calc
         _ ≤ ∑' u : Fin a → PairingExcursion, pairingStrideWeight u*C :=
-          ENNReal.tsum_le_tsum (fun u => mul_le_mul_right
+          tsum_le_tsum (fun u => mul_le_mul_right
             (pairingStride_count_tail d z w hw (pairingStrideDisplacement u) m K) _)
         _ = _ := by
           have hweight : (∑' u : Fin a → PairingExcursion, pairingStrideWeight u) = 1 := by

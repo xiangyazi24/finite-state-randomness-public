@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorSparseScore
-import Agafonov.Closing.Heads.SelectorStageRawCells
+module
+public import Agafonov.Closing.Heads.SelectorSparseScore
+public import Agafonov.Closing.Heads.SelectorStageRawCells
+@[expose] public section
 
 /-!
 # Sparse cursor lag generated in the raw half-stage
@@ -27,7 +29,7 @@ theorem sparseSelectorReward_prefix_eq (P : ℕ) (y : ℕ → Fin 2) (r : ℕ) :
   · rw [show r = 2*(r/2)+1 by omega,Finset.sum_range_succ]
     have hz : sparseSelectorReward P y (2*(r/2)) = 0 := by
       unfold sparseSelectorReward
-      exact if_neg (fun hn => by have := hn.1; omega)
+      exact ite_eq_right (fun hn => by have := hn.1; omega)
     rw [hz,add_zero]
     simpa only [show (2*(r/2)+1)/2 = r/2 by omega] using H
 

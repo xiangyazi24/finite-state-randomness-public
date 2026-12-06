@@ -1,8 +1,10 @@
-import Agafonov.Closing.Energy.ExpectedChannelRates
-import Agafonov.Closing.Energy.ChannelLengthBound
-import Agafonov.Closing.Energy.ReturnLengthMoments
-import Agafonov.Closing.Energy.ReturnPlantingLaw
-import Agafonov.Closing.Energy.ReturnOrbitCuts
+module
+public import Agafonov.Closing.Energy.ExpectedChannelRates
+public import Agafonov.Closing.Energy.ChannelLengthBound
+public import Agafonov.Closing.Energy.ReturnLengthMoments
+public import Agafonov.Closing.Energy.ReturnPlantingLaw
+public import Agafonov.Closing.Energy.ReturnOrbitCuts
+@[expose] public section
 
 /-!
 # Expected orbit rates under the return law

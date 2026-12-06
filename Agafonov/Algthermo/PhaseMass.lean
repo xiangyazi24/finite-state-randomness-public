@@ -1,14 +1,16 @@
-import Mathlib.Data.List.OfFn
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Rat.BigOperators
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Data.Rat.Cast.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Data.Rat.Cast.Lemmas
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+@[expose] public section
 
 /-!
 # A single phase of a finite block code
@@ -26,7 +28,7 @@ open scoped BigOperators
 noncomputable section
 
 /-- Splitting a word at its exact length boundary. -/
-private def splitLetterWord (A : Type*) (p q : ℕ) :
+def splitLetterWord (A : Type*) (p q : ℕ) :
     (Fin (p+q)→A) ≃ ((Fin p→A) × (Fin q→A)) where
   toFun w := (fun i=>w (Fin.castAdd q i),fun i=>w (Fin.natAdd p i))
   invFun w := Fin.addCases w.1 w.2
@@ -39,7 +41,7 @@ private def splitLetterWord (A : Type*) (p q : ℕ) :
 
 /-- Consecutive groups in increasing position, ordered by block then by
 position inside the block. -/
-private def groupLetterWord (A : Type*) (m k : ℕ) :
+def groupLetterWord (A : Type*) (m k : ℕ) :
     (Fin (k*m)→A) ≃ (Fin k→Fin m→A) where
   toFun w := fun i j=>w (finProdFinEquiv (i,j))
   invFun w := fun i=>w (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2
@@ -179,11 +181,11 @@ theorem completionMass_consistent {A : Type*} [Fintype A] {K : ℕ}
       rw [A,B]
   simp_rw [E]
   by_cases h : (List.ofFn v).take q.length=q
-  · simp only [h,true_and,if_true]
+  · simp only [h,true_and,ite_true]
     rw [Finset.sum_eq_single ((List.ofFn v)[q.length])]
     · simp
     · intro a _ ne
-      exact if_neg ne.symm
+      exact ite_eq_right ne.symm
     · simp
   · simp [h]
 
@@ -211,7 +213,7 @@ theorem completionMass_pos {A : Type*} [Fintype A] {K : ℕ}
     split
     · exact (positive v).le
     · exact le_rfl
-  · exact ⟨w,Finset.mem_univ _,by simpa only [hit,if_true] using positive w⟩
+  · exact ⟨w,Finset.mem_univ _,by simpa only [hit,ite_true] using positive w⟩
 
 /-- Finite summation over completions preserves rationality of masses. -/
 theorem completionMass_rational {A : Type*} [Fintype A] {K : ℕ}
@@ -231,13 +233,13 @@ theorem completionMass_rational {A : Type*} [Fintype A] {K : ℕ}
 /-- The common horizon with k full groups at each of the m phases. -/
 def phaseHorizon (m k : ℕ) : ℕ := k*m+(m-1)
 
-private theorem phaseLayoutEq {m : ℕ} (phase : Fin m) (k : ℕ) :
+theorem phaseLayoutEq {m : ℕ} (phase : Fin m) (k : ℕ) :
     phase.val+k*m+(m-1-phase.val)=phaseHorizon m k := by
   unfold phaseHorizon
   have H := phase.isLt
   omega
 
-private def commonPhaseWord {b m : ℕ} (phase : Fin m) (k : ℕ) :
+def commonPhaseWord {b m : ℕ} (phase : Fin m) (k : ℕ) :
     (Fin (phaseHorizon m k)→Fin b) ≃ (Fin (phase.val+k*m+(m-1-phase.val))→Fin b) :=
   (finCongr (phaseLayoutEq phase k).symm).arrowCongr (Equiv.refl _)
 

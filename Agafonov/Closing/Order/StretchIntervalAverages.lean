@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.AffineQueries
+module
+public import Agafonov.Closing.Order.AffineQueries
+@[expose] public section
 
 /-!
 # Affine source counts on stretch phases

@@ -1,5 +1,7 @@
-import Agafonov.Becher.Bch54NullSet
-import Agafonov.Becher.Bch51AlmostSure
+module
+public import Agafonov.Becher.Bch54NullSet
+public import Agafonov.Becher.Bch51AlmostSure
+@[expose] public section
 
 /-!
 # Theorems 5.4 and 5.1

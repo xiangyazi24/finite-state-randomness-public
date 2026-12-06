@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadProgramCompile
+module
+public import Agafonov.Holzer.HeadProgramCompile
+@[expose] public section
 
 namespace Agafonov.Holzer
 

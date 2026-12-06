@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryGaf
+module
+public import Agafonov.Holzer.UnaryGaf
+@[expose] public section
 
 /-!
 # General affine passes: register realisation (Theorem 17, register layer)

@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.ConditioningLaw
-import Agafonov.Algthermo.PooledEntropy
-import Agafonov.Kamae1973.ZeroEntropyDisjoint
-import Mathlib.Algebra.Group.Fin.Basic
-import Mathlib.Algebra.Group.Equiv.Basic
+module
+public import Agafonov.Algthermo.ConditioningLaw
+public import Agafonov.Algthermo.PooledEntropy
+public import Agafonov.Kamae1973.ZeroEntropyDisjoint
+public import Mathlib.Algebra.Group.Fin.Basic
+public import Mathlib.Algebra.Group.Equiv.Basic
+@[expose] public section
 
 /-!
 # Stationary laws from cyclic words
@@ -23,7 +25,7 @@ def cyclicWordView {C : Type*} {L : ℕ} [NeZero L]
     (w : Fin L → C) (s : Fin L) (n : ℕ) : Fin n → C :=
   fun i => w (s + (i.val : Fin L))
 
-private def phaseTranslation {L : ℕ} [NeZero L] (s : Fin L) : Fin L ≃ Fin L where
+def phaseTranslation {L : ℕ} [NeZero L] (s : Fin L) : Fin L ≃ Fin L where
   toFun i := i + s
   invFun i := i - s
   left_inv i := add_sub_cancel_right i s
@@ -49,11 +51,11 @@ private theorem cyclicWordView_full {C : Type*} {L : ℕ} [NeZero L]
   change w (s + (i.val : Fin L)) = w (s + i)
   rw [Fin.cast_val_eq_self]
 
-private theorem cyclicWordView_init {C : Type*} {L : ℕ} [NeZero L]
+theorem cyclicWordView_init {C : Type*} {L : ℕ} [NeZero L]
     (w : Fin L → C) (s : Fin L) (n : ℕ) :
     Fin.init (cyclicWordView w s (n + 1)) = cyclicWordView w s n := rfl
 
-private theorem cyclicWordView_tail {C : Type*} {L : ℕ} [NeZero L]
+theorem cyclicWordView_tail {C : Type*} {L : ℕ} [NeZero L]
     (w : Fin L → C) (s : Fin L) (n : ℕ) :
     Fin.tail (cyclicWordView w s (n + 1)) = cyclicWordView w (s + 1) n := by
   funext i
@@ -63,7 +65,7 @@ private theorem cyclicWordView_tail {C : Type*} {L : ℕ} [NeZero L]
   rw [Nat.cast_add, Nat.cast_one]
   ac_rfl
 
-private theorem projectedLaw_snoc_sum {I C : Type*} [Fintype I] [Fintype C]
+theorem projectedLaw_snoc_sum {I C : Type*} [Fintype I] [Fintype C]
     {n : ℕ} (p : I → ℝ) (f : I → Fin (n + 1) → C) (v : Fin n → C) :
     (∑ a : C, projected_law p f (Fin.snoc v a)) =
       projected_law p (fun i => Fin.init (f i)) v := by
@@ -79,22 +81,22 @@ private theorem projectedLaw_snoc_sum {I C : Type*} [Fintype I] [Fintype C]
         rw [h, Fin.snoc_last]
       · intro h
         rw [← hv, ← h, Fin.snoc_init_self]
-    simp only [he, if_pos hv]
+    simp only [he, ite_eq_left hv]
     calc
       _ = (if f i (Fin.last n) = f i (Fin.last n) then p i else 0) := by
         apply Finset.sum_eq_single (f i (Fin.last n))
         · intro a _ ha
-          exact if_neg (Ne.symm ha)
+          exact ite_eq_right (Ne.symm ha)
         · intro ha
           exact (ha (Finset.mem_univ _)).elim
-      _ = _ := if_pos rfl
+      _ = _ := ite_eq_left rfl
   · have he (a : C) : f i ≠ Fin.snoc v a := by
       intro h
       apply hv
       rw [h, Fin.init_snoc]
-    simp only [he, hv, if_false, Finset.sum_const_zero]
+    simp only [he, hv, ite_false, Finset.sum_const_zero]
 
-private theorem projectedLaw_cons_sum {I C : Type*} [Fintype I] [Fintype C]
+theorem projectedLaw_cons_sum {I C : Type*} [Fintype I] [Fintype C]
     {n : ℕ} (p : I → ℝ) (f : I → Fin (n + 1) → C) (v : Fin n → C) :
     (∑ a : C, projected_law p f (Fin.cons a v)) =
       projected_law p (fun i => Fin.tail (f i)) v := by
@@ -110,20 +112,20 @@ private theorem projectedLaw_cons_sum {I C : Type*} [Fintype I] [Fintype C]
         rw [h, Fin.cons_zero]
       · intro h
         rw [← hv, ← h, Fin.cons_self_tail]
-    simp only [he, if_pos hv]
+    simp only [he, ite_eq_left hv]
     calc
       _ = (if f i 0 = f i 0 then p i else 0) := by
         apply Finset.sum_eq_single (f i 0)
         · intro a _ ha
-          exact if_neg (Ne.symm ha)
+          exact ite_eq_right (Ne.symm ha)
         · intro ha
           exact (ha (Finset.mem_univ _)).elim
-      _ = _ := if_pos rfl
+      _ = _ := ite_eq_left rfl
   · have he (a : C) : f i ≠ Fin.cons a v := by
       intro h
       apply hv
       rw [h, Fin.tail_cons]
-    simp only [he, hv, if_false, Finset.sum_const_zero]
+    simp only [he, hv, ite_false, Finset.sum_const_zero]
 
 /-- The expectation of a test under a projected finite law is its
 expectation before projection. -/
@@ -141,10 +143,10 @@ theorem projectedLaw_expectation {I C : Type*} [Fintype I] [Fintype C]
     _ = (if f i = f i then p i * g (f i) else 0) := by
       apply Finset.sum_eq_single (f i)
       · intro a _ ha
-        exact if_neg (Ne.symm ha)
+        exact ite_eq_right (Ne.symm ha)
       · intro ha
         exact (ha (Finset.mem_univ _)).elim
-    _ = _ := if_pos rfl
+    _ = _ := ite_eq_left rfl
 
 /-- The averaged mass of a cylinder, with phase uniform independently
 of the choice of the finite word. -/
@@ -152,7 +154,7 @@ def cyclicBlockMass {C : Type*} [Fintype C] {L : ℕ} [NeZero L]
     (p : (Fin L → C) → ℝ) (n : ℕ) (v : Fin n → C) : ℝ :=
   ∑ s : Fin L, (L : ℝ)⁻¹ * projected_law p (fun w => cyclicWordView w s n) v
 
-private theorem cyclicPhaseWeight_sum (L : ℕ) [NeZero L] :
+theorem cyclicPhaseWeight_sum (L : ℕ) [NeZero L] :
     (∑ _s : Fin L, (L : ℝ)⁻¹) = 1 := by
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (NeZero.ne L))

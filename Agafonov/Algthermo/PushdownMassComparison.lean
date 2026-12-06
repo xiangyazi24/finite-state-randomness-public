@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.FiniteTurnSnapshots
-import Agafonov.Algthermo.PushdownEntropy
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Algthermo.FiniteTurnSnapshots
+public import Agafonov.Algthermo.PushdownEntropy
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Probability comparison for storage gamblers
@@ -41,7 +43,7 @@ theorem storageMass_window_le {C : Type} (M : Control C)
     have factors (m : ℕ) (hm : m ≤ n) :
         mass M τ bet (prefixList x m) = ∏ r : Fin m, f r.val := by
       unfold mass
-      rw [if_pos (definedAt m hm)]
+      rw [ite_eq_left (definedAt m hm)]
       calc
         _ = ∏ r : Fin (prefixList x m).length, f r.val := by
           apply Finset.prod_congr rfl
@@ -51,13 +53,13 @@ theorem storageMass_window_le {C : Type} (M : Control C)
           have hs := Control.snapshot_window_eq M τ x m n r.val
             hr (hr.trans hm)
           have hb : (prefixList x m).get r = x r.val := by
-            simp [prefixList]
+            exact List.getElem_ofFn (f := fun j : Fin m => x j) r.isLt
           simp only [f, hs, hb]
         _ = _ := congrArg (fun d : ℕ => ∏ r : Fin d, f r.val)
           (prefix_length x m)
     rw [factors n le_rfl, factors a han,
       Fin.prod_univ_eq_prod_range f n, Fin.prod_univ_eq_prod_range f a]
-    apply Finset.prod_le_prod_of_subset_of_le_one (Finset.range_mono han)
+    apply Finset.prod_le_prod_of_subset_of_le_one₀ (Finset.range_mono han)
     · intro r _
       dsimp [f]
       cases hs : M.snapshot τ (prefixList x n) r with
@@ -73,7 +75,7 @@ theorem storageMass_window_le {C : Type} (M : Control C)
         simp only [Option.map_some, Option.getD_some]
         exact_mod_cast wager_weight_le_one (bet c) (x r)
   · have hz : mass M τ bet (prefixList x n) = 0 := by
-      simp only [mass, if_neg hd]
+      simp only [mass, ite_eq_right hd]
     rw [hz]
     exact (storage_mass_bounds M τ bet (prefixList x a)).1
 

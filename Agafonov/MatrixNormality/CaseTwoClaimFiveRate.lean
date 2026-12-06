@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.UniformProjectiveRate
+module
+public import Agafonov.Closing.Umbrella.UniformProjectiveRate
+@[expose] public section
 
 /-!
 # Case 2, Claim 5 with a fixed exponential rate
@@ -26,7 +28,7 @@ private theorem caseTwo_rate_prefix_measurable {q N : ℕ}
   have hprefix :
       Measurable
         (fun x : ℕ → Fin q => fun k : Fin N => x k) :=
-    measurable_pi_lambda _ (fun k => measurable_pi_apply (k : ℕ))
+    Measurable.of_eval (fun k => measurable_pi_apply (k : ℕ))
   have hP : MeasurableSet {z : Fin N → Fin q | P z} :=
     (Set.toFinite _).measurableSet
   exact hprefix hP

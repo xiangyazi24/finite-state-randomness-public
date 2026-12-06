@@ -1,4 +1,6 @@
-import Agafonov.BlockLawGambler
+module
+public import Agafonov.BlockLawGambler
+@[expose] public section
 
 /-!
 # A positive partial-block prefactor

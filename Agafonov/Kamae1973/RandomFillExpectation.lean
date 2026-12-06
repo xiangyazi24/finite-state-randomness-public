@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.RandomFillCoordinates
-import Agafonov.Kamae1973.FillExpectation
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+public import Agafonov.Kamae1973.RandomFillCoordinates
+public import Agafonov.Kamae1973.FillExpectation
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@[expose] public section
 
 /-!
 # Expectations of finite random-fill windows
@@ -89,7 +91,7 @@ private theorem fillCylinderTarget_shiftedOffset {b q : ℕ}
   have hbounds : i ≤ i + r.val ∧ i + r.val < i + q := by
     omega
   unfold fillCylinderTarget
-  rw [dif_pos hbounds]
+  rw [dite_eq_left hbounds]
   apply congrArg w
   apply Fin.ext
   simp
@@ -103,14 +105,14 @@ private theorem measurable_randomFillCoordinate {b : ℕ}
         (fun z : ℕ → Fin b => randomFill τ y z k) =
           fun _ => y (Classical.choose hk) := by
       funext z
-      simp only [randomFill, dif_pos hk]
+      simp only [randomFill, dite_eq_left hk]
     rw [heq]
     exact measurable_const
   · have heq :
         (fun z : ℕ → Fin b => randomFill τ y z k) =
           fun z => z k := by
       funext z
-      simp only [randomFill, dif_neg hk]
+      simp only [randomFill, dite_eq_right hk]
     rw [heq]
     exact measurable_pi_apply k
 
@@ -164,7 +166,7 @@ private theorem fillHitEvent_eq_freeFillCylinder {b q : ℕ}
   · intro hz r
     by_cases hrsel : i + r.val ∈ Set.range τ
     · unfold randomFill
-      rw [dif_pos hrsel]
+      rw [dite_eq_left hrsel]
       exact hmatch r hrsel
     · rw [randomFill_at_unselected τ y z hrsel]
       have hrfree : r ∈ unselectedOffsets τ i q := by
@@ -215,10 +217,10 @@ private theorem fillWindowExpectation_eq_unselectedProduct {b q : ℕ}
       · have hrnot : r ∉ unselectedOffsets τ i q := by
           intro hr
           exact (Finset.mem_filter.mp hr).2 hrsel
-        rw [dif_pos hrsel, if_pos (hmatch r hrsel), if_neg hrnot]
+        rw [dite_eq_left hrsel, ite_eq_left (hmatch r hrsel), ite_eq_right hrnot]
       · have hrmem : r ∈ unselectedOffsets τ i q :=
           Finset.mem_filter.mpr ⟨Finset.mem_univ _, hrsel⟩
-        rw [dif_neg hrsel, if_pos hrmem]
+        rw [dite_eq_right hrsel, ite_eq_left hrmem]
     _ = ∏ r ∈ unselectedOffsets τ i q, P.prob (w r) := by
       exact Finset.prod_ite_mem_eq
         (unselectedOffsets τ i q) (fun r => P.prob (w r))
@@ -240,9 +242,9 @@ private theorem randomFillHit_eq_zero_of_selectedMismatch {b q : ℕ}
     have hfill :
         randomFill τ y z (i + r.val) = y (Classical.choose hsel) := by
       unfold randomFill
-      rw [dif_pos hsel]
+      rw [dite_eq_left hsel]
     exact hletter (hfill.symm.trans (hall r))
-  rw [if_neg hnot]
+  rw [ite_eq_right hnot]
 
 private theorem fillWindowExpectation_eq_zero_of_selectedMismatch {b q : ℕ}
     (P : LetterDistribution b) (τ : ℕ → ℕ)
@@ -255,7 +257,7 @@ private theorem fillWindowExpectation_eq_zero_of_selectedMismatch {b q : ℕ}
   obtain ⟨hsel, hletter⟩ := not_forall.mp hr
   unfold fillWindowExpectation
   apply Finset.prod_eq_zero (Finset.mem_univ r)
-  rw [dif_pos hsel, if_neg hletter]
+  rw [dite_eq_left hsel, ite_eq_right hletter]
 
 private theorem finsetProduct_mem_Icc
     {ι : Type*} (s : Finset ι) (f : ι → ℝ)
@@ -333,21 +335,21 @@ private theorem cast_profileHitNat_eq_randomFillHit
   classical
   unfold profileHitNat profileWindow randomFillHit
   by_cases hword : w = fun r : Fin q => randomFill τ y z (i + r.val)
-  · rw [if_pos hword]
+  · rw [ite_eq_left hword]
     have hall :
         ∀ r : Fin q, randomFill τ y z (i + r.val) = w r := by
       intro r
       exact (congrFun hword r).symm
-    rw [if_pos hall]
+    rw [ite_eq_left hall]
     simp
-  · rw [if_neg hword]
+  · rw [ite_eq_right hword]
     have hnot :
         ¬ ∀ r : Fin q, randomFill τ y z (i + r.val) = w r := by
       intro hall
       apply hword
       funext r
       exact (hall r).symm
-    rw [if_neg hnot]
+    rw [ite_eq_right hnot]
     simp
 
 private theorem cast_wordCount_ofFn_eq_sum_hit

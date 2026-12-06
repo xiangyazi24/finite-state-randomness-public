@@ -1,5 +1,7 @@
-import Agafonov.MultiheadInstabilityLower
-import Agafonov.MultiheadInstabilityUpper
+module
+public import Agafonov.MultiheadInstabilityLower
+public import Agafonov.MultiheadInstabilityUpper
+@[expose] public section
 
 /-!
 # Fixed-head union instability

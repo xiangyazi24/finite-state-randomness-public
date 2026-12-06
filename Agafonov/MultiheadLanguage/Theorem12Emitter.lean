@@ -1,11 +1,13 @@
-import Agafonov.MultiheadLanguage.Theorem12Counters
-import Agafonov.MultiheadLanguage.Theorem12CertificateArithmetic
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.MultiheadLanguage.Theorem12Counters
+public import Agafonov.MultiheadLanguage.Theorem12CertificateArithmetic
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Finite affine emission with a length-scanning head
@@ -66,7 +68,7 @@ theorem representative_length (E : TwelveAffine) (n : ℕ) :
       by_cases h : r.val + 1 < width E
       · have ht : (repTick E r).val = r.val + 1 := by
           simp [repTick, h]
-        have hw : wrap E r = 0 := if_pos h
+        have hw : wrap E r = 0 := ite_eq_left h
         have hsum : wraps E n + wrap E r = wraps E n :=
           (congrArg (fun t : ℕ => wraps E n + t) hw).trans (Nat.add_zero _)
         calc
@@ -86,7 +88,7 @@ theorem representative_length (E : TwelveAffine) (n : ℕ) :
           omega
         have ht : (repTick E r).val = base E := by
           simp [repTick, h]
-        have hw : wrap E r = 1 := if_neg h
+        have hw : wrap E r = 1 := ite_eq_right h
         rw [ht, hw, Nat.mul_add, Nat.mul_one]
         omega
 
@@ -101,7 +103,7 @@ theorem representative_large (E : TwelveAffine) (n : ℕ) :
       change 0 < wraps E n + wrap E r → base E ≤ (repTick E r).val
       intro hw
       by_cases h : r.val + 1 < width E
-      · have hw' : wrap E r = 0 := if_pos h
+      · have hw' : wrap E r = 0 := ite_eq_left h
         have ht : (repTick E r).val = r.val + 1 := by
           simp [repTick, h]
         rw [hw', Nat.add_zero] at hw
@@ -371,7 +373,7 @@ private theorem lift_unit (r : Rep E) (ending : Bool) (k : Fin (batchBound E + 1
     Reach E U swap s n (.command r ending k,a.1) a.2 x
       (.command r ending k,b.1) b.2 x := by
   apply Relation.ReflTransGen.lift
-    (fun z : S × ℕ => config swap (Phase.command r ending k,z.1) z.2 x) _ h
+    (fun z : S × ℕ => config swap (Phase.command r ending k,z.1) z.2 x) _ _ _ h
   intro c e he
   rcases he with ⟨hc,he,m,ht,hm⟩
   exact driver_step E U swap s n _ _ _ _ _ _ m .stay hc hx he hx

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadProgram
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.Holzer.HeadProgram
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Head registers: digit arithmetic contracts

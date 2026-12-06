@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AffineSelection
-import Agafonov.Algthermo.FiniteWordEmpiricalEntropy
-import Agafonov.Becher.Bch33PrefixCodes
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Agafonov.Algthermo.FiniteWordEmpiricalEntropy
+public import Agafonov.Becher.Bch33PrefixCodes
+@[expose] public section
 
 /-!
 # Empirical entropy of finite windows
@@ -247,8 +249,8 @@ theorem sampleConditionalBitSum_filter_eq {I A C : Type*} (S : Finset I)
         exact ⟨⟨hs, (hsaturated s hs t ht hc).mpr hgood⟩, hc, hx⟩
       · rintro ⟨⟨hs, _⟩, hc, hx⟩
         exact ⟨hs, hc, hx⟩
-    rw [if_pos hgood, hcount, hjoint]
-  · rw [if_neg hgood, observationCount_congr c (fun s => (c s, x s)) (fun s hs => by
+    rw [ite_eq_left hgood, hcount, hjoint]
+  · rw [ite_eq_right hgood, observationCount_congr c (fun s => (c s, x s)) (fun s hs => by
       simp only [Prod.mk.injEq]
       exact ⟨fun hc => ⟨hc, hdet s hs t ht hgood hc⟩, And.left⟩), sub_self]
 
@@ -301,7 +303,7 @@ theorem conditionalBits_le_log_card_div_log {A C : Type*} [Fintype A]
   classical
   let S := Finset.Icc 1 N
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  letI : Nonempty A := ⟨x 0⟩
+  let : Nonempty A := ⟨x 0⟩
   have hcardPos : (1 : ℝ) ≤ Fintype.card A := by exact_mod_cast Fintype.card_pos
   by_cases hN : N = 0
   · subst N
@@ -321,7 +323,7 @@ theorem conditionalBits_le_log_card_div_log {A C : Type*} [Fintype A]
 theorem conditionalBits_le_card_div_log {A C : Type*} [Fintype A]
     (x : ℕ → A) (c : ℕ → C) (N : ℕ) :
     conditionalBits x c N ≤ (Fintype.card A : ℝ) / Real.log 2 := by
-  letI : Nonempty A := ⟨x 0⟩
+  let : Nonempty A := ⟨x 0⟩
   have hcardPos : (0 : ℝ) < Fintype.card A := Nat.cast_pos.mpr Fintype.card_pos
   refine (conditionalBits_le_log_card_div_log x c N).trans
     (div_le_div_of_nonneg_right ?_ (Real.log_nonneg (by norm_num)))

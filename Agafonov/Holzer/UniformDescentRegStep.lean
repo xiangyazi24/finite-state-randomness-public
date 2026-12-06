@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformDescentCode
-import Agafonov.Holzer.UniformRegIter
+module
+public import Agafonov.Holzer.UniformDescentCode
+public import Agafonov.Holzer.UniformRegIter
+@[expose] public section
 
 /-!
 # Register computability of the coded descent step and output
@@ -150,7 +152,7 @@ lookup, hence register computable. -/
 theorem uniformCodeMap_of_ge (f : BarringtonPerm → BarringtonPerm) {c : ℕ}
     (h : 5 ^ 5 ≤ c) : uniformCodeMap f c = 0 := by
   unfold uniformCodeMap
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨a, ha⟩
   have h1 : c < 5 ^ 5 := ha ▸ uniformPermCode_lt a
   exact absurd h (Nat.not_le.mpr h1)
@@ -159,8 +161,8 @@ theorem regComp_codeMap (f : BarringtonPerm → BarringtonPerm) {c : (Fin r → 
     (hc : RegComp r c) : RegComp r (fun y => uniformCodeMap f (c y)) :=
   RegComp.of_eq (fun y => by
       by_cases h : c y < 5 ^ 5
-      · rw [if_pos h]
-      · rw [if_neg h, uniformCodeMap_of_ge f (Nat.le_of_not_lt h)])
+      · rw [ite_eq_left h]
+      · rw [ite_eq_right h, uniformCodeMap_of_ge f (Nat.le_of_not_lt h)])
     (RegComp.table hc (uniformCodeMap f) (5 ^ 5))
 
 theorem permCodeQ_eq (s u c : ℕ) :
@@ -271,7 +273,7 @@ theorem DCReg.step {lab : (Fin r → ℕ) → ℕ → ℕ} {c : (Fin r → ℕ) 
       (IndReg.lt hc.big (RegComp.const r 8))
   have he1 : IndReg (fun y => (c y).e = 1) := IndReg.eq hc.e (RegComp.const r 1)
   unfold dcStep
-  try dsimp only
+  dsimp only
   refine ProjReg.ite hk1 (DCReg.withBig hc) ?_
   refine ProjReg.ite (IndReg.eq hl (RegComp.const r 3)) ?_ ?_
   · refine ProjReg.ite (IndReg.eq hb (RegComp.const r 0)) ?_ (DCReg.withPBig hc)

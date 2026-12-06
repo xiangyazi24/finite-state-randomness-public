@@ -1,4 +1,6 @@
-import Agafonov.FSD.StatementsBHV
+module
+public import Agafonov.FSD.StatementsBHV
+@[expose] public section
 
 /-!
 # Saturation and finite-state extension functions

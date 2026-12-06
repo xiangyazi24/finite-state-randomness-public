@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.EquilibriumDimension
-import Agafonov.Kamae1973.BlockEntropyRatios
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Topology.Order.Monotone
+module
+public import Agafonov.Algthermo.EquilibriumDimension
+public import Agafonov.Kamae1973.BlockEntropyRatios
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Topology.Order.Monotone
+@[expose] public section
 
 /-!
 # The normal interval and its uniform equilibrium

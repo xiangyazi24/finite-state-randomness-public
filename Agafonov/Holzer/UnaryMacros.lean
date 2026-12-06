@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryCT
+module
+public import Agafonov.Holzer.UnaryCT
+@[expose] public section
 
 /-!
 # Counter macros over unary inputs
@@ -19,9 +21,9 @@ theorem det_while {K : ℕ} (i : Fin K) (cond : InputSymbol → Bool) {body : He
   refine HeadDet.bind (HeadDet.read i) ?_
   intro a
   by_cases h : cond a = true
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact headSeq_det hb (HeadDet.ret _)
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact HeadDet.ret _
 
 theorem det_repH {K : ℕ} {P : HeadProg K Unit} (hP : HeadDet P) :
@@ -245,14 +247,14 @@ theorem divBody_det {K : ℕ} (d : ℕ) (hd : 0 < d) (u s : Fin K) (r : Fin d) :
   refine HeadDet.bind (HeadDet.read u) ?_
   intro a
   by_cases ha : a = .leftEnd
-  · rw [if_pos ha]
+  · rw [ite_eq_left ha]
     exact HeadDet.ret _
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     refine headSeq_det (det_mvH _ _) ?_
     by_cases h : r.val + 1 = d
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       exact headSeq_det (det_mvH _ _) (HeadDet.ret _)
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
       exact HeadDet.ret _
 
 theorem divRemC_det {K : ℕ} (d : ℕ) (hd : 0 < d) (u s : Fin K) :
@@ -281,11 +283,11 @@ theorem ct_divRem {K : ℕ} {w : List Bool} (d : ℕ) (hd : 0 < d) (u s : Fin K)
     rintro a c' _ ⟨h1, h2, h3⟩
     subst h1
     by_cases ha : a = .leftEnd
-    · rw [if_pos ha]
+    · rw [ite_eq_left ha]
       have hz := h2.mp ha
       refine ct_ret ?_
       exact ⟨hz, by omega, hI2⟩
-    · rw [if_neg ha]
+    · rw [ite_eq_right ha]
       have hnz : 1 ≤ c' u := Nat.pos_of_ne_zero (fun h => ha (h2.mpr h))
       have hrd := r.isLt
       refine ct_seq (A := fun c'' => c'' u + 1 = c' u ∧ c'' s = c' s ∧
@@ -295,7 +297,7 @@ theorem ct_divRem {K : ℕ} {w : List Bool} (d : ℕ) (hd : 0 < d) (u s : Fin K)
         exact ⟨g1, g2 s (Ne.symm hus), g2⟩
       · intro c'' _ ⟨g1, g2, g3⟩
         by_cases h : r.val + 1 = d
-        · rw [dif_pos h]
+        · rw [dite_eq_left h]
           have e1 : c' s ≤ d * c' s := Nat.le_mul_of_pos_left _ hd
           have e2 : d * (c' s + 1) = d * c' s + d := by ring
           have e3 : c u ≤ w.length + 1 := hx
@@ -314,7 +316,7 @@ theorem ct_divRem {K : ℕ} {w : List Bool} (d : ℕ) (hd : 0 < d) (u s : Fin K)
             rw [k2 m hm2, g3 m hm1]
             exact hI2 m hm1 hm2
           · omega
-        · rw [dif_neg h]
+        · rw [dite_eq_right h]
           refine ct_ret ?_
           refine ⟨⟨?_, ?_⟩, ?_⟩
           · show c u = c'' u + d * c'' s + (r.val + 1)

@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.ParityLikelihoodContraction
-import Agafonov.AlmostSureConcentration
-import Agafonov.StreamBlockCounts
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Algebra.BigOperators.Intervals
+module
+public import Agafonov.Algthermo.ParityLikelihoodContraction
+public import Agafonov.AlmostSureConcentration
+public import Agafonov.StreamBlockCounts
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Algebra.BigOperators.Intervals
+@[expose] public section
 
 /-!
 # Almost-sure sliding cylinder frequencies
@@ -49,7 +51,8 @@ private theorem parityLikelihood_indicator_eq (w : ParityLikelihoodWord) :
       (parityCylinder w).indicator (fun _ => (1 : ℝ)) := by
   classical
   funext x
-  simp [parityLikelihoodIndicator, parityCylinder, Set.indicator]
+  by_cases h : prefixList x w.length = w <;>
+    simp [parityLikelihoodIndicator, parityCylinder, Set.indicator, h]
 
 theorem parityLikelihood_indicator_measurable (w : ParityLikelihoodWord) :
     Measurable (parityLikelihoodIndicator w) := by
@@ -241,7 +244,7 @@ private theorem parityLikelihood_covariance_ordered
   rw [parityLikelihood_covariance_value μ w hshift i j hij,
     parityLikelihoodCovBound, max_eq_right hij, min_eq_left hij]
   by_cases h : j-i < w.length
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     let A := parityCylinder w ∩ tapeShift (j-i) ⁻¹' parityCylinder w
     let c := cylinderProbability μ w
     have hA0 : 0 ≤ μ.real A := measureReal_nonneg
@@ -256,7 +259,7 @@ private theorem parityLikelihood_covariance_ordered
     change |μ.real A-c*c| ≤ 1
     exact abs_le.mpr ⟨by linarith only [hA0, hc3],
       by linarith only [hA1, hc2]⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have he : w.length+(j-i-w.length) = j-i := by omega
     simpa only [he] using
       parityLikelihood_joint_cylinder_error p q hp hq μ hmass w w (j-i-w.length)
@@ -301,7 +304,7 @@ private theorem parityLikelihood_distance_sum (ρ : ℝ)
       _ = ∑ _d ∈ Finset.range r, (1 : ℝ) := by
         apply Finset.sum_congr rfl
         intro d hd
-        exact if_pos (Finset.mem_range.mp hd)
+        exact ite_eq_left (Finset.mem_range.mp hd)
       _ = _ := by simp
   have htail (k : ℕ) :
       (∑ d ∈ Finset.range k, f (r+d)) = 2*(∑ d ∈ Finset.range k, ρ^d) := by
@@ -309,7 +312,7 @@ private theorem parityLikelihood_distance_sum (ρ : ℝ)
     apply Finset.sum_congr rfl
     intro d _
     dsimp only [f]
-    rw [if_neg (by omega : ¬ r+d < r), show r+d-r=d by omega]
+    rw [ite_eq_right (by omega : ¬ r+d < r), show r+d-r=d by omega]
   let M := max r m
   have hrM : r ≤ M := le_max_left _ _
   have hmM : m ≤ M := le_max_right _ _

@@ -1,5 +1,7 @@
-import Agafonov.YaoRivest.Consequences
-import Agafonov.YaoRivest.Theorem1Lower
+module
+public import Agafonov.YaoRivest.Consequences
+public import Agafonov.YaoRivest.Theorem1Lower
+@[expose] public section
 
 /-!
 # Lower bounds from deterministic closure
@@ -25,7 +27,7 @@ private def separatorCount : List Sigma3 → ℕ
 private theorem fields_count_aux (w acc : List Sigma3) :
     (List.splitOnPPrepend (· == sep) w acc).length = separatorCount w + 1 := by
   induction w generalizing acc with
-  | nil => rfl
+  | nil => simp [List.splitOnPPrepend_nil, separatorCount]
   | cons a w ih =>
       by_cases ha : (a == sep) = true
       · have hstep := List.splitOnPPrepend_cons_pos
@@ -44,10 +46,11 @@ private theorem fields_count_aux (w acc : List Sigma3) :
         rw [hstep, ih]
         change separatorCount w + 1 =
           ((if a == sep then 1 else 0) + separatorCount w) + 1
-        simp only [hf, Bool.false_eq_true, if_false, Nat.zero_add]
+        simp only [hf, Bool.false_eq_true, ite_false, Nat.zero_add]
 
 private theorem fields_count (w : List Sigma3) :
     (w.splitOn sep).length = separatorCount w + 1 := by
+  rw [List.splitOn_eq_splitOnP, List.splitOnP_eq_splitOnPPrepend]
   exact fields_count_aux w []
 
 private def fieldsDFA (b : ℕ) : DFA Sigma3 (Fin (2*b+2)) where
@@ -156,7 +159,7 @@ private theorem head_extend_embed {β : Type} {m k : ℕ}
     (h : m ≤ k) (z : β) (f : Fin m → β) (i : Fin m) :
     headExtend m k z f (headEmbed h i) = f i := by
   unfold headExtend headEmbed
-  rw [dif_pos i.isLt]
+  rw [dite_eq_left i.isLt]
 
 private def headView {α : Type} {m k : ℕ} (h : m ≤ k) (v : View α k) :
     View α m :=
@@ -209,13 +212,13 @@ private theorem head_step_extend {α : Type} {m k q : ℕ}
     change headExtend m k 0 d.pos i =
       headExtend m k 0 c.pos i + (headExtend m k false a.2 i).toNat
     by_cases hi : i.val < m
-    · simpa only [headExtend,dif_pos hi] using hm ⟨i.val,hi⟩
-    · simp only [headExtend,dif_neg hi,Bool.toNat_false,Nat.add_zero]
+    · simpa only [headExtend,dite_eq_left hi] using hm ⟨i.val,hi⟩
+    · simp only [headExtend,dite_eq_right hi,Bool.toNat_false,Nat.add_zero]
   · intro i
     change headExtend m k 0 d.pos i ≤ w.length
     by_cases hi : i.val < m
-    · simpa only [headExtend,dif_pos hi] using hb ⟨i.val,hi⟩
-    · rw [headExtend,dif_neg hi]
+    · simpa only [headExtend,dite_eq_left hi] using hb ⟨i.val,hi⟩
+    · rw [headExtend,dite_eq_right hi]
       exact Nat.zero_le _
 
 private theorem head_step_project {α : Type} {m k q : ℕ}
@@ -255,10 +258,12 @@ private theorem head_language {α : Type} {m k q : ℕ}
   constructor
   · rintro ⟨c,hr,ha⟩
     exact ⟨headProject h c,Relation.ReflTransGen.lift (headProject h)
-      (head_step_project h A sense w) hr,ha⟩
+      (head_step_project h A sense w) _ _ hr,ha⟩
   · rintro ⟨c,hr,ha⟩
-    have hreach := Relation.ReflTransGen.lift (headConfig (k := k))
-      (head_step_extend h A sense w) hr
+    have hreach : Relation.ReflTransGen (Step sense (headMachine h A) w)
+        (headConfig (initial A)) (headConfig c) :=
+      Relation.ReflTransGen.lift (headConfig (k := k))
+        (head_step_extend h A sense w) _ _ hr
     rw [head_initial_extend h A] at hreach
     exact ⟨headConfig c,hreach,ha⟩
 

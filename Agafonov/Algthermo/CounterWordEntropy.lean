@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.CounterBlockKernel
-import Agafonov.Algthermo.FiniteKernelEntropy
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.CounterBlockKernel
+public import Agafonov.Algthermo.FiniteKernelEntropy
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Entropy of bounded-counter blocks
@@ -31,13 +33,13 @@ theorem counterMass_product {m : ℕ} (G : CounterGambler m)
   let f : ℕ → ℝ := fun r => ((counterReadWager G w r).weight (x r) : ℝ)
   change G.wordMass w = ∏ r : Fin n, f r.val
   unfold CounterGambler.wordMass mass
-  rw [if_pos hd]
+  rw [ite_eq_left hd]
   calc
     _ = ∏ r : Fin w.length, f r.val := by
       apply Finset.prod_congr rfl
       intro r _
       have hs := (counterRead_data G w hd r.val r.isLt.le).1
-      have ha : w.get r = x r.val := by simp [w,prefixList]
+      have ha : w.get r = x r.val := by exact List.getElem_ofFn (f := fun j : Fin n => x j) r.isLt
       calc
         _ = ((some (counterReadState G w r.val)).map
             (fun z => ((G.bet z.1 (signs z.2)).weight (w.get r) : ℝ))).getD 0 :=
@@ -76,7 +78,7 @@ theorem counterMass_prefix_mono {m : ℕ} (G : CounterGambler m)
   rw [counterMass_product G x n hd,hprod]
   change (∏ r : Fin n, f r.val) ≤ ∏ r : Fin a, f r.val
   rw [Fin.prod_univ_eq_prod_range f n, Fin.prod_univ_eq_prod_range f a]
-  apply Finset.prod_le_prod_of_subset_of_le_one (Finset.range_mono han)
+  apply Finset.prod_le_prod_of_subset_of_le_one₀ (Finset.range_mono han)
   · intro r _
     change (0 : ℝ) ≤ ((counterReadWager G (prefixList x n) r).weight (x r) : ℝ)
     exact_mod_cast (counterReadWager G (prefixList x n) r).nonneg (x r)

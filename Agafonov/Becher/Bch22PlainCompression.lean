@@ -1,17 +1,19 @@
 -- Agafonov/Becher/Bch22PlainCompression.lean
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.UniformFrequency
-import Agafonov.RealNormality
-import Agafonov.NivenEquivalence
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.List.OfFn
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.UniformFrequency
+public import Agafonov.RealNormality
+public import Agafonov.NivenEquivalence
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Normal streams and plain compression
@@ -140,7 +142,7 @@ private theorem plain_config_record {b : ℕ} (M : Transducer b 1)
     cases r with
     | mk p w =>
       refine ⟨?_, fun _ => rfl⟩
-      first | exact hr | rfl
+      rfl
 
 private def plainCfg {b : ℕ} (M : Transducer b 1) (x : ℕ → Fin b)
     (h : M.Accepts (input1 x)) (t : ℕ) : Config M :=
@@ -248,11 +250,11 @@ private theorem plain_output_exists {b : ℕ} (M : Transducer b 1)
   intro i
   rw [prefixList,List.getElem?_ofFn]
   by_cases hi : i < (plainCfg M x h s).out.length
-  · rw [dif_pos hi]
+  · rw [dite_eq_left hi]
     have H := plain_history_lookup M x h s (t i) i hi (ht i)
     rw [List.getElem?_eq_getElem (ht i)] at H
     exact H
-  · rw [dif_neg hi]
+  · rw [dite_eq_right hi]
     exact List.getElem?_eq_none (Nat.le_of_not_gt hi)
 
 private theorem plain_config_none_add {b : ℕ} (M : Transducer b 1)
@@ -331,14 +333,14 @@ private theorem replaceBlock_before {b L : ℕ} (x : ℕ → Fin b) (t : ℕ)
   funext i
   unfold replaceBlock
   have hi := i.isLt
-  rw [dif_neg (by omega : ¬ (t ≤ i.val ∧ i.val < t+L))]
+  rw [dite_eq_right (by omega : ¬ (t ≤ i.val ∧ i.val < t+L))]
 
 private theorem replaceBlock_inside {b L : ℕ} (x : ℕ → Fin b) (t : ℕ)
     (v : Fin L → Fin b) (i : Fin L) :
     replaceBlock x t v (t+i.val) = v i := by
   have hi := i.isLt
   unfold replaceBlock
-  rw [dif_pos (by omega : t≤t+i.val ∧ t+i.val<t+L)]
+  rw [dite_eq_left (by omega : t≤t+i.val ∧ t+i.val<t+L)]
   apply congrArg v
   apply Fin.ext
   show t + i.val - t = i.val
@@ -348,7 +350,7 @@ private theorem replaceBlock_after {b L : ℕ} (x : ℕ → Fin b) (t : ℕ)
     (v : Fin L → Fin b) (i : ℕ) :
     replaceBlock x t v (t+L+i) = x (t+L+i) := by
   unfold replaceBlock
-  rw [dif_neg (by omega : ¬ (t≤t+L+i ∧ t+L+i<t+L))]
+  rw [dite_eq_right (by omega : ¬ (t≤t+L+i ∧ t+L+i<t+L))]
 
 /-- Equal local records on an actual accepting segment determine
 the equal-length input block, by replay after block replacement. -/
@@ -571,7 +573,7 @@ private theorem plain_good_output_bound {b : ℕ} (M : Transducer b 1)
           intro hh
           exact hu ((mem_plainBadSet M x h L K u).mpr
             ⟨m*L,w,rfl,hr,hh⟩)
-        rw [if_neg hu,mul_one]
+        rw [ite_eq_right hu,mul_one]
         exact_mod_cast hk
     rw [Finset.sum_range_succ,Nat.succ_mul,hw,List.length_append,Nat.cast_add,mul_add]
     exact add_le_add ih hstep
@@ -718,7 +720,7 @@ theorem normal_ratio_ge_one {b : ℕ} (hb : 2 ≤ b) (x : ℕ → Fin b) (hx : I
     rw [plainCfg_spec M x hacc t]
     change ENNReal.ofReal r ≤ M.ratioAt (plainCfg M x hacc t) Nat.one_pos
     unfold Transducer.ratioAt
-    rw [plainCfg_pos M x hacc t,if_neg (by omega : t≠0)]
+    rw [plainCfg_pos M x hacc t,ite_eq_right (by omega : t≠0)]
     have htR : 0<(t : ℝ) := by exact_mod_cast (show 0<t by omega)
     have H := ENNReal.ofReal_le_ofReal ((le_div_iff₀ htR).mpr ht)
     simpa only [ENNReal.ofReal_div_of_pos htR,ENNReal.ofReal_natCast] using H

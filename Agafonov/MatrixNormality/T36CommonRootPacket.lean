@@ -1,14 +1,16 @@
-import Agafonov.MatrixNormality.T36RationalPolynomialSpec
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Mathlib.Data.Rat.Cast.CharZero
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36RationalPolynomialSpec
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Common-root packets for Theorem 36
@@ -70,14 +72,14 @@ structure QBounds where
 def QBounds.excludesZero (b : QBounds) : Bool :=
   decide (b.hi < 0 ∨ 0 < b.lo)
 
-private def mulBounds {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+def mulBounds {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (a b : R × R) : R × R :=
   (min (min (a.1 * b.1) (a.1 * b.2))
        (min (a.2 * b.1) (a.2 * b.2)),
    max (max (a.1 * b.1) (a.1 * b.2))
        (max (a.2 * b.1) (a.2 * b.2)))
 
-private def hornerBounds {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+def hornerBounds {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (f : ℚ →+* R) (b : R × R) : RatPolyArray → R × R
   | [] => (0, 0)
   | a :: as =>

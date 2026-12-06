@@ -1,8 +1,10 @@
-import Agafonov.Wall1949.WallCycleRealValue
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallCycleRealValue
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Digit shifts of the real associated with Wall's greedy cycle

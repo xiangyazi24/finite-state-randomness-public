@@ -1,5 +1,7 @@
-import Agafonov.Closing.Pushdown.SelectionBatchSchedule
-import Agafonov.Algthermo.CutMirrorNormality
+module
+public import Agafonov.Closing.Pushdown.SelectionBatchSchedule
+public import Agafonov.Algthermo.CutMirrorNormality
+@[expose] public section
 
 /-! Passage from complete reflected-macro batches to normality at every
 input prefix. Repeating each level quadratically makes the unfinished

@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
-import Agafonov.Algthermo.AdaptiveTrailerSpeed
-import Agafonov.Algthermo.FiniteAutomatonRecurrence
-import Mathlib.Order.Monotone.Basic
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+public import Agafonov.Algthermo.AdaptiveTrailerSpeed
+public import Agafonov.Algthermo.FiniteAutomatonRecurrence
+public import Mathlib.Order.Monotone.Basic
+@[expose] public section
 
 /-!
 # Structural recurrence lemmas for an adaptive two-head controller

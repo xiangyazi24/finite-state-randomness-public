@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.SelectorCyclePreservation
-import Agafonov.Algthermo.SelectionOutputRate
+module
+public import Agafonov.Algthermo.SelectorCyclePreservation
+public import Agafonov.Algthermo.SelectionOutputRate
+@[expose] public section
 
 /-!
 # Capital rate criterion for adaptive dimension

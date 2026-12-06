@@ -1,11 +1,13 @@
-import Agafonov.MatrixNormality.ProbabilisticBettingAutomaton
-import Agafonov.WeightedSchnorrStimm
-import Agafonov.WeightedNormality
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.ProbabilisticBettingAutomaton
+public import Agafonov.WeightedSchnorrStimm
+public import Agafonov.WeightedNormality
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Embedding deterministic weighted gamblers into probabilistic betting automata
@@ -104,10 +106,10 @@ theorem dirac_stateCapital_eq
               G.factor (G.run G.start (prefixList X n)) (X n) *
                 (if t = G.step (G.run G.start (prefixList X n)) (X n)
                   then 1 else 0) := rfl
-        rw [if_pos rfl, hm]
+        rw [ite_eq_left rfl, hm]
         split_ifs <;> ring
       · intro s _ hs
-        rw [if_neg hs, zero_mul]
+        rw [ite_eq_right hs, zero_mul]
       · intro h
         exact absurd (Finset.mem_univ _) h
 

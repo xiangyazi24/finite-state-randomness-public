@@ -1,10 +1,12 @@
-import Agafonov.Wall1949.WallFourierCriterion
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallFourierCriterion
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The square expansion of the Weyl sum

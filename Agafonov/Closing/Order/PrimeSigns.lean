@@ -1,7 +1,9 @@
-import Agafonov.Closing.Order.MultiplicativeMoments
-import Agafonov.Closing.Order.GroupQueries
-import Agafonov.Closing.Order.FairBitLaw
-import Mathlib.Data.Nat.Factorization.Basic
+module
+public import Agafonov.Closing.Order.MultiplicativeMoments
+public import Agafonov.Closing.Order.GroupQueries
+public import Agafonov.Closing.Order.FairBitLaw
+public import Mathlib.Data.Nat.Factorization.Basic
+@[expose] public section
 
 /-!
 # The independent-prime construction of multiplicative signs

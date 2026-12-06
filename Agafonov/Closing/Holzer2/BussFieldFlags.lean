@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussRowColumnScans
-import Agafonov.Closing.Holzer2.BussTokenDispatch
+module
+public import Agafonov.Closing.Holzer2.BussRowColumnScans
+public import Agafonov.Closing.Holzer2.BussTokenDispatch
+@[expose] public section
 
 /-!
 # Numerical interpretation of dyadic column flags
@@ -177,9 +179,9 @@ theorem bussSymbolAction_correct {k q m : ℕ} (hm : 0 < m)
   rw [bussLayerDispatch_correct hB hH]
   by_cases hzero : l = 0
   · have hl : l < B * H + 1 := by omega
-    have he : edges ⟨l, hl⟩ = phaseEdges .init := hedges ⟨l, hl⟩ .init (if_pos hzero)
-    rw [if_pos hzero]
-    rw [dif_pos hl, dif_pos hr, he]
+    have he : edges ⟨l, hl⟩ = phaseEdges .init := hedges ⟨l, hl⟩ .init (ite_eq_left hzero)
+    rw [ite_eq_left hzero]
+    rw [dite_eq_left hl, dite_eq_left hr, he]
     exact hb .init
   · by_cases hl : l < B * H + 1
     · let i := (l - 1) % H
@@ -189,17 +191,17 @@ theorem bussSymbolAction_correct {k q m : ℕ} (hm : 0 < m)
       let phase := (layerGapMacroPhases k q)[i]
       have hp : (layerGapMacroPhases k q)[i]? = some phase := List.getElem?_eq_getElem hi
       have he : edges ⟨l, hl⟩ = phaseEdges phase := hedges ⟨l, hl⟩ phase
-        ((if_neg hzero).trans hp)
-      rw [if_neg hzero, if_pos hl]
-      rw [dif_pos hl, dif_pos hr, he]
+        ((ite_eq_right hzero).trans hp)
+      rw [ite_eq_right hzero, ite_eq_left hl]
+      rw [dite_eq_left hl, dite_eq_left hr, he]
       change bussSymbolActionBit (match (layerGapMacroPhases k q)[i]? with
           | none => BussSymbolAction.token none
           | some p => bussBodyAction p _ _) rem _ = _
       rw [hp]
       exact hb phase
     · by_cases he : l = B * H + 1
-      · simp only [if_neg hzero, if_neg hl, if_pos he, bussSymbolActionBit, hrow, hhigh, hlow]
-      · simp only [if_neg hzero, if_neg hl, if_neg he, bussSymbolActionBit, Option.bind_none]
+      · simp only [ite_eq_right hzero, ite_eq_right hl, ite_eq_left he, bussSymbolActionBit, hrow, hhigh, hlow]
+      · simp only [ite_eq_right hzero, ite_eq_right hl, ite_eq_right he, bussSymbolActionBit, Option.bind_none]
 
 
 end Agafonov.Closing.Holzer2

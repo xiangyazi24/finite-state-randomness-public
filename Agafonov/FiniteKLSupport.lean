@@ -1,4 +1,6 @@
-import Agafonov.FiniteKLRisk
+module
+public import Agafonov.FiniteKLRisk
+@[expose] public section
 
 namespace Agafonov.LetterDistribution
 open scoped BigOperators ENNReal
@@ -44,6 +46,6 @@ theorem klBits_finite_value {b : ℕ} (α β : LetterDistribution b)
   have hnot : ¬ ∃ a, 0 < α.prob a ∧ β.prob a = 0 := by
     intro h
     exact hfin ((α.klBits_eq_top_iff β).mpr h)
-  rw [klBits, if_neg hnot, ENNReal.toReal_ofReal (α.klBits_sum_nonneg_of_support β hs)]
+  rw [klBits, ite_eq_right hnot, ENNReal.toReal_ofReal (α.klBits_sum_nonneg_of_support β hs)]
 
 end Agafonov.LetterDistribution

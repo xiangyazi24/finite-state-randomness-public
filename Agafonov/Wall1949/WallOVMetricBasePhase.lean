@@ -1,14 +1,16 @@
-import Agafonov.Wall1949.WallOVMetricStatements
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallOVMetricStatements
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Oscillatory integrals for Wall's metric theorem
@@ -33,7 +35,7 @@ private def metricSecond (n m : ℕ) (t : ℝ) : ℝ :=
   (n : ℝ) * ((n - 1 : ℕ) : ℝ) * t ^ ((n - 1) - 1) -
     (m : ℝ) * ((m - 1 : ℕ) : ℝ) * t ^ ((m - 1) - 1)
 
-private def metricPhaseConstant : ℂ :=
+def metricPhaseConstant : ℂ :=
   2 * (Real.pi : ℂ) * Complex.I
 
 private def metricPhaseDerivative (h : ℤ) (n m : ℕ) (t : ℝ) : ℂ :=

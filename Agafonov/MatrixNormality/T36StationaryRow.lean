@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Stationary rows and Case 2 of Theorem 36

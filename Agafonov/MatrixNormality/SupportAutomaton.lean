@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.MatrixNormality.HilbertProjectiveMetric
-import Agafonov.RecurrentComponent
-import Agafonov.Normality
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.MatrixNormality.HilbertProjectiveMetric
+public import Agafonov.RecurrentComponent
+public import Agafonov.Normality
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # The support automaton and Case 0

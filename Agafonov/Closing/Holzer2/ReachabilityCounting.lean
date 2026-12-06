@@ -1,5 +1,7 @@
-import Mathlib.Data.Fin.Basic
-import Lean.Elab.Tactic.Omega
+module
+public import Mathlib.Data.Fin.Basic
+public import Lean.Elab.Tactic.Omega
+@[expose] public section
 
 /-!
 # Inductive counting in finite directed graphs
@@ -53,7 +55,7 @@ noncomputable def vertexPrefixCount {n : ℕ} (P : Fin n → Prop) : ℕ → ℕ
 
 private theorem vertexPrefixCount_succ {n i : ℕ} (P : Fin n → Prop) (hi : i < n) :
     vertexPrefixCount P (i + 1) = vertexPrefixCount P i + (if P ⟨i, hi⟩ then 1 else 0) := by
-  rw [vertexPrefixCount, dif_pos hi]
+  rw [vertexPrefixCount, dite_eq_left hi]
 
 /-- The specification count of the entire bounded reachability layer. -/
 noncomputable def reachableCount {n : ℕ} (edge : Fin n → Fin n → Bool) (start : Fin n)
@@ -108,7 +110,7 @@ theorem reachMarkScan_sound {n : ℕ} {edge : Fin n → Fin n → Bool} {s : Fin
       (hit = true ↔ prefixHit (CountReach edge s t) query i))
   induction h with
   | start =>
-    refine ⟨le_rfl, (fun he => (Bool.false_ne_true he).elim), fun _ => ?_⟩
+    refine ⟨(Nat.le_refl _), (fun he => (Bool.false_ne_true he).elim), fun _ => ?_⟩
     constructor
     · intro he
       cases he
@@ -120,13 +122,13 @@ theorem reachMarkScan_sound {n : ℕ} {edge : Fin n → Fin n → Bool} {s : Fin
     refine ⟨by omega, fun he => .inl (hforward he), fun he => ?_⟩
     have hmiss : ¬ CountReach edge s t ⟨i, hi⟩ := by
       intro hr
-      rw [if_pos hr] at he
+      rw [ite_eq_left hr] at he
       omega
-    rw [if_neg hmiss, Nat.add_zero] at he
+    rw [ite_eq_right hmiss, Nat.add_zero] at he
     exact (hexact he).trans ⟨Or.inl, fun h => h.elim id (fun hh => (hmiss hh.1).elim)⟩
   | @mark i marked hit hi _ hw ih =>
     obtain ⟨hle, hforward, hexact⟩ := ih
-    rw [vertexPrefixCount_succ _ hi, if_pos hw, prefixHit_succ _ _ hi, Bool.or_eq_true_iff]
+    rw [vertexPrefixCount_succ _ hi, ite_eq_left hw, prefixHit_succ _ _ hi, Bool.or_eq_true_iff]
     refine ⟨by omega, ?_, fun he => ?_⟩
     · rintro (hh | hq)
       · exact .inl (hforward hh)
@@ -152,9 +154,9 @@ theorem reachMarkScan_complete {n : ℕ} (edge : Fin n → Fin n → Bool) (s : 
     obtain ⟨hit, hs⟩ := ih (by omega)
     rw [vertexPrefixCount_succ _ hlt]
     by_cases h : CountReach edge s t ⟨i, hlt⟩
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact ⟨_, .mark hlt hs h⟩
-    · rw [if_neg h, Nat.add_zero]
+    · rw [ite_eq_right h, Nat.add_zero]
       exact ⟨_, .skip hlt hs⟩
 
 /-- The predecessor query used to classify a vertex in the next layer. -/
@@ -192,7 +194,7 @@ theorem reachClassify_iff {n : ℕ} (edge : Fin n → Fin n → Bool) (s : Fin n
   constructor
   · exact hexact hit
   · intro h
-    obtain ⟨b, hb⟩ := reachMarkScan_complete edge s t (reachQuery edge target) n le_rfl
+    obtain ⟨b, hb⟩ := reachMarkScan_complete edge s t (reachQuery edge target) n (Nat.le_refl _)
     have hclass : ReachClassify edge s t previous target b := by
       rw [ReachClassify, hprevious]
       exact hb
@@ -231,9 +233,9 @@ theorem reachNextCount_sound {n : ℕ} {edge : Fin n → Fin n → Bool} {s : Fi
     cases hit with
     | false =>
       have hn : ¬ CountReach edge s (t + 1) ⟨i, hi⟩ := fun hr => Bool.false_ne_true (hbit.mpr hr)
-      simp only [if_neg hn, Bool.toNat_false]
+      simp only [ite_eq_right hn, Bool.toNat_false]
     | true =>
-      simp only [if_pos (hbit.mp rfl), Bool.toNat_true]
+      simp only [ite_eq_left (hbit.mp rfl), Bool.toNat_true]
 
 /-- Each prefix of the next-layer count admits a successful scan. -/
 theorem reachNextCount_complete {n : ℕ} (edge : Fin n → Fin n → Bool) (s : Fin n)
@@ -249,10 +251,10 @@ theorem reachNextCount_complete {n : ℕ} (edge : Fin n → Fin n → Bool) (s :
     have hs := ReachNextCount.advance hlt hit (ih (by omega)) hclass
     rw [vertexPrefixCount_succ _ hlt]
     by_cases h : CountReach edge s (t + 1) ⟨i, hlt⟩
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rw [hbit.mpr h] at hs
       exact hs
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       have hf : hit = false := Bool.eq_iff_iff.mpr ⟨fun ht => (h (hbit.mp ht)).elim,
         fun hf => (Bool.false_ne_true hf).elim⟩
       rw [hf] at hs
@@ -273,18 +275,18 @@ theorem reachableCount_zero {n : ℕ} (edge : Fin n → Fin n → Bool) (s : Fin
   have hp (i : ℕ) (hi : i ≤ n) :
       vertexPrefixCount (CountReach edge s 0) i = if s.val < i then 1 else 0 := by
     induction i with
-    | zero => simp only [vertexPrefixCount, Nat.not_lt_zero, if_false]
+    | zero => simp only [vertexPrefixCount, Nat.not_lt_zero, ite_false]
     | succ i ih =>
       have hlt : i < n := by omega
       rw [vertexPrefixCount_succ _ hlt, ih (by omega), countReach_zero_iff]
       by_cases he : i = s.val
       · have hfin : (⟨i, hlt⟩ : Fin n) = s := Fin.ext he
-        rw [if_pos hfin, if_neg (show ¬ s.val < i by omega), if_pos (show s.val < i + 1 by omega)]
+        rw [ite_eq_left hfin, ite_eq_right (show ¬ s.val < i by omega), ite_eq_left (show s.val < i + 1 by omega)]
       · have hfin : (⟨i, hlt⟩ : Fin n) ≠ s := fun hm => he (congrArg Fin.val hm)
         have heq : (s.val < i + 1) = (s.val < i) := propext (by omega)
-        simp only [if_neg hfin, Nat.add_zero, heq]
+        simp only [ite_eq_right hfin, Nat.add_zero, heq]
   unfold reachableCount
-  rw [hp n le_rfl, if_pos s.isLt]
+  rw [hp n (Nat.le_refl _), ite_eq_left s.isLt]
 
 /-- The outer loop starts with the singleton source layer and carries
 only the step index and the latest count. -/
@@ -307,17 +309,17 @@ theorem reachCountRun_iff {n : ℕ} (edge : Fin n → Fin n → Bool) (s : Fin n
     | zero =>
       rw [reachableCount_zero]
       exact .start
-    | succ t ih => exact .advance ih (reachNextCount_complete edge s t _ rfl n le_rfl)
+    | succ t ih => exact .advance ih (reachNextCount_complete edge s t _ rfl n (Nat.le_refl _))
 
 private theorem vertexPrefixCount_le {n : ℕ} (P : Fin n → Prop) (i : ℕ) :
     vertexPrefixCount P i ≤ i := by
   induction i with
-  | zero => exact le_rfl
+  | zero => exact (Nat.le_refl _)
   | succ i ih =>
     by_cases hi : i < n
     · rw [vertexPrefixCount_succ P hi]
       split <;> omega
-    · rw [vertexPrefixCount, dif_neg hi, Nat.add_zero]
+    · rw [vertexPrefixCount, dite_eq_right hi, Nat.add_zero]
       omega
 
 private theorem vertexPrefixCount_subset {n : ℕ} (P Q : Fin n → Prop)
@@ -325,7 +327,7 @@ private theorem vertexPrefixCount_subset {n : ℕ} (P Q : Fin n → Prop)
     vertexPrefixCount P i ≤ vertexPrefixCount Q i ∧
       (vertexPrefixCount P i = vertexPrefixCount Q i → ∀ v, v.val < i → Q v → P v) := by
   induction i with
-  | zero => exact ⟨le_rfl, fun _ v hv _ => (Nat.not_lt_zero v.val hv).elim⟩
+  | zero => exact ⟨(Nat.le_refl _), fun _ v hv _ => (Nat.not_lt_zero v.val hv).elim⟩
   | succ i ih =>
     obtain ⟨hle, heq⟩ := ih
     by_cases hi : i < n
@@ -337,24 +339,24 @@ private theorem vertexPrefixCount_subset {n : ℕ} (P Q : Fin n → Prop)
             change v.val = i
             omega))
       by_cases hp : P ⟨i, hi⟩
-      · rw [if_pos hp, if_pos (hsub _ hp)]
+      · rw [ite_eq_left hp, ite_eq_left (hsub _ hp)]
         refine ⟨by omega, fun h v hv hq => ?_⟩
         rcases hlast v hv with hlt | rfl
         · exact heq (by omega) v hlt hq
         · exact hp
-      · rw [if_neg hp]
+      · rw [ite_eq_right hp]
         by_cases hq : Q ⟨i, hi⟩
-        · rw [if_pos hq]
+        · rw [ite_eq_left hq]
           exact ⟨by omega, fun h => (by omega : False).elim⟩
-        · simp only [if_neg hq, Nat.add_zero]
+        · simp only [ite_eq_right hq, Nat.add_zero]
           refine ⟨hle, fun h v hv hvq => ?_⟩
           rcases hlast v hv with hlt | rfl
           · exact heq h v hlt hvq
           · exact (hq hvq).elim
     · have hp' : vertexPrefixCount P (i + 1) = vertexPrefixCount P i := by
-        rw [vertexPrefixCount, dif_neg hi, Nat.add_zero]
+        rw [vertexPrefixCount, dite_eq_right hi, Nat.add_zero]
       have hq' : vertexPrefixCount Q (i + 1) = vertexPrefixCount Q i := by
-        rw [vertexPrefixCount, dif_neg hi, Nat.add_zero]
+        rw [vertexPrefixCount, dite_eq_right hi, Nat.add_zero]
       rw [hp', hq']
       exact ⟨hle, fun h v _ hvq => heq h v (by have := v.isLt; omega) hvq⟩
 
@@ -363,7 +365,7 @@ exceeds the number of vertices. -/
 theorem reachMarkScan_bounds {n : ℕ} {edge : Fin n → Fin n → Bool} {s : Fin n}
     {t i marked : ℕ} {query : Fin n → Bool} {hit : Bool}
     (h : ReachMarkScan edge s t query i marked hit) : i ≤ n ∧ marked ≤ i := by
-  refine ⟨?_, (reachMarkScan_sound h).1.trans (vertexPrefixCount_le _ i)⟩
+  refine ⟨?_, Nat.le_trans (reachMarkScan_sound h).1 (vertexPrefixCount_le _ i)⟩
   cases h with
   | start => exact Nat.zero_le _
   | skip hi _ => exact Nat.succ_le_of_lt hi
@@ -374,7 +376,7 @@ its scan index. -/
 theorem reachNextCount_bounds {n : ℕ} {edge : Fin n → Fin n → Bool} {s : Fin n}
     {t previous i acc : ℕ} (hprevious : previous = reachableCount edge s t)
     (h : ReachNextCount edge s t previous i acc) : i ≤ n ∧ acc ≤ i := by
-  refine ⟨?_, (reachNextCount_sound hprevious h).le.trans (vertexPrefixCount_le _ i)⟩
+  refine ⟨?_, (by rw [reachNextCount_sound hprevious h]; exact vertexPrefixCount_le _ i)⟩
   cases h with
   | start => exact Nat.zero_le _
   | advance hi _ _ _ => exact Nat.succ_le_of_lt hi
@@ -391,14 +393,14 @@ theorem countReach_horizon_iff {n : ℕ} (edge : Fin n → Fin n → Bool) (s v 
     by_contra h
     have hgrow (m : ℕ) (hm : m ≤ n) : m + 1 ≤ reachableCount edge s m := by
       induction m with
-      | zero => exact (reachableCount_zero edge s).ge
+      | zero => rw [reachableCount_zero edge s]; exact Nat.le_refl _
       | succ m ih =>
         have hle := ih (by omega)
         have hmono : reachableCount edge s m ≤ reachableCount edge s (m + 1) := (hcount m).1
         have hne : reachableCount edge s m ≠ reachableCount edge s (m + 1) :=
           fun he => h ⟨m, by omega, he⟩
         omega
-    have hlo := hgrow n le_rfl
+    have hlo := hgrow n (Nat.le_refl _)
     have hhi : reachableCount edge s n ≤ n := vertexPrefixCount_le _ n
     omega
   obtain ⟨t, ht, hflat⟩ := hflat
@@ -423,7 +425,7 @@ theorem countReach_horizon_iff {n : ℕ} (edge : Fin n → Fin n → Bool) (s v 
     · exact countReach_mono hmn hm
     · obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (show t ≤ m by omega)
       rw [hd] at hm
-      exact countReach_mono ht.le ((hstable d v).mp hm)
+      exact countReach_mono (Nat.le_of_lt ht) ((hstable d v).mp hm)
 
 /-- The complete induction and one final scan decide whether no
 reachable vertex satisfies a given Boolean target predicate. -/
@@ -445,7 +447,7 @@ theorem reachCountReject_iff {n : ℕ} (edge : Fin n → Fin n → Bool) (s : Fi
   · intro h
     let acc := reachableCount edge s n
     have hrun := (reachCountRun_iff edge s n acc).mpr rfl
-    obtain ⟨b, hb⟩ := reachMarkScan_complete edge s n query n le_rfl
+    obtain ⟨b, hb⟩ := reachMarkScan_complete edge s n query n (Nat.le_refl _)
     cases b with
     | false => exact ⟨acc, hrun, hb⟩
     | true => exact (h (hall.mp ((reachMarkScan_sound hb).2.1 rfl))).elim

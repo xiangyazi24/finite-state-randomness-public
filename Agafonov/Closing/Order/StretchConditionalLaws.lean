@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.VectorInformation
-import Agafonov.Closing.Order.SampleEntropy
+module
+public import Agafonov.Algthermo.VectorInformation
+public import Agafonov.Closing.Order.SampleEntropy
+@[expose] public section
 
 /-!
 # Conditional laws of stretched phases
@@ -69,7 +71,7 @@ theorem stretch_root_entropy_le {Z : Type*} [Fintype Z] (p : (Z → Fin 2) → �
     intro w v h
     funext i
     have H := congrFun h i.val
-    simpa only [fill, dif_pos i.property] using H
+    simpa only [fill, dite_eq_left i.property] using H
   have H (w : Z → Fin 2) (hw : p w ≠ 0) : w ∈ Set.range fill := by
     refine ⟨fun i => w i.val, ?_⟩
     funext i

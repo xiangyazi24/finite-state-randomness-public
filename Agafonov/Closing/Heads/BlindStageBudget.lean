@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindStageJointGood
+module
+public import Agafonov.Closing.Heads.BlindStageJointGood
+@[expose] public section
 
 /-!
 # Numerical budgets for the prepared blind extension

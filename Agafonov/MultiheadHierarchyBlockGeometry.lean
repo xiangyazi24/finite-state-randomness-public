@@ -1,11 +1,13 @@
-import Agafonov.MultiheadHierarchyCommon
-import Agafonov.MultiheadHierarchyDirectionAssembly
-import Agafonov.MultiheadHierarchySlopes
-import Agafonov.MultiheadPositionalSpeed
-import Agafonov.MultiheadHierarchyBoundedCorridors
-import Agafonov.MultiheadHierarchyExternalPaths
-import Agafonov.MultiheadHierarchyExpansion
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.MultiheadHierarchyCommon
+public import Agafonov.MultiheadHierarchyDirectionAssembly
+public import Agafonov.MultiheadHierarchySlopes
+public import Agafonov.MultiheadPositionalSpeed
+public import Agafonov.MultiheadHierarchyBoundedCorridors
+public import Agafonov.MultiheadHierarchyExternalPaths
+public import Agafonov.MultiheadHierarchyExpansion
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Uniform block geometry for the multi-head hierarchy

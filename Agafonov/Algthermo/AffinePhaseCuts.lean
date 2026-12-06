@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PastContextRefinement
+module
+public import Agafonov.Algthermo.PastContextRefinement
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

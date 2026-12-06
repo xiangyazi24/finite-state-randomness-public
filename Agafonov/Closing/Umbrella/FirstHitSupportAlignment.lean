@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.WindowContraction
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.WindowContraction
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Projective contraction and first-hit support alignment
@@ -64,7 +66,7 @@ theorem caseTwo_hilbert_minorant {m : ℕ}
     change (if h : E.Nonempty then
       E.sup' h (fun i => Real.log (u i / v i)) -
         E.inf' h (fun i => Real.log (u i / v i)) else 0) ≤ ε at hHilbert
-    simpa only [dif_pos hE] using hHilbert
+    simpa only [dite_eq_left hE] using hHilbert
   obtain ⟨j, hj, hju⟩ :=
     caseTwo_unitRows_exists_ge E hE u v hu hv hMassU hMassV
   have hratio : 1 ≤ u j / v j :=
@@ -158,7 +160,7 @@ theorem caseTwo_packedWindows_ae {q m : ℕ}
 a normalized common-support comparison to a stable unit row.
 It is the finite-word event whose asymptotic probability must be
 obtained from packed pseudo-mixing contractions in Claim 5. -/
-private def caseTwoProjectiveGood {q m N : ℕ}
+def caseTwoProjectiveGood {q m N : ℕ}
     (M : Fin q → Matrix (Fin m) (Fin m) ℝ)
     (ε : ℝ) (z : Fin N → Fin q) : Prop :=
   ∀ i : Fin m,

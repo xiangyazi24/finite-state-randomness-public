@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownBlockEntropy
+module
+public import Agafonov.Algthermo.PushdownBlockEntropy
+@[expose] public section
 
 /-! Extremal times at which a block visits or crosses a prescribed stack height. -/
 

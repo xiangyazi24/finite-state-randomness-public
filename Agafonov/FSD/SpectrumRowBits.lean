@@ -1,6 +1,8 @@
-import Agafonov.FSD.StatementsDLLM
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fin.Basic
+module
+public import Agafonov.FSD.StatementsDLLM
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fin.Basic
+@[expose] public section
 
 /-!
 # Uniform bit windows of a complete row cycle
@@ -38,9 +40,9 @@ private theorem row_window_observes_middle (c k i : ℕ)
     (p : (Fin (2 ^ c) × Fin (2 ^ k)) × Fin (2 ^ i)) (j : Fin k) :
     (2 ^ i * (2 ^ k * p.1.1.val + p.1.2.val) + p.2.val).testBit (i + j.val) =
       p.1.2.val.testBit j.val := by
-  rw [Nat.testBit_two_pow_mul_add _ p.2.isLt, if_neg (by omega),
+  rw [Nat.testBit_two_pow_mul_add _ p.2.isLt, ite_eq_right (by omega),
     Nat.add_sub_cancel_left, Nat.testBit_two_pow_mul_add _ p.1.2.isLt,
-    if_pos j.isLt]
+    ite_eq_left j.isLt]
 
 private theorem row_window_middle_sum (c k i : ℕ) (u : Fin k → Fin 2) :
     (∑ p : (Fin (2 ^ c) × Fin (2 ^ k)) × Fin (2 ^ i),
@@ -60,9 +62,9 @@ private theorem row_window_middle_sum (c k i : ℕ) (u : Fin k → Fin 2) :
   rw [Fintype.sum_prod_type]
   have hs : (∑ q : Fin (2 ^ k), if q = v then (2 : ℝ) ^ i else 0) = (2 : ℝ) ^ i := by
     rw [Finset.sum_eq_single v]
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
     · intro q _ hq
-      rw [if_neg hq]
+      rw [ite_eq_right hq]
     · simp
   simp [hs, pow_add, nsmul_eq_mul]
 

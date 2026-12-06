@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorClockBands
-import Agafonov.Closing.Heads.SelectorFreeDrift
+module
+public import Agafonov.Closing.Heads.SelectorClockBands
+public import Agafonov.Closing.Heads.SelectorFreeDrift
+@[expose] public section
 
 /-!
 # Uniform physical duration range for the paired free clocks
@@ -131,11 +133,11 @@ theorem selectorPairedCount_max_tail {q : ℕ} (R : SelectionRule 2 1 (Fin q))
     · refine Set.mem_iUnion.mpr ⟨(⟨n,by omega⟩,true),?_⟩
       change τ+2*M < sign true*e
       rw [abs_of_nonneg he] at hx
-      simpa only [sign,if_true,one_mul] using hx
+      simpa only [sign,ite_true,one_mul] using hx
     · refine Set.mem_iUnion.mpr ⟨(⟨n,by omega⟩,false),?_⟩
       change τ+2*M < sign false*e
       rw [abs_of_neg (lt_of_not_ge he)] at hx
-      simpa only [sign,Bool.false_eq_true,if_false,neg_one_mul] using hx
+      simpa only [sign,Bool.false_eq_true,ite_false,neg_one_mul] using hx
   have hrow (i : Fin (H+1) × Bool) : μ (E i) ≤ c := by
     by_cases hn : i.1.val = 0
     · have he : E i = ∅ := by
@@ -162,7 +164,7 @@ theorem selectorPairedCount_max_tail {q : ℕ} (R : SelectionRule 2 1 (Fin q))
   calc
     _ ≤ μ (⋃ i, E i) := measure_mono hsub
     _ ≤ ∑' i, μ (E i) := measure_iUnion_le _
-    _ ≤ ∑' _ : Fin (H+1) × Bool, c := ENNReal.tsum_le_tsum hrow
+    _ ≤ ∑' _ : Fin (H+1) × Bool, c := tsum_le_tsum hrow
     _ = _ := by
       rw [tsum_fintype]
       simp only [Finset.sum_const,Finset.card_univ,Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,nsmul_eq_mul,Nat.mul_comm,c]
@@ -193,13 +195,13 @@ theorem selectorPairedClock_range_tail {q : ℕ} (R : SelectionRule 2 1 (Fin q))
       apply hn
       left
       refine ⟨w.1.length,hw.1,?_⟩
-      simpa only [Bool.false_eq_true,if_false,hx.1] using he
+      simpa only [Bool.false_eq_true,ite_false,hx.1] using he
     have h₁ : |(selectorFreeCount R s.2 w.2 : ℝ)-δ*w.2.length| ≤ τ+2*M := by
       by_contra! he
       apply hn
       right
       refine ⟨w.2.length,hw.2.1,?_⟩
-      simpa only [if_true,hx.2] using he
+      simpa only [ite_true,hx.2] using he
     exact (not_lt_of_ge (selectorClockWords_delta_le R s k H w hw δ (τ+2*M) hδ h₀ h₁)) hdelta
   have h₀ := selectorPairedCount_max_tail R s.1 false δ M B τ hM hB hτ H hH
     (fun n hn σ hσ => htail s.1 hs false n hn τ σ hτ hσ)

@@ -1,6 +1,8 @@
-import Agafonov.FiniteStateDimension
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+public import Agafonov.FiniteStateDimension
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+@[expose] public section
 
 /-!
 # Extended-real finite-state gale values

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussRulerMove
-import Agafonov.Closing.Holzer2.BussTapeEmbed
+module
+public import Agafonov.Closing.Holzer2.BussRulerMove
+public import Agafonov.Closing.Holzer2.BussTapeEmbed
+@[expose] public section
 
 /-!
 # Moving a Buss head with a saved length ruler
@@ -15,11 +17,11 @@ open Agafonov.Holzer Agafonov.Holzer.Logspace
 
 noncomputable section
 
-private abbrev localRulerMove {t : ℕ} (C : ℕ) (dst : Fin (t + 2)) (dir : Move) :
+abbrev localRulerMove {t : ℕ} (C : ℕ) (dst : Fin (t + 2)) (dir : Move) :
     BussRoutine 1 t (bussRulerMove C dst dir).control :=
   BussRoutine.ofMachine (bussRulerMove C dst dir)
 
-private abbrev mountedRulerSwap {t : ℕ} (saved : Fin (t + 2)) :
+abbrev mountedRulerSwap {t : ℕ} (saved : Fin (t + 2)) :
     Fin (t + 2) ↪ Fin (t + 2) :=
   (Equiv.swap 0 saved).toEmbedding
 
@@ -108,7 +110,11 @@ theorem bussMountedRulerMove_run {t : ℕ} (saved : Fin (t + 2)) (C : ℕ)
   rw [ho] at hr
   have hb := (bussTapeEmbed_blocked_of_query F E hno w (time + (2 * e + C + 5))
     last heads cells).mpr hstop
-  exact ⟨by simpa only [Option.map_some, hi] using hr, by rwa [ho] at hb⟩
+  refine ⟨?_, by rwa [ho] at hb⟩
+  change bussContinue (F.embedTapes E).toMachine w time
+    (some (bussMountedRulerMoveEntry saved C dst dir heads cells)) (2 * e + C + 5) = _
+  exact (congrArg (fun z => bussContinue (F.embedTapes E).toMachine w time
+    (some z) (2 * e + C + 5)) hi).symm.trans hr
 
 /-- The mounted movement leaves all cells and all other heads in place. -/
 theorem bussMountedRulerMoveExit_tapes {t : ℕ} (saved : Fin (t + 2)) (C : ℕ)

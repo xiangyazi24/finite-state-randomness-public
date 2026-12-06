@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.GibbsLikelihood
+module
+public import Agafonov.Algthermo.GibbsLikelihood
+@[expose] public section
 
 /-!
 # Substochastic word masses

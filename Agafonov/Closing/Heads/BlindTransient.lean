@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.BlindClassEntrance
-import Agafonov.Closing.Heads.FiniteUniformLaw
-import Agafonov.Closing.Heads.FairRootCylinders
-import Agafonov.Closing.Heads.FairWindowIndependence
+module
+public import Agafonov.Closing.Heads.BlindClassEntrance
+public import Agafonov.Closing.Heads.FiniteUniformLaw
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Agafonov.Closing.Heads.FairWindowIndependence
+@[expose] public section
 
 /-!
 # Geometric transient bound for erased blind movements

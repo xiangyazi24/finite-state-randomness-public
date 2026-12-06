@@ -1,10 +1,12 @@
 -- Agafonov/Becher/Bch43JoinWitness.lean
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch22PlainCompression
-import Agafonov.Becher.Bch32OracleCode
-import Agafonov.Becher.Bch41Join
-import Agafonov.Becher.EvenSelfSimilarNormal
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch22PlainCompression
+public import Agafonov.Becher.Bch32OracleCode
+public import Agafonov.Becher.Bch41Join
+public import Agafonov.Becher.EvenSelfSimilarNormal
+@[expose] public section
 
 /-!
 # A normal join with dependent coordinates
@@ -51,7 +53,7 @@ private theorem evenProjection_next (x : ℕ → Fin 2) (t : ℕ) :
   have hlt : t % 2 < 2 := Nat.mod_lt t (by omega)
   have hmod : t % 2 = 0 ∨ t % 2 = 1 := by omega
   simp only [Transducer.next, evenProjectionTransducer, evenProjectionConfig,
-    input1, Finset.mem_univ, if_true]
+    input1, Finset.mem_univ, ite_true]
   rcases hmod with heven | hodd
   · have hnext : (t + 1) % 2 = 1 := by omega
     have hcount : (t + 1 + 1) / 2 = (t + 1) / 2 + 1 := by omega
@@ -64,7 +66,7 @@ private theorem evenProjection_next (x : ℕ → Fin 2) (t : ℕ) :
         prefixList (fun n : ℕ => x (2 * n)) ((t + 1) / 2) ++ [x t] =
           prefixList (fun n : ℕ => x (2 * n)) ((t + 1 + 1) / 2) := by
       rw [hcount, prefixList_succ, hidx]
-    rw [if_pos heven, Option.map_some]
+    rw [ite_eq_left heven, Option.map_some]
     apply congrArg some
     refine (Config.mk.injEq _ _ _ _ _ _).mpr ⟨hstate, rfl, hword⟩
   · have hnext : (t + 1) % 2 = 0 := by omega
@@ -74,7 +76,7 @@ private theorem evenProjection_next (x : ℕ → Fin 2) (t : ℕ) :
         ⟨(t + 1) % 2, Nat.mod_lt _ (by omega)⟩ := by
       apply Fin.ext
       exact hnext.symm
-    rw [if_neg hnot, Option.map_some]
+    rw [ite_eq_right hnot, Option.map_some]
     apply congrArg some
     refine (Config.mk.injEq _ _ _ _ _ _).mpr ⟨hstate, rfl, ?_⟩
     show prefixList (fun n : ℕ => x (2 * n)) ((t + 1) / 2) ++ [] = _

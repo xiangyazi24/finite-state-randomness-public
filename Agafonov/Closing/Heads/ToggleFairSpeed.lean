@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.ToggleNeutrality
-import Agafonov.Closing.Heads.PredictableSignSum
+module
+public import Agafonov.Closing.Heads.ToggleNeutrality
+public import Agafonov.Closing.Heads.PredictableSignSum
+@[expose] public section
 
 /-!
 # Uniform fair speed of the toggle

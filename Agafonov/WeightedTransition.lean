@@ -1,7 +1,9 @@
-import Agafonov.WeightedNormality
-import Agafonov.RecurrentComponent
-import Mathlib.LinearAlgebra.Matrix.Stochastic
-import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
+module
+public import Agafonov.WeightedNormality
+public import Agafonov.RecurrentComponent
+public import Mathlib.LinearAlgebra.Matrix.Stochastic
+public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
+@[expose] public section
 
 /-!
 # The finite Markov matrix induced by Bernoulli letters

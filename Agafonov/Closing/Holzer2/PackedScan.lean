@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.PackedRotation
-import Agafonov.Holzer.UnaryRM
+module
+public import Agafonov.Closing.Holzer2.PackedRotation
+public import Agafonov.Holzer.UnaryRM
+@[expose] public section
 
 /-!
 # Finite-control scans of circular digit sequences
@@ -58,7 +60,7 @@ theorem ct_scanPackedGroups {K B : ℕ} {σ : Type} [Fintype σ] {w : List Bool}
     refine ct_loop_unfold _ _ _ _ (ct_bind
       (ct_rotateGroup hB u s hus (update state) d trail hN' c hu hs) ?_)
     intro out v _ ⟨ho, hv, hvs, hvf⟩
-    rw [ho, hd, if_pos rfl]
+    rw [ho, hd, ite_eq_left rfl]
     exact ct_ret ⟨rfl, hv, hvs, hvf⟩
   | more d ds hd _ ih =>
     have hN' : w.length = B ^ ((ds ++ trail).length + 1) := by
@@ -69,7 +71,7 @@ theorem ct_scanPackedGroups {K B : ℕ} {σ : Type} [Fintype σ] {w : List Bool}
     refine ct_loop_unfold _ _ _ _ (ct_bind
       (ct_rotateGroup hB u s hus (update state) d (ds ++ trail) hN' c hu hs) ?_)
     intro out v _ ⟨ho, hv, hvs, hvf⟩
-    rw [ho, hd, if_neg Bool.false_ne_true]
+    rw [ho, hd, ite_eq_right Bool.false_ne_true]
     apply ct_ret
     have hN'' : w.length = B ^ (ds.length + (trail ++ [(update state d).1]).length) := by
       rw [hN, List.length_cons, List.length_append, List.length_singleton]

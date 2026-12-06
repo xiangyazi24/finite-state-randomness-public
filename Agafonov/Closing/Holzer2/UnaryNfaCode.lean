@@ -1,6 +1,8 @@
-import Agafonov.Holzer.LayerGapConfigSlots
-import Agafonov.Holzer.NondeterministicHierarchy
-import Mathlib.Data.Nat.Pairing
+module
+public import Agafonov.Holzer.LayerGapConfigSlots
+public import Agafonov.Holzer.NondeterministicHierarchy
+public import Mathlib.Data.Nat.Pairing
+@[expose] public section
 
 /-!
 # Binary codes for nondeterministic unary head tables
@@ -16,7 +18,7 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private def unaryTapeCode : HolzerTapeSym (Fin 1) ≃ Fin 3 where
+def unaryTapeCode : HolzerTapeSym (Fin 1) ≃ Fin 3 where
   toFun
     | .left => 0
     | .letter _ => 1
@@ -29,31 +31,31 @@ private def unaryTapeCode : HolzerTapeSym (Fin 1) ≃ Fin 3 where
     | letter a => rw [Subsingleton.elim a (0 : Fin 1)]; rfl
   right_inv i := by fin_cases i <;> rfl
 
-private def unaryViewCode (k : ℕ) : HolzerView (Fin 1) k ≃ Fin (3 ^ k) :=
+def unaryViewCode (k : ℕ) : HolzerView (Fin 1) k ≃ Fin (3 ^ k) :=
   (Equiv.piCongrRight (fun _ : Fin k => unaryTapeCode)).trans
     (layerGapDigitsEquiv 3 k (by decide))
 
-private abbrev UnaryTableQuery (k q : ℕ) :=
+abbrev UnaryTableQuery (k q : ℕ) :=
   Fin q ⊕ ((Fin q × HolzerView (Fin 1) k) × HolzerAction k q)
 
-private def unaryTableWidth (k q : ℕ) : ℕ := q + (q * 3 ^ k) * (q * 3 ^ k)
+def unaryTableWidth (k q : ℕ) : ℕ := q + (q * 3 ^ k) * (q * 3 ^ k)
 
-private def unaryQueryCode (k q : ℕ) : UnaryTableQuery k q ≃ Fin (unaryTableWidth k q) :=
+def unaryQueryCode (k q : ℕ) : UnaryTableQuery k q ≃ Fin (unaryTableWidth k q) :=
   let row := (Equiv.prodCongr (Equiv.refl (Fin q)) (unaryViewCode k)).trans finProdFinEquiv
   let cell := (Equiv.prodCongr row (layerGapActionEquiv k q)).trans finProdFinEquiv
   (Equiv.sumCongr (Equiv.refl _) cell).trans finSumFinEquiv
 
-private def unaryMaskHolds {k q : ℕ} (M : HolzerMachine (Fin 1) k q) :
+def unaryMaskHolds {k q : ℕ} (M : HolzerMachine (Fin 1) k q) :
     UnaryTableQuery k q → Prop
   | .inl s => s ∈ M.final
   | .inr ((s, v), a) => a ∈ M.instruction s v
 
-private def unaryTableMask {k q : ℕ} (M : HolzerMachine (Fin 1) k q) : ℕ := by
+def unaryTableMask {k q : ℕ} (M : HolzerMachine (Fin 1) k q) : ℕ := by
   classical
   exact headRadixValue 2 (fun i =>
     if unaryMaskHolds M ((unaryQueryCode k q).symm i) then 1 else 0)
 
-private def unaryMaskBit {k q : ℕ} (n : ℕ) (x : UnaryTableQuery k q) : ℕ :=
+def unaryMaskBit {k q : ℕ} (n : ℕ) (x : UnaryTableQuery k q) : ℕ :=
   n / 2 ^ (unaryQueryCode k q x).val % 2
 
 private theorem unaryMaskBit_correct {k q : ℕ} (M : HolzerMachine (Fin 1) k q)
@@ -73,7 +75,7 @@ private theorem unaryMaskBit_correct {k q : ℕ} (M : HolzerMachine (Fin 1) k q)
 
 local instance unaryCodeDirectionFintype : Fintype HolzerDir := unaryNfaDirFintype
 
-private def unaryTableFromMask {k q : ℕ} (s : Fin q) (mask : ℕ) :
+def unaryTableFromMask {k q : ℕ} (s : Fin q) (mask : ℕ) :
     HolzerMachine (Fin 1) k q :=
   ⟨s, Finset.univ.filter (fun a => unaryMaskBit (k := k) mask (.inl a) = 1),
     fun a v => Finset.univ.filter (fun m => unaryMaskBit mask (.inr ((a, v), m)) = 1)⟩
@@ -114,7 +116,7 @@ theorem unaryNfaDecode_number {k q : ℕ} (M : HolzerMachine (Fin 1) k q) :
   generalize hp : Nat.unpair (Nat.pair q (Nat.pair M.start.val (unaryTableMask M))) = fields
   rw [Nat.unpair_pair] at hp
   subst fields
-  simp only [dif_pos hq, Nat.unpair_pair]
+  simp only [dite_eq_left hq, Nat.unpair_pair]
   have hs : (⟨M.start.val % q, Nat.mod_lt _ hq⟩ : Fin q) = M.start :=
     Fin.ext (Nat.mod_eq_of_lt M.start.isLt)
   rw [hs, unaryTableFromMask_correct]

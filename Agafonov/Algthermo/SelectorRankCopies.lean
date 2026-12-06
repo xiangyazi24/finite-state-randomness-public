@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.SelectorCausalWords
-import Agafonov.Algthermo.AdaptiveCapitalRate
-import Agafonov.AdaptiveEmbedding
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.SelectorCausalWords
+public import Agafonov.Algthermo.AdaptiveCapitalRate
+public import Agafonov.AdaptiveEmbedding
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Ordered copies on the selected tape
@@ -80,7 +82,7 @@ def rankCopyTape (g : ℕ → ℕ) (E O : ℕ → Fin 2) (n : ℕ) : Fin 2 :=
 theorem rankCopyTape_even (g : ℕ → ℕ) (E O : ℕ → Fin 2) (i : ℕ) :
     rankCopyTape g E O (2*i)=E i := by
   unfold rankCopyTape
-  rw [if_pos (show (2*i)%2=0 by omega),show (2*i)/2=i by omega]
+  rw [ite_eq_left (show (2*i)%2=0 by omega),show (2*i)/2=i by omega]
 
 theorem rankCopyTape_copied (g : ℕ → ℕ) (E O : ℕ → Fin 2) (i : ℕ)
     (h : rankCopyExceptions g (i+1)=rankCopyExceptions g i) :
@@ -95,7 +97,7 @@ theorem rankCopyTape_copied (g : ℕ → ℕ) (E O : ℕ → Fin 2) (i : ℕ)
     omega
   rw [rankCopyTape_even,he]
   unfold rankCopyTape
-  rw [if_neg (show (2*i+1)%2 ≠ 0 by omega),show (2*i+1)/2=i by omega,if_neg hc]
+  rw [ite_eq_right (show (2*i+1)%2 ≠ 0 by omega),show (2*i+1)/2=i by omega,ite_eq_right hc]
 
 /-- On a rank tape with a finite initial word of length L, this
 counts incorrect predictions at the odd steps. -/
@@ -129,7 +131,7 @@ theorem rankCopyMisses_le_exceptions (x : ℕ → Fin 2) (L : ℕ) (F : ℕ → 
         · have hmatch : x (L+2*i+1)=x (L+2*(i-rankCopyMisses x L i)) := by
             rw [he]
             exact hcopy i hs
-          rw [rankCopyMisses,if_pos hmatch,hs]
+          rw [rankCopyMisses,ite_eq_left hmatch,hs]
           exact ih
         · rw [rankCopyMisses,hs]
           split <;> omega
@@ -233,7 +235,7 @@ private theorem rankCopy_run_waiting (L : ℕ) (x : ℕ → Fin 2) (n : ℕ) (hn
             fun _ => n+(rankCopyAdvance (rankCopyWaiting L n) (x n) (x n)).2.toNat) :=
           rankCopy_run_next L x n n _ h
         _ = _ := by
-          simp only [rankCopyAdvance,if_neg hne,hdec,Bool.toNat_true]
+          simp only [rankCopyAdvance,ite_eq_right hne,hdec,Bool.toNat_true]
           rfl
 
 private theorem rankCopy_run_aligned (L : ℕ) (x : ℕ → Fin 2) :
@@ -295,7 +297,7 @@ private theorem rankCopy_pair_step (L : ℕ) (x : ℕ → Fin 2) (t p : ℕ) (c 
       rankCopy_run_next L x (t+1) (p+1) _ hmid
     have he := rankCopy_cap_next L x (t+1) (p+1) _ hmid
     rw [rankCopy_factor_even,mul_one] at he
-    exact ⟨by simpa only [if_pos h] using hlast,he.trans hc⟩
+    exact ⟨by simpa only [ite_eq_left h] using hlast,he.trans hc⟩
   · have hmid : (rankCopyGambler L).run x (t+1)=(rankCopyEven L (some c),fun _ => p) := by
       simpa [rankCopyAdvance,rankCopyOdd,h] using H
     have hlast : (rankCopyGambler L).run x (t+2)=
@@ -303,7 +305,7 @@ private theorem rankCopy_pair_step (L : ℕ) (x : ℕ → Fin 2) (t p : ℕ) (c 
       rankCopy_run_next L x (t+1) p _ hmid
     have he := rankCopy_cap_next L x (t+1) p _ hmid
     rw [rankCopy_factor_even,mul_one] at he
-    exact ⟨by simpa only [if_neg h] using hlast,he.trans hc⟩
+    exact ⟨by simpa only [ite_eq_right h] using hlast,he.trans hc⟩
 
 /-- At each odd prediction the trailer is one cell beyond the even
 source whose letter is cached. An incorrect prediction stalls the
@@ -326,20 +328,20 @@ private theorem rankCopy_odd_invariant (L : ℕ) (x : ℕ → Fin 2) (i : ℕ) :
       by_cases h : x t=c
       · have hm : rankCopyMisses x L (i+1)=rankCopyMisses x L i := by
           rw [rankCopyMisses]
-          exact if_pos h
+          exact ite_eq_left h
         have hp : L+2*(i+1-rankCopyMisses x L (i+1))=p+1 := by
           rw [hm]
           dsimp [p]
           omega
         rw [hp]
-        simpa only [if_pos h] using H
+        simpa only [ite_eq_left h] using H
       · have hm : rankCopyMisses x L (i+1)=rankCopyMisses x L i+1 := by
           rw [rankCopyMisses]
-          exact if_neg h
+          exact ite_eq_right h
         have hp : L+2*(i+1-rankCopyMisses x L (i+1))=
             L+2*(i-rankCopyMisses x L i) := by rw [hm]; omega
         rw [hp]
-        simpa only [if_neg h] using H
+        simpa only [ite_eq_right h] using H
 
 /-- The capital at an odd prediction depends only on the number of
 earlier incorrect predictions. The initial segment costs nothing. -/
@@ -363,17 +365,17 @@ private theorem rankCopy_odd_capital (L : ℕ) (x : ℕ → Fin 2) (i : ℕ) :
       by_cases h : x t=c
       · have hm : rankCopyMisses x L (i+1)=rankCopyMisses x L i := by
           rw [rankCopyMisses]
-          exact if_pos h
+          exact ite_eq_left h
         have he : i + 1 - rankCopyMisses x L i =
             i - rankCopyMisses x L i + 1 := by omega
-        rw [if_pos h, hm, he, pow_succ]
+        rw [ite_eq_left h, hm, he, pow_succ]
         ring
       · have hm : rankCopyMisses x L (i+1)=rankCopyMisses x L i+1 := by
           rw [rankCopyMisses]
-          exact if_neg h
+          exact ite_eq_right h
         have he : i + 1 - (rankCopyMisses x L i + 1) =
             i - rankCopyMisses x L i := by omega
-        rw [if_neg h, hm, he, pow_succ]
+        rw [ite_eq_right h, hm, he, pow_succ]
         ring
 
 /-- Sparse exceptional odd ranks give a two-head exponential

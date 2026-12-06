@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorFreeCycles
+module
+public import Agafonov.Algthermo.SelectorFreeCycles
+@[expose] public section
 
 /-!
 # Uniform retained supply in a prescribed adaptive world
@@ -41,7 +43,7 @@ theorem selectorFreeCount_forcing_word {q : ℕ} (R : SelectionRule 2 1 (Fin q))
       obtain ⟨v,hv⟩ := hC.2.2 p hp t ht
       have hOne : selectorFreeCount R t [(0,0)] = 1 := by
         change (if R.accepts t.1 then ([(0,0)] : List StageLabels) else []).length = 1
-        rw [if_pos ha]
+        rw [ite_eq_left ha]
         rfl
       refine ⟨w++(v++[(0,0)]),?_⟩
       intro z hz
@@ -76,10 +78,10 @@ theorem selectorFreeCount_ge_word_matches {q : ℕ} (R : SelectionRule 2 1 (Fin 
     simp only [Finset.card_filter,Finset.sum_range_succ] at ih ⊢
     by_cases h : v = w
     · change _ + (if v = w then 1 else 0) ≤ _
-      rw [if_pos h,h]
+      rw [ite_eq_left h,h]
       exact Nat.add_le_add ih (hw p hp)
     · change _ + (if v = w then 1 else 0) ≤ _
-      rw [if_neg h,Nat.add_zero]
+      rw [ite_eq_right h,Nat.add_zero]
       exact ih.trans (Nat.le_add_right _ _)
 
 end Agafonov.Closing.Heads

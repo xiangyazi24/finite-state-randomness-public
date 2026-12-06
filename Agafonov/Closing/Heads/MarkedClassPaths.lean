@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.MarkedMacroPaths
+module
+public import Agafonov.Closing.Heads.MarkedMacroPaths
+@[expose] public section
 
 /-!
 # The marked subgraph of a closed selector class
@@ -93,7 +95,7 @@ theorem markedClassPath_realize {Q A : Type} {B : Type*} (step : Q → A → Q)
       obtain ⟨u,hu,hutag,hlen⟩ := ih r f hpath
       refine ⟨(a::trail)++u,?_,?_,?_⟩
       · rw [List.foldl_append,List.foldl_cons,hend,hu]
-      · rw [markedTagWord_append,List.foldl_cons,hend,hutag,markedTagWord,if_pos hp,ha,
+      · rw [markedTagWord_append,List.foldl_cons,hend,hutag,markedTagWord,ite_eq_left hp,ha,
           markedTagWord_eq_nil_of_unmarked step mark letter (step p.val.val a) trail hno]
         rfl
       · rw [List.length_append,List.length_cons,Nat.cast_add,Nat.cast_add,Nat.cast_one,hlen]

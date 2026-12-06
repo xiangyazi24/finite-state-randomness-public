@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.DensityPerturbation
-import Agafonov.Closing.Energy.ReturnWindowCovariance
+module
+public import Agafonov.Closing.Energy.DensityPerturbation
+public import Agafonov.Closing.Energy.ReturnWindowCovariance
+@[expose] public section
 
 /-!
 # Finite-event mass under planting

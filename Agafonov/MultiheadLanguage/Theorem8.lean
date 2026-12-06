@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.Theorem8Claims
-import Agafonov.MultiheadLanguage.ChecksKProof
-import Agafonov.MultiheadLanguage.ObliviousProof
+module
+public import Agafonov.MultiheadLanguage.Theorem8Claims
+public import Agafonov.MultiheadLanguage.ChecksKProof
+public import Agafonov.MultiheadLanguage.ObliviousProof
+@[expose] public section
 
 /-!
 # Assembly of the cell-equation recognizer

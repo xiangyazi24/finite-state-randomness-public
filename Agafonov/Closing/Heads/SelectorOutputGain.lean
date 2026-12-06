@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorHalfScore
-import Agafonov.Closing.Heads.SelectorSparseCopyBlock
+module
+public import Agafonov.Closing.Heads.SelectorHalfScore
+public import Agafonov.Closing.Heads.SelectorSparseCopyBlock
+@[expose] public section
 
 /-!
 # Linear tested copies from two half-stage supplies

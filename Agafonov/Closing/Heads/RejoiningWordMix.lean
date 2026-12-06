@@ -1,8 +1,10 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FinCases
+module
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Mixing two rejoining finite words
@@ -23,7 +25,7 @@ def rejoiningWordSwitch {W : Type*} [DecidableEq W] (u v : W) (p : W × Fin 2) :
   else if p.1 = v then (if p.2 = 0 then u else v,1)
   else p
 
-private theorem rejoiningWordSwitch_involutive {W : Type*} [DecidableEq W]
+theorem rejoiningWordSwitch_involutive {W : Type*} [DecidableEq W]
     {u v : W} (h : u ≠ v) : Function.Involutive (rejoiningWordSwitch u v) := by
   rintro ⟨w,b⟩
   have h' : v ≠ u := Ne.symm h

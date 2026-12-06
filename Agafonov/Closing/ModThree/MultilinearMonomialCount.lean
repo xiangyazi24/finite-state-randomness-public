@@ -3,10 +3,12 @@ Adapted from formalcs/circuit-complexity by Saint Wesonga and contributors
 under the Apache License 2.0. This copy changes namespaces and proof code.
 See the third-party notice (docs/THIRD-PARTY.md in the public library) for the license.
 -/
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Pi.Wallis
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Finset.Sups
+module
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Real.Pi.Wallis
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Finset.Sups
+@[expose] public section
 
 /-!
 # A bound for low-degree multilinear monomials

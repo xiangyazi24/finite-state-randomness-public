@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgLook
+module
+public import Agafonov.Holzer.UnaryAlgLook
+@[expose] public section
 
 /-!
 # The lookup program computes `Diag.codeAct` (Theorem 17, register layer)
@@ -141,9 +143,9 @@ theorem lkF_spec (a : LkG n) (e s : ℕ) (v : Fin (n + 1) → Fin 3)
   unfold codeAct
   by_cases hc : s < codeQ e ∧ bitN e (rowPos (n + 1) (codeQ e) s (viewIdx v)) = 1
   · right
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     refine ⟨_, _, rfl, ?_, ?_, ?_⟩
-    · rw [hdef, hlt, hbit, if_pos hc.1, hc.2]
+    · rw [hdef, hlt, hbit, ite_eq_left hc.1, hc.2]
     · unfold lkF
       rw [lkG_other a (n + 1) le_rfl 9 (by omega) (by omega)]
       have h1 : lk8 a (rg n 9) = lk7 a (rg n 9) := lk8_dst a
@@ -166,14 +168,14 @@ theorem lkF_spec (a : LkG n) (e s : ℕ) (v : Fin (n + 1) → Fin 3)
         ring
       rw [key]
   · left
-    rw [if_neg hc]
+    rw [ite_eq_right hc]
     refine ⟨rfl, ?_⟩
     rw [hdef, hlt]
     by_cases hs' : s < codeQ e
-    · rw [if_pos hs']
+    · rw [ite_eq_left hs']
       have : bitN e (rowPos (n + 1) (codeQ e) s (viewIdx v)) ≠ 1 := fun h => hc ⟨hs', h⟩
       have h2 : lk3 a (rX n) % 2 < 2 := Nat.mod_lt _ (by norm_num)
       omega
-    · rw [if_neg hs']; simp
+    · rw [ite_eq_right hs']; simp
 
 end Agafonov.Holzer.Alg

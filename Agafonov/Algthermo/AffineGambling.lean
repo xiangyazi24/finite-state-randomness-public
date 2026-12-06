@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AffineNormality
-import Agafonov.MultiheadPositionalSpeed
-import Agafonov.MultiheadFiniteWord
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AffineNormality
+public import Agafonov.MultiheadPositionalSpeed
+public import Agafonov.MultiheadFiniteWord
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite cycle wagers for joint affine normality
@@ -291,7 +293,7 @@ theorem cycleBet_sum {b : ℕ} {Q Side Code : Type*}
       cycleBet advance factor n state decode z) = 1 := by
   classical
   have hbpos : 0 < b := by omega
-  letI : Nonempty (Fin b) := ⟨⟨0, hbpos⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0, hbpos⟩⟩
   have hnonempty :
       Nonempty (Code × (Fin n → Fin b)) := inferInstance
   have hcardNat :

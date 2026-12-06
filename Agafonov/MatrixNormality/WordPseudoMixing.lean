@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.ProjectiveMixing
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Matrix.Mul
+module
+public import Agafonov.MatrixNormality.ProjectiveMixing
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Matrix.Mul
+@[expose] public section
 
 /-!
 # Pseudo-mixing words of a matrix family

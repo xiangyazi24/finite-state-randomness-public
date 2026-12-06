@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectedWindowNormality
+module
+public import Agafonov.Algthermo.SelectedWindowNormality
+@[expose] public section
 
 /-!
 # Single-letter obstructions and the identity selector
@@ -102,7 +104,7 @@ theorem conditionalBits_const {A D : Type*} (a : A)
 /-- A constant mask has zero upper affine-past entropy. -/
 theorem pastEntropy_const {A : Type*} (a : A) :
     pastEntropy (fun _ => a)=0 := by
-  letI : Nonempty PastContext :=
+  let : Nonempty PastContext :=
     ⟨⟨[],1,by decide,∅,by simp⟩⟩
   unfold pastEntropy
   simp only [conditionalBits_const,limsup_const,ciInf_const]

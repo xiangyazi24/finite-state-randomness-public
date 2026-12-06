@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.EmpiricalLaw
-import Agafonov.Kamae1973.FiniteLawCalculus
-import Mathlib.Data.List.Range
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Agafonov.Kamae1973.FiniteLawCalculus
+public import Mathlib.Data.List.Range
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Empirical laws on intervals and restricted start sets
@@ -57,10 +59,8 @@ theorem wordCount_add_interval {C : Type*} [DecidableEq C]
   congr 1
   apply List.countP_congr
   intro i _
-  simp only [Function.comp_apply]
-  constructor <;> intro h
-  · simpa [prefixList, Nat.add_assoc] using h
-  · simpa [prefixList, Nat.add_assoc] using h
+  simp only [Function.comp_apply, decide_eq_true_eq, prefixList, Nat.add_assoc]
+  exact decide_eq_true_iff.symm
 
 /-- Every coordinate of an interval empirical law is nonnegative.  This is the
 finite-law positivity used in the stage estimates for Kamae (1973), Theorem 3,

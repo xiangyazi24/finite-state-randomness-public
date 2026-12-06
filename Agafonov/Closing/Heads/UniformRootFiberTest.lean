@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FairRootFiber
-import Agafonov.Closing.Heads.StoppedReplayMass
+module
+public import Agafonov.Closing.Heads.FairRootFiber
+public import Agafonov.Closing.Heads.StoppedReplayMass
+@[expose] public section
 
 /-!
 # Uniform tests with a prescribed outside view
@@ -31,7 +33,7 @@ theorem fairRoot_fiberTest_le {I : Type*} [DecidableEq I] (Q : Finset I) {n : �
       (∀ i ∈ Q, x i = y i) → (x ∈ P v ↔ y ∈ P v) := by
     intro x y h
     have H (q : Q) := h q.val q.property
-    simp only [P,Set.mem_setOf_eq,H]
+    simp only [P,Set.mem_ofPred_eq,H]
   have hrow (v : Q → Fin 2) : μ (E v) ≤ μ (P v)*B := by
     change μ (P v ∩ {z | test v (fun i => z (a i))}) ≤ _
     rw [show μ (P v ∩ {z | test v (fun i => z (a i))}) = μ (P v)*rootTestFraction (test v) from

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformStreamMachine
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.UniformStreamMachine
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # Uniform one-query streams are recognised by synchronized machines
@@ -69,7 +71,7 @@ theorem stream_trace_fold
     have hev : streamEvent S (fSeek P1.m P2.m d).readHead (streamLabelBound S) 1 r d0
         (uniformObserveAt w rfl p') = d0 := by
       unfold streamEvent
-      rw [if_neg (fun h => h.2 hr0)]
+      rw [ite_eq_right (fun h => h.2 hr0)]
     simp only [uniformTraceFold, uniformTraceEvents, List.foldl_cons, List.foldl_nil]
     rw [hev, hlen]
     rfl
@@ -100,7 +102,7 @@ theorem stream_trace_fold
         (uniformObserveAt w rfl p') =
         cwStreamApply (HolzerBPInput w) (cwStreamInstruction S w.length t) d0 := by
       unfold streamEvent
-      rw [if_pos ⟨rfl, hne⟩, ← h1]
+      rw [ite_eq_left ⟨rfl, hne⟩, ← h1]
       exact streamDecode_sem S w t htd d0 ⟨(p' (fSeek P1.m P2.m d).readHead).val,
         (p' (fSeek P1.m P2.m d).readHead).isLt⟩ hpos
     simp only [uniformTraceFold, uniformTraceEvents, List.foldl_cons]
@@ -145,7 +147,7 @@ theorem stream_trace_fold_zero
     have hev : streamEvent S (fSeek P1.m P2.m d).readHead (streamLabelBound S) 0 r S.start
         (uniformObserveAt w rfl p') = S.start := by
       unfold streamEvent
-      rw [if_neg (by simp)]
+      rw [ite_eq_right (by simp)]
     simp only [uniformTraceFold, uniformTraceEvents, List.foldl_cons]
     have ih' := stream_trace_fold S P1 P2 d hcap w tail hi'.symm 0 hq (Nat.zero_le _)
       (streamEvent S (fSeek P1.m P2.m d).readHead (streamLabelBound S) 0 r S.start

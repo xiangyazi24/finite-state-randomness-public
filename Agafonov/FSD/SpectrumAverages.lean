@@ -1,5 +1,7 @@
-import Agafonov.FSD.SpectrumStages
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Agafonov.FSD.SpectrumStages
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # Prefix averages from length-lexicographic stage estimates

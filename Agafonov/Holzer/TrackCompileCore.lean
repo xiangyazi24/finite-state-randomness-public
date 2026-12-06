@@ -1,7 +1,9 @@
-import Agafonov.Holzer.TrackMachine
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Sigma
+module
+public import Agafonov.Holzer.TrackMachine
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Sigma
+@[expose] public section
 
 /-!
 # Compiling numeric track machines: the physical machine

@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.T36Poly
-import Agafonov.MatrixNormality.T36ETRFold
-import Agafonov.MatrixNormality.T36ETRPolynomials
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Agafonov.MatrixNormality.T36PolynomialConditions
+module
+public import Agafonov.MatrixNormality.T36Poly
+public import Agafonov.MatrixNormality.T36ETRFold
+public import Agafonov.MatrixNormality.T36ETRPolynomials
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+@[expose] public section
 
 /-!
 # Existential-real formulas for pseudo-mixing eigenrows
@@ -123,17 +125,17 @@ theorem t36PosSupportFormula_eval {q m : ℕ}
     refine ⟨?_, ?_⟩
     · intro i hi
       have hAtom := hall i
-      simp only [if_pos hi] at hAtom
+      simp only [ite_eq_left hi] at hAtom
       exact (t36NegXPosEval v (t36EigenrowVar i)).mp hAtom
     · intro i hi
       have hAtom := hall i
-      simp only [if_neg hi] at hAtom
+      simp only [ite_eq_right hi] at hAtom
       exact (t36EqZeroXEval v (t36EigenrowVar i)).mp hAtom
   · rintro ⟨hpos, hzero⟩ i
     by_cases hi : i ∈ F
-    · simp only [if_pos hi]
+    · simp only [ite_eq_left hi]
       exact (t36NegXPosEval v (t36EigenrowVar i)).mpr (hpos i hi)
-    · simp only [if_neg hi]
+    · simp only [ite_eq_right hi]
       exact (t36EqZeroXEval v (t36EigenrowVar i)).mpr (hzero i hi)
 
 /-- The unit-mass formula is the single equation t36MassPoly = 0,
@@ -165,7 +167,7 @@ theorem t36EigenvaluePosFormula_eval {q m : ℕ}
       0 < v t36EigenvalueVar :=
   t36NegXPosEval v t36EigenvalueVar
 
-private def t36EigenrowResidualFormula {q m : ℕ}
+def t36EigenrowResidualFormula {q m : ℕ}
     (W : Matrix (Fin m) (Fin m)
       (T36Poly (T36MatrixEntryVars q m))) :
     T36ETRFormula (T36MatrixEntryVars q m) :=

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Affine.PastCoordinates
-import Mathlib.Data.Nat.ModEq
+module
+public import Agafonov.Closing.Affine.PastCoordinates
+public import Mathlib.Data.Nat.ModEq
+@[expose] public section
 
 /-!
 # Top coordinates of affine tests

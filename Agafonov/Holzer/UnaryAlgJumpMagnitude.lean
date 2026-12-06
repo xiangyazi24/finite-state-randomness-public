@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgJumpCoeffs
+module
+public import Agafonov.Holzer.UnaryAlgJumpCoeffs
+@[expose] public section
 
 /-!
 # The winner's magnitude (Holzer, Theorem 17)

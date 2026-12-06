@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.JoiningRealization
-import Agafonov.Kamae1973.ErgodicRealization
-import Agafonov.Kamae1973.MarginalProfiles
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Kamae1973.JoiningRealization
+public import Agafonov.Kamae1973.ErgodicRealization
+public import Agafonov.Kamae1973.MarginalProfiles
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Ergodic first-marginal joining lift
@@ -65,8 +67,8 @@ private theorem window_change_card_le {C : Type*} [DecidableEq C]
       unfold countBelow
       refine Finset.card_le_card_of_injOn (fun i => i + j) ?_ ?_
       · intro i hi
-        rw [Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_range] at hi
-        rw [Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_range]
+        rw [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_range] at hi
+        rw [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_range]
         exact ⟨Nat.add_lt_add_right hi.1 j, hi.2⟩
       · intro a _ b _ hab
         simpa using hab

@@ -1,6 +1,8 @@
-import Agafonov.NivenEquivalence
-import Agafonov.MatrixNormality.UniformWordConcentration
-import Agafonov.MatrixNormality.WordProbBasics
+module
+public import Agafonov.NivenEquivalence
+public import Agafonov.MatrixNormality.UniformWordConcentration
+public import Agafonov.MatrixNormality.WordProbBasics
+@[expose] public section
 
 
 /-!

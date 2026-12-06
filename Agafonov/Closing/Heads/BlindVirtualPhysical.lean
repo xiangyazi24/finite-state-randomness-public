@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindVirtualSupply
-import Agafonov.Closing.Heads.BlindTargetNeutrality
+module
+public import Agafonov.Closing.Heads.BlindVirtualSupply
+public import Agafonov.Closing.Heads.BlindTargetNeutrality
+@[expose] public section
 
 /-!
 # Virtual and physical guarded slots

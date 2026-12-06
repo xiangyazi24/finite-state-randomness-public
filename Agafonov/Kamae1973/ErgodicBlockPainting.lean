@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.TypicalWords
-import Agafonov.Kamae1973.FiniteVectorBalance
-import Mathlib.Data.Nat.Dist
+module
+public import Agafonov.Kamae1973.TypicalWords
+public import Agafonov.Kamae1973.FiniteVectorBalance
+public import Mathlib.Data.Nat.Dist
+@[expose] public section
 
 /-!
 # Finite offset tiling and bad-block counting

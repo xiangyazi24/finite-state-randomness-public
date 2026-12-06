@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.ConditionalReplay
-import Agafonov.Closing.Heads.FlaggedRootWindows
-import Agafonov.Closing.Heads.FairRootPredictable
+module
+public import Agafonov.Closing.Heads.ConditionalReplay
+public import Agafonov.Closing.Heads.FlaggedRootWindows
+public import Agafonov.Closing.Heads.FairRootPredictable
+@[expose] public section
 
 /-!
 # The non-contact capital bound on the flag-and-copy source
@@ -93,8 +95,8 @@ theorem flaggedWindow_blockTrace_tail (g : ℕ → ℕ) (N L : ℕ)
   let X (z : FlagCopyRoots → Fin 2) : (Fin N → Fin 2) × (O → Fin 2) :=
     (fun i => copyFlags z i.val,fun i => copyData g z i.val)
   have hX : Measurable X :=
-    (measurable_pi_lambda _ (fun i => measurable_pi_apply (Sum.inl i.val))).prodMk
-      (measurable_pi_lambda _ (fun i => copyData_measurable g i.val))
+    (Measurable.of_eval (fun i => measurable_pi_apply (Sum.inl i.val))).prodMk
+      (Measurable.of_eval (fun i => copyData_measurable g i.val))
   have hO (i : ℕ) (hi : i ∈ O) : i < N :=
     Finset.mem_range.mp (Finset.mem_filter.mp hi).1
   have hV (i : V) : i.val < 2*N :=
@@ -108,10 +110,10 @@ theorem flaggedWindow_blockTrace_tail (g : ℕ → ℕ) (N L : ℕ)
     have ht : i.val = 2*(i.val/2) ∨ i.val = 2*(i.val/2)+1 := by omega
     rcases ht with h | h
     · have he : i.val%2=0 := by omega
-      simp only [view,dif_pos he,X]
+      simp only [view,dite_eq_left he,X]
       exact (flaggedRootTape_even g z (i.val/2)).symm.trans (congrArg (flaggedRootTape g z) h.symm)
     · have he : i.val%2≠0 := by omega
-      simp only [view,dif_neg he,X]
+      simp only [view,dite_eq_right he,X]
       exact (flaggedRootTape_odd g z (i.val/2)).symm.trans (congrArg (flaggedRootTape g z) h.symm)
   apply blockTrace_tail_of_eligible_view (fairRootLaw FlagCopyRoots) (flaggedRootTape g)
     X hX (fun v => eligible v.1) G s p (2*N) (2*L) T hT view hv
@@ -120,10 +122,10 @@ theorem flaggedWindow_blockTrace_tail (g : ℕ → ℕ) (N L : ℕ)
     if ht : t < N then v.1 ⟨t,ht⟩
     else if ht' : t < N+L then w ⟨2*(t-N),by omega⟩ else 0
   let val (j : Fin L) := w ⟨2*j.val+1,by have := j.isLt; omega⟩
-  have hf (i : Fin N) : f i.val = v.1 i := dif_pos i.isLt
+  have hf (i : Fin N) : f i.val = v.1 i := dite_eq_left i.isLt
   have hfnew (j : Fin L) : f (N+j.val) = w ⟨2*j.val,by have := j.isLt; omega⟩ := by
-    simp only [f,dif_neg (by omega : ¬ N+j.val < N),
-      dif_pos (Nat.add_lt_add_left j.isLt N),Nat.add_sub_cancel_left]
+    simp only [f,dite_eq_right (by omega : ¬ N+j.val < N),
+      dite_eq_left (Nat.add_lt_add_left j.isLt N),Nat.add_sub_cancel_left]
   have ho (z : FlagCopyRoots → Fin 2) :
       X z = v ↔ (∀ t < N, copyFlags z t = f t) ∧ ∀ i : O, copyData g z i.val = v.2 i := by
     change (Prod.mk _ _ = v) ↔ _
@@ -171,7 +173,15 @@ theorem flaggedWindow_blockTrace_tail (g : ℕ → ℕ) (N L : ℕ)
         rw [show 2*N+i.val=2*(N+j.val)+1 by omega, flaggedRootTape_odd, hdnew j]
         exact congrArg w (Fin.ext h.symm)
   have ⟨hi,hd⟩ := hroots f (by simpa only [funext hf] using hel)
-  rw [Set.ext hm,Set.ext ho]
+  have hm' : {z : FlagCopyRoots → Fin 2 | X z = v ∧
+      (fun i : Fin (2*L) => flaggedRootTape g z (2*N+i.val)) = w} =
+      {z | (∀ t < N+L, copyFlags z t = f t) ∧
+        (∀ i : O, copyData g z i.val = v.2 i) ∧
+        (∀ j : Fin L, copyData g z (N+j.val) = val j)} := Set.ext hm
+  have ho' : {z : FlagCopyRoots → Fin 2 | X z = v} =
+      {z | (∀ t < N, copyFlags z t = f t) ∧
+        ∀ i : O, copyData g z i.val = v.2 i} := Set.ext ho
+  rw [hm',ho']
   exact flaggedPairWindow_mass g N L O hO f v.2 val hi hd
 
 end

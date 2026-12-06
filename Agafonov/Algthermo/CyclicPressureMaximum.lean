@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.PartitionEnvelopeGrowth
-import Agafonov.Algthermo.MatrixComponentContinuity
-import Agafonov.Algthermo.TropicalComponentGibbs
-import Agafonov.Algthermo.EquilibriumJumpAssembly
+module
+public import Agafonov.Algthermo.PartitionEnvelopeGrowth
+public import Agafonov.Algthermo.MatrixComponentContinuity
+public import Agafonov.Algthermo.TropicalComponentGibbs
+public import Agafonov.Algthermo.EquilibriumJumpAssembly
+@[expose] public section
 
 /-!
 # Cyclic components and the equilibrium dimension jump
@@ -175,7 +177,7 @@ theorem partition_upper (F : CyclicComponentFamily M)
     ∃ B : ℝ, 0 < B ∧ ∀ i n,
       F.partition mode β i n ≤ B*(2 : ℝ)^((n : ℝ)*r) := by
   classical
-  letI : Nonempty (Fin F.count) := ⟨⟨0,F.count_pos⟩⟩
+  let : Nonempty (Fin F.count) := ⟨⟨0,F.count_pos⟩⟩
   have hex (i : Fin F.count) : ∃ B : ℝ, 0 < B ∧ ∀ n,
       F.partition mode β i n ≤ B*(2 : ℝ)^((n : ℝ)*r) := by
     obtain ⟨μ,a,_,ha,_,hG⟩ := F.gibbs mode i β hβ
@@ -206,7 +208,7 @@ theorem pressureCover_of_polynomial (F : CyclicComponentFamily M)
         wordPartition (M.energy mode) β n ≤
           C*((n : ℝ)+1)^K*(2 : ℝ)^((n : ℝ)*r)) :
     ∃ i, F.pressure mode i β = wordPressure (M.energy mode) β := by
-  letI : Nonempty (Fin F.count) := ⟨⟨0,F.count_pos⟩⟩
+  let : Nonempty (Fin F.count) := ⟨⟨0,F.count_pos⟩⟩
   exact pressure_attained_of_polynomialPartition hb (M.energy mode)
     (completeAutomaton_wordEnergy M hM mode) β (fun i => F.pressure mode i β)
     (fun i => F.pressure_le_full hb hM mode i β hβ) hupper

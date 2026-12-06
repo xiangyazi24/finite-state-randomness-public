@@ -1,11 +1,13 @@
-import Agafonov.Algthermo.AffineSelection
-import Agafonov.Algthermo.AffineTupleUniform
-import Agafonov.Algthermo.VectorInformation
-import Agafonov.Kamae1973.MarginalProfiles
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.Algthermo.AffineNormality
-import Agafonov.Kamae1973.Statements
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Agafonov.Algthermo.AffineTupleUniform
+public import Agafonov.Algthermo.VectorInformation
+public import Agafonov.Kamae1973.MarginalProfiles
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.Algthermo.AffineNormality
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+@[expose] public section
 
 /-!
 # Finite affine orthogonality against deterministic masks
@@ -186,17 +188,17 @@ private theorem affine_profile_window_bound
     (r : ℝ) * logarithmic_entropy (fun v : Fin (n + 1) → B =>
       ∑ u : Fin (n + 1) → (Fin r → Fin b), μ.law (n + 1) (fun j => (u j,v j))) := by
   classical
-  letI : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
   let A := (mergedForms (L := n + 1) f : Type)
   let m := Fintype.card A
   let e : Fin m ≃ A := (Fintype.equivFin A).symm
-  letI : Nonempty (Fin m) := ⟨e.symm (mergedIndex f 0 ⟨0,hr⟩)⟩
+  let : Nonempty (Fin m) := ⟨e.symm (mergedIndex f 0 ⟨0,hr⟩)⟩
   obtain ⟨rep, Rep⟩ := numbered_merged_representative f e x
   let u (t : ℕ) (i : Fin r) := x ((f i).cell t)
   let g (w : Fin (n + 1) → (Fin r → Fin b) × B) (a : Fin m) :=
     (w (rep a).1).1 (rep a).2
   let l : Filter ℕ := atTop ⊓ Filter.principal S
-  letI : l.NeBot := by
+  let : l.NeBot := by
     dsimp [l]
     exact Nat.cofinite_eq_atTop ▸ hμ.1.cofinite_inf_principal_neBot
   have P (w : Fin (n + 1) → (Fin r → Fin b) × B) :
@@ -321,7 +323,7 @@ private theorem fst_law_formula {A B : Type*} [Fintype A] [Fintype B]
       (∑ b, if a' = a then p (a',b) else 0) =
       if a' = a then ∑ b, p (a',b) else 0 := by
     by_cases H : a' = a <;> simp [H]
-  simp only [E, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [E, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 private theorem snd_law_formula {A B : Type*} [Fintype A] [Fintype B]
     (p : A × B → ℝ) :
@@ -366,7 +368,7 @@ private theorem finiteOrthogonality_of_profile_facts
   obtain ⟨T, TS, μ, hμ⟩ := extract y S hS
   obtain ⟨ν, hν, mask⟩ := mask_profile letter z T μ hμ
   let l : Filter ℕ := atTop ⊓ Filter.principal T
-  letI : l.NeBot := by
+  let : l.NeBot := by
     dsimp [l]
     exact Nat.cofinite_eq_atTop ▸ hμ.1.cofinite_inf_principal_neBot
   let p (c : (Fin r → Fin b) × Fin k) := μ.law 1 (fun _ => c)
@@ -407,7 +409,7 @@ private theorem finiteOrthogonality_of_profile_facts
   have tuple_uniform (a : Fin r → Fin b) :
       Tendsto (frequency fun t => letter t = a) atTop
         (𝓝 ((1 : ℝ) / (b : ℝ) ^ r)) := by
-    letI : Nonempty (Fin r) := ⟨⟨0,rpos⟩⟩
+    let : Nonempty (Fin r) := ⟨⟨0,rpos⟩⟩
     have inj : Function.Injective (fun i => ((f i).slope,(f i).offset)) := by
       intro i j H
       apply hf

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.ProjectiveFixedDirection
+module
+public import Agafonov.Closing.Umbrella.ProjectiveFixedDirection
+@[expose] public section
 
 /-!
 # Geometric convergence of pseudo-mixing matrix products

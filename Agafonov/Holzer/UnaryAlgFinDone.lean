@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UnaryAlgFin
-import Agafonov.Holzer.UnaryAlgEncode
-import Agafonov.Holzer.UnaryAlgFarCheckpoint
-import Agafonov.Holzer.CorollaryEighteen
+module
+public import Agafonov.Holzer.UnaryAlgFin
+public import Agafonov.Holzer.UnaryAlgEncode
+public import Agafonov.Holzer.UnaryAlgFarCheckpoint
+public import Agafonov.Holzer.CorollaryEighteen
+@[expose] public section
 
 /-!
 # The strict unary two-way head hierarchy

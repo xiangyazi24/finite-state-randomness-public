@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectionWitness
-import Agafonov.Algthermo.SemanticSelection
+module
+public import Agafonov.Closing.Heads.SelectionWitness
+public import Agafonov.Algthermo.SemanticSelection
+@[expose] public section
 
 /-!
 # The semantic selection criterion

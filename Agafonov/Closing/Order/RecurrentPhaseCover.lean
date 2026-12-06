@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.PhaseChartCover
-import Agafonov.Closing.Order.RankMatching
-import Agafonov.Closing.Order.AffineGroupSlopeBudget
+module
+public import Agafonov.Closing.Order.PhaseChartCover
+public import Agafonov.Closing.Order.RankMatching
+public import Agafonov.Closing.Order.AffineGroupSlopeBudget
+@[expose] public section
 
 /-!
 # Recurrent affine charts with disjoint groups

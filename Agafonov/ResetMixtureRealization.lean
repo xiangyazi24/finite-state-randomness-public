@@ -1,5 +1,7 @@
-import Agafonov.ResetMixtureDomination
-import Agafonov.ResetMixtureRate
+module
+public import Agafonov.ResetMixtureDomination
+public import Agafonov.ResetMixtureRate
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

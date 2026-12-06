@@ -1,6 +1,8 @@
-import Agafonov.Becher.A2Statements
-import Agafonov.PositiveDensity
-import Agafonov.OutputTimes
+module
+public import Agafonov.Becher.A2Statements
+public import Agafonov.PositiveDensity
+public import Agafonov.OutputTimes
+@[expose] public section
 
 /-!
 # Selection and two-output compression

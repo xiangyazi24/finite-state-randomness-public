@@ -1,10 +1,12 @@
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Common return counts for finite planting distributions

@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.StorageAlternatives
-import Agafonov.Algthermo.PushdownSlices
+module
+public import Agafonov.Algthermo.StorageAlternatives
+public import Agafonov.Algthermo.PushdownSlices
+@[expose] public section
 
 /-!
 # Height geometry of finite-turn pushdown computations

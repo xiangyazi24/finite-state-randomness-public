@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.LocalCorrectionMean
-import Agafonov.Kamae1973.SelectedPairProduct
-import Agafonov.Kamae1973.SelectorCounts
+module
+public import Agafonov.Kamae1973.LocalCorrectionMean
+public import Agafonov.Kamae1973.SelectedPairProduct
+public import Agafonov.Kamae1973.SelectorCounts
+@[expose] public section
 
 /-!
 # Finite-window fill expectations
@@ -18,13 +20,13 @@ open scoped BigOperators
 
 noncomputable section
 
-private instance fillSelectedOffsetDecidable {q : ℕ}
+local instance fillSelectedOffsetDecidable {q : ℕ}
     (a : Fin q) (γ : Fin q → Fin (q + 1)) (ell : Fin q) :
     Decidable (isLocalSelectedOffset a γ ell) := by
   unfold isLocalSelectedOffset
   infer_instance
 
-private instance fillRangeMembershipDecidable
+local instance fillRangeMembershipDecidable
     (τ : ℕ → ℕ) (n : ℕ) : Decidable (n ∈ Set.range τ) :=
   Classical.propDecidable _
 
@@ -52,7 +54,7 @@ private theorem fillLocalOffset_eq_cappedGapSum
   apply congrArg (fun z : ℕ => a.val + z)
   apply Finset.sum_congr rfl
   intro s hs
-  rw [dif_pos (Finset.mem_range.mp hs)]
+  rw [dite_eq_left (Finset.mem_range.mp hs)]
   have hindex : k - 1 + (s + 1) = k + s := by
     omega
   change (cappedGap τ q (k - 1 + (s + 1))).val =
@@ -125,7 +127,7 @@ private theorem localIndexForOffset_spec {q : ℕ}
     (ell : Fin q) (h : isLocalSelectedOffset a γ ell) :
     localSelectedOffset a γ (localIndexForOffset hq a γ ell) = ell.val := by
   unfold localIndexForOffset
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h
 
 private noncomputable def localOffsetIndex {q : ℕ}
@@ -140,7 +142,7 @@ private theorem localOffsetIndex_val {q : ℕ}
     (r : Fin q) (h : localSelectedOffset a γ r < q) :
     (localOffsetIndex hq a γ r).val = localSelectedOffset a γ r := by
   unfold localOffsetIndex
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 private noncomputable def physicalMatchFactor {b q : ℕ}
     (y : ℕ → Fin b) (k : ℕ) (w : Fin q → Fin b)
@@ -294,9 +296,9 @@ private theorem anchoredFactor_eq_mul
         _ = τ (k + r.val) := hreturn
     have hchoose : Classical.choose hmem = k + r.val :=
       hτ.injective ((Classical.choose_spec hmem).trans hphysical)
-    rw [dif_pos hmem]
+    rw [dite_eq_left hmem]
     unfold physicalMatchFactor physicalFreeFactor
-    rw [if_pos hsel, if_pos hsel, mul_one]
+    rw [ite_eq_left hsel, ite_eq_left hsel, mul_one]
     simpa [r] using
       congrArg
         (fun n : ℕ => if y n = w ell then (1 : ℝ) else 0)
@@ -304,7 +306,7 @@ private theorem anchoredFactor_eq_mul
   · have hnotmem : τ k - a.val + ell.val ∉ Set.range τ := by
       intro hmem
       exact hsel (hmemiff.mp hmem)
-    rw [dif_neg hnotmem]
+    rw [dite_eq_right hnotmem]
     simp [physicalMatchFactor, physicalFreeFactor, hsel]
 
 private theorem fillWindowExpectation_eq_factorProducts
@@ -352,11 +354,11 @@ private theorem localFillWeight_selectedPair_eq_factorProducts
     by_cases hvis :
         localSelectedOffset a
           (fun s => cappedGap τ q (k - 1 + s.val)) r < q
-    · rw [dif_pos hvis]
+    · rw [dite_eq_left hvis]
       unfold indexMatchFactor
-      rw [if_pos hvis]
+      rw [ite_eq_left hvis]
       unfold localOffsetIndex
-      rw [dif_pos hvis]
+      rw [dite_eq_left hvis]
       exact congrArg
         (fun n : ℕ =>
           if y n =
@@ -364,7 +366,7 @@ private theorem localFillWeight_selectedPair_eq_factorProducts
                 (fun s => cappedGap τ q (k - 1 + s.val)) r, hvis⟩
           then (1 : ℝ) else 0)
         hindex
-    · rw [dif_neg hvis]
+    · rw [dite_eq_right hvis]
       simp [indexMatchFactor, hvis]
   · unfold physicalFreeFactor
     rfl
@@ -419,7 +421,7 @@ theorem fillWindowExpectation_of_no_selected
   rw [P.wordMass_ofFn]
   apply Finset.prod_congr rfl
   intro r _
-  rw [dif_neg (hnone r)]
+  rw [dite_eq_right (hnone r)]
 
 /-- At a window whose first selected position is `τ k`, its centered fill
 expectation is the local correction read from the shifted selected-pair block.
@@ -446,7 +448,7 @@ theorem fillWindowExpectation_at_anchor
     change a.val < (cappedGap τ q (k - 1 + 0)).val
     simpa using hcap
   unfold localCorrection
-  rw [if_pos hbranch]
+  rw [ite_eq_left hbranch]
   rw [fillWindowExpectation_at_anchor_uncentered
     P τ hτ y hq hk a hstart hfirst w]
 

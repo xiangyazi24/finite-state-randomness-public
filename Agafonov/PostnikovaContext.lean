@@ -1,7 +1,9 @@
-import Agafonov.WeightedNormality
-import Agafonov.ContextGambler
-import Agafonov.OutputTimes
-import Agafonov.Counting
+module
+public import Agafonov.WeightedNormality
+public import Agafonov.ContextGambler
+public import Agafonov.OutputTimes
+public import Agafonov.Counting
+@[expose] public section
 
 /-!
 # Postnikova's fixed-context selection counts

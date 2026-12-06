@@ -1,7 +1,9 @@
-import Agafonov.MultiheadLanguage.Theorem12CertificateArithmetic
-import Agafonov.MultiheadLanguage.Theorem12Horizon
-import Agafonov.MultiheadLanguage.Theorem12Guards
-import Mathlib.Data.Fintype.Pi
+module
+public import Agafonov.MultiheadLanguage.Theorem12CertificateArithmetic
+public import Agafonov.MultiheadLanguage.Theorem12Horizon
+public import Agafonov.MultiheadLanguage.Theorem12Guards
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 /-!
 # Finite guarded affine certificates for padded trajectories

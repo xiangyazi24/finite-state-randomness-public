@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgInitGate
+module
+public import Agafonov.Holzer.UnaryAlgInitGate
+@[expose] public section
 
 /-!
 # Resetting the simulator after table encoding
@@ -13,10 +15,10 @@ namespace Agafonov.Holzer.Alg
 
 open Agafonov.Holzer Agafonov.Holzer.Diag
 
-private def keepHeader (n : ℕ) (r : Fin (Rn n)) : Bool :=
+def keepHeader (n : ℕ) (r : Fin (Rn n)) : Bool :=
   decide (r = rWd n ∨ r = rE0 n ∨ r = rQ n)
 
-private def clearRest {R S : ℕ} (keep : Fin R → Bool) : List (Fin R) → RMCmd R S
+def clearRest {R S : ℕ} (keep : Fin R → Bool) : List (Fin R) → RMCmd R S
   | [] => .skip
   | r :: l => .seq (if keep r then .skip else clrR r) (clearRest keep l)
 
@@ -29,7 +31,7 @@ private theorem clearRest_run {R S B W M : ℕ} (keep : Fin R → Bool)
   | cons r l ih =>
     cases h : keep r with
     | true =>
-      simp only [clearRest, h, if_true]
+      simp only [clearRest, h, ite_true]
       refine Ex.RunR_of_eq (RunR.seq (RunR.skip ρ) (ih ρ)) ?_
       funext j
       by_cases he : j = r
@@ -38,7 +40,7 @@ private theorem clearRest_run {R S B W M : ℕ} (keep : Fin R → Bool)
     | false =>
       have hseq := RunR.seq (clrR_run (B := B) (M := M) (W := W) (S := S) r ρ)
         (ih (Function.update ρ r 0))
-      simp only [clearRest, h, Bool.false_eq_true, if_false]
+      simp only [clearRest, h, Bool.false_eq_true, ite_false]
       refine Ex.RunR_of_eq hseq ?_
       funext j
       by_cases he : j = r

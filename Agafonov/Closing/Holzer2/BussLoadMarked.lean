@@ -1,8 +1,10 @@
-import Agafonov.Closing.Holzer2.BussIndexLoad
-import Agafonov.Closing.Holzer2.BussMarkedMachine
-import Agafonov.Closing.Holzer2.BussFieldValue
-import Agafonov.Closing.Holzer2.BussControlResume
-import Agafonov.Closing.Holzer2.BussTapeEmbed
+module
+public import Agafonov.Closing.Holzer2.BussIndexLoad
+public import Agafonov.Closing.Holzer2.BussMarkedMachine
+public import Agafonov.Closing.Holzer2.BussFieldValue
+public import Agafonov.Closing.Holzer2.BussControlResume
+public import Agafonov.Closing.Holzer2.BussTapeEmbed
+@[expose] public section
 
 /-!
 # Marked access from a little-endian position field
@@ -17,13 +19,13 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private def loadMarkMap : Fin 4 ↪ Fin 6 where
+def loadMarkMap : Fin 4 ↪ Fin 6 where
   toFun := ![0, 1, 2, 5]
   inj' := by decide
 
-private abbrev fieldProbe := BussRoutine.ofMachine bussMarkedMachine
-private abbrev mountedProbe := fieldProbe.embedTapes loadMarkMap
-private def probeStart (candidate : Option Bool) (_ : Fin 3) := mountedProbe.start candidate
+abbrev fieldProbe := BussRoutine.ofMachine bussMarkedMachine
+abbrev mountedProbe := fieldProbe.embedTapes loadMarkMap
+def probeStart (candidate : Option Bool) (_ : Fin 3) := mountedProbe.start candidate
 
 /-- Copy a field from the source tape and query its marked position. -/
 def bussLoadMarked : HolzerLogtimeMachine :=
@@ -175,12 +177,9 @@ theorem bussLoadMarked_run_frame (w bits : List Bool) (time : ℕ) (heads : Fin 
         rw [hlen, List.length_reverse]
         exact hp
       have hzero : out.cells 0 = v.cells 0 := (htracks 0).2
-      calc
-        out.cells 0 p = v.cells 0 p := congrFun hzero p
-        _ = remaining[p]?.map Sum.inl := congrFun hindex p
-        _ = none := by
-          rewrite [List.getElem?_eq_none_iff.mpr hpos]
-          rfl
+      have hi := congrFun hindex p
+      rw [List.getElem?_eq_none_iff.mpr hpos] at hi
+      exact (congrFun hzero p).trans hi
 
 /-- The combined lookup returns the same marked observation as the
 numerical position of the supplied little-endian field. -/

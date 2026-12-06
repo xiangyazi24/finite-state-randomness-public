@@ -1,4 +1,6 @@
-import Agafonov.Holzer.TrackCompileBits
+module
+public import Agafonov.Holzer.TrackCompileBits
+@[expose] public section
 
 /-!
 # Compiling numeric track machines: the physical tape

@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.Theorem17
-import Agafonov.MultiheadLanguage.Theorem12EmitterCounter
-import Mathlib.Data.Nat.Factorial.Basic
+module
+public import Agafonov.MultiheadLanguage.Theorem17
+public import Agafonov.MultiheadLanguage.Theorem12EmitterCounter
+public import Mathlib.Data.Nat.Factorial.Basic
+@[expose] public section
 
 /-!
 # Marker phases and data independence at defined times
@@ -39,7 +41,7 @@ theorem definedTimeIndependence_holds : definedTimeIndependenceStatement := by
     intro w t c hc i
     have hr : R w.length t := ⟨w, c, rfl, hc⟩
     dsimp only
-    rw [dif_pos hr]
+    rw [dite_eq_left hr]
     exact congrFun (H w hr.choose hr.choose_spec.choose_spec.1.symm t c _
       hc hr.choose_spec.choose_spec.2) i
 

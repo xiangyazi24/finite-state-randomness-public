@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingDataCells
-import Agafonov.Closing.Heads.RootReplayCylinders
+module
+public import Agafonov.Closing.Heads.PairingDataCells
+public import Agafonov.Closing.Heads.RootReplayCylinders
+@[expose] public section
 
 /-!
 # Measurable data-root addresses of the pairing tape
@@ -50,7 +52,7 @@ private theorem flag_pairingDataAddress_measurable (j : ℕ) (a : Sum ℕ ℕ) :
           exact ⟨r,hr,hj⟩
         · rintro ⟨r,hr,hj⟩
           exact ⟨(pairingRun A B (r+1)).1,r,hr,rfl,hj⟩
-      simp only [Set.mem_setOf_eq,Set.mem_inter_iff,Set.mem_compl_iff,Set.mem_iUnion]
+      simp only [Set.mem_ofPred_eq,Set.mem_inter_iff,Set.mem_compl_iff,Set.mem_iUnion]
       change pairingDataAddress A B j = Sum.inr k ↔ j = k ∧ ¬ ∃ i, pairingLink A B i j
       rw [hlink]
       unfold pairingDataAddress
@@ -64,10 +66,10 @@ private theorem flag_pairingCell_measurable (n : ℕ) (a : Sum ℕ ℕ) :
     MeasurableSet {f : Fin 2 × ℕ → Fin 2 |
       pairingCellAddress (fun j => f (0,j)) (fun j => f (1,j)) n = some a} := by
   by_cases h₂ : n%4 = 2
-  · simp only [pairingCellAddress,if_pos h₂]
+  · simp only [pairingCellAddress,ite_eq_left h₂]
     by_cases h : Sum.inl (n/4) = a <;> simp [h]
   · by_cases h₃ : n%4 = 3
-    · simp only [pairingCellAddress,if_neg h₂,if_pos h₃,Option.some.injEq]
+    · simp only [pairingCellAddress,ite_eq_right h₂,ite_eq_left h₃,Option.some.injEq]
       exact flag_pairingDataAddress_measurable (n/4) a
     · simp [pairingCellAddress,h₂,h₃]
 
@@ -84,7 +86,7 @@ theorem pairingFreshReplay_measurable (old : Finset ℕ) (N n : ℕ) :
       ⋃ a : Sum ℕ ℕ, C (N+n) a ∩ (⋂ i : old, (C i.val a)ᶜ) ∩
         (⋂ i : Fin n, (C (N+i.val) a)ᶜ) := by
     ext f
-    simp only [freshReplayCell,Set.mem_setOf_eq,Set.mem_iUnion,Set.mem_inter_iff,
+    simp only [freshReplayCell,Set.mem_ofPred_eq,Set.mem_iUnion,Set.mem_inter_iff,
       Set.mem_iInter,Set.mem_compl_iff,C,Subtype.forall]
     constructor
     · rintro ⟨a,ha,h₁,h₂⟩

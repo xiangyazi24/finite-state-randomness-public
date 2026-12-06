@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPairedHistory
+module
+public import Agafonov.Closing.Heads.SelectorPairedHistory
+@[expose] public section
 
 /-!
 # Separate stream offsets at a synchronized physical clock restart

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.TypicalWordMass
-import Mathlib.Algebra.Order.Archimedean.Basic
+module
+public import Agafonov.Kamae1973.TypicalWordMass
+public import Mathlib.Algebra.Order.Archimedean.Basic
+@[expose] public section
 
 /-!
 # Parameters for a finite painting stage

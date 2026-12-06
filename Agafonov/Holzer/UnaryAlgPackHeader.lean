@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgTotalCode
-import Agafonov.Holzer.UnaryAlgFieldPack
-import Agafonov.Holzer.UnaryAlgReseed
+module
+public import Agafonov.Holzer.UnaryAlgTotalCode
+public import Agafonov.Holzer.UnaryAlgFieldPack
+public import Agafonov.Holzer.UnaryAlgReseed
+@[expose] public section
 
 /-!
 # Appending the state flags and header to the encoded rows
@@ -17,7 +19,7 @@ open Agafonov.Holzer Agafonov.Holzer.Diag
 abbrev packUnit (n : ℕ) := rg n 55
 abbrev packStates (n : ℕ) := rg n 56
 
-private def tableWordE (n : ℕ) : Ex (Rn n) :=
+def tableWordE (n : ℕ) : Ex (Rn n) :=
   let u := Ex.reg (packUnit n)
   .add (.sub (.mul (.const 2) u) (.const 1))
     (.mul (.mul (.const 4) u)

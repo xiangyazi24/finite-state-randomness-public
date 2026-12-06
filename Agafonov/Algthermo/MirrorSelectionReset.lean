@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.MirrorSelectionMachine
+module
+public import Agafonov.Algthermo.MirrorSelectionMachine
+@[expose] public section
 
 /-! A reflected macro stage restores the concrete real-time selector's
 state and stack, so independently chosen stages can be concatenated. -/

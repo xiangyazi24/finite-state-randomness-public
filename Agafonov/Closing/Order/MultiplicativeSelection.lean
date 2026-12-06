@@ -1,7 +1,9 @@
-import Agafonov.Closing.Order.MultiplicativeKernel
-import Agafonov.Closing.Order.MultiplicativeOrthogonality
-import Agafonov.Closing.Order.NullKernelCharacterization
-import Agafonov.Closing.Order.SignOrthogonalSelection
+module
+public import Agafonov.Closing.Order.MultiplicativeKernel
+public import Agafonov.Closing.Order.MultiplicativeOrthogonality
+public import Agafonov.Closing.Order.NullKernelCharacterization
+public import Agafonov.Closing.Order.SignOrthogonalSelection
+@[expose] public section
 
 /-!
 # Selection by a normal multiplicative sign

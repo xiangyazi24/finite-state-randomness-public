@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryDiagTotal
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UnaryDiagTotal
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Arithmetic numbering of the reverse-search control (Holzer, Theorem 17)
@@ -24,7 +26,7 @@ theorem dfsNumberSize_eq (Q b : ℕ) :
   unfold dfsNumberSize dfsProbeBase dfsScanBase
   ring
 
-private theorem rowNumber_lt {m n : ℕ} (s : Fin m) (j : Fin n) :
+theorem rowNumber_lt {m n : ℕ} (s : Fin m) (j : Fin n) :
     s.val * n + j.val < m * n := by
   have h := Nat.mul_le_mul_right n (Nat.succ_le_of_lt s.isLt)
   rw [Nat.succ_mul] at h
@@ -130,76 +132,84 @@ theorem dfsStateNumber_decode {Q b : ℕ} (i : Fin (dfsNumberSize Q b)) :
 
 theorem dfsStateDecode_number {Q b : ℕ} (c : DState Q b) :
     dfsStateDecode (dfsStateNumber c) = c := by
-  cases c with
-  | init => rfl
-  | yes => rfl
-  | no => rfl
-  | enter s =>
-      have hs := s.isLt
-      have h₀ : 3 + s.val ≠ 0 := by omega
-      have h₁ : 3 + s.val ≠ 1 := by omega
-      have h₂ : 3 + s.val ≠ 2 := by omega
-      have he : 3 + s.val < 3 + Q := by omega
-      simp only [dfsStateNumber, dfsStateDecode, dif_neg h₀, dif_neg h₁, dif_neg h₂,
-        dif_pos he]
-      apply congrArg DState.enter
-      apply Fin.ext
-      change 3 + s.val - 3 = s.val
-      omega
-  | testL s =>
-      have hs := s.isLt
-      have h₀ : 3 + Q + s.val ≠ 0 := by omega
-      have h₁ : 3 + Q + s.val ≠ 1 := by omega
-      have h₂ : 3 + Q + s.val ≠ 2 := by omega
-      have he : ¬3 + Q + s.val < 3 + Q := by omega
-      have ht : 3 + Q + s.val < dfsScanBase Q := by unfold dfsScanBase; omega
-      simp only [dfsStateNumber, dfsStateDecode, dif_neg h₀, dif_neg h₁, dif_neg h₂,
-        dif_neg he, dif_pos ht]
-      apply congrArg DState.testL
-      apply Fin.ext
-      change (3 + Q) + s.val - (3 + Q) = s.val
-      omega
-  | scan s j =>
-      let p := s.val * (b + 1) + j.val
-      have hp : p < Q * (b + 1) := rowNumber_lt s j
-      have h₀ : dfsScanBase Q + p ≠ 0 := by unfold dfsScanBase; omega
-      have h₁ : dfsScanBase Q + p ≠ 1 := by unfold dfsScanBase; omega
-      have h₂ : dfsScanBase Q + p ≠ 2 := by unfold dfsScanBase; omega
-      have he : ¬dfsScanBase Q + p < 3 + Q := by unfold dfsScanBase; omega
-      have ht : ¬dfsScanBase Q + p < dfsScanBase Q := by omega
-      have hs : dfsScanBase Q + p < dfsProbeBase Q b := by unfold dfsProbeBase; omega
-      dsimp only [p] at h₀ h₁ h₂ he ht hs
-      simp only [dfsStateNumber, dfsStateDecode, dif_neg h₀, dif_neg h₁, dif_neg h₂,
-        dif_neg he, dif_neg ht, dif_pos hs]
-      apply congrArg₂ DState.scan
-      · apply Fin.ext
-        change (dfsScanBase Q + p - dfsScanBase Q) / (b + 1) = s.val
-        rw [Nat.add_sub_cancel_left]
-        exact rowNumber_div s j
-      · apply Fin.ext
-        change (dfsScanBase Q + p - dfsScanBase Q) % (b + 1) = j.val
-        rw [Nat.add_sub_cancel_left]
-        exact rowNumber_mod s j
-  | probe s j =>
-      let p := s.val * b + j.val
-      have h₀ : dfsProbeBase Q b + p ≠ 0 := by unfold dfsProbeBase dfsScanBase; omega
-      have h₁ : dfsProbeBase Q b + p ≠ 1 := by unfold dfsProbeBase dfsScanBase; omega
-      have h₂ : dfsProbeBase Q b + p ≠ 2 := by unfold dfsProbeBase dfsScanBase; omega
-      have he : ¬dfsProbeBase Q b + p < 3 + Q := by unfold dfsProbeBase dfsScanBase; omega
-      have ht : ¬dfsProbeBase Q b + p < dfsScanBase Q := by unfold dfsProbeBase; omega
-      have hs : ¬dfsProbeBase Q b + p < dfsProbeBase Q b := by omega
-      dsimp only [p] at h₀ h₁ h₂ he ht hs
-      simp only [dfsStateNumber, dfsStateDecode, dif_neg h₀, dif_neg h₁, dif_neg h₂,
-        dif_neg he, dif_neg ht, dif_neg hs]
-      apply congrArg₂ DState.probe
-      · apply Fin.ext
-        change (dfsProbeBase Q b + p - dfsProbeBase Q b) / b = s.val
-        rw [Nat.add_sub_cancel_left]
-        exact rowNumber_div s j
-      · apply Fin.ext
-        change (dfsProbeBase Q b + p - dfsProbeBase Q b) % b = j.val
-        rw [Nat.add_sub_cancel_left]
-        exact rowNumber_mod s j
+  have aux (i : Fin (dfsNumberSize Q b)) (d : DState Q b)
+      (hi : i = dfsStateNumber d) : dfsStateDecode i = d := by
+    cases d with
+    | init => exact (congrArg dfsStateDecode hi).trans rfl
+    | yes => exact (congrArg dfsStateDecode hi).trans rfl
+    | no => exact (congrArg dfsStateDecode hi).trans rfl
+    | enter s =>
+        have hval : i.val = 3 + s.val := congrArg Fin.val hi
+        have hs := s.isLt
+        have h₀ : i.val ≠ 0 := by omega
+        have h₁ : i.val ≠ 1 := by omega
+        have h₂ : i.val ≠ 2 := by omega
+        have he : i.val < 3 + Q := by omega
+        unfold dfsStateDecode
+        rw [dite_eq_right h₀, dite_eq_right h₁, dite_eq_right h₂, dite_eq_left he]
+        apply congrArg DState.enter
+        apply Fin.ext
+        change i.val - 3 = s.val
+        omega
+    | testL s =>
+        have hval : i.val = 3 + Q + s.val := congrArg Fin.val hi
+        have hs := s.isLt
+        have h₀ : i.val ≠ 0 := by omega
+        have h₁ : i.val ≠ 1 := by omega
+        have h₂ : i.val ≠ 2 := by omega
+        have he : ¬i.val < 3 + Q := by omega
+        have ht : i.val < dfsScanBase Q := by unfold dfsScanBase; omega
+        unfold dfsStateDecode
+        rw [dite_eq_right h₀, dite_eq_right h₁, dite_eq_right h₂,
+          dite_eq_right he, dite_eq_left ht]
+        apply congrArg DState.testL
+        apply Fin.ext
+        change i.val - (3 + Q) = s.val
+        omega
+    | scan s j =>
+        have hval : i.val = dfsScanBase Q + (s.val * (b + 1) + j.val) :=
+          congrArg Fin.val hi
+        have hp := rowNumber_lt s j
+        have h₀ : i.val ≠ 0 := by unfold dfsScanBase at hval; omega
+        have h₁ : i.val ≠ 1 := by unfold dfsScanBase at hval; omega
+        have h₂ : i.val ≠ 2 := by unfold dfsScanBase at hval; omega
+        have he : ¬i.val < 3 + Q := by unfold dfsScanBase at hval; omega
+        have ht : ¬i.val < dfsScanBase Q := by omega
+        have hs : i.val < dfsProbeBase Q b := by unfold dfsProbeBase; omega
+        unfold dfsStateDecode
+        rw [dite_eq_right h₀, dite_eq_right h₁, dite_eq_right h₂,
+          dite_eq_right he, dite_eq_right ht, dite_eq_left hs]
+        apply congrArg₂ DState.scan
+        · apply Fin.ext
+          change (i.val - dfsScanBase Q) / (b + 1) = s.val
+          rw [hval, Nat.add_sub_cancel_left]
+          exact rowNumber_div s j
+        · apply Fin.ext
+          change (i.val - dfsScanBase Q) % (b + 1) = j.val
+          rw [hval, Nat.add_sub_cancel_left]
+          exact rowNumber_mod s j
+    | probe s j =>
+        have hval : i.val = dfsProbeBase Q b + (s.val * b + j.val) :=
+          congrArg Fin.val hi
+        have h₀ : i.val ≠ 0 := by unfold dfsProbeBase dfsScanBase at hval; omega
+        have h₁ : i.val ≠ 1 := by unfold dfsProbeBase dfsScanBase at hval; omega
+        have h₂ : i.val ≠ 2 := by unfold dfsProbeBase dfsScanBase at hval; omega
+        have he : ¬i.val < 3 + Q := by unfold dfsProbeBase dfsScanBase at hval; omega
+        have ht : ¬i.val < dfsScanBase Q := by unfold dfsProbeBase at hval; omega
+        have hs : ¬i.val < dfsProbeBase Q b := by omega
+        unfold dfsStateDecode
+        rw [dite_eq_right h₀, dite_eq_right h₁, dite_eq_right h₂,
+          dite_eq_right he, dite_eq_right ht, dite_eq_right hs]
+        apply congrArg₂ DState.probe
+        · apply Fin.ext
+          change (i.val - dfsProbeBase Q b) / b = s.val
+          rw [hval, Nat.add_sub_cancel_left]
+          exact rowNumber_div s j
+        · apply Fin.ext
+          change (i.val - dfsProbeBase Q b) % b = j.val
+          rw [hval, Nat.add_sub_cancel_left]
+          exact rowNumber_mod s j
+  exact aux _ _ rfl
 
 /-- The explicit bijection between reverse-search controls and their indices. -/
 def dfsNumberEquiv (Q b : ℕ) : DState Q b ≃ Fin (dfsNumberSize Q b) where
@@ -231,14 +241,14 @@ theorem numberedCtlTab_act (D : Ctl k C) (number : C ≃ Fin m)
     (numberedCtlTab D number).act (number c).val v =
       (D.act c v).map (fun p => ((number p.1).val, p.2)) := by
   change (if hs : (number c).val < m then _ else _) = _
-  rw [dif_pos (number c).isLt]
+  rw [dite_eq_left (number c).isLt]
   exact congrArg (fun d => (D.act d v).map (fun p => ((number p.1).val, p.2)))
     (number.symm_apply_apply c)
 
 theorem numberedCtlTab_fin (D : Ctl k C) (number : C ≃ Fin m) (c : C) :
     (numberedCtlTab D number).fin (number c).val = D.fin c := by
   change (if hs : (number c).val < m then _ else _) = _
-  rw [dif_pos (number c).isLt]
+  rw [dite_eq_left (number c).isLt]
   exact congrArg D.fin (number.symm_apply_apply c)
 
 theorem numberedCtlTab_ok (D : Ctl k C) (number : C ≃ Fin m) (c₀ : C) :
@@ -247,7 +257,7 @@ theorem numberedCtlTab_ok (D : Ctl k C) (number : C ≃ Fin m) (c₀ : C) :
   · intro s v s' moves ha
     change (if hs : s < m then _ else _) = some (s', moves) at ha
     by_cases hs : s < m
-    · rw [dif_pos hs] at ha
+    · rw [dite_eq_left hs] at ha
       cases h : D.act (number.symm ⟨s, hs⟩) v with
       | none => rw [h] at ha; cases ha
       | some a =>
@@ -257,12 +267,12 @@ theorem numberedCtlTab_ok (D : Ctl k C) (number : C ≃ Fin m) (c₀ : C) :
           change s' < m
           rw [← hstate]
           exact (number a.1).isLt
-    · rw [dif_neg hs] at ha
+    · rw [dite_eq_right hs] at ha
       cases ha
   · intro s hs v
     change m ≤ s at hs
     change (if hs' : s < m then _ else _) = none
-    rw [dif_neg (Nat.not_lt_of_ge hs)]
+    rw [dite_eq_right (Nat.not_lt_of_ge hs)]
 
 theorem numberedCtl_step (D : Ctl k C) (number : C ≃ Fin m) (N : ℕ)
     (c : C × (Fin k → ℕ)) :
@@ -279,9 +289,9 @@ theorem numberedCtl_step (D : Ctl k C) (number : C ≃ Fin m) (N : ℕ)
   | some a =>
       obtain ⟨c', moves⟩ := a
       by_cases h : Legal N moves c.2
-      · simp only [Option.map_some, if_pos h]
+      · simp only [Option.map_some, ite_eq_left h]
         rfl
-      · simp only [Option.map_some, if_neg h]
+      · simp only [Option.map_some, ite_eq_right h]
         rfl
 
 theorem numberedCtl_run (D : Ctl k C) (number : C ≃ Fin m) (N : ℕ)

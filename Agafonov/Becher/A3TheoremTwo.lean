@@ -1,7 +1,9 @@
-import Agafonov.Becher.A3Good
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3Good
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Effective construction and charged work

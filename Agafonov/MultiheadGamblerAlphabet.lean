@@ -1,6 +1,8 @@
-import Agafonov.MultiheadGales
-import Mathlib.Logic.Equiv.Defs
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.MultiheadGales
+public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Alphabet transport for multi-head gamblers

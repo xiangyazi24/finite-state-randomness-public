@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnarySimJump
-import Mathlib.Data.Finset.Card
+module
+public import Agafonov.Holzer.UnarySimJump
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 /-!
 # Cycles of the all-letter map

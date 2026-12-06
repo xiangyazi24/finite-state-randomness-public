@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.AffineCycleSimulation
-import Agafonov.Algthermo.AffineMacroNormality
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.Algthermo.AffineCycleSimulation
+public import Agafonov.Algthermo.AffineMacroNormality
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # The alphabet of a grouped affine cycle
@@ -64,7 +66,7 @@ def affineCycleLetterEquiv {k m L : ℕ} (b : ℕ)
 theorem affineCycleAlphabetSize_ge {k m L b : ℕ}
     (S : AffineCycleSchedule k m L) (hL : 0 < L) (hb : 2 ≤ b) :
     2 ≤ affineCycleAlphabetSize b S := by
-  letI : Nonempty (AffineCycleCoordinate S) := ⟨Sum.inr ⟨0,hL⟩⟩
+  let : Nonempty (AffineCycleCoordinate S) := ⟨Sum.inr ⟨0,hL⟩⟩
   have hc : 1 ≤ Fintype.card (AffineCycleCoordinate S) := Fintype.card_pos
   have hp : 0 < b := by omega
   have H : b ^ 1 ≤ b ^ Fintype.card (AffineCycleCoordinate S) :=
@@ -186,7 +188,7 @@ theorem affineCycleEncodedNormal {b h k m L : ℕ} (hb : 0 < b)
     (x : ℕ → Fin b) (hx : JointNormal h x) :
     IsNormal (fun v => affineCycleLetterEquiv b S (affineCycleLetterAt S x v)) := by
   classical
-  letI : Nonempty (AffineCycleCoordinate S) := ⟨Sum.inr ⟨0,hL⟩⟩
+  let : Nonempty (AffineCycleCoordinate S) := ⟨Sum.inr ⟨0,hL⟩⟩
   let e : (AffineCycleCoordinate S → Fin b) ≃ Fin (affineCycleAlphabetSize b S) :=
     (affineCycleCoordinateEquiv b S).trans (affineCycleLetterEquiv b S)
   have hpos : ∀ i : AffineCycleCoordinate S,

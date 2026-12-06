@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.SuppressionEnergy
+module
+public import Agafonov.Closing.StorGibbs.SuppressionEnergy
+@[expose] public section
 
 /-!
 # Generic decay from a small total word weight

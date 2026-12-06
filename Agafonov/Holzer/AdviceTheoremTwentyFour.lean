@@ -1,6 +1,8 @@
-import Agafonov.Holzer.AdviceDagInterpreter
-import Agafonov.Holzer.AdviceClassBasics
-import Agafonov.Holzer.HeadsToLogspace
+module
+public import Agafonov.Holzer.AdviceDagInterpreter
+public import Agafonov.Holzer.AdviceClassBasics
+public import Agafonov.Holzer.HeadsToLogspace
+@[expose] public section
 
 /-! # Polynomial advice and two-head automata
 Holzer (2002), Theorem 24, deterministic and nondeterministic forms. -/

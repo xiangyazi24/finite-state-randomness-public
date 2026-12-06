@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussAddressPreparation
-import Agafonov.Closing.Holzer2.BussDyadicSymbolSpec
-import Agafonov.Closing.Holzer2.BussFieldFlags
+module
+public import Agafonov.Closing.Holzer2.BussAddressPreparation
+public import Agafonov.Closing.Holzer2.BussDyadicSymbolSpec
+public import Agafonov.Closing.Holzer2.BussFieldFlags
+@[expose] public section
 
 /-!
 # Decode observations and look up their dyadic code bit

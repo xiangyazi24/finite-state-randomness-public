@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgMoveCheck
+module
+public import Agafonov.Holzer.UnaryAlgMoveCheck
+@[expose] public section
 
 /-!
 # The ordinary step of the unary simulation
@@ -89,7 +91,7 @@ theorem badLoop (B : ℕ) :
           (.sub (.const 1) (.reg (rVw n k))))
           (.mul (.sub (.reg (rMv n k)) (.const 1)) (.sub (.reg (rVw n k)) (.const 1))))) =
           bsum (bvF (B * M) p.1.st p.2.1) (k + 1) := by
-        simp only [Ex.eval, bsum, bvF, bv, mvN, wf, dif_pos hnk, hp.2]
+        simp only [Ex.eval, bsum, bvF, bv, mvN, wf, dite_eq_left hnk, hp.2]
         simp only [] at hmv hvw
         rw [hmv, hvw]
       rw [hev]
@@ -408,10 +410,10 @@ theorem eE_eval {W Z e N : ℕ} {p : Gp n} {s : RMState (Rn n) n} (h : RepC n W 
   have h2 := h.re
   cases hA : p.1.st.α
   · rw [hA] at h1
-    simp only [if_neg Bool.false_ne_true] at h1
+    simp only [ite_eq_right Bool.false_ne_true] at h1
     simp [eE, Ex.eval, newE, hA, h1, h2, hm]
   · rw [hA] at h1
-    simp only [if_true] at h1
+    simp only [ite_true] at h1
     simp [eE, Ex.eval, newE, hA, h1, h2, hm]
 
 theorem mvA_le (p : Gp n) : mvA p ≤ 2 := by

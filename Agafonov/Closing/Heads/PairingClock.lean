@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingTape
+module
+public import Agafonov.Closing.Heads.PairingTape
+@[expose] public section
 
 /-!
 # Synchronization rate from runs of the pairing flags
@@ -22,9 +24,9 @@ theorem pairingCount_succ (A B : ℕ → Fin 2) (j : ℕ) :
     s.2.2 + (if pairingSync A B j then 1 else 0)
   by_cases h : pairingSync A B j
   · have h' : A s.1 = B s.2.1 := h
-    rw [if_pos h,if_pos h']
+    rw [ite_eq_left h,ite_eq_left h']
   · have h' : A s.1 ≠ B s.2.1 := h
-    rw [if_neg h,if_neg h']
+    rw [ite_eq_right h,ite_eq_right h']
 
 /-- The completed pair count is nondecreasing in the round number. -/
 theorem pairingCount_mono (A B : ℕ → Fin 2) :
@@ -151,7 +153,7 @@ theorem pairingCount_ge_div_of_flag_zeros (A B : ℕ → Fin 2) (N W : ℕ) (hW 
       have hj : i*W+u+1 ≤ i*W+W := by omega
       have hplus : C (i*W+u+1) = C (i*W+u)+1 := by
         dsimp [C]
-        rw [pairingCount_succ, if_pos hs]
+        rw [pairingCount_succ, ite_eq_left hs]
       have hlast : C (i*W+u+1) ≤ C (i*W+W) := pairingCount_mono A B hj
       rw [hplus] at hlast
       exact (Nat.succ_le_succ ((ih hle).trans hm)).trans hlast

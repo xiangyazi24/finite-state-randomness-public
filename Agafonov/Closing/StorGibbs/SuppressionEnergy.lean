@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.GibbsBlockApproximation
-import Agafonov.Algthermo.GibbsCylinderProducts
-import Agafonov.UniformFrequency
+module
+public import Agafonov.Algthermo.GibbsBlockApproximation
+public import Agafonov.Algthermo.GibbsCylinderProducts
+public import Agafonov.UniformFrequency
+@[expose] public section
 
 /-!
 # Sliding averages of cylinder energies

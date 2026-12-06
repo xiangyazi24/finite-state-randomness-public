@@ -1,9 +1,11 @@
-import Agafonov.MultiheadEventualAvoidance
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadEventualAvoidance
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Finite reveal partitions for Theorem 5.1
 Huang, Li, Lutz, and Lutz, *Multi-Head Finite-State Dimension*
@@ -37,9 +39,9 @@ theorem combine_split (piv : Fin M → Fin N) (w : Fin N → Bool) :
     combine piv (revealPart piv w) (pivotPart piv w) = w := by
   funext k
   by_cases h : ∃ i, piv i = k
-  · simp only [combine, dif_pos h, pivotPart]
+  · simp only [combine, dite_eq_left h, pivotPart]
     exact congrArg w (Classical.choose_spec h)
-  · simp only [combine, dif_neg h, revealPart]
+  · simp only [combine, dite_eq_right h, revealPart]
 /-- Gluing leaves every revealed coordinate unchanged. -/
 @[simp] theorem revealPart_combine (piv : Fin M → Fin N)
     (revealed : Revealed piv → Bool) (bits : Fin M → Bool) :
@@ -48,7 +50,7 @@ theorem combine_split (piv : Fin M → Fin N) (w : Fin N → Bool) :
   have hnot : ¬ ∃ i, piv i = r.val := by
     intro h
     exact r.property (Set.mem_range.mpr h)
-  simp only [revealPart, combine, dif_neg hnot]
+  simp only [revealPart, combine, dite_eq_right hnot]
 /-- Gluing leaves every pivot bit unchanged when the pivot map is
 injective. -/
 @[simp] theorem pivotPart_combine (piv : Fin M → Fin N)
@@ -58,7 +60,7 @@ injective. -/
   funext i
   let h : ∃ j, piv j = piv i := ⟨i, rfl⟩
   have hc : Classical.choose h = i := hpiv (Classical.choose_spec h)
-  simp only [pivotPart, combine, dif_pos h]
+  simp only [pivotPart, combine, dite_eq_left h]
   rw [hc]
 /-- The bijection between words and pairs of revealed and pivot
 assignments. -/
@@ -240,8 +242,8 @@ theorem fraction_le_of_conditional_le (piv : Fin M → Fin N)
         (Fintype.card (Revealed piv → Bool) : ℝ) :=
       div_le_div_of_nonneg_right hsum (by positivity)
     _ = eps := by
-      have hcard : (Fintype.card (Revealed piv → Bool) : ℝ) ≠ 0 := by
-        positivity
+      have hcard : (Fintype.card (Revealed piv → Bool) : ℝ) ≠ 0 :=
+        Nat.cast_ne_zero.mpr Fintype.card_ne_zero
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       exact mul_div_cancel_left₀ eps hcard
 /-- The fraction of a finite union is at most the sum of its

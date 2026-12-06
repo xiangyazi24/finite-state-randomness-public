@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgJumpSchedule
-import Agafonov.Holzer.UnaryAlgWin
+module
+public import Agafonov.Holzer.UnaryAlgJumpSchedule
+public import Agafonov.Holzer.UnaryAlgWin
+@[expose] public section
 
 /-!
 # Installing the new anchor after slot updates (Holzer, Theorem 17)

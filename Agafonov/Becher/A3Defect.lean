@@ -1,8 +1,10 @@
-import Agafonov.Becher.A3TheoremOne
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3TheoremOne
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # State selection defects and transport of selections
@@ -71,10 +73,10 @@ private theorem rank_letter_count {a : ℕ} (w : ℕ → Fin a)
   | succ t ih =>
     rw [Algthermo.retained_succ P, Algthermo.retained_succ (fun i => P i ∧ w i = v)]
     by_cases hp : P t
-    · rw [if_pos hp, singleton_count_succ, ih, Algthermo.output_at_selected w P t hp]
+    · rw [ite_eq_left hp, singleton_count_succ, ih, Algthermo.output_at_selected w P t hp]
       simp only [hp, true_and]
     · have hn : ¬ (P t ∧ w t = v) := fun h => hp h.1
-      simp only [if_neg hp, if_neg hn, Nat.add_zero, ih]
+      simp only [ite_eq_right hp, ite_eq_right hn, Nat.add_zero, ih]
 
 private theorem bounded_rank_frequency (P : ℕ → Prop) (B : ℕ)
     (h : ∀ t, Algthermo.retained P t ≤ B) :
@@ -496,7 +498,7 @@ private theorem selector_letter {a : ℕ} {Q : Type}
   have he := hp (m+1)
   have hs : S.select S.start (prefixList y (m+1)) =
       S.select S.start (prefixList y m) ++ [y m] := by
-    rw [selector_select_succ, if_pos hk]
+    rw [selector_select_succ, ite_eq_left hk]
   have hlen : (S.select S.start (prefixList y (m+1))).length = j+1 := by
     rw [hs,List.length_append]
     rfl
@@ -589,7 +591,7 @@ private theorem transport_prefix {a q r d : ℕ}
         exact hD
       · rw [hV]
         exact hr'
-      · rw [hs, if_pos hkeep, hletter, prefix_add]
+      · rw [hs, ite_eq_left hkeep, hletter, prefix_add]
         change prefixList (M.emission x z) j ++ [x v.left] =
           prefixList (M.emission x z) j ++ [M.emission x z j]
         rw [hvirt]
@@ -625,22 +627,22 @@ private theorem transport_prefix {a q r d : ℕ}
           rw [CompleteDriver.readLabel,ht,← he]; rfl
         refine ⟨j+1,m+1,?_,?_,?_⟩
         · rw [hV,hSrun]
-          rw [if_pos hkS] at hD
+          rw [ite_eq_left hkS] at hD
           exact hD
-        · rw [hV,hSsel,if_pos hkS,List.length_append]
+        · rw [hV,hSsel,ite_eq_left hkS,List.length_append]
           change v.right+1 = (S.select S.start (prefixList y m)).length+1
           rw [hr']
-        · rw [hs,hkeep,if_pos hkS,hletter,prefix_add]
+        · rw [hs,hkeep,ite_eq_left hkS,hletter,prefix_add]
           change prefixList (M.emission x z) j ++ [y m] =
             prefixList (M.emission x z) j ++ [M.emission x z j]
           rw [hvirt]
       · refine ⟨j,m+1,?_,?_,?_⟩
         · rw [hSrun]
-          rw [if_neg hkS] at hD
+          rw [ite_eq_right hkS] at hD
           exact hD
-        · rw [hSsel,if_neg hkS,List.append_nil]
+        · rw [hSsel,ite_eq_right hkS,List.append_nil]
           exact hr'
-        · rw [hs,hkeep,if_neg hkS,List.append_nil]
+        · rw [hs,hkeep,ite_eq_right hkS,List.append_nil]
 
 /-- Proposition 14: any copying emission driven by the selected virtual
 oracle is an infinite ordinary selection of a physical copying emission.

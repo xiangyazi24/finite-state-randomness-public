@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HierarchyProof
-import Agafonov.Holzer.UniformTheoremEight
-import Agafonov.Holzer.UnaryAlgFinDone
+module
+public import Agafonov.Holzer.HierarchyProof
+public import Agafonov.Holzer.UniformTheoremEight
+public import Agafonov.Holzer.UnaryAlgFinDone
+@[expose] public section
 
 /-!
 # Uniform head classes at defined times
@@ -40,8 +42,8 @@ def HolzerDeterministicTheoremSeventeenStatement : Prop :=
 theorem holzerDeterministicTheoremSeventeen_holds :
     HolzerDeterministicTheoremSeventeenStatement := by
   intro α hf hn k hk
-  letI : Fintype α := hf
-  letI : Nonempty α := hn
+  let : Fintype α := hf
+  let : Nonempty α := hn
   obtain ⟨U, hU, hnot⟩ := Alg.unaryHierarchySupplier k hk
   obtain ⟨L, hL, hnL⟩ := unary_separation_lift α k hk U hU hnot .full (Or.inr rfl)
   obtain ⟨hf', hn', hk', q, M, hd, hw, _, he⟩ := hL

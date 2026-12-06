@@ -1,5 +1,7 @@
-import Agafonov.FSD.SpectrumDimension
-import Agafonov.FSD.SpectrumUniformity
+module
+public import Agafonov.FSD.SpectrumDimension
+public import Agafonov.FSD.SpectrumUniformity
+@[expose] public section
 
 /-!
 # Rational spectrum and normality in logspace-uniform AC0

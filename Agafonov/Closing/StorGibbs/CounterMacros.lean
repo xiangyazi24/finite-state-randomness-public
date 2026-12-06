@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryRM
-import Agafonov.Algthermo.StorageAlternatives
+module
+public import Agafonov.Holzer.UnaryRM
+public import Agafonov.Algthermo.StorageAlternatives
+@[expose] public section
 
 /-!
 # Prime-product register instructions
@@ -26,7 +28,7 @@ theorem multiplySweep_iterate (d a s : ℕ) :
   induction a generalizing s with
   | zero => simp
   | succ a ih =>
-      rw [Function.iterate_succ_apply, multiplySweep, if_neg (Nat.succ_ne_zero _),
+      rw [Function.iterate_succ_apply, multiplySweep, ite_eq_right (Nat.succ_ne_zero _),
         Nat.succ_sub_one, ih, Nat.mul_succ]
       ac_rfl
 

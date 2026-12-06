@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.KernelGroupProcess
+module
+public import Agafonov.Algthermo.KernelGroupProcess
+@[expose] public section
 
 /-!
 # Finite marginals of parity groups
@@ -23,17 +25,17 @@ private theorem groupIndicator_product {d : ℕ} (S : Finset (Fin d)) (v w : Fin
     groupIndicator S v w = ∏ i : Fin d, if i ∈ S ∧ w i ≠ v i then 0 else 1 := by
   classical
   by_cases he : ∀ i ∈ S, w i = v i
-  · rw [groupIndicator, if_pos he]
+  · rw [groupIndicator, ite_eq_left he]
     symm
     apply Finset.prod_eq_one
     intro i _
     by_cases hi : i ∈ S
     · simp [hi, he i hi]
     · simp [hi]
-  · rw [groupIndicator, if_neg he]
+  · rw [groupIndicator, ite_eq_right he]
     push Not at he
     obtain ⟨i, hi, hne⟩ := he
-    have hi0 : (if i ∈ S ∧ w i ≠ v i then (0 : ℝ) else 1) = 0 := if_pos ⟨hi,hne⟩
+    have hi0 : (if i ∈ S ∧ w i ≠ v i then (0 : ℝ) else 1) = 0 := ite_eq_left ⟨hi,hne⟩
     exact (Finset.prod_eq_zero (Finset.mem_univ i) hi0).symm
 
 private theorem uniformGroup_mass {d : ℕ} (S : Finset (Fin d)) (v : Fin d → Fin 2) :

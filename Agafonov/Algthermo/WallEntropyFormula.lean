@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.HardWallDimension
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.HardWallDimension
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Localized return density and its pressure value
@@ -104,7 +106,7 @@ theorem wallEntropy_localized_value (ε r : ℝ) (hε : 0 < ε)
     unfold logBits
     rw [Real.log_div (by norm_num : (1 : ℝ) ≠ 0) hden.ne',
       Real.log_one, zero_sub, neg_div]
-  rw [pinningFreePressure, if_neg hb.not_ge, hu, hβ, huLog, hmLog]
+  rw [pinningFreePressure, ite_eq_right hb.not_ge, hu, hβ, huLog, hmLog]
   unfold wallEntropy
   ring
 

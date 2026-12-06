@@ -1,18 +1,20 @@
-import Agafonov.Algthermo.AffineSelection
-import Agafonov.Kamae1973.CompleteDeterminism
-import Agafonov.Kamae1973.EntropyIncrements
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Order.LiminfLimsup
-import Agafonov.Algthermo.AffineNormality
-import Agafonov.Kamae1973.Statements
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Agafonov.Kamae1973.CompleteDeterminism
+public import Agafonov.Kamae1973.EntropyIncrements
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Agafonov.Algthermo.AffineNormality
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+@[expose] public section
 
 /-!
 # Deterministic sequences have zero affine past entropy
@@ -53,7 +55,7 @@ private theorem translation_read_none {A : Type*} (z : ℕ → A) (j t : ℕ)
   have neg : ¬ 0 ≤ (t : ℚ) - ((j+1 : ℕ) : ℚ) :=
     not_le_of_gt (sub_neg.mpr cast)
   unfold pastRead
-  simp only [pastTranslation, one_mul, ← sub_eq_add_neg, neg, false_and, and_false, if_false]
+  simp only [pastTranslation, one_mul, ← sub_eq_add_neg, neg, false_and, and_false, ite_false]
 
 /-- A time that has reached the displacement reads its precise translated symbol. -/
 private theorem translation_read_at {A : Type*} (z : ℕ → A) (j t : ℕ)
@@ -420,7 +422,7 @@ private theorem recodedLaw_on {U D : Type*} (encode : U→D) (injective : Functi
     recodedLaw encode law (encode u)=law u := by
   classical
   let H : encode u ∈ Set.range encode := ⟨u,rfl⟩
-  rw [recodedLaw,dif_pos H]
+  rw [recodedLaw,dite_eq_left H]
   exact congrArg law (injective (Classical.choose_spec H))
 
 private theorem distance_aligned_limit {f g : ℕ→ℝ} (m : ℕ) (S : Set ℕ) (x : ℝ)
@@ -453,7 +455,7 @@ private theorem recoded_sample_limit {A D : Type*} [DecidableEq A]
     rw [recodedLaw_on encode injective law w]
     exact distance_aligned_limit m S _ (fun N => aligned_sample_law z obs N m n w
       encode injective mature) (lim w)
-  · rw [recodedLaw,dif_neg H]
+  · rw [recodedLaw,dite_eq_right H]
     have vanishes : Tendsto (fun N : ℕ => ((m+1 : ℕ) : ℝ)/(N : ℝ))
         (atTop ⊓ Filter.principal S) (𝓝 0) :=
       (tendsto_const_div_atTop_nhds_zero_nat ((m+1 : ℕ) : ℝ)).mono_left inf_le_left
@@ -470,7 +472,7 @@ private theorem sum_recoded_law {U D : Type*} [Fintype U] [Fintype D]
     have no : d∉Set.range encode := by
       rintro ⟨u,rfl⟩
       exact off (Finset.mem_image_of_mem _ (Finset.mem_univ _))
-    rw [recodedLaw,dif_neg no,f0]
+    rw [recodedLaw,dite_eq_right no,f0]
   calc
     _ = ∑ d ∈ I, f (recodedLaw encode law d) :=
       (Finset.sum_subset (Finset.subset_univ _) (fun d _ => outside d)).symm
@@ -593,7 +595,7 @@ private theorem deterministic_of_calibration (z : ℕ → Bool)
     rintro _ ⟨C,rfl⟩
     exact conditionalLimsup_nonneg z C⟩
   have zero : 0 ≤ pastEntropy z := by
-    letI : Nonempty PastContext := ⟨consecutivePast 0⟩
+    let : Nonempty PastContext := ⟨consecutivePast 0⟩
     exact le_ciInf (conditionalLimsup_nonneg z)
   apply le_antisymm _ zero
   apply le_of_forall_pos_le_add
@@ -621,7 +623,7 @@ private theorem deterministic_of_calibration (z : ℕ → Bool)
     have infD : D.Infinite := Nat.frequently_atTop_iff_infinite.mp frequent
     obtain ⟨R,sub,ν,limν⟩ := Agafonov.exists_isLimitProfile_subset z D infD
     let l := atTop ⊓ Filter.principal R
-    letI : l.NeBot := by
+    let : l.NeBot := by
       dsimp [l]
       rw [← Nat.cofinite_eq_atTop]
       exact limν.1.cofinite_inf_principal_neBot

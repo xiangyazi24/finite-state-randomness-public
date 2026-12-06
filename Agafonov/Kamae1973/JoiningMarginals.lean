@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-!
 # Bundled marginals of a joining

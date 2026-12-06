@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.LocalWindowGeometry
-import Agafonov.Kamae1973.LimitProfiles
+module
+public import Agafonov.Kamae1973.LocalWindowGeometry
+public import Agafonov.Kamae1973.LimitProfiles
+@[expose] public section
 
 /-!
 # Mean-zero local corrections
@@ -20,7 +22,7 @@ open scoped BigOperators
 noncomputable section
 
 /-- Membership among the finitely many encoded local offsets is decidable. -/
-private instance localSelectedOffsetDecidable {q : ℕ}
+instance localSelectedOffsetDecidable {q : ℕ}
     (a : Fin q) (γ : Fin q → Fin (q + 1)) (ell : Fin q) :
     Decidable (isLocalSelectedOffset a γ ell) := by
   unfold isLocalSelectedOffset
@@ -202,7 +204,7 @@ theorem abs_localCorrection_le_one
   have hmassNonneg := P.wordMass_nonneg (List.ofFn w)
   have hmassLe := P.wordMass_le_one (List.ofFn w)
   by_cases hfirst : a.val < ((z ⟨0, hq⟩).2).val
-  · rw [localCorrection, if_pos hfirst, abs_le]
+  · rw [localCorrection, ite_eq_left hfirst, abs_le]
     constructor <;> linarith
   · simp [localCorrection, hfirst]
 
@@ -274,7 +276,7 @@ theorem cappedGap_profile_support_pos
       (Filter.atTop ⊓ Filter.principal S).NeBot := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
-  letI : NeBot (Filter.atTop ⊓ Filter.principal S) := hfilter
+  let : NeBot (Filter.atTop ⊓ Filter.principal S) := hfilter
   have hlimEq : μ.law n γ = 0 :=
     tendsto_nhds_unique (hμ.2 n γ) hzeroLimit
   rw [hlimEq] at hγ

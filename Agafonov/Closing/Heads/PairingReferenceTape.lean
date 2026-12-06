@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingDataRoots
+module
+public import Agafonov.Closing.Heads.PairingDataRoots
+@[expose] public section
 
 /-!
 # Reference copies with fresh power-of-two masks
@@ -29,7 +31,7 @@ theorem pairingDataMask_zero_of_unmasked (A B : ℕ → Fin 2) (j : ℕ)
     have hp : ¬ ∃ e : ℕ, (pairingRun A B (Classical.choose he+1)).2.2 = 2^e :=
       fun hpow => h ⟨Classical.choose he,(Classical.choose_spec he).1,
         (Classical.choose_spec he).2,hpow⟩
-    rw [if_neg hp]
+    rw [ite_eq_right hp]
   · rfl
 
 /-- The reference address removes a power-of-two copy from the

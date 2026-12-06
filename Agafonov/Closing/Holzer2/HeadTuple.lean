@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryCT
+module
+public import Agafonov.Holzer.UnaryCT
+@[expose] public section
 
 /-!
 # Finite tuple operations for structured head programs
@@ -15,7 +17,7 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private def headTuplePrefix {K n : ℕ} {σ : Type} [Fintype σ]
+def headTuplePrefix {K n : ℕ} {σ : Type} [Fintype σ]
     (step : Fin n → σ → HeadProg K σ) :
     (m : ℕ) → m ≤ n → σ → HeadProg K σ
   | 0, _, s => .ret s

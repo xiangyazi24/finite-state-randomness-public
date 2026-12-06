@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorFinitePhysicalReplay
-import Agafonov.Closing.Heads.SelectorPreparedBlockTail
+module
+public import Agafonov.Closing.Heads.SelectorFinitePhysicalReplay
+public import Agafonov.Closing.Heads.SelectorPreparedBlockTail
+@[expose] public section
 
 /-!
 # The prepared finite target word matches its physical leader word
@@ -53,25 +55,25 @@ theorem selectorPreparedBlockWord_matches {Q : Type*} (S : Selector (Fin 2) Q) (
   by_cases hc : S.keep (S.run s u) = true ∧ k%2 = 1 ∧ copy k
   · have haddr : read u = (⟨k/2-r/2,Nat.lt_succ_of_le hindex⟩ : Fin (H+1)).natAdd (H+1) := by
       unfold read selectorPreparedReader selectorTargetReplayRead
-      rw [if_pos hc]
+      rw [ite_eq_left hc]
       apply Fin.ext
       change (H+1)+min H (k/2-r/2) = (H+1)+(k/2-r/2)
       rw [min_eq_right hindex]
     rw [show prefixList x i = u from rfl,haddr]
     dsimp only [omega]
     rw [Fin.addCases_right]
-    rw [if_pos hc] at he
+    rw [ite_eq_left hc] at he
     exact he
   · have haddr : read u = (⟨i,by omega⟩ : Fin (H+1)).castAdd (H+1) := by
       unfold read selectorPreparedReader selectorTargetReplayRead
-      rw [if_neg hc]
+      rw [ite_eq_right hc]
       apply Fin.ext
       change min H u.length = i
       rw [hraw,min_eq_right hi.le]
     rw [show prefixList x i = u from rfl,haddr]
     dsimp only [omega]
     rw [Fin.addCases_left]
-    rw [if_neg hc] at he
+    rw [ite_eq_right hc] at he
     exact he
 
 /-- The source and target finite corridor controls match an actual
@@ -114,7 +116,7 @@ theorem selectorPreparedBlockWord_actual {q : ℕ} (R : SelectionRule 2 1 (Fin q
   by_cases h : F (t+i) ∧ retained F (t+i)%2 = 1 ∧ copy (retained F (t+i))
   · have hc : S₁.keep (S₁.run S₁.start u) = true ∧ k%2 = 1 ∧ copy k :=
       ⟨hkeep.mpr h.1,by rw [hk]; exact h.2.1,by rw [hk]; exact h.2.2⟩
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     change paddedRetainedSample sourceWidth (selectorEvenMark S₀ S₀.start r₀)
       (paddedRetainedInput (fun j : Fin (sourceWidth+(H+1)) => w (j.natAdd (H+1)))) (k/2-r/2) = x (t+i)
     rw [hk]
@@ -132,7 +134,7 @@ theorem selectorPreparedBlockWord_actual {q : ℕ} (R : SelectionRule 2 1 (Fin q
   · have hc : ¬ (S₁.keep (S₁.run S₁.start u) = true ∧ k%2=1 ∧ copy k) := by
       rintro ⟨h₀,h₁,h₂⟩
       exact h ⟨hkeep.mp h₀,by simpa only [hk] using h₁,by simpa only [hk] using h₂⟩
-    rw [if_neg hc,hFrontRaw]
+    rw [ite_eq_right hc,hFrontRaw]
     exact (hraw i hi h).symm
 
 end

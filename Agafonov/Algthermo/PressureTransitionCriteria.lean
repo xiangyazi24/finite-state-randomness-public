@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.NormalPressureEquilibria
-import Agafonov.Algthermo.PressureWordDeficits
-import Agafonov.Algthermo.AutomatonEnergy
+module
+public import Agafonov.Algthermo.NormalPressureEquilibria
+public import Agafonov.Algthermo.PressureWordDeficits
+public import Agafonov.Algthermo.AutomatonEnergy
+@[expose] public section
 
 /-!
 # Reduction of the finite-state pressure classification

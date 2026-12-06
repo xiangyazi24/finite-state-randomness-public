@@ -1,11 +1,14 @@
-import Agafonov.MatrixNormality.T36RationalPolynomialGcdSpec
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36RationalPolynomialGcdSpec
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.Algebra.Polynomial.Degree.Operations
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Squarefree-part certificates for Theorem 36
@@ -29,17 +32,17 @@ private theorem sf_trim_idempotent (p : RatPolyArray) :
       by_cases h : trim as = [] ∧ a = 0
       · have hz : trim (a :: as) = [] := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) = []
-          rw [if_pos h]
+          rw [ite_eq_left h]
         rw [hz]
         rfl
       · have hc : trim (a :: as) = a :: trim as := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) =
             a :: trim as
-          rw [if_neg h]
+          rw [ite_eq_right h]
         rw [hc]
         change (if trim (trim as) = [] ∧ a = 0 then []
           else a :: trim (trim as)) = a :: trim as
-        rw [ih, if_neg h]
+        rw [ih, ite_eq_right h]
 
 private theorem sf_trim_nil_of_toPolynomial_zero :
     ∀ p : RatPolyArray, toPolynomial p = 0 → trim p = [] := by
@@ -281,7 +284,7 @@ theorem squarefreePart_divisibility
       (if trim p = [] then [] else
         (divRem (trim p)
           (gcd (trim p) (derivative (trim p)))).1)
-  rw [if_neg hp]
+  rw [ite_eq_right hp]
   exact hcanon
 
 /-- The defining polynomial is nonzero whenever its trimmed
@@ -416,7 +419,7 @@ theorem squarefreePart_real_roots
     have hP : sf_realPolynomial a ≠ 0 := by
       unfold sf_realPolynomial
       apply (Polynomial.map_ne_zero_iff
-        (FaithfulSMul.algebraMap_injective ℚ ℝ)).mpr
+        (Rat.cast_injective (α := ℝ))).mpr
       apply sf_nonzero_polynomial
       change trim (trim p) ≠ []
       rw [sf_trim_idempotent]

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.PrimeSignSecondMoments
-import Mathlib.Analysis.PSeries
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Order.PrimeSignSecondMoments
+public import Mathlib.Analysis.PSeries
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Almost-sure convergence of the prime sign moments on dyadic scales
@@ -48,8 +50,8 @@ theorem ae_tendsto_of_summable_second_moments {Ω : Type*} [MeasurableSpace Ω]
     have hscaled : Summable (fun j => (∫ z, Y j z ^ 2 ∂μ) / ε ^ 2) := by
       simpa only [div_eq_mul_inv] using hSum.mul_right ((ε ^ 2)⁻¹)
     have hfinite : (∑' j, μ {z | ε ≤ |Y j z|}) ≠ ∞ :=
-      ne_top_of_le_ne_top hscaled.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hbound)
-    simpa only [Set.mem_setOf_eq, not_le] using ae_eventually_notMem hfinite
+      ne_top_of_le_ne_top hscaled.tsum_ofReal_ne_top (tsum_le_tsum hbound)
+    simpa only [Set.mem_ofPred_eq, not_le] using ae_eventually_notMem hfinite
   let ε (k : ℕ) : ℝ := 1 / ((k : ℝ) + 1)
   have hε : Tendsto ε atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have hεpos (k : ℕ) : 0 < ε k := by dsimp [ε]; positivity

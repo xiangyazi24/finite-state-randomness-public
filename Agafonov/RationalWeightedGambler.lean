@@ -1,5 +1,7 @@
-import Agafonov.WeightedGambler
-import Mathlib.Data.Rat.Cast.Order
+module
+public import Agafonov.WeightedGambler
+public import Mathlib.Data.Rat.Cast.Order
+@[expose] public section
 
 /-! Rational-wager approximation with uniform per-letter logarithmic loss.
 Approximate unnormalized wagers from below, then normalize exactly in ℚ. -/

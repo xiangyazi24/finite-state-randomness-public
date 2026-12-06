@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.Oblivious
-import Mathlib.Data.List.Basic
+module
+public import Agafonov.MultiheadLanguage.Oblivious
+public import Mathlib.Data.List.Basic
+@[expose] public section
 
 /-!
 # Oblivious control determines the head schedule
@@ -263,7 +265,7 @@ theorem oblivious_dataIndependent : obliviousStatement := by
   have hp := Classical.choose_spec hex
   have hsame := paddedReach_positions_unique A ctl fin nxt mv
     hfin hobstep hnonempty hmove hp.1 hp.2 hd
-  simp only [f, dif_pos hex]
+  simp only [f, dite_eq_left hex]
   exact (congrFun hsame.2 i).symm
 
 end Agafonov.MultiheadLanguage

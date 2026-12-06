@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.CounterFiniteState
-import Agafonov.Algthermo.FiniteTurnTrace
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.CounterFiniteState
+public import Agafonov.Algthermo.FiniteTurnTrace
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite-state mass inclusion for bounded counters
@@ -129,7 +131,7 @@ theorem finiteWagerCounter_mass_eq_finiteMass {Q : Type} {q m : ℕ}
     have heq : Nat.find hex = r := le_antisymm hhi hlo
     have htime : M.time G.timing w r = some r := by
       unfold Control.time
-      rw [dif_pos hex,heq]
+      rw [dite_eq_left hex,heq]
     rw [Control.snapshot, htime]
     change (M.trace w r).bind (fun cr => some cr.1) = _
     exact congrArg
@@ -142,7 +144,7 @@ theorem finiteWagerCounter_mass_eq_finiteMass {Q : Type} {q m : ℕ}
       ∏ r : Fin w.length, (β (F.run F.start (w.take r.val)) (w.get r) : ℝ) := by
     change mass M G.timing (fun c => G.bet c.1 (signs c.2)) w = _
     unfold mass
-    rw [if_pos hd]
+    rw [ite_eq_left hd]
     apply Finset.prod_congr rfl
     intro r _
     rw [hsnap r.val r.isLt.le]
@@ -168,7 +170,7 @@ theorem fsMasses_subset_counterMasses (m : ℕ) :
   classical
   intro μ hμ
   rcases hμ with ⟨Q,hQ,F,hF,rfl⟩
-  letI : Fintype Q := hQ
+  let : Fintype Q := hQ
   have hfull : fairLaw.FullSupport := by
     intro a
     change (0 : ℝ) < (2 : ℝ)⁻¹

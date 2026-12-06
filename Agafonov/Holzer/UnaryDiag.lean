@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnarySimTab
+module
+public import Agafonov.Holzer.UnarySimTab
+@[expose] public section
 
 /-!
 # The diagonal language of Theorem 17 (Monien), statement layer

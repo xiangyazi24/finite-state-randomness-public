@@ -1,7 +1,9 @@
-import Mathlib.Analysis.PSeries
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # Interpolation from square-time averages

@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.T36Poly
-import Agafonov.MatrixNormality.T36ETRSyntax
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.Nodup
+module
+public import Agafonov.MatrixNormality.T36Poly
+public import Agafonov.MatrixNormality.T36ETRSyntax
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.List.Nodup
+@[expose] public section
 
 /-!
 # Finite folds and algebraic entry encodings

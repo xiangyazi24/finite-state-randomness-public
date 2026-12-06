@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnTupleUngrouping
-import Agafonov.Closing.Energy.ReturnWindowCovariance
+module
+public import Agafonov.Closing.Energy.ReturnTupleUngrouping
+public import Agafonov.Closing.Energy.ReturnWindowCovariance
+@[expose] public section
 
 /-!
 # Uniform expectation bounds and bounded return energies
@@ -38,7 +40,7 @@ theorem returnMix_count_lower {Ω : Type*} (F : List Ω → ℝ) (K : ℝ)
         simp only [List.map_cons, List.sum_cons, List.flatten_cons, hOne, mul_add, mul_one]
         linarith only [htail, h0 P, hlo P (W ++ G.flatten), hlo W G.flatten]
       · have hZero : returnWindowIndicator (fun w => w = W) w = 0 := by
-          simp only [returnWindowIndicator, if_neg hw]
+          simp only [returnWindowIndicator, ite_eq_right hw]
         simpa only [List.map_cons, List.sum_cons, List.flatten_cons, hZero, zero_add,
           List.append_assoc] using ih (P ++ w)
 
@@ -55,7 +57,7 @@ theorem returnMix_grouped_count_lower {Ω : Type*} {n p : ℕ} (F : List Ω → 
     by_cases hz : z = U
     · simp [returnWindowIndicator, hz]
     · have hn : List.ofFn z ≠ List.ofFn U := fun h => hz (List.ofFn_injective h)
-      simp only [returnWindowIndicator, if_neg hn, if_neg hz]
+      simp only [returnWindowIndicator, ite_eq_right hn, ite_eq_right hz]
   rw [returnTupleUngrouping_ofFn]
   have h := returnMix_count_lower F K hlo h0 (List.ofFn U) (List.ofFn fun i => List.ofFn (Y i)) []
   simp only [List.nil_append, List.map_ofFn, List.sum_ofFn, Function.comp_apply] at h

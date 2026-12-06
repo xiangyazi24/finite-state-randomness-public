@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.T36ETRExistential
-import Agafonov.MatrixNormality.T36CaseZeroTable
+module
+public import Agafonov.MatrixNormality.T36ETRExistential
+public import Agafonov.MatrixNormality.T36CaseZeroTable
+@[expose] public section
 
 /-!
 # Conditional decision interface restricted to existential real formulas

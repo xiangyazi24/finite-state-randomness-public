@@ -1,4 +1,6 @@
-import Agafonov.Holzer.TrackCompileTape
+module
+public import Agafonov.Holzer.TrackCompileTape
+@[expose] public section
 
 /-!
 # Compiling numeric track machines: the effect of a sweep

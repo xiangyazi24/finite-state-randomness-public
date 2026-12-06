@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallOVExtract
-import Agafonov.Wall1949.WallOVFourierEnvelope
-import Mathlib.Algebra.BigOperators.Intervals
+module
+public import Agafonov.Wall1949.WallOVExtract
+public import Agafonov.Wall1949.WallOVFourierEnvelope
+public import Mathlib.Algebra.BigOperators.Intervals
+@[expose] public section
 
 /-!
 # Sample points from Fourier covariance bounds

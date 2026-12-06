@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.CommonMarker
-import Mathlib.Data.Fintype.Card
-import Mathlib.GroupTheory.OrderOfElement
+module
+public import Agafonov.Closing.Energy.CommonMarker
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.GroupTheory.OrderOfElement
+@[expose] public section
 
 /-!
 # Boolean rectangles and return permutations
@@ -93,7 +95,7 @@ private theorem corner_power_identity {α : Type*} [Finite α] {e : BooleanRelat
     (hgk : g * k = 1) (hkg : k * g = 1) :
     ∃ n : ℕ, 0 < n ∧ g ^ n = 1 := by
   let u : (BooleanCorner e)ˣ := ⟨g, k, hgk, hkg⟩
-  letI : Finite (BooleanCorner e)ˣ := Finite.of_injective _ Units.val_injective
+  let : Finite (BooleanCorner e)ˣ := Finite.of_injective _ Units.val_injective
   exact ⟨orderOf u, orderOf_pos u, congrArg Units.val (pow_orderOf_eq_one u)⟩
 
 private theorem corner_edges_at_loop {α : Type*} [Finite α] {e : BooleanRelation α}
@@ -223,7 +225,7 @@ private theorem marker_sandwich_inverse (hJ : M.CompleteComponent J) (hv : M.Ret
       M.supports J v ⋄ k = k ∧ k ⋄ M.supports J v = k ∧
       M.supports J (v ++ u ++ v) ⋄ k = M.supports J v ∧
       k ⋄ M.supports J (v ++ u ++ v) = M.supports J v := by
-  letI : Fact (M.supports J v ⋄ M.supports J v = M.supports J v) :=
+  let : Fact (M.supports J v ⋄ M.supports J v = M.supports J v) :=
     ⟨marker_boolean_idem M hJ hv⟩
   let g := booleanSandwich (marker_boolean_idem M hJ hv) (M.supports J u)
   have hg : g.val = M.supports J (v ++ u ++ v) := by
@@ -248,7 +250,7 @@ private theorem marker_sandwich_edges_at_loop (hJ : M.CompleteComponent J) (hv :
     (hg : M.supports J (v ++ u ++ v) x x) :
     (M.supports J (v ++ u ++ v) y x → M.supports J v y x) ∧
       (M.supports J (v ++ u ++ v) x y → M.supports J v x y) := by
-  letI : Fact (M.supports J v ⋄ M.supports J v = M.supports J v) :=
+  let : Fact (M.supports J v ⋄ M.supports J v = M.supports J v) :=
     ⟨marker_boolean_idem M hJ hv⟩
   let g := booleanSandwich (marker_boolean_idem M hJ hv) (M.supports J u)
   have hval : g.val = M.supports J (v ++ u ++ v) := by

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformTheoremEight
-import Agafonov.Holzer.HierarchyProof
+module
+public import Agafonov.Holzer.UniformTheoremEight
+public import Agafonov.Holzer.HierarchyProof
+@[expose] public section
 
 /-!
 # Holzer, Theorem 19, with the suppliers discharged

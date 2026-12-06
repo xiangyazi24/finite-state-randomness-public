@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindUniformDraws
-import Agafonov.Closing.Heads.BlindFiniteTargetLaw
-import Agafonov.Closing.Heads.FiniteUniformLaw
+module
+public import Agafonov.Closing.Heads.BlindUniformDraws
+public import Agafonov.Closing.Heads.BlindFiniteTargetLaw
+public import Agafonov.Closing.Heads.FiniteUniformLaw
+@[expose] public section
 
 /-!
 # Finite uniform draw words for the noisy target
@@ -32,17 +34,17 @@ private theorem finiteDrawWord_average {A B : Type*} [Fintype A] [Fintype B]
       row b a = if (fun i => draw (a i)) = b then c^n else 0 := by
     by_cases he : (fun i => draw (a i)) = b
     · have H (i : Fin n) : draw (a i) = b i := congrFun he i
-      simp only [row,H,if_true,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+      simp only [row,H,ite_true,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
     · obtain ⟨i,hi⟩ : ∃ i, draw (a i) ≠ b i := by
         by_contra! hAll
         exact he (funext hAll)
-      rw [if_neg he]
-      exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+      rw [ite_eq_right he]
+      exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
   calc
     _ = ∑ a : Fin n → A, ∑ b : Fin n → B, row b a*test b := by
       apply Finset.sum_congr rfl
       intro a _
-      simp only [hfun,ite_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+      simp only [hfun,ite_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
     _ = ∑ b : Fin n → B, ∑ a : Fin n → A, row b a*test b := Finset.sum_comm
     _ = _ := by simp only [← Finset.sum_mul,hrow]
 
@@ -55,7 +57,7 @@ theorem blindUniformDraw_word_average {d k : ℕ} (hd : 0 < d) (hk : k ≤ d) (n
   apply finiteDrawWord_average
   intro b
   have H := blindUniformDraw_weightedSum hd hk (fun a => if a = b then 1 else 0)
-  simp only [mul_ite,mul_zero,mul_one,Finset.sum_ite_eq',Finset.mem_univ,if_true] at H
+  simp only [mul_ite,mul_zero,mul_one,Finset.sum_ite_eq',Finset.mem_univ,ite_true] at H
   rw [← H,Finset.sum_div]
   apply Finset.sum_congr rfl
   intro a _

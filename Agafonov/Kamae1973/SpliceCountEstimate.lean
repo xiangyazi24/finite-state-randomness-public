@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SpliceDefinitions
-import Agafonov.Kamae1973.SpliceBoundary
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+public import Agafonov.Kamae1973.SpliceDefinitions
+public import Agafonov.Kamae1973.SpliceBoundary
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+@[expose] public section
 
 /-!
 # Rank bijections and splice-window counting
@@ -233,7 +235,7 @@ private theorem countBelow_succ_of_mem
     countBelow E (N + 1) = countBelow E N + 1 := by
   classical
   unfold countBelow
-  rw [Finset.range_add_one, Finset.filter_insert, if_pos h,
+  rw [Finset.range_add_one, Finset.filter_insert, ite_eq_left h,
     Finset.card_insert_of_notMem (by simp)]
 
 private theorem countBelow_succ_of_not_mem
@@ -241,7 +243,7 @@ private theorem countBelow_succ_of_not_mem
     countBelow E (N + 1) = countBelow E N := by
   classical
   unfold countBelow
-  rw [Finset.range_add_one, Finset.filter_insert, if_neg h]
+  rw [Finset.range_add_one, Finset.filter_insert, ite_eq_right h]
 
 private theorem countBelow_add_of_mem
     (E : Set ℕ) (i n : ℕ)
@@ -352,7 +354,7 @@ private theorem wordHitInt_splice_eq_source
         change countBelow D (i + j.val) =
           countBelow D i + j.val
         exact hcount
-      simp only [spliceSequence, if_pos hjD, hidx]
+      simp only [spliceSequence, ite_eq_left hjD, hidx]
     have hmatches :
         wordMatches (spliceSequence s₁ s₂ D) u i =
           wordMatches s₁ u (spliceRank D i) := by
@@ -360,7 +362,7 @@ private theorem wordHitInt_splice_eq_source
         (prefixList (fun j => spliceSequence s₁ s₂ D (i + j)) u.length = u) =
           (prefixList (fun j => s₁ (spliceRank D i + j)) u.length = u)
       rw [hprefix]
-    simp only [wordHitInt, spliceSourceHitInt, if_pos hi, hmatches]
+    simp only [wordHitInt, spliceSourceHitInt, ite_eq_left hi, hmatches]
   · have hprefix :
         prefixList (fun j => spliceSequence s₁ s₂ D (i + j)) u.length =
           prefixList (fun j => s₂ (i - spliceRank D i + j)) u.length := by
@@ -383,7 +385,7 @@ private theorem wordHitInt_splice_eq_source
         rw [hcount]
         have hle := countBelow_le D i
         omega
-      simp only [spliceSequence, if_neg hjNot, hidx]
+      simp only [spliceSequence, ite_eq_right hjNot, hidx]
     have hmatches :
         wordMatches (spliceSequence s₁ s₂ D) u i =
           wordMatches s₂ u (i - spliceRank D i) := by
@@ -391,7 +393,7 @@ private theorem wordHitInt_splice_eq_source
         (prefixList (fun j => spliceSequence s₁ s₂ D (i + j)) u.length = u) =
           (prefixList (fun j => s₂ (i - spliceRank D i + j)) u.length = u)
       rw [hprefix]
-    simp only [wordHitInt, spliceSourceHitInt, if_neg hi, hmatches]
+    simp only [wordHitInt, spliceSourceHitInt, ite_eq_right hi, hmatches]
 
 private theorem wordHitInt_zero_or_one
     {C : Type*} [DecidableEq C]
@@ -484,14 +486,14 @@ theorem splice_wordCount_error
     apply Finset.sum_congr rfl
     intro i hi
     have hiD : i ∈ D := (Finset.mem_filter.mp hi).2
-    simp only [spliceSourceHitInt, if_pos hiD]
+    simp only [spliceSourceHitInt, ite_eq_left hiD]
   have hsourceOnComp :
       (∑ i ∈ Acomp, spliceSourceHitInt s₁ s₂ D u i) =
         ∑ i ∈ Acomp, wordHitInt s₂ u (i - spliceRank D i) := by
     apply Finset.sum_congr rfl
     intro i hi
     have hiNot : i ∉ D := (Finset.mem_filter.mp hi).2
-    simp only [spliceSourceHitInt, if_neg hiNot]
+    simp only [spliceSourceHitInt, ite_eq_right hiNot]
   have hsource :
       (∑ i ∈ Finset.range N, spliceSourceHitInt s₁ s₂ D u i) =
         (wordCount s₁ u (countBelow D N) : ℤ) +
@@ -548,13 +550,13 @@ theorem splice_wordCount_error
               spliceSourceHitInt s₁ s₂ D u i = 0 ∨
                 spliceSourceHitInt s₁ s₂ D u i = 1 :=
             spliceSourceHitInt_zero_or_one s₁ s₂ D u i
-          rw [if_pos hEx]
+          rw [ite_eq_left hEx]
           rcases hleft with hleft | hleft <;>
             rcases hright with hright | hright <;>
             rw [hleft, hright] <;> norm_num
         · have hhit :=
             wordHitInt_splice_eq_source s₁ s₂ D u i hEx
-          rw [if_neg hEx, hhit]
+          rw [ite_eq_right hEx, hhit]
           norm_num
       _ = (exceptionalStarts D u.length N).card := by
         unfold exceptionalStarts

@@ -1,8 +1,10 @@
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.SumPrimeReciprocals
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Agafonov.Closing.Order.PairGeometry
+module
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.NumberTheory.SumPrimeReciprocals
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Agafonov.Closing.Order.PairGeometry
+@[expose] public section
 
 /-!
 # Density of integers avoiding a finite set of primes
@@ -26,8 +28,9 @@ theorem exists_prime_reciprocal_sum_gt (A : ℝ) :
   by_contra! H
   apply not_summable_one_div_on_primes
   refine summable_of_sum_range_le (fun n => ?_) (c := A) (fun n => ?_)
-  · exact Set.indicator_nonneg (fun n _ => by positivity) _
-  · simpa only [Set.indicator_apply, Set.mem_setOf_eq, ← Finset.sum_filter,
+  · simp only [Set.indicator_apply]
+    split <;> positivity
+  · simpa only [Set.indicator_apply, Set.mem_ofPred_eq, ← Finset.sum_filter,
       Nat.primesBelow] using H n
 
 /-- A finite initial prime product has arbitrarily small totient ratio. -/
@@ -51,7 +54,7 @@ theorem exists_primorial_small_totient_ratio {ε : ℝ} (hε : 0 < ε) :
   rw [hR, mul_div_cancel_left₀ _ hMr.ne']
   calc
     _ ≤ ∏ p ∈ P, Real.exp (-(1 : ℝ) / p) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro p hp
         apply sub_nonneg.mpr
         apply inv_le_one_of_one_le₀

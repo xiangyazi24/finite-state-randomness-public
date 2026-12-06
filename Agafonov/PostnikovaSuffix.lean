@@ -1,5 +1,7 @@
-import Agafonov.PostnikovaCriterion
-import Agafonov.NivenBoundary
+module
+public import Agafonov.PostnikovaCriterion
+public import Agafonov.NivenBoundary
+@[expose] public section
 
 /-! Source-independent finite automata for literal suffix-context selection. -/
 namespace Agafonov

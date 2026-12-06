@@ -1,9 +1,11 @@
-import Agafonov.Closing.Holzer2.HeadTuple
-import Agafonov.Closing.Holzer2.PaddingPower
-import Agafonov.Closing.Holzer2.UnarySimulation
-import Agafonov.Closing.Holzer2.UnpaddedDigits
-import Agafonov.Holzer.NondeterministicHierarchy
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.Closing.Holzer2.HeadTuple
+public import Agafonov.Closing.Holzer2.PaddingPower
+public import Agafonov.Closing.Holzer2.UnarySimulation
+public import Agafonov.Closing.Holzer2.UnpaddedDigits
+public import Agafonov.Holzer.NondeterministicHierarchy
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-!
 # Exact-head unpadding of unary automata
@@ -21,7 +23,7 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private abbrev UnpaddingMark := HolzerTapeSym (Fin 1)
+abbrev UnpaddingMark := HolzerTapeSym (Fin 1)
 
 local instance unpaddingSymbolFintype : Fintype UnpaddingMark := holzerPackTapeFintype (Fin 1)
 
@@ -72,16 +74,16 @@ private theorem unpaddingCoord_read {x : List (Fin 1)} {p : Fin (x.length + 2)}
     {m : UnpaddingMark} {v : ℕ} (hv : v < x.length)
     (h : unpaddingCoord x.length m p.val v) : m = HolzerRead x p := by
   cases m with
-  | left => rw [HolzerRead, dif_pos h.1]
+  | left => rw [HolzerRead, dite_eq_left h.1]
   | right =>
     have he := h.1
     have hleft : p.val ≠ 0 := by omega
-    rw [HolzerRead, dif_neg hleft, dif_pos he]
+    rw [HolzerRead, dite_eq_right hleft, dite_eq_left he]
   | letter a =>
     have he : p.val = v + 1 := h
     have hleft : p.val ≠ 0 := by omega
     have hright : p.val ≠ x.length + 1 := by omega
-    rw [HolzerRead, dif_neg hleft, dif_neg hright]
+    rw [HolzerRead, dite_eq_right hleft, dite_eq_right hright]
     exact congrArg HolzerTapeSym.letter (Subsingleton.elim _ _)
 
 private def unpaddingRightMark (m : UnpaddingMark) (f : Bool) : UnpaddingMark :=
@@ -99,7 +101,7 @@ private theorem unpaddingCoord_right {U p p' x y : ℕ} {m : UnpaddingMark} {f :
   | right => exact (hm rfl).elim
   | left =>
     obtain ⟨hp0, hu⟩ := h
-    rw [unpaddingRightMark, if_pos rfl]
+    rw [unpaddingRightMark, ite_eq_left rfl]
     rw [hu, Nat.mod_self] at hy
     change p' = y + 1
     omega
@@ -107,14 +109,14 @@ private theorem unpaddingCoord_right {U p p' x y : ℕ} {m : UnpaddingMark} {f :
     have ha : HolzerTapeSym.letter a ≠ .left := by
       intro he
       cases he
-    rw [unpaddingRightMark, if_neg ha]
+    rw [unpaddingRightMark, ite_eq_right ha]
     have hpos : p = x + 1 := h
     by_cases hwrap : f = true
-    · rw [if_pos hwrap]
+    · rw [ite_eq_left hwrap]
       have hu := hflag.mp hwrap
       rw [hu, Nat.mod_self] at hy
       exact ⟨by omega, hy⟩
-    · rw [if_neg hwrap]
+    · rw [ite_eq_right hwrap]
       have hne : x + 1 ≠ U := fun he => hwrap (hflag.mpr he)
       have hlt : x + 1 < U := by omega
       rw [Nat.mod_eq_of_lt hlt] at hy
@@ -131,7 +133,7 @@ private theorem unpaddingCoord_left {U p p' x y : ℕ} {m : UnpaddingMark} {f : 
   | left => exact (hm rfl).elim
   | right =>
     obtain ⟨hpU, hzero⟩ := h
-    rw [unpaddingLeftMark, if_pos rfl]
+    rw [unpaddingLeftMark, ite_eq_left rfl]
     rw [hzero, Nat.zero_add, Nat.mod_eq_of_lt hmax] at hy
     change p' = y + 1
     omega
@@ -139,14 +141,14 @@ private theorem unpaddingCoord_left {U p p' x y : ℕ} {m : UnpaddingMark} {f : 
     have ha : HolzerTapeSym.letter a ≠ .right := by
       intro he
       cases he
-    rw [unpaddingLeftMark, if_neg ha]
+    rw [unpaddingLeftMark, ite_eq_right ha]
     have hpos : p = x + 1 := h
     by_cases hwrap : f = true
-    · rw [if_pos hwrap]
+    · rw [ite_eq_left hwrap]
       have hzero := hflag.mp hwrap
       rw [hzero, Nat.zero_add, Nat.mod_eq_of_lt hmax] at hy
       exact ⟨by omega, by omega⟩
-    · rw [if_neg hwrap]
+    · rw [ite_eq_right hwrap]
       have hne : x ≠ 0 := fun he => hwrap (hflag.mpr he)
       rw [show x + (U - 1) = (x - 1) + U by omega, Nat.add_mod_right,
         Nat.mod_eq_of_lt (show x - 1 < U by omega)] at hy
@@ -236,12 +238,12 @@ private theorem ct_unpaddingMove {k q : ℕ} (d : ℕ) {w : List Bool} (hn : 0 <
       (if i.val < stage then (p'.pos i).val else (p.pos i).val) z
   have hinit : I 0 s.2 c := by
     intro i
-    simpa only [Nat.not_lt_zero, if_false] using hc i
+    simpa only [Nat.not_lt_zero, ite_false] using hc i
   have hstep (i : Fin k) (view : HolzerView (Fin 1) k) (z : Fin (d * k) → ℕ)
       (hi : I i.val view z) :
       CTr w (unpaddingMoveStep d a.2 i view) z (I (i.val + 1)) := by
     have hcurrent : unpaddingCoordRep hn (unpaddingReg d i) (view i) (p.pos i).val z := by
-      simpa only [lt_irrefl, if_false] using hi i
+      simpa only [lt_irrefl, ite_false] using hi i
     have hview := unpaddingRead_mark d hn i (view i) (p.pos i) z hcurrent
     have hlegal := hmove.1.2 i
     unfold unpaddingMoveStep
@@ -253,14 +255,14 @@ private theorem ct_unpaddingMove {k q : ℕ} (d : ℕ) {w : List Bool} (hn : 0 <
     intro j
     by_cases he : j = i
     · subst j
-      simpa only [Function.update_self, Nat.lt_succ_self, if_true] using hcoord
+      simpa only [Function.update_self, Nat.lt_succ_self, ite_true] using hcoord
     · have hne : j.val ≠ i.val := fun h => he (Fin.ext h)
       have hpos :
           (if j.val < i.val + 1 then (p'.pos j).val else (p.pos j).val) =
             (if j.val < i.val then (p'.pos j).val else (p.pos j).val) := by
         by_cases h : j.val < i.val
-        · simp only [if_pos h, if_pos (show j.val < i.val + 1 by omega)]
-        · simp only [if_neg h, if_neg (show ¬j.val < i.val + 1 by omega)]
+        · simp only [ite_eq_left h, ite_eq_left (show j.val < i.val + 1 by omega)]
+        · simp only [ite_eq_right h, ite_eq_right (show ¬j.val < i.val + 1 by omega)]
       rw [Function.update_of_ne he, hpos]
       apply (unpaddingCoordRep_congr hn (unpaddingReg d j) _ _ ?_).mpr (hi j)
       intro l
@@ -273,7 +275,7 @@ private theorem ct_unpaddingMove {k q : ℕ} (d : ℕ) {w : List Bool} (hn : 0 <
   intro view z _ hfinal
   refine ct_ret ⟨hmove.2.1.symm, fun i => ?_⟩
   have hi := hfinal i
-  rwa [if_pos i.isLt] at hi
+  rwa [ite_eq_left i.isLt] at hi
 
 private theorem unpaddingMacros {k q : ℕ} (d : ℕ) {w : List Bool} (hn : 0 < w.length)
     (M : HolzerMachine (Fin 1) k q) :

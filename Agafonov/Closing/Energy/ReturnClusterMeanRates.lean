@@ -1,8 +1,10 @@
-import Agafonov.Closing.Energy.ReturnClusterEnergy
-import Agafonov.Closing.Energy.ChannelMeanCuts
-import Agafonov.Closing.Energy.ChannelMeanRates
-import Agafonov.Closing.Energy.ExpectedChannelRates
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Closing.Energy.ReturnClusterEnergy
+public import Agafonov.Closing.Energy.ChannelMeanCuts
+public import Agafonov.Closing.Energy.ChannelMeanRates
+public import Agafonov.Closing.Energy.ExpectedChannelRates
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Mean rates of grouped return channels
@@ -69,9 +71,9 @@ theorem exists_groupedReturnClusterEnergy_lengthBound (hM : M.Complete)
   change |if w = [] then 0 else M.runSize mode w (fun q => q 0 ∈ D.val ∧ ∀ t, q t ∈ J)| ≤ _
   rw [← hlen]
   by_cases hw : w = []
-  · rw [if_pos hw]
+  · rw [ite_eq_left hw]
     simp [hw]
-  · rw [if_neg hw]
+  · rw [ite_eq_right hw]
     have hdst := (returnOrbitWordAction M hJ hv C Y D).property
     have hdst' : (returnOrbitWordAction M hJ hv C Y D).val ∈ M.columnClusters J v :=
       (Finset.mem_filter.mp hdst).1
@@ -191,7 +193,7 @@ theorem groupedReturnClusterMeanRates (hM : M.Complete)
   let a (n : ℕ) := plantingWeightedExpect (List.replicate n μ) F
   let σ (x : Ω) := returnMacroAction M hJ hv C x
   let move (X : List Ω) (D : I) := permutationWordAction σ X D
-  letI : Nonempty I := ⟨⟨C.val, returnOrbit_self_mem M hJ hv C⟩⟩
+  let : Nonempty I := ⟨⟨C.val, returnOrbit_self_mem M hJ hv C⟩⟩
   have hℓ (x : Ω) : 0 ≤ returnMacroLength x := Nat.cast_nonneg _
   obtain ⟨B, _, hA⟩ := exists_groupedReturnClusterEnergy_lengthBound M mode hM hJ hv C
   obtain ⟨B', _, hOrbitLength⟩ := exists_returnOrbitEnergy_abs_lengthBound M hM

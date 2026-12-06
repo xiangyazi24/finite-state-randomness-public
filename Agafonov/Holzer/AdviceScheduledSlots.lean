@@ -1,8 +1,10 @@
-import Agafonov.Holzer.UniformStatement
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.Holzer.UniformStatement
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Scheduled slots for the advice upper inclusion
@@ -89,7 +91,7 @@ theorem advice_path_append {n : ℕ} {S : Type} (x : Fin n → Bool)
       · rintro ⟨u,⟨v,hv,hu⟩,hg⟩
         exact ⟨v,hv,(ih v).mpr ⟨u,hu,hg⟩⟩
 
-private def adviceNumberNode {n : ℕ} {S : Type} [Fintype S]
+def adviceNumberNode {n : ℕ} {S : Type} [Fintype S]
     (v : AdviceNode n S) : HolzerBranchNode n (Fintype.card S) :=
   match v with
   | .query i l r => .query i (Fintype.equivFin S l) (Fintype.equivFin S r)
@@ -192,7 +194,7 @@ theorem advice_number_det {n : ℕ} {S : Type} [Fintype S]
   | split l r => exact hv
   | relay r => trivial
 
-private theorem advice_schedule_exists {k q : ℕ}
+theorem advice_schedule_exists {k q : ℕ}
     (M : HolzerMachine Bool k q)
     (hP : HolzerP (HolzerUniformExecution M)) (n t : ℕ) :
     ∃ p : Fin k → Fin (n+2),
@@ -263,7 +265,7 @@ theorem adviceWork_card (k q : ℕ) :
   simp only [Fintype.card_prod,Fintype.card_sum,Fintype.card_fin,
     Fintype.card_pi_const,Fintype.card_bool]
 
-private def advicePut {k : ℕ} (v : AdviceBits k) (i : Fin k) (b : Bool) :
+def advicePut {k : ℕ} (v : AdviceBits k) (i : Fin k) (b : Bool) :
     AdviceBits k := fun j => if j = i then b else v j
 
 def adviceBit {k n : ℕ} (x : Fin n → Bool)
@@ -272,7 +274,7 @@ def adviceBit {k n : ℕ} (x : Fin n → Bool)
     x ⟨(p i).val-1,by omega⟩
   else false
 
-private def adviceReadLayer {k q n : ℕ} (p : AdviceAddress k n)
+def adviceReadLayer {k q n : ℕ} (p : AdviceAddress k n)
     (i : Fin k) (z : AdviceWork k q) : AdviceNode n (AdviceWork k q) :=
   if h : 0 < (p i).val ∧ (p i).val < n+1 then
     .query ⟨(p i).val-1,by omega⟩
@@ -288,15 +290,15 @@ private theorem advice_read_step {k q n : ℕ} (x : Fin n → Bool)
   · let j : Fin n := ⟨(p i).val-1,by omega⟩
     have hb : adviceBit x p i = x j := by
       unfold adviceBit
-      rw [dif_pos h]
+      rw [dite_eq_left h]
     rw [hb]
     have he : adviceReadLayer p i (s,v) =
         AdviceNode.query j (s,advicePut v i false)
           (s,advicePut v i true) := by
-      exact dif_pos h
+      exact dite_eq_left h
     rw [he]
     cases hx : x j <;> simp [adviceStep,hx]
-  · simp only [adviceReadLayer,adviceBit,dif_neg h,adviceStep]
+  · simp only [adviceReadLayer,adviceBit,dite_eq_right h,adviceStep]
 
 private def adviceReadMany {k n : ℕ} (x : Fin n → Bool)
     (p : AdviceAddress k n) : List (Fin k) → AdviceBits k → AdviceBits k
@@ -330,7 +332,7 @@ private theorem advice_read_value {k n : ℕ} (x : Fin n → Bool)
       · simp [hj]
       · by_cases he : j = i <;> simp [advicePut,hj,he]
 
-private def adviceHeadList (k : ℕ) : List (Fin k) := List.ofFn id
+def adviceHeadList (k : ℕ) : List (Fin k) := List.ofFn id
 
 def adviceReads {k q n : ℕ} (p : AdviceAddress k n) :
     List (AdviceLayer n (AdviceWork k q)) :=
@@ -347,7 +349,7 @@ theorem advice_reads_path {k q n : ℕ} (x : Fin n → Bool)
     funext j
     rw [advice_read_value]
     have hj : j ∈ adviceHeadList k := List.mem_ofFn.mpr ⟨j,rfl⟩
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
   unfold adviceReads
   rw [advice_read_many,he]
 
@@ -364,8 +366,8 @@ theorem advice_reads_det {k q n : ℕ} (p : AdviceAddress k n) :
   change f ∈ (adviceHeadList k).map (adviceReadLayer p) at hf
   obtain ⟨i,_,rfl⟩ := List.mem_map.mp hf
   by_cases h : 0 < (p i).val ∧ (p i).val < n+1
-  · simp only [adviceReadLayer,dif_pos h,adviceDet]
-  · simp only [adviceReadLayer,dif_neg h,adviceDet]
+  · simp only [adviceReadLayer,dite_eq_left h,adviceDet]
+  · simp only [adviceReadLayer,dite_eq_right h,adviceDet]
 
 def adviceView {k n : ℕ} (p : AdviceAddress k n)
     (v : AdviceBits k) : HolzerView Bool k :=

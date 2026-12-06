@@ -1,5 +1,7 @@
-import Agafonov.YaoRivest.ConsequenceTagMachine
-import Agafonov.YaoRivest.ConsequenceUpper
+module
+public import Agafonov.YaoRivest.ConsequenceTagMachine
+public import Agafonov.YaoRivest.ConsequenceUpper
+@[expose] public section
 
 /-!
 # The two-head upper bound for the tagged language

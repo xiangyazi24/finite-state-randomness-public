@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.DiracBettingEmbedding
-import Agafonov.MatrixNormality.NormalityCharacterization
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.MatrixNormality.DiracBettingEmbedding
+public import Agafonov.MatrixNormality.NormalityCharacterization
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Transport of probabilistic betting automata across finite-state equivalences
@@ -58,6 +60,7 @@ private theorem transport_startRow {q : ℕ} {S T : Type*}
   classical
   simp [ProbabilisticBettingAutomaton.startRow, transport,
     Equiv.symm_apply_eq]
+  rfl
 
 private theorem transport_matrix {q : ℕ} {S T : Type*}
     [Fintype S] [Fintype T]

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer.DistanceWidth
-import Agafonov.Holzer.ProgramComparisons
+module
+public import Agafonov.Closing.Holzer.DistanceWidth
+public import Agafonov.Holzer.ProgramComparisons
+@[expose] public section
 
 /-!
 # Class equalities for shortest-distance width

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.AdviceTheoremTwentyFour
-import Agafonov.Holzer.UniformClosure
+module
+public import Agafonov.Holzer.AdviceTheoremTwentyFour
+public import Agafonov.Holzer.UniformClosure
+@[expose] public section
 
 /-!
 # Advice logspace is closed under the indexed projections
@@ -12,7 +14,7 @@ namespace Agafonov.Holzer
 
 open Logspace
 
-private def dagProjNode {N n b : ℕ} (P : Fin N → HolzerGapLiteral n) :
+def dagProjNode {N n b : ℕ} (P : Fin N → HolzerGapLiteral n) :
     HolzerDagNode N b → HolzerDagNode n b
   | .query i l r =>
       match P i with

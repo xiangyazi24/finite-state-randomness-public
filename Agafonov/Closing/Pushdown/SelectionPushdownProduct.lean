@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.CounterSelectionProduct
+module
+public import Agafonov.Algthermo.CounterSelectionProduct
+@[expose] public section
 
 /-!
 # Finite betting annotations of pushdown selectors
@@ -48,7 +50,7 @@ def pdSelectionTable {Q : Type} [Fintype Q]
   (P.table q.1 v a).map (fun z =>
     (e (pdSelectionAnnotationStep P next q v a z.1),z.2))
 
-private theorem pdSelectionTable_isSome {Q : Type} [Fintype Q]
+theorem pdSelectionTable_isSome {Q : Type} [Fintype Q]
     (P : PushdownSelector) (next : Q → Bit → Q)
     (s : Fin (Fintype.card (pdSelectionAnnotation P Q)))
     (v : Fin P.symbols) (a : Option Bit) :

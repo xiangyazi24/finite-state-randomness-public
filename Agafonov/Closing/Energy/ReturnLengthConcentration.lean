@@ -1,9 +1,11 @@
-import Agafonov.Closing.Energy.ChannelIncrementVariance
-import Agafonov.Closing.Energy.ChannelChebyshev
-import Agafonov.Closing.Energy.TupleProbabilities
-import Agafonov.Closing.Energy.ReturnTupleUngrouping
-import Agafonov.Closing.Energy.ReturnCode
-import Agafonov.Closing.Energy.CompleteComponents
+module
+public import Agafonov.Closing.Energy.ChannelIncrementVariance
+public import Agafonov.Closing.Energy.ChannelChebyshev
+public import Agafonov.Closing.Energy.TupleProbabilities
+public import Agafonov.Closing.Energy.ReturnTupleUngrouping
+public import Agafonov.Closing.Energy.ReturnCode
+public import Agafonov.Closing.Energy.CompleteComponents
+@[expose] public section
 
 /-!
 # Length concentration and forbidden-window occurrence
@@ -133,8 +135,8 @@ theorem tupleProbability_missingFixedWindow_eventually {Ω : Type*} {ℓ : Ω �
     exact hℓ y
   have hf : HasSum (fun x => q.mass x * f x) r := by
     have h := hasSum_single (f := fun x => q.mass x * f x) W
-      (fun x hx => by simp only [f, if_neg hx, mul_zero])
-    simpa only [f, if_pos rfl, mul_one, r] using h
+      (fun x hx => by simp only [f, ite_eq_right hx, mul_zero])
+    simpa only [f, ite_eq_left rfl, mul_one, r] using h
   have hf₂ : Summable (fun x => q.mass x * (f x)^2) := by
     have he (x : Fin k → Ω) : (f x)^2 = f x := by
       by_cases hx : x = W <;> simp [f, hx]
@@ -161,7 +163,7 @@ theorem tupleProbability_missingFixedWindow_eventually {Ω : Type*} {ℓ : Ω �
       apply tupleProbability_mono q hlen n
       intro Y hY
       have hz : (∑ i, f (Y i)) = 0 :=
-        Finset.sum_eq_zero (fun i _ => if_neg (hY i))
+        Finset.sum_eq_zero (fun i _ => ite_eq_right (hY i))
       rw [hz, zero_sub, abs_neg, abs_of_nonneg (mul_nonneg (Nat.cast_nonneg _) hr.le), mul_comm r]
     _ ≤ V / (r^2 * (n : ℝ)) := hdev
     _ < η := by simpa only [div_div] using hn.2

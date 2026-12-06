@@ -1,9 +1,11 @@
-import Agafonov.Holzer.ComplexityStatement
-import Agafonov.Holzer.UniformStatement
-import Agafonov.Holzer.HeadProgram
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.DeriveFintype
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Agafonov.Holzer.UniformStatement
+public import Agafonov.Holzer.HeadProgram
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.DeriveFintype
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Unary-addressed DAG advice
 Holzer (2002), Theorem 24. The advice is a self-delimiting sequence
@@ -15,7 +17,14 @@ namespace Agafonov.Holzer
 (Holzer, Theorem 24). -/
 inductive AdviceDagToken where
   | u | f | record | query | split | relay | accept | reject | endMark
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- The finite set of all constructors of AdviceDagToken. -/
+instance : Fintype AdviceDagToken where
+  elems := {.u,.f,.record,.query,.split,.relay,.accept,.reject,.endMark}
+  complete := by
+    intro x
+    cases x <;> simp
 def adviceDagTokenWidth : ℕ := 4
 /-- Nine distinct four-bit blocks; the other blocks are invalid. -/
 def adviceDagTokenCode : AdviceDagToken → List Bool
@@ -365,8 +374,8 @@ theorem adviceDagRecords_length {n : ℕ} (B : HolzerDagProgram n) :
 theorem adviceDagRecords_get {n : ℕ} (B : HolzerDagProgram n) (v : Fin B.size) :
     (adviceDagRecords B)[v.val]'(by rw [adviceDagRecords_length]; exact v.isLt) =
       adviceDagRecordAt B v := by
-  unfold adviceDagRecords
-  rw [List.getElem_ofFn]
+  exact List.getElem_ofFn (f := adviceDagRecordAt B) (i := v.val)
+    (by simpa only [List.length_ofFn] using v.isLt)
 private theorem adviceDagRecords_split {n : ℕ} (B : HolzerDagProgram n) (v : Fin B.size) :
     adviceDagRecords B = (adviceDagRecords B).take v.val ++
       adviceDagRecordAt B v :: (adviceDagRecords B).drop (v.val+1) := by
@@ -524,7 +533,7 @@ theorem adviceDag_suffix_read (pre w : List Bool) (i : Fin w.length) :
     rw [List.length_append]
     omega
   unfold HolzerRead
-  rw [dif_neg hl,dif_neg hr]
+  rw [dite_eq_right hl,dite_eq_right hr]
   congr 1
   change (pre++w)[pre.length+i.val]'(by
     rw [List.length_append]

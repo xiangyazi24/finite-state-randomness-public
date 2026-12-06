@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.WallRadixCylinderCounts
+module
+public import Agafonov.Closing.Umbrella.WallRadixCylinderCounts
+@[expose] public section
 
 /-!
 # Class II normality and radix orbit equidistribution
@@ -339,11 +341,11 @@ private theorem wallGrid_pointwise (r : ℕ) (hr : 2 ≤ r)
   constructor
   · by_cases hi : w₀ ∈ wallGridInner r k u v
     · have hy := hmemInner hi
-      simp only [if_pos hi, if_pos hy, le_refl]
+      simp only [ite_eq_left hi, ite_eq_left hy, le_refl]
     · by_cases hy : u ≤ Int.fract y ∧ Int.fract y < v <;> simp [hi, hy]
   · by_cases hy : u ≤ Int.fract y ∧ Int.fract y < v
     · have ho := hmemOuter hy
-      simp only [if_pos hy, if_pos ho, le_refl]
+      simp only [ite_eq_left hy, ite_eq_left ho, le_refl]
     · by_cases ho : w₀ ∈ wallGridOuter r k u v <;> simp [hy, ho]
 
 /-- The radix-grid squeeze: every cell is half-open, the complete-cell

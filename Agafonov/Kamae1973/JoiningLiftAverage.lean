@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.JoiningLiftConstruction
-import Agafonov.Kamae1973.ErgodicApproximation
+module
+public import Agafonov.Kamae1973.JoiningLiftConstruction
+public import Agafonov.Kamae1973.ErgodicApproximation
+@[expose] public section
 
 /-!
 # Averages of window functions along a limit profile

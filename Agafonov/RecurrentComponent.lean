@@ -1,4 +1,6 @@
-import Agafonov.Normality
+module
+public import Agafonov.Normality
+@[expose] public section
 
 namespace Agafonov.Selector
 variable {α : Type u} {Q : Type v}

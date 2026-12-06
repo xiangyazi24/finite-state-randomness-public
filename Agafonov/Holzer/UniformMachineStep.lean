@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformPack
-import Agafonov.Holzer.UniformRegIter
+module
+public import Agafonov.Holzer.UniformPack
+public import Agafonov.Holzer.UniformRegIter
+@[expose] public section
 
 /-!
 # Numerical simulation of the cursor machine
@@ -94,13 +96,13 @@ theorem finalN_eq (H : HolzerMachine Bool k q) (s : Fin q) (hm : s ∈ H.final) 
     finalN H s.val = 1 := by
   classical
   unfold finalN
-  rw [if_pos ⟨s.isLt, hm⟩]
+  rw [ite_eq_left ⟨s.isLt, hm⟩]
 
 theorem finalN_eq' (H : HolzerMachine Bool k q) (s : Fin q) (hm : s ∉ H.final) :
     finalN H s.val = 0 := by
   classical
   unfold finalN
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨_, h⟩
   exact hm h
 
@@ -326,7 +328,7 @@ theorem accFun_eq (H : HolzerMachine Bool k q) (b : Fin r → ℕ)
   unfold accFun
   rw [hX, tabF_spec H b x hv]
   by_cases hacc : HolzerUniformAccepts H (holzerTuple b)
-  · rw [if_pos hacc, if_pos]
+  · rw [ite_eq_left hacc, ite_eq_left]
     obtain ⟨t, ht, y, hy, hn, hf⟩ :=
       (uniformCursorAccept_iff_bounded H b hdet N hN).mp hacc
     rcases hcase with hit | ⟨t', ht', hit', hn'⟩
@@ -336,7 +338,7 @@ theorem accFun_eq (H : HolzerMachine Bool k q) (b : Fin r → ℕ)
     · have hxy := iter_blocked_unique H b hy hn hit' hn'
       subst hxy
       exact ⟨hn', hf⟩
-  · rw [if_neg hacc, if_neg]
+  · rw [ite_eq_right hacc, ite_eq_right]
     rintro ⟨hn, hf⟩
     apply hacc
     rw [uniformCursorAccept_iff_bounded H b hdet (N + 1) (by omega)]

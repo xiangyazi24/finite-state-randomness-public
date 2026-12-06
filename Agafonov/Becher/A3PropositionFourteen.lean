@@ -1,6 +1,8 @@
-import Agafonov.Becher.A3TheoremOneHolds
-import Agafonov.Becher.A3Defect
-import Agafonov.Becher.A3Bounded
+module
+public import Agafonov.Becher.A3TheoremOneHolds
+public import Agafonov.Becher.A3Defect
+public import Agafonov.Becher.A3Bounded
+@[expose] public section
 
 /-!
 # Proposition 14 and good-horizon normality, unconditionally

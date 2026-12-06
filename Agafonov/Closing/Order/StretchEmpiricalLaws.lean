@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.SampleEntropy
-import Agafonov.Algthermo.AffineProbeProfiles
+module
+public import Agafonov.Closing.Order.SampleEntropy
+public import Agafonov.Algthermo.AffineProbeProfiles
+@[expose] public section
 
 /-!
 # Joint empirical laws of stretched samples
@@ -26,11 +28,11 @@ theorem stretch_empiricalLaw_subsequence {D : Type*} [Fintype D]
     (y : ℕ → ℕ → D) (n : ℕ → ℕ) (hn : ∀ k, 0 < n k) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ p : D → ℝ, (∀ z, 0 ≤ p z) ∧ (∑ z, p z) = 1 ∧
       ∀ z, Tendsto (fun k => stretchEmpiricalLaw y (n (φ k)) z) atTop (𝓝 (p z)) := by
-  letI : Encodable D := Fintype.toEncodable D
+  let : Encodable D := Fintype.toEncodable D
   let u : ℕ → (D → unitInterval) := fun k z =>
     ⟨stretchEmpiricalLaw y (n k) z, frequency_mem_unitInterval _ _⟩
   have hcompact : IsCompact (Set.univ : Set (D → unitInterval)) := isCompact_univ
-  letI : MetricSpace (D → unitInterval) := PiCountable.metricSpace
+  let : MetricSpace (D → unitInterval) := PiCountable.metricSpace
   obtain ⟨v, _, φ, hφ, hv⟩ := hcompact.tendsto_subseq (x := u) (fun k => Set.mem_univ (u k))
   let p (z : D) : ℝ := v z
   have hlim (z : D) : Tendsto (fun k => stretchEmpiricalLaw y (n (φ k)) z) atTop (𝓝 (p z)) := by

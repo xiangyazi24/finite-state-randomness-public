@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.StationaryConditionalEntropy
+module
+public import Agafonov.Closing.Umbrella.StationaryConditionalEntropy
+@[expose] public section
 
 /-!
 # Zero-entropy disjointness (Kamae 1973, Lemma 3.2)

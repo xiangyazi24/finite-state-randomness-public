@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CompactRelativeProduct
-import Agafonov.WeightedNormality
+module
+public import Agafonov.Kamae1973.CompactRelativeProduct
+public import Agafonov.WeightedNormality
+@[expose] public section
 
 /-!
 # Expected window averages for relative Bernoulli products
@@ -30,7 +32,7 @@ private theorem relativeConditionalProduct_measure_decomposition
         (∏ j : Fin r, P (quantizationCell q (u j))) •
           Measure.pi (fun j : Fin r => conditionalCellMeasure P q (u j)) := by
   classical
-  letI : ∀ (u : Fin r → Fin q.size) (j : Fin r),
+  let : ∀ (u : Fin r → Fin q.size) (j : Fin r),
       IsProbabilityMeasure (conditionalCellMeasure P q (u j)) :=
     fun u j => conditionalCellMeasure_probability P q (u j)
   apply Measure.pi_eq
@@ -48,7 +50,7 @@ private theorem relativeConditionalProduct_measure_decomposition
       _ = ∑ a : Fin q.size,
           P (quantizationCell q a) *
             conditionalCellMeasure P q a (s j) := by
-              simp [Measure.finsetSum_apply, Measure.smul_apply]
+              simp [smul_apply]
   have hprod :
       (∏ j : Fin r, P (s j)) =
         ∑ u : Fin r → Fin q.size,
@@ -78,7 +80,7 @@ private theorem relativeConditionalProduct_measure_decomposition
                 apply Finset.sum_congr rfl
                 intro u hu
                 rw [Finset.prod_mul_distrib]
-  simp only [Measure.finsetSum_apply, Measure.smul_apply, Measure.pi_pi]
+  simp only [sum_apply, smul_apply, Measure.pi_pi]
   exact hprod.symm
 
 /-- The finite weighted sum of conditional window expectations is the
@@ -98,12 +100,12 @@ private theorem relativeExpectedWordSum_eq_integral
     fun u => ∏ j : Fin r, P (quantizationCell q (u j))
   let ν : (Fin r → Fin q.size) → Measure (Fin r → X) :=
     fun u => Measure.pi (fun j : Fin r => conditionalCellMeasure P q (u j))
-  letI : ∀ (u : Fin r → Fin q.size) (j : Fin r),
+  let : ∀ (u : Fin r → Fin q.size) (j : Fin r),
       IsProbabilityMeasure (conditionalCellMeasure P q (u j)) :=
     fun u j => conditionalCellMeasure_probability P q (u j)
   have hc_le_one (u : Fin r → Fin q.size) : c u ≤ 1 := by
     dsimp [c]
-    apply Finset.prod_le_one'
+    apply Finset.prod_le_one
     intro j _
     calc
       P (quantizationCell q (u j)) ≤ P Set.univ :=

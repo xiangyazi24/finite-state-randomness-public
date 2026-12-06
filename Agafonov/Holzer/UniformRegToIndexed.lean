@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UniformRegCall
-import Agafonov.Holzer.UniformRegLangRun
-import Agafonov.Holzer.UniformInputTupleSpec
-import Agafonov.Holzer.UniformHeadsDecide
+module
+public import Agafonov.Holzer.UniformRegCall
+public import Agafonov.Holzer.UniformRegLangRun
+public import Agafonov.Holzer.UniformInputTupleSpec
+public import Agafonov.Holzer.UniformHeadsDecide
+@[expose] public section
 
 /-!
 # Register-computable functions are logspace-indexed
@@ -149,10 +151,10 @@ theorem regWrapper_det (P : RProg r g) : HeadDet (regWrapper P) := by
   unfold regWrapper
   refine HeadDet.bind (uniformParseQuery_det _) fun ok => ?_
   by_cases h : ok = true
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact headSeq_det (uniformClear_det _)
       (headSeq_det (RCmd.compile_det _ _) (RCond.compile_det _ _))
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact HeadDet.ret false
 
 theorem transfer_of_sound {k d m : ℕ} (L : UniformRegLayout k d (m+2))
@@ -239,7 +241,7 @@ theorem regWrapper_returns (P : RProg r g) (w : List Bool)
   rintro ok u ⟨hfr, hok, hreg⟩
   cases ok with
   | false =>
-      rw [if_neg Bool.false_ne_true]
+      rw [ite_eq_right Bool.false_ne_true]
       refine transfer_returns_ret ?_
       constructor
       · intro h
@@ -255,7 +257,7 @@ theorem regWrapper_returns (P : RProg r g) (w : List Bool)
           rfl
         exact Bool.false_ne_true (hok.mpr hs)
   | true =>
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have hsome : (tupleParse (r+1) w).isSome = true := hok.mp rfl
       obtain ⟨l, hl⟩ := Option.isSome_iff_exists.mp hsome
       obtain ⟨hwl, hlen⟩ := tupleParse_sound _ _ _ hl

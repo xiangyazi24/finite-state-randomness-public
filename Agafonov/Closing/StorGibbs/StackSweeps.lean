@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.StackPass
+module
+public import Agafonov.Closing.StorGibbs.StackPass
+@[expose] public section
 
 /-!
 # Scored sweeps of the two stacks
@@ -25,7 +27,7 @@ theorem stackScore_continue (side : Bool) {p p' : ReplayPhase}
       (stackPassConfig side p src dst) [b]
       (stackPassConfig side p' src.tail (added ++ dst)) k := by
   have hs := stackPass_advance side p src dst b
-  simp only [h, Bool.false_eq_true, if_false] at hs
+  simp only [h, Bool.false_eq_true, ite_false] at hs
   have hb := stackPass_bet side p src dst
   refine Nat.add_zero k ▸ ReadScore.cons hs ?_ (.nil _)
   rw [hb]
@@ -42,7 +44,7 @@ theorem stackScore_exchange (side : Bool) {p p' : ReplayPhase}
       (stackPassConfig side p src dst) [b]
       (stackPassConfig (!side) p' (added ++ dst) src.tail) k := by
   have hs := stackPass_advance side p src dst b
-  simp only [h, if_true] at hs
+  simp only [h, ite_true] at hs
   have hb := stackPass_bet side p src dst
   refine Nat.add_zero k ▸ ReadScore.cons hs ?_ (.nil _)
   rw [hb]

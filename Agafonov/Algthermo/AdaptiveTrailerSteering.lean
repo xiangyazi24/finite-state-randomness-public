@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AdaptiveTrailerLookahead
+module
+public import Agafonov.Algthermo.AdaptiveTrailerLookahead
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

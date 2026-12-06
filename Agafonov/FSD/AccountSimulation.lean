@@ -1,5 +1,7 @@
-import Agafonov.FSD.SetDimension
-import Mathlib.Data.Fintype.Sigma
+module
+public import Agafonov.FSD.SetDimension
+public import Mathlib.Data.Fintype.Sigma
+@[expose] public section
 
 /-!
 # Reset simulation by a single account
@@ -70,7 +72,7 @@ private theorem mixture_children (G : Gambler) (q : Fin G.states) (u : Word) :
   congr 1
   apply Finset.sum_congr rfl
   intro j _
-  simp only [Gambler.multiplier_append, Gambler.multiplier, Bool.false_eq_true, if_false, if_true, mul_one]
+  simp only [Gambler.multiplier_append, Gambler.multiplier, Bool.false_eq_true, ite_false, ite_true, mul_one]
   ring
 
 private theorem return_le_count_mul_mixture (G : Gambler) (q : Fin G.states)
@@ -100,15 +102,15 @@ private theorem reset_telescope (G : Gambler) (q : Fin G.states) (u : Word) (b :
   have hsum := mixture_children G q u
   unfold resetBet
   by_cases hp : 0 < mixture G q u
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     have hcancel : 2 * mixture G q u *
         (mixture G q (u ++ [true]) / (2 * mixture G q u)) =
           mixture G q (u ++ [true]) :=
       mul_div_cancel₀ _ (mul_pos (by norm_num) hp).ne'
     cases b
-    · simp only [Bool.false_eq_true, if_false]
+    · simp only [Bool.false_eq_true, ite_false]
       linear_combination -hsum - hcancel
-    · simp only [if_true]
+    · simp only [ite_true]
       linear_combination hcancel
   · have hz : mixture G q u = 0 := le_antisymm (le_of_not_gt hp) (mixture_nonneg G q u)
     have hfalse := mixture_nonneg G q (u ++ [false])
@@ -161,20 +163,26 @@ private theorem sim_local (G : Gambler) {m : ℕ} (hm : 0 < m) (q : Fin G.states
   induction u using List.reverseRecOn with
   | nil =>
     simp only [Gambler.multiplier, mixture_nil, Gambler.runFrom, List.foldl_nil,
-      List.length_nil, dif_pos hm, emptyBuffer, and_self]
+      List.length_nil, dite_eq_left hm, emptyBuffer]
+    exact ⟨True.intro, rfl⟩
   | append_singleton u b ih =>
     have hlen : u.length < m := by
       rw [List.length_append, List.length_singleton] at hu
       omega
     obtain ⟨hret, hrun⟩ := ih hlen.le
-    rw [dif_pos hlen] at hrun
+    rw [dite_eq_left hlen] at hrun
     constructor
-    · rw [Gambler.multiplier_append, hret, hrun, Gambler.multiplier, sim_bet,
-        Buffer.word_ofWord, Gambler.multiplier, mul_one]
+    · erw [Gambler.multiplier_append (simulator G hm) j
+        (resetState G m (q, emptyBuffer hm)) u [b], hret, hrun]
+      change mixture G q u *
+        (2 * (if b then (simulator G hm).bet (resetState G m (q, Buffer.ofWord u hlen)) j
+          else 1 - (simulator G hm).bet (resetState G m (q, Buffer.ofWord u hlen)) j) * 1) = _
+      erw [sim_bet G hm q (Buffer.ofWord u hlen) j, Buffer.word_ofWord, mul_one]
       exact reset_telescope G q u b
-    · rw [Gambler.runFrom_append, hrun]
+    · erw [Gambler.runFrom_append (simulator G hm) (resetState G m (q, emptyBuffer hm))
+        u [b], hrun]
       change (simulator G hm).step (resetState G m (q, Buffer.ofWord u hlen)) b = _
-      rw [sim_step, Buffer.word_ofWord]
+      erw [sim_step G hm q (Buffer.ofWord u hlen) b, Buffer.word_ofWord]
 
 private theorem sim_dominates_return (G : Gambler) {m : ℕ} (hm : 0 < m)
     (i : Fin G.accounts) (j : Fin (simulator G hm).accounts)
@@ -182,7 +190,7 @@ private theorem sim_dominates_return (G : Gambler) {m : ℕ} (hm : 0 < m)
     G.multiplier i q w ≤ (G.accounts : ℚ) ^ (w.length / m + 1) *
       (simulator G hm).multiplier j (resetState G m (q, emptyBuffer hm)) w := by
   induction hw : w.length using Nat.strong_induction_on generalizing w q with
-  | h n ih =>
+  | ind n ih =>
     by_cases hshort : w.length < m
     · have hn : n < m := hw ▸ hshort
       rw [Nat.div_eq_of_lt hn, zero_add, pow_one, (sim_local G hm q w hshort.le j).1]
@@ -197,12 +205,14 @@ private theorem sim_dominates_return (G : Gambler) {m : ℕ} (hm : 0 < m)
         simpa only [List.length_append, hu] using congrArg List.length hjoin
       have hlt : v.length < n := by omega
       obtain ⟨hret, hrun⟩ := sim_local G hm q u hu.le j
-      rw [dif_neg (by rw [hu]; exact lt_irrefl m)] at hrun
+      rw [dite_eq_right (by rw [hu]; exact lt_irrefl m)] at hrun
       have ihv := ih v.length hlt (G.runFrom q u) v rfl
       have hdiv : w.length / m = v.length / m + 1 := by
         rw [← hlen, Nat.add_comm m, Nat.add_div_right _ hm]
-      rw [← hw, hdiv, pow_succ, ← hjoin,
-        Gambler.multiplier_append, Gambler.multiplier_append, hret, hrun]
+      rw [← hw, hdiv, pow_succ, ← hjoin]
+      erw [Gambler.multiplier_append G i q u v,
+        Gambler.multiplier_append (simulator G hm) j (resetState G m (q, emptyBuffer hm)) u v,
+        hret, hrun]
       calc
         _ ≤ ((G.accounts : ℚ) * mixture G q u) *
             ((G.accounts : ℚ) ^ (v.length / m + 1) *

@@ -1,4 +1,6 @@
-import Agafonov.WeightedOccupationAlmostSure
+module
+public import Agafonov.WeightedOccupationAlmostSure
+@[expose] public section
 
 /-! Almost-sure weighted normality from exact finite iid block variances.
 All probability vectors are allowed, including zero coordinates. -/
@@ -32,7 +34,7 @@ variable {b : ℕ}
 /-- The blocking-normality event is Borel measurable, before any measure-one claim. -/
 theorem measurableSet_isWeightedBlockingNormal (α : LetterDistribution b) :
     MeasurableSet {x : ℕ → Fin b | IsWeightedBlockingNormal α x} := by
-  simp only [IsWeightedBlockingNormal, Set.setOf_forall]
+  simp only [IsWeightedBlockingNormal, Set.ofPred_forall]
   apply MeasurableSet.iInter
   intro w
   apply MeasurableSet.iInter
@@ -69,7 +71,7 @@ theorem measure_stepBlockCount_deviation_le (α : LetterDistribution b)
         ε ≤ |(finiteResidueCount w (List.ofFn u) s : ℝ) / m - α.wordMass w|)
           (fun i => x i)} := by
     ext x
-    simp only [Set.mem_setOf_eq, ← finiteResidueCount_prefix_window x w m s hs]
+    simp only [Set.mem_ofPred_eq, ← finiteResidueCount_prefix_window x w m s hs]
     rfl
   rw [hevent, α.bernoulli_prefix_predicate t
     (fun u : Fin t → Fin b =>
@@ -148,7 +150,7 @@ theorem measure_isWeightedNormal (α : LetterDistribution b) :
   calc
     _ = α.bernoulli Set.univ := measure_congr (by
       filter_upwards [α.ae_isWeightedNormal] with x hx
-      exact propext ⟨fun _ => trivial, fun _ => hx⟩)
+      exact ⟨fun _ => Set.mem_univ _, fun _ => hx⟩)
     _ = 1 := measure_univ
 
 /-- One probability-one set satisfies sliding, blocking, and all shifted blocking

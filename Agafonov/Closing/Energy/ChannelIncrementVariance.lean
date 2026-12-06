@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.WeightedTupleExpectation
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Closing.Energy.WeightedTupleExpectation
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Variance of independent-block channel increments

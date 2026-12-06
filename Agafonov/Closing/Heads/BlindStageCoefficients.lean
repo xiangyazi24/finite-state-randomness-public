@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindBlockRecords
-import Agafonov.Closing.Heads.BlindStageDisparity
+module
+public import Agafonov.Closing.Heads.BlindBlockRecords
+public import Agafonov.Closing.Heads.BlindStageDisparity
+@[expose] public section
 
 /-!
 # Physical prefix coefficients for centered blind stage tests
@@ -66,8 +68,8 @@ theorem blindToggleCoefficient_prefix_eq (x y : ℕ → Fin 2) (n : ℕ)
   unfold blindToggleCoefficient
   rw [hg,blindStage_toggle_eq x y n h]
   by_cases hy : toggleGuard y n
-  · rw [if_pos hy,if_pos hy,h _ (toggleGuardHoldsPosition y n hy).2]
-  · simp only [if_neg hy]
+  · rw [ite_eq_left hy,ite_eq_left hy,h _ (toggleGuardHoldsPosition y n hy).2]
+  · simp only [ite_eq_right hy]
 
 /-- Completing the actual relative prefix with any pretarget
 copy of the fixed initial word gives its original physical
@@ -80,8 +82,8 @@ theorem blindStageCoefficient_restart (coeff : (ℕ → Fin 2) → ℕ → ℝ)
   intro i hi
   unfold blindRecordReplayTape
   by_cases hs : i < s
-  · rw [if_pos hs,hold i hs]
-  · rw [if_neg hs]
+  · rw [ite_eq_left hs,hold i hs]
+  · rw [ite_eq_right hs]
     have hst : s ≤ i := le_of_not_gt hs
     have hit : i-s < t := by omega
     rw [blindWordTape_eq_of_prefix _ _ (by rw [prefix_length]) _ (by rwa [prefix_length]),Nat.add_sub_of_le hst]

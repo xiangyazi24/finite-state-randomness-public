@@ -1,5 +1,7 @@
-import Agafonov.FiniteKLSeparation
-import Agafonov.NormalDivergence
+module
+public import Agafonov.FiniteKLSeparation
+public import Agafonov.NormalDivergence
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

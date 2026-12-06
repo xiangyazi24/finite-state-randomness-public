@@ -1,8 +1,10 @@
-import Agafonov.Closing.Energy.OrbitEnergy
-import Agafonov.Closing.Energy.ReturnOrbitAction
-import Agafonov.Closing.Energy.WeightedExpectation
-import Agafonov.Algthermo.MatrixRunEnergy
-import Agafonov.Algthermo.TropicalRunEnergy
+module
+public import Agafonov.Closing.Energy.OrbitEnergy
+public import Agafonov.Closing.Energy.ReturnOrbitAction
+public import Agafonov.Closing.Energy.WeightedExpectation
+public import Agafonov.Algthermo.MatrixRunEnergy
+public import Agafonov.Algthermo.TropicalRunEnergy
+@[expose] public section
 
 /-!
 # Length bounds for return-channel energies

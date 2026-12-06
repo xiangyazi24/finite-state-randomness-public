@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.PermutationKernel
-import Agafonov.Closing.Energy.WeightedTupleExpectation
-import Mathlib.Data.Finset.Max
+module
+public import Agafonov.Closing.Energy.PermutationKernel
+public import Agafonov.Closing.Energy.WeightedTupleExpectation
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 /-!
 # Positive powers of a discrete mixture of permutations
@@ -135,7 +137,7 @@ theorem channelKernelApply_permutationKernel [Fintype I]
   rw [← Summable.tsum_finsetSum (fun j _ => (hs j).mul_right (f j))]
   apply tsum_congr
   intro x
-  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 private theorem channelKernelIterate_eq_weightedExpect [Fintype I]
     (p : PlantingLaw Ω ℓ) (σ : Ω → Equiv.Perm I) (f : I → ℝ) (n : ℕ) (i : I) :

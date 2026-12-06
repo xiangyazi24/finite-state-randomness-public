@@ -1,13 +1,15 @@
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Constructions
-import Mathlib.Tactic.FinCases
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Agafonov.Algthermo.GibbsCylinderProducts
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Constructions
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Agafonov.Algthermo.GibbsCylinderProducts
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Sharpness of Gibbs-generic likelihood convergence
@@ -166,8 +168,8 @@ private theorem parity_weight_append_total (pA pB : ℝ) (w : List (Fin 2)) (i :
     fin_cases i <;> simp [parityWeight]
   | cons a w ih =>
     by_cases ha : a = 0
-    · simp only [List.cons_append, parityWeight, if_pos ha, ← mul_add, ih]
-    · simp only [List.cons_append, parityWeight, if_neg ha, ← mul_add, ih]
+    · simp only [List.cons_append, parityWeight, ite_eq_left ha, ← mul_add, ih]
+    · simp only [List.cons_append, parityWeight, ite_eq_right ha, ← mul_add, ih]
 
 private theorem parity_append_consistency (pA pB : ℝ) (π : Fin 2 → ℝ) (w : List (Fin 2)) :
     (∑ a : Fin 2, emissionMass (parityEmissions pA pB) π (w ++ [a])) =
@@ -224,7 +226,7 @@ theorem parity_cylinder_weights (pA pB : ℝ) (ha : pA ∈ Set.Ioo 0 1)
   · intro w
     refine ⟨?_, parity_append_consistency pA pB _ w,
       parity_prepend_consistency pA pB _ _ balance w⟩
-    simp only [parity_mass_mixture, if_neg H]
+    simp only [parity_mass_mixture, ite_eq_right H]
     exact add_pos (mul_pos a (parity_weight_pos pA pB ha hb w 0))
       (mul_pos b (parity_weight_pos pA pB ha hb w 1))
 open Filter Topology
@@ -425,15 +427,17 @@ private theorem initial_word_zeros {A : Type*} (a : A)
 
 /-- Continuity at the zero tape precludes these cylinder averages for unequal flip probabilities. -/
 theorem reverse_cylinder_average_impossible
-    [TopologicalSpace (Fin 2)]
+    {τ : TopologicalSpace (Fin 2)}
     (p q a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     (hp : p ∈ Set.Ioo 0 1) (hq : q ∈ Set.Ioo 0 1) (hne : p ≠ q)
-    (bal : a*p=b*q) (G : (ℕ → Fin 2) → ℝ) (hG : Continuous G)
+    (bal : a*p=b*q) (G : (ℕ → Fin 2) → ℝ)
+    (hG : @Continuous (ℕ → Fin 2) ℝ (letI := τ; inferInstance) inferInstance G)
     (avg : ∀ (w : List (Fin 2)) (lo hi : ℝ),
       (∀ x : ℕ → Fin 2, List.ofFn (fun i : Fin w.length => x i.val) = w →
         lo ≤ G x ∧ G x ≤ hi) →
       lo ≤ reverse_word_probability p q a b w ∧
         reverse_word_probability p q a b w ≤ hi) : False := by
+  let : TopologicalSpace (Fin 2) := τ
   let w : ℕ → List (Fin 2) := fun n => List.replicate n 0
   let v : ℕ → List (Fin 2) := fun n => List.replicate n 0 ++ 1 :: List.replicate (2*n) 0
   let C := fun n => {x : ℕ → Fin 2 | List.ofFn (fun i : Fin (w n).length => x i.val) = w n}
@@ -606,8 +610,8 @@ private theorem parity_weight_append (pA pB : ℝ) (i : Fin 2) (u v : List (Fin 
   | nil => simp [parityState, parityWeight]
   | cons a u ih =>
     by_cases ha : a = 0
-    · simp only [List.cons_append, parityState, parityWeight, if_pos ha, ih, mul_assoc]
-    · simp only [List.cons_append, parityState, parityWeight, if_neg ha, ih, mul_assoc]
+    · simp only [List.cons_append, parityState, parityWeight, ite_eq_left ha, ih, mul_assoc]
+    · simp only [List.cons_append, parityState, parityWeight, ite_eq_right ha, ih, mul_assoc]
 
 private theorem parityState_injective (w : List (Fin 2)) :
     Function.Injective (fun i => parityState i w) := by
@@ -618,8 +622,8 @@ private theorem parityState_injective (w : List (Fin 2)) :
     simp only [parityState] at h
     have e := ih h
     by_cases ha : a = 0
-    · simpa only [if_pos ha] using e
-    · simp only [if_neg ha] at e
+    · simpa only [ite_eq_left ha] using e
+    · simp only [ite_eq_right ha] at e
       fin_cases i <;> fin_cases j <;> simp_all
 
 /-- Concatenation multiplies the phase odds, exchanging the two continuation

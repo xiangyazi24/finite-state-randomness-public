@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Theorem12Motion
+module
+public import Agafonov.MultiheadLanguage.Theorem12Motion
+@[expose] public section
 
 /-!
 # Descriptor motion compiler
@@ -109,7 +111,7 @@ private theorem motionDone_tag {h q : ℕ} {D : List (TwelveDescriptor h q)}
     motionDispatchEmpty G (G.atLabel (motionDoneLabel U P b)
       twelveMotionZeroPositions).state = b := by
   let G := motionDispatchGraph U P
-  let j := motionDoneLabel U P b
+  let j : TwelveCallLabel G.size := motionDoneLabel U P b
   change (match ((Fintype.equivFin (TwelveCallLabel G.size)).symm
       (Fintype.equivFin (TwelveCallLabel G.size) j)).1 with
     | Sum.inr (Sum.inr v) => v
@@ -169,7 +171,7 @@ private theorem motionDispatch_phase {α : Type} {h q : ℕ}
   obtain ⟨es,c,hpath,hterm,hzero,he,hide⟩ := (hP ij).2 w hp hcap
   have hlabel : motionPhaseLabel U P i j = ⟨s,(P ij).machine.start⟩ := by
     unfold motionPhaseLabel
-    rw [dif_pos hj]
+    rw [dite_eq_left hj]
   have hlocal : G.Trace w
       (G.atLabel (motionPhaseLabel U P i j) twelveMotionZeroPositions)
       (G.pack s c) (twelvePhaseEvents w p (p.duration.value w.length)) := by
@@ -248,7 +250,7 @@ private theorem motionDispatch_descriptor {α : Type} {h q : ℕ}
   have hlabel : motionPhaseLabel U P i L = motionDoneLabel U P false := by
     unfold motionPhaseLabel
     have hn : ¬ L < (motionDescriptor D i).phases.length := Nat.lt_irrefl L
-    rw [dif_neg hn]
+    rw [dite_eq_right hn]
   have htake : (motionDescriptor D i).phases.take L = (motionDescriptor D i).phases :=
     List.take_of_length_le le_rfl
   rw [hlabel,htake] at H
@@ -288,7 +290,7 @@ theorem twelveMotionCompilerStatement_holds : twelveMotionCompilerStatement := b
         else match U.select (twelveGuardMotionControl U.control c.state) with
           | some i => some (motionPhaseLabel U P i 0)
           | none => some (motionDoneLabel U P false)) = _
-      rw [if_pos hbit]
+      rw [ite_eq_left hbit]
     have hr := G.dispatch_idle w (motionGuardSlot D) c
       (motionDoneLabel U P true) hb hc.2.1 hnext rfl
     have hret : G.Trace w (G.pack (motionGuardSlot D) c)
@@ -313,7 +315,7 @@ theorem twelveMotionCompilerStatement_holds : twelveMotionCompilerStatement := b
         else match U.select (twelveGuardMotionControl U.control c.state) with
           | some j => some (motionPhaseLabel U P j 0)
           | none => some (motionDoneLabel U P false)) = _
-      rw [if_neg hbit,hi]
+      rw [ite_eq_right hbit,hi]
     have hr := G.dispatch_idle w (motionGuardSlot D) c
       (motionPhaseLabel U P i 0) hb hc.2.1 hnext rfl
     have hret : G.Trace w (G.pack (motionGuardSlot D) c)

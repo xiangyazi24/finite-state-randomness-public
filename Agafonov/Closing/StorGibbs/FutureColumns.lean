@@ -1,7 +1,9 @@
-import Agafonov.Closing.StorGibbs.EmissionMarginals
-import Agafonov.Closing.StorGibbs.ObservationOperator
-import Mathlib.Data.Nat.Lattice
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+public import Agafonov.Closing.StorGibbs.EmissionMarginals
+public import Agafonov.Closing.StorGibbs.ObservationOperator
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+@[expose] public section
 
 /-!
 # Future observation columns of a hidden Markov presentation

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.SmallPrimeSquareParts
+module
+public import Agafonov.Closing.Order.SmallPrimeSquareParts
+@[expose] public section
 
 /-!
 # Second moments of shifted multiplicative prime signs
@@ -59,7 +61,9 @@ private theorem primeShiftMoment_integrable_mul (S : Finset ℕ) (n m : ℕ) :
   apply Integrable.of_bound
     ((measurable_primeSign _).mul (measurable_primeSign _)).aestronglyMeasurable 1
   exact Eventually.of_forall fun z => by
-    simp only [Real.norm_eq_abs, abs_mul, abs_primeSign, mul_one, le_refl]
+    change |kernelLetterSign (primeBitTape z (shiftedIntegerProduct S n)) *
+      kernelLetterSign (primeBitTape z (shiftedIntegerProduct S m))| ≤ 1
+    simp only [abs_mul, abs_primeSign, mul_one, le_refl]
 
 private theorem shiftedIntegerProduct_pos (S : Finset ℕ) (n : ℕ) :
     0 < shiftedIntegerProduct S n := Finset.prod_pos fun _ _ => by omega
@@ -151,9 +155,9 @@ theorem primeShiftMoment_second_le {S : Finset ℕ} {s W K N : ℕ}
   have hKpos : 0 < (K : ℝ) := by exact_mod_cast (show 0 < K by omega)
   have hC (n : ℕ) : ∑ m ∈ R, C n m ≤ if bad n then (N : ℝ) else S.card * ((N+W : ℝ) / K) := by
     by_cases hn : bad n
-    · rw [if_pos hn]
+    · rw [ite_eq_left hn]
       exact (Finset.sum_le_sum (fun m _ => primeShiftMoment_mul_integral_le S n m)).trans_eq (by simp [R])
-    · rw [if_neg hn]
+    · rw [ite_eq_right hn]
       obtain ⟨p, _, ho, hpk⟩ : ∃ p, p.Prime ∧ Odd ((n+s+1).factorization p) ∧ K ≤ p := by
         by_contra hex
         apply hn
@@ -162,9 +166,9 @@ theorem primeShiftMoment_second_le {S : Finset ℕ} {s W K N : ℕ}
       let hit (m : ℕ) := ∃ t ∈ S, p ∣ m+t+1
       have hpoint (m : ℕ) : C n m ≤ if hit m then 1 else 0 := by
         by_cases hm : hit m
-        · rw [if_pos hm]
+        · rw [ite_eq_left hm]
           exact primeShiftMoment_mul_integral_le S n m
-        · rw [if_neg hm]
+        · rw [ite_eq_right hm]
           exact le_of_eq (primeShiftMoment_mul_integral_zero hS hs (hK.trans_le hpk) ho
             (fun t ht hdiv => hm ⟨t, ht, hdiv⟩))
       have hhit : (R.filter hit).card ≤ S.card * ((N+W) / p) := by

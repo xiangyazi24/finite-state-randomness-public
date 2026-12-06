@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallDeBruijnSubexponential
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDeBruijnSubexponential
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Local discrepancy of concatenated de Bruijn cycles

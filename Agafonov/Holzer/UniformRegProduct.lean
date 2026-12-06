@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformRegBasics
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UniformRegBasics
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! # Guarded product, division, powers and logarithm
 Holzer (2002), Lemma 7. All arithmetic uses fixed register embeddings
@@ -140,7 +142,7 @@ private theorem rex_one (i : Fin 7) (P : HeadProg k Unit) (I G : RV → Prop) (f
       rw [write_same]
       exact hv
     · change A q j = (if j=i then f (A p) else A p j)
-      rw [if_neg hj]
+      rw [ite_eq_right hj]
       exact transfer_other_value (L.apart i j (Ne.symm hj)) hf
   · intro p hi hg
     obtain ⟨q,hf,hv⟩ := uniformRegValue_exists (L.reg i) p (f (A p)) (hb p hi hg)
@@ -380,13 +382,13 @@ theorem repeat_unroll (i : Fin 7) (P : HeadProg k Unit)
   rw [uniformRepeat_unroll]
   by_cases hz : A p i=0
   · have hn : ¬ 0<A p i := by omega
-    rw [if_pos (show V (L.reg i) p=0 from hz)]
+    rw [ite_eq_left (show V (L.reg i) p=0 from hz)]
     simp [hn]
   · have hp : 0<A p i := by omega
-    rw [if_neg (show V (L.reg i) p≠0 from hz)]
+    rw [ite_eq_right (show V (L.reg i) p≠0 from hz)]
     simp [hp]
 
-private def incConst (R : HeadReg k d) : ℕ → HeadProg k Unit
+def incConst (R : HeadReg k d) : ℕ → HeadProg k Unit
   | 0 => .ret ()
   | j+1 => headSeq (uniformShift true R) (incConst R j)
 
@@ -422,7 +424,7 @@ private theorem rex_incConst (i : Fin 7) (b : ℕ) :
           change A p i = W (A p) i (A p i) i
           exact (write_same (A p) i (A p i)).symm
         · change A p j = (if j=i then A p i else A p j)
-          rw [if_neg hj]
+          rw [ite_eq_right hj]
       · intro p _ _
         exact ⟨p,HeadExec.ret () p⟩
   | succ b ih =>

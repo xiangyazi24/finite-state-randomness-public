@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformStatement
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UniformStatement
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Corollaries 9, 25 and 27 of Holzer's comparison, conditional form

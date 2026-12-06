@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AdaptiveCapitalRate
-import Agafonov.Algthermo.SelectionOutputRate
-import Mathlib.Topology.Algebra.Monoid
+module
+public import Agafonov.Algthermo.AdaptiveCapitalRate
+public import Agafonov.Algthermo.SelectionOutputRate
+public import Mathlib.Topology.Algebra.Monoid
+@[expose] public section
 
 /-!
 # Absolute-time binary state balance

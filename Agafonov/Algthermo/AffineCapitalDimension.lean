@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AffineGambling
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AffineGambling
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Capital and fixed-head predimension

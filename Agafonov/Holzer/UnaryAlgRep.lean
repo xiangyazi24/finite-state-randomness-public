@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UnaryAlgStepA
-import Agafonov.Holzer.UnaryAlgLookSpec
-import Agafonov.Holzer.UnaryAlgRound
-import Agafonov.Holzer.UnaryAlgIter
+module
+public import Agafonov.Holzer.UnaryAlgStepA
+public import Agafonov.Holzer.UnaryAlgLookSpec
+public import Agafonov.Holzer.UnaryAlgRound
+public import Agafonov.Holzer.UnaryAlgIter
+@[expose] public section
 
 /-!
 # Representation of an algorithm state by registers and slots (Theorem 17)
@@ -98,7 +100,7 @@ theorem Rep.setSlot {W Z e N : ℕ} {st : St n} {s : RMState (Rn n) n} (h : Rep 
     rw [hx i]
     by_cases hij : i = j
     · subst hij; simp
-    · rw [Function.update_of_ne hij, if_neg hij]; exact h.sl i
+    · rw [Function.update_of_ne hij, ite_eq_right hij]; exact h.sl i
 
 namespace RT
 
@@ -295,7 +297,7 @@ theorem views (B : ℕ) :
           have := hr.zle
           split <;> simp
           omega
-        · rw [anchor_vw _ _ _ (rep_N_pos hr) (rep_e_lt hr), if_pos he0, hal]
+        · rw [anchor_vw _ _ _ (rep_N_pos hr) (rep_e_lt hr), ite_eq_left he0, hal]
           cases a.st.α <;> simp
     · refine RT.setC (Zf := fun a : Gh n => a.Z) (rVl n n) 1 (plain_vl le_rfl) ?_ ?_
       · intro W M a s _ hp
@@ -307,7 +309,7 @@ theorem views (B : ℕ) :
           simp only [Ex.eval] at this
           rw [hr.re] at this; omega
         refine anc_set hr 1 (by have := hr.zle; omega) hp.1.2 ?_
-        rw [anchor_vw _ _ _ (rep_N_pos hr) (rep_e_lt hr), if_neg hne]
+        rw [anchor_vw _ _ _ (rep_N_pos hr) (rep_e_lt hr), ite_eq_right hne]
   have hall := RT.seq hslots hanc
   refine RT.mono hall (fun _ _ _ _ _ hp => hp) (fun W M a s _ hq => ⟨hq.1, fun j => ?_⟩)
   obtain ⟨hr, hs, ha⟩ := hq

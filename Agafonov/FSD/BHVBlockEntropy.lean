@@ -1,6 +1,8 @@
-import Agafonov.FSD.BHVCompressorEntropy
-import Agafonov.Kamae1973.SectionFiveEntropyContinuity
-import Agafonov.ResetMixtureLaw
+module
+public import Agafonov.FSD.BHVCompressorEntropy
+public import Agafonov.Kamae1973.SectionFiveEntropyContinuity
+public import Agafonov.ResetMixtureLaw
+@[expose] public section
 
 /-!
 # Grouping equally long aligned blocks

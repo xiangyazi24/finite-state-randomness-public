@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.PaintingParameters
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Kamae1973.PaintingParameters
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # Predetermined tolerances and painting parameters

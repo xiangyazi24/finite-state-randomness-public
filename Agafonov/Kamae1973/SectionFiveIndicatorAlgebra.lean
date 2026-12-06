@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SectionFiveSupportEnumerator
-import Agafonov.Kamae1973.SelectorCounting
+module
+public import Agafonov.Kamae1973.SectionFiveSupportEnumerator
+public import Agafonov.Kamae1973.SelectorCounting
+@[expose] public section
 
 namespace Agafonov.Kamae1973
 

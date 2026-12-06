@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorExitMeasure
+module
+public import Agafonov.Closing.Heads.SelectorExitMeasure
+@[expose] public section
 
 /-!
 # Noncontact capital union for a selector phase block
@@ -53,7 +55,12 @@ theorem selectorBlockExcess_tail {q r k : ℕ} (S : Selector (Fin 2) (Fin q))
   have hrow (d : D) : fairRootLaw SelectorCopyRoots (E d) ≤ ENNReal.ofReal (1/T) := by
     rcases d with ⟨τ,N,m,midEntry,endEntry,state,pos⟩
     by_cases h : τ.val ≤ N.val
-    · apply (measure_mono (fun _ hx => hx.2)).trans
+    · have hsub : E (τ,N,m,midEntry,endEntry,state,pos) ⊆
+          selectorBlockExcess S s midEntry endEntry G state
+            (fun i => (pos i).val) g initial (g a) R p τ.val N.val m.val T := by
+        intro x hx
+        exact hx.2
+      apply (measure_mono hsub).trans
       exact selectorExitCapital_tail_atRank S s midEntry endEntry G state
         (fun i => (pos i).val) g initial a R p τ.val N.val m.val hp hlag hspace hflat h
         (Nat.le_of_lt_succ m.isLt) T hT

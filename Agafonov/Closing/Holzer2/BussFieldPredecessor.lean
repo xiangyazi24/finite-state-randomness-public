@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussDecrement
+module
+public import Agafonov.Closing.Holzer2.BussDecrement
+@[expose] public section
 
 /-!
 # In-place predecessor of an LSB-first Buss field
@@ -69,12 +71,12 @@ theorem bussFieldBorrow_length (bits : List Bool) (borrow : Bool) :
   | false => simp [bussFieldBorrow_no_borrow]
   | true => exact (bussFieldBorrow_predecessor bits).1
 
-private def fieldPredCode : Bool × Bool ≃ Fin (Fintype.card (Bool × Bool)) :=
+def fieldPredCode : Bool × Bool ≃ Fin (Fintype.card (Bool × Bool)) :=
   Fintype.equivFin _
 
-private abbrev FieldCell := Option (Bool ⊕ Fin 1)
+abbrev FieldCell := Option (Bool ⊕ Fin 1)
 
-private def fieldPredAction {t : ℕ} (target : Fin (t + 2))
+def fieldPredAction {t : ℕ} (target : Fin (t + 2))
     (seen : Fin (t + 2) → FieldCell) (digit : Bool) (i : Fin (t + 2)) : FieldCell × Move :=
   if i = target then (some (.inl digit), .right) else (seen i, .stay)
 
@@ -141,12 +143,12 @@ private theorem fieldPred_step (time : ℕ) (written rest : List Bool) (b borrow
   let z := bussFieldPredecessorConfig target idle (written ++ b :: rest) written.length false borrow
   let seen (i : Fin (t + 2)) := z.cells i (z.head i)
   have hb : seen target = some (.inl b) := by
-    simp only [seen, z, bussFieldPredecessorConfig, eq_self, if_true]
+    simp only [seen, z, bussFieldPredecessorConfig, eq_self, ite_true]
     rewrite [List.getElem?_append_right le_rfl, Nat.sub_self]
     rfl
   unfold bussStep holzerLogtimeAction
   change ((bussFieldPredecessor target).next (fieldPredCode (false, borrow)) seen none).map _ = _
-  simp only [bussFieldPredecessor, Equiv.symm_apply_apply, Bool.false_eq_true, if_false, hb,
+  simp only [bussFieldPredecessor, Equiv.symm_apply_apply, Bool.false_eq_true, ite_false, hb,
     Option.map_some]
   apply congrArg some
   refine bussConfig_eq ?_ ?_ ?_
@@ -157,12 +159,12 @@ private theorem fieldPred_step (time : ℕ) (written rest : List Bool) (b borrow
   · funext i
     by_cases hi : i = target
     · subst i
-      simpa only [bussWrite, fieldPredAction, z, bussFieldPredecessorConfig, eq_self, if_true] using
+      simpa only [bussWrite, fieldPredAction, z, bussFieldPredecessorConfig, eq_self, ite_true] using
         fieldPred_update written rest b (bussBorrowDigit b borrow).1
-    · simp only [bussWrite, fieldPredAction, if_neg hi]
+    · simp only [bussWrite, fieldPredAction, ite_eq_right hi]
       have hz : Function.update (z.cells i) (z.head i) (seen i) = z.cells i :=
         Function.update_eq_self _ _
-      simpa only [z, seen, bussFieldPredecessorConfig, if_neg hi] using hz
+      simpa only [z, seen, bussFieldPredecessorConfig, ite_eq_right hi] using hz
 
 private theorem fieldPred_halt (time : ℕ) (bits : List Bool) (borrow : Bool) :
     bussStep (bussFieldPredecessor target) w time
@@ -171,11 +173,11 @@ private theorem fieldPred_halt (time : ℕ) (bits : List Bool) (borrow : Bool) :
   let z := bussFieldPredecessorConfig target idle bits bits.length false borrow
   let seen (i : Fin (t + 2)) := z.cells i (z.head i)
   have hb : seen target = none := by
-    simp only [seen, z, bussFieldPredecessorConfig, eq_self, if_true,
+    simp only [seen, z, bussFieldPredecessorConfig, eq_self, ite_true,
       List.getElem?_eq_none_iff.mpr le_rfl, Option.map_none]
   unfold bussStep holzerLogtimeAction
   change ((bussFieldPredecessor target).next (fieldPredCode (false, borrow)) seen none).map _ = _
-  simp only [bussFieldPredecessor, Equiv.symm_apply_apply, Bool.false_eq_true, if_false, hb,
+  simp only [bussFieldPredecessor, Equiv.symm_apply_apply, Bool.false_eq_true, ite_false, hb,
     Option.map_some]
   apply congrArg some
   refine bussConfig_eq ?_ ?_ ?_

@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.CollectiveImpliesCD
-import Agafonov.Kamae1973.Preservation
-import Agafonov.Kamae1973.Surjectivity
-import Agafonov.Kamae1973.ConditionChain
+module
+public import Agafonov.Kamae1973.CollectiveImpliesCD
+public import Agafonov.Kamae1973.Preservation
+public import Agafonov.Kamae1973.Surjectivity
+public import Agafonov.Kamae1973.ConditionChain
+@[expose] public section
 
 /-!
 # Kamae (1973), Theorem 4 (finite alphabet)

@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.CaseTwoLiveDecay
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.CaseTwoLiveDecay
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Matrix mass defects and vanishing logarithmic risk
@@ -96,5 +98,5 @@ theorem wordRisk_eq_zero_iff_all_wordDefects_zero {q m : ℕ}
             ((q : ℝ) * Real.log (RowMass y)) = 0 := by
       rw [← mul_assoc, inv_mul_cancel₀ hqR, one_mul, sub_self]
     unfold wordRisk
-    rw [if_neg hypos.ne', if_neg hdead, hlogs, hgap]
+    rw [ite_eq_right hypos.ne', ite_eq_right hdead, hlogs, hgap]
     simp

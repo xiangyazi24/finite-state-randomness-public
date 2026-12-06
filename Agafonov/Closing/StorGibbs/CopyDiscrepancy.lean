@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.NormalMirror
+module
+public import Agafonov.Algthermo.NormalMirror
+@[expose] public section
 
 /-!
 # Word counts in forward and reversed copies

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformCursorPath
+module
+public import Agafonov.Holzer.UniformCursorPath
+@[expose] public section
 
 /-!
 # The concrete numerical environment of a stream and the digit bounds of the scan
@@ -43,7 +45,7 @@ def streamEnv (S : CWStreamSpec) (n : ℕ) : CurEnv where
 theorem decN_fin (S : CWStreamSpec) (c : ℕ) (hc : c < S.b ^ S.b) (s : Fin S.b) :
     decN S.b c s.val = (cwMapDecodeNat S.b c s).val := by
   unfold decN
-  rw [dif_pos s.isLt, if_pos hc]
+  rw [dite_eq_left s.isLt, ite_eq_left hc]
 
 theorem leaf_match (S : CWStreamSpec) (n a len : ℕ) (s r : Fin S.b) :
     CurMatch (b := S.b) (n := n) (CWFormulaCursor.atom (cwLeafAtom S n a len s r))
@@ -59,7 +61,7 @@ theorem leaf_match (S : CWStreamSpec) (n a len : ℕ) (s r : Fin S.b) :
     by_cases h : r = s <;> simp [h, Fin.val_inj]
   · by_cases ht : a < S.depth n
     · have hinst : cwStreamInstruction S n a = cwStreamDecodeDescriptor S n a :=
-        if_pos ht
+        ite_eq_left ht
       obtain h | h := S.descriptor_valid n a ht
       · rcases h with ⟨htag, _, _, hB⟩
         have hd : cwStreamDecodeDescriptor S n a =
@@ -69,7 +71,7 @@ theorem leaf_match (S : CWStreamSpec) (n a len : ℕ) (s r : Fin S.b) :
         have e : cwLeafAtom S n a len s r =
             .constant (decide (r = cwMapDecodeNat S.b (S.descriptor n a).2.2.1 s)) := by
           unfold cwLeafAtom
-          rw [if_neg h0, hinst, hd]
+          rw [ite_eq_right h0, hinst, hd]
         rw [e]
         have e2 : leafN S n a len s.val r.val =
             ⟨0, if r.val = decN S.b (S.descriptor n a).2.2.1 s.val then 1 else 0, 0, 0, 0, 0, 0⟩ := by
@@ -90,7 +92,7 @@ theorem leaf_match (S : CWStreamSpec) (n a len : ℕ) (s r : Fin S.b) :
               (decide (r = cwMapDecodeNat S.b (S.descriptor n a).2.2.1 s))
               (decide (r = cwMapDecodeNat S.b (S.descriptor n a).2.2.2 s)) := by
           unfold cwLeafAtom
-          rw [if_neg h0, hinst, hd]
+          rw [ite_eq_right h0, hinst, hd]
         rw [e]
         have e2 : leafN S n a len s.val r.val =
             ⟨5, (S.descriptor n a).2.1,
@@ -103,7 +105,7 @@ theorem leaf_match (S : CWStreamSpec) (n a len : ℕ) (s r : Fin S.b) :
             simp [decN_fin S _ hz, h, Fin.val_inj]
         · by_cases h : r = cwMapDecodeNat S.b (S.descriptor n a).2.2.2 s <;>
             simp [decN_fin S _ ho, h, Fin.val_inj]
-    · have hinst : cwStreamInstruction S n a = .constMap id := if_neg ht
+    · have hinst : cwStreamInstruction S n a = .constMap id := ite_eq_right ht
       have e : cwLeafAtom S n a len s r = .constant (decide (r = s)) := by
         simp [cwLeafAtom, h0, hinst]
       rw [e]
@@ -156,21 +158,26 @@ theorem streamEnv_bnd (S : CWStreamSpec) (n : ℕ) : EnvBnd (curBound S n) (stre
     omega
   · intro u
     by_cases hu : u < S.b
-    · simp only [streamEnv, accN, dif_pos hu]
+    · simp only [streamEnv, accN, dite_eq_left hu]
       exact Bool.toNat_le _
     · simp [streamEnv, accN, hu]
   · intro a len s r
     simp only [streamEnv]
     unfold leafN
     by_cases h1 : len = 0 ∨ ¬ a < S.depth n
-    · rw [if_pos h1]
-      refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩ <;> (simp [curBound]; try split_ifs) <;> omega
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1]
+      have hbit : (if r = s then (1 : ℕ) else 0) ≤ 1 := by split <;> omega
+      refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩ <;> simp [curBound]
+      omega
+    · rw [ite_eq_right h1]
       have ht : a < S.depth n := by omega
       by_cases h2 : (S.descriptor n a).1 = 0
-      · rw [if_pos h2]
-        refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩ <;> (simp [curBound]; try split_ifs) <;> omega
-      · rw [if_neg h2]
+      · rw [ite_eq_left h2]
+        have hbit : (if r = decN S.b (S.descriptor n a).2.2.1 s then (1 : ℕ) else 0) ≤ 1 := by
+          split <;> omega
+        refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩ <;> simp [curBound]
+        omega
+      · rw [ite_eq_right h2]
         obtain h | h := S.descriptor_valid n a ht
         · exact absurd h.1 h2
         · have hadr := h.2.1

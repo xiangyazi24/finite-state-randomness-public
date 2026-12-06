@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootFiber
+module
+public import Agafonov.Closing.Heads.FairRootFiber
+@[expose] public section
 
 /-!
 # Stopped replay through a finite interface
@@ -52,7 +54,7 @@ theorem stoppedReplay_event_le {I U E : Type*} [DecidableEq I] [Countable U] [Fi
       test (interface u) (fun i => x (a i)) (fun j => x (fresh u j))} =
       ⋃ e : E, ⋃ v : Fin d → Fin 2, Event e v := by
     ext x
-    simp only [Event,Row,V,Set.mem_setOf_eq,Set.mem_iUnion,Set.mem_inter_iff]
+    simp only [Event,Row,V,Set.mem_ofPred_eq,Set.mem_iUnion,Set.mem_inter_iff]
     constructor
     · rintro ⟨u,hu,ht⟩
       exact ⟨interface u,fun i => x (a i),⟨u,rfl⟩,⟨hu,fun _ => rfl⟩,ht⟩
@@ -64,7 +66,7 @@ theorem stoppedReplay_event_le {I U E : Type*} [DecidableEq I] [Countable U] [Fi
     refine and_congr (hstop u x y (fun i hi => hxy i (Finset.mem_union_left _ hi))) ?_
     have hread (i : Fin d) : x (a i) = y (a i) :=
       hxy _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
-    simp only [V,Set.mem_setOf_eq,hread]
+    simp only [V,Set.mem_ofPred_eq,hread]
   have hrow (u : U) (v : Fin d → Fin 2) :
       μ (Row u v) = μ (stopped u ∩ V v)*rootTestFraction (test (interface u) v) := by
     apply fairRoot_finiteEvent_test (queries u ∪ Finset.univ.image a) _ (hfinite u v) (fresh u) (hfresh u)

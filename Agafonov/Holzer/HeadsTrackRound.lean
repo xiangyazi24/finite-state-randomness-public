@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadsTrackMotion
+module
+public import Agafonov.Holzer.HeadsTrackMotion
+@[expose] public section
 
 /-!
 # Heads to logspace: one simulated round
@@ -143,7 +145,7 @@ theorem heads_round_blocked (M : HolzerMachine Bool k q) (w : List Bool)
   have he := (headsObserved_blocked M w h t).mpr hb
   have hop : headsTrackOp M (.dispatch h.state (headsObserved w h)) =
       headsJump (.stop (decide (h.state ∈ M.final))) := by
-    simp only [headsTrackOp, if_neg he]
+    simp only [headsTrackOp, ite_eq_right he]
   have hs : HeadsChain M w 1
       (headsAt (.dispatch h.state (headsObserved w h)) (headsWidth w.length) r 0)
       (headsStop w (decide (h.state ∈ M.final)) r) :=
@@ -168,7 +170,7 @@ theorem heads_round_active (M : HolzerMachine Bool k q) (w : List Bool)
   obtain ⟨a, ha, haB, hp⟩ := heads_prepare M w h t r hr
   have hop : headsTrackOp M (.dispatch h.state (headsObserved w h)) =
       headsJump (.clock h.state (headsObserved w h) (headsCursor (k + q))) := by
-    simp only [headsTrackOp, if_pos he]
+    simp only [headsTrackOp, ite_eq_left he]
   have hs : HeadsChain M w 1
       (headsAt (.dispatch h.state (headsObserved w h)) (headsWidth w.length) r 0)
       (headsAt (.clock h.state (headsObserved w h) (headsCursor (k + q)))

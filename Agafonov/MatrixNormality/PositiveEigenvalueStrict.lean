@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.PositiveEigenvalueModulus
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.PositiveEigenvalueModulus
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Strict peripheral eigenvalue bound for positive matrices

@@ -1,7 +1,9 @@
-import Agafonov.Holzer.HeadRegisters
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.HeadRegisters
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Radix arithmetic for head registers

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorClockScales
-import Agafonov.Closing.Heads.SelectorCorridorGate
+module
+public import Agafonov.Closing.Heads.SelectorClockScales
+public import Agafonov.Closing.Heads.SelectorCorridorGate
+@[expose] public section
 
 /-!
 # Geometric physical stage scales

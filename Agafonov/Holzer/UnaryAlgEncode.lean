@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UnaryAlgCodeLoop
-import Agafonov.Holzer.UnaryAlgDfsQuery
-import Agafonov.Holzer.UnaryAlgPackDigit
-import Agafonov.Holzer.UnaryAlgRowIndex
+module
+public import Agafonov.Holzer.UnaryAlgCodeLoop
+public import Agafonov.Holzer.UnaryAlgDfsQuery
+public import Agafonov.Holzer.UnaryAlgPackDigit
+public import Agafonov.Holzer.UnaryAlgRowIndex
+@[expose] public section
 
 /-!
 # The register program that builds the total simulation table (Holzer, Theorem 17)

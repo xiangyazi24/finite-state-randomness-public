@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingDataRoots
-import Agafonov.Closing.Heads.PairingRankGeometry
-import Agafonov.Closing.Heads.PairingWindowContacts
+module
+public import Agafonov.Closing.Heads.PairingDataRoots
+public import Agafonov.Closing.Heads.PairingRankGeometry
+public import Agafonov.Closing.Heads.PairingWindowContacts
+@[expose] public section
 
 /-!
 # Physical data classes of the pairing tape
@@ -41,11 +43,11 @@ theorem pairingTape_data_cell (A B U V : ℕ → Fin 2) {n : ℕ} {r : Sum ℕ �
   · have hr : Sum.inl (n/4) = r := by simpa [pairingCellAddress,h₂] using h
     have hn : 4*(n/4)+2=n := by omega
     have H := (congrArg (pairingTape A B U V) hn.symm).trans (pairingTape_roles A B U V (n/4)).2.2.1
-    simpa only [← hr,Sum.elim_inl,pairingCellMask,if_neg (by omega : n%4 ≠ 3),add_zero] using H
+    simpa only [← hr,Sum.elim_inl,pairingCellMask,ite_eq_right (by omega : n%4 ≠ 3),add_zero] using H
   · by_cases h₃ : n%4 = 3
     · have hr : pairingDataAddress A B (n/4) = r := by simpa [pairingCellAddress,h₂,h₃] using h
       have hn : n = 4*(n/4)+3 := by omega
-      rw [← hr,pairingCellMask,if_pos h₃]
+      rw [← hr,pairingCellMask,ite_eq_left h₃]
       calc
         pairingTape A B U V n = pairingCopy A B U V (n/4) := by
           exact (congrArg (pairingTape A B U V) hn).trans (pairingTape_roles A B U V _).2.2.2
@@ -59,7 +61,7 @@ private theorem pairingCells_of_link {A B : ℕ → Fin 2} (h : pairingUnbounded
   let d := (pairingRun A B (s+1)).2.2
   have hd : 0 < d := by
     dsimp [d]
-    rw [pairingCount_succ,if_pos hs]
+    rw [pairingCount_succ,ite_eq_left hs]
     positivity
   let r := d-1
   have hr : (pairingRun A B (s+1)).2.2 = r+1 := by dsimp [r]; omega

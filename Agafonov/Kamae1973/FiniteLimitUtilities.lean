@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.Kamae1973.EmpiricalLaw
+module
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.Kamae1973.EmpiricalLaw
+@[expose] public section
 
 /-!
 # Finite empirical-law limit utilities

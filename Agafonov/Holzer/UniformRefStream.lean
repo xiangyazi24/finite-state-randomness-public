@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRefSpec
+module
+public import Agafonov.Holzer.UniformRefSpec
+@[expose] public section
 
 /-!
 # Correctness of the one-query stream of a position-independent machine
@@ -19,7 +21,7 @@ variable {k q : ℕ}
 theorem decodeNat_mapCode (M : HolzerMachine Bool k q) (i : ℕ) :
     cwMapDecodeNat (refB k q) (mapCode M i) = liftMap (idxMap M i) := by
   unfold cwMapDecodeNat mapCode
-  rw [dif_pos (cwMapEncode _).isLt]
+  rw [dite_eq_left (cwMapEncode _).isLt]
   exact cwMapDecode_encode _
 
 theorem instr_const (M : HolzerMachine Bool k q) (n τ p : ℕ)
@@ -28,7 +30,7 @@ theorem instr_const (M : HolzerMachine Bool k q) (n τ p : ℕ)
       .constMap (liftMap (idxMap M (4 * (τ % (k + 1)) + cat0Of n p))) := by
   subst hp
   unfold cwStreamInstruction
-  rw [if_pos hτ]
+  rw [ite_eq_left hτ]
   simp [cwStreamDecodeDescriptor, refSpec, h, decodeNat_mapCode]
 
 theorem instr_query (M : HolzerMachine Bool k q) (n τ p : ℕ)
@@ -39,14 +41,14 @@ theorem instr_query (M : HolzerMachine Bool k q) (n τ p : ℕ)
         (liftMap (idxMap M (4 * (τ % (k + 1)) + cat1Of n p))) := by
   subst hp
   unfold cwStreamInstruction
-  rw [if_pos hτ]
+  rw [ite_eq_left hτ]
   simp [cwStreamDecodeDescriptor, refSpec, h, ha, decodeNat_mapCode]
 
 theorem idxMap_slot (M : HolzerMachine Bool k q) (j : Fin k) {c : ℕ} (hc : c < 4) :
     idxMap M (4 * j.val + c) = setSlot j (catSlot c) := by
   unfold idxMap
   have h : 4 * j.val + c < 4 * k := by have := j.isLt; omega
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have e1 : (4 * j.val + c) / 4 = j.val := by omega
   have e2 : (4 * j.val + c) % 4 = c := by omega
   have e3 : ∀ hh : (4 * j.val + c) / 4 < k, (⟨(4 * j.val + c) / 4, hh⟩ : Fin k) = j :=
@@ -55,7 +57,7 @@ theorem idxMap_slot (M : HolzerMachine Bool k q) (j : Fin k) {c : ℕ} (hc : c <
 
 theorem idxMap_apply (M : HolzerMachine Bool k q) : idxMap M (4 * k) = applyMap M := by
   unfold idxMap
-  rw [dif_neg (by omega), if_pos rfl]
+  rw [dite_eq_right (by omega), ite_eq_left rfl]
 
 /-- The slot value read at position `p`. -/
 def readSlot (n : ℕ) (w : List Bool) (p : ℕ) : Fin 4 :=
@@ -114,7 +116,7 @@ theorem posAt_apply (M : HolzerMachine Bool k q) (n τ : ℕ) (hj : τ % (k + 1)
   apply Finset.sum_eq_zero
   intro h _
   have : τ % (k + 1) ≠ h.val := by rw [hj]; exact Nat.ne_of_gt h.isLt
-  rw [if_neg this, Nat.zero_mul]
+  rw [ite_eq_right this, Nat.zero_mul]
 
 theorem apply_last (M : HolzerMachine Bool k q) (w : List Bool) (τ : ℕ)
     (hτ : τ < (refSpec M).depth w.length) (hj : τ % (k + 1) = k) (s : Fin (refB k q)) :
@@ -148,10 +150,10 @@ theorem posAt_real (M : HolzerMachine Bool k q) (hdet : HolzerDeterministic M.in
   unfold posAt
   simp only [e1, e2]
   rw [Finset.sum_eq_single j]
-  · rw [if_pos rfl, Nat.one_mul, curN_iterN, ← congrFun hP j]
+  · rw [ite_eq_left rfl, Nat.one_mul, curN_iterN, ← congrFun hP j]
   · intro h _ hne
     have : j.val ≠ h.val := fun e => hne (Fin.ext e).symm
-    rw [if_neg this, Nat.zero_mul]
+    rw [ite_eq_right this, Nat.zero_mul]
   · intro h
     exact absurd (Finset.mem_univ j) h
 
@@ -179,9 +181,20 @@ theorem reads_fold (M : HolzerMachine Bool k q) (hdet : HolzerDeterministic M.in
       have hmod : ((k + 1) * t + j) % (k + 1) = (⟨j, hjk⟩ : Fin k).val := by
         rw [Nat.add_comm, Nat.add_mul_mod_self_left]
         exact Nat.mod_eq_of_lt (Nat.lt_succ_of_lt hjk)
-      rw [cwStreamFoldInterval]
-      rw [apply_read M w _ hτ ⟨j, hjk⟩ hmod, symm_liftMap, ih (by omega),
-        posAt_real M hdet hF w t ⟨j, hjk⟩]
+      let pre : Fin (refB k q) :=
+        cwStreamFoldInterval (refSpec M) (HolzerBPInput w) ((k + 1) * t) j s
+      have hf : (cwStreamFoldInterval (refSpec M) (HolzerBPInput w) ((k + 1) * t)
+          (j + 1) s : Fin (refB k q)) =
+          cwStreamApply (HolzerBPInput w)
+            (cwStreamInstruction (refSpec M) w.length ((k + 1) * t + j)) pre := rfl
+      have hr := apply_read M w _ hτ ⟨j, hjk⟩ hmod pre
+      refine (congrArg (refEquiv k q).symm (hf.trans hr)).trans ?_
+      rw [symm_liftMap]
+      have hi' : (refEquiv k q).symm pre =
+          (((refEquiv k q).symm s).1, fun i => if i.val < j then
+            readSlot w.length w ((refRun M w.length w t).2 i) else
+              ((refEquiv k q).symm s).2 i) := ih (by omega) s
+      rw [hi', posAt_real M hdet hF w t ⟨j, hjk⟩]
       unfold setSlot
       congr 1
       funext i
@@ -223,8 +236,21 @@ theorem cycle_fold (M : HolzerMachine Bool k q) (hdet : HolzerDeterministic M.in
   have hmod : ((k + 1) * t + k) % (k + 1) = k := by
     rw [Nat.add_comm, Nat.add_mul_mod_self_left]
     exact Nat.mod_eq_of_lt (Nat.lt_succ_self k)
-  rw [cwStreamFoldInterval]
-  rw [apply_last M w _ hτ hmod, symm_liftMap, reads_fold M hdet hF w t ht k (le_refl k)]
+  let pre : Fin (refB k q) :=
+    cwStreamFoldInterval (refSpec M) (HolzerBPInput w) ((k + 1) * t) k s
+  have hf : (cwStreamFoldInterval (refSpec M) (HolzerBPInput w) ((k + 1) * t)
+      (k + 1) s : Fin (refB k q)) =
+      cwStreamApply (HolzerBPInput w)
+        (cwStreamInstruction (refSpec M) w.length ((k + 1) * t + k)) pre := rfl
+  have hr := apply_last M w _ hτ hmod pre
+  refine (congrArg (refEquiv k q).symm (hf.trans hr)).trans ?_
+  rw [symm_liftMap]
+  have hi : (refEquiv k q).symm pre =
+      (((refEquiv k q).symm s).1, fun i => if i.val < k then
+        readSlot w.length w ((refRun M w.length w t).2 i) else
+          ((refEquiv k q).symm s).2 i) :=
+    reads_fold M hdet hF w t ht k (le_refl k) s
+  rw [hi]
   congr 2
   funext i
   simp [i.isLt]
@@ -257,7 +283,16 @@ theorem fold_invariant (M : HolzerMachine Bool k q) (hdet : HolzerDeterministic 
         rw [Nat.zero_add] at this
         rw [Nat.mul_succ]
         exact this
-      rw [hsplit, cycle_fold M hdet hF w t hlt, h1]
+      rw [hsplit]
+      have hc : (refEquiv k q).symm
+          (cwStreamFoldInterval (refSpec M) (HolzerBPInput w) ((k + 1) * t) (k + 1)
+            (cwStreamFoldInterval (refSpec M) (HolzerBPInput w) 0 ((k + 1) * t)
+              (refSpec M).start)) =
+            applyMap M (((refEquiv k q).symm (cwStreamFoldInterval (refSpec M)
+              (HolzerBPInput w) 0 ((k + 1) * t) (refSpec M).start)).1,
+              fun i => readSlot w.length w ((refRun M w.length w t).2 i)) :=
+        cycle_fold M hdet hF w t hlt _
+      rw [hc, h1]
       have hview := slotView_readSlot w.length w (refRun M w.length w t).2
         (refRun_pos_le M w.length w t)
       refine ⟨fun i => readSlot w.length w ((refRun M w.length w t).2 i), ?_⟩
@@ -301,9 +336,12 @@ theorem refSpec_correct (M : HolzerMachine Bool k q) (hdet : HolzerDeterministic
   have hmem : ∀ σ, σ ∈ (refSpec M).accepting ↔
       ((refEquiv k q).symm σ).1.2 = true ∧ ((refEquiv k q).symm σ).1.1 ∈ M.final := by
     intro σ
-    show σ ∈ Finset.filter _ _ ↔ _
-    rw [Finset.mem_filter]
-    exact ⟨fun h => h.2, fun h => ⟨Finset.mem_univ _, h⟩⟩
+    let τ : Fin (refB k q) := σ
+    have h : τ ∈ (Finset.univ.filter (fun u : Fin (refB k q) =>
+        ((refEquiv k q).symm u).1.2 = true ∧ ((refEquiv k q).symm u).1.1 ∈ M.final)) ↔
+        ((refEquiv k q).symm τ).1.2 = true ∧ ((refEquiv k q).symm τ).1.1 ∈ M.final := by
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact h
   rw [hmem, h1]
   show _ ↔ hb = true ∧ _
   rw [h2]

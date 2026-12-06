@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.AllReturnClusterRates
-import Agafonov.Closing.Energy.ReturnEnergyUpper
+module
+public import Agafonov.Closing.Energy.AllReturnClusterRates
+public import Agafonov.Closing.Energy.ReturnEnergyUpper
+@[expose] public section
 
 /-!
 # Full-word rates under a full-support return law

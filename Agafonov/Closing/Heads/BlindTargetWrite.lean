@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindReplayLeader
-import Agafonov.Closing.Heads.BlindVirtualSupply
-import Agafonov.Closing.Heads.BlindPhysicalStage
+module
+public import Agafonov.Closing.Heads.BlindReplayLeader
+public import Agafonov.Closing.Heads.BlindVirtualSupply
+public import Agafonov.Closing.Heads.BlindPhysicalStage
+@[expose] public section
 
 /-!
 # Causal guarded writes on a neutral target schedule

@@ -1,8 +1,10 @@
-import Agafonov.Becher.A3DriverOutputs
-import Agafonov.Becher.Bch22PlainCompression
-import Agafonov.Becher.Bch22Ratios
-import Mathlib.Tactic.Positivity
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+module
+public import Agafonov.Becher.A3DriverOutputs
+public import Agafonov.Becher.Bch22PlainCompression
+public import Agafonov.Becher.Bch22Ratios
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+@[expose] public section
 
 /-!
 # Characterization of independent normal pairs

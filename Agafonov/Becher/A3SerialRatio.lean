@@ -1,6 +1,8 @@
-import Agafonov.Becher.A3Statements
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Becher.A3Statements
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Serial compression with a common output alphabet
@@ -23,7 +25,7 @@ def serialMaskTape {a q : ℕ} (M : SerialTransducer a a a (Fin q))
   | .inl _ => 0
   | .inr _ => 1
 
-private def serialMaskTransition {a q : ℕ} (M : SerialTransducer a a a (Fin q))
+def serialMaskTransition {a q : ℕ} (M : SerialTransducer a a a (Fin q))
     (p : Fin q) (c : Fin a) : Option (Fin q × List (Fin a)) :=
   match M.driver.table p with
   | .inl f => (f c).map (fun r => (r,M.emit p (.inl c)))
@@ -377,7 +379,7 @@ theorem serialMask_ratio {a q : ℕ} (ha : 2 ≤ a)
   have hfactor : ENNReal.ofReal (Real.log (a : ℝ) / Real.log (a : ℝ)) = 1 := by
     rw [div_self hlog,ENNReal.ofReal_one]
   unfold SerialTransducer.normalizedRatio
-  rw [if_pos h]
+  rw [ite_eq_left h]
   unfold Transducer.ratio
   apply Filter.liminf_congr
   apply Filter.Eventually.of_forall

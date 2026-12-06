@@ -1,7 +1,9 @@
-import Agafonov.Closing.Order.PrimeMomentConvergence
-import Agafonov.Closing.Order.PrimeMomentMesh
-import Agafonov.Closing.Order.BinarySignNormality
-import Agafonov.Algthermo.SelectorNormalRuns
+module
+public import Agafonov.Closing.Order.PrimeMomentConvergence
+public import Agafonov.Closing.Order.PrimeMomentMesh
+public import Agafonov.Closing.Order.BinarySignNormality
+public import Agafonov.Algthermo.SelectorNormalRuns
+@[expose] public section
 
 /-!
 # Existence of a normal completely multiplicative sign

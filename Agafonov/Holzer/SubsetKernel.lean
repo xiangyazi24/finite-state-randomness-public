@@ -1,6 +1,8 @@
-import Agafonov.Holzer.LemmaTwo
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Finset.Filter
+module
+public import Agafonov.Holzer.LemmaTwo
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Finset.Filter
+@[expose] public section
 
 /-!
 # Reachable subsets and common movements

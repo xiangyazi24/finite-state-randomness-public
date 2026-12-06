@@ -1,5 +1,7 @@
-import Agafonov.Closing.BhvRegular.LanguageGrowth
-import Agafonov.FSD.BHVCompressorEntropy
+module
+public import Agafonov.Closing.BhvRegular.LanguageGrowth
+public import Agafonov.FSD.BHVCompressorEntropy
+@[expose] public section
 
 /-!
 # Binary factors and factor complexity
@@ -27,7 +29,7 @@ theorem count_factorLanguage (S : Sequence) (l : ℕ) :
   congr 1
   ext w
   simp only [factorLanguage, Finset.mem_filter, Finset.mem_univ, true_and,
-    Set.mem_setOf_eq, List.length_ofFn]
+    Set.mem_ofPred_eq, List.length_ofFn]
 
 /-- A finite family of words containing the factors gives a factor count bound (BHV §6.2). -/
 theorem factorCount_le_of_family {I : Type} [Fintype I] (S : Sequence) (l : ℕ)

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Affine.ContextTransfer
-import Agafonov.Closing.Affine.PastCoordinates
-import Mathlib.Data.Int.ModEq
+module
+public import Agafonov.Closing.Affine.ContextTransfer
+public import Agafonov.Closing.Affine.PastCoordinates
+public import Mathlib.Data.Int.ModEq
+@[expose] public section
 
 /-!
 # Refinement by affine pullbacks

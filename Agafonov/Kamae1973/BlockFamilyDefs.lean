@@ -1,5 +1,7 @@
-import Agafonov.WeightedNormality
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+public import Agafonov.WeightedNormality
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+@[expose] public section
 
 /-!
 # Finite block families for Kamae (1973)

@@ -1,7 +1,9 @@
-import Agafonov.MultiheadSequenceMap
-import Agafonov.MultiheadRepairedGrowth
-import Mathlib.Logic.Equiv.Defs
-import Mathlib.Data.Fin.Basic
+module
+public import Agafonov.MultiheadSequenceMap
+public import Agafonov.MultiheadRepairedGrowth
+public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Data.Fin.Basic
+@[expose] public section
 
 /-!
 # Shared definitions for the multi-head hierarchy theorem

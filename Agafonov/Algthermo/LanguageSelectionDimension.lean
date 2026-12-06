@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectionOutputRate
+module
+public import Agafonov.Algthermo.SelectionOutputRate
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

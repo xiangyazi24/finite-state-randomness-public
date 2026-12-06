@@ -1,6 +1,8 @@
-import Agafonov.WeightedGambler
-import Agafonov.ContextGambler
-import Agafonov.Stream
+module
+public import Agafonov.WeightedGambler
+public import Agafonov.ContextGambler
+public import Agafonov.Stream
+@[expose] public section
 
 namespace Agafonov.WeightedGambler
 variable {b : ℕ} {α : LetterDistribution b} {Q : Type*}

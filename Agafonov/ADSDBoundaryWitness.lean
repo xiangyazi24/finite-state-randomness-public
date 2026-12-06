@@ -1,6 +1,8 @@
-import Agafonov.ADSDBoundarySupportRestriction
-import Agafonov.WeightedNormalAlmostSure
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.ADSDBoundarySupportRestriction
+public import Agafonov.WeightedNormalAlmostSure
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # The boundary witness gambler
@@ -26,12 +28,12 @@ def adsdBoundaryTwo : Fin 3 := ⟨2, by decide⟩
 
 /-- The three payoff multipliers: half-stake normalization on the
 supported letters and a factor of two on the null letter. -/
-private noncomputable def adsdBoundaryWitnessFactor (a : Fin 3) : ℝ :=
+noncomputable def adsdBoundaryWitnessFactor (a : Fin 3) : ℝ :=
   if a.val = 0 then 1 / (2 * adsdBoundaryP)
   else if a.val = 1 then 1 / (2 * (1 - adsdBoundaryP))
   else 2
 
-private theorem adsdBoundaryWitnessFactor_pos (a : Fin 3) :
+theorem adsdBoundaryWitnessFactor_pos (a : Fin 3) :
     0 < adsdBoundaryWitnessFactor a := by
   fin_cases a
   · change 0 < 1 / (2 * adsdBoundaryP)

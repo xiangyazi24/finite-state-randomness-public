@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteLawCalculus
-import Mathlib.Algebra.Order.Floor.Ring
+module
+public import Agafonov.Kamae1973.FiniteLawCalculus
+public import Mathlib.Algebra.Order.Floor.Ring
+@[expose] public section
 
 /-!
 # Support-preserving finite rounding
@@ -85,7 +87,7 @@ private theorem roundedCount_abs_error_of_ne {U : Type*}
   have hfloor :
       (⌊(n : ℝ) * κ u⌋₊ : ℝ) ≤ (n : ℝ) * κ u :=
     Nat.floor_le (mul_nonneg (Nat.cast_nonneg n) hκu)
-  simp only [roundedCount, if_neg hu, roundingError]
+  simp only [roundedCount, ite_eq_right hu, roundingError]
   rw [abs_of_nonpos (sub_nonpos.mpr hfloor), neg_sub]
 
 /-- The correction-coordinate error equals the sum of all other flooring errors. -/
@@ -115,7 +117,7 @@ private theorem roundedCount_zero_error_eq_sum {U : Type*}
   have hround :
       (roundedCount uZero n κ uZero : ℝ) =
         (n : ℝ) - (s : ℝ) := by
-    rw [roundedCount, if_pos rfl]
+    rw [roundedCount, ite_eq_left rfl]
     change ((n - s : ℕ) : ℝ) = (n : ℝ) - (s : ℝ)
     exact Nat.cast_sub hs
   rw [hround]
@@ -146,7 +148,7 @@ theorem roundedCount_sum {U : Type*}
     have hne : u ≠ uZero := Finset.ne_of_mem_erase hu
     simp [roundedCount, hne]
   have hzero : roundedCount uZero n κ uZero = n - s := by
-    rw [roundedCount, if_pos rfl]
+    rw [roundedCount, ite_eq_left rfl]
   calc
     (∑ u, roundedCount uZero n κ u) =
         (∑ u ∈ (Finset.univ.erase uZero),

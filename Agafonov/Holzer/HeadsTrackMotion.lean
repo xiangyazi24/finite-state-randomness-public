@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadsTrackClock
+module
+public import Agafonov.Holzer.HeadsTrackClock
+@[expose] public section
 
 /-!
 # Heads to logspace: head motion
@@ -107,7 +109,7 @@ theorem heads_motion_tick (M : HolzerMachine Bool k q) (w : List Bool)
         | .right => .inc (.pos i) (fun _ => l)
         | .stay => headsJump l) := by
     change headsTrackOp M (.moveHead a j) = _
-    simp only [headsTrackOp, dif_pos hj]
+    simp only [headsTrackOp, dite_eq_left hj]
     rfl
   change (headsTrackMachine M).Step w (headsAt (.moveHead a j) W v 0) z ↔ _
   cases he : a.2 i with
@@ -163,7 +165,7 @@ theorem heads_motion_chain (M : HolzerMachine Bool k q) (w : List Bool)
         have hjk : j.val = k := by have hh := j.isLt; omega
         have hn : ¬ j.val < k := by omega
         have hop : headsTrackOp M (.moveHead a j) = headsJump (.ready d.state) := by
-          simp only [headsTrackOp, dif_neg hn, hs.2.1]
+          simp only [headsTrackOp, dite_eq_right hn, hs.2.1]
         apply headsChain_one
         intro z
         have hreg : headsMotionReg r d j.val = headsMotionReg r d k :=

@@ -1,7 +1,9 @@
-import Agafonov.Closing.StorGibbs.NormalizedPrepend
-import Mathlib.MeasureTheory.Integral.CompactlySupported
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.Topology.Algebra.Indicator
+module
+public import Agafonov.Closing.StorGibbs.NormalizedPrepend
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.Topology.Algebra.Indicator
+@[expose] public section
 
 /-!
 # Cesàro stationarity for Gibbs prepend laws
@@ -30,8 +32,8 @@ theorem prependAverage_probability {b : ℕ} (φ h : (ℕ → Fin b) → ℝ) (p
   have hu (i : ℕ) : normalizedPrependMeasure φ h p i x Set.univ = 1 :=
     (normalizedPrependMeasure_probability φ h p hpos hh i x).measure_univ
   constructor
-  simp only [prependAverage, Measure.smul_apply, smul_eq_mul,
-    Measure.finsetSum_apply, hu,
+  simp only [prependAverage, smul_apply, smul_eq_mul,
+    _root_.sum_apply, hu,
     Finset.sum_const, Finset.card_range, nsmul_one]
   exact ENNReal.inv_mul_cancel (by positivity) (by simp)
 
@@ -47,7 +49,7 @@ theorem integral_prependAverage {b : ℕ} (φ h : (ℕ → Fin b) → ℝ) (p : 
   rw [integral_smul_measure, integral_finsetSum_measure]
   · simp only [ENNReal.toReal_inv, ENNReal.toReal_natCast, smul_eq_mul, div_eq_inv_mul]
   · intro i _
-    letI := normalizedPrependMeasure_probability φ h p hpos hh i x
+    let := normalizedPrependMeasure_probability φ h p hpos hh i x
     exact hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
 
 /-- Weak limits of prepend averages satisfy the stationary expectation identity. -/
@@ -89,7 +91,7 @@ theorem exists_prependStationary {b : ℕ} (φ h : (ℕ → Fin b) → ℝ) (p :
     rw [hdiff]
   let g := BoundedContinuousFunction.mkOfCompact (⟨f,hf⟩ : C(ℕ → Fin b,ℝ))
   have hE (i : ℕ) : |E i| ≤ ‖g‖ := by
-    letI := normalizedPrependMeasure_probability φ h p hpos hh i x
+    let := normalizedPrependMeasure_probability φ h p hpos hh i x
     have hInt := norm_integral_le_of_norm_le_const (f := f) (μ := normalizedPrependMeasure φ h p i x)
       (C := ‖g‖) (Eventually.of_forall g.norm_coe_le_norm)
     simpa only [E, Real.norm_eq_abs, measureReal_def, measure_univ, ENNReal.toReal_one, mul_one] using hInt

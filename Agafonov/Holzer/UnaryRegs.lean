@@ -1,8 +1,10 @@
-import Agafonov.Holzer.UnaryMacros
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+public import Agafonov.Holzer.UnaryMacros
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 /-!
 # Gödel registers inside one counter
@@ -115,8 +117,8 @@ theorem regDec_det {K R : ℕ} (L : RegLayout K R) (i : Fin R) : HeadDet (regDec
   refine HeadDet.bind (divRemC_det _ _ _ _) ?_
   intro ρ
   by_cases h : ρ.val = 0
-  · rw [if_pos h]; exact HeadDet.ret _
-  · rw [if_neg h]
+  · rw [ite_eq_left h]; exact HeadDet.ret _
+  · rw [ite_eq_right h]
     exact headSeq_det (mulC_det _ _ _) (headSeq_det (incN_det _ _) (HeadDet.ret _))
 
 theorem ct_regDec {K R : ℕ} {w : List Bool} (L : RegLayout K R) (i : Fin R)
@@ -134,14 +136,14 @@ theorem ct_regDec {K R : ℕ} {w : List Bool} (L : RegLayout K R) (i : Fin R)
     exact ⟨h1, h2, h3, h4⟩
   · intro ρ c' hb ⟨h1, h2, h3, h4⟩
     by_cases hz : ρ.val = 0
-    · rw [if_pos hz]
+    · rw [ite_eq_left hz]
       have hr : 0 < r i := (L.enc_mod_zero_iff i r).mp (by rw [← hA, ← h2]; exact hz)
       refine ct_ret ⟨⟨fun _ => hr, fun _ => rfl⟩, ?_, h3, h4⟩
       rw [h1, hA]
       have := L.enc_dec i r hr
       rw [this]
       exact Nat.mul_div_cancel_left _ (L.hp i).pos
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       have hr : ¬ 0 < r i := fun h =>
         hz (by rw [h2, hA]; exact (L.enc_mod_zero_iff i r).mpr h)
       have hr0 : r i = 0 := by omega

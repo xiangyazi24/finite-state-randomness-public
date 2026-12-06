@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineCycleBuffers
-import Mathlib.Logic.Function.Basic
+module
+public import Agafonov.Algthermo.AffineCycleBuffers
+public import Mathlib.Logic.Function.Basic
+@[expose] public section
 
 /-!
 # Exact finite cycle simulation and fair macro multipliers
@@ -37,9 +39,9 @@ theorem affineCycleRegister_update {A : Type*} {L : ℕ}
     have hlt : j.val < u.val+1 ↔ j.val < u.val := by omega
     by_cases h : j.val < u.val
     · have hnext : j.val < u.val+1 := hlt.mpr h
-      rw [if_pos h, if_pos hnext]
+      rw [ite_eq_left h, ite_eq_left hnext]
     · have hnext : ¬ j.val < u.val+1 := fun H => h (hlt.mp H)
-      rw [if_neg h, if_neg hnext]
+      rw [ite_eq_right h, ite_eq_right hnext]
 
 /-- Sequential finite execution in the order of a leader word. -/
 def affineCycleRun {b : ℕ} {Q Side : Type*}
@@ -227,13 +229,13 @@ theorem affineCycleTable_realization {b t q k m L : ℕ}
   have hstep (n : ℕ) (hn : n < L) :
       st (n+1) = affineCycleAdvance G (st n) (input n) (word n) := by
     let u : Fin L := ⟨n,hn⟩
-    have hi : input n = affineCycleSymbols S blank M z u := dif_pos hn
+    have hi : input n = affineCycleSymbols S blank M z u := dite_eq_left hn
     have ha : word n = W u := by
       change x (m+v*L+n) = x (v*L+m+n)
       exact congrArg x (by omega)
     have hseen (j : Fin L) (hj : j.val < u.val) :
         affineCycleRegister W blank n j = affineCycleLeaderWord x m L v j := by
-      exact if_pos hj
+      exact ite_eq_left hj
     have hobs :
         affineCycleRead S blank M z u (affineCycleRegister W blank n) (W u) =
           (fun i => x (G.position (N+n) i)) := by
@@ -269,7 +271,7 @@ theorem affineCycleTable_realization {b t q k m L : ℕ}
   have hinput : (fun j : Fin L => input j.val) =
       affineCycleSymbols S blank M z := by
     funext j
-    exact dif_pos j.isLt
+    exact dite_eq_left j.isLt
   have hword : (fun j : Fin L => word j.val) = W := by
     funext j
     change x (m+v*L+j.val) = x (v*L+m+j.val)
@@ -279,7 +281,7 @@ theorem affineCycleTable_realization {b t q k m L : ℕ}
     · rfl
     · funext j
       change (if j.val < 0 then W j else blank) = blank
-      exact if_neg (Nat.not_lt_zero _)
+      exact ite_eq_right (Nat.not_lt_zero _)
   rw [hinput,hword,hstart] at H
   have htime : m+(v+1)*L = N+L := by
     dsimp [N]

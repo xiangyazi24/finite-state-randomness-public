@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.ClockedWindowLift
-import Agafonov.Algthermo.AffineCycleBoundedness
-import Agafonov.BlockGamblerRealization
-import Agafonov.RationalWeightedGambler
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Algthermo.ClockedWindowLift
+public import Agafonov.Algthermo.AffineCycleBoundedness
+public import Agafonov.BlockGamblerRealization
+public import Agafonov.RationalWeightedGambler
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -42,7 +44,7 @@ theorem exists_positiveOneHead_exponentialGain {b : ℕ}
     exact div_lt_self hDpos (by norm_num)
   obtain ⟨Q, hQ, W, hWpos, hWrat, hgain⟩ :=
     exists_finiteState_exponential_gain_of_lt_upperDivergence A hfull y δ hδ hδD
-  letI : Fintype Q := hQ
+  let : Fintype Q := hQ
   obtain ⟨β, hβ, hβsum, hβfactor⟩ := hWrat.exists_betting_distribution hfull
   let e := Fintype.equivFin Q
   let H : AdaptiveMultiheadGambler (Fin b) (Fin (Fintype.card Q)) 0 :=

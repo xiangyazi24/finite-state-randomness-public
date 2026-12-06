@@ -1,10 +1,12 @@
-import Agafonov.Algthermo.UniformEntropy
-import Agafonov.Algthermo.GapSuccess
-import Agafonov.Algthermo.EmpiricalPhase
-import Agafonov.Algthermo.GamblerLikelihood
-import Agafonov.Kamae1973.CompleteDeterminism
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.Filter.Cofinite
+module
+public import Agafonov.Algthermo.UniformEntropy
+public import Agafonov.Algthermo.GapSuccess
+public import Agafonov.Algthermo.EmpiricalPhase
+public import Agafonov.Algthermo.GamblerLikelihood
+public import Agafonov.Kamae1973.CompleteDeterminism
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Order.Filter.Cofinite
+@[expose] public section
 
 /-!
 ## Lower bounds from stationary empirical laws
@@ -34,7 +36,7 @@ private theorem entropy_ratio_le_of_cutoffs (S : Set ℕ) (infinite : S.Infinite
     (lim : Tendsto estimate (atTop ⊓ Filter.principal S) (𝓝 target))
     (bound : ∀ᶠ N in atTop ⊓ Filter.principal S, estimate N≤c+error/(N:ℝ)) :
     target≤c := by
-  letI := infinite_cutoffs_neBot infinite
+  let := infinite_cutoffs_neBot infinite
   have vanishes : Tendsto (fun N : ℕ => error/(N:ℝ))
       (atTop ⊓ Filter.principal S) (𝓝 0) :=
     (tendsto_const_div_atTop_nhds_zero_nat error).mono_left inf_le_left
@@ -379,7 +381,7 @@ private theorem ordinary_successExponent_of_profile
   have sf : ∃ᶠ n : ℕ in atTop, n∈S := Nat.frequently_atTop_iff_infinite.mpr profile.1
   have sb : NeBot ((atTop : Filter ℕ) ⊓ Filter.principal S) :=
     frequently_mem_iff_neBot.mp sf
-  letI := sb
+  let := sb
   have frequently : ∃ᶠ n : ℕ in atTop, d≤U-H n/(m:ℝ) :=
     small.frequently.of_inf_principal.mono fun _ h =>
       (le_sub_comm.mp h.2.le)

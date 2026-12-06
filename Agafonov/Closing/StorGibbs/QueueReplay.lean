@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.QueuePass
+module
+public import Agafonov.Closing.StorGibbs.QueuePass
+@[expose] public section
 
 /-!
 # Queue replay invariants

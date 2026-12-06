@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorCycleLag
-import Agafonov.Closing.Heads.FlagBlockGrid
+module
+public import Agafonov.Closing.Heads.SelectorCycleLag
+public import Agafonov.Closing.Heads.FlagBlockGrid
+@[expose] public section
 
 /-!
 # Regular blocks of the selected-pair grid

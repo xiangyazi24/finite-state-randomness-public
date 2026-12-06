@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingAlarmCount
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+public import Agafonov.Closing.Heads.PairingAlarmCount
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 /-!
 # Logarithmic growth of the power-of-two pair count
@@ -80,7 +82,7 @@ private theorem opportunity_log_bounds (A B : ℕ → Fin 2) (n : ℕ)
   intro m C
   have he : m = Nat.log 2 C+1 := by
     have h := pairingMask_count_rounds A B n
-    exact h.trans (if_neg hp.ne')
+    exact h.trans (ite_eq_right hp.ne')
   have h₁ : (C : ℝ) ≤ (2 : ℝ)^(Nat.log 2 C+1) := by
     exact_mod_cast (Nat.lt_pow_succ_log_self (by decide : 1 < 2) C).le
   have h₂ : (2 : ℝ)^(Nat.log 2 C) ≤ (C : ℝ) := by exact_mod_cast Nat.pow_log_le_self 2 hp.ne'

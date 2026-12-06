@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.CompactContinuityRefinement
+module
+public import Agafonov.Kamae1973.CompactContinuityRefinement
+@[expose] public section
 
 namespace Agafonov.Kamae1973
 

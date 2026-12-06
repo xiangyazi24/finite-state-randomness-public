@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.T36StationaryETR
-import Mathlib.Tactic.GCongr
+module
+public import Agafonov.MatrixNormality.T36StationaryETR
+public import Mathlib.Tactic.GCongr
+@[expose] public section
 
 /-!
 # Byte size of the stationary query
@@ -65,8 +67,8 @@ def inputByteBudget {q m : ℕ} (I : T36InputCode q m) : ℕ :=
 def stationaryQueryBytes {q m : ℕ} (I : T36InputCode q m) : List UInt8 :=
   formulaBytes (t36StationaryETR I)
 
-private def sumBudget (k b : ℕ) : ℕ := 6 + k * (1 + b)
-private def conjunctionBudget (k b : ℕ) : ℕ := 8 + k * (1 + b)
+def sumBudget (k b : ℕ) : ℕ := 6 + k * (1 + b)
+def conjunctionBudget (k b : ℕ) : ℕ := 8 + k * (1 + b)
 
 /-- An explicit polynomial in the dimensions and byte budget for all six
 blocks and the existential prefix of the stationary query. -/
@@ -161,10 +163,14 @@ private theorem inputPolynomial_length_le {n : ℕ} (P : IntegerPolynomial) (i :
       omega
 
 private theorem zeroPolynomial_length (n : ℕ) :
-    (polynomialBytes (.const (n := n) 0)).length = 6 := rfl
+    (polynomialBytes (.const (n := n) 0)).length = 6 := by
+  simp [polynomialBytes, rationalBytes, naturalBytes,
+    Nat.toDigits_of_lt_base (show 1 < 2 by decide)]
 
 private theorem onePolynomial_length (n : ℕ) :
-    (polynomialBytes (.const (n := n) 1)).length = 6 := rfl
+    (polynomialBytes (.const (n := n) 1)).length = 6 := by
+  simp [polynomialBytes, rationalBytes, naturalBytes,
+    Nat.toDigits_of_lt_base (show 1 < 2 by decide)]
 
 private theorem trueFormula_length (n : ℕ) :
     (formulaBytes (t36ConstTrue n)).length = 8 := by

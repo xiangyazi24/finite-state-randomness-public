@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.StagePaint
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+module
+public import Agafonov.Kamae1973.StagePaint
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+@[expose] public section
 
 /-!
 # Assembly of disjoint finite stages

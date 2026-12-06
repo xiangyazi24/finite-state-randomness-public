@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallGreedyVisitIndex
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallGreedyVisitIndex
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Prefix-suffix order in Wall's prefer-one greedy cycle

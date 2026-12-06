@@ -1,4 +1,6 @@
-import Agafonov.Holzer.MarkerPhaseTables
+module
+public import Agafonov.Holzer.MarkerPhaseTables
+@[expose] public section
 
 /-!
 # Marker-masked finite fragment linking
@@ -77,7 +79,7 @@ theorem uniformMaskedAction?_spec {k q : ℕ}
   classical
   unfold uniformMaskedAction?
   by_cases h : ∃ b, HolzerEnabled δ s (uniformMarkerView v) b
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     constructor
     · intro he
       have hc : Classical.choose h = a := Option.some.inj he
@@ -87,7 +89,7 @@ theorem uniformMaskedAction?_spec {k q : ℕ}
       exact congrArg some
         (hdet s (uniformMarkerView v) (Classical.choose h) a
           (Classical.choose_spec h) ha)
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro he
       cases he
@@ -132,7 +134,7 @@ theorem uniformExitResult?_at_exit {k : ℕ} {ρ : Type}
   classical
   unfold uniformExitResult?
   have h : ∃ r', C.exit r' = C.exit r := ⟨r, rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   apply congrArg some
   exact C.exit.injective (Classical.choose_spec h)
 
@@ -144,11 +146,11 @@ theorem uniformExitResult?_eq_some {k : ℕ} {ρ : Type}
   classical
   unfold uniformExitResult? at h
   by_cases hq : ∃ r', C.exit r' = q
-  · rw [dif_pos hq] at h
+  · rw [dite_eq_left hq] at h
     have he : Classical.choose hq = r := Option.some.inj h
     rw [← he]
     exact Classical.choose_spec hq
-  · rw [dif_neg hq] at h
+  · rw [dite_eq_right hq] at h
     cases h
 
 /-- No local compiled step can start at a return label (Holzer, Theorem 8). -/

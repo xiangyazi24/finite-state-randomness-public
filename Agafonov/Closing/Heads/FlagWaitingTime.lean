@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FairBinomialAtoms
-import Agafonov.Closing.Heads.FairRootCylinders
-import Mathlib.Data.Finset.Powerset
+module
+public import Agafonov.Closing.Heads.FairBinomialAtoms
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Mathlib.Data.Finset.Powerset
+@[expose] public section
 
 /-!
 # Atoms of the flag waiting time
@@ -65,7 +67,7 @@ theorem fairFlags_wait_mass {I : Type*} [DecidableEq I] (m j : ℕ)
       (Finset.univ.filter (fun i : Fin m => z (addr i.castSucc) = 1)).card = j} =
       ⋃ w ∈ waitingWords m j, E w := by
     ext z
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · intro hz
       exact ⟨fun i => z (addr i), Finset.mem_filter.mpr ⟨Finset.mem_univ _,hz⟩, fun _ => rfl⟩
@@ -75,7 +77,7 @@ theorem fairFlags_wait_mass {I : Type*} [DecidableEq I] (m j : ℕ)
       simpa only [← Hz, earlyOnes] using hw'
   have hmeas (w : Fin (m+1) → Fin 2) : MeasurableSet (E w) := by
     have hm : Measurable (fun z : I → Fin 2 => fun i => z (addr i)) :=
-      measurable_pi_lambda _ (fun i => measurable_pi_apply (addr i))
+      Measurable.of_eval (fun i => measurable_pi_apply (addr i))
     have he : E w = (fun z => fun i => z (addr i)) ⁻¹' {w} := by
       ext z
       exact ⟨fun h => funext h, fun h => congrFun h⟩

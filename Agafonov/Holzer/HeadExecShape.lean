@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadProgram
+module
+public import Agafonov.Holzer.HeadProgram
+@[expose] public section
 
 /-!
 # Inversion of read and motion executions

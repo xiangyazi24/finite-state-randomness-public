@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.AbramovAgeHistoryTable
-import Agafonov.Kamae1973.AbramovReturnShortage
+module
+public import Agafonov.Kamae1973.AbramovAgeHistoryTable
+public import Agafonov.Kamae1973.AbramovReturnShortage
+@[expose] public section
 
 /-!
 # Backward return ages in finite binary words

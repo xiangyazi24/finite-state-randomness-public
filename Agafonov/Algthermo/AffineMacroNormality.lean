@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AffineTupleUniform
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AffineTupleUniform
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Normality of affine macro streams
@@ -73,7 +75,7 @@ theorem affine_macro_normal {b h : ℕ} (hb : 0 < b)
     simpa using (tendsto_const_nhds.congr' H.symm)
   · let m := w.length
     have hm : 0 < m := List.length_pos_iff.mpr hw
-    letI : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
+    let : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
     let A := Fin m × I
     let s : A → ℕ := fun z => a z.2
     let o : A → ℤ := fun z => ((c z.2+a z.2*z.1.val : ℕ) : ℤ)
@@ -199,7 +201,7 @@ theorem grouped_affine_macro_normal {b h r : ℕ} (hb : 0 < b)
   classical
   let I := Σ i : Fin r, Fin (a i)
   let i : Fin r := ⟨0,hr⟩
-  letI : Nonempty I := ⟨⟨i,⟨0,ha i⟩⟩⟩
+  let : Nonempty I := ⟨⟨i,⟨0,ha i⟩⟩⟩
   let s : I → ℕ := fun z => a z.1
   let o : I → ℕ := fun z => c z.1+z.2.val
   have hsub : ((Finset.univ : Finset I).image s) ⊆

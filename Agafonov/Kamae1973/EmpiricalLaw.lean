@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Mathlib.Analysis.Subadditive
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 
 /-!

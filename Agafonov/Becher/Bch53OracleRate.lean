@@ -1,6 +1,8 @@
-import Agafonov.Becher.Bch53OracleShift
-import Agafonov.NivenCounts
-import Mathlib.Data.Finset.Max
+module
+public import Agafonov.Becher.Bch53OracleShift
+public import Agafonov.NivenCounts
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 /-!
 # Uniform oracle use on accepting transducer prefixes
@@ -137,7 +139,7 @@ private theorem primary_pos_eq_of_no_primary {b : ℕ} (C : Transducer b 2)
       have hnext := configAt_next C x hacc s
       have hstep := next_pos C x (configAt C x hacc s)
         (configAt C x hacc (s + 1)) hnext (0 : Fin 2)
-      rw [if_neg hNoStart] at hstep
+      rw [ite_eq_right hNoStart] at hstep
       have hNoTail : ∀ q, s + 1 ≤ q → q < (s + 1) + n →
           (0 : Fin 2) ∉ C.mask (configAt C x hacc q).state := by
         intro q hq₁ hq₂
@@ -164,7 +166,7 @@ private theorem oracle_pos_add_of_no_primary {b : ℕ} (C : Transducer b 2)
         (configAt C x hacc s) (configAt C x hacc (s + 1)) hnext hNoStart
       have hstep := next_pos C x (configAt C x hacc s)
         (configAt C x hacc (s + 1)) hnext (1 : Fin 2)
-      rw [if_pos hmask] at hstep
+      rw [ite_eq_left hmask] at hstep
       have hNoTail : ∀ q, s + 1 ≤ q → q < (s + 1) + n →
           (0 : Fin 2) ∉ C.mask (configAt C x hacc q).state := by
         intro q hq₁ hq₂
@@ -191,7 +193,7 @@ private theorem exists_primary_read_between {b : ℕ} (C : Transducer b 2)
       · have hnext := configAt_next C x hacc s
         have hstep := next_pos C x (configAt C x hacc s)
           (configAt C x hacc (s + 1)) hnext (0 : Fin 2)
-        rw [if_neg hread] at hstep
+        rw [ite_eq_right hread] at hstep
         have hindex : s + (n + 1) = (s + 1) + n := by omega
         have hinc' :
             (configAt C x hacc (s + 1)).pos 0 <

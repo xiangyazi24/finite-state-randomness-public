@@ -1,6 +1,8 @@
-import Agafonov.Closing.ModThree.CircuitApproximation
-import Agafonov.Closing.ModThree.ModularDegree
-import Agafonov.Closing.ModThree.ModularParameters
+module
+public import Agafonov.Closing.ModThree.CircuitApproximation
+public import Agafonov.Closing.ModThree.ModularDegree
+public import Agafonov.Closing.ModThree.ModularParameters
+@[expose] public section
 
 /-!
 # The nonuniform AC⁰ lower bound for MOD3
@@ -28,7 +30,7 @@ circuits recognizes divisibility by three of the Hamming weight. -/
 theorem modThree_nonuniform_lowerBound : ¬ NonuniformACZero modThreeLanguage := by
   rintro ⟨C, ⟨d, c, e, hc, hbounds⟩, hrecognizes⟩
   classical
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let K := GaloisField 2 2
   obtain ⟨ω, hω, hωpow⟩ := cubic_root
   obtain ⟨k, hn, htd⟩ := exists_large_cube c e d

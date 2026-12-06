@@ -1,10 +1,12 @@
-import Agafonov.Wall1949.WallDistributionAndDigits
-import Agafonov.UniformFrequency
-import Agafonov.NivenCounts
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fin.Rev
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDistributionAndDigits
+public import Agafonov.UniformFrequency
+public import Agafonov.NivenCounts
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 open scoped BigOperators
 

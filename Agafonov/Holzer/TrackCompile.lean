@@ -1,4 +1,6 @@
-import Agafonov.Holzer.TrackCompileSweep
+module
+public import Agafonov.Holzer.TrackCompileSweep
+@[expose] public section
 
 /-!
 # Compiling numeric track machines: the simulation theorem

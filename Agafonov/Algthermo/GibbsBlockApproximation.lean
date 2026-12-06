@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.CyclicWordLaws
-import Agafonov.Algthermo.EquilibriumApproximation
-import Agafonov.Algthermo.NormalPressureEquilibria
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.CyclicWordLaws
+public import Agafonov.Algthermo.EquilibriumApproximation
+public import Agafonov.Algthermo.NormalPressureEquilibria
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Gibbs words and positive-temperature equilibrium existence
@@ -373,7 +375,7 @@ theorem gibbsCyclicFamily_approximation {b : ℕ} (hb : 2 ≤ b)
   filter_upwards [hnear, hlarge, eventually_ge_atTop n] with k hk hmk hnk
   let L := gibbsWordLength k
   have hL : 0 < L := gibbsWordLength_pos k
-  letI : NeZero L := ⟨hL.ne'⟩
+  let : NeZero L := ⟨hL.ne'⟩
   have hLR : (0 : ℝ) < L := Nat.cast_pos.mpr hL
   have hnL : n ≤ L := hnk.trans ((Nat.le_succ k).trans (Nat.self_le_factorial (k+1)))
   have hdvd : n ∣ L := Nat.dvd_factorial hn (hnk.trans (Nat.le_succ k))

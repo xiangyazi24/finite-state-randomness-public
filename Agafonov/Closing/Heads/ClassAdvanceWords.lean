@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectorFreeCycles
-import Agafonov.Algthermo.SelectorNormalRuns
-import Agafonov.NivenWindowCounting
+module
+public import Agafonov.Algthermo.SelectorFreeCycles
+public import Agafonov.Algthermo.SelectorNormalRuns
+public import Agafonov.NivenWindowCounting
+@[expose] public section
 
 /-!
 # Leader words forcing an advance in a closed class

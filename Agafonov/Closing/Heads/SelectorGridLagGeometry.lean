@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPositionClock
-import Agafonov.Closing.Heads.SelectorLagConditioning
+module
+public import Agafonov.Closing.Heads.SelectorPositionClock
+public import Agafonov.Closing.Heads.SelectorLagConditioning
+@[expose] public section
 
 /-!
 # Physical lag and source-window contact

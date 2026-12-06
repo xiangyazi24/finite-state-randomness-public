@@ -1,8 +1,10 @@
-import Agafonov.ADSDRelativeNormality
-import Agafonov.ADSDKLFaceContinuity
-import Agafonov.WeightedNormalAlmostSure
-import Agafonov.NivenEquivalence
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.ADSDRelativeNormality
+public import Agafonov.ADSDKLFaceContinuity
+public import Agafonov.WeightedNormalAlmostSure
+public import Agafonov.NivenEquivalence
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Supported comparison streams and relative normality

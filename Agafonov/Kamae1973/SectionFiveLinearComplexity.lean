@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SectionFiveFactorEntropy
-import Agafonov.Kamae1973.CompleteDeterminism
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Kamae1973.SectionFiveFactorEntropy
+public import Agafonov.Kamae1973.CompleteDeterminism
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # Linear factor complexity implies complete determinism

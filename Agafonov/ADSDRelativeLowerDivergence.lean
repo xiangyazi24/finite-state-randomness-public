@@ -1,6 +1,8 @@
-import Agafonov.ADSDRelativeBlockKL
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Order.LiminfLimsup
+module
+public import Agafonov.ADSDRelativeBlockKL
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Lower paired block divergence

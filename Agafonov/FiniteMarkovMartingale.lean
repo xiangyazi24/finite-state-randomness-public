@@ -1,7 +1,9 @@
-import Agafonov.FiniteMarkovCondExp
-import Agafonov.FinitePoisson
-import Mathlib.Probability.Martingale.Basic
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+module
+public import Agafonov.FiniteMarkovCondExp
+public import Agafonov.FinitePoisson
+public import Mathlib.Probability.Martingale.Basic
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+@[expose] public section
 
 /-!
 # Bounded martingale differences for finite Markov paths
@@ -41,7 +43,7 @@ omit [DecidableEq S] [MeasurableSpace S] [MeasurableSingletonClass S] in
 private theorem markovPoissonBound_nonneg (g : S → ℝ) :
     0 ≤ markovPoissonBound g := by
   unfold markovPoissonBound
-  positivity
+  exact mul_nonneg (by norm_num) (Finset.sum_nonneg fun _ _ => abs_nonneg _)
 
 omit [MeasurableSpace S] [MeasurableSingletonClass S] in
 private theorem markovPoisson_mulVec_norm_le
@@ -153,11 +155,11 @@ private theorem markovPoissonPredictable_stronglyMeasurable
 private theorem markovPoisson_eval_integrable
     (g : S → ℝ) (k : ℕ) (P : Matrix S S ℝ)
     (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
     Integrable (fun w : ℕ → S => g (w k))
       (markovPathMeasure P hP μ hμ) := by
   let ν := markovPathMeasure P hP μ hμ
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hmeas : Measurable (fun w : ℕ → S => g (w k)) :=
     (measurable_of_countable g).comp (measurable_pi_apply k)
@@ -178,11 +180,11 @@ private theorem markovPoisson_eval_integrable
 
 private theorem markovPoissonPredictable_integrable
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (g : S → ℝ) (k : ℕ) (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) :
+    (g : S → ℝ) (k : ℕ) (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
     Integrable (fun w : ℕ → S => (P *ᵥ g) (w k))
       (markovPathMeasure P hP μ hμ) := by
   let ν := markovPathMeasure P hP μ hμ
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hmeas : Measurable (fun w : ℕ → S => (P *ᵥ g) (w k)) :=
     (measurable_of_countable (fun s : S => (P *ᵥ g) s)).comp
@@ -202,11 +204,11 @@ private theorem markovPoissonPredictable_integrable
 
 private theorem markovPoissonDifference_integrable
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (g : S → ℝ) (k : ℕ) (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) :
+    (g : S → ℝ) (k : ℕ) (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
     Integrable (fun w : ℕ → S => markovPoissonDifference P g k w)
       (markovPathMeasure P hP μ hμ) := by
   let ν := markovPathMeasure P hP μ hμ
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hsm :
       StronglyMeasurable (fun w : ℕ → S => markovPoissonDifference P g k w) :=
@@ -218,7 +220,7 @@ private theorem markovPoissonDifference_integrable
 
 private theorem markovPoissonDifference_condExp_zero
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) (k : ℕ) :
     MeasureTheory.condExp (markovPathFiltration (S := S) k)
       (markovPathMeasure P hP μ hμ)
@@ -226,7 +228,7 @@ private theorem markovPoissonDifference_condExp_zero
       =ᵐ[markovPathMeasure P hP μ hμ] 0 := by
   let ν := markovPathMeasure P hP μ hμ
   let ℱ := markovPathFiltration (S := S)
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hnextInt := markovPoisson_eval_integrable g (k + 1) P hP μ hμ
   have hprevInt := markovPoissonPredictable_integrable P hP g k μ hμ
@@ -254,7 +256,7 @@ private theorem markovPoissonSum_succ
 
 private theorem markovPoissonSum_integrable
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) (n : ℕ) :
     Integrable (fun w : ℕ → S => markovPoissonSum P g n w)
       (markovPathMeasure P hP μ hμ) := by
@@ -265,7 +267,7 @@ private theorem markovPoissonSum_integrable
 natural filtration of the Markov path, from any initial distribution. -/
 theorem markovMartingale
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) :
     MeasureTheory.Martingale
       (fun (n : ℕ) (w : ℕ → S) => markovPoissonSum P g n w)
@@ -273,7 +275,7 @@ theorem markovMartingale
       (markovPathMeasure P hP μ hμ) := by
   let ν := markovPathMeasure P hP μ hμ
   let ℱ := markovPathFiltration (S := S)
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hadp :
       StronglyAdapted ℱ (fun (n : ℕ) (w : ℕ → S) => markovPoissonSum P g n w) := by
@@ -325,13 +327,13 @@ private theorem markovPoissonSum_norm_le
 has zero integral. -/
 theorem markovPoisson_cross_term
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) {i j : ℕ} (hij : i < j) :
     ∫ w, markovPoissonDifference P g i w *
       markovPoissonDifference P g j w ∂markovPathMeasure P hP μ hμ = 0 := by
   let ν := markovPathMeasure P hP μ hμ
   let ℱ := markovPathFiltration (S := S)
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hDiInt := markovPoissonDifference_integrable P hP g i μ hμ
   have hDjInt := markovPoissonDifference_integrable P hP g j μ hμ
@@ -372,7 +374,7 @@ theorem markovPoisson_cross_term
 
 private theorem markovPoissonSum_cross_term
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) (n : ℕ) :
     ∫ w, markovPoissonSum P g n w *
       markovPoissonDifference P g n w ∂markovPathMeasure P hP μ hμ = 0 := by
@@ -413,12 +415,12 @@ private theorem markovPoissonSum_cross_term
 
 private theorem markovPoisson_increment_square_integral_le
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) (k : ℕ) :
     ∫ w, (markovPoissonDifference P g k w)^2
       ∂markovPathMeasure P hP μ hμ ≤ (markovPoissonBound g)^2 := by
   let ν := markovPathMeasure P hP μ hμ
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hDInt := markovPoissonDifference_integrable P hP g k μ hμ
   have hD2Int : Integrable
@@ -445,12 +447,12 @@ private theorem markovPoisson_increment_square_integral_le
 the square of the uniform increment bound from the preceding estimate. -/
 theorem markovPoisson_second_moment
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) (n : ℕ) :
     ∫ w, (markovPoissonSum P g n w)^2
       ∂markovPathMeasure P hP μ hμ ≤
         (n : ℝ) * (markovPoissonBound g)^2 := by
-  letI : IsProbabilityMeasure (markovPathMeasure P hP μ hμ) :=
+  let : IsProbabilityMeasure (markovPathMeasure P hP μ hμ) :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   induction n with
   | zero =>

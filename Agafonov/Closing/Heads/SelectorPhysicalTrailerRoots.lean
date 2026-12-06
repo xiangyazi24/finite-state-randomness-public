@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPhysicalLeaderRoots
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalLeaderRoots
+@[expose] public section
 
 /-!
 # Raw corridor and dummy addresses of the paired histories
@@ -40,9 +42,9 @@ theorem selectorPhysicalTrailerAddress_cases {q : ℕ} (R : SelectionRule 2 1 (F
   · right
     change (if move then base+z.moved+1 else H+2*i.val+p.toNat) = _ ∧
       selectorPairedRoot p (.inr (if move then .inl z.moved else .inr (w.take i.val).length)) = _
-    simp only [hm,Bool.false_eq_true,if_false,selectorPairedRoot,List.length_take,min_eq_left i.isLt.le,true_and]
+    simp only [hm,Bool.false_eq_true,ite_false,selectorPairedRoot,List.length_take,min_eq_left i.isLt.le,true_and]
   · left
-    simp only [if_true,selectorPairedRoot,true_and]
+    simp only [ite_true,selectorPairedRoot,true_and]
 
 /-- Inside a single clock, equal raw trailer addresses imply equal
 free queries. The corridor and dummy ranges are disjoint. -/
@@ -170,11 +172,11 @@ theorem selectorPhysicalTrailerAddress_actual {q : ℕ} (R : SelectionRule 2 1 (
       · rfl
     change (if (R.step z.vertex.1 (fun _ => z.vertex.2,w[i.val].1)).2 0 then _ else _) = _ ∧ _
     constructor
-    · rw [hmove,hmv,if_pos (show true = true from rfl),selectorPhysicalMove_position,hmv,Bool.toNat_true]
+    · rw [hmove,hmv,ite_eq_left (show true = true from rfl),selectorPhysicalMove_position,hmv,Bool.toNat_true]
       change (R.run x a).2 0+z.moved+1 = (R.run x (a+i.val)).2 0+1
       omega
     · rw [hlabel]
-      simp only [selectorPhysicalLabel,hmv,if_true]
+      simp only [selectorPhysicalLabel,hmv,ite_true]
   · intro h
     have hmv : selectorPhysicalMove R x (a+i.val) = false := by
       cases hm : selectorPhysicalMove R x (a+i.val)
@@ -183,6 +185,6 @@ theorem selectorPhysicalTrailerAddress_actual {q : ℕ} (R : SelectionRule 2 1 (
         simp [selectorPairedRoot] at h
     change (if (R.step z.vertex.1 (fun _ => z.vertex.2,w[i.val].1)).2 0 then _ else _) = _ ∧ _
     rw [hmove,hmv,hlabel]
-    simp only [Bool.false_eq_true,if_false,selectorPhysicalLabel,hmv,dummy,Nat.add_sub_cancel_left,true_and]
+    simp only [Bool.false_eq_true,ite_false,selectorPhysicalLabel,hmv,dummy,Nat.add_sub_cancel_left,true_and]
 
 end Agafonov.Closing.Heads

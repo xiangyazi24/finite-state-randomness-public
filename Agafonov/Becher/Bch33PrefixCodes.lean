@@ -1,15 +1,17 @@
 -- Agafonov/Becher/Bch33PrefixCodes.lean
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.List.OfFn
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Finite prefix codes and entropy
@@ -175,7 +177,7 @@ private theorem kraft_on_finset {ι : Type*} (b : ℕ) (hb : 0 < b)
         have hyt : y ∈ t := Finset.mem_erase.mpr ⟨hyi,hy⟩
         change ¬ (if i = i then v else old i).IsPrefix
           (if y = i then v else old y)
-        rw [if_pos rfl,if_neg hyi]
+        rw [ite_eq_left rfl,ite_eq_right hyi]
         intro h
         have hle : (old y).length ≤ v.length := by
           rw [hlen y hyt,hv]
@@ -187,21 +189,21 @@ private theorem kraft_on_finset {ι : Type*} (b : ℕ) (hb : 0 < b)
         · subst y
           change ¬ (if x = i then v else old x).IsPrefix
             (if i = i then v else old i)
-          rw [if_neg hxi,if_pos rfl]
+          rw [ite_eq_right hxi,ite_eq_left rfl]
           exact hno x hxt
         · have hyt : y ∈ t := Finset.mem_erase.mpr ⟨hyi,hy⟩
           change ¬ (if x = i then v else old x).IsPrefix
             (if y = i then v else old y)
-          rw [if_neg hxi,if_neg hyi]
+          rw [ite_eq_right hxi,ite_eq_right hyi]
           exact hold x hxt y hyt hxy
     · intro j hj
       by_cases hji : j = i
       · subst j
         change (if i = i then v else old i).length = l i
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         exact hv
       · change (if j = i then v else old j).length = l j
-        rw [if_neg hji]
+        rw [ite_eq_right hji]
         exact hlen j (Finset.mem_erase.mpr ⟨hji,hj⟩)
   · refine ⟨fun _ => [],?_,?_⟩
     · intro i hi _ _ _
@@ -317,7 +319,7 @@ private theorem entropy_card_pos {α : Type*} [Fintype α]
   apply Nat.cast_pos.mpr
   apply Nat.pos_of_ne_zero
   intro hc
-  letI : IsEmpty α := Fintype.card_eq_zero_iff.mp hc
+  let : IsEmpty α := Fintype.card_eq_zero_iff.mp hc
   simp at hs
 
 /-- Scaling a normalized law by its cardinality expresses the

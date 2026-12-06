@@ -1,10 +1,12 @@
-import Agafonov.AlgthermoLeaves.VisibleOptimalityTape
-import Agafonov.Algthermo.NormalMirror
-import Agafonov.Algthermo.AlignedEntropyDimension
-import Agafonov.FSD.BHVBlockEntropy
-import Agafonov.FSD.BHVEntropyDimension
-import Agafonov.FSD.BHVLogLossTransport
-import Agafonov.FSD.UniformGambler
+module
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityTape
+public import Agafonov.Algthermo.NormalMirror
+public import Agafonov.Algthermo.AlignedEntropyDimension
+public import Agafonov.FSD.BHVBlockEntropy
+public import Agafonov.FSD.BHVEntropyDimension
+public import Agafonov.FSD.BHVLogLossTransport
+public import Agafonov.FSD.UniformGambler
+@[expose] public section
 
 /-!
 # Entropy of decoded visible blocks

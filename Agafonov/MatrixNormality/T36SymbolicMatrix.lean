@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36CommonRootPacket
-import Agafonov.MatrixNormality.T36StationaryFinite
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36CommonRootPacket
+public import Agafonov.MatrixNormality.T36StationaryFinite
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Symbolic letter matrices for Theorem 36

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.ComplexityStatement
+module
+public import Agafonov.Holzer.ComplexityStatement
+@[expose] public section
 
 /-!
 # From layered branching programs to ordered acyclic programs
@@ -12,11 +14,11 @@ also handles programs of depth zero and inputs of length zero.
 
 namespace Agafonov.Holzer
 
-private theorem dag_width_pos {n : ℕ} (B : HolzerLayeredProgram n) :
+theorem dag_width_pos {n : ℕ} (B : HolzerLayeredProgram n) :
     0 < B.width :=
   Nat.zero_lt_of_lt B.start.isLt
 
-private def dagIndex {n : ℕ} (B : HolzerLayeredProgram n)
+def dagIndex {n : ℕ} (B : HolzerLayeredProgram n)
     (t : ℕ) (ht : t ≤ B.depth) (s : Fin B.width) :
     Fin ((B.depth+1)*B.width) := by
   refine ⟨t*B.width+s.val,?_⟩
@@ -26,11 +28,11 @@ private def dagIndex {n : ℕ} (B : HolzerLayeredProgram n)
   rw [Nat.succ_mul] at hm
   omega
 
-private def dagLayer {n : ℕ} (B : HolzerLayeredProgram n)
+def dagLayer {n : ℕ} (B : HolzerLayeredProgram n)
     (v : Fin ((B.depth+1)*B.width)) : ℕ :=
   v.val/B.width
 
-private def dagSlot {n : ℕ} (B : HolzerLayeredProgram n)
+def dagSlot {n : ℕ} (B : HolzerLayeredProgram n)
     (v : Fin ((B.depth+1)*B.width)) : Fin B.width :=
   ⟨v.val%B.width,Nat.mod_lt _ (dag_width_pos B)⟩
 
@@ -75,13 +77,13 @@ private theorem dag_index_lt {n : ℕ} (B : HolzerLayeredProgram n)
 
 /-- Relocate all targets of an adjacent-layer node into the next
 layer of the acyclic program (Holzer, Theorem 13). -/
-private def dagPromote {n b c : ℕ} (enc : Fin b → Fin c) :
+def dagPromote {n b c : ℕ} (enc : Fin b → Fin c) :
     HolzerBranchNode n b → HolzerDagNode n c
   | .query i l r => .query i (enc l) (enc r)
   | .split l r => .split (enc l) (enc r)
   | .relay r => .relay (enc r)
 
-private def dagNodeAt {n : ℕ} (B : HolzerLayeredProgram n)
+def dagNodeAt {n : ℕ} (B : HolzerLayeredProgram n)
     (t : ℕ) (s : Fin B.width) :
     HolzerDagNode n ((B.depth+1)*B.width) :=
   if h : t < B.depth then
@@ -104,7 +106,7 @@ private theorem dag_node_nonterminal {n : ℕ} (B : HolzerLayeredProgram n)
   change dagNodeAt B (dagLayer B (dagIndex B t ht s))
     (dagSlot B (dagIndex B t ht s)) = _
   rw [dag_layer_index,dag_slot_index]
-  simp only [dagNodeAt,dif_pos h]
+  simp only [dagNodeAt,dite_eq_left h]
 
 private theorem dag_node_terminal {n : ℕ} (B : HolzerLayeredProgram n)
     (s : Fin B.width) :
@@ -113,7 +115,7 @@ private theorem dag_node_terminal {n : ℕ} (B : HolzerLayeredProgram n)
   change dagNodeAt B (dagLayer B (dagIndex B B.depth le_rfl s))
     (dagSlot B (dagIndex B B.depth le_rfl s)) = _
   rw [dag_layer_index,dag_slot_index]
-  simp only [dagNodeAt,dif_neg (Nat.lt_irrefl B.depth)]
+  simp only [dagNodeAt,dite_eq_right (Nat.lt_irrefl B.depth)]
   rfl
 
 private theorem dag_promote_edge {n b : ℕ} (D : HolzerDagProgram n)
@@ -206,8 +208,8 @@ private theorem dag_terminal_no_edge {n : ℕ} (B : HolzerLayeredProgram n)
   unfold HolzerDagEdge at he
   rw [dag_node_terminal] at he
   by_cases hs : s ∈ B.final
-  · simp only [if_pos hs] at he
-  · simp only [if_neg hs] at he
+  · simp only [ite_eq_left hs] at he
+  · simp only [ite_eq_right hs] at he
 
 private theorem dag_terminal_no_step {n : ℕ} (B : HolzerLayeredProgram n)
     (x : Fin n → Bool) (s : Fin B.width) (v : Fin (holzerLayeredDag B).size) :
@@ -216,8 +218,8 @@ private theorem dag_terminal_no_step {n : ℕ} (B : HolzerLayeredProgram n)
   unfold HolzerDagStep at he
   rw [dag_node_terminal] at he
   by_cases hs : s ∈ B.final
-  · simp only [if_pos hs] at he
-  · simp only [if_neg hs] at he
+  · simp only [ite_eq_left hs] at he
+  · simp only [ite_eq_right hs] at he
 
 /-- Every possible edge strictly increases the layer-major index
 (Holzer, Theorem 13). -/
@@ -256,9 +258,9 @@ theorem holzerLayeredDag_deterministic {n : ℕ} (B : HolzerLayeredProgram n)
     subst t
     rw [dag_node_terminal]
     by_cases hs : s ∈ B.final
-    · rw [if_pos hs]
+    · rw [ite_eq_left hs]
       exact True.intro
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
       exact True.intro
 
 private theorem dag_step_at {n : ℕ} (B : HolzerLayeredProgram n)
@@ -354,9 +356,9 @@ private theorem dag_accept_at {n : ℕ} (B : HolzerLayeredProgram n)
     subst t
     rw [dag_node_terminal]
     by_cases hs : s ∈ B.final
-    · rw [if_pos hs]
+    · rw [ite_eq_left hs]
       exact ⟨fun _ => ⟨rfl,hs⟩,fun _ => rfl⟩
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
       constructor
       · intro he
         cases he

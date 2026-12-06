@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorBoundedReplay
+module
+public import Agafonov.Algthermo.SelectorBoundedReplay
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

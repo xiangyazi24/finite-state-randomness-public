@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36ETRSentenceAt
-import Agafonov.MatrixNormality.T36ETRFold
-import Agafonov.MatrixNormality.T36CaseZeroETR
-import Agafonov.MatrixNormality.T36CertificateTable
+module
+public import Agafonov.MatrixNormality.T36ETRSentenceAt
+public import Agafonov.MatrixNormality.T36ETRFold
+public import Agafonov.MatrixNormality.T36CaseZeroETR
+public import Agafonov.MatrixNormality.T36CertificateTable
+@[expose] public section
 
 /-!
 # Whole existential-real sentences for Theorem 36
@@ -25,7 +27,7 @@ namespace Agafonov
 /-- A finite support-word pair contributes the constant true formula
 exactly when the computed certificate, positive-length, and
 pseudo-mixing clauses hold (Theorem 36, Cases 1 and 2). -/
-private def t36SupportWordClause {q m : ℕ}
+def t36SupportWordClause {q m : ℕ}
     (I : T36InputCode q m)
     (p : Finset (Fin m) × List (Fin q)) : T36ETRFormula 0 :=
   if t36PairClauseBool (t36PositiveTable I.entries.entries) p.1 p.2 = true then
@@ -43,15 +45,15 @@ private theorem t36SupportWordClause_eval {q m : ℕ}
   unfold t36SupportWordClause
   by_cases h :
       t36PairClauseBool (t36PositiveTable I.entries.entries) p.1 p.2 = true
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact ⟨fun _ => h, fun _ => t36ConstTrue_eval _⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact ⟨fun hev => absurd hev (t36ConstFalse_eval _),
       fun hh => absurd hh h⟩
 
 /-- Conjoin the table clause with the fixed-pair positive-defect
 formula of Theorem 36. -/
-private def t36CaseOneClause {q m : ℕ}
+def t36CaseOneClause {q m : ℕ}
     (I : T36InputCode q m)
     (p : Finset (Fin m) × List (Fin q)) : T36ETRFormula 0 :=
   .and (t36SupportWordClause I p)
@@ -59,7 +61,7 @@ private def t36CaseOneClause {q m : ℕ}
 
 /-- Conjoin the same table clause with the fixed-pair
 zero-defect formula of Theorem 36. -/
-private def t36CaseTwoClause {q m : ℕ}
+def t36CaseTwoClause {q m : ℕ}
     (I : T36InputCode q m)
     (p : Finset (Fin m) × List (Fin q)) : T36ETRFormula 0 :=
   .and (t36SupportWordClause I p)

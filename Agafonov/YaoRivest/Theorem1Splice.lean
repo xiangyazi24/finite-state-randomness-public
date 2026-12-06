@@ -1,6 +1,8 @@
 -- Agafonov/YaoRivest/Theorem1Splice.lean
-import Agafonov.MultiheadLanguage.Splice
-import Agafonov.YaoRivest.Theorem1Languages
+module
+public import Agafonov.MultiheadLanguage.Splice
+public import Agafonov.YaoRivest.Theorem1Languages
+@[expose] public section
 
 /-!
 # The uncovered-pair splice contradiction

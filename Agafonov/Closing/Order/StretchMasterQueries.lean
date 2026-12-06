@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.StretchWindowPacking
-import Agafonov.Algthermo.AffineTupleUniform
+module
+public import Agafonov.Closing.Order.StretchWindowPacking
+public import Agafonov.Algthermo.AffineTupleUniform
+@[expose] public section
 
 /-!
 # The common source tuple of stretched windows
@@ -89,7 +91,7 @@ theorem jointAll_stretch_master_uniform {b m : ℕ} (hb : 0 < b) {x : ℕ → Fi
     filter_upwards [eventually_ge_atTop (1 : ℕ)] with N hN
     have hn : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
     simp [frequency, Hw, hn]
-  · letI : Nonempty (Fin m) := ⟨⟨0, Nat.pos_of_ne_zero hm⟩⟩
+  · let : Nonempty (Fin m) := ⟨⟨0, Nat.pos_of_ne_zero hm⟩⟩
     have j := hx m (Nat.pos_of_ne_zero hm)
     have hfs : (Finset.univ.image (fun i => (f i).slope)).card ≤ m := Finset.card_image_le.trans (by simp)
     have hpair : Function.Injective (fun i => ((f i).slope, (f i).offset)) := fun i j e =>

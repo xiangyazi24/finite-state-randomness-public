@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.MaskKernelCorrelation
-import Agafonov.Algthermo.SelectedLetterBias
+module
+public import Agafonov.Algthermo.MaskKernelCorrelation
+public import Agafonov.Algthermo.SelectedLetterBias
+@[expose] public section
 
 /-!
 # Selected windows with a prescribed mask pattern

@@ -1,7 +1,9 @@
 -- Agafonov/YaoRivest/Theorem1Languages.lean
-import Agafonov.MultiheadLanguage.Model
-import Mathlib.Data.List.OfFn
-import Init.Data.List.SplitOn
+module
+public import Agafonov.MultiheadLanguage.Model
+public import Mathlib.Data.List.OfFn
+public import Init.Data.List.SplitOn
+@[expose] public section
 
 /-!
 # The equal-length separation languages
@@ -27,7 +29,7 @@ private theorem bitLetter_inj : Function.Injective bitLetter := by
 private theorem bitLetter_ne_sep (x : Bool) : bitLetter x ≠ sep := by
   cases x <;> decide
 
-private def fieldLetters {n : ℕ} (f : Fin n → Bool) : List Sigma3 :=
+def fieldLetters {n : ℕ} (f : Fin n → Bool) : List Sigma3 :=
   List.ofFn (fun j => bitLetter (f j))
 
 private theorem fieldLetters_length {n : ℕ} (f : Fin n → Bool) :
@@ -37,7 +39,7 @@ private theorem fieldLetters_length {n : ℕ} (f : Fin n → Bool) :
 private theorem fieldLetters_get {n : ℕ} (f : Fin n → Bool) (j : Fin n) :
     (fieldLetters f)[j.val]? = some (bitLetter (f j)) := by
   unfold fieldLetters
-  rw [List.getElem?_ofFn, dif_pos j.isLt]
+  rw [List.getElem?_ofFn, dite_eq_left j.isLt]
 
 private theorem fieldLetters_no_sep {n : ℕ} (f : Fin n → Bool) :
     sep ∉ fieldLetters f := by
@@ -55,7 +57,7 @@ private theorem fieldLetters_inj {n : ℕ} :
   exact bitLetter_inj (Option.some.inj H)
 
 /-- Intercalation at an arbitrary finite number of fields. -/
-private def joinFields (m n : ℕ) (v : Fin m → Fin n → Bool) :
+def joinFields (m n : ℕ) (v : Fin m → Fin n → Bool) :
     List Sigma3 :=
   [sep].intercalate (List.ofFn (fun i => fieldLetters (v i)))
 
@@ -221,7 +223,7 @@ theorem fieldsWord_get_congr (b n : ℕ) (v v' : Fin (2 * b) → Fin n → Bool)
           fieldsWord_get_sep b n v' i hnext]
   · have hz : b=0 := by omega
     subst b
-    rfl
+    simp [fieldsWord, joinFields]
 
 /-- Reading the binary cells recovers the tuple uniquely (D4). -/
 theorem fieldsWord_injective (b n : ℕ) : Function.Injective (fieldsWord b n) := by
@@ -242,9 +244,10 @@ theorem fieldsWord_splitOn (b n : ℕ) (hb : 1≤b)
     intro E
     have H' := List.ofFn_eq_nil_iff.mp E
     omega
-  exact List.splitOn_intercalate sep (fun l hl => by
-    obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hl
-    exact fieldLetters_no_sep (v i)) H
+  simpa only [fieldsWord, joinFields, fieldLetters] using
+    List.splitOn_intercalate sep (fun l hl => by
+      obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hl
+      exact fieldLetters_no_sep (v i)) H
 
 private theorem tuple_reverse {α : Type*} {m : ℕ} (f : Fin m → α) :
     (List.ofFn f).reverse = List.ofFn (fun i => f (Fin.rev i)) := by
@@ -294,10 +297,10 @@ theorem sliceTuple_mirror (b n : ℕ) (f : Fin b → Fin n → Bool) (i : Fin (2
   unfold sliceTuple
   by_cases h : i.val<b
   · have h' : ¬(Fin.rev i).val<b := by omega
-    rw [dif_neg h', dif_pos h]
+    rw [dite_eq_right h', dite_eq_left h]
     exact congrArg f (Fin.ext (show 2*b-1-(Fin.rev i).val = i.val by omega))
   · have h' : (Fin.rev i).val<b := by omega
-    rw [dif_pos h', dif_neg h]
+    rw [dite_eq_left h', dite_eq_right h]
     exact congrArg f (Fin.ext hr)
 
 /-- Every equal-length mirrored slice belongs to the separation language. -/
@@ -317,7 +320,7 @@ theorem sliceWord_injective (b n : ℕ) (hb : 1 ≤ b) :
   have hi : i.val<b := a.isLt
   have E := congrFun H i
   unfold sliceTuple at E
-  rw [dif_pos hi, dif_pos hi] at E
+  rw [dite_eq_left hi, dite_eq_left hi] at E
   exact E
 
 /-- The mixed tuple: slice tuple of f with the right copy
@@ -338,11 +341,11 @@ theorem mixWord_not_mem_langPal (b n : ℕ) (hb : 1 ≤ b) (f g : Fin b → Fin 
     (congrArg (fun k : ℕ => 2*b-1-k) hva)
   have hneq : i.val≠2*b-1-a.val := by omega
   have hleft : mixTuple b n f g a i=f a := by
-    simp only [mixTuple, if_neg hneq, sliceTuple, dif_pos hi]
+    simp only [mixTuple, ite_eq_right hneq, sliceTuple, dite_eq_left hi]
     exact congrArg f (Fin.ext rfl)
   have hright : mixTuple b n f g a (Fin.rev i)=g a := by
     unfold mixTuple
-    rw [if_pos hr]
+    rw [ite_eq_left hr]
   have H := (fieldsWord_mem_langPal b n hb (mixTuple b n f g a)).mp hm i
   exact h (hleft.symm.trans (H.trans hright))
 
@@ -351,7 +354,7 @@ theorem mixTuple_eq_left (b n : ℕ) (f g : Fin b → Fin n → Bool) (a : Fin b
     (i : Fin (2 * b)) (hi : i.val ≠ 2 * b - 1 - a.val) :
     mixTuple b n f g a i = sliceTuple b n f i := by
   unfold mixTuple
-  rw [if_neg hi]
+  rw [ite_eq_right hi]
 
 /-- Away from field a the mixed tuple agrees with the slice tuple of g
 when the free tuples agree off a. -/
@@ -363,14 +366,14 @@ theorem mixTuple_eq_right (b n : ℕ) (f g : Fin b → Fin n → Bool) (a : Fin 
   by_cases hm : i.val=2*b-1-a.val
   · have hnot : ¬ i.val<b := by omega
     unfold mixTuple sliceTuple
-    rw [if_pos hm, dif_neg hnot]
+    rw [ite_eq_left hm, dite_eq_right hnot]
     exact congrArg g (Fin.ext (show a.val = 2*b-1-i.val by omega))
   · rw [mixTuple_eq_left b n f g a i hm]
     unfold sliceTuple
     by_cases hl : i.val<b
-    · simp only [dif_pos hl]
+    · simp only [dite_eq_left hl]
       exact hfg _ (fun E => hi (congrArg Fin.val E))
-    · simp only [dif_neg hl]
+    · simp only [dite_eq_right hl]
       apply hfg
       intro E
       have H := congrArg Fin.val E

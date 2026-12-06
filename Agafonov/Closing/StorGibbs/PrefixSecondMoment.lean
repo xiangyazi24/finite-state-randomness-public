@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite prefix martingale second moments

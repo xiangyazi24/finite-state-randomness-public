@@ -1,8 +1,10 @@
-import Agafonov.Closing.Affine.EntropyOrthogonalityNecessary
-import Agafonov.Closing.Affine.IdentityWindowApproximation
-import Agafonov.Closing.Affine.IdentityWindowLower
-import Agafonov.Closing.Affine.TruncatedOrthogonality
-import Agafonov.Closing.Affine.WindowRescaling
+module
+public import Agafonov.Closing.Affine.EntropyOrthogonalityNecessary
+public import Agafonov.Closing.Affine.IdentityWindowApproximation
+public import Agafonov.Closing.Affine.IdentityWindowLower
+public import Agafonov.Closing.Affine.TruncatedOrthogonality
+public import Agafonov.Closing.Affine.WindowRescaling
+@[expose] public section
 
 /-!
 # Affine-past entropy and truncated windows

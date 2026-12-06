@@ -1,4 +1,6 @@
-import Agafonov.WeightedStationary
+module
+public import Agafonov.WeightedStationary
+@[expose] public section
 
 /-! A genuinely period-two chain: Cesàro convergence must not imply power convergence. -/
 namespace Agafonov.WeightedDTMCRegression

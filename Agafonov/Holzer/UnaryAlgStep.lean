@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgRep
+module
+public import Agafonov.Holzer.UnaryAlgRep
+@[expose] public section
 
 /-!
 # The ordinary step on registers and slots (Theorem 17, register layer)
@@ -322,7 +324,7 @@ theorem hornerV (B : ℕ) :
       have hz1 := hp.1.1.1.hz1
       have hw : s.reg (rVw n (n - k)) = wf (B * M) a.st (n - k) := by
         have := hp.1.2 ⟨n - k, hnk⟩
-        simp only [wf, dif_pos hnk]
+        simp only [wf, dite_eq_left hnk]
         exact this
       have hlt := hor_lt (wf (B * M) a.st) n (wf_le _ _) (k + 1)
       have hpw : 3 ^ (k + 1) ≤ 3 ^ (n + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)

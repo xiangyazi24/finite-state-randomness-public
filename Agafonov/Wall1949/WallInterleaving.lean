@@ -1,8 +1,10 @@
-import Agafonov.Wall1949.WallClassTwoDivision
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallClassTwoDivision
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Interleaving of exponential-power observations

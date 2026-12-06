@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRefBound
+module
+public import Agafonov.Holzer.UniformRefBound
+@[expose] public section
 
 /-!
 # Packed arithmetic form of the reference run
@@ -32,7 +34,7 @@ theorem symCode_refView_false (n : ℕ) (p : Fin k → ℕ) (i : Fin k) :
   · simp [h0, symCode]
   · by_cases h1 : p i = n + 1
     · simp [h1, symCode]
-    · simp only [if_neg h0, if_neg h1]
+    · simp only [ite_eq_right h0, ite_eq_right h1]
       rw [getD_replicate_false]
       rfl
 

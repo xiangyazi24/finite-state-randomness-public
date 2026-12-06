@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HolzerGenEquality
-import Agafonov.Holzer.HolzerGenForward
+module
+public import Agafonov.Holzer.HolzerGenEquality
+public import Agafonov.Holzer.HolzerGenForward
+@[expose] public section
 
 /-!
 # General-alphabet nonuniform branching-program characterization

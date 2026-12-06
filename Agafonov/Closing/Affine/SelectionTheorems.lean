@@ -1,6 +1,8 @@
-import Agafonov.Closing.Affine.NormalSelection
-import Agafonov.Closing.Affine.RankObstruction
-import Agafonov.Closing.Affine.RankPatchSufficiency
+module
+public import Agafonov.Closing.Affine.NormalSelection
+public import Agafonov.Closing.Affine.RankObstruction
+public import Agafonov.Closing.Affine.RankPatchSufficiency
+@[expose] public section
 
 /-!
 # Infinite-order affine point selection

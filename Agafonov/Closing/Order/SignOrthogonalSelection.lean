@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.PairOrthogonality
+module
+public import Agafonov.Closing.Order.PairOrthogonality
+@[expose] public section
 
 /-!
 # Selection from an affine-orthogonal sign sequence
@@ -25,7 +27,7 @@ theorem pair_preserves_all_of_signOrthogonal (m : ℕ → Fin 2) (hm : AffineOrt
   let F (w : Fin k → Fin b) : ℝ := (if w = v then 1 else 0) - c
   have hF : (∑ w, F w) = 0 := by
     have hne : (b : ℝ) ≠ 0 := by exact_mod_cast (show b ≠ 0 by omega)
-    simp only [F, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    simp only [F, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
       Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_fun, Fintype.card_fin,
       Nat.cast_pow, c, mul_inv_cancel₀ (pow_ne_zero _ hne), sub_self]
   let U (w : Fin k → Fin 2) (t : ℕ) :=
@@ -54,15 +56,15 @@ theorem pair_preserves_all_of_signOrthogonal (m : ℕ → Fin 2) (hm : AffineOrt
         funext i
         rw [pairCellForm_value _ _ _ (ht i)]
         rfl
-      simp only [U, htest, W, if_true, mul_one, F]
+      simp only [U, htest, W, ite_true, mul_one, F]
       have H : (fun i => x (pairEnumerator m ((f i).cell t))) = v ↔
           affineCylinder (x ∘ pairEnumerator m) f v t := funext_iff
       by_cases h : ((fun i => x (pairEnumerator m ((f i).cell t))) = v)
-      · rw [if_pos h, if_pos (H.mp h)]
-      · rw [if_neg h, if_neg (mt H.mpr h)]
+      · rw [ite_eq_left h, ite_eq_left (H.mp h)]
+      · rw [ite_eq_right h, ite_eq_right (mt H.mpr h)]
     · intro w _ hw
       change _ * (if W = w then (1 : ℝ) else 0) = 0
-      rw [if_neg (Ne.symm hw), mul_zero]
+      rw [ite_eq_right (Ne.symm hw), mul_zero]
     · simp
   have H := hcenter.add (tendsto_const_nhds (x := c))
   rw [zero_add] at H

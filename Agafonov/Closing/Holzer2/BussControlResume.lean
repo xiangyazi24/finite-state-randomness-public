@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussComposition
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+@[expose] public section
 
 /-!
 # Buss composition with a control-state handoff
@@ -17,13 +19,13 @@ noncomputable section
 
 variable {g t c d : ℕ}
 
-private abbrev ResumeStates (c d : ℕ) := Option Bool × (Fin c ⊕ Fin d)
+abbrev ResumeStates (c d : ℕ) := Option Bool × (Fin c ⊕ Fin d)
 
-private def resumeCode (c d : ℕ) :
+def resumeCode (c d : ℕ) :
     ResumeStates c d ≃ Fin (Fintype.card (ResumeStates c d)) :=
   Fintype.equivFin _
 
-private def resumeTable (F : BussRoutine g t c) (G : BussRoutine g t d)
+def resumeTable (F : BussRoutine g t c) (G : BussRoutine g t d)
     (start : Option Bool → Fin c → Fin d) (control : ResumeStates c d)
     (seen : Fin (t + 2) → Option (Bool ⊕ Fin g)) (response : Option (Option Bool)) :
     Option (Fin (Fintype.card (ResumeStates c d)) ×

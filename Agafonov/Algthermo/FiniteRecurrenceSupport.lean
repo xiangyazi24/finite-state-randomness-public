@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AdaptiveStateRecurrence
+module
+public import Agafonov.Algthermo.AdaptiveStateRecurrence
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorCompletedClockAtoms
+module
+public import Agafonov.Closing.Heads.SelectorCompletedClockAtoms
+@[expose] public section
 
 /-!
 # Completed physical-clock delay bands and their cylinder estimates
@@ -31,7 +33,7 @@ theorem selectorClockBand_measurable {q : ℕ} (R : SelectionRule 2 1 (Fin q))
     lo ≤ selectorClockWordsDelta w ∧ selectorClockWordsDelta w < lo+width}
   have he : selectorClockBand R s k H lo width = ⋃ w : K, selectorClockWordEvent R s w.val := by
     ext x
-    simp only [selectorClockBand,Set.mem_setOf_eq,Set.mem_iUnion]
+    simp only [selectorClockBand,Set.mem_ofPred_eq,Set.mem_iUnion]
     constructor
     · rintro ⟨w,hw,hlo,hhi,hx⟩
       exact ⟨⟨w,hw,hlo,hhi⟩,hx⟩
@@ -59,7 +61,7 @@ theorem selectorClockBand_le {q : ℕ} (R : SelectionRule 2 1 (Fin q))
   calc
     _ ≤ fairRootLaw SelectorPairedRoots (⋃ i, A i) := measure_mono hcover
     _ ≤ ∑' i, fairRootLaw SelectorPairedRoots (A i) := measure_iUnion_le _
-    _ ≤ ∑' _ : Fin width, κ := ENNReal.tsum_le_tsum (fun i => hatom (lo+i.val))
+    _ ≤ ∑' _ : Fin width, κ := tsum_le_tsum (fun i => hatom (lo+i.val))
     _ = _ := by rw [tsum_fintype]; simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
 
 /-- The realized common-rank cut before a later stop is determined

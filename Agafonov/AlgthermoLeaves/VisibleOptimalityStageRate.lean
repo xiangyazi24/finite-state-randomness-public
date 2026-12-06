@@ -1,7 +1,9 @@
-import Agafonov.AlgthermoLeaves.VisibleOptimalityTape
-import Agafonov.Algthermo.StorageAlternatives
-import Agafonov.Algthermo.PushdownDimension
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityTape
+public import Agafonov.Algthermo.StorageAlternatives
+public import Agafonov.Algthermo.PushdownDimension
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Stage-end rate of the visible macro gambler
@@ -139,7 +141,7 @@ private def vmWager (ε : ℚ) (he : 0 < ε) (he' : ε < 1)
   total := by
     rw [Fin.sum_univ_two]
     unfold vmWeight
-    rw [if_pos rfl, if_neg (show (1 : Bit) ≠ 0 by decide)]
+    rw [ite_eq_left rfl, ite_eq_right (show (1 : Bit) ≠ 0 by decide)]
     ring
 
 private def vmGambler (ε : ℚ) (he : 0 < ε) (he' : ε < 1) :
@@ -220,7 +222,7 @@ private theorem vmAdvance (ε : ℚ) (he : 0 < ε) (he' : ε < 1)
         some (vmConfig (vmStep (q, a :: as) b))
       by_cases hb : b = 0
       · simp [vmReplacement, vmStep, vmTop, vmConfig, hb]
-      · rw [vmReplacement, if_neg hb, if_neg (vmSucc_ne_zero a)]
+      · rw [vmReplacement, ite_eq_right hb, ite_eq_right (vmSucc_ne_zero a)]
         cases as <;> simp [vmStep, vmTop, vmConfig, hb]
 
 /-- The representation invariant is for all reachable configurations,
@@ -249,13 +251,12 @@ private theorem vmTrace_shape (ε : ℚ) (he : 0 < ε) (he' : ε < 1)
       · have hh := hsil.1
         change (vmGambler ε he he').toPushdown.control.silent
           (vmConfig s) = true at hh
-        rw [vmSilent] at hh
-        cases hh
+        have H : false = true := (vmSilent ε he he' (vmConfig s)).symm.trans hh
+        cases H
       · obtain ⟨_, b, _, ha, _⟩ := hread
         change (vmGambler ε he he').toPushdown.control.advance
           (vmConfig s) (some b) = some c at ha
-        rw [vmAdvance] at ha
-        exact ⟨vmStep s b, (Option.some.inj ha).symm⟩
+        exact ⟨vmStep s b, Option.some.inj (ha.symm.trans (vmAdvance ε he he' s b))⟩
 
 private theorem vmVisible (ε : ℚ) (he : 0 < ε) (he' : ε < 1) :
     Visible binaryAction (vmGambler ε he he') := by
@@ -278,17 +279,17 @@ private theorem vmVisible (ε : ℚ) (he : 0 < ε) (he' : ε < 1) :
     congrArg Prod.snd (Option.some.inj hv)
   rw [← hl, vmConfig_state, vmConfig_top]
   by_cases hb : b = 0
-  · simp only [binaryAction, hb, if_true, vmReplacement]
+  · simp only [binaryAction, hb, ite_true, vmReplacement]
     exact ⟨(vmTag s.1).succ, rfl⟩
-  · simp only [binaryAction, hb, if_false, vmReplacement]
+  · simp only [binaryAction, hb, ite_false, vmReplacement]
     by_cases ha : vmTop s.2 = 0
     · have htail := (vmBottom s).mp ha
-      simp only [ha, if_true, htail]
+      simp only [ha, ite_true, htail]
     · have htail : (vmConfig s).tail.isEmpty = false := by
         cases h : (vmConfig s).tail.isEmpty
         · rfl
         · exact (ha ((vmBottom s).mpr h)).elim
-      simp only [ha, if_false, htail, Bool.false_eq_true]
+      simp only [ha, ite_false, htail, Bool.false_eq_true]
 
 private def vmRun (s : VMState) (w : Word) : VMState :=
   w.foldl vmStep s
@@ -393,10 +394,12 @@ private theorem vmWord_window (w : Word) :
     prefixList (fun i => (w[i]?).getD 0) w.length = w := by
   apply List.ext_getElem
   · exact prefix_length _ _
-  · intro i _ hi
+  · intro i hprefix hi
     have H : w[i]? = some w[i] := List.getElem?_eq_getElem hi
-    change (List.ofFn (fun j : Fin w.length => (w[j.val]?).getD 0))[i] = w[i]
-    simp only [List.getElem_ofFn, H, Option.getD_some]
+    calc
+      _ = (w[i]?).getD 0 := List.getElem_ofFn
+        (f := fun j : Fin w.length => (w[j.val]?).getD 0) hprefix
+      _ = w[i] := by rw [H, Option.getD_some]
 
 private noncomputable def vmHistory (ε : ℚ) (he : 0 < ε) (he' : ε < 1) :
     Word → Wager :=

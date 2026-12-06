@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3AlphabetStatements
-import Agafonov.Algthermo.AffineProbeScores
+module
+public import Agafonov.Becher.A3AlphabetStatements
+public import Agafonov.Algthermo.AffineProbeScores
+@[expose] public section
 
 /-!
 # Recurrence of fair partial serial runs
@@ -128,7 +130,7 @@ theorem partialEdgeFairRecurrenceStatement_holds : partialEdgeFairRecurrenceStat
         intro _
         exact ⟨fun h => Prod.ext h.1 h.2,
           fun h => ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩⟩
-      simpa only [L, h, Option.isSome_some, if_true] using
+      simpa only [L, h, Option.isSome_some, ite_true] using
         (hl e.1 e.2 r h).congr he
   have hnonneg (e : E) : 0 ≤ L e :=
     le_of_tendsto_of_tendsto' tendsto_const_nhds (hlim e)

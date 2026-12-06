@@ -1,9 +1,11 @@
-import Agafonov.Normality
-import Agafonov.WeightedNormality
-import Agafonov.WeightedOccupationAlmostSure
-import Mathlib.Order.LiminfLimsup
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.MeasureTheory.Measure.Prod
+module
+public import Agafonov.Normality
+public import Agafonov.WeightedNormality
+public import Agafonov.WeightedOccupationAlmostSure
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.MeasureTheory.Measure.Prod
+@[expose] public section
 
 /-!
 # Finite-state transducers, compression ratios and finite-state independence

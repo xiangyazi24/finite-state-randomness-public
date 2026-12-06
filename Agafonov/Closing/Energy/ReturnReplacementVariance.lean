@@ -1,4 +1,6 @@
-import Agafonov.Closing.Energy.ChannelIncrementVariance
+module
+public import Agafonov.Closing.Energy.ChannelIncrementVariance
+@[expose] public section
 
 /-!
 # Variance under bounded replacement of return blocks
@@ -69,7 +71,7 @@ private theorem replacementPotential_telescope {Ω : Type*} (A : List Ω → ℝ
       have hnext : (u ++ [x]).length + xs.length ≤ n := by
         simp only [List.length_append, List.length_cons, List.length_nil] at h ⊢
         omega
-      rw [channelIncrementSum, if_pos hlt, ih (u ++ [x]) hnext,
+      rw [channelIncrementSum, ite_eq_left hlt, ih (u ++ [x]) hnext,
         List.append_assoc, List.singleton_append]
       ring
 
@@ -98,15 +100,15 @@ theorem replacementVariance_of_conditionalMeans {Ω : Type*} {ℓ : Ω → ℝ}
     exact add_nonneg (mul_nonneg hL hmu) (mul_nonneg (by norm_num) hK)
   have hmean (u : List Ω) : HasSum (fun x => p.mass x * X u x) 0 := by
     by_cases hu : u.length < n
-    · simpa only [X, if_pos hu, mul_sub, one_mul, sub_self] using
+    · simpa only [X, ite_eq_left hu, mul_sub, one_mul, sub_self] using
         (havg u hu).sub (p.total.mul_right (A u))
-    · simpa only [X, if_neg hu, mul_zero] using (hasSum_zero : HasSum (fun _ : Ω => (0 : ℝ)) 0)
+    · simpa only [X, ite_eq_right hu, mul_zero] using (hasSum_zero : HasSum (fun _ : Ω => (0 : ℝ)) 0)
   have hlin (u : List Ω) (x : Ω) : |X u x| ≤ L * ℓ x + C := by
     by_cases hu : u.length < n
-    · simpa only [X, if_pos hu, C] using
+    · simpa only [X, ite_eq_left hu, C] using
         replacementConditional_diff_le p (fun y => A (u ++ [y])) (A u) L K
           (havg u hu) (hreplace u hu) x
-    · simpa only [X, if_neg hu, abs_zero] using add_nonneg (mul_nonneg hL (hℓ x)) hC
+    · simpa only [X, ite_eq_right hu, abs_zero] using add_nonneg (mul_nonneg hL (hℓ x)) hC
   let M := fun x => (2 * L ^ 2) * (p.mass x * (ℓ x) ^ 2) + p.mass x * (2 * C ^ 2)
   have hM : Summable M := (hLength.mul_left _).add (p.total.summable.mul_right _)
   have hMsum : (∑' x, M x) = V := by

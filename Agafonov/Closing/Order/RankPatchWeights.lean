@@ -1,5 +1,8 @@
-import Agafonov.Closing.Order.RankPatchClock
-import Agafonov.Closing.Order.MaskFiniteTraces
+module
+public import Agafonov.Closing.Order.RankPatchClock
+public import Agafonov.Closing.Order.MaskFiniteTraces
+public import Mathlib.Data.Bool.Basic
+@[expose] public section
 
 /-!
 # Deterministic weights for affine rank patches
@@ -61,7 +64,10 @@ theorem rankPatch_effective_vanishing {e : ℕ → ℕ} (hcd : ConditionFour e)
     decide (w.1 = true ∧ ∀ i, (w.2 i).1 = true ∧ (w.2 i).2 = true)
   have he : (fun t => decide (p.effective D e f t)) = read ∘ y := by
     funext t
-    simp [read, y, z, RankPatch.effective]
+    change decide (p.effective D e f t) = decide ((y t).1 = true ∧
+      ∀ i, ((y t).2 i).1 = true ∧ ((y t).2 i).2 = true)
+    refine @Bool.decide_congr _ _ _ _ ?_
+    simp [y, z, RankPatch.effective]
   rw [he]
   exact hy.map read
 
@@ -112,7 +118,10 @@ theorem firstEffectivePatch_vanishing {e : ℕ → ℕ} (hcd : ConditionFour e)
     ∀ j < i, (p j).residue = (p i).residue → w j = false)
   have he : (fun n => decide (firstEffectivePatch (D := D) p e f i n)) = g ∘ y := by
     funext n
-    simp [g, y, firstEffectivePatch]
+    change decide (firstEffectivePatch (D := D) p e f i n) =
+      decide (y n i = true ∧ ∀ j < i, (p j).residue = (p i).residue → y n j = false)
+    refine @Bool.decide_congr _ _ _ _ ?_
+    simp [y, firstEffectivePatch]
   rw [he]
   exact hy.map g
 

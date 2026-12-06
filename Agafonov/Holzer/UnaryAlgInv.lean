@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgJump
-import Agafonov.Holzer.UnaryAlgSt
+module
+public import Agafonov.Holzer.UnaryAlgJump
+public import Agafonov.Holzer.UnaryAlgSt
+@[expose] public section
 
 /-!
 # The invariant of the upper-bound algorithm (Theorem 17)

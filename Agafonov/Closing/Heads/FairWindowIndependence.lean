@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FairRootCylinders
-import Mathlib.Probability.Independence.InfinitePi
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Mathlib.Probability.Independence.InfinitePi
+@[expose] public section
 
 /-!
 # Independent word tests on disjoint flag windows
@@ -29,7 +31,7 @@ theorem fairRoot_map_windows {I : Type*} {n : ℕ} (L : Fin n → ℕ)
   have hcomp : (fun z : I → Fin 2 => fun i j => z (addr i j)) = e ∘ f := by
     funext z i j
     rfl
-  rw [hcomp,← Measure.map_map e.measurable (measurable_pi_lambda _ (fun p =>
+  rw [hcomp,← Measure.map_map e.measurable (Measurable.of_eval (fun p =>
     measurable_pi_apply (addr p.1 p.2)))]
   unfold fairRootLaw f
   rw [Measure.map_infinitePi_infinitePi_of_inj hinj]
@@ -46,12 +48,12 @@ theorem fairRoot_window_test_product {I : Type*} {n : ℕ} (L : Fin n → ℕ)
       ∏ i, fairRootLaw (Fin (L i)) {u | test i u = w i} := by
   let X (z : I → Fin 2) (i : Fin n) (j : Fin (L i)) := z (addr i j)
   let T (u : (i : Fin n) → Fin (L i) → Fin 2) (i : Fin n) := test i (u i)
-  have hmX : Measurable X := measurable_pi_lambda _ (fun i =>
-    measurable_pi_lambda _ (fun j => measurable_pi_apply (addr i j)))
+  have hmX : Measurable X := Measurable.of_eval (fun i =>
+    Measurable.of_eval (fun j => measurable_pi_apply (addr i j)))
   have hm (i : Fin n) : Measurable (test i) := measurable_of_countable _
-  letI (i : Fin n) : IsProbabilityMeasure ((fairRootLaw (Fin (L i))).map (test i)) :=
-    Measure.isProbabilityMeasure_map (hm i).aemeasurable
-  have hmT : Measurable T := measurable_pi_lambda _ (fun i => (hm i).comp (measurable_pi_apply i))
+  let (i : Fin n) : IsProbabilityMeasure ((fairRootLaw (Fin (L i))).map (test i)) :=
+    inferInstance
+  have hmT : Measurable T := Measurable.of_eval (fun i => (hm i).comp (measurable_pi_apply i))
   have h : (fairRootLaw I).map (T ∘ X) =
       Measure.infinitePi (fun i => (fairRootLaw (Fin (L i))).map (test i)) := by
     rw [← Measure.map_map hmT hmX, show (fairRootLaw I).map X = _ from

@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorCycles
+module
+public import Agafonov.Algthermo.SelectorCycles
+@[expose] public section
 
 /-!
 # Reached closed classes of a retaining parity lift

@@ -1,6 +1,8 @@
-import Agafonov.BlockDivergence
-import Agafonov.NivenBlocking
-import Mathlib.Data.Rat.Cast.Defs
+module
+public import Agafonov.BlockDivergence
+public import Agafonov.NivenBlocking
+public import Mathlib.Data.Rat.Cast.Defs
+@[expose] public section
 
 /-!
 # Rationality of empirical block coordinates

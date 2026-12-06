@@ -1,5 +1,7 @@
-import Agafonov.FiniteKLRisk
-import Agafonov.NivenBoundary
+module
+public import Agafonov.FiniteKLRisk
+public import Agafonov.NivenBoundary
+@[expose] public section
 /-! Exact support-boundary example for ADSD E01. The law is Dirac at zero,
 while the stream has one initial unsupported letter. The empirical law below
 is proved equal to the actual one-letter prefix-count distribution.
@@ -28,10 +30,10 @@ theorem zero_blockCount (w : List (Fin 2)) (n : ℕ) :
     blockCount (fun _ => (0 : Fin 2)) w n =
       if w = List.replicate w.length 0 then n else 0 := by
   by_cases h : w = List.replicate w.length 0
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     simp only [blockCount, prefixList, List.ofFn_const, h.symm, beq_self_eq_true, List.countP_true, List.length_range]
   · have h' : List.replicate w.length (0 : Fin 2) ≠ w := Ne.symm h
-    rw [if_neg h]
+    rw [ite_eq_right h]
     simp only [blockCount, prefixList, List.ofFn_const, beq_eq_false_iff_ne.mpr h', List.countP_false]
     rfl
 

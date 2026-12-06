@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.FiniteWordEntropyAssembly
-import Agafonov.Algthermo.PushdownDimension
+module
+public import Agafonov.Algthermo.FiniteWordEntropyAssembly
+public import Agafonov.Algthermo.PushdownDimension
+@[expose] public section
 
 /-! Necessary slice-cost conditions at equality in the half-barrier bound,
 Proposition 9.2. At arbitrarily late successful aligned cutoffs, the

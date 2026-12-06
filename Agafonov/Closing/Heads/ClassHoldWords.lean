@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.ClassAdvanceWords
-import Agafonov.Closing.Heads.TrialDensityBounds
-import Agafonov.Algthermo.SelectorGapSpeed
+module
+public import Agafonov.Closing.Heads.ClassAdvanceWords
+public import Agafonov.Closing.Heads.TrialDensityBounds
+public import Agafonov.Algthermo.SelectorGapSpeed
+@[expose] public section
 
 /-!
 # Finite trials forcing a hold in a closed class

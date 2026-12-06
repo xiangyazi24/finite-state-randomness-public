@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryRMRegLib
-import Agafonov.Holzer.UnaryAffPure
+module
+public import Agafonov.Holzer.UnaryRMRegLib
+public import Agafonov.Holzer.UnaryAffPure
+@[expose] public section
 
 /-!
 # Digit-stream passes over slots (Theorem 17, register layer)

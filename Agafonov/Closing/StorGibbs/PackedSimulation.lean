@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.CounterDivision
-import Agafonov.Closing.StorGibbs.RegisterCommands
+module
+public import Agafonov.Closing.StorGibbs.CounterDivision
+public import Agafonov.Closing.StorGibbs.RegisterCommands
+@[expose] public section
 
 /-!
 # Virtual register instructions in physical counter traces

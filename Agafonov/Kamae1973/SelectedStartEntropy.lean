@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteLimitUtilities
-import Agafonov.Kamae1973.LinearGrowthSpans
+module
+public import Agafonov.Kamae1973.FiniteLimitUtilities
+public import Agafonov.Kamae1973.LinearGrowthSpans
+@[expose] public section
 
 /-!
 # Entropy at selected starts

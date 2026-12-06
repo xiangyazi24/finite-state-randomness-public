@@ -1,6 +1,8 @@
-import Agafonov.MultiheadHierarchyExpansion
-import Agafonov.MultiheadHierarchyDirectionAssembly
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadHierarchyExpansion
+public import Agafonov.MultiheadHierarchyDirectionAssembly
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # External paths for the finite-state hierarchy

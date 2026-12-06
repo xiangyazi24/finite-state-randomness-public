@@ -1,6 +1,8 @@
 
-import Agafonov.Algthermo.MirrorDyadicBudget
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.MirrorDyadicBudget
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 namespace Agafonov.Algthermo.Storage
 open scoped BigOperators Classical
@@ -22,7 +24,7 @@ theorem mirrorLiteralSlice_add (G : PushdownGambler) (w : Word) (n a b : ℕ) :
 theorem mirrorLiteralSlice_wordMass (G : PushdownGambler) (w : Word)
     (hd : G.toPushdown.control.Defined G.timing w) :
     G.wordMass w = mirrorLiteralSlice G w 0 w.length := by
-  rw [PushdownGambler.wordMass,mass,if_pos hd]
+  rw [PushdownGambler.wordMass,mass,ite_eq_left hd]
   unfold mirrorLiteralSlice
   apply Finset.prod_congr rfl
   intro j _
@@ -75,7 +77,9 @@ theorem mirrorLiteralSlice_macro_list (w : Word) (l : List (MirrorMacroBlock k))
   | cons v l ih =>
     have head : ∀ i : Fin k, w[n+i.val]? = some (v i) := by
       intro i
-      simpa using hb ⟨0,by simp⟩ i
+      have H := hb ⟨0,by simp⟩ i
+      change w[n + 0 * k + i.val]? = some (v i) at H
+      simpa only [Nat.zero_mul, Nat.add_zero] using H
     have tail : ∀ (j : Fin l.length) (i : Fin k),
         w[n+k+j.val*k+i.val]? = some (l.get j i) := by
       intro j i

@@ -1,9 +1,11 @@
-import Agafonov.Kamae1973.ReturnGapTails
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.ReturnGapTails
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Summation of completed return-word cylinders
@@ -386,7 +388,7 @@ private theorem returnGapMass_summable_and_total
   | zero =>
       constructor
       · classical
-        letI : Unique (ReturnGapTuple 0) :=
+        let : Unique (ReturnGapTuple 0) :=
           { default := fun i => i.elim0
             uniq := by
               intro d

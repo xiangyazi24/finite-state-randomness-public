@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadSpaceAcceptance
-import Agafonov.Holzer.HeadsToLogspace
+module
+public import Agafonov.Holzer.HeadSpaceAcceptance
+public import Agafonov.Holzer.HeadsToLogspace
+@[expose] public section
 
 /-!
 # From structured head programs to Hartmanis' theorem

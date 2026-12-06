@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindStageTargetChoice
-import Agafonov.Closing.Heads.BlindWrittenGeometry
+module
+public import Agafonov.Closing.Heads.BlindStageTargetChoice
+public import Agafonov.Closing.Heads.BlindWrittenGeometry
+@[expose] public section
 
 /-!
 # One causal guarded writer for the physical blind stage
@@ -98,7 +100,7 @@ theorem blindQualifiedTarget_eq_causal {m H L : ℕ} (k : Fin m → ℕ) (F : �
         rfl
       rw [hu,hv]
       unfold fp blindFiniteTargetPermit blindFiniteTargetAddress blindQualifiedTargetPermit
-      rw [if_pos hlen.symm,hlen,hq]
+      rw [ite_eq_left hlen.symm,hlen,hq]
       cases hc : blindTargetSourceAt raw slots t with
       | none => rfl
       | some c =>
@@ -111,7 +113,7 @@ theorem blindQualifiedTarget_eq_causal {m H L : ℕ} (k : Fin m → ℕ) (F : �
         · have hfin : c < L := by omega
           let cf : Fin L := ⟨c,hfin⟩
           have hs (i : ℕ) (hi : i < L) : blindFiniteSource finite i = src i := by
-            simp only [blindFiniteSource,dif_pos hi,finite]
+            simp only [blindFiniteSource,dite_eq_left hi,finite]
           have hf : blindFiniteQualified finite cf ↔ blindFlankQualified src c = true := by
             unfold blindFiniteQualified
             change blindFlankQualified (blindFiniteSource finite) c = true ↔ _

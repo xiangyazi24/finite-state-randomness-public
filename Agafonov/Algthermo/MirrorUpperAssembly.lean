@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.MirrorEndpointAssembly
-import Agafonov.Algthermo.CutMirrorSuccess
-import Agafonov.Algthermo.MirrorDimensionAssembly
-import Agafonov.Algthermo.NormalMirror
+module
+public import Agafonov.Algthermo.MirrorEndpointAssembly
+public import Agafonov.Algthermo.CutMirrorSuccess
+public import Agafonov.Algthermo.MirrorDimensionAssembly
+public import Agafonov.Algthermo.NormalMirror
+@[expose] public section
 
 namespace Agafonov.Algthermo.Storage
 open Filter Topology

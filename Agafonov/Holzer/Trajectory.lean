@@ -1,5 +1,7 @@
-import Agafonov.Holzer.Machine
-import Mathlib.Computability.DFA
+module
+public import Agafonov.Holzer.Machine
+public import Mathlib.Computability.DFA
+@[expose] public section
 
 /-!
 # Positional independence and uniform language comparisons

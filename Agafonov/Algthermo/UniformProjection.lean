@@ -1,10 +1,12 @@
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Real.Basic
+module
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Basic.Real.Basic
+@[expose] public section
 
 /-!
 # Uniform coordinate projections
@@ -25,7 +27,7 @@ noncomputable def projectionFiberEquiv {I J C : Type*}
     if h : j ∈ Set.range f then a (Classical.choose h) else v ⟨j,h⟩
   have eval (v) (i : I) : extend v (f i) = a i := by
     unfold extend
-    rw [dif_pos (show f i ∈ Set.range f from ⟨i,rfl⟩)]
+    rw [dite_eq_left (show f i ∈ Set.range f from ⟨i,rfl⟩)]
     congr 1
     exact hf (Classical.choose_spec (show f i ∈ Set.range f from ⟨i,rfl⟩))
   refine ⟨fun w j => w.1 j, fun v => ⟨extend v, funext (eval v)⟩, ?_, ?_⟩
@@ -42,7 +44,7 @@ noncomputable def projectionFiberEquiv {I J C : Type*}
   · intro v
     funext j
     change extend v j = v j
-    exact dif_neg j.2
+    exact dite_eq_right j.2
 
 /-- Any injection-selected word has exactly the stated number of full extensions. -/
 theorem projection_fiber_card {I J C : Type*} [Fintype I] [Fintype J] [Fintype C]
@@ -131,8 +133,8 @@ theorem tendsto_uniform_projection {I J C X : Type*} [Fintype I] [Fintype J]
   apply tendsto_finsetSum
   intro w _
   by_cases H : w ∘ f = a
-  · simpa only [if_pos H] using converges w
-  · simp only [if_neg H]
+  · simpa only [ite_eq_left H] using converges w
+  · simp only [ite_eq_right H]
     exact tendsto_const_nhds
 
 /-- Projection of a finite observed word sample is exactly the sum of the
@@ -159,8 +161,8 @@ theorem projected_sample_frequency {I J C : Type*} [Fintype J] [Fintype C]
     apply Finset.sum_congr rfl
     intro w _
     by_cases H : w ∘ f = a
-    · simp only [if_pos H]
-    · simp only [if_neg H, zero_mul]
+    · simp only [ite_eq_left H]
+    · simp only [ite_eq_right H, zero_mul]
   rw [H]
   congr 1
   calc
@@ -178,7 +180,7 @@ theorem projected_sample_frequency {I J C : Type*} [Fintype J] [Fintype C]
       apply Finset.sum_congr rfl
       intro w _
       by_cases H : w ∘ f = a
-      · simp only [if_pos H]
-      · simp only [if_neg H, Finset.sum_const_zero]
+      · simp only [ite_eq_left H]
+      · simp only [ite_eq_right H, Finset.sum_const_zero]
 
 end Agafonov.Algthermo

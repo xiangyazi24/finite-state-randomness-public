@@ -1,10 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Order.Filter.Cofinite
-import Mathlib.Order.ConditionallyCompleteLattice.Indexed
-import Mathlib.Data.Real.Basic
-import Agafonov.Algthermo.EnvelopeOrder
+module
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Order.Filter.Cofinite
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.Basic.Real.Basic
+public import Agafonov.Algthermo.EnvelopeOrder
+@[expose] public section
 
 /-! # A uniform block test from the profile entropy bound 
 This construction supports the Lutz–Nandakumar–Pulari entropy formulas
@@ -49,14 +51,14 @@ theorem eventually_small_block_ratio {P : Type*}
           simpa only [compl_compl] using sf
         exact hl.mono (fun N h => lt_of_not_ge h)
       obtain ⟨T, sub, p, hp⟩ := extract S SI
-      letI : NeBot (atTop ⊓ Filter.principal T) :=
+      let : NeBot (atTop ⊓ Filter.principal T) :=
         Nat.cofinite_eq_atTop ▸ (infset T p hp).cofinite_inf_principal_neBot
       have hm : ∀ᶠ N : ℕ in atTop ⊓ Filter.principal T, N ∈ T :=
         mem_inf_of_right (Filter.mem_principal_self T)
       exact ⟨T,p,hp,ge_of_tendsto (converges T p hp (K k)) (hm.mono (fun _ h => sub h))⟩
     have cofinal (k L : ℕ) : ∃ N, L ≤ N ∧ ∀ j ≤ k, low ≤ E (K j) N := by
       obtain ⟨T,p,hp, hh⟩ := largeProfile k
-      letI : NeBot (atTop ⊓ Filter.principal T) :=
+      let : NeBot (atTop ⊓ Filter.principal T) :=
         Nat.cofinite_eq_atTop ▸ (infset T p hp).cofinite_inf_principal_neBot
       have hgood : ∀ᶠ N : ℕ in atTop ⊓ Filter.principal T,
           ∀ j ∈ Finset.range (k+1), low < E (K j) N := by
@@ -72,7 +74,7 @@ theorem eventually_small_block_ratio {P : Type*}
       exact ⟨N,hN,fun j hj => (hG j (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))).le⟩
     obtain ⟨c, hc, good⟩ := exists_increasing_cutoffs (Good := fun j N => low ≤ E (K j) N) cofinal
     obtain ⟨T, sub, p, hp⟩ := extract (Set.range c) (Set.infinite_range_of_injective hc.injective)
-    letI : NeBot (atTop ⊓ Filter.principal T) :=
+    let : NeBot (atTop ⊓ Filter.principal T) :=
       Nat.cofinite_eq_atTop ▸ (infset T p hp).cofinite_inf_principal_neBot
     have hK (j : ℕ) : low ≤ B p (K j) := by
       have hm : ∀ᶠ N : ℕ in atTop ⊓ Filter.principal T, N ∈ T :=

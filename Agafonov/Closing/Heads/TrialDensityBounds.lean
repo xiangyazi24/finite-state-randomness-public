@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AdaptiveStateDensity
-import Agafonov.Algthermo.AdaptiveCapitalRate
-import Agafonov.Algthermo.AffineGambling
+module
+public import Agafonov.Algthermo.AdaptiveStateDensity
+public import Agafonov.Algthermo.AdaptiveCapitalRate
+public import Agafonov.Algthermo.AffineGambling
+@[expose] public section
 
 /-!
 # Quantitative density from finite leader trials

@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.BlindFeedback
+module
+public import Agafonov.Algthermo.BlindFeedback
+@[expose] public section
 
 /-!
 # Projection of a source-blind feedback trace

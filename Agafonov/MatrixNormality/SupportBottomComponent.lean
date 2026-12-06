@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.SupportAutomaton
-import Agafonov.MatrixNormality.WordPseudoMixing
-import Mathlib.Data.Fintype.Lattice
+module
+public import Agafonov.MatrixNormality.SupportAutomaton
+public import Agafonov.MatrixNormality.WordPseudoMixing
+public import Mathlib.Data.Fintype.Lattice
+@[expose] public section
 
 /-!
 # The bottom component of the support automaton
@@ -361,7 +363,7 @@ theorem lemma25_bottom_component {q m : ℕ}
     refine ⟨⟨E, ?_⟩⟩
     exact ⟨Finset.nonempty_iff_ne_empty.mpr hne,
       hc, ⟨i, hr⟩⟩
-  letI : Nonempty T := hT
+  let : Nonempty T := hT
   obtain ⟨F₀, hmin₀⟩ :=
     Finite.exists_min (fun G : T => G.1.card)
   let F : Finset (Fin m) := F₀.1

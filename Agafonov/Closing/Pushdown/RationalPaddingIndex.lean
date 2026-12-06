@@ -1,6 +1,8 @@
-import Init.Data.List.Lemmas
-import Init.Data.Nat.Div.Lemmas
-import Init.Omega
+module
+public import Init.Data.List.Lemmas
+public import Init.Data.Nat.Div.Lemmas
+public import Init.Omega
+@[expose] public section
 
 /-!
 # Periodic padding indices
@@ -58,9 +60,9 @@ theorem retainedRank_succ {p q : Nat} (hpq : p ≤ q) (hq : 0 < q) (n : Nat) :
     unfold retainedRank
     rw [Nat.mul_succ]
     by_cases h : n % q < p
-    · rw [if_pos h, Nat.min_eq_right (Nat.le_of_lt h)]
+    · rw [ite_eq_left h, Nat.min_eq_right (Nat.le_of_lt h)]
       omega
-    · rw [if_neg h, Nat.min_eq_left (Nat.le_of_not_gt h)]
+    · rw [ite_eq_right h, Nat.min_eq_left (Nat.le_of_not_gt h)]
       omega
   · have hr : n % q + 1 < q := by omega
     have hN : n + 1 = q * (n / q) + (n % q + 1) := by omega
@@ -76,9 +78,9 @@ theorem retainedRank_succ {p q : Nat} (hpq : p ≤ q) (hq : 0 < q) (n : Nat) :
     unfold retainedRank
     rw [hz, hm]
     by_cases h : n % q < p
-    · rw [if_pos h, Nat.min_eq_right (Nat.le_of_lt h), Nat.min_eq_right (by omega)]
+    · rw [ite_eq_left h, Nat.min_eq_right (Nat.le_of_lt h), Nat.min_eq_right (by omega)]
       omega
-    · rw [if_neg h, Nat.min_eq_left (Nat.le_of_not_gt h), Nat.min_eq_left (by omega)]
+    · rw [ite_eq_right h, Nat.min_eq_left (Nat.le_of_not_gt h), Nat.min_eq_left (by omega)]
       omega
 
 /-- Every prefix lies at a bounded distance from its preceding block end. -/
@@ -96,10 +98,10 @@ theorem periodicPad_at_block {A : Type} {p q j i : Nat} (hq : 0 < q) (hi : i < q
   unfold periodicPad
   rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hi]
   by_cases h : i < p
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     unfold retainedRank
     rw [Nat.mul_add_div hq, Nat.div_eq_of_lt hi, Nat.add_zero,
       Nat.mul_add_mod, Nat.mod_eq_of_lt hi, Nat.min_eq_right (Nat.le_of_lt h)]
-  · rw [if_neg h, if_neg h]
+  · rw [ite_eq_right h, ite_eq_right h]
 
 end Agafonov.Closing.Pushdown

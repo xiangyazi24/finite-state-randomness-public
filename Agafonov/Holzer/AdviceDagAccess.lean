@@ -1,5 +1,7 @@
-import Agafonov.Holzer.AdviceDagSearch
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Holzer.AdviceDagSearch
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-! # Physical access to unary DAG advice
 Holzer (2002), Theorem 24. Coordinates are physical cells, and the
@@ -182,7 +184,7 @@ private theorem dag_rewind_scan (z : List Bool) (p : HeadPos 2 z.length) :
   obtain ⟨q,hq,hv⟩ := dag_access_exists z 0 (CV z p) (by omega) (by omega)
   exact ⟨q,(rewindH_iff z p q).mpr ⟨hq,dag_counter_eq hv⟩,hq,hv⟩
 
-private def dagRight : HeadProg 2 Unit := .act (headMoveAt adviceH .right)
+def dagRight : HeadProg 2 Unit := .act (headMoveAt adviceH .right)
 
 private theorem dag_right_from_left (z : List Bool) (p : HeadPos 2 z.length)
     (hp : dagScanCell p=0) :

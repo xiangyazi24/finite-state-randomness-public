@@ -1,8 +1,10 @@
-import Agafonov.FiniteMarkovMartingale
-import Agafonov.FinitePoisson
-import Agafonov.FiniteStationary
-import Agafonov.AlmostSureConcentration
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+public import Agafonov.FiniteMarkovMartingale
+public import Agafonov.FinitePoisson
+public import Agafonov.FiniteStationary
+public import Agafonov.AlmostSureConcentration
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 /-!
 # Almost-sure occupation frequencies of finite Markov chains
@@ -30,14 +32,14 @@ private theorem markovPoissonSum_square_integrable
     {S : Type*} [Fintype S] [DecidableEq S]
     [MeasurableSpace S] [MeasurableSingletonClass S]
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) (n : ℕ) :
     Integrable
       (fun w : ℕ → S => (markovPoissonSum P g n w) ^ 2)
       (markovPathMeasure P hP μ hμ) := by
   let ν := markovPathMeasure P hP μ hμ
   let B := markovPoissonBound g
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hDmeas (k : ℕ) :
       Measurable (fun w : ℕ → S => markovPoissonDifference P g k w) := by
@@ -82,7 +84,7 @@ private theorem markovPoisson_deviation_bound
     {S : Type*} [Fintype S] [DecidableEq S]
     [MeasurableSpace S] [MeasurableSingletonClass S]
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) (n : ℕ) (hn : 0 < n)
     (ε : ℝ) (hε : 0 < ε) :
     (markovPathMeasure P hP μ hμ)
@@ -159,7 +161,7 @@ theorem markovPoissonSum_div_tendsto_zero
     {S : Type*} [Fintype S] [DecidableEq S]
     [MeasurableSpace S] [MeasurableSingletonClass S]
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (g : S → ℝ) :
     ∀ᵐ w ∂(markovPathMeasure P hP μ hμ),
       Tendsto
@@ -333,7 +335,7 @@ private theorem exists_occupation_limit
     (P : Matrix S S ℝ)
     (hP : P ∈ Matrix.rowStochastic ℝ S)
     (hirr : P.IsIrreducible)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
     ∃ π : S → ℝ,
       FiniteMarkov.IsStationary P π ∧
       ∀ᵐ w ∂(markovPathMeasure P hP μ hμ), ∀ s : S,
@@ -426,7 +428,7 @@ theorem finiteMarkov_occupation_ae
     (hP : P ∈ Matrix.rowStochastic ℝ S)
     (hirr : P.IsIrreducible)
     (π : S → ℝ) (hπ : FiniteMarkov.IsStationary P π)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
     ∀ᵐ w ∂(markovPathMeasure P hP μ hμ), ∀ s : S,
       Tendsto
         (fun n : ℕ =>
@@ -435,7 +437,7 @@ theorem finiteMarkov_occupation_ae
         atTop (𝓝 (π s)) := by
   have hne : Nonempty S := by
     by_contra h
-    haveI : IsEmpty S := not_nonempty_iff.mp h
+    have : IsEmpty S := not_nonempty_iff.mp h
     have h1 := hπ.1.2
     simp at h1
   obtain ⟨π₀, hπ₀, hae⟩ := exists_occupation_limit P hP hirr μ hμ

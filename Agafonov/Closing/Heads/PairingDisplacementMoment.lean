@@ -1,5 +1,7 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # Exponential moment of pairing displacement

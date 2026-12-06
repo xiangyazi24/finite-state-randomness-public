@@ -1,6 +1,8 @@
-import Agafonov.Holzer.LemmaTwelveSource
-import Mathlib.Data.List.FinRange
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.LemmaTwelveSource
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Branching programs as nonuniform multi-head machines
@@ -151,7 +153,7 @@ theorem bpLayers_length {k C n : ℕ} (B : HolzerLayeredProgram n)
   | zero => simp [bpLayers]
   | succ t ih =>
       have hlt : t < B.depth := by omega
-      rw [bpLayers, dif_pos hlt, List.length_append, bpLayer_length, ih hlt.le]
+      rw [bpLayers, dite_eq_left hlt, List.length_append, bpLayer_length, ih hlt.le]
       ring
 
 theorem bpLayers_functional {k C n : ℕ} (B : HolzerLayeredProgram n)
@@ -166,9 +168,9 @@ theorem bpLayers_functional {k C n : ℕ} (B : HolzerLayeredProgram n)
       rcases List.mem_append.mp hd with hm | hm
       · exact ih δ hm
       · by_cases ht : t < B.depth
-        · rw [dif_pos ht] at hm
+        · rw [dite_eq_left ht] at hm
           exact bpLayer_functional B head e ⟨t,ht⟩ h δ hm
-        · rw [dif_neg ht] at hm
+        · rw [dite_eq_right ht] at hm
           cases hm
 
 theorem bpLayers_correct {k C : ℕ} (w : List Bool) (B : HolzerLayeredProgram w.length)
@@ -187,7 +189,7 @@ theorem bpLayers_correct {k C : ℕ} (w : List Bool) (B : HolzerLayeredProgram w
         exact hd
   | succ t ih =>
       have hlt : t < B.depth := by omega
-      rw [bpLayers, dif_pos hlt, bpExec_append]
+      rw [bpLayers, dite_eq_left hlt, bpExec_append]
       constructor
       · rintro ⟨c,hc,hd⟩
         obtain ⟨s,hs,rfl⟩ := (ih (d := c) hlt.le).mp hc
@@ -336,7 +338,7 @@ theorem bpSim_correct {k C : ℕ} (w : List Bool) (B : HolzerLayeredProgram w.le
     refine ⟨s,hs,(bpAcceptList_mem B s).mp ?_⟩
     by_contra hn
     change (if (0 : BpPhase) = 0 ∧ s ∈ bpAcceptList B then 4 else 0) = 4 at ha
-    rw [if_neg (fun h => hn h.2)] at ha
+    rw [ite_eq_right (fun h => hn h.2)] at ha
     exact (by decide : (0 : BpPhase) ≠ 4) ha
   · rintro ⟨s,hs,hf⟩
     have hm := (bpAcceptList_mem B s).mpr hf

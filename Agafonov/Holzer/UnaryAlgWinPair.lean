@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgWinSign
-import Agafonov.Holzer.UnaryAlgStage
+module
+public import Agafonov.Holzer.UnaryAlgWinSign
+public import Agafonov.Holzer.UnaryAlgStage
+@[expose] public section
 
 /-!
 # Comparing two drifting heads (Theorem 17, winner selection)
@@ -290,11 +292,11 @@ private theorem pairAlgebra {B W M w : ℕ} {u v : Option (Fin n)} {ru rv : Bool
     · subst k
       cases v <;> cases ru <;> cases rv <;>
         simp only [Option.isSome, pairExpr, Ex.eval, winPairCap, Bool.true_and,
-          Bool.false_eq_true, if_false, if_true, Nat.zero_mul, Nat.add_zero, Nat.zero_add] at hcap ⊢ <;>
+          Bool.false_eq_true, ite_false, ite_true, Nat.zero_mul, Nat.add_zero, Nat.zero_add] at hcap ⊢ <;>
         convert hcap using 1 <;> ring
     · cases ru <;> cases rv <;>
         simp only [Option.isSome, pairExpr, Ex.eval, winPairCap, Bool.false_and,
-          Bool.false_eq_true, if_false, if_true, Nat.zero_mul, Nat.add_zero, Nat.zero_add] at hcap ⊢ <;>
+          Bool.false_eq_true, ite_false, ite_true, Nat.zero_mul, Nat.add_zero, Nat.zero_add] at hcap ⊢ <;>
         convert hcap using 1 <;> ring
   · unfold Kv
     simp only [hp, hm, hp', hm', hcp, hcm, hsp]

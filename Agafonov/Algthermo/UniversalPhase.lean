@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.UniversalBlock
-import Agafonov.Algthermo.PhaseMass
-import Agafonov.Algthermo.ResetGambler
+module
+public import Agafonov.Algthermo.UniversalBlock
+public import Agafonov.Algthermo.PhaseMass
+public import Agafonov.Algthermo.ResetGambler
+@[expose] public section
 
 /-!
 # Universal phase weights realized by a reset gambler
@@ -17,17 +19,17 @@ open scoped BigOperators
 noncomputable section
 
 /-- The fixed full-block law on the alphabet of length-m words. -/
-private def phaseBlockLaw (b m k : ℕ) : (Fin k→Fin m→Fin b)→ℝ :=
+def phaseBlockLaw (b m k : ℕ) : (Fin k→Fin m→Fin b)→ℝ :=
   universalBlockMass k
 
 private theorem phaseBlockLaw_pos {b m k : ℕ} (hb : 0<b) (w : Fin k→Fin m→Fin b) :
     0<phaseBlockLaw b m k w := by
-  letI : Nonempty (Fin m→Fin b) := ⟨fun _=>⟨0,hb⟩⟩
+  let : Nonempty (Fin m→Fin b) := ⟨fun _=>⟨0,hb⟩⟩
   exact universalBlockMass_pos k w
 
 private theorem phaseBlockLaw_sum {b m k : ℕ} (hb : 0<b) :
     ∑ w,phaseBlockLaw b m k w=1 := by
-  letI : Nonempty (Fin m→Fin b) := ⟨fun _=>⟨0,hb⟩⟩
+  let : Nonempty (Fin m→Fin b) := ⟨fun _=>⟨0,hb⟩⟩
   exact sum_universalBlockMass k k
 
 private theorem phaseBlockLaw_rational {b m k : ℕ} (w : Fin k→Fin m→Fin b) :
@@ -38,12 +40,12 @@ private theorem phaseBlockLaw_rational {b m k : ℕ} (w : Fin k→Fin m→Fin b)
 def universalPhaseMass (b m k : ℕ) : List (Fin b)→ℝ :=
   phaseCylinder (phaseBlockLaw b m k)
 
-private theorem universalPhaseMass_pos {b m k : ℕ} (hb : 0<b) (hm : 0<m)
+theorem universalPhaseMass_pos {b m k : ℕ} (hb : 0<b) (hm : 0<m)
     (w : List (Fin b)) (inside : w.length≤phaseHorizon m k) :
     0<universalPhaseMass b m k w :=
   phaseCylinder_pos hb hm _ (phaseBlockLaw_pos hb) w inside
 
-private theorem universalPhaseMass_consistent {b m k : ℕ}
+theorem universalPhaseMass_consistent {b m k : ℕ}
     (q : List (Fin b)) (inside : q.length<phaseHorizon m k) :
     (∑ a,universalPhaseMass b m k (q++[a]))=universalPhaseMass b m k q :=
   phaseCylinder_consistent _ q inside
@@ -95,7 +97,7 @@ theorem universalPhaseMass_log_ge {b m k : ℕ} (hb : 0<b) (hm : 0<m) (hk : 0<k)
       (Fintype.card (Fin m→Fin b):ℝ)*(1+Real.log (k+1:ℕ)) -
       ((m-1:ℕ):ℝ)*Real.log (b:ℝ) - Real.log (m:ℝ) ≤
         Real.log (universalPhaseMass b m k (List.ofFn w)) := by
-  letI : Nonempty (Fin m→Fin b) := ⟨fun _=>⟨0,hb⟩⟩
+  let : Nonempty (Fin m→Fin b) := ⟨fun _=>⟨0,hb⟩⟩
   have U := universalBlockMass_entropy_bound (commonPhaseBlocks phase w) hk
   have M := phaseMixture_log_ge hb hm (phaseBlockLaw b m k) (phaseBlockLaw_pos hb) phase w
   unfold universalPhaseMass

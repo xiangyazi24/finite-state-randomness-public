@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgStepA
-import Agafonov.Holzer.UnaryGafRegExec
+module
+public import Agafonov.Holzer.UnaryAlgStepA
+public import Agafonov.Holzer.UnaryGafRegExec
+@[expose] public section
 
 /-!
 # Signed affine passes on slots as register programs (Theorem 17, register layer)

@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.Theorem8Preface
-import Agafonov.MultiheadLanguage.Theorem8Phase
+module
+public import Agafonov.MultiheadLanguage.Theorem8Preface
+public import Agafonov.MultiheadLanguage.Theorem8Phase
+@[expose] public section
 
 /-!
 # The valid-length preface orbit
@@ -21,13 +23,13 @@ private theorem prefaceQuotRem_step (t P : ℕ) (hP : 0 < P) :
   have hdecomp := Nat.mod_add_div t P
   have hmod := Nat.mod_lt t hP
   by_cases hlast : t % P + 1 = P
-  · simp only [if_pos hlast]
+  · simp only [ite_eq_left hlast]
     apply (Nat.div_mod_unique hP).2
     constructor
     · rw [Nat.mul_add, Nat.mul_one]
       omega
     · exact hP
-  · simp only [if_neg hlast, Nat.add_zero]
+  · simp only [ite_eq_right hlast, Nat.add_zero]
     apply (Nat.div_mod_unique hP).2
     exact ⟨by omega, by omega⟩
 
@@ -52,21 +54,21 @@ private theorem prefaceCount_step (P a t : ℕ) (hP : 0 < P) (ha : a ≤ P) :
   unfold prefaceCount
   rw [hd, hr]
   by_cases hlast : t % P + 1 = P
-  · simp only [if_pos hlast, Nat.add_mul, Nat.one_mul,
+  · simp only [ite_eq_left hlast, Nat.add_mul, Nat.one_mul,
       Nat.min_eq_left (Nat.zero_le a), Nat.add_zero]
     by_cases hs : t % P < a
-    · rw [if_pos hs, Nat.min_eq_left hs.le]
+    · rw [ite_eq_left hs, Nat.min_eq_left hs.le]
       omega
     · have hle : a ≤ t % P := by omega
-      rw [if_neg hs, Nat.min_eq_right hle, Nat.add_zero]
-  · simp only [if_neg hlast, Nat.add_zero]
+      rw [ite_eq_right hs, Nat.min_eq_right hle, Nat.add_zero]
+  · simp only [ite_eq_right hlast, Nat.add_zero]
     by_cases hs : t % P < a
     · have hle : t % P + 1 ≤ a := by omega
-      rw [if_pos hs, Nat.min_eq_left hle, Nat.min_eq_left hs.le]
+      rw [ite_eq_left hs, Nat.min_eq_left hle, Nat.min_eq_left hs.le]
       omega
     · have hle : a ≤ t % P := by omega
       have hle' : a ≤ t % P + 1 := by omega
-      rw [if_neg hs, Nat.min_eq_right hle', Nat.min_eq_right hle,
+      rw [ite_eq_right hs, Nat.min_eq_right hle', Nat.min_eq_right hle,
         Nat.add_zero]
 
 private theorem prefaceDecide_nat (p : Prop) [Decidable p] :
@@ -139,7 +141,7 @@ private theorem prefaceCandidate_raw (K : ℕ) (hK : 3 ≤ K) (t : ℕ) :
     change K - 3 = K - 1 at hv
     omega
   unfold theorem8PrefaceRawMoves
-  rw [if_neg hne, if_pos rfl, prefaceResidue_period]
+  rw [ite_eq_right hne, ite_eq_left rfl, prefaceResidue_period]
 
 private theorem prefaceControl_raw (K : ℕ) (hK : 3 ≤ K) (t : ℕ) :
     theorem8PrefaceRawMoves K hK (prefaceResidueAt K t)
@@ -157,7 +159,7 @@ private theorem prefaceControl_raw (K : ℕ) (hK : 3 ≤ K) (t : ℕ) :
     change K - 2 = K - 3 at hv
     omega
   unfold theorem8PrefaceRawMoves
-  rw [if_neg hc, if_neg ha, if_pos rfl, prefaceResidue_period]
+  rw [ite_eq_right hc, ite_eq_right ha, ite_eq_left rfl, prefaceResidue_period]
 
 private theorem prefaceOrdinary_raw (K : ℕ) (hK : 3 ≤ K)
     (h : Fin K) (hh : h.val < K - 3) (t : ℕ) :
@@ -179,7 +181,7 @@ private theorem prefaceOrdinary_raw (K : ℕ) (hK : 3 ≤ K)
     change h.val = K - 2 at hv
     omega
   unfold theorem8PrefaceRawMoves
-  rw [if_neg hc, if_neg ha, if_neg hb, if_pos hh, prefaceResidue_period]
+  rw [ite_eq_right hc, ite_eq_right ha, ite_eq_right hb, ite_eq_left hh, prefaceResidue_period]
   unfold theorem8Triangular
   rw [Nat.add_sub_cancel]
 

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FairRootCylinders
-import Agafonov.Closing.Heads.PairingClock
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Agafonov.Closing.Heads.PairingClock
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Dyadic lower bounds for the random pair clock
@@ -24,7 +26,7 @@ private theorem fairRoot_longOnes {I : Type*} [DecidableEq I] (a : ℕ → I)
   let C (j : Fin (N+1)) : Set (I → Fin 2) := {z | ∀ i : Fin W, z (a (j.val+i.val)) = 1}
   have hE : {z | ∃ j ≤ N, ∀ i < W, z (a (j+i)) = 1} = ⋃ j : Fin (N+1), C j := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · rintro ⟨j,hj,h⟩
       exact ⟨⟨j, by omega⟩,fun i => h i.val i.isLt⟩
@@ -66,7 +68,7 @@ theorem fairRoot_ae_flagZeros {I : Type*} [DecidableEq I] (a : ℕ → I)
   have hs : Summable (fun j : ℕ => (1/4 : ℝ)^j) :=
     summable_geometric_of_norm_lt_one (by norm_num [Real.norm_eq_abs])
   have hsum : (∑' j, μ (E j)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hdom)
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum hdom)
   filter_upwards [ae_eventually_notMem (μ := μ) hsum] with z hz
   filter_upwards [hz] with j hj n hn
   by_contra! hnone

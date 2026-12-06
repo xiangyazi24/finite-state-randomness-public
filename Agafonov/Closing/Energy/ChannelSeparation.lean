@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.Linarith
+module
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # The active-channel simplex alternative
@@ -144,7 +146,7 @@ theorem channelSimplex_alternative {I Ω : Type*} [Fintype I] [Nonempty I] [None
     obtain ⟨z, hzH, hzN⟩ := hinter
     obtain ⟨κ, hκ, w, g, hw, hsum, hrange, hz⟩ :=
       mem_convexHull_iff_exists_fintype.mp hzH
-    letI : Fintype κ := hκ
+    let : Fintype κ := hκ
     have hex (j : κ) : ∃ x, F x = g j := hrange j
     choose x hx using hex
     have hcoord (i : I) : (∑ j, w j * F (x j) i) < 0 := by

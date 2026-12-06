@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Agafonov.MatrixNormality.PseudoMixingLengthBound
+module
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Agafonov.MatrixNormality.PseudoMixingLengthBound
+@[expose] public section
 
 /-!
 # Positive risk and the finite Case 1 sentence

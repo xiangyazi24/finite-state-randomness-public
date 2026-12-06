@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.SuppressionEnergy
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
+module
+public import Agafonov.Closing.StorGibbs.SuppressionEnergy
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+@[expose] public section
 
 /-!
 # Finite cylinder events in the full shift
@@ -29,7 +31,7 @@ def tupleEvent {b : ℕ} {n : ℕ} (S : Finset (Fin n → Fin b)) : Set (ℕ →
 theorem wordCylinder_ofFn {b n : ℕ} (w : Fin n → Fin b) :
     wordCylinder (List.ofFn w) = tupleEvent {w} := by
   ext x
-  simp only [wordCylinder, tupleEvent, Set.mem_setOf_eq, Finset.mem_singleton,
+  simp only [wordCylinder, tupleEvent, Set.mem_ofPred_eq, Finset.mem_singleton,
     List.length_ofFn, prefixList, List.ofFn_inj]
   rfl
 
@@ -58,7 +60,7 @@ theorem measureReal_tupleEvent {b n : ℕ} (μ : Measure (ℕ → Fin b)) [IsFin
     (μ (tupleEvent S)).toReal = ∑ w ∈ S, cylinderProbability μ (List.ofFn w) := by
   have he : tupleEvent S = ⋃ w ∈ S, wordCylinder (List.ofFn w) := by
     ext x
-    simp only [tupleEvent, wordCylinder_ofFn, Set.mem_setOf_eq, Set.mem_iUnion,
+    simp only [tupleEvent, wordCylinder_ofFn, Set.mem_ofPred_eq, Set.mem_iUnion,
       Finset.mem_singleton]
     exact ⟨fun h => ⟨_, h, rfl⟩, fun ⟨_, hw, he⟩ => he ▸ hw⟩
   rw [he]
@@ -86,7 +88,7 @@ theorem wordCylinders_generate {b : ℕ} :
     have h : (fun x : ℕ → Fin b => x i) ⁻¹' A =
         ⋃ w ∈ S, wordCylinder (List.ofFn w) := by
       ext x
-      simp only [wordCylinder_ofFn, tupleEvent, Set.mem_setOf_eq, Set.mem_iUnion,
+      simp only [wordCylinder_ofFn, tupleEvent, Set.mem_ofPred_eq, Set.mem_iUnion,
         Finset.mem_singleton, Set.mem_preimage]
       constructor
       · intro hx

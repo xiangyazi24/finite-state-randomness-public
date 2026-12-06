@@ -1,5 +1,7 @@
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Finset.Card
+module
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 /-!
 # Prime dilations and the mixed-order slope budget

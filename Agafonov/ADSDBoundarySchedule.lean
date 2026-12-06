@@ -1,5 +1,7 @@
-import Agafonov.ADSDBoundaryWitness
-import Agafonov.ADSDBoundaryCodeEnumeration
+module
+public import Agafonov.ADSDBoundaryWitness
+public import Agafonov.ADSDBoundaryCodeEnumeration
+@[expose] public section
 
 /-!
 # The diagonal schedule of the boundary counterexample

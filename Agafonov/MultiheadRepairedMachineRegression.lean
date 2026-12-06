@@ -1,5 +1,7 @@
-import Agafonov.MultiheadRepairedGrowth
-import Agafonov.MultiheadLiteralMachine
+module
+public import Agafonov.MultiheadRepairedGrowth
+public import Agafonov.MultiheadLiteralMachine
+@[expose] public section
 
 /-! Preserve the literal operational counterexample, and compare the repair on
 exactly the same impulse-seven input under the standard binary encoding. -/
@@ -15,7 +17,7 @@ produce the same stream, with only the alphabet presentation changed. -/
 theorem regression_stream_agrees (n : ℕ) :
     (primeSchedule 1).transform impulseSeven n = encode (MultiheadLiteralMachine.transformed n) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rw [Schedule.transform, MultiheadLiteralMachine.transformed]
     simp only [primeSchedule, prime_one]
     by_cases hn : n = 0

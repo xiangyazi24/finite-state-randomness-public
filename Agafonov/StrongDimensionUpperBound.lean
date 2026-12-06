@@ -1,7 +1,9 @@
-import Agafonov.StrongGaleSuffixBounds
-import Agafonov.DimensionBaseline
-import Agafonov.LowerDivergenceScoreCover
-import Agafonov.ResetMixtureRealization
+module
+public import Agafonov.StrongGaleSuffixBounds
+public import Agafonov.DimensionBaseline
+public import Agafonov.LowerDivergenceScoreCover
+public import Agafonov.ResetMixtureRealization
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

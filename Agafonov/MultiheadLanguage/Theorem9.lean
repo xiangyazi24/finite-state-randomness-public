@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.SparseMembershipK
-import Agafonov.MultiheadLanguage.SparseLower
+module
+public import Agafonov.MultiheadLanguage.SparseMembershipK
+public import Agafonov.MultiheadLanguage.SparseLower
+@[expose] public section
 
 /-!
 # Theorem 9: the lower bound for `L_K`

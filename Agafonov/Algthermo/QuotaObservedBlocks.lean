@@ -1,7 +1,9 @@
 -- Agafonov/Algthermo/QuotaObservedBlocks.lean
-import Agafonov.Algthermo.OrderedQuotaLaws
-import Agafonov.Algthermo.QuotaAffineRanks
-import Agafonov.Algthermo.QuotaFiniteControl
+module
+public import Agafonov.Algthermo.OrderedQuotaLaws
+public import Agafonov.Algthermo.QuotaAffineRanks
+public import Agafonov.Algthermo.QuotaFiniteControl
+@[expose] public section
 
 /-!
 # Observed quota blocks
@@ -70,12 +72,12 @@ theorem quotaObservedSelector_realization {b k : ℕ} {Q : Type}
           hs,hr,selectedWord_succ]
         apply congrArg (fun v : List (Fin b) => selectedWord y P u ++ v)
         by_cases hp : P u
-        · rw [if_pos hp]
+        · rw [ite_eq_left hp]
           have hk : M.keep ((R.run x (n+u)).1, prefixList y u) = true := hp
           simp only [Selector.select, hk, ↓reduceIte]
-        · rw [if_neg hp]
+        · rw [ite_eq_right hp]
           have hk : ¬ M.keep ((R.run x (n+u)).1, prefixList y u) = true := hp
-          simp only [Selector.select, if_neg hk]
+          simp only [Selector.select, ite_eq_right hk]
 
 /-- When the actual interval already has the prescribed quota,
 normalization retains the actual output-rank block. -/

@@ -1,14 +1,16 @@
-import Agafonov.Wall1949.WallDeBruijnConcat
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Wall1949.WallDeBruijnConcat
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # The second moment of cyclic de Bruijn moving averages
@@ -132,7 +134,7 @@ private theorem wallInjectiveCoordinates_sum
   have hv (i : β) : v (e i) = w i := by
     dsimp [v]
     have hx : ∃ t : β, e t = e i := ⟨i, rfl⟩
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     have hh : Classical.choose hx = i :=
       he (Classical.choose_spec hx)
     rw [hh]
@@ -167,7 +169,7 @@ private theorem wallInjectiveCoordinates_sum
 
 /-- A position in a nonwrapping length-k window inside an n-word.
 Wall (1949), Section 5, coordinate representation of windows. -/
-private def wallUniformPosition
+def wallUniformPosition
     (n k : ℕ) (hkn : k ≤ n)
     (j : Fin (n - k + 1)) (i : Fin k) : Fin n :=
   ⟨j.val + i.val, by
@@ -284,11 +286,11 @@ private theorem wallUniform_pair_count_of_separated
       · have hnot : ¬ ∀ x : Fin k ⊕ Fin k, u (e x) = v x := by
           intro hboth
           exact hh ((hp u).1 hboth).2
-        rw [if_pos hj, if_neg hh, if_neg hnot, mul_zero]
+        rw [ite_eq_left hj, ite_eq_right hh, ite_eq_right hnot, mul_zero]
     · have hnot : ¬ ∀ x : Fin k ⊕ Fin k, u (e x) = v x := by
         intro hboth
         exact hj ((hp u).1 hboth).1
-      rw [if_neg hj, if_neg hnot, zero_mul]
+      rw [ite_eq_right hj, ite_eq_right hnot, zero_mul]
   calc
     (∑ u : Fin n → Fin 2,
       wallUniformWordIndicator n k hkn w j u *
@@ -492,7 +494,7 @@ theorem wallUniform_second_moment
         if j.val < h.val + k ∧ h.val < j.val + k
         then (2 : ℝ) ^ n else 0 := by
     by_cases hnear : j.val < h.val + k ∧ h.val < j.val + k
-    · rw [if_pos hnear]
+    · rw [ite_eq_left hnear]
       calc
         (∑ u : Fin n → Fin 2, V j u * V h u) ≤
             ∑ _u : Fin n → Fin 2, (1 : ℝ) :=
@@ -502,7 +504,7 @@ theorem wallUniform_second_moment
         omega
       have hz : (∑ u : Fin n → Fin 2, V j u * V h u) = 0 :=
         wallUniform_covariance_zero n k hkn w j h hsep
-      rw [if_neg hnear, hz]
+      rw [ite_eq_right hnear, hz]
   have hrow (j : Fin q) :
       (∑ h : Fin q, ∑ u : Fin n → Fin 2, V j u * V h u) ≤
         (((2 * k - 1 : ℕ) : ℝ) * (2 : ℝ) ^ n) := by
@@ -656,7 +658,7 @@ private theorem wallUniformWordMean_cyclic
     apply Finset.sum_congr rfl
     intro j hj
     have hjq : j < q := Finset.mem_range.mp hj
-    simp only [dif_pos hjq]
+    simp only [dite_eq_left hjq]
     exact (wallUniformWordIndicator_cyclic n k hkn c w t
       ⟨j, hjq⟩).symm
   change
@@ -697,7 +699,7 @@ theorem wallDeBruijn_second_moment
             apply Finset.sum_congr rfl
             intro t ht
             have htt : t < 2 ^ n := Finset.mem_range.mp ht
-            simp only [dif_pos htt]
+            simp only [dite_eq_left htt]
             change
               (wallMovingMean (wallCyclicIndicator n k c w)
                 (n - k + 1) t - p) ^ 2 =

@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.CounterReads
-import Agafonov.Closing.StorGibbs.RegisterDigitSearch
-import Agafonov.Closing.StorGibbs.LatePrediction
+module
+public import Agafonov.Closing.StorGibbs.CounterReads
+public import Agafonov.Closing.StorGibbs.RegisterDigitSearch
+public import Agafonov.Closing.StorGibbs.LatePrediction
+@[expose] public section
 
 /-!
 # Two-counter prediction of computable tapes
@@ -131,7 +133,7 @@ theorem exists_twoCounterPredictor (x : Tape) (hx : Computable (fun n => (x n).v
       (¬ ∃ d, G.toCounterMachine.control.Bounded d) ∧ ∀ n, G.wordMass (prefixList x n) = 1 := by
   obtain ⟨r,index,out,c,hio,hRun⟩ := runDigitProgram x hx
   let A := commandSegment c
-  letI := A.finiteLabels
+  let := A.finiteLabels
   let P := digitInstructions A index out
   let tickState : DigitState A.Labels := .tick
   let V := digitRegisters index
@@ -164,7 +166,7 @@ theorem exists_twoCounterPredictor (x : Tape) (hx : Computable (fun n => (x n).v
   have hStable (n : ℕ) : M.silent (stable n) = false := by
     by_cases hn : n = 0
     · simpa [stable,hn,M] using G.start_late (show G.timing = .late from rfl)
-    · simpa only [stable,if_neg hn] using
+    · simpa only [stable,ite_eq_right hn] using
         packedGambler_predict_stable (x 0) tickState P
           (q := .read (x n)) (next := tickState) rfl (V n)
   have hTr (w : Word) (n : ℕ) (hn : n ≤ w.length) :

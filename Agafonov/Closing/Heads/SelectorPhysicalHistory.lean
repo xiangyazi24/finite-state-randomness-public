@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorClockBands
+module
+public import Agafonov.Closing.Heads.SelectorClockBands
+@[expose] public section
 
 /-!
 # Physical labels and read-before counters of a selector run
@@ -94,14 +96,14 @@ theorem selectorPhysicalHistory_state {q : ℕ} (R : SelectionRule 2 1 (Fin q))
         rw [retained_succ]
         by_cases h : adaptiveFlag R x (a+n)
         · have ha : R.accepts (selectorFreeState R x (a+n)).1 = true := h
-          rw [if_pos h,ha,Bool.toNat_true]
+          rw [ite_eq_left h,ha,Bool.toNat_true]
           change z.kept+1+retained (adaptiveFlag R x) a = p.toNat+(retained (adaptiveFlag R x) (a+n)+1)
           omega
         · have ha : R.accepts (selectorFreeState R x (a+n)).1 = false := by
             cases H : R.accepts (selectorFreeState R x (a+n)).1
             · rfl
             · exact (h H).elim
-          rw [if_neg h,ha,Bool.toNat_false]
+          rw [ite_eq_right h,ha,Bool.toNat_false]
           change z.kept+retained (adaptiveFlag R x) a = p.toNat+retained (adaptiveFlag R x) (a+n)
           exact hk
       · have hm : z.moved+(R.run x a).2 0 = (R.run x (a+n)).2 0 := ih.2.2

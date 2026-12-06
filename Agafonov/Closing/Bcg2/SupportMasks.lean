@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg.BoundedReduction
-import Init.Data.BitVec.Lemmas
-import Init.Data.Vector.OfFn
+module
+public import Agafonov.Closing.Bcg.BoundedReduction
+public import Init.Data.BitVec.Lemmas
+public import Init.Data.Vector.OfFn
+@[expose] public section
 
 /-!
 # Indexed support layers for the full-support test
@@ -26,7 +28,7 @@ def maskOfSupport {m : ℕ} (E : Finset (Fin m)) : BitVec m :=
   ext j
   simp only [supportOfMask, Finset.mem_filter, Finset.mem_univ, true_and, maskOfSupport,
     BitVec.getLsbD_cast, BitVec.getLsbD_ofBoolListLE, List.getD_eq_getElem?_getD,
-    List.getElem?_ofFn, dif_pos j.isLt, Option.getD_some, decide_eq_true_eq]
+    List.getElem?_ofFn, dite_eq_left j.isLt, Option.getD_some, decide_eq_true_eq]
 
 /-- The all-ones mask represents the full support. -/
 @[simp] theorem supportOfMask_allOnes (m : ℕ) :

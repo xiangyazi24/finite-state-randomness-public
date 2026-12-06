@@ -1,8 +1,10 @@
-import Agafonov.Closing.Heads.SelectorCycle
-import Agafonov.Closing.Heads.SelectorCorridorCriterion
-import Agafonov.Closing.Heads.SelectorPhysicalInputRate
-import Agafonov.Closing.Heads.SelectorStageHalfSupply
-import Agafonov.Closing.Heads.SelectorOutputGain
+module
+public import Agafonov.Closing.Heads.SelectorCycle
+public import Agafonov.Closing.Heads.SelectorCorridorCriterion
+public import Agafonov.Closing.Heads.SelectorPhysicalInputRate
+public import Agafonov.Closing.Heads.SelectorStageHalfSupply
+public import Agafonov.Closing.Heads.SelectorOutputGain
+@[expose] public section
 
 /-!
 # The adaptive two-head selection witness
@@ -149,7 +151,7 @@ private theorem selectorPrepared_source {q : ℕ} (R : SelectionRule 2 1 (Fin q)
   have mall (r k : ℕ) : ∀ᵐ raw ∂(fairRootLaw ℕ),
       ∀ G : AdaptiveMultiheadGambler (Fin 2) (Fin r) k,
       ∀ᶠ j : ℕ in atTop, selectorPhysicalStageGood R C D b M P j B C₀ D₀ (2*(k+20)) A δ δ' u G raw := by
-    letI := adaptiveGambler_countable r k
+    let := adaptiveGambler_countable r k
     exact ae_all_iff.mpr (hgood b M P hb hM hK u r k)
   have hboth : ∀ᵐ raw ∂(fairRootLaw ℕ), AllHeadNormal (tape raw) ∧ adim 2 {output (tape raw) (adaptiveFlag R (tape raw))} < 1 ∧
       PositiveDensity (adaptiveFlag R (tape raw)) := by

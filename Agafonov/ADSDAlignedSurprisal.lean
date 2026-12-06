@@ -1,10 +1,12 @@
-import Agafonov.BlockCapitalScore
-import Agafonov.BlockEntropy
-import Agafonov.WeightedTransition
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.BlockCapitalScore
+public import Agafonov.BlockEntropy
+public import Agafonov.WeightedTransition
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Aligned empirical surprisal

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.StretchMasterQueries
-import Agafonov.Closing.Order.StretchPhaseLimits
-import Agafonov.Closing.Order.StretchCorrelationBlocks
+module
+public import Agafonov.Closing.Order.StretchMasterQueries
+public import Agafonov.Closing.Order.StretchPhaseLimits
+public import Agafonov.Closing.Order.StretchCorrelationBlocks
+@[expose] public section
 
 /-!
 # Finite sums over active stretch windows
@@ -115,9 +117,9 @@ theorem stretch_window_score_eq {D : Finset ℕ} {hD : ∀ a ∈ D, 0 < a} (u : 
     u (a.val * t + c.val) else 0) =
     if a.val * (t + 1) ≤ N then (∑ c ∈ Finset.range a.val, u (a.val * t + c)) else 0
   by_cases h : a.val * (t + 1) ≤ N
-  · simp only [if_pos (H.mpr h), if_pos h]
+  · simp only [ite_eq_left (H.mpr h), ite_eq_left h]
     exact Fin.sum_univ_eq_sum_range (fun c => u (a.val*t+c)) a.val
-  · simp only [if_neg (mt H.mp h), if_neg h, Finset.sum_const_zero]
+  · simp only [ite_eq_right (mt H.mp h), ite_eq_right h, Finset.sum_const_zero]
 
 end
 

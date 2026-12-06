@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.DefinedTimeComparisons
+module
+public import Agafonov.Closing.Holzer2.DefinedTimeComparisons
+@[expose] public section
 
 /-!
 # Complete languages at defined times
@@ -12,13 +14,12 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer Agafonov.Holzer.Logspace
 
-private abbrev D := HolzerDiUnion .definedTime
 
 /-- Under projection closure, deterministic two-head accessibility
 tests equality of the defined-time union with L. -/
 theorem holzerDefinedTime_complete_det_iff
-    (hclosed : HolzerReductionClosed D HolzerIndexedProjectionRed) :
-    HolzerUniformClass Bool 2 true true ⊆ D ↔ D = LogspaceL := by
+    (hclosed : HolzerReductionClosed (HolzerDiUnion .definedTime) HolzerIndexedProjectionRed) :
+    HolzerUniformClass Bool 2 true true ⊆ (HolzerDiUnion .definedTime) ↔ (HolzerDiUnion .definedTime) = LogspaceL := by
   constructor
   · intro h
     obtain ⟨⟨G, hG, hreduce⟩, _⟩ := holzerLemmaSeven_holds
@@ -34,8 +35,8 @@ theorem holzerDefinedTime_complete_det_iff
 /-- Under the same closure, nondeterministic two-head accessibility
 tests equality of the defined-time union with NL. -/
 theorem holzerDefinedTime_complete_ndet_iff
-    (hclosed : HolzerReductionClosed D HolzerIndexedProjectionRed) :
-    HolzerUniformClass Bool 2 false true ⊆ D ↔ D = LogspaceNL := by
+    (hclosed : HolzerReductionClosed (HolzerDiUnion .definedTime) HolzerIndexedProjectionRed) :
+    HolzerUniformClass Bool 2 false true ⊆ (HolzerDiUnion .definedTime) ↔ (HolzerDiUnion .definedTime) = LogspaceNL := by
   constructor
   · intro h
     obtain ⟨_, ⟨G, hG, hreduce⟩⟩ := holzerLemmaSeven_holds
@@ -51,9 +52,9 @@ theorem holzerDefinedTime_complete_ndet_iff
 /-- With projection closure, the two uniform converses reduce to
 one implication about the defined-time deterministic union. -/
 theorem holzerDefinedTime_corollaryNine_iff_uniform_collapse
-    (hclosed : HolzerReductionClosed D HolzerIndexedProjectionRed) :
+    (hclosed : HolzerReductionClosed (HolzerDiUnion .definedTime) HolzerIndexedProjectionRed) :
     HolzerDefinedTimeCorollaryNineStatement ↔
-      (D = LogspaceL → HolzerUniformNCClass = LogspaceL) := by
+      ((HolzerDiUnion .definedTime) = LogspaceL → HolzerUniformNCClass = LogspaceL) := by
   constructor
   · intro h he
     exact h.1.mpr ((holzerDefinedTime_complete_det_iff hclosed).mpr he)
@@ -73,8 +74,8 @@ theorem holzerDefinedTime_corollaryNine_iff_uniform_collapse
 /-- Under projection closure, the implication in the preceding
 comparison also suffices for defined-time Theorem 19. -/
 theorem holzerDefinedTime_theoremNineteen_of_uniform_collapse
-    (hclosed : HolzerReductionClosed D HolzerIndexedProjectionRed)
-    (h : D = LogspaceL → HolzerUniformNCClass = LogspaceL) :
+    (hclosed : HolzerReductionClosed (HolzerDiUnion .definedTime) HolzerIndexedProjectionRed)
+    (h : (HolzerDiUnion .definedTime) = LogspaceL → HolzerUniformNCClass = LogspaceL) :
     HolzerDefinedTimeTheoremNineteenStatement := by
   rintro ⟨k, hk, he⟩
   apply h

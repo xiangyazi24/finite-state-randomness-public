@@ -1,4 +1,7 @@
-import Agafonov.Holzer.GenPackLayers
+module
+public import Agafonov.Holzer.GenPackLayers
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Fixed-length binary queries in layered branching programs
@@ -19,9 +22,9 @@ for the all-zero block (Holzer, Theorem 22). -/
 def firstTrue {m : ℕ} (fallback : Fin m) (read : Fin m → Bool) : Fin m :=
   ((List.finRange m).find? read).getD fallback
 
-private abbrev Slot (b : ℕ) := Bool × Fin b
+abbrev Slot (b : ℕ) := Bool × Fin b
 
-private def scanLayer {α : Type} {n m N b : ℕ}
+def scanLayer {α : Type} {n m N b : ℕ}
     (addr : Fin n → Fin m → Fin N) (letter : Fin m → α)
     (node : Fin b → HolzerGenNode α n b) (j : Fin m) :
     HolzerPackLayer Bool N (Slot b) := fun (done, s) =>
@@ -31,7 +34,7 @@ private def scanLayer {α : Type} {n m N b : ℕ}
     | .query i f => .query (addr i j) (fun v => if v then (true, f (letter j)) else (false, s))
     | _ => .relay (false, s)
 
-private def finishLayer {α : Type} {n b N : ℕ} (fallback : α)
+def finishLayer {α : Type} {n b N : ℕ} (fallback : α)
     (node : Fin b → HolzerGenNode α n b) : HolzerPackLayer Bool N (Slot b) :=
   fun (done, s) =>
     if done then .relay (false, s)
@@ -80,7 +83,7 @@ private theorem scan_path {α : Type} {n m N b : ℕ}
     | relay u =>
       simpa [scanLayer, scanResult, holzerPackLayerStep, h] using ih
 
-private def blockLayers {α : Type} {n m N b : ℕ}
+def blockLayers {α : Type} {n m N b : ℕ}
     (addr : Fin n → Fin m → Fin N) (letter : Fin m → α) (fallback : Fin m)
     (node : Fin b → HolzerGenNode α n b) : List (HolzerPackLayer Bool N (Slot b)) :=
   (List.finRange m).map (scanLayer addr letter node) ++ [finishLayer (letter fallback) node]
@@ -106,7 +109,7 @@ private theorem block_path {α : Type} {n m N b : ℕ}
     simp [scanResult, h, finishLayer, holzerPackLayerStep,
       HolzerGenBranchStep, Prod.mk.injEq]
 
-private def blocks {α : Type} {n m N : ℕ}
+def blocks {α : Type} {n m N : ℕ}
     (addr : Fin n → Fin m → Fin N) (letter : Fin m → α) (fallback : Fin m)
     (B : HolzerGenProgram α n) : List (HolzerPackLayer Bool N (Slot B.width)) :=
   ((List.finRange B.depth).map B.nodes).flatMap (blockLayers addr letter fallback)

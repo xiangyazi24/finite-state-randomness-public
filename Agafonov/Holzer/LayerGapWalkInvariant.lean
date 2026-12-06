@@ -1,5 +1,7 @@
-import Agafonov.Holzer.LayerGapWalk
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Holzer.LayerGapWalk
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Token-boundary and whole-layer invariants
@@ -229,11 +231,11 @@ private theorem gap_validate_header_mem (det i seen dirty terminal : Bool)
     seen = true ∧ dirty = false ∧ next = .select (!i) terminal := by
   rw [layerGap_validate_header_next] at h
   by_cases hg : (seen && !dirty) = true
-  · rw [if_pos hg] at h
+  · rw [ite_eq_left hg] at h
     have hs : seen = true ∧ dirty = false := by
       cases seen <;> cases dirty <;> simp_all
     exact ⟨hs.1,hs.2,List.mem_singleton.mp h⟩
-  · rw [if_neg hg] at h
+  · rw [ite_eq_right hg] at h
     exact (List.not_mem_nil h).elim
 
 private theorem gap_validate_sound_aux (N : ℕ) :
@@ -270,7 +272,7 @@ private theorem gap_validate_sound_aux (N : ℕ) :
           | cons r rs =>
               refine ⟨(false::r)::rs,terminal,tail,?_,?_,ha⟩
               · simpa only [LayerGapScanRows,List.filter_cons,Bool.false_eq_true,
-                  id_eq,if_false] using hrows
+                  id_eq,ite_false] using hrows
               · rw [he,hr,layerGap_rowsBits_cons,layerGap_rowsBits_cons,layerGap_rowBits_cons]
                 simp only [List.append_assoc]; rfl
       | one =>
@@ -291,7 +293,7 @@ private theorem gap_validate_sound_aux (N : ℕ) :
                   refine ⟨?_,hrows.2⟩
                   have hh := hrows.1
                   change c.val+((true::r).filter id).length ≤ _
-                  simp only [List.filter_cons,id_eq,if_true,List.length_cons]
+                  simp only [List.filter_cons,id_eq,ite_true,List.length_cons]
                   omega
                 · rw [he,hr,layerGap_rowsBits_cons,layerGap_rowsBits_cons,layerGap_rowBits_cons]
                   simp only [List.append_assoc]; rfl
@@ -357,7 +359,7 @@ private theorem gap_validate_row (det i : Bool) (r : LayerGapRow)
           have hc : (layerGapIncCount c).val+(r.filter id).length ≤ layerGapDegreeCap det := by omega
           rw [layerGap_cont_token det _ i _ _ ys rfl rfl]
           change (∃ next ∈ layerGapTokenNext det (.validate i seen dirty c) .one, _) ↔ _
-          rw [layerGap_validate_one_next,if_pos hlt]
+          rw [layerGap_validate_one_next,ite_eq_left hlt]
           simpa only [List.mem_singleton,exists_eq_left] using ih seen true (layerGapIncCount c) hc
 
 private theorem gap_validate_complete (det i : Bool) (rs : LayerGapLayer)

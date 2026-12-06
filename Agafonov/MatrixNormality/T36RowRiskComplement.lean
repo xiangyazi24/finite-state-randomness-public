@@ -1,4 +1,6 @@
-import Agafonov.MatrixNormality.T36PolynomialConditions
+module
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+@[expose] public section
 
 /-!
 # Complementarity of the fixed-row tests in Theorem 36

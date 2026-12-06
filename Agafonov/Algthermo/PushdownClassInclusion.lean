@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownEntropy
+module
+public import Agafonov.Algthermo.PushdownEntropy
+@[expose] public section
 
 /-!
 # Bounded and unbounded pushdown mass classes

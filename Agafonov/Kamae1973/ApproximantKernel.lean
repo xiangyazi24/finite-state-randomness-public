@@ -1,9 +1,11 @@
-import Agafonov.Kamae1973.CorrelatedJoiningDefs
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.CorrelatedJoiningDefs
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The maximal coupling and the finite predictor (Kamae 1973, Lemma 3.1)
@@ -53,7 +55,7 @@ private theorem sum_maxCoupling_off (q : ℝ) (y : Bool) :
             (1 - P.prob aStar) := by
       apply Finset.sum_congr rfl
       intro a ha
-      rw [maxCoupling, if_neg (Finset.ne_of_mem_erase ha)]
+      rw [maxCoupling, ite_eq_right (Finset.ne_of_mem_erase ha)]
     _ = (∑ a ∈ (Finset.univ : Finset (Fin b)).erase aStar, P.prob a) *
         (if y then q - min (P.prob aStar) q
          else 1 - P.prob aStar - q + min (P.prob aStar) q) /
@@ -72,11 +74,11 @@ theorem maxCoupling_nonneg
   · subst a
     cases y with
     | false =>
-        rw [maxCoupling, if_pos rfl]
+        rw [maxCoupling, ite_eq_left rfl]
         simp only [Bool.false_eq_true, ↓reduceIte]
         exact sub_nonneg.mpr (min_le_left _ _)
     | true =>
-        rw [maxCoupling, if_pos rfl]
+        rw [maxCoupling, ite_eq_left rfl]
         simp only [↓reduceIte]
         exact le_min hp0.le hq0
   · have hden : 0 ≤ 1 - P.prob aStar := (sub_pos.mpr hp1).le
@@ -90,13 +92,13 @@ theorem maxCoupling_nonneg
           · have hpq : P.prob aStar ≤ q := le_of_lt (lt_of_not_ge hqp)
             rw [min_eq_left hpq]
             linarith
-        rw [maxCoupling, if_neg ha]
+        rw [maxCoupling, ite_eq_right ha]
         simp only [Bool.false_eq_true, ↓reduceIte]
         exact div_nonneg (mul_nonneg (P.nonneg a) hcoef) hden
     | true =>
         have hcoef : 0 ≤ q - min (P.prob aStar) q :=
           sub_nonneg.mpr (min_le_right _ _)
-        rw [maxCoupling, if_neg ha]
+        rw [maxCoupling, ite_eq_right ha]
         simp only [↓reduceIte]
         exact div_nonneg (mul_nonneg (P.nonneg a) hcoef) hden
 
@@ -173,7 +175,7 @@ theorem predictor_nonneg (m : ℕ) (v : Fin m → Bool) :
     0 ≤ predictor μ m v := by
   by_cases hzero : μ.law m v = 0
   · simp [predictor, hzero]
-  · rw [predictor, if_neg hzero]
+  · rw [predictor, ite_eq_right hzero]
     exact div_nonneg (μ.nonneg (m + 1) (Fin.snoc v true)) (μ.nonneg m v)
 
 /-- The finite predictor is at most one by right consistency, as in Kamae 1973,
@@ -188,7 +190,7 @@ theorem predictor_le_one (m : ℕ) (v : Fin m → Bool) :
       lt_of_le_of_ne (μ.nonneg m v) (Ne.symm hzero)
     have htruele : μ.law (m + 1) (Fin.snoc v true) ≤ μ.law m v := by
       linarith [μ.nonneg (m + 1) (Fin.snoc v false)]
-    rw [predictor, if_neg hzero]
+    rw [predictor, ite_eq_right hzero]
     apply (div_le_iff₀ hdenpos).2
     simpa only [one_mul] using htruele
 
@@ -199,8 +201,8 @@ theorem law_mul_predictor (m : ℕ) (v : Fin m → Bool) :
       μ.law (m + 1) (Fin.snoc v true) := by
   by_cases hzero : μ.law m v = 0
   · have hnext := law_snoc_eq_zero μ m v hzero true
-    rw [predictor, if_pos hzero, mul_zero, hnext]
-  · rw [predictor, if_neg hzero, div_eq_mul_inv]
+    rw [predictor, ite_eq_left hzero, mul_zero, hnext]
+  · rw [predictor, ite_eq_right hzero, div_eq_mul_inv]
     calc
       μ.law m v *
           (μ.law (m + 1) (Fin.snoc v true) * (μ.law m v)⁻¹) =
@@ -264,7 +266,7 @@ theorem state_law_stationary (m : ℕ) (w : Fin m → Bool) :
   | zero =>
       rw [Fintype.sum_unique]
       refine (Finset.sum_congr rfl
-        (fun y _ => if_pos (Subsingleton.elim _ _))).trans ?_
+        (fun y _ => ite_eq_left (Subsingleton.elim _ _))).trans ?_
       have hw : w = (default : Fin 0 → Bool) := Subsingleton.elim _ _
       subst hw
       exact μ.prefix_consistent 0 (default : Fin 0 → Bool)

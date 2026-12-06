@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.InducedProfileIdentification
-import Agafonov.Kamae1973.LinearGrowthSpans
+module
+public import Agafonov.Kamae1973.InducedProfileIdentification
+public import Agafonov.Kamae1973.LinearGrowthSpans
+@[expose] public section
 
 /-!
 # Induced capped-return profiles under linear growth

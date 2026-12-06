@@ -1,4 +1,6 @@
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # Definition 1: the function formulation of P and F
@@ -26,7 +28,7 @@ theorem holzerHasSchedule_iff {α : Type} {k q : ℕ}
     have hx : ∃ (w' : List α) (c' : HolzerConfig k q w'.length),
         w'.length = w.length ∧ R w' t c' := ⟨w, c, rfl, hc⟩
     dsimp only
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     obtain ⟨hl, hr⟩ := hx.choose_spec.choose_spec
     exact h w hx.choose hl.symm t c _ hc hr
   · rintro ⟨f, hf⟩ w v hlen t c d hc hd

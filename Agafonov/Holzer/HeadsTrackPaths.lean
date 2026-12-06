@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadsTrackCore
+module
+public import Agafonov.Holzer.HeadsTrackCore
+@[expose] public section
 
 /-!
 # Heads to logspace: chains of numeric steps

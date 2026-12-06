@@ -1,5 +1,7 @@
-import Agafonov.Holzer.ComplexityStatement
-import Agafonov.Holzer.LogSpaceDefinitions
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Agafonov.Holzer.LogSpaceDefinitions
+@[expose] public section
 
 /-!
 # Uniform complexity statements of Holzer's comparison

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindBehavioralReplay
+module
+public import Agafonov.Closing.Heads.BlindBehavioralReplay
+@[expose] public section
 
 /-!
 # Rebuilding preleader record windows from a behavioral replay

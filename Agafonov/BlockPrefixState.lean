@@ -1,5 +1,7 @@
-import Agafonov.WeightedGambler
-import Mathlib.Data.Fintype.Vector
+module
+public import Agafonov.WeightedGambler
+public import Mathlib.Data.Fintype.Vector
+@[expose] public section
 
 namespace Agafonov
 noncomputable section
@@ -38,7 +40,7 @@ theorem blockPrefixMachine_run {b k : ℕ} (hk : 0 < k) (q : BlockPrefixState b 
   induction v generalizing q with
   | nil =>
     simp only [Selector.run, List.append_nil]
-    rw [dif_pos q.property]
+    rw [dite_eq_left q.property]
   | cons a v ih =>
     by_cases h : (q.val ++ [a]).length < k
     · let q' : BlockPrefixState b k := ⟨q.val ++ [a], h⟩
@@ -46,7 +48,7 @@ theorem blockPrefixMachine_run {b k : ℕ} (hk : 0 < k) (q : BlockPrefixState b 
         simpa only [q', List.length_append, List.length_singleton, List.length_cons,
           List.length_nil, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using hv
       change (blockPrefixMachine hk).run (blockPrefixStep hk q a) v = _
-      rw [blockPrefixStep, dif_pos h, ih q' hv']
+      rw [blockPrefixStep, dite_eq_left h, ih q' hv']
       simp only [q', List.append_assoc, List.singleton_append]
     · have hnil : v = [] := by
         have hq := q.property

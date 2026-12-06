@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+@[expose] public section
 
 /-!
 # The asynchronous pairing tape
@@ -15,7 +17,7 @@ namespace Agafonov.Closing.Heads
 open MeasureTheory
 open scoped Classical
 
-private def pairingStep (a b : Fin 2) (s : ℕ × ℕ × ℕ) : ℕ × ℕ × ℕ :=
+def pairingStep (a b : Fin 2) (s : ℕ × ℕ × ℕ) : ℕ × ℕ × ℕ :=
   (s.1 + if a = b ∨ a = 1 then 1 else 0,
    s.2.1 + if a = b ∨ b = 1 then 1 else 0,
    s.2.2 + if a = b then 1 else 0)
@@ -68,7 +70,7 @@ theorem pairingEndpoints_strict (A B : ℕ → Fin 2) {i j : ℕ} (hij : i < j)
   rw [pairingRun_sync A B j hj]
   exact ⟨Nat.lt_succ_of_le ha, Nat.lt_succ_of_le hb⟩
 
-private def pairingAt (A B : ℕ → Fin 2) (j k : ℕ) : Prop :=
+def pairingAt (A B : ℕ → Fin 2) (j k : ℕ) : Prop :=
   pairingSync A B j ∧ (pairingRun A B (j + 1)).2.1 = k
 
 private theorem pairingAt_unique {A B : ℕ → Fin 2} {i j k : ℕ}
@@ -82,7 +84,7 @@ private theorem pairingAt_unique {A B : ℕ → Fin 2} {i j k : ℕ}
     rw [hi.2, hj.2] at h
     exact (lt_irrefl _ h).elim
 
-private noncomputable def maskedSource (A B U : ℕ → Fin 2) (j : ℕ) : Fin 2 := by
+noncomputable def maskedSource (A B U : ℕ → Fin 2) (j : ℕ) : Fin 2 := by
   classical
   let s := pairingRun A B (j + 1)
   exact U s.1 + if ∃ m : ℕ, s.2.2 = 2^m then A (j + 2) else 0
@@ -104,7 +106,7 @@ theorem pairingCopy_of_sync (A B U V : ℕ → Fin 2) (j : ℕ)
   have hs : pairingAt A B j (pairingRun A B (j + 1)).2.1 := ⟨h, rfl⟩
   have hn : ∃ i, pairingAt A B i (pairingRun A B (j + 1)).2.1 := ⟨j, hs⟩
   unfold pairingCopy
-  rw [dif_pos hn, pairingAt_unique (Classical.choose_spec hn) hs]
+  rw [dite_eq_left hn, pairingAt_unique (Classical.choose_spec hn) hs]
   rfl
 
 /-- The full tape has flag cells followed by one source and one copy cell. -/
@@ -186,15 +188,15 @@ private theorem pairingCopy_measurable {Ω : Type*} [MeasurableSpace Ω]
       ((⋃ j, E j)ᶜ ∩ ((fun z => V z k) ⁻¹' S)) := by
     ext z
     simp only [Set.mem_preimage, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
-      Set.mem_compl_iff, E, Set.mem_setOf_eq]
+      Set.mem_compl_iff, E, Set.mem_ofPred_eq]
     unfold pairingCopy
     by_cases hj : ∃ j, pairingAt (A z) (B z) j k
-    · rw [dif_pos hj, or_iff_left (fun h => h.1 hj)]
+    · rw [dite_eq_left hj, or_iff_left (fun h => h.1 hj)]
       constructor
       · exact fun hz => ⟨Classical.choose hj, Classical.choose_spec hj, hz⟩
       · rintro ⟨j, haj, hz⟩
         simpa only [pairingAt_unique (Classical.choose_spec hj) haj] using hz
-    · rw [dif_neg hj, or_iff_right (fun ⟨j,hj',_⟩ => hj ⟨j,hj'⟩)]
+    · rw [dite_eq_right hj, or_iff_right (fun ⟨j,hj',_⟩ => hj ⟨j,hj'⟩)]
       exact ⟨fun hz => ⟨hj,hz⟩, And.right⟩
   rw [he]
   exact (MeasurableSet.iUnion (fun j => (hE j).inter (hm j hS))).union
@@ -206,7 +208,7 @@ theorem pairingTape_measurable :
     Measurable (fun z : Fin 4 → ℕ → Fin 2 => pairingTape (z 0) (z 1) (z 2) (z 3)) := by
   have h (i : Fin 4) (n : ℕ) : Measurable (fun z : Fin 4 → ℕ → Fin 2 => z i n) :=
     (measurable_pi_apply n).comp (measurable_pi_apply i)
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro n
   have hb : n % 4 < 4 := Nat.mod_lt _ (by decide)
   generalize hmod : n % 4 = j at hb

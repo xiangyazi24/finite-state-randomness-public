@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegLangSound
+module
+public import Agafonov.Holzer.UniformRegLangSound
+@[expose] public section
 
 /-!
 # Compound soundness of the register-language compiler
@@ -27,11 +29,11 @@ theorem rCond_exec (L : UniformRegLayout k d (m + 2)) (w : List Bool)
   | lt i j =>
       simp only [RCond.compile]
       by_cases h : i = j
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         refine ⟨false, HeadExec.ret false p, ?_⟩
         subst h
         simp [RCond.holds]
-      · rw [dif_neg h]
+      · rw [dite_eq_right h]
         have hc : HeadExec w (uniformCompare (rTri L i j h)) p
             (uniformOrder (a i) (a j)) p :=
           (uniformCompare_iff _ w p p _ hp.2).mpr ⟨by
@@ -46,11 +48,11 @@ theorem rCond_exec (L : UniformRegLayout k d (m + 2)) (w : List Bool)
   | eq i j =>
       simp only [RCond.compile]
       by_cases h : i = j
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         refine ⟨true, HeadExec.ret true p, ?_⟩
         subst h
         simp [RCond.holds]
-      · rw [dif_neg h]
+      · rw [dite_eq_right h]
         have hc : HeadExec w (uniformCompare (rTri L i j h)) p
             (uniformOrder (a i) (a j)) p :=
           (uniformCompare_iff _ w p p _ hp.2).mpr ⟨by
@@ -123,15 +125,15 @@ theorem RRun.sound (L : UniformRegLayout k d (m + 2)) (w : List Bool)
   | dec i a h => exact sound_dec L w i a h
   | copy i j a hij =>
       unfold RCmd.compile
-      rw [dif_neg (fun e => hij e.symm)]
+      rw [dite_eq_right (fun e => hij e.symm)]
       exact sound_copy L w hij a
   | add i j a hij hlt =>
       unfold RCmd.compile
-      rw [dif_neg hij]
+      rw [dite_eq_right hij]
       exact sound_add L w hij a hlt
   | sub i j a hij hle =>
       unfold RCmd.compile
-      rw [dif_neg hij]
+      rw [dite_eq_right hij]
       exact sound_sub L w hij a hle
   | @iteT b c e a g hb hrun ih =>
       intro p hp

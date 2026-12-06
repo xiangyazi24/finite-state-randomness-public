@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.QuotaFiniteControl
-import Agafonov.Algthermo.SelectorCycles
+module
+public import Agafonov.Algthermo.QuotaFiniteControl
+public import Agafonov.Algthermo.SelectorCycles
+@[expose] public section
 
 /-!
 # Finite selection rules as observation-language drivers

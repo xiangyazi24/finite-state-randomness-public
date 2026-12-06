@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.SepLowerPairs
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.MultiheadLanguage.SepLowerPairs
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Excluding hybrid separated-run witnesses

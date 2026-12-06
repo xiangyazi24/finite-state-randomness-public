@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CompactStepApproximation
-import Agafonov.WeightedNormality
+module
+public import Agafonov.Kamae1973.CompactStepApproximation
+public import Agafonov.WeightedNormality
+@[expose] public section
 
 /-!
 # Reconstruction of compact normality from finite quantizations
@@ -154,7 +156,7 @@ theorem compactNormal_of_all_quantized
   classical
   intro r F hF
   let μ : Measure (Fin r → X) := Measure.pi (fun _ : Fin r => P)
-  haveI : IsProbabilityMeasure μ := by
+  have : IsProbabilityMeasure μ := by
     dsimp [μ]
     infer_instance
   let avgF : ℕ → ℝ := fun N =>

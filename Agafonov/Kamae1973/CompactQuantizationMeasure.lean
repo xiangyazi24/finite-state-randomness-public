@@ -1,10 +1,12 @@
-import Agafonov.Kamae1973.CompactRandomFillDefs
-import Agafonov.Kamae1973.RandomFill
-import Agafonov.StreamBlockCounts
-import Mathlib.Probability.ProductMeasure
-import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
-import Mathlib.MeasureTheory.Group.Arithmetic
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.Kamae1973.CompactRandomFillDefs
+public import Agafonov.Kamae1973.RandomFill
+public import Agafonov.StreamBlockCounts
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
+public import Mathlib.MeasureTheory.Group.Arithmetic
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Measure bridge for compact-alphabet random filling
@@ -75,8 +77,8 @@ theorem quantizationLetterMeasure_eq_map
             if a ∈ s then
               ENNReal.ofReal ((quantizationLetterLaw P q).prob a)
             else 0 := by
-          simp only [letterMeasure, Measure.finsetSum_apply,
-            Measure.smul_apply, smul_eq_mul, Measure.dirac_apply,
+          simp only [letterMeasure, sum_apply,
+            smul_apply, smul_eq_mul, Measure.dirac_apply,
             Set.indicator_apply, mul_ite, Pi.one_apply, mul_one, mul_zero]
       _ = ∑ a ∈ t, P (quantizationCell q a) := by
           rw [← Finset.sum_filter]
@@ -98,7 +100,7 @@ private theorem measurableSet_prefixMatch
         ⋂ j : Fin w.length,
           {z : ℕ → Fin b | z j.val = w.get j} := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, beq_iff_eq]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, beq_iff_eq]
     constructor
     · intro hz
       have hlist :
@@ -183,7 +185,7 @@ theorem weightedNormal_event_measurable
                 (blockCount z (List.ofFn w) n : ℝ) / (n : ℝ))
               atTop (𝓝 (p.wordMass (List.ofFn w)))} := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, IsWeightedNormal]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, IsWeightedNormal]
     constructor
     · intro hz k w
       exact hz (List.ofFn w)

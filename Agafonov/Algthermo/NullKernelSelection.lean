@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.SelectionOrder
-import Agafonov.Kamae1973.SelectorCounting
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.SelectionOrder
+public import Agafonov.Kamae1973.SelectorCounting
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Elementary consequences of affine null-kernel tests

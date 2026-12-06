@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgWin
-import Agafonov.Holzer.UnaryAlgLoopRun
-import Agafonov.Holzer.UnaryAlgStep
+module
+public import Agafonov.Holzer.UnaryAlgWin
+public import Agafonov.Holzer.UnaryAlgLoopRun
+public import Agafonov.Holzer.UnaryAlgStep
+@[expose] public section
 
 /-!
 # Select a winner in a represented far checkpoint (Holzer, Theorem 17)

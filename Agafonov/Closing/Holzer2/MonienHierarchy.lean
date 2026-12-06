@@ -1,8 +1,10 @@
-import Agafonov.Closing.Holzer2.PaddingCompression
-import Agafonov.Closing.Holzer2.TwoHeadPadding
-import Agafonov.Closing.Holzer2.Unpadding
-import Agafonov.Closing.Holzer2.UnaryNfaDiagonalProgram
-import Agafonov.Holzer.TrajectoryComparisons
+module
+public import Agafonov.Closing.Holzer2.PaddingCompression
+public import Agafonov.Closing.Holzer2.TwoHeadPadding
+public import Agafonov.Closing.Holzer2.Unpadding
+public import Agafonov.Closing.Holzer2.UnaryNfaDiagonalProgram
+public import Agafonov.Holzer.TrajectoryComparisons
+@[expose] public section
 
 /-!
 # The nondeterministic unary head hierarchy
@@ -17,7 +19,7 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer
 
-private abbrev UnaryNfa (k : ℕ) := HolzerUniformClass (Fin 1) k false false
+abbrev UnaryNfa (k : ℕ) := HolzerUniformClass (Fin 1) k false false
 
 private def SupportedUnaryNfa : Set (Set (List (Fin 1))) :=
   {L | (∃ k, L ∈ UnaryNfa k) ∧ ∀ w ∈ L, ∃ r, w.length = 2 ^ r}

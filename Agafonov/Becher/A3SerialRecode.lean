@@ -1,11 +1,13 @@
-import Agafonov.Becher.A3SerialCompilers
-import Agafonov.Becher.A2PrefixCodes
-import Agafonov.Becher.Bch54RecordInjection
-import Mathlib.Data.Fintype.OfMap
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3SerialCompilers
+public import Agafonov.Becher.A2PrefixCodes
+public import Agafonov.Becher.Bch54RecordInjection
+public import Mathlib.Data.Fintype.OfMap
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Serial output alphabet recoding
@@ -68,10 +70,10 @@ private theorem recode_cut_sound {d m : ℕ} (hm : 0 < m)
     (recodeCut hm b c).2.flatMap List.ofFn ++ (recodeCut hm b c).1.val =
       b.val ++ [c] := by
   by_cases h : (b.val ++ [c]).length = m
-  · rw [recodeCut,dif_pos h]
+  · rw [recodeCut,dite_eq_left h]
     change (List.ofFn (recodeVector (b.val ++ [c]) h) ++ []) ++ [] = _
     simp only [List.append_nil,recode_vector_word]
-  · rw [recodeCut,dif_neg h]
+  · rw [recodeCut,dite_eq_right h]
     rfl
 
 private theorem recode_feed_sound {d m : ℕ} (hm : 0 < m)
@@ -716,8 +718,8 @@ private theorem recode_rate {a d q m l : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d)
           ENNReal.ofReal K*(if c.cursor.left = 0 then 0 else
             ENNReal.ofReal L*((c.out.length : ℝ≥0∞)/(c.cursor.left : ℝ≥0∞)))
         by_cases hz : c.cursor.left = 0
-        · simp only [if_pos hz,mul_zero,le_refl]
-        · simp only [if_neg hz]
+        · simp only [ite_eq_left hz,mul_zero,le_refl]
+        · simp only [ite_eq_right hz]
           have hb := recode_length_bound hm code hlen K L hKpos.le hL.le hcost c
           have he := ENNReal.ofReal_le_ofReal hb
           rw [ENNReal.ofReal_natCast,ENNReal.ofReal_mul (mul_nonneg hKpos.le hL.le),
@@ -729,7 +731,7 @@ private theorem recode_rate {a d q m l : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d)
             _ = _ := by simp only [div_eq_mul_inv,mul_assoc]
   have hg : S.normalizedRatio ha ha x y = liminf g atTop := by
     unfold SerialTransducer.normalizedRatio
-    rw [if_pos hs]
+    rw [ite_eq_left hs]
     apply Filter.liminf_congr
     apply Filter.Eventually.of_forall
     intro t
@@ -746,7 +748,7 @@ private theorem recode_rate {a d q m l : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d)
   have hf : M.normalizedRatio ha hd x y = liminf f atTop := by
     dsimp only [f,L,recodeUnit]
     unfold SerialTransducer.normalizedRatio
-    rw [if_pos hacc]
+    rw [ite_eq_left hacc]
     congr 1
     funext t
     cases M.run x y t <;> simp

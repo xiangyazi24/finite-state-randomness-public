@@ -1,4 +1,6 @@
-import Agafonov.MatrixNormality.CaseTwoClaimFiveProbability
+module
+public import Agafonov.MatrixNormality.CaseTwoClaimFiveProbability
+@[expose] public section
 
 /-!
 # All-horizons maximal inequality for word supermartingales

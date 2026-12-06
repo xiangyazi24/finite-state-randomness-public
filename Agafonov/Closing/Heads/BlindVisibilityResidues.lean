@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindBlockExposure
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.Closing.Heads.BlindBlockExposure
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-!
 # Combining physical intervals and residues for blind visibility

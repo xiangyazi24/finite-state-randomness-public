@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorNoncontactStage
+module
+public import Agafonov.Closing.Heads.SelectorNoncontactStage
+@[expose] public section
 
 /-!
 # Finite union of all noncontact block capital tests

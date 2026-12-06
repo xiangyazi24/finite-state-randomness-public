@@ -1,12 +1,21 @@
-import Agafonov.MatrixNormality.SupportAutomaton
-import Agafonov.MatrixNormality.CaseTwoConclusion
-import Agafonov.MatrixNormality.WordProbBasics
-import Agafonov.WeightedNormalAlmostSure
-import Agafonov.WeightedNormality
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.MatrixNormality.SupportAutomaton
+public import Agafonov.MatrixNormality.CaseTwoConclusion
+public import Agafonov.MatrixNormality.WordProbBasics
+public import Agafonov.WeightedNormalAlmostSure
+public import Agafonov.WeightedNormality
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Measure.CompleteLattice
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Filter
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Module
+public import Mathlib.MeasureTheory.Measure.OuterMeasure
+public import Mathlib.MeasureTheory.Measure.Sum
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 open Filter Topology MeasureTheory
 
@@ -36,7 +45,7 @@ theorem prefixEvent_measurableSet {q N : ℕ}
   have hprefix :
       Measurable
         (fun x : ℕ → Fin q => fun k : Fin N => x k) :=
-    measurable_pi_lambda _ (fun k => measurable_pi_apply (k : ℕ))
+    Measurable.of_eval (fun k => measurable_pi_apply (k : ℕ))
   have hP : MeasurableSet {z : Fin N → Fin q | P z} :=
     (Set.toFinite _).measurableSet
   exact hprefix hP

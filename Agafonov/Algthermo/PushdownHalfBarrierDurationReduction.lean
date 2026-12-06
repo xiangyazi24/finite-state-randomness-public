@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.PushdownEntropyDurationReduction
-import Agafonov.Algthermo.PushdownHalfBarrierReduction
+module
+public import Agafonov.Algthermo.PushdownEntropyDurationReduction
+public import Agafonov.Algthermo.PushdownHalfBarrierReduction
+@[expose] public section
 
 /-! Reduction of both dimension inequalities to the finite supply of
 segment descriptions. -/

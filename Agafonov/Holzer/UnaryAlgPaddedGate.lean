@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgInitGate
-import Agafonov.Holzer.UnaryAlgLoopPadding
+module
+public import Agafonov.Holzer.UnaryAlgInitGate
+public import Agafonov.Holzer.UnaryAlgLoopPadding
+@[expose] public section
 
 /-!
 # The padded width gate for the unary hierarchy (Holzer, Theorem 17)
@@ -20,13 +22,13 @@ def paddedStatesE (n : ℕ) : Ex (Rn n) :=
   .add (.add (.const 3) (.mul (.const 3) q))
     (.mul (.mul (.const 2) q) (.mul q (.const (3 ^ (n + 1)))))
 
-private def paddedHalvingsE (n : ℕ) : Ex (Rn n) :=
+def paddedHalvingsE (n : ℕ) : Ex (Rn n) :=
   let p : Ex (Rn n) := .reg (rP2 n)
   let row : Ex (Rn n) := .add (.add (.const 1) p) (.const (2 * (n + 1)))
   .mul (.const 12)
     (.add (.add p (.const 2)) (.add p (.mul (.mul p (.const (3 ^ (n + 1)))) row)))
 
-private def paddedQuotientCmd (n : ℕ) : RMCmd (Rn n) n :=
+def paddedQuotientCmd (n : ℕ) : RMCmd (Rn n) n :=
   .seq (assign (envR n) (rP2 n) (paddedStatesE n)) <|
   .seq (assign (envR n) (rP2 n) (paddedHalvingsE n)) <|
   .seq (shrCmd (envR n) (rWd n) (rP2 n) (rX n) (rC n)) (clrR (rP2 n))
@@ -59,7 +61,7 @@ theorem startScalar_zero (w e i : ℕ) (hi : i < 80)
       have hwidth : rg n i ≠ rWd n := rg_ne (by omega) (by omega) hW
       have hcode : rg n i ≠ rE0 n := rg_ne (by omega) (by omega) hCode
       have hcount : rg n i ≠ rQ n := rg_ne (by omega) (by omega) hCount
-      rw [headerRegs, if_neg hwidth, if_neg hcode, if_neg hcount]
+      rw [headerRegs, ite_eq_right hwidth, ite_eq_right hcode, ite_eq_right hcount]
       split_ifs <;> rfl
     | succ k ih =>
       intro hk
@@ -211,9 +213,9 @@ theorem paddedGate_run (c : RMCmd (Rn n) n) (e : ℕ) (hW : 2 ≤ W) (he : 0 < e
   let s := startRM n W e
   have hcount : s.reg (rQ n) = codeQ e := startRM_count n W e
   by_cases hq : codeQ e = 0
-  · have hg : paddedCutoff n B e ≤ W := by simpa only [paddedCutoff, if_pos hq] using hcut
+  · have hg : paddedCutoff n B e ≤ W := by simpa only [paddedCutoff, ite_eq_left hq] using hcut
     obtain ⟨t, ht, hr⟩ := hnext hg
-    exact ⟨t, by simpa only [if_pos hg] using ht,
+    exact ⟨t, by simpa only [ite_eq_left hg] using ht,
       RMExec.ifZ_z (hcount.trans hq) hr⟩
   · have hqPos := Nat.pos_of_ne_zero hq
     let L := 12 * codeBits (n + 1) (totalStateCount (n + 1) (codeQ e))
@@ -248,7 +250,7 @@ theorem paddedGate_run (c : RMCmd (Rn n) n) (e : ℕ) (hW : 2 ≤ W) (he : 0 < e
         have hcmp := cmpCScan_run (B := B) (W := W) (M := M) (S := n)
           (rX n) .skip (.inc (rAccept n)) (.inc (rAccept n))
           limit shifted.reg (s.setReg (rAccept n) 1).reg (by
-            rw [if_neg hlt, hrestore]
+            rw [ite_eq_right hlt, hrestore]
             split_ifs <;> exact hinc)
         have hclear := clrR_run (B := B) (W := W) (M := M) (S := n)
           (rAccept n) (s.setReg (rAccept n) 1).reg
@@ -257,7 +259,7 @@ theorem paddedGate_run (c : RMCmd (Rn n) n) (e : ℕ) (hW : 2 ≤ W) (he : 0 < e
             (s.setReg_self (rAccept n) 0 hazero))
         rw [hback] at hclear
         obtain ⟨t, ht, hr⟩ := hnext hg
-        refine ⟨t, by simpa only [if_pos hg] using ht, RMExec.seq (hcmp.exec s.slot) ?_⟩
+        refine ⟨t, by simpa only [ite_eq_left hg] using ht, RMExec.seq (hcmp.exec s.slot) ?_⟩
         exact RMExec.ifZ_nz (show 0 < (s.setReg (rAccept n) 1).reg (rAccept n) by
           simp only [RMState.setReg, Function.update_self, Nat.zero_lt_one])
           (RMExec.seq (hclear.exec s.slot) hr)
@@ -266,9 +268,9 @@ theorem paddedGate_run (c : RMCmd (Rn n) n) (e : ℕ) (hW : 2 ≤ W) (he : 0 < e
           exact Nat.lt_of_not_ge (fun h => hg (htest.mpr h))
         have hcmp := cmpCScan_run (B := B) (W := W) (M := M) (S := n)
           (rX n) .skip (.inc (rAccept n)) (.inc (rAccept n)) limit shifted.reg s.reg (by
-            rw [if_pos hlt, hrestore]
+            rw [ite_eq_left hlt, hrestore]
             exact RunR.skip _)
-        exact ⟨s, by simp only [if_neg hg], RMExec.seq (hcmp.exec s.slot)
+        exact ⟨s, by simp only [ite_eq_right hg], RMExec.seq (hcmp.exec s.slot)
           (RMExec.ifZ_z hazero (RMExec.skip _))⟩
     obtain ⟨t, ht, htail⟩ := hfinish
     exact ⟨t, ht, RMExec.ifZ_nz (by rw [hcount]; exact hqPos) (RMExec.seq hquot htail)⟩
@@ -291,17 +293,17 @@ theorem paddedInitCmd_run (c : RMCmd (Rn n) n) (hW : 2 ≤ W)
         (fun hg => hnext e j he hj hg hs)
       refine ⟨t, ?_, hr⟩
       by_cases hg : paddedCutoff n B e ≤ W
-      · simpa only [Post, if_pos hg] using ht
-      · rw [if_neg hg] at ht
+      · simpa only [Post, ite_eq_left hg] using ht
+      · rw [ite_eq_right hg] at ht
         change (if paddedCutoff n B e ≤ W then Q e t else t.reg (rAccept n) = 0)
-        rw [if_neg hg, ht]
+        rw [ite_eq_right hg, ht]
         exact startScalar_zero W e 31 (by omega) (by omega) (by omega) (by omega) (by omega))
   refine ⟨e, j, t, he, hj, ?_, hr⟩
   by_cases hg : initCutoff n B e ≤ W
-  · simpa only [Post, if_pos hg] using ht
+  · simpa only [Post, ite_eq_left hg] using ht
   · have hpad : ¬ paddedCutoff n B e ≤ W := fun h =>
       hg ((initCutoff_le_paddedCutoff n B e).trans h)
-    simpa only [if_neg hg, if_neg hpad] using ht
+    simpa only [ite_eq_right hg, ite_eq_right hpad] using ht
 
 
 

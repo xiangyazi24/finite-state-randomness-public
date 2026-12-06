@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussComposition
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+@[expose] public section
 
 /-!
 # Preserve a finite observation across a Buss routine
@@ -15,7 +17,7 @@ noncomputable section
 
 variable {g t c : ℕ} {α : Type} [Fintype α]
 
-private def carryCode (α : Type) [Fintype α] (c : ℕ) :
+def carryCode (α : Type) [Fintype α] (c : ℕ) :
     α × Fin c ≃ Fin (Fintype.card (α × Fin c)) := Fintype.equivFin _
 
 /-- Carry a fixed finite value without modifying the local action table. -/

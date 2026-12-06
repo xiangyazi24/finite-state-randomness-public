@@ -1,7 +1,9 @@
-import Agafonov.Closing.Pushdown.RationalPaddingIndex
-import Agafonov.Closing.Pushdown.RationalPaddingLiftGambler
-import Agafonov.Algthermo.PushdownDimension
-import Agafonov.Algthermo.StorageMassBounds
+module
+public import Agafonov.Closing.Pushdown.RationalPaddingIndex
+public import Agafonov.Closing.Pushdown.RationalPaddingLiftGambler
+public import Agafonov.Algthermo.PushdownDimension
+public import Agafonov.Algthermo.StorageMassBounds
+@[expose] public section
 
 /-! # Real-time pushdown traces under periodic padding
 
@@ -42,14 +44,16 @@ theorem liftPad_noSilent
   change ((liftPadGambler G p q hp hq).table c.state c.top none).isSome = false
   rw [← hz]
   by_cases hi : i.2.val < p
-  · rw [liftPadGambler_table_kept G p q hp hq i.1 i.2 hi]
+  · have H := congrArg Option.isSome
+      (liftPadGambler_table_kept G p q hp hq i.1 i.2 hi c.top none)
+    refine H.trans ?_
     have hsrc := hs ⟨i.1,c.top,c.tail⟩
     change (G.table i.1 c.top none).isSome = false at hsrc
     cases ht : G.table i.1 c.top none with
     | none => rfl
-    | some v => simp_all
-  · rw [liftPadGambler_table_filler G p q hp hq i.1 i.2 (Nat.le_of_not_gt hi)]
-    rfl
+    | some v => simp [ht] at hsrc
+  · exact congrArg Option.isSome
+      (liftPadGambler_table_filler G p q hp hq i.1 i.2 (Nat.le_of_not_gt hi) c.top none)
 
 /-- A successful table lookup determines the entire stack replacement. -/
 private theorem paddingAdvance_of_table (M : Pushdown) (c : M.Config)
@@ -191,7 +195,7 @@ theorem liftPad_trace_realtime (hpq : p ≤ q)
     change (liftPadGambler G p q hp hq).toPushdown.control.trace v n = some (padConfig G p q hp hq (c r) i,n) at hprev
     change v[n]? = some (periodicPad p q 0 x n) at hv
     by_cases hi : i.val < p
-    · rw [if_pos hi] at hr
+    · rw [ite_eq_left hi] at hr
       have hrr : r+1 ≤ retainedRank p q N := by rw [← hr]; exact hR
       have hw := tape_get x (retainedRank p q N) r (by omega)
       have ha : G.toPushdown.control.advance (c r) (some (x r)) = some (c (r+1)) := by
@@ -209,10 +213,10 @@ theorem liftPad_trace_realtime (hpq : p ≤ q)
           cases hb
           exact hab
       have hstep := liftPad_read_kept G p q hp hq (c r) (c (r+1)) i hi (x r) ha
-      have hbit : periodicPad p q 0 x n = x r := if_pos hi
+      have hbit : periodicPad p q 0 x n = x r := ite_eq_left hi
       rw [Control.trace,hprev]
       simp [hsH,hv,hbit,hstep,hr,← hphase,i]
-    · rw [if_neg hi, Nat.add_zero] at hr
+    · rw [ite_eq_right hi, Nat.add_zero] at hr
       have hstep := liftPad_read_filler G p q hp hq (c r) i (Nat.le_of_not_gt hi)
         (periodicPad p q 0 x n)
       rw [Control.trace,hprev]

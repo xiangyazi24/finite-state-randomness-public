@@ -1,5 +1,7 @@
-import Agafonov.PositiveGamblerRisk
-import Mathlib.Data.ENNReal.BigOperators
+module
+public import Agafonov.PositiveGamblerRisk
+public import Mathlib.Basic.ENNReal.BigOperators
+@[expose] public section
 
 /-! Source-faithful finite-alphabet KL divergence with a genuine infinity branch.
 This module does not assert an identification with measure-theoretic `klDiv`. -/
@@ -28,7 +30,7 @@ when comparing a law with itself. -/
     exact (ne_of_gt hp) hz
   have he (a : Fin b) : α.prob a * Real.log (α.prob a / α.prob a) = 0 := by
     by_cases h : α.prob a = 0 <;> simp [h]
-  simp only [klBits, if_neg hn, he, Finset.sum_const_zero, zero_div, ENNReal.ofReal_zero]
+  simp only [klBits, ite_eq_right hn, he, Finset.sum_const_zero, zero_div, ENNReal.ofReal_zero]
 
 theorem klBits_of_zero (α β : LetterDistribution b) (a : Fin b)
     (hα : 0 < α.prob a) (hβ : β.prob a = 0) : α.klBits β = ∞ :=
@@ -37,7 +39,7 @@ theorem klBits_of_zero (α β : LetterDistribution b) (a : Fin b)
 theorem klBits_of_fullSupport_right (α β : LetterDistribution b) (hβ : β.FullSupport) :
     α.klBits β = ENNReal.ofReal
       ((∑ a, α.prob a * Real.log (α.prob a / β.prob a)) / Real.log 2) := by
-  rw [klBits, if_neg]
+  rw [klBits, ite_eq_right]
   rintro ⟨a, _, hz⟩
   exact (ne_of_gt (hβ a)) hz
 

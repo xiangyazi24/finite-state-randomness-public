@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3Serial
-import Mathlib.Logic.Relation
+module
+public import Agafonov.Becher.A3Serial
+public import Mathlib.Logic.Relation
+@[expose] public section
 
 /-!
 # Fairness, selection and shuffling: statement contracts

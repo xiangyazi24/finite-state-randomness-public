@@ -1,9 +1,11 @@
-import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.UniformSpace.Pi
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Constructions
-import Mathlib.Order.Filter.Finite
+module
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.UniformSpace.Pi
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Constructions
+public import Mathlib.Order.Filter.Finite
+@[expose] public section
 
 namespace Agafonov.Kamae1973
 
@@ -99,7 +101,7 @@ theorem exists_prefix_approx_unrestricted {X : Type*}
       ∀ ω : ℕ → X, |F ω - G (fun j : Fin r => ω j.val)| ≤ ε := by
   classical
   by_cases hX : Nonempty X
-  · letI : Nonempty X := hX
+  · let : Nonempty X := hX
     exact exists_prefix_approx F hF ε hε
   · refine ⟨0, (fun _ => 0), continuous_const, ?_⟩
     intro ω

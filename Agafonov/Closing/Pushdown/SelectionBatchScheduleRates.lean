@@ -1,6 +1,8 @@
-import Agafonov.Closing.Pushdown.SelectionBatchSchedule
-import Agafonov.Closing.Pushdown.SelectionOutputBias
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Closing.Pushdown.SelectionBatchSchedule
+public import Agafonov.Closing.Pushdown.SelectionOutputBias
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-! # Uniform selection and bias on arbitrary prefixes of repeated batches
 
@@ -62,8 +64,10 @@ private theorem selectedLength_le_input (w : Word) :
     · exact prefix_length _ _
     · intro i hi hj
       have H : w[i]? = some w[i] := List.getElem?_eq_getElem hj
-      change (List.ofFn (fun j : Fin w.length => (w[j.val]?).getD 0))[i] = w[i]
-      simp only [List.getElem_ofFn,H,Option.getD_some]
+      calc
+        _ = (w[i]?).getD 0 := List.getElem_ofFn
+          (f := fun j : Fin w.length => (w[j.val]?).getD 0) hi
+        _ = w[i] := by rw [H, Option.getD_some]
   simpa only [he] using selectedWord_tape_length_le macroSelector.decision x w.length
 
 /-- Exact selected length in one complete batch. -/
@@ -121,7 +125,12 @@ theorem completeBatchRates_append {u v : Word} (hR : batchReset u)
 theorem repeatBatch_rates (w : Word) (hR : batchReset w) (h : completeBatchRates w)
     (k : ℕ) : completeBatchRates (repeatBatch w k) := by
   induction k with
-  | zero => norm_num [completeBatchRates,repeatBatch,selectedWord]
+  | zero =>
+    change completeBatchRates ([] : Word)
+    have hs : selectedWord macroSelector.decision [] = [] := by
+      simpa only [prefix_zero] using
+        selectedWord_tape_zero macroSelector.decision (fun _ => 0)
+    norm_num [completeBatchRates, hs]
   | succ k ih =>
     exact completeBatchRates_append (repeatBatch_reset w hR k) ih h
 
@@ -130,7 +139,12 @@ theorem macroBatchLevel_rates (j : ℕ) : completeBatchRates (macroBatchLevel j)
 
 theorem macroBatchHorizon_rates (J : ℕ) : completeBatchRates (stageJoin macroBatchLevel J) := by
   induction J with
-  | zero => norm_num [completeBatchRates,selectedWord]
+  | zero =>
+    change completeBatchRates ([] : Word)
+    have hs : selectedWord macroSelector.decision [] = [] := by
+      simpa only [prefix_zero] using
+        selectedWord_tape_zero macroSelector.decision (fun _ => 0)
+    norm_num [completeBatchRates, hs]
   | succ J ih =>
     rw [stageJoin_succ]
     exact completeBatchRates_append (macroBatchHorizon_reset J) ih (macroBatchLevel_rates (J+1))

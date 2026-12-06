@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.BlockRootArithmetic
-import Agafonov.Closing.Order.PairGeometry
-import Agafonov.Algthermo.SelectedLetterBias
+module
+public import Agafonov.Closing.Order.BlockRootArithmetic
+public import Agafonov.Closing.Order.PairGeometry
+public import Agafonov.Algthermo.SelectedLetterBias
+@[expose] public section
 
 /-!
 # A finite-order null kernel for the multiplicative pair mask
@@ -37,7 +39,7 @@ theorem nullKernel_multiplicativeBlockSign
   have hQ : 0 < Q := kernelBlockLength_pos hh
   refine ⟨⟨1, fun t => (abs_multiplicativeBlockSign Q x t).le⟩, ?_⟩
   intro r hr f hf hs
-  letI : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
+  let : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
   obtain ⟨i, hi⟩ := exists_unique_block_root hh f hf (hs h (by simp))
   let g := blockAffineForm hQ f
   have H := multiplicative_affine_moment_of_unique_root x hx hmul g i hi
@@ -91,7 +93,7 @@ private theorem sum_period_starts {L : ℕ} (hL : 0 < L) (N : ℕ) :
     have hterm (i : ℕ) (hi : i ∈ Finset.range L) :
         (if (N * L + i) % L = 0 then (1 : ℝ) else 0) = if i = 0 then 1 else 0 := by
       rw [Nat.mul_comm N L, Nat.mul_add_mod, Nat.mod_eq_of_lt (Finset.mem_range.mp hi)]
-    rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq', if_pos (Finset.mem_range.mpr hL)]
+    rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq', ite_eq_left (Finset.mem_range.mpr hL)]
 
 /-- Each finite order admits a kernel with positive mask correlation for
 the multiplicative pair selector. -/
@@ -129,7 +131,7 @@ theorem biasedKernel_multiplicativePair
       rw [hG]
       change (if t % L = 0 then β (t / L) else 0) * β (t / L) =
         if t % L = 0 then 1 else 0
-      simp only [if_pos ht]
+      simp only [ite_eq_left ht]
       rw [← pow_two, ← sq_abs, abs_multiplicativeBlockSign]
       norm_num
     · simp [U, γ, progressionKernel, ht]

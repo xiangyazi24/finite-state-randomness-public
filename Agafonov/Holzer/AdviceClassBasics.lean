@@ -1,7 +1,9 @@
-import Agafonov.Holzer.HeadReverseHalf
-import Agafonov.Holzer.UniformToNonuniform
-import Agafonov.Holzer.ComplexityTheorems
-import Agafonov.Holzer.UniformCorollaries
+module
+public import Agafonov.Holzer.HeadReverseHalf
+public import Agafonov.Holzer.UniformToNonuniform
+public import Agafonov.Holzer.ComplexityTheorems
+public import Agafonov.Holzer.UniformCorollaries
+@[expose] public section
 
 /-!
 # Logarithmic space with advice and polynomial-size branching programs
@@ -43,7 +45,7 @@ def adviceDagAssignment {N n : ℕ} (a : List Bool)
   if hi : i.val < a.length then a[i.val]'hi
   else x ⟨i.val-a.length,by have hb := i.isLt; omega⟩
 
-private def adviceDagNode {N n b : ℕ} (a : List Bool)
+def adviceDagNode {N n b : ℕ} (a : List Bool)
     (h : N = a.length+n) : HolzerDagNode N b → HolzerDagNode n b
   | .query i l r =>
       if hi : i.val < a.length then .relay (if a[i.val]'hi then r else l)
@@ -80,13 +82,13 @@ theorem adviceDagSpecialize_edge {N n : ℕ} (a : List Bool)
   cases z with
   | query i l r =>
       by_cases hi : i.val < a.length
-      · simp only [adviceDagNode,dif_pos hi] at hv
+      · simp only [adviceDagNode,dite_eq_left hi] at hv
         change v = (if a[i.val]'hi then r else l) at hv
         change v = l ∨ v = r
         split at hv
         · exact Or.inr hv
         · exact Or.inl hv
-      · simp only [adviceDagNode,dif_neg hi] at hv
+      · simp only [adviceDagNode,dite_eq_right hi] at hv
         exact hv
   | split l r => exact hv
   | relay r => exact hv
@@ -116,8 +118,8 @@ theorem adviceDagSpecialize_det {N n : ℕ} (a : List Bool)
   cases z with
   | query i l r =>
       by_cases hi : i.val < a.length
-      · simp only [adviceDagNode,dif_pos hi]
-      · simp only [adviceDagNode,dif_neg hi]
+      · simp only [adviceDagNode,dite_eq_left hi]
+      · simp only [adviceDagNode,dite_eq_right hi]
   | split l r => exact hu
   | relay r => trivial
   | accept => trivial
@@ -136,8 +138,8 @@ theorem adviceDagSpecialize_step {N n : ℕ} (a : List Bool)
   cases z with
   | query i l r =>
       by_cases hi : i.val < a.length
-      · simp only [adviceDagNode,adviceDagAssignment,dif_pos hi]
-      · simp only [adviceDagNode,adviceDagAssignment,dif_neg hi]
+      · simp only [adviceDagNode,adviceDagAssignment,dite_eq_left hi]
+      · simp only [adviceDagNode,adviceDagAssignment,dite_eq_right hi]
   | split l r => rfl
   | relay r => rfl
   | accept => rfl
@@ -207,13 +209,13 @@ theorem adviceDagAssignment_append {N : ℕ} (a w : List Bool)
     rw [List.length_append]
     omega
   by_cases hi : i.val < a.length
-  · rw [adviceDagAssignment,dif_pos hi]
+  · rw [adviceDagAssignment,dite_eq_left hi]
     change a[i.val]'hi = (a++w)[i.val]'hz
-    rw [List.getElem_append hz,dif_pos hi]
+    rw [List.getElem_append hz,dite_eq_left hi]
   · have hj : i.val-a.length < w.length := by omega
-    rw [adviceDagAssignment,dif_neg hi]
+    rw [adviceDagAssignment,dite_eq_right hi]
     change w[i.val-a.length]'hj = (a++w)[i.val]'hz
-    rw [List.getElem_append hz,dif_neg hi]
+    rw [List.getElem_append hz,dite_eq_right hi]
 
 /-- Word-level acceptance for an arbitrary source program of
 the specified total length (Holzer, Theorem 24). -/

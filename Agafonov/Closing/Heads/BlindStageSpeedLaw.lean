@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.ToggleFairSpeed
-import Agafonov.Closing.Heads.StoppedReplayMass
+module
+public import Agafonov.Closing.Heads.ToggleFairSpeed
+public import Agafonov.Closing.Heads.StoppedReplayMass
+@[expose] public section
 
 /-!
 # Fair speed bounds for the physical blind stage

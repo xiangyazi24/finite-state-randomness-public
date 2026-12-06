@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgIter
-import Agafonov.Holzer.UnaryAlgBnd
-import Agafonov.Holzer.UnaryDiag
+module
+public import Agafonov.Holzer.UnaryAlgIter
+public import Agafonov.Holzer.UnaryAlgBnd
+public import Agafonov.Holzer.UnaryDiag
+@[expose] public section
 
 /-!
 # Shifts and powers of two on registers (Theorem 17, register layer)
@@ -88,7 +90,7 @@ theorem shr_run (E : Env R) (rE rP rX rC : Fin R)
     rw [hev]
     simp only [f, Function.update_apply]
     split_ifs <;> simp_all
-    all_goals omega
+    omega
   have hw := countedWhile_run (B := B) (W := W) (M := M) (S := S) (r := rC) (x rP) f
     (by simp [f]) (fun i hi => by rw [hfC]; omega) hs
   refine RunR.seq h1 (Ex.RunR_of_eq hw ?_)
@@ -158,7 +160,7 @@ theorem pow2_run (E : Env R) (rP rY rC : Fin R)
     rw [hev]
     simp only [f, Function.update_apply]
     split_ifs <;> simp_all
-    all_goals omega
+    omega
   have hw := countedWhile_run (B := B) (W := W) (M := M) (S := S) (r := rC) (x rP) f
     (by simp [f]) (fun i hi => by rw [hfC]; omega) hs
   refine RunR.seq h1 (Ex.RunR_of_eq hw ?_)

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgInv
+module
+public import Agafonov.Holzer.UnaryAlgInv
+@[expose] public section
 
 /-!
 # The jump on algorithm states (Theorem 17, upper bound)
@@ -49,7 +51,7 @@ theorem safe_of_le {N q x T : ℕ} {d : ℤ} (hf1 : 2 * q + 2 < x) (hf2 : 2 * q 
     rw [e]
     unfold hV at hT
     by_cases hm : (0 : ℤ) < m
-    · rw [if_pos hm] at hT
+    · rw [ite_eq_left hm] at hT
       generalize T * m = P at hT ⊢
       omega
     · have : m = 0 := by omega
@@ -61,7 +63,7 @@ theorem safe_of_le {N q x T : ℕ} {d : ℤ} (hf1 : 2 * q + 2 < x) (hf2 : 2 * q 
     rw [e]
     unfold hV at hT
     have hm : ¬ (0 : ℤ) < -(m : ℤ) := by omega
-    rw [if_neg hm] at hT
+    rw [ite_eq_right hm] at hT
     generalize T * m = P at hT ⊢
     omega
 
@@ -78,14 +80,14 @@ theorem anchor_arith {N q x : ℕ} {d : ℤ} (hd : d ≠ 0) (h1 : 2 * q + 2 < x)
     rw [Int.natAbs_natCast]
     have hdiv := Nat.div_add_mod (hV N q (m : ℤ) x) m
     have hV' : hV N q (m : ℤ) x = N - x - (q + 1) := by
-      unfold hV; rw [if_pos hm']
+      unfold hV; rw [ite_eq_left hm']
     have e : ((hV N q (m : ℤ) x / m : ℕ) : ℤ) * (m : ℤ) =
         ((m * (hV N q (m : ℤ) x / m) : ℕ) : ℤ) := by push_cast; ring
     rw [e]
     have hd1 : decide (0 < (m : ℤ)) = true := decide_eq_true hm'
     rw [hd1]
     unfold apos
-    simp only [if_true]
+    simp only [ite_true]
     generalize hV N q (m : ℤ) x / m = P at hdiv ⊢
     generalize hV N q (m : ℤ) x % m = R at hdiv ⊢
     omega
@@ -97,14 +99,14 @@ theorem anchor_arith {N q x : ℕ} {d : ℤ} (hd : d ≠ 0) (h1 : 2 * q + 2 < x)
     rw [Int.natAbs_neg, Int.natAbs_natCast]
     have hdiv := Nat.div_add_mod (hV N q (-(m : ℤ)) x) m
     have hV' : hV N q (-(m : ℤ)) x = x - (q + 1) := by
-      unfold hV; rw [if_neg hm']
+      unfold hV; rw [ite_eq_right hm']
     have e : ((hV N q (-(m : ℤ)) x / m : ℕ) : ℤ) * -(m : ℤ) =
         -((m * (hV N q (-(m : ℤ)) x / m) : ℕ) : ℤ) := by push_cast; ring
     rw [e]
     have hd1 : decide (0 < -(m : ℤ)) = false := decide_eq_false hm'
     rw [hd1]
     unfold apos
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     generalize hV N q (-(m : ℤ)) x / m = P at hdiv ⊢
     generalize hV N q (-(m : ℤ)) x % m = R at hdiv ⊢
     omega

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindClassAtoms
-import Agafonov.Closing.Heads.FiniteClassOccupation
-import Agafonov.Algthermo.QuotaReplayQueue
+module
+public import Agafonov.Closing.Heads.BlindClassAtoms
+public import Agafonov.Closing.Heads.FiniteClassOccupation
+public import Agafonov.Algthermo.QuotaReplayQueue
+@[expose] public section
 
 /-!
 # Occupation of the erased blind-chain displacement
@@ -41,11 +43,11 @@ theorem blindRelativeDisplacement_add {k : ℕ} (F : FeedbackTable k) (hF : Sour
         if x n = 1 then 0 else ((!(blindDriftStateOf F x n).2).toNat : ℤ))
     unfold rel
     by_cases h : x n = 1
-    · simp only [blindDriftIncrement,if_pos h,sub_zero] at H ⊢
+    · simp only [blindDriftIncrement,ite_eq_left h,sub_zero] at H ⊢
       exact_mod_cast (show (((feedbackRun F x (n+1)).1 : ℝ)-(toggleRun x (n+1)).2) =
         (((feedbackRun F x n).1 : ℝ)-(toggleRun x n).2)+
           ((blindDriftTable F (blindDriftStateOf F x n).1 (x n)).toNat : ℝ) by linarith only [H])
-    · simp only [blindDriftIncrement,if_neg h] at H ⊢
+    · simp only [blindDriftIncrement,ite_eq_right h] at H ⊢
       exact_mod_cast (show (((feedbackRun F x (n+1)).1 : ℝ)-(toggleRun x (n+1)).2) =
         (((feedbackRun F x n).1 : ℝ)-(toggleRun x n).2)+
           (((blindDriftTable F (blindDriftStateOf F x n).1 (x n)).toNat : ℝ)-
@@ -121,8 +123,8 @@ theorem blindDrift_strideBand_tail_uniform (k : ℕ) (F : List (Fin 2 × Bool) �
       Classical.choose (blindClass_strideBand_tail k F C hC) else 0
   have hA (C : Finset BlindDriftState) : 0 ≤ A C := by
     by_cases hC : ClosedLetterClass (blindDriftStep k F) C
-    · simpa only [A,dif_pos hC] using (Classical.choose_spec (blindClass_strideBand_tail k F C hC)).1.le
-    · simp only [A,dif_neg hC,le_refl]
+    · simpa only [A,dite_eq_left hC] using (Classical.choose_spec (blindClass_strideBand_tail k F C hC)).1.le
+    · simp only [A,dite_eq_right hC,le_refl]
   let B := 1+∑ C ∈ Cset, A C
   have hB : 0 < B := add_pos_of_pos_of_nonneg (by norm_num) (Finset.sum_nonneg (fun C _ => hA C))
   refine ⟨B,hB,?_⟩
@@ -137,7 +139,7 @@ theorem blindDrift_strideBand_tail_uniform (k : ℕ) (F : List (Fin 2 × Bool) �
   have hbound := (Classical.choose_spec (blindClass_strideBand_tail k F C hC)).2 s a d w n y t
   rw [show Classical.choose (blindClass_strideBand_tail k F C hC) = A C by
     unfold A
-    rw [dif_pos hC]] at hbound
+    rw [dite_eq_left hC]] at hbound
   apply (measure_mono ?_).trans hbound
   intro x hx
   have hκ : (w : ℝ)*(A C)/Real.sqrt ((d : ℝ)+1) ≤ κ :=

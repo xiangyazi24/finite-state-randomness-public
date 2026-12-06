@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.PushdownDimension
-import Agafonov.Algthermo.PushdownClassInclusion
-import Agafonov.Algthermo.FiniteTurnControl
+module
+public import Agafonov.Algthermo.PushdownDimension
+public import Agafonov.Algthermo.PushdownClassInclusion
+public import Agafonov.Algthermo.FiniteTurnControl
+@[expose] public section
 
 /-! A stable singleton start can implement an early gambler without changing
 its first wager or any subsequent defined snapshot. -/
@@ -53,11 +55,13 @@ private theorem stable_advance (G : PushdownGambler) (c : G.toPushdown.Config)
     (stableEarly G).toPushdown.control.advance (stableConfig G c) e =
       (G.toPushdown.control.advance c e).map (stableConfig G) := by
   cases ht : G.table c.state c.top e with
-  | none => simp [stableEarly, stableConfig, Pushdown.control, firstTable, ht]
+  | none =>
+    simp [stableEarly, stableConfig, Pushdown.control, firstTable, ht]
+    rfl
   | some p =>
     obtain ⟨q, l⟩ := p
     cases h : l ++ c.tail <;>
-      simp [stableEarly, stableConfig, Pushdown.control, firstTable, ht, h] <;> erw [h]
+      simp [stableEarly, stableConfig, Pushdown.control, firstTable, ht, h] <;> erw [h] <;> rfl
 
 private theorem stable_trace_one (G : PushdownGambler) (b : Bit) (v : Word) :
     (stableEarly G).toPushdown.control.trace (b :: v) 1 =

@@ -1,5 +1,7 @@
-import Agafonov.Target
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+public import Agafonov.Target
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

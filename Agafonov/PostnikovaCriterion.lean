@@ -1,5 +1,7 @@
-import Agafonov.PostnikovaContext
-import Agafonov.WeightedTransition
+module
+public import Agafonov.PostnikovaContext
+public import Agafonov.WeightedTransition
+@[expose] public section
 
 /-!
 # Postnikova's suffix-context criterion

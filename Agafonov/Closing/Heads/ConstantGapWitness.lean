@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.StoppedSelectionWitness
+module
+public import Agafonov.Closing.Heads.StoppedSelectionWitness
+@[expose] public section
 
 /-!
 # The constant-gap branch of the selection witness
@@ -38,10 +40,10 @@ private theorem gapShift_eq (x : ℕ → Fin 2) (d n : ℕ) (hn : d≤n) :
   funext i
   have hi := i.isLt
   by_cases h : i.val+1<d
-  · simp only [gapShift,dif_pos h,gapBuffer]
+  · simp only [gapShift,dite_eq_left h,gapBuffer]
     congr 1
     omega
-  · simp only [gapShift,dif_neg h,gapBuffer]
+  · simp only [gapShift,dite_eq_right h,gapBuffer]
     congr 1
     omega
 
@@ -110,7 +112,7 @@ private theorem gapGuard_simulates {q : ℕ} (R : SelectionRule 2 1 (Fin q))
         S.run S.start (prefixList y (n+1)) =
           some (Sum.inr ((R.run y (n+1)).1,gapBuffer y d (n+1)))
       rw [hactual,hguard,hmove]
-      simp only [Bool.toNat_true,if_true,and_true]
+      simp only [Bool.toNat_true,ite_true,and_true]
       omega
   constructor
   · intro n hn

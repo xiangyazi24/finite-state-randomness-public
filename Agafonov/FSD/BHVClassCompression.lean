@@ -1,5 +1,7 @@
-import Agafonov.FSD.BHVMachineCompression
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+public import Agafonov.FSD.BHVMachineCompression
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Log loss and compression for sequence classes
@@ -118,7 +120,7 @@ private theorem class_comparison {A P C : Type*} [Nonempty C]
     (⨅ q, ⨆ x, p q x).toReal = (⨅ c, ⨆ x, r c x) := by
   classical
   by_cases hn : Nonempty A
-  · letI : Nonempty A := hn
+  · let : Nonempty A := hn
     obtain ⟨a⟩ := hn
     let R (c : C) := ⨆ x, r c x
     let D : ℝ≥0∞ := ⨅ q, ⨆ x, p q x
@@ -154,11 +156,11 @@ private theorem class_comparison {A P C : Type*} [Nonempty C]
       rw [← ENNReal.ofReal_add (add_nonneg ENNReal.toReal_nonneg (half_pos hε).le)
         (half_pos hε).le, add_assoc, add_halves] at hx
       exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg ENNReal.toReal_nonneg hε.le)).mp hx
-  · letI : IsEmpty A := not_nonempty_iff.mp hn
+  · let : IsEmpty A := not_nonempty_iff.mp hn
     have hP : Nonempty P := by
       obtain ⟨q, _⟩ := hp (Classical.choice (inferInstance : Nonempty C)) 1 one_pos
       exact ⟨q⟩
-    letI : Nonempty P := hP
+    let : Nonempty P := hP
     have he (c : C) : (⨆ x, r c x) = 0 := by
       change sSup (Set.range (r c)) = _
       rw [Set.range_eq_empty, Real.sSup_empty]
@@ -168,7 +170,7 @@ private theorem class_comparison {A P C : Type*} [Nonempty C]
 rates over single information-lossless compressors (BHV Theorem 5.5). -/
 theorem classDimensionCompression_holds : classDimensionCompressionStatement := by
   intro X
-  letI : Nonempty {C : Compressor // C.IL} := ⟨⟨Compressor.copy, Compressor.copy_il⟩⟩
+  let : Nonempty {C : Compressor // C.IL} := ⟨⟨Compressor.copy, Compressor.copy_il⟩⟩
   constructor
   · apply class_comparison (fun (P : FinitePredictor) (S : X) => P.predictor.lowerLoss S.val)
       (fun (C : {C : Compressor // C.IL}) (S : X) => C.val.ratio S.val)

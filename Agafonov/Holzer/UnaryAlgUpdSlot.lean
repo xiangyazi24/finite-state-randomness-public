@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgChain
-import Agafonov.Holzer.UnaryAlgDivEx
-import Agafonov.Holzer.UnaryAlgAffRT
+module
+public import Agafonov.Holzer.UnaryAlgChain
+public import Agafonov.Holzer.UnaryAlgDivEx
+public import Agafonov.Holzer.UnaryAlgAffRT
+@[expose] public section
 
 /-!
 # Updating a slot by an exact affine quotient (Theorem 17, upper bound)
@@ -301,10 +303,10 @@ theorem us_aff2 (B : ℕ) (j1 j2 : Fin n) (hj : j1 ≠ j2) :
   have hfr := us_frame_aff (B := B) hg hout
   obtain ⟨X, C, hX, heq, h5, h11, hCK, _, _, _, hsl⟩ := hout
   refine ⟨s', ⟨hfr, ?_, ?_, ?_, ?_⟩, hex⟩
-  · rw [if_pos rfl] at hsl
+  · rw [ite_eq_left rfl] at hsl
     rw [hsl]
     exact hX
-  · rw [if_pos rfl] at hsl
+  · rw [ite_eq_left rfl] at hsl
     rw [hsl, h5, h11]
     exact heq
   · rw [h11]
@@ -323,10 +325,10 @@ theorem us_aff1 (B : ℕ) (j : Fin n) :
   have hfr := us_frame_aff (B := B) hg hout
   obtain ⟨X, C, hX, heq, h5, h11, hCK, _, _, _, hsl⟩ := hout
   refine ⟨s', ⟨hfr, ?_, ?_, ?_, ?_⟩, hex⟩
-  · rw [if_pos rfl] at hsl
+  · rw [ite_eq_left rfl] at hsl
     rw [hsl]
     exact hX
-  · rw [if_pos rfl] at hsl
+  · rw [ite_eq_left rfl] at hsl
     rw [hsl, h5, h11]
     exact heq
   · rw [h11]

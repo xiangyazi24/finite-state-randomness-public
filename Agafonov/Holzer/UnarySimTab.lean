@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryHit
+module
+public import Agafonov.Holzer.UnaryHit
+@[expose] public section
 
 /-!
 # Pure table machines and the all-interior jump
@@ -43,7 +45,7 @@ def fS (t : Tab k) (s : ℕ) : Option (ℕ × (Fin k → Fin 3)) := t.act s (fun
 
 theorem vw_interior {N x : ℕ} (h0 : 0 < x) (h1 : x < N) : vw N x = 1 := by
   unfold vw
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem step_interior {N : ℕ} (t : Tab k) {s : ℕ} {x : Fin k → ℕ}
     (hint : ∀ i, 0 < x i ∧ x i < N) {s' : ℕ} {m : Fin k → Fin 3}

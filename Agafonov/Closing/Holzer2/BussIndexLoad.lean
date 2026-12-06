@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussComposition
-import Agafonov.Closing.Holzer2.BussLengthRuler
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+public import Agafonov.Closing.Holzer2.BussLengthRuler
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-! # Load a reversed field onto the random-access tape -/
 
@@ -8,17 +10,17 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer Agafonov.Holzer.Logspace
 
-private abbrev IndexLoadCell := Option (Bool ⊕ Fin 1)
-private abbrev IndexLoadHeads := Fin 6 → ℕ
-private abbrev IndexLoadCells := Fin 6 → ℕ → IndexLoadCell
+abbrev IndexLoadCell := Option (Bool ⊕ Fin 1)
+abbrev IndexLoadHeads := Fin 6 → ℕ
+abbrev IndexLoadCells := Fin 6 → ℕ → IndexLoadCell
 
-private def indexLoadMoves (seen : Fin 6 → IndexLoadCell) (bit : Option Bool)
+def indexLoadMoves (seen : Fin 6 → IndexLoadCell) (bit : Option Bool)
     (source target : Move) : Fin 6 → IndexLoadCell × Move :=
   fun i => if i = 0 then
       ((match bit with | some b => some (.inl b) | none => seen i), target)
     else (seen i, if i = 3 ∨ i = 4 then source else if i = 5 then target else .stay)
 
-private def indexLoadTable (state : Fin 3) (seen : Fin 6 → IndexLoadCell) :
+def indexLoadTable (state : Fin 3) (seen : Fin 6 → IndexLoadCell) :
     Option (Fin 3 × (Fin 6 → IndexLoadCell × Move)) :=
   if state = 0 then
     match seen 4 with
@@ -37,7 +39,7 @@ abbrev bussIndexLoad : BussRoutine 1 4 3 where
   query := fun _ => false
   next := fun state seen _ => indexLoadTable state seen
 
-private def indexLoadConfig (heads : IndexLoadHeads) (cells : IndexLoadCells)
+def indexLoadConfig (heads : IndexLoadHeads) (cells : IndexLoadCells)
     (index : ℕ → IndexLoadCell) (p q : ℕ) (state : Fin 3) :
     HolzerLogtimeConfig bussIndexLoad.toMachine :=
   ⟨state, fun i => if i = 0 ∨ i = 5 then q else if i = 3 ∨ i = 4 then p else heads i,
@@ -104,7 +106,7 @@ private theorem indexLoadStep_copy (w : List Bool) (time : ℕ)
   have ha : holzerLogtimeAction bussIndexLoad.toMachine w time z =
       some (if p = 0 then 1 else 0, indexLoadMoves (indexLoadSeen z) (some b) .left .right) := by
     change indexLoadTable 0 (indexLoadSeen z) = _
-    simp only [indexLoadTable, if_true, hs, hm]
+    simp only [indexLoadTable, ite_true, hs, hm]
   change bussStep bussIndexLoad.toMachine w time z = _
   rewrite [bussStep, ha]
   exact congrArg some (indexLoadWrite heads cells index p q 0
@@ -129,19 +131,19 @@ private theorem indexLoadOverlay_push (prior : ℕ → IndexLoadCell) (written :
   · have hlt : i < (written ++ [b]).length := by
       rw [List.length_append, List.length_singleton]
       omega
-    rw [Function.update_of_ne hi.ne, indexLoadOverlay, if_pos hi, indexLoadOverlay,
-      if_pos hlt, List.getElem?_append_left hi]
+    rw [Function.update_of_ne hi.ne, indexLoadOverlay, ite_eq_left hi, indexLoadOverlay,
+      ite_eq_left hlt, List.getElem?_append_left hi]
   · have hlt : written.length < (written ++ [b]).length := by
       rw [List.length_append, List.length_singleton]
       omega
-    rewrite [Function.update_self, indexLoadOverlay, if_pos hlt, List.getElem?_append_right le_rfl,
+    rewrite [Function.update_self, indexLoadOverlay, ite_eq_left hlt, List.getElem?_append_right le_rfl,
       Nat.sub_self]
     rfl
   · have hn : ¬ i < (written ++ [b]).length := by
       rw [List.length_append, List.length_singleton]
       omega
-    rw [Function.update_of_ne (Ne.symm hi.ne), indexLoadOverlay, if_neg (Nat.not_lt_of_ge hi.le),
-      indexLoadOverlay, if_neg hn]
+    rw [Function.update_of_ne (Ne.symm hi.ne), indexLoadOverlay, ite_eq_right (Nat.not_lt_of_ge hi.le),
+      indexLoadOverlay, ite_eq_right hn]
 
 private theorem indexLoadFirst (M : HolzerLogtimeMachine) (w : List Bool) (time : ℕ)
     (z z' : HolzerLogtimeConfig M) (h : bussStep M w time z = some z') (steps : ℕ) :
@@ -186,7 +188,7 @@ private theorem indexLoadCopy (w : List Bool) (time : ℕ) (heads : IndexLoadHea
         exact indexLoadStep_retract w (time + 1) heads cells
           (indexLoadOverlay (cells 0) (written ++ [b])) 0 (written ++ [b]).length
       · have hpos : rest.length ≠ 0 := Nat.ne_of_gt (List.length_pos_iff.mpr hn)
-        rw [if_neg hpos]
+        rw [ite_eq_right hpos]
         exact ih (time := time + 1) (written := written ++ [b]) hn htail
 
 /-- A nonempty little-endian source is copied to an MSB-first query
@@ -205,10 +207,10 @@ theorem bussIndexLoad_continue (w : List Bool) (time : ℕ) (heads : Fin 6 → �
       bits.reverse[i]?.map Sum.inl := by
     funext i
     by_cases hi : i < bits.reverse.length
-    · rw [indexLoadOverlay, if_pos hi]
+    · rw [indexLoadOverlay, ite_eq_left hi]
     · have hge : bits.reverse.length ≤ i := Nat.le_of_not_gt hi
       have hb := hblank i (by simpa only [List.length_reverse] using hge)
-      rewrite [indexLoadOverlay, if_neg hi, hb, List.getElem?_eq_none_iff.mpr hge]
+      rewrite [indexLoadOverlay, ite_eq_right hi, hb, List.getElem?_eq_none_iff.mpr hge]
       rfl
   have h := indexLoadCopy w time heads cells bits [] hne hsrc hmirror
   rw [List.nil_append, List.length_nil, Nat.zero_add, hstart, hfinish] at h
@@ -233,7 +235,7 @@ theorem bussIndexLoad_exit_tapes (heads : Fin 6 → ℕ)
   refine ⟨rfl, rfl, rfl, rfl, rfl, ?_⟩
   intro i hi
   change (if i = 0 then (fun p => bits.reverse[p]?.map Sum.inl) else cells i) = cells i
-  rw [if_neg hi]
+  rw [ite_eq_right hi]
 
 
 end Agafonov.Closing.Holzer2

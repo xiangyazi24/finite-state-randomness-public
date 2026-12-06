@@ -1,11 +1,13 @@
-import Agafonov.Becher.A3TheoremOne
-import Agafonov.Becher.A2PrefixCodes
-import Agafonov.Algthermo.AffineProbeScores
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.NormalGambler
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3TheoremOne
+public import Agafonov.Becher.A2PrefixCodes
+public import Agafonov.Algthermo.AffineProbeScores
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.NormalGambler
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # A positive coding score from a locally defective row
@@ -120,7 +122,7 @@ private theorem row_marginal {a q : ℕ} (M : CompleteDriver a a (Fin q))
     _ = _ := by
       rw [Fintype.sum_prod_type]
       rw [Finset.sum_eq_single p]
-      · simp only [score,if_pos rfl,mul_one,rowFrequency,z]
+      · simp only [score,ite_eq_left rfl,mul_one,rowFrequency,z]
       · intro u _ hu
         simp [score,hu]
       · intro hp
@@ -164,7 +166,7 @@ private theorem row_tag_frequency {a q : ℕ} (M : CompleteDriver a a (Fin q))
 
 private theorem observation_simplex {a q : ℕ} (obs : ℕ → Fin q × Fin a) (n : ℕ) (hn : 0 < n) :
     (fun e : Fin q × Fin a => Algthermo.frequency
-      (fun t => obs t = e) n) ∈ stdSimplex ℝ (Fin q × Fin a) := by
+      (fun t => obs t = e) n) ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin q × Fin a) := by
   constructor
   · intro e
     exact (Algthermo.frequency_mem_unitInterval _ _).1
@@ -196,7 +198,7 @@ private theorem gain_of_observation {a q : ℕ} (ha : 2 ≤ a)
     (∑ j : Fin a, Algthermo.frequency (fun t => obs t = (p,j)) n)/(a : ℝ)
   have hsimplex (n : ℕ) (hn : 0 < n) :
       (fun e : Fin q × Fin a => Algthermo.frequency (fun t => obs t = e) n) ∈
-        stdSimplex ℝ (Fin q × Fin a) := observation_simplex obs n hn
+        Agafonov.Closing.Migrate.probabilitySimplex (Fin q × Fin a) := observation_simplex obs n hn
   have hex : ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ, ∃ n ≥ N, ε ≤ dist (D n) 0 := by
     by_contra hn
     apply hnot
@@ -213,7 +215,7 @@ private theorem gain_of_observation {a q : ℕ} (ha : 2 ≤ a)
   have hcut (n : ℕ) : n+1 ≤ cut n := (Classical.choose_spec (hcutexists (n+1))).1
   have hdist (n : ℕ) : ε ≤ dist (D (cut n)) 0 :=
     (Classical.choose_spec (hcutexists (n+1))).2
-  obtain ⟨v,hv,φ,hφ,hlim⟩ := (isCompact_stdSimplex ℝ (Fin q × Fin a)).tendsto_subseq
+  obtain ⟨v,hv,φ,hφ,hlim⟩ := (Agafonov.Closing.Migrate.isCompact_probabilitySimplex (Fin q × Fin a)).tendsto_subseq
     (fun n => hsimplex (cut n) ((Nat.succ_pos n).trans_le (hcut n)))
   let f := cut ∘ φ
   have hcutlim : Tendsto cut atTop atTop := by
@@ -240,7 +242,7 @@ private theorem gain_of_observation {a q : ℕ} (ha : 2 ≤ a)
     if e.1=p then Real.log ((a : ℝ)*r.prob e.2) else 0
   have hs : 0 < ∑ e, v e * score e := by
     rw [Fintype.sum_prod_type,Finset.sum_eq_single p]
-    · simpa only [score,if_pos rfl] using hgain
+    · simpa only [score,ite_eq_left rfl] using hgain
     · intro s _ hs
       simp [score,hs]
     · intro hp
@@ -324,6 +326,9 @@ theorem coding_primary_defect_score {a b q : ℕ} (ha : 2 ≤ a)
     apply congrArg (fun k : ℕ => (k : ℝ)/(n : ℝ))
     apply congrArg Finset.card
     ext t
+    simp only [Finset.mem_filter]
+    apply and_congr_right
+    intro _
     by_cases hs : (M.run x y t).state = p
     · simp [obs, hs, CompleteDriver.readLabel, hf]
     · simp [obs, hs]
@@ -366,7 +371,7 @@ private def rowGambler {a q : ℕ} (ha : 2 ≤ a)
       fair := by
         intro s
         by_cases hs : s=p
-        · simp only [if_pos hs,← Finset.mul_sum,r.sum_eq_one,mul_one,Fintype.card_fin]
+        · simp only [ite_eq_left hs,← Finset.mul_sum,r.sum_eq_one,mul_one,Fintype.card_fin]
         · simp [hs] }
   exact G
 
@@ -412,8 +417,8 @@ private theorem row_gambler_log {a q : ℕ} (ha : 2 ≤ a)
           (a : ℝ)*r.prob (M.emission x y n) else 1)*1) = _
       rw [mul_one]
       by_cases h : (M.run x y n).state=p
-      · rw [if_pos h,if_pos h]
-      · rw [if_neg h,if_neg h,Real.log_one]
+      · rw [ite_eq_left h,ite_eq_left h]
+      · rw [ite_eq_right h,ite_eq_right h,Real.log_one]
 
 /-- Theorem 1: on normal marginals a locally defective complete
 schedule must consume both tapes without bound. Otherwise its

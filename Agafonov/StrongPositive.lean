@@ -1,5 +1,7 @@
-import Agafonov.StateDecay
-import Agafonov.FiniteOutput
+module
+public import Agafonov.StateDecay
+public import Agafonov.FiniteOutput
+@[expose] public section
 
 namespace Agafonov.PositiveGambler
 open scoped BigOperators Classical

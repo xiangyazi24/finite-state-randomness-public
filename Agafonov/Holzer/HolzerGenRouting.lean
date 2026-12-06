@@ -1,5 +1,7 @@
-import Agafonov.Holzer.LemmaTwelveRouting
-import Agafonov.Holzer.GeneralProgramStatement
+module
+public import Agafonov.Holzer.LemmaTwelveRouting
+public import Agafonov.Holzer.GeneralProgramStatement
+@[expose] public section
 
 /-!
 Holzer (2002), Lemma 12, alphabet-general local routing.
@@ -288,8 +290,8 @@ theorem holzerGen_fold_coordinate (w : List α)
         simp [bpFoldFlag, hm, show ¬ p.val < t by omega]
       have hfs : bpFoldFlag p a (t+1) = false := by
         simp [bpFoldFlag, hms, show ¬ p.val < t+1 by omega]
-      rw [if_pos hlt.le] at hc
-      rw [if_pos hle] at hcs
+      rw [ite_eq_left hlt.le] at hc
+      rw [ite_eq_left hle] at hcs
       have hr : HolzerRead w (bpFoldCell p a t) ≠ .left := by
         intro hz
         have hz' := (holzerGen_read_left w _).mp hz
@@ -304,10 +306,10 @@ theorem holzerGen_fold_coordinate (w : List α)
         have hfs : bpFoldFlag p a (t+1) = true := by
           simp [bpFoldFlag, hms, show p.val < t+1 by omega]
         have hc' : (bpFoldCell p a t).val = 0 := by
-          rw [hc, if_pos (by omega : t ≤ p.val)]
+          rw [hc, ite_eq_left (by omega : t ≤ p.val)]
           omega
         have hcs' : (bpFoldCell p a (t+1)).val = 0 := by
-          rw [hcs, if_neg (by omega : ¬ t+1 ≤ p.val)]
+          rw [hcs, ite_eq_right (by omega : ¬ t+1 ≤ p.val)]
           omega
         have hr := (holzerGen_read_left w (bpFoldCell p a t)).mpr hc'
         have hrs := (holzerGen_read_left w (bpFoldCell p a (t+1))).mpr hcs'
@@ -317,8 +319,8 @@ theorem holzerGen_fold_coordinate (w : List α)
         have hf : bpFoldFlag p a t = true := by simp [bpFoldFlag, hm, hp]
         have hfs : bpFoldFlag p a (t+1) = true := by
           simp [bpFoldFlag, hms, show p.val < t+1 by omega]
-        rw [if_neg (by omega : ¬ t ≤ p.val)] at hc
-        rw [if_neg (by omega : ¬ t+1 ≤ p.val)] at hcs
+        rw [ite_eq_right (by omega : ¬ t ≤ p.val)] at hc
+        rw [ite_eq_right (by omega : ¬ t+1 ≤ p.val)] at hcs
         have hr : HolzerRead w (bpFoldCell p a (t+1)) ≠ .left := by
           intro hz
           have hz' := (holzerGen_read_left w _).mp hz
@@ -390,7 +392,7 @@ theorem holzerGen_fold_match (w : List α) {k : ℕ}
     change (if min (w.length+1) (a i).val ≤ (p i).val then
       (p i).val - min (w.length+1) (a i).val
       else min (w.length+1) (a i).val - (p i).val - 1) = 0 at hcell
-    rw [hmin, if_pos hp] at hcell
+    rw [hmin, ite_eq_left hp] at hcell
     omega
   · rintro rfl i
     have ha := (p i).isLt

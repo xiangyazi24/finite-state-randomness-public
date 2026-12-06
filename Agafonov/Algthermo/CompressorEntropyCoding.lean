@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.PushdownEmpiricalSurprisal
-import Agafonov.Algthermo.PushdownEntropyOverhead
-import Mathlib.Data.List.OfFn
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.List
+module
+public import Agafonov.Algthermo.PushdownEmpiricalSurprisal
+public import Agafonov.Algthermo.PushdownEntropyOverhead
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.List
+@[expose] public section
 
 /-! Subprobability weights for finite binary output words and finite
 lists of descriptions, and empirical entropy bounds for decoded labels. -/
@@ -77,7 +79,7 @@ theorem compressor_word_weight_sum (m : ℕ) (S : Finset Word) :
         apply Finset.sum_congr rfl
         intro v hv
         unfold compressorWordWeight
-        rw [hV v hv, if_pos hn']
+        rw [hV v hv, ite_eq_left hn']
       _ = (V.card : ℝ) * ((1/2 : ℝ)^n / ((m : ℝ)+1)) := by
         rw [Finset.sum_const, nsmul_eq_mul]
       _ ≤ (2 : ℝ)^n * ((1/2 : ℝ)^n / ((m : ℝ)+1)) :=
@@ -105,7 +107,7 @@ theorem compressor_word_weight_score (m : ℕ) (v : Word)
       (v.length : ℝ) + logBits ((m : ℝ)+1) := by
   have ha : 0 < (1/2 : ℝ)^v.length := pow_pos (by norm_num) _
   have hb : 0 < (m : ℝ)+1 := by positivity
-  rw [compressorWordWeight, if_pos hv]
+  rw [compressorWordWeight, ite_eq_left hv]
   refine ⟨div_pos ha hb, ?_⟩
   unfold logBits
   rw [Real.log_div one_ne_zero (div_ne_zero ha.ne' hb.ne'),
@@ -305,7 +307,7 @@ theorem compressor_empirical_code_bound {I A D : Type}
       some (obs (Classical.choose h))
     else none
   have hd' (i : I) (hi : i ∈ S) : desc' i = ⟨desc i,hmem i hi⟩ :=
-    dif_pos hi
+    dite_eq_left hi
   have hw (d : B) : 0 ≤ weight d := hp d.val d.property
   have hsum : (∑ d : B, weight d) ≤ 1 := by
     change (∑ d : T, p (d : D)) ≤ 1
@@ -318,7 +320,7 @@ theorem compressor_empirical_code_bound {I A D : Type}
     have he : ∃ j ∈ S, desc j = d.val := ⟨i,hi,rfl⟩
     have hj := Classical.choose_spec he
     unfold decode
-    rw [dif_pos he]
+    rw [dite_eq_left he]
     exact congrArg some (hdec (Classical.choose he) hj.1 i hi hj.2)
   have hpos' (i : I) (hi : i ∈ S) : 0 < weight (desc' i) := by
     rw [hd' i hi]

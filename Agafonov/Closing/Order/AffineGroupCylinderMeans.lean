@@ -1,7 +1,9 @@
-import Agafonov.Closing.Order.AffineGroupPhaseLabels
-import Agafonov.Closing.Order.AffineGroupSlopeBudget
-import Agafonov.Closing.Order.ActiveQueryReindex
-import Agafonov.Closing.Order.ScalarMeanLimits
+module
+public import Agafonov.Closing.Order.AffineGroupPhaseLabels
+public import Agafonov.Closing.Order.AffineGroupSlopeBudget
+public import Agafonov.Closing.Order.ActiveQueryReindex
+public import Agafonov.Closing.Order.ScalarMeanLimits
+@[expose] public section
 
 /-!
 # Cylinder means of the disjoint affine group sampler

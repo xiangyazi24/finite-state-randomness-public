@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformCursorIter
-import Mathlib.Data.Nat.Pairing
+module
+public import Agafonov.Holzer.UniformCursorIter
+public import Mathlib.Data.Nat.Pairing
+@[expose] public section
 
 /-!
 # Register arithmetic for unary NFA codes
@@ -78,16 +80,16 @@ private theorem unaryNfaSqrt_search (a : Fin 1 → ℕ) :
   let s := Nat.sqrt (a 0)
   have hle : s ≤ a 0 := Nat.sqrt_le_self _
   have htest : unaryNfaSqrtTest (Fin.snoc a s) ≠ 0 := by
-    rw [unaryNfaSqrtTest_snoc, if_pos (Nat.lt_succ_sqrt (a 0))]
+    rw [unaryNfaSqrtTest_snoc, ite_eq_left (Nat.lt_succ_sqrt (a 0))]
     exact one_ne_zero
   have hfind : ∃ j, j ≤ a 0 ∧ unaryNfaSqrtTest (Fin.snoc a j) ≠ 0 := ⟨s, hle, htest⟩
   unfold holzerIndexSearch
-  rw [dif_pos hfind, Nat.find_eq_iff]
+  rw [dite_eq_left hfind, Nat.find_eq_iff]
   refine ⟨⟨hle, htest⟩, ?_⟩
   intro j hj h
   have hjle : j + 1 ≤ Nat.sqrt (a 0) := Nat.succ_le_of_lt hj
   have hsq : (j + 1) * (j + 1) ≤ a 0 := Nat.le_sqrt.mp hjle
-  exact h.2 (by rw [unaryNfaSqrtTest_snoc, if_neg (Nat.not_lt_of_ge hsq)])
+  exact h.2 (by rw [unaryNfaSqrtTest_snoc, ite_eq_right (Nat.not_lt_of_ge hsq)])
 
 private theorem regComp_unaryNfaSqrtOne : RegComp 1 (fun a => Nat.sqrt (a 0)) := by
   have hstep := RegComp.add (RegComp.coord 2 1) (RegComp.const 2 1)
@@ -107,8 +109,8 @@ theorem regComp_unaryNfaUnpairLeft {r : ℕ} {f : (Fin r → ℕ) → ℕ} (hf :
   have hd := RegComp.sub hf (RegComp.mul hs hs)
   refine RegComp.of_eq (fun a => ?_) (RegComp.ite (RegComp.indLt hd hs) hd hs)
   by_cases h : f a - Nat.sqrt (f a) * Nat.sqrt (f a) < Nat.sqrt (f a)
-  · simp only [Nat.unpair, if_pos h]
-  · simp only [Nat.unpair, if_neg h]
+  · simp only [Nat.unpair, ite_eq_left h]
+  · simp only [Nat.unpair, ite_eq_right h]
 
 /-- Second coordinate of the natural-number unpairing function. -/
 theorem regComp_unaryNfaUnpairRight {r : ℕ} {f : (Fin r → ℕ) → ℕ} (hf : RegComp r f) :
@@ -117,8 +119,8 @@ theorem regComp_unaryNfaUnpairRight {r : ℕ} {f : (Fin r → ℕ) → ℕ} (hf 
   have hd := RegComp.sub hf (RegComp.mul hs hs)
   refine RegComp.of_eq (fun a => ?_) (RegComp.ite (RegComp.indLt hd hs) hs (RegComp.sub hd hs))
   by_cases h : f a - Nat.sqrt (f a) * Nat.sqrt (f a) < Nat.sqrt (f a)
-  · simp only [Nat.unpair, if_pos h]
-  · simp only [Nat.unpair, if_neg h]
+  · simp only [Nat.unpair, ite_eq_left h]
+  · simp only [Nat.unpair, ite_eq_right h]
 
 /-- The numerical exponent, with zero mapped to zero. -/
 theorem regComp_unaryNfaExponent {r : ℕ} {f : (Fin r → ℕ) → ℕ} (hf : RegComp r f) :

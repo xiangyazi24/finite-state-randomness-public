@@ -1,7 +1,9 @@
-import Agafonov.Closing.Holzer2.PaddingPower
-import Agafonov.Holzer.HeadDigitPrograms
-import Agafonov.Holzer.HeadSpaceRoundRegisters
-import Agafonov.Holzer.NondeterministicHierarchy
+module
+public import Agafonov.Closing.Holzer2.PaddingPower
+public import Agafonov.Holzer.HeadDigitPrograms
+public import Agafonov.Holzer.HeadSpaceRoundRegisters
+public import Agafonov.Holzer.NondeterministicHierarchy
+@[expose] public section
 
 /-!
 # Initial dispatch for unary padding
@@ -15,7 +17,7 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer
 
-private def clearEveryHead (K : ℕ) : HeadProg K Unit :=
+def clearEveryHead (K : ℕ) : HeadProg K Unit :=
   headClearDigits K (Function.Embedding.refl (Fin K))
 
 private theorem clearEveryHead_returns {K : ℕ} (w : List Bool) (u : HeadPos K w.length) :
@@ -26,7 +28,7 @@ private theorem clearEveryHead_returns {K : ℕ} (w : List Bool) (u : HeadPos K 
   funext i
   exact (headRegValue_zero_iff R v).mp h.2 i
 
-private def lengthOneAtOrigin {K : ℕ} (s : Fin K) : HeadProg K Bool :=
+def lengthOneAtOrigin {K : ℕ} (s : Fin K) : HeadProg K Bool :=
   headSeq (incN s 2) (headBind (.read s) fun a => headSeq (clrH s) (.ret (decide (a = .rightEnd))))
 
 private theorem ct_lengthOneAtOrigin {K : ℕ} {w : List Bool} (s : Fin K) (hN : 0 < w.length) :
@@ -106,12 +108,12 @@ theorem paddingDispatch_accepts {K : ℕ} {w : List Bool}
   intro pass p ⟨hpass, hp⟩
   cases pass with
   | false =>
-    simp only [Bool.false_eq_true, if_false, ret_true_iff]
+    simp only [Bool.false_eq_true, ite_false, ret_true_iff]
     exact ⟨False.elim, fun ⟨r, hr, _⟩ => Bool.false_ne_true (hpass.mpr ⟨r, hr⟩)⟩
   | true =>
     obtain ⟨r, hr⟩ := hpass.mp rfl
     have hpos : 0 < w.length := by rw [hr]; positivity
-    simp only [if_true]
+    simp only [ite_true]
     refine exec_accept_bind (ct_lengthOneAtOrigin s hpos p hp) ?_
     intro small z ⟨hsmall, hz⟩
     have he : (∃ x, w.length = 2 ^ (b * x) ∧ A x) ↔ A r := by
@@ -124,7 +126,7 @@ theorem paddingDispatch_accepts {K : ℕ} {w : List Bool}
     cases r with
     | zero =>
       have hs : small = true := hsmall.mpr (by simpa using hr)
-      rw [hs, if_pos rfl, ret_true_iff]
+      rw [hs, ite_eq_left rfl, ret_true_iff]
       exact hOne
     | succ r =>
       have hgt : 1 < w.length := by
@@ -135,7 +137,7 @@ theorem paddingDispatch_accepts {K : ℕ} {w : List Bool}
         cases small with
         | false => rfl
         | true => exact False.elim (by have := hsmall.mp rfl; omega)
-      rw [hs, if_neg Bool.false_ne_true]
+      rw [hs, ite_eq_right Bool.false_ne_true]
       exact hMain r hr z hz
 
 /-- A unary word is determined by its length (Monien, Lemmas 2–4). -/

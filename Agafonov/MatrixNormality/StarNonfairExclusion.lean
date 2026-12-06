@@ -1,13 +1,15 @@
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.CaseTwoLiveDecay
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.MatrixNormality.HilbertProjectiveMetric
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.CaseTwoLiveDecay
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.MatrixNormality.HilbertProjectiveMetric
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Excluding Case 2 for a non-fair family

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteStageAssignment
-import Mathlib.Logic.Function.Basic
+module
+public import Agafonov.Kamae1973.FiniteStageAssignment
+public import Mathlib.Logic.Function.Basic
+@[expose] public section
 
 /-!
 # Painting selected blocks into a finite stage
@@ -250,7 +252,7 @@ theorem StageAssignmentData.stageWord_selected {b : ℕ}
       data.offsets
     simpa using Classical.choose_spec hhit
   unfold StageAssignmentData.stageWord
-  rw [dif_pos hhit, hchosen]
+  rw [dite_eq_left hhit, hchosen]
 
 end
 

@@ -1,8 +1,10 @@
-import Agafonov.Closing.Heads.SelectorSparseLag
-import Agafonov.Algthermo.AdaptiveAlphabetBalance
-import Agafonov.Algthermo.AdaptiveCapitalRate
-import Agafonov.Algthermo.AffineGambling
-import Agafonov.AdaptiveEmbedding
+module
+public import Agafonov.Closing.Heads.SelectorSparseLag
+public import Agafonov.Algthermo.AdaptiveAlphabetBalance
+public import Agafonov.Algthermo.AdaptiveCapitalRate
+public import Agafonov.Algthermo.AffineGambling
+public import Agafonov.AdaptiveEmbedding
+@[expose] public section
 
 /-!
 # Finite sparse predictor on the selected tape
@@ -23,10 +25,10 @@ noncomputable section
 /-- Residue and even or odd phase with the saved source bit. -/
 abbrev SparseSelectorControl (P : ℕ) := Fin P × (Option (Fin 2) ⊕ Fin 2)
 
-private def sparseControlPeriod {P : ℕ} (hp : 0 < P) (i : ℕ) : Fin P :=
+def sparseControlPeriod {P : ℕ} (hp : 0 < P) (i : ℕ) : Fin P :=
   ⟨i%P,Nat.mod_lt _ hp⟩
 
-private def sparseControlNext {P : ℕ} (s : Fin P) : Fin P :=
+def sparseControlNext {P : ℕ} (s : Fin P) : Fin P :=
   sparseControlPeriod (Nat.zero_lt_of_lt s.isLt) (s.val+1)
 
 private theorem sparseControlNext_period {P : ℕ} (hP : 0 < P) (i : ℕ) :
@@ -35,7 +37,7 @@ private theorem sparseControlNext_period {P : ℕ} (hP : 0 < P) (i : ℕ) :
   change ((i%P)+1)%P = (i+1)%P
   simp only [Nat.add_mod,Nat.mod_mod]
 
-private def sparsePredictionStep {P : ℕ} (s : SparseSelectorControl P) (obs a : Fin 2) :
+def sparsePredictionStep {P : ℕ} (s : SparseSelectorControl P) (obs a : Fin 2) :
     SparseSelectorControl P × Bool :=
   match s.2 with
   | .inl none => ((s.1,.inr obs),true)
@@ -44,7 +46,7 @@ private def sparsePredictionStep {P : ℕ} (s : SparseSelectorControl P) (obs a 
       if s.1.val = 0 ∧ a ≠ c then ((sparseControlNext s.1,.inl (some c)),false)
       else ((sparseControlNext s.1,.inl none),true)
 
-private def sparsePredictionWager {P : ℕ} (θ : ℚ) (s : SparseSelectorControl P) (a : Fin 2) : ℚ :=
+def sparsePredictionWager {P : ℕ} (θ : ℚ) (s : SparseSelectorControl P) (a : Fin 2) : ℚ :=
   match s.2 with
   | .inl _ => 1/2
   | .inr c => if s.1.val = 0 then (if a = c then (1+θ)/2 else (1-θ)/2) else 1/2
@@ -102,11 +104,11 @@ theorem sparseSelector_odd_run (P : ℕ) (hP : 0 < P) (θ : ℚ) (hθ : 0 ≤ θ
       by_cases hm : i%P = 0 ∧ x t ≠ c
       · have hcond : u.val = 0 ∧ x t ≠ c := hm
         have hEven : G.run x (t+1) = ((v,.inl (some c)),fun _ => p) := by
-          simpa only [sparsePredictionStep,if_pos hcond,hV,Bool.toNat_false,Nat.add_zero] using hNext
+          simpa only [sparsePredictionStep,ite_eq_left hcond,hV,Bool.toNat_false,Nat.add_zero] using hNext
         have hP₁ : sparseSelectorSource P x (i+1) = sparseSelectorSource P x i := by
           have hm' : i%P = 0 ∧ x (2*i+1) ≠ x (2*(i-sparseSelectorMisses P x i)) := hm
           unfold sparseSelectorSource
-          rw [sparseSelectorMisses,if_pos hm']
+          rw [sparseSelectorMisses,ite_eq_left hm']
           have H := sparseSelectorMisses_le_pair P x i
           omega
         have H := sparseSelector_run_next x (t+1) p (v,.inl (some c)) hEven
@@ -115,11 +117,11 @@ theorem sparseSelector_odd_run (P : ℕ) (hP : 0 < P) (θ : ℚ) (hθ : 0 ≤ θ
         simpa only [sparsePredictionStep,hP₁,Bool.toNat_false,Nat.add_zero,c,p] using H
       · have hcond : ¬ (u.val = 0 ∧ x t ≠ c) := hm
         have hEven : G.run x (t+1) = ((v,.inl none),fun _ => p+1) := by
-          simpa only [sparsePredictionStep,if_neg hcond,hV,Bool.toNat_true] using hNext
+          simpa only [sparsePredictionStep,ite_eq_right hcond,hV,Bool.toNat_true] using hNext
         have hP₁ : sparseSelectorSource P x (i+1) = sparseSelectorSource P x i+1 := by
           have hm' : ¬ (i%P = 0 ∧ x (2*i+1) ≠ x (2*(i-sparseSelectorMisses P x i))) := hm
           unfold sparseSelectorSource
-          rw [sparseSelectorMisses,if_neg hm',Nat.add_zero]
+          rw [sparseSelectorMisses,ite_eq_right hm',Nat.add_zero]
           have H := sparseSelectorMisses_le_pair P x i
           omega
         have H := sparseSelector_run_next x (t+1) (p+1) (v,.inl none) hEven
@@ -165,19 +167,19 @@ theorem sparseSelectorReward_eq_missCount (P : ℕ) (x : ℕ → Fin 2) (i : ℕ
     have hone : (2*i+1)%2 = 1 := by omega
     have hdiv : (2*i+1)/2 = i := by omega
     unfold sparseSelectorReward
-    rw [if_neg (fun he => hzero he.1),hdiv]
+    rw [ite_eq_right (fun he => hzero he.1),hdiv]
     by_cases h : i%P = 0
     · by_cases he : x (2*i+1) = x (2*sparseSelectorSource P x i)
       · have H : ¬(i%P = 0 ∧ x (2*i+1) ≠ x (2*(i-sparseSelectorMisses P x i))) := fun h' => h'.2 he
-        rw [if_pos h,if_pos ⟨hone,h⟩,if_pos he,if_neg H]
+        rw [ite_eq_left h,ite_eq_left ⟨hone,h⟩,ite_eq_left he,ite_eq_right H]
         push_cast
         ring
       · have H : i%P = 0 ∧ x (2*i+1) ≠ x (2*(i-sparseSelectorMisses P x i)) := ⟨h,he⟩
-        rw [if_pos h,if_pos ⟨hone,h⟩,if_neg he,if_pos H]
+        rw [ite_eq_left h,ite_eq_left ⟨hone,h⟩,ite_eq_right he,ite_eq_left H]
         push_cast
         ring
     · have H : ¬(i%P = 0 ∧ x (2*i+1) ≠ x (2*(i-sparseSelectorMisses P x i))) := fun h' => h h'.1
-      rw [if_neg h,if_neg (fun h' => h h'.2),if_neg H]
+      rw [ite_eq_right h,ite_eq_right (fun h' => h h'.2),ite_eq_right H]
       simp
 
 private theorem sparseSelectorFactor (P : ℕ) (hP : 0 < P) (θ : ℚ)

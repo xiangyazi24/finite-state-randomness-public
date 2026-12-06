@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.RegisterEvaluation
-import Mathlib.Data.Fin.Embedding
+module
+public import Agafonov.Closing.StorGibbs.RegisterEvaluation
+public import Mathlib.Data.Fin.Embedding
+@[expose] public section
 
 /-!
 # Composition of source register evaluations
@@ -37,13 +39,13 @@ private theorem registerBank_read {R m : ℕ} (bank : Fin m ↪ Fin R) (s : Fin 
     registerBank bank s v t (bank i) = v i := by
   unfold registerBank
   have h : ∃ j : Fin m, bank j = bank i ∧ j.val < t := ⟨i,rfl,hi⟩
-  rw [dif_pos h, bank.injective h.choose_spec.1]
+  rw [dite_eq_left h, bank.injective h.choose_spec.1]
 
 private theorem registerBank_out {R m : ℕ} (bank : Fin m ↪ Fin R) (s : Fin R → ℕ)
     (v : Fin m → ℕ) (t : ℕ) (i : Fin R) (h : ∀ j, bank j ≠ i) :
     registerBank bank s v t i = s i := by
   unfold registerBank
-  rw [dif_neg (by rintro ⟨j,hj,_⟩; exact h j hj)]
+  rw [dite_eq_right (by rintro ⟨j,hj,_⟩; exact h j hj)]
 
 private theorem registerBank_succ {R m : ℕ} (bank : Fin m ↪ Fin R) (s : Fin R → ℕ)
     (v : Fin m → ℕ) (j : Fin m) :
@@ -65,10 +67,10 @@ private theorem registerBank_succ {R m : ℕ} (bank : Fin m ↪ Fin R) (s : Fin 
       · rintro ⟨k,hk,hlt⟩
         exact ⟨k,hk,by omega⟩
     by_cases h : ∃ k : Fin m, bank k = i ∧ k.val < j.val
-    · rw [dif_pos (he.mpr h), dif_pos h]
+    · rw [dite_eq_left (he.mpr h), dite_eq_left h]
       congr 1
       exact bank.injective ((he.mpr h).choose_spec.1.trans h.choose_spec.1.symm)
-    · rw [dif_neg (fun h' => h (he.mp h')), dif_neg h]
+    · rw [dite_eq_right (fun h' => h (he.mp h')), dite_eq_right h]
 
 private theorem registerBank_empty {R m : ℕ} (bank : Fin m ↪ Fin R) (s : Fin R → ℕ)
     (v : Fin m → ℕ) : registerBank bank s v 0 = s := by
@@ -128,7 +130,7 @@ theorem registerEvaluates_comp {n m : ℕ} {f : List.Vector ℕ m → ℕ}
       (registerBank_out bank x v i _ (fun k => hdisj k _)).trans (hx _)
     have hrun := hcallG j (registerBank bank x v i) hzero
     rw [hargs] at hrun
-    simpa only [child, dif_pos j.isLt, v] using hrun
+    simpa only [child, dite_eq_left j.isLt, v] using hrun
   have hargsF : List.Vector.ofFn (y ∘ bank) = List.Vector.ofFn v := by
     apply congrArg List.Vector.ofFn
     funext i
@@ -158,7 +160,7 @@ theorem registerEvaluates_comp {n m : ℕ} {f : List.Vector ℕ m → ℕ}
     have hidx₂ : m-(i+1) = j.val := by dsimp [j]; omega
     have h0 : registerBank bank x' v j.val (bank j) = 0 := by
       unfold registerBank
-      rw [dif_neg (by
+      rw [dite_eq_right (by
         rintro ⟨l,hl,hlt⟩
         exact (lt_irrefl _ : ¬ j.val < j.val) (by simpa only [bank.injective hl] using hlt))]
       dsimp [x']
@@ -169,7 +171,7 @@ theorem registerEvaluates_comp {n m : ℕ} {f : List.Vector ℕ m → ℕ}
         (bank j) 0 = registerBank bank x' v j.val := by
       rw [Function.update_idem, ← h0, Function.update_eq_self]
     refine ⟨0, fun _ _ => ?_⟩
-    simpa only [clear,dif_pos hi,he] using
+    simpa only [clear,dite_eq_left hi,he] using
       clrR_run (S := 0) (bank j) (Function.update (registerBank bank x' v j.val) (bank j) (v j))
   rw [show Function.update y dst (f (List.Vector.ofFn v)) = registerBank bank x' v m from hY] at hparent
   exact hchild.seq (hparent.seq hclear)

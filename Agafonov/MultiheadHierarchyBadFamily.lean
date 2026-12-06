@@ -1,11 +1,13 @@
-import Agafonov.MultiheadHierarchyAlmostSure
-import Agafonov.MultiheadHierarchyBlockGeometry
-import Agafonov.MultiheadHierarchyBadFraction
-import Agafonov.MultiheadHierarchyBlockFactor
-import Agafonov.MultiheadGamblerAlphabet
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadHierarchyAlmostSure
+public import Agafonov.MultiheadHierarchyBlockGeometry
+public import Agafonov.MultiheadHierarchyBadFraction
+public import Agafonov.MultiheadHierarchyBlockFactor
+public import Agafonov.MultiheadGamblerAlphabet
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Summable forbidden prefixes for rational multi-head gamblers
@@ -154,7 +156,7 @@ theorem selected_badFamily_exists {h : ℕ} (hh : 1 ≤ h)
           MultiheadEventualAvoidance.fraction (C.n + 1)
             (MultiheadHierarchyPrefixEvent.badPrefix C G eta) := by
       dsimp [Bad]
-      rw [dif_pos hn]
+      rw [dite_eq_left hn]
       exact fraction_castBadPrefix hdata.1 _
     have hperiod : (C.primes.schedule.period : ℝ) = (p : ℝ) := by
       rw [geo.primes_at n hn]

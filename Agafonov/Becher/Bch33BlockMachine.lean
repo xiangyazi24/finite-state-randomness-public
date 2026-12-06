@@ -1,10 +1,12 @@
 -- Agafonov/Becher/Bch33BlockMachine.lean
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch33PrefixCodes
-import Agafonov.Stream
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch33PrefixCodes
+public import Agafonov.Stream
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Synchronous block-code transducers
@@ -64,7 +66,7 @@ private theorem blockClock_carry (k t : ℕ) (hk : 1 ≤ k)
   · rw [← ht, Nat.mul_mod_left]
 
 /-- Realize a finite total synchronous control using numbered states. -/
-private noncomputable def synchronousMachine {b ℓ : ℕ} {S : Type} [Fintype S]
+noncomputable def synchronousMachine {b ℓ : ℕ} {S : Type} [Fintype S]
     (hℓ : 1 ≤ ℓ) (s : S) (f : S → (Fin ℓ → Fin b) → S × List (Fin b)) :
     Transducer b ℓ where
   size := Fintype.card S
@@ -87,20 +89,20 @@ private theorem synchronous_next {b ℓ : ℕ} {S : Type} [Fintype S]
     (synchronousMachine hℓ s f).next x (synchronousConfig hℓ s f p t w) =
       some (synchronousConfig hℓ s f p' (t+1) (w++v)) := by
   simp only [Transducer.next,synchronousConfig,synchronousMachine,Equiv.symm_apply_apply,
-    he,Option.map_some,Finset.mem_univ,if_true]
+    he,Option.map_some,Finset.mem_univ,ite_true]
 
-private abbrev BlockControl (b ℓ k : ℕ) :=
+abbrev BlockControl (b ℓ k : ℕ) :=
   Fin k × (Fin ℓ → Fin k → Fin b)
 
-private def blockZero {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 ≤ k) :
+def blockZero {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 ≤ k) :
     BlockControl b ℓ k :=
   (⟨0,hk⟩,fun _ _ => ⟨0,hb⟩)
 
-private def blockWrite {b ℓ k : ℕ} (s : BlockControl b ℓ k) (a : Fin ℓ → Fin b) :
+def blockWrite {b ℓ k : ℕ} (s : BlockControl b ℓ k) (a : Fin ℓ → Fin b) :
     Fin ℓ → Fin k → Fin b :=
   fun l i => if i.val = s.1.val then a l else s.2 l i
 
-private def blockStep {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 ≤ k)
+def blockStep {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 ≤ k)
     (code : (Fin ℓ → Fin k → Fin b) → List (Fin b))
     (s : BlockControl b ℓ k) (a : Fin ℓ → Fin b) :
     BlockControl b ℓ k × List (Fin b) :=
@@ -133,7 +135,7 @@ private theorem blockState_zero {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 �
     exact Nat.zero_mod k
   · funext l i
     change (if i.val < 0%k then blockAt k (x l) (0/k) i else ⟨0,hb⟩) = ⟨0,hb⟩
-    rw [Nat.zero_mod,if_neg (Nat.not_lt_zero _)]
+    rw [Nat.zero_mod,ite_eq_right (Nat.not_lt_zero _)]
 
 private theorem blockWrite_at {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 ≤ k)
     (x : Fin ℓ → ℕ → Fin b) (t : ℕ) :
@@ -145,13 +147,13 @@ private theorem blockWrite_at {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 ≤
     if i.val < t%k+1 then x l (t/k*k+i.val) else ⟨0,hb⟩
   by_cases he : i.val = t%k
   · have hi : i.val < t%k+1 := by omega
-    rw [if_pos he,if_pos hi,he,blockTime_split]
-  · rw [if_neg he]
+    rw [ite_eq_left he,ite_eq_left hi,he,blockTime_split]
+  · rw [ite_eq_right he]
     by_cases hi : i.val < t%k
     · have hi' : i.val < t%k+1 := by omega
-      rw [if_pos hi,if_pos hi']
+      rw [ite_eq_left hi,ite_eq_left hi']
     · have hi' : ¬ i.val < t%k+1 := by omega
-      rw [if_neg hi,if_neg hi']
+      rw [ite_eq_right hi,ite_eq_right hi']
 
 private theorem blockStep_continue {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 ≤ k)
     (code : (Fin ℓ → Fin k → Fin b) → List (Fin b))
@@ -160,7 +162,7 @@ private theorem blockStep_continue {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 
       (blockStateAt k hb hk x (t+1),[]) := by
   have hd := blockClock_continue k t hk h
   unfold blockStep
-  rw [dif_pos (show (blockStateAt k hb hk x t).1.val+1 < k from h)]
+  rw [dite_eq_left (show (blockStateAt k hb hk x t).1.val+1 < k from h)]
   apply Prod.ext
   · apply Prod.ext
     · apply Fin.ext
@@ -182,7 +184,7 @@ private theorem blockStep_carry {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 �
   have hd := blockClock_carry k t hk h
   have hnot : ¬ t%k+1 < k := by omega
   unfold blockStep
-  rw [dif_neg (show ¬ (blockStateAt k hb hk x t).1.val+1 < k from hnot)]
+  rw [dite_eq_right (show ¬ (blockStateAt k hb hk x t).1.val+1 < k from hnot)]
   apply Prod.ext
   · apply Prod.ext
     · apply Fin.ext
@@ -190,14 +192,14 @@ private theorem blockStep_carry {b ℓ : ℕ} (k : ℕ) (hb : 1 ≤ b) (hk : 1 �
     · funext l i
       change (⟨0,hb⟩ : Fin b) =
         if i.val < (t+1)%k then blockAt k (x l) ((t+1)/k) i else ⟨0,hb⟩
-      rw [hd.2,if_neg (Nat.not_lt_zero _)]
+      rw [hd.2,ite_eq_right (Nat.not_lt_zero _)]
   · change code (blockWrite (blockStateAt k hb hk x t) (fun l => x l t)) =
       code (fun l => blockAt k (x l) (t/k))
     apply congrArg code
     rw [blockWrite_at]
     funext l i
     have hi : i.val < t%k+1 := by rw [h]; exact i.isLt
-    rw [if_pos hi]
+    rw [ite_eq_left hi]
 
 private theorem blockOut_continue {b ℓ : ℕ} (k : ℕ)
     (code : (Fin ℓ → Fin k → Fin b) → List (Fin b))

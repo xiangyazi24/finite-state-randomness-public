@@ -1,6 +1,8 @@
-import Agafonov.Holzer.TrackCompileCore
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Nat.Bitwise
+module
+public import Agafonov.Holzer.TrackCompileCore
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Nat.Bitwise
+@[expose] public section
 
 /-!
 # Compiling numeric track machines: bit rows and sweep arithmetic

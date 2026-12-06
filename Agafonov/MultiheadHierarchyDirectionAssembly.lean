@@ -1,11 +1,13 @@
-import Agafonov.MultiheadHierarchyDirection
-import Agafonov.MultiheadHierarchyPivots
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadHierarchyDirection
+public import Agafonov.MultiheadHierarchyPivots
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Prime-direction uniqueness and inverse closure geometry
@@ -31,14 +33,14 @@ private theorem valuationPrime
     (r q : ℕ) (hr : Nat.Prime r) (hq : Nat.Prime q) :
     padicValRat r (q : ℚ) =
       if r = q then (1 : ℤ) else 0 := by
-  letI : Fact r.Prime := ⟨hr⟩
-  letI : Fact q.Prime := ⟨hq⟩
+  let : Fact r.Prime := ⟨hr⟩
+  let : Fact q.Prime := ⟨hq⟩
   by_cases heq : r = q
   · subst q
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact padicValRat.self hr.one_lt
-  · rw [if_neg heq, padicValRat.of_nat]
-    simp [padicValNat_primes (p := r) (q := q) heq]
+  · rw [ite_eq_right heq, padicValRat.of_nat]
+    simp [multiplicity_primes (p := r) (q := q) heq]
 
 private theorem valuationRatio
     (r q t : ℕ) (hr : Nat.Prime r)
@@ -46,7 +48,7 @@ private theorem valuationRatio
     padicValRat r ((q : ℚ) / (t : ℚ)) =
       (if r = q then (1 : ℤ) else 0) -
         (if r = t then (1 : ℤ) else 0) := by
-  letI : Fact r.Prime := ⟨hr⟩
+  let : Fact r.Prime := ⟨hr⟩
   rw [padicValRat.div
     (Nat.cast_ne_zero.mpr hq.ne_zero)
     (Nat.cast_ne_zero.mpr ht.ne_zero)]
@@ -81,7 +83,7 @@ private theorem valuationFormalSlope {h : ℕ}
     padicValRat (primes i) (formalSlope p primes j e a) =
       (if i = j then (e : ℤ) else 0) - (a i : ℤ) := by
   classical
-  letI : Fact (primes i).Prime := ⟨hpr i⟩
+  let : Fact (primes i).Prime := ⟨hpr i⟩
   have hpi : primes i ≠ p := Nat.ne_of_lt (hlarge i)
   have hpratio :
       ((primes j : ℚ) / (p : ℚ)) ≠ 0 :=
@@ -113,7 +115,7 @@ private theorem valuationFormalSlope {h : ℕ}
       padicValRat (primes i)
           (((p : ℚ) / (primes l : ℚ)) ^ (a l)) =
         if l = i then -(a i : ℤ) else 0 := by
-    rw [padicValRat.pow (hstep l)]
+    rw [padicValRat.pow ((p : ℚ) / (primes l : ℚ))]
     rw [valuationRatio (primes i) p (primes l) (hpr i) hp (hpr l)]
     by_cases hli : l = i
     · subst l
@@ -144,7 +146,7 @@ private theorem valuationFormalSlope {h : ℕ}
       _ = -(a i : ℤ) := by simp
   unfold formalSlope
   rw [padicValRat.mul (pow_ne_zero _ hpratio) hprod,
-    padicValRat.pow hpratio, hfirst, hlast]
+    padicValRat.pow ((primes j : ℚ) / (p : ℚ)), hfirst, hlast]
   by_cases hij : i = j <;> simp [hij, sub_eq_add_neg]
 
 /-- The signed prime exponent of a formal slope below one

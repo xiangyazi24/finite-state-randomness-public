@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.CompactCollectiveTransfer
-import Agafonov.Kamae1973.CompactNormalityReconstruction
-import Agafonov.Kamae1973.Theorem4
+module
+public import Agafonov.Kamae1973.CompactCollectiveTransfer
+public import Agafonov.Kamae1973.CompactNormalityReconstruction
+public import Agafonov.Kamae1973.Theorem4
+@[expose] public section
 
 /-!
 # Preservation of compact normality under selection

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingMaskTimes
+module
+public import Agafonov.Closing.Heads.PairingMaskTimes
+@[expose] public section
 
 /-!
 # Pair ranks and their physical endpoints
@@ -15,7 +17,7 @@ namespace Agafonov.Closing.Heads
 def pairingUnbounded (A B : ℕ → Fin 2) : Prop :=
   ∀ r, ∃ n, r ≤ (pairingRun A B n).2.2
 
-private theorem pairingRound_attains {A B : ℕ → Fin 2} (h : pairingUnbounded A B) (r : ℕ) :
+theorem pairingRound_attains {A B : ℕ → Fin 2} (h : pairingUnbounded A B) (r : ℕ) :
     ∃ j, pairingSync A B j ∧ (pairingRun A B (j+1)).2.2 = r+1 := by
   obtain ⟨n,hn⟩ := h (r+1)
   obtain ⟨j,_,hj,he⟩ := pairingCount_attains n (r+1) (Nat.succ_pos _) hn
@@ -35,7 +37,7 @@ private theorem pairingRank_lt_of_round_lt {A B : ℕ → Fin 2} {i j : ℕ}
     (hij : i < j) (hs : pairingSync A B j) :
     (pairingRun A B (i+1)).2.2 < (pairingRun A B (j+1)).2.2 := by
   have H := pairingCount_mono A B (Nat.succ_le_of_lt hij)
-  rw [pairingCount_succ A B j,if_pos hs]
+  rw [pairingCount_succ A B j,ite_eq_left hs]
   exact Nat.lt_succ_of_le H
 
 /-- Pair production rounds occur in strict rank order. -/

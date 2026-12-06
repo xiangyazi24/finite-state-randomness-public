@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.SelectionOrder
-import Agafonov.Algthermo.SortedSlopeGroups
-import Agafonov.NivenNormalization
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.Algthermo.SelectionOrder
+public import Agafonov.Algthermo.SortedSlopeGroups
+public import Agafonov.NivenNormalization
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Affine progressions of scalar null kernels
@@ -240,7 +242,7 @@ theorem nullKernel_progressionExtension {h : Option ℕ} {v : ℕ → ℝ}
     rw [Finset.abs_prod]
     calc
       _ ≤ ∏ _i : Fin r, C :=
-        Finset.prod_le_prod (fun _i _ => abs_nonneg _)
+        Finset.prod_le_prod₀ (fun _i _ => abs_nonneg _)
           (fun i _ => progressionKernel_bound P s v C hC ((f i).cell t))
       _ = _ := by simp
   apply scalarCesaro_of_phases u (C ^ r) hu P hP
@@ -325,7 +327,7 @@ theorem nullKernel_progressionExtension {h : Option ℕ} {v : ℕ → ℝ}
     filter_upwards [hcell] with t ht
     apply Finset.prod_congr rfl
     intro i _
-    rw [progressionKernel, hmod t ht i, if_pos (hall i), hdiv t ht i]
+    rw [progressionKernel, hmod t ht i, ite_eq_left (hall i), hdiv t ht i]
   · obtain ⟨i, hi⟩ := not_forall.mp hall
     have hz : Tendsto (scalarCesaro (fun _ => (0 : ℝ))) atTop (𝓝 0) := by
       have H : scalarCesaro (fun _ => (0 : ℝ)) = fun _ => 0 := by
@@ -338,7 +340,7 @@ theorem nullKernel_progressionExtension {h : Option ℕ} {v : ℕ → ℝ}
     symm
     change (∏ j : Fin r, progressionKernel P s v ((f j).cell (t * P + θ))) = 0
     apply Finset.prod_eq_zero (Finset.mem_univ i)
-    rw [progressionKernel, hmod t ht i, if_neg hi]
+    rw [progressionKernel, hmod t ht i, ite_eq_right hi]
 
 /-- Keeping a null kernel on a single residue class and assigning zero
 elsewhere is again a null kernel. -/
@@ -352,11 +354,11 @@ theorem nullKernel_residueMask {h : Option ℕ} {v : ℕ → ℝ}
     funext n
     unfold progressionKernel
     by_cases hn : n % P = s
-    · simp only [if_pos hn]
+    · simp only [ite_eq_left hn]
       have hsum : n / P * P + s = n := by
         rw [Nat.mul_comm (n / P) P, ← hn, Nat.div_add_mod]
       rw [hsum]
-    · simp only [if_neg hn]
+    · simp only [ite_eq_right hn]
   rw [he] at H
   exact H
 

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.CommonMarker
-import Agafonov.Algthermo.AutomatonDimensionJump
+module
+public import Agafonov.Closing.Energy.CommonMarker
+public import Agafonov.Algthermo.AutomatonDimensionJump
+@[expose] public section
 
 /-!
 # Masses of restricted matrix-product channels
@@ -114,10 +116,10 @@ theorem matrixRunSize_eq_logChannelMass {b d : ℕ} (M : WeightedEdges b d)
         matrixTupleMass N w (Fin.cons i q) else 0
     simp only [Fin.cons_zero]
     rw [← Finset.sum_subset (Finset.subset_univ C)
-      (fun i _ hi => Finset.sum_eq_zero fun q _ => if_neg hi)]
+      (fun i _ hi => Finset.sum_eq_zero fun q _ => ite_eq_right hi)]
     apply Finset.sum_congr rfl
     intro i hi
-    simp only [if_pos hi, matrixMassFrom_eq_sum]
+    simp only [ite_eq_left hi, matrixMassFrom_eq_sum]
   rw [hsum]
   apply Finset.sum_congr rfl
   intro q _
@@ -129,8 +131,8 @@ theorem matrixRunSize_eq_logChannelMass {b d : ℕ} (M : WeightedEdges b d)
           M.weight (q i.castSucc) (w.get i) (q i.succ) := by
       change (if q i.castSucc ∈ J ∧ q i.succ ∈ J then
         M.weight (q i.castSucc) (w.get i) (q i.succ) else none) = _
-      rw [if_pos ⟨hr.2 _, hr.2 _⟩]
-    rw [matrixTupleMass_eq N, if_pos hN]
+      rw [ite_eq_left ⟨hr.2 _, hr.2 _⟩]
+    rw [matrixTupleMass_eq N, ite_eq_left hN]
     simp_rw [hwgt]
     simp [hr.1, hr.2]
   · have hfail : ¬ (M.Legal w q ∧ (q 0 ∈ C ∧ ∀ t, q t ∈ J)) :=

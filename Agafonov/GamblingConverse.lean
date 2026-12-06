@@ -1,7 +1,9 @@
-import Agafonov.UniformFrequency
-import Agafonov.TiltedWeights
-import Agafonov.DelayedGambler
-import Agafonov.ContextGambler
+module
+public import Agafonov.UniformFrequency
+public import Agafonov.TiltedWeights
+public import Agafonov.DelayedGambler
+public import Agafonov.ContextGambler
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

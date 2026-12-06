@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteMeanErgodic
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Agafonov.Kamae1973.FiniteMeanErgodic
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # Internal word frequencies and typical words
@@ -240,7 +242,7 @@ theorem finite_mean_ergodic_typical_words
       by_contra hlt
       exact hno ⟨⟨⟨k, by omega⟩, u⟩, not_lt.mp hlt⟩
     obtain ⟨x, hx⟩ := hex
-    have h1 : ind x v = 1 := by simp only [ind]; rw [if_pos hx]
+    have h1 : ind x v = 1 := by simp only [ind]; rw [ite_eq_left hx]
     rw [← h1]
     exact Finset.single_le_sum (fun y _ => hind_nonneg y v) (Finset.mem_univ x)
   have hcompl : ∑ v ∈ (goodWords μ r ε L)ᶜ, μ.law L v < ε := by

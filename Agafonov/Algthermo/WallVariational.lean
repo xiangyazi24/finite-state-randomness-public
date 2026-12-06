@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.WallMarkedProfiles
-import Agafonov.Algthermo.CounterPinningPressure
-import Agafonov.Algthermo.EquilibriumApproximation
-import Agafonov.Algthermo.NormalPressureEquilibria
-import Agafonov.Kamae1973.BlockWindowMarginal
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.WallMarkedProfiles
+public import Agafonov.Algthermo.CounterPinningPressure
+public import Agafonov.Algthermo.EquilibriumApproximation
+public import Agafonov.Algthermo.NormalPressureEquilibria
+public import Agafonov.Kamae1973.BlockWindowMarginal
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Marked wall pressure bound
@@ -159,7 +161,7 @@ theorem wallMarkCount_le_pinningEnergy {n : ℕ} (ε : ℝ) (hε : 0 ≤ ε)
       by_cases hi : (w i).2 = true
       · have hp : P i.val := markedWord_minimum w hw i hi
         simp [wallMarkBit, hi, hp]
-      · simp only [wallMarkBit, if_neg hi]
+      · simp only [wallMarkBit, ite_eq_right hi]
         split <;> norm_num
     _ = ∑ i ∈ Finset.range n, if P i then (1 : ℝ) else 0 :=
       (Finset.sum_range (fun i => if P i then (1 : ℝ) else 0)).symm
@@ -273,7 +275,7 @@ theorem wallProfile_variational (ε : ℝ) (hε : 0 < ε)
         (wallProfile_meanEnergy_lower ε hε.le x hx S μ hμ) hb)).trans hv
   · have hcrit : β ≤ 1 / ε :=
       (le_of_not_ge hb).trans (one_div_pos.mpr hε).le
-    rw [pinningFreePressure, if_pos hcrit]
+    rw [pinningFreePressure, ite_eq_left hcrit]
     exact (add_le_add (wallProfile_entropy_le_one x hx S μ hμ)
       (mul_nonpos_of_nonpos_of_nonneg
         (mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hb) hε.le)

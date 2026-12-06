@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnarySimCycle
+module
+public import Agafonov.Holzer.UnarySimCycle
+@[expose] public section
 
 /-!
 # Run lemmas for the table machine (Theorem 17, upper bound)

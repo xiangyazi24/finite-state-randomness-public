@@ -1,6 +1,8 @@
-import Agafonov.FiniteMarkovKernel
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+module
+public import Agafonov.FiniteMarkovKernel
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+@[expose] public section
 
 /-!
 # Finite-dimensional distributions of a finite-state Markov path
@@ -58,7 +60,7 @@ private theorem markovCylinder_eq_frestrictLe_preimage (n : ℕ)
     markovCylinder n s =
       (Preorder.frestrictLe n) ⁻¹' markovHistoryCylinder n s := by
   ext w
-  simp only [markovCylinder, markovHistoryCylinder, Set.mem_setOf_eq,
+  simp only [markovCylinder, markovHistoryCylinder, Set.mem_ofPred_eq,
     Set.mem_preimage, Preorder.frestrictLe_apply]
   constructor
   · intro hw i
@@ -82,7 +84,7 @@ private theorem markovCylinder_succ_preimage (n : ℕ)
           {s (Fin.last (n + 1))}) := by
   ext w
   simp only [markovCylinder, markovHistoryCylinder,
-    Preorder.frestrictLe_apply, Set.mem_setOf_eq,
+    Preorder.frestrictLe_apply, Set.mem_ofPred_eq,
     Set.mem_preimage, Set.mem_prod, Set.mem_singleton_iff]
   constructor
   · intro hw
@@ -167,13 +169,13 @@ private theorem markovHistoryKernel_singleton
 measure. -/
 theorem markovPathMeasure_finite_marginal
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) (n : ℕ) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) (n : ℕ) :
     (markovPathMeasure P hP μ hμ).map (Preorder.frestrictLe n) =
       ProbabilityTheory.Kernel.partialTraj
         (X := fun _ : ℕ => S)
         (fun k => markovHistoryKernel P hP k) 0 n ∘ₘ
         ((markovInitialMeasure μ).map (MeasurableEquiv.piUnique _).symm) := by
-  letI : IsProbabilityMeasure (markovInitialMeasure μ) :=
+  let : IsProbabilityMeasure (markovInitialMeasure μ) :=
     markovInitialMeasure_isProbabilityMeasure μ hμ
   exact trajMeasure_finite_marginal
     (μ₀ := markovInitialMeasure μ)
@@ -184,12 +186,12 @@ the pushforward of the infinite trajectory measure by restriction and
 evaluation. This is the one-step marginal identity of Lemma 21. -/
 theorem markovPathMeasure_one_step_joint
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) (n : ℕ) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) (n : ℕ) :
     (markovPathMeasure P hP μ hμ).map (Preorder.frestrictLe n) ⊗ₘ
         markovHistoryKernel P hP n =
       (markovPathMeasure P hP μ hμ).map
         (fun w : ℕ → S => (Preorder.frestrictLe n w, w (n + 1))) := by
-  letI : IsProbabilityMeasure (markovInitialMeasure μ) :=
+  let : IsProbabilityMeasure (markovInitialMeasure μ) :=
     markovInitialMeasure_isProbabilityMeasure μ hμ
   exact
     (ProbabilityTheory.Kernel.map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure
@@ -198,7 +200,7 @@ theorem markovPathMeasure_one_step_joint
 
 private theorem markovPathMeasure_time_zero_map
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
     (markovPathMeasure P hP μ hμ).map
       (fun w : ℕ → S => w 0) = markovInitialMeasure μ := by
   let e : MeasurableEquiv (Finset.Iic 0 → S) S :=
@@ -237,7 +239,7 @@ initial probability vector. This is the initial condition in Lemma 21
 of Bienvenu, Cifuentes, and Gimbert. -/
 theorem markovPathMeasure_time_zero
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) (t : S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) (t : S) :
     markovPathMeasure P hP μ hμ {w : ℕ → S | w 0 = t} =
       ENNReal.ofReal (μ t) := by
   calc
@@ -259,7 +261,7 @@ multiplies the preceding cylinder probability by the transition
 probability from the preceding final state. -/
 theorem markovPathMeasure_cylinder_succ
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (n : ℕ) (s : Fin (n + 2) → S) :
     markovPathMeasure P hP μ hμ (markovCylinder (n + 1) s) =
       markovPathMeasure P hP μ hμ
@@ -276,7 +278,7 @@ theorem markovPathMeasure_cylinder_succ
     (Preorder.frestrictLe n w, w (n + 1))
   let νPrefix := ν.map (Preorder.frestrictLe n)
   let c := ENNReal.ofReal (P (s ((Fin.last n).castSucc)) t)
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hB : MeasurableSet B := by
     change MeasurableSet
@@ -345,7 +347,7 @@ finite-cylinder formula in Lemma 21 of Bienvenu, Cifuentes, and
 Gimbert, arXiv:2604.12457v1. -/
 theorem markovPathMeasure_cylinder
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (n : ℕ) (s : Fin (n + 1) → S) :
     markovPathMeasure P hP μ hμ (markovCylinder n s) =
       ENNReal.ofReal

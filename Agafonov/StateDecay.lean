@@ -1,6 +1,8 @@
-import Agafonov.Relabel
-import Agafonov.StateVisits
-import Agafonov.OneStateRate
+module
+public import Agafonov.Relabel
+public import Agafonov.StateVisits
+public import Agafonov.OneStateRate
+@[expose] public section
 
 namespace Agafonov.PositiveGambler
 open Filter Topology

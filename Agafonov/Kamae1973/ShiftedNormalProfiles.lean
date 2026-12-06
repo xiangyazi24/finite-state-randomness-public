@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.LimitProfiles
-import Agafonov.WeightedNormality
-import Agafonov.Kamae1973.EmpiricalLaw
+module
+public import Agafonov.Kamae1973.LimitProfiles
+public import Agafonov.WeightedNormality
+public import Agafonov.Kamae1973.EmpiricalLaw
+@[expose] public section
 
 /-!
 # Shifted normal streams and Bernoulli limit profiles
@@ -122,7 +124,7 @@ theorem limitProfile_of_weightedNormal
       ∏ i : Fin n, P.prob (w i) := by
   intro n
   funext w
-  letI : NeBot (atTop ⊓ Filter.principal S) := by
+  let : NeBot (atTop ⊓ Filter.principal S) := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
   have hglobal :

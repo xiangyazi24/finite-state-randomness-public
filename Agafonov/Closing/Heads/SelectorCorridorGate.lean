@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorCorridor
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Closing.Heads.SelectorCorridor
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Geometric stage gates for the adaptive corridor

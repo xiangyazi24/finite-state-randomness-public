@@ -1,8 +1,10 @@
-import Agafonov.FSD.StatementsBHV
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.FSD.StatementsBHV
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Compression of consecutive input blocks

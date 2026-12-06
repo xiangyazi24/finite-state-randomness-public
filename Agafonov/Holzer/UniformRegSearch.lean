@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegCompose
+module
+public import Agafonov.Holzer.UniformRegCompose
+@[expose] public section
 
 /-!
 # Bounded search of register programs
@@ -151,7 +153,7 @@ theorem RegComp.search {r : ℕ} {bound : (Fin r → ℕ) → ℕ} {test : (Fin 
             rintro ⟨j, hj, hj0⟩
             exact hj0 (hzero j (by omega))
           unfold holzerIndexSearch
-          rw [dif_neg this]
+          rw [dite_eq_right this]
           exact hsR
       · have hz' : z ≤ bound a := by omega
         have hzlt : z < rBase a ^ E := lt_of_le_of_lt hz' hBlt
@@ -210,7 +212,7 @@ theorem RegComp.search {r : ℕ} {bound : (Fin r → ℕ) → ℕ} {test : (Fin 
               hfr 1 (by decide), hsZ]
             have hex : ∃ j, j ≤ bound a ∧ test (Fin.snoc a j) ≠ 0 := ⟨z, hz', hv⟩
             unfold holzerIndexSearch
-            rw [dif_pos hex]
+            rw [dite_eq_left hex]
             symm
             rw [Nat.find_eq_iff]
             exact ⟨⟨hz', hv⟩, fun j hj hjp => hjp.2 (hzero j hj)⟩

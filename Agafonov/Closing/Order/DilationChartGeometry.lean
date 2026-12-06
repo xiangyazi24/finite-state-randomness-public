@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.RankPatchCover
-import Agafonov.Closing.Order.RankDensity
+module
+public import Agafonov.Closing.Order.RankPatchCover
+public import Agafonov.Closing.Order.RankDensity
+@[expose] public section
 
 /-!
 # Recurrent rank charts for pure dilation tests

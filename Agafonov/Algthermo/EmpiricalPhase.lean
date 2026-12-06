@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Agafonov.Algthermo.ChunkEntropy
-import Agafonov.Algthermo.PrefixUpper
-import Mathlib.Data.List.Nodup
+module
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Agafonov.Algthermo.ChunkEntropy
+public import Agafonov.Algthermo.PrefixUpper
+public import Mathlib.Data.List.Nodup
+@[expose] public section
 
 /-! # The exact empirical law of the phase sample 
 This construction supports the Lutz–Nandakumar–Pulari entropy formulas

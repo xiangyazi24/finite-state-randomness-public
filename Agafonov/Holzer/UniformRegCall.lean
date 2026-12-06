@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformRegComp
-import Agafonov.Holzer.UniformIndexEncoding
+module
+public import Agafonov.Holzer.UniformRegComp
+public import Agafonov.Holzer.UniformIndexEncoding
+@[expose] public section
 
 /-!
 # Register programs computing numerical functions, and calls
@@ -74,7 +76,7 @@ theorem rInit_apply {r m : ℕ} {ι : Fin r → Fin m} (hι : Function.Injective
   classical
   unfold rInit
   have h : ∃ i', ι i' = ι i := ⟨i, rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   congr 1
   exact hι h.choose_spec
 
@@ -83,9 +85,9 @@ theorem rInit_lt {r m : ℕ} (ι : Fin r → Fin m) (a : Fin r → ℕ) (d : ℕ
   classical
   unfold rInit
   by_cases h : ∃ i, ι i = j
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     exact lt_rCap a _ d
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     exact rCap_pos a d
 
 /-- The value of a register-computable function is below the capacity. -/
@@ -117,17 +119,17 @@ theorem rCopyArgs_run {C : ℕ} (tgt srcs : Fin r → Fin M)
       unfold uniformRegWrite
       by_cases hit : i = t
       · subst hit
-        simp only [if_true]
+        simp only [ite_true]
         exact h2 _ (fun l => hd l i)
       · have hne : tgt i ≠ tgt t := fun e => hit (htgt e)
-        simp only [hne, if_false]
+        simp only [hne, ite_false]
         apply h1
         have : i.val ≠ t.val := fun e => hit (Fin.ext e)
         omega
     · intro j hj
       unfold uniformRegWrite
       have : j ≠ tgt t := fun e => hj t e.symm
-      simp only [this, if_false]
+      simp only [this, ite_false]
       exact h2 j hj
   obtain ⟨s', h, hinv⟩ := rSeqOfFn_run (C := C)
     (fun t s' => (∀ i : Fin r, i.val < t → s' (tgt i) = s (srcs i)) ∧
@@ -166,7 +168,7 @@ theorem RProg.call_run {g : (Fin r → ℕ) → ℕ} (P : RProg r g)
     simp [hout']
   · intro j hjd hj
     unfold uniformRegWrite
-    simp only [hjd, if_false]
+    simp only [hjd, ite_false]
     rw [fb j hj]
     exact f1 j (fun i => hj _)
   · have hall := RRun.capBound (RRun.seq r1 (RRun.seq rb (RRun.copy _ _ _ hne))) hlt

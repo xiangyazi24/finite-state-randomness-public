@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.ReturnPlantingLaw
-import Mathlib.Data.List.OfFn
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.Closing.Energy.ReturnPlantingLaw
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-!
 # Ungrouping tuples of first-return words

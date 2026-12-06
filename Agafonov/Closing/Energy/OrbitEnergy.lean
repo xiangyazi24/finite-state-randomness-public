@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.ReturnChannels
+module
+public import Agafonov.Algthermo.ReturnChannels
+@[expose] public section
 
 /-!
 # Orbit energy and full energy

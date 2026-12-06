@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.ClockEntropy
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.Kamae1973.PredictorEntropy
+module
+public import Agafonov.Closing.Order.ClockEntropy
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.Kamae1973.PredictorEntropy
+@[expose] public section
 
 /-!
 # Complete determinism and the density of mask changes
@@ -62,7 +64,9 @@ private theorem entropyRatio_of_difference (x y : ℕ → Bool) (L N : ℕ) :
   have H : blockSample x L = F ∘ U := by
     funext t i
     simp only [F, U, e, blockSample, Function.comp_apply]
-    cases x (t + i.val) <;> cases y (t + i.val) <;> decide
+    have flip (a b : Bool) : a = (if decide (a ≠ b) then !b else b) := by
+      cases a <;> cases b <;> decide
+    exact flip _ _
   simp only [← sampleEntropy_eq_blockEntropy]
   rw [H]
   exact (sampleEntropy_factor U F hN).trans (sampleEntropy_pair _ _ hN)

@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.SectionFiveSelection
+module
+public import Agafonov.Kamae1973.SectionFiveSelection
+@[expose] public section
 
 /-!
 # Complete determinism of restrictions

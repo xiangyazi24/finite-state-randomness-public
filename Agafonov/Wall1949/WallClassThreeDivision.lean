@@ -1,11 +1,13 @@
-import Agafonov.Wall1949.WallInterleaving
-import Agafonov.Wall1949.WallClassTwoDivision
-import Agafonov.Wall1949.WallClassThree
-import Mathlib.NumberTheory.FermatPsp
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallInterleaving
+public import Agafonov.Wall1949.WallClassTwoDivision
+public import Agafonov.Wall1949.WallClassThree
+public import Mathlib.NumberTheory.FermatPsp
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Division in Wall's Class III
@@ -146,7 +148,7 @@ private theorem wallClassIII_div_nat
         WallClassIII r hr (x / (n : ℝ)) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro hn x hx
       by_cases hone : n = 1
       · subst n

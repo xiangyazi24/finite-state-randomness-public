@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.NormalOutputAssembly
-import Agafonov.Closing.Affine.EntropicBias
-import Agafonov.Closing.Affine.EntropyTheorems
+module
+public import Agafonov.Algthermo.NormalOutputAssembly
+public import Agafonov.Closing.Affine.EntropicBias
+public import Agafonov.Closing.Affine.EntropyTheorems
+@[expose] public section
 
 /-!
 # Ordinary normality of a selected sequence

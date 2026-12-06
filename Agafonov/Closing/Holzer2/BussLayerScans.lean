@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussBitScan
-import Agafonov.Closing.Holzer2.BussControlResume
-import Agafonov.Closing.Holzer2.BussFiniteTests
+module
+public import Agafonov.Closing.Holzer2.BussBitScan
+public import Agafonov.Closing.Holzer2.BussControlResume
+public import Agafonov.Closing.Holzer2.BussFiniteTests
+@[expose] public section
 
 /-!
 # Two finite scans of the dyadic layer fields
@@ -14,36 +16,36 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private abbrev LayerLow (H : ℕ) := (Fin 3 × Fin 3) × (Fin H × Fin H)
-private abbrev LayerHigh (H : ℕ) := Fin 3 × ((Fin (H + 2) × Fin (H + 2)) × (Fin H × Fin H))
-private abbrev LayerHeads := Fin 9 → ℕ
-private abbrev LayerCells := Fin 9 → ℕ → Option (Bool ⊕ Fin 1)
+abbrev LayerLow (H : ℕ) := (Fin 3 × Fin 3) × (Fin H × Fin H)
+abbrev LayerHigh (H : ℕ) := Fin 3 × ((Fin (H + 2) × Fin (H + 2)) × (Fin H × Fin H))
+abbrev LayerHeads := Fin 9 → ℕ
+abbrev LayerCells := Fin 9 → ℕ → Option (Bool ⊕ Fin 1)
 
-private def layerCutoffInitial (cap : ℕ) : Fin (cap + 1) × Fin (cap + 1) :=
+def layerCutoffInitial (cap : ℕ) : Fin (cap + 1) × Fin (cap + 1) :=
   (⟨0, Nat.succ_pos _⟩, ⟨min cap 1, Nat.lt_succ_of_le (min_le_left _ _)⟩)
 
-private def layerLowInitial (H : ℕ) (hH : 0 < H) : LayerLow H :=
+def layerLowInitial (H : ℕ) (hH : 0 < H) : LayerLow H :=
   (layerCutoffInitial 2, (⟨0, hH⟩, ⟨1 % H, Nat.mod_lt _ hH⟩))
 
-private def layerLowStep (H : ℕ) (hH : 0 < H) (s : LayerLow H) (b : Bool) : LayerLow H :=
+def layerLowStep (H : ℕ) (hH : 0 < H) (s : LayerLow H) (b : Bool) : LayerLow H :=
   (bussFiniteCutoffStep 2 s.1 b, bussFiniteResidueStep H hH s.2 b)
 
-private def layerHighInitial {H : ℕ} (s : LayerLow H) : LayerHigh H :=
+def layerHighInitial {H : ℕ} (s : LayerLow H) : LayerHigh H :=
   (s.1.1, layerCutoffInitial (H + 1), s.2)
 
-private def layerHighStep (H : ℕ) (hH : 0 < H) (s : LayerHigh H) (b : Bool) : LayerHigh H :=
+def layerHighStep (H : ℕ) (hH : 0 < H) (s : LayerHigh H) (b : Bool) : LayerHigh H :=
   (s.1, bussFiniteCutoffStep (H + 1) s.2.1 b, bussFiniteResidueStep H hH s.2.2 b)
 
-private abbrev layerLowRoutine (H : ℕ) (hH : 0 < H) :
+abbrev layerLowRoutine (H : ℕ) (hH : 0 < H) :
     BussRoutine 1 7 (Fintype.card (Bool × LayerLow H)) :=
   bussBitScan 7 (fun _ => layerLowInitial H hH) (layerLowStep H hH) (fun _ => false)
 
-private abbrev layerHighRoutine (H : ℕ) (hH : 0 < H) :
+abbrev layerHighRoutine (H : ℕ) (hH : 0 < H) :
     BussRoutine 1 7 (Fintype.card (Bool × LayerHigh H)) :=
   bussBitScan 8 (fun _ => layerHighInitial (layerLowInitial H hH))
     (layerHighStep H hH) (fun _ => false)
 
-private def layerHandoff (H : ℕ) (_ : Option Bool) (s : Fin (Fintype.card (Bool × LayerLow H))) :
+def layerHandoff (H : ℕ) (_ : Option Bool) (s : Fin (Fintype.card (Bool × LayerLow H))) :
     Fin (Fintype.card (Bool × LayerHigh H)) :=
   bussBitScanCode (LayerHigh H) (false, layerHighInitial ((bussBitScanCode (LayerLow H)).symm s).2)
 
@@ -52,20 +54,20 @@ scan retains the low cutoff and continues the residue at the next place. -/
 abbrev bussLayerScan (H : ℕ) (hH : 0 < H) : HolzerLogtimeMachine :=
   bussControlCompose (layerLowRoutine H hH) (layerHighRoutine H hH) (layerHandoff H)
 
-private def layerLowAt (H : ℕ) (hH : 0 < H) (heads : LayerHeads) (cells : LayerCells)
+def layerLowAt (H : ℕ) (hH : 0 < H) (heads : LayerHeads) (cells : LayerCells)
     (pos : ℕ) (halted : Bool) (s : LayerLow H) : HolzerLogtimeConfig (layerLowRoutine H hH).toMachine :=
   bussBitScanConfig 7 (fun _ => layerLowInitial H hH) (layerLowStep H hH) (fun _ => false)
     (Function.update heads 8 0) cells pos halted s
 
-private def layerHighAt (H : ℕ) (hH : 0 < H) (heads : LayerHeads) (cells : LayerCells)
+def layerHighAt (H : ℕ) (hH : 0 < H) (heads : LayerHeads) (cells : LayerCells)
     (pos : ℕ) (halted : Bool) (s : LayerHigh H) : HolzerLogtimeConfig (layerHighRoutine H hH).toMachine :=
   bussBitScanConfig 8 (fun _ => layerHighInitial (layerLowInitial H hH)) (layerHighStep H hH)
     (fun _ => false) heads cells pos halted s
 
-private def layerLowFold (H : ℕ) (hH : 0 < H) (low : List Bool) : LayerLow H :=
+def layerLowFold (H : ℕ) (hH : 0 < H) (low : List Bool) : LayerLow H :=
   low.foldl (layerLowStep H hH) (layerLowInitial H hH)
 
-private def layerHighFold (H : ℕ) (hH : 0 < H) (low high : List Bool) : LayerHigh H :=
+def layerHighFold (H : ℕ) (hH : 0 < H) (low high : List Bool) : LayerHigh H :=
   high.foldl (layerHighStep H hH) (layerHighInitial (layerLowFold H hH low))
 
 /-- Position both field heads at their origins with the low scan ready. -/
@@ -224,7 +226,7 @@ theorem bussLayerScanExit_result (H : ℕ) (hH : 0 < H) (candidate : Option Bool
         bussLowValue (low ++ high) % H) := by
   obtain ⟨hlo, hhi, hres⟩ := layerHighFold_values H hH low high
   simp only [bussLayerScanResult, bussLayerScanExit, bussControlComposeRightState_config,
-    Option.bind_some, layerHighAt, bussBitScan_decode, if_true]
+    Option.bind_some, layerHighAt, bussBitScan_decode, ite_true]
   rw [hlo, hhi, hres]
 
 

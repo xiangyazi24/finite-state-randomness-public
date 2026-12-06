@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.RankChart
+module
+public import Agafonov.Closing.Order.RankChart
+@[expose] public section
 
 /-!
 # Finite charts for affine rank tests

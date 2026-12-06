@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPhysicalGridTail
-import Agafonov.Closing.Heads.SelectorSignedContact
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalGridTail
+public import Agafonov.Closing.Heads.SelectorSignedContact
+@[expose] public section
 
 /-!
 # Physical contacts along the contiguous copied pair interval

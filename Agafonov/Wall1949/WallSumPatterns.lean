@@ -1,13 +1,15 @@
-import Agafonov.Wall1949.WallDigitExtraction
-import Agafonov.Wall1949.WallClassTwoDivision
-import Agafonov.Wall1949.WallTranslationMetric
-import Agafonov.WeightedNormalAlmostSure
-import Agafonov.Normality
-import Mathlib.Analysis.Real.OfDigits
-import Mathlib.Data.Rat.Cast.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDigitExtraction
+public import Agafonov.Wall1949.WallClassTwoDivision
+public import Agafonov.Wall1949.WallTranslationMetric
+public import Agafonov.WeightedNormalAlmostSure
+public import Agafonov.Normality
+public import Mathlib.Analysis.Real.OfDigits
+public import Mathlib.Data.Rat.Cast.Defs
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Wall 1949, end of Section 3: the six sum patterns
@@ -400,7 +402,7 @@ part under the positional-series interpretation. -/
 private theorem wallDigitsReal_of_wallDigit (r : ℕ) (hr : 2 ≤ r)
     (x : ℝ) :
     wallDigitsReal r hr (wallDigit r hr x) = Int.fract x := by
-  letI : NeZero r := ⟨by omega⟩
+  let : NeZero r := ⟨by omega⟩
   have hdigit :
       wallDigit r hr x = Real.digits (Int.fract x) r := by
     funext n

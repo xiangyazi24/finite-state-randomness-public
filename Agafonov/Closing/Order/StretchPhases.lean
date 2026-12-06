@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.StretchIntervalAverages
+module
+public import Agafonov.Closing.Order.StretchIntervalAverages
+@[expose] public section
 
 /-!
 # The active phases of finite multiplicative stretches

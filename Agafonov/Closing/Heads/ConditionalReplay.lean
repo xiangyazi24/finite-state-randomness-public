@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.WindowCapitalLaw
+module
+public import Agafonov.Closing.Heads.WindowCapitalLaw
+@[expose] public section
 
 /-!
 # Capital bounds on eligible old views
@@ -54,7 +56,7 @@ theorem blockTrace_tail_of_eligible_view {Ω A : Type*}
       (prefixList (fun i => x ω (N+i)) L)).factors.prod} =
       ⋃ v ∈ Finset.univ.filter eligible, ⋃ w ∈ bad v, E v w := by
     ext ω
-    simp only [E,Set.mem_setOf_eq,Set.mem_iUnion,Finset.mem_filter,Finset.mem_univ,true_and]
+    simp only [E,Set.mem_ofPred_eq,Set.mem_iUnion,Finset.mem_filter,Finset.mem_univ,true_and]
     change (eligible (X ω) ∧ T ≤ (blockTrace G (prefixList (x ω) N) s p
       (List.ofFn (Y ω))).factors.prod) ↔ _
     rw [hrows]

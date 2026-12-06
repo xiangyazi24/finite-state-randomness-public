@@ -1,4 +1,6 @@
-import Agafonov.WeightedNormality
+module
+public import Agafonov.WeightedNormality
+@[expose] public section
 
 /-! Elementary variance and concentration identities for finite probability spaces. -/
 namespace Agafonov
@@ -43,7 +45,7 @@ theorem finite_weighted_bernoulli_variance {Ω ι : Type*} [Fintype Ω] [Fintype
       simp only [ite_true]
       ring
     · rw [hpair i j hij]
-      simp only [if_neg hij]
+      simp only [ite_eq_right hij]
       ring
   calc
     _ = ∑ ω, μ ω * (∑ i, (X i ω - p)) ^ 2 := by

@@ -1,5 +1,7 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.Card
+module
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fintype.Card
+@[expose] public section
 
 /-!
 # Finite empirical profile projections

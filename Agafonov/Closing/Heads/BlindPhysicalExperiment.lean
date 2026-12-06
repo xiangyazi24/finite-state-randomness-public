@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindPhysicalWriter
-import Agafonov.Closing.Heads.BlindStageFinish
-import Agafonov.Closing.Heads.BlindStageGain
+module
+public import Agafonov.Closing.Heads.BlindPhysicalWriter
+public import Agafonov.Closing.Heads.BlindStageFinish
+public import Agafonov.Closing.Heads.BlindStageGain
+@[expose] public section
 
 /-!
 # The written blind stage and its prepared closing zero

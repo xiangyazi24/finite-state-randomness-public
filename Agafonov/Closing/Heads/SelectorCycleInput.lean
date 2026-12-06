@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.AdaptiveFamily
-import Agafonov.Closing.Heads.SelectorPhaseCharges
+module
+public import Agafonov.Closing.Heads.AdaptiveFamily
+public import Agafonov.Closing.Heads.SelectorPhaseCharges
+@[expose] public section
 
 /-!
 # Full adaptive dimension of the causal selector source
@@ -128,8 +130,8 @@ private theorem selectorCycle_logRate {q r k : ℕ} (S : Selector (Fin 2) (Fin q
     intro i hi
     unfold fee
     by_cases hb : bad i
-    · simp only [if_pos hb]
-    · simp only [if_neg hb]
+    · simp only [ite_eq_left hb]
+    · simp only [ite_eq_right hb]
   apply logRate_of_small_exception_length u B hB bad (Real.log 2) (Real.log_nonneg (by norm_num))
     hs hcharge' hlength
   intro ε hε
@@ -158,7 +160,7 @@ theorem selectorCycleTape_ae_allHeadNormal {q : ℕ} (S : Selector (Fin 2) (Fin 
       ∀ G : AdaptiveMultiheadGambler (Fin 2) (Fin r) k, (∀ s b, 0 < G.bet s b) →
       ∀ c : ℝ, 0 < c → ∀ᶠ n : ℕ in atTop,
         Real.log (G.finiteNormalizedCapital (prefixList (selectorCycleTape S initial x) n))/(n : ℝ) < c := by
-    letI := adaptiveGambler_countable r k
+    let := adaptiveGambler_countable r k
     refine ae_all_iff.mpr (fun G => ?_)
     by_cases hG : ∀ s b, 0 < G.bet s b
     · filter_upwards [selectorCycle_logRate S initial C hC hi z hz hk hbad G hG] with x hx _

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussComposition
-import Agafonov.Closing.Holzer2.BussLengthRuler
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+public import Agafonov.Closing.Holzer2.BussLengthRuler
+@[expose] public section
 
 /-!
 # Saving the Buss length ruler on a work tape
@@ -13,9 +15,9 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer Agafonov.Holzer.Logspace
 
-private abbrev SaveCell := Option (Bool ⊕ Fin 1)
+abbrev SaveCell := Option (Bool ⊕ Fin 1)
 
-private def rulerSaveCommand (phase : Fin 4) (seen : SaveCell) :
+def rulerSaveCommand (phase : Fin 4) (seen : SaveCell) :
     Option (Fin 4 × Move × Bool) :=
   if phase = 0 then some (1, .left, false)
   else if phase = 1 then
@@ -26,7 +28,7 @@ private def rulerSaveCommand (phase : Fin 4) (seen : SaveCell) :
     else some (2, .right, true)
   else none
 
-private def rulerSaveActions {t : ℕ} (dst : Fin (t + 2))
+def rulerSaveActions {t : ℕ} (dst : Fin (t + 2))
     (seen : Fin (t + 2) → SaveCell) (move : Move) (copy : Bool) (i : Fin (t + 2)) :
     SaveCell × Move :=
   if i = 0 then (seen i, move)
@@ -50,7 +52,7 @@ private theorem rulerSavePrefix_next (e count : ℕ) :
   funext i
   by_cases he : i = count
   · subst i
-    rw [Function.update_self, rulerSavePrefix, if_pos (Nat.lt_succ_self count)]
+    rw [Function.update_self, rulerSavePrefix, ite_eq_left (Nat.lt_succ_self count)]
   · rw [Function.update_of_ne he]
     have h : i < count + 1 ↔ i < count := by omega
     simp only [rulerSavePrefix, h]
@@ -59,10 +61,10 @@ private theorem rulerSavePrefix_all (e : ℕ) :
     rulerSavePrefix e (e + 1) = bussRulerIndexTape e := by
   funext i
   by_cases hi : i < e + 1
-  · rw [rulerSavePrefix, if_pos hi]
+  · rw [rulerSavePrefix, ite_eq_left hi]
   · have hn : i ≠ 0 := by omega
     have hl : ¬ i ≤ e := by omega
-    rw [rulerSavePrefix, if_neg hi, bussRulerIndexTape, if_neg hn, if_neg hl]
+    rw [rulerSavePrefix, ite_eq_right hi, bussRulerIndexTape, ite_eq_right hn, ite_eq_right hl]
 
 private def rulerSaveAt {t : ℕ} (dst : Fin (t + 2))
     (heads : Fin (t + 2) → ℕ) (cells : Fin (t + 2) → ℕ → SaveCell)
@@ -104,7 +106,7 @@ private theorem rulerSaveStep {t : ℕ} (dst : Fin (t + 2)) (hd : dst ≠ 0)
   let z := rulerSaveAt dst heads cells e p j s
   let seen : Fin (t + 2) → SaveCell := fun i => z.cells i (z.head i)
   have hseen : seen 0 = bussRulerIndexTape e p := by
-    simp only [seen, z, rulerSaveAt, if_neg hd.symm, if_true, hc]
+    simp only [seen, z, rulerSaveAt, ite_eq_right hd.symm, ite_true, hc]
   have ha : holzerLogtimeAction (bussRulerSave dst).toMachine w time z =
       some (s', rulerSaveActions dst seen move copy) := by
     change (rulerSaveCommand s (seen 0)).map
@@ -119,40 +121,40 @@ private theorem rulerSaveStep {t : ℕ} (dst : Fin (t + 2)) (hd : dst ≠ 0)
   · funext i
     by_cases hz : i = 0
     · subst i
-      simp only [bussWrite, rulerSaveActions, z, rulerSaveAt, if_true]
+      simp only [bussWrite, rulerSaveActions, z, rulerSaveAt, ite_true]
     · by_cases hi : i = dst
       · subst i
         cases copy <;> simp [bussWrite, rulerSaveActions, z, rulerSaveAt, hd, Move.apply]
       · have hn : ¬ (i = dst ∧ copy = true) := fun h => hi h.1
-        simp only [bussWrite, rulerSaveActions, z, rulerSaveAt, if_neg hz, if_neg hi, if_neg hn, Move.apply]
+        simp only [bussWrite, rulerSaveActions, z, rulerSaveAt, ite_eq_right hz, ite_eq_right hi, ite_eq_right hn, Move.apply]
   · funext i
     by_cases hi : i = dst
     · subst i
-      simp only [bussWrite, z, rulerSaveAt, if_neg hd, if_true]
+      simp only [bussWrite, z, rulerSaveAt, ite_eq_right hd, ite_true]
       cases copy with
       | false =>
         rw [show (rulerSaveActions dst seen move false dst).1 = seen dst by
-          rw [rulerSaveActions, if_neg hd, if_neg (fun h => Bool.false_ne_true h.2)]]
+          rw [rulerSaveActions, ite_eq_right hd, ite_eq_right (fun h => Bool.false_ne_true h.2)]]
         have hseenD : seen dst = rulerSavePrefix e j j := by
           simp [seen, z, rulerSaveAt, hd]
         rw [hseenD]
         exact Function.update_eq_self _ _
       | true =>
         rw [show (rulerSaveActions dst seen move true dst).1 = seen 0 by
-          rw [rulerSaveActions, if_neg hd, if_pos (show dst = dst ∧ true = true from ⟨rfl, rfl⟩)],
+          rw [rulerSaveActions, ite_eq_right hd, ite_eq_left (show dst = dst ∧ true = true from ⟨rfl, rfl⟩)],
           hseen, hpos rfl]
         exact rulerSavePrefix_next e j
     · have hstay : (rulerSaveActions dst seen move copy i).1 = seen i := by
         by_cases hz : i = 0
-        · rw [rulerSaveActions, if_pos hz]
+        · rw [rulerSaveActions, ite_eq_left hz]
         · have hn : ¬ (i = dst ∧ copy = true) := fun h => hi h.1
-          rw [rulerSaveActions, if_neg hz, if_neg hn]
+          rw [rulerSaveActions, ite_eq_right hz, ite_eq_right hn]
       have hcells : z.cells i = cells i := by
         change (if i = dst then rulerSavePrefix e j else cells i) = cells i
-        rw [if_neg hi]
+        rw [ite_eq_right hi]
       change Function.update (z.cells i) (z.head i) ((rulerSaveActions dst seen move copy i).1) =
         (if i = dst then rulerSavePrefix e (j + copy.toNat) else cells i)
-      rw [hstay, if_neg hi, ← hcells]
+      rw [hstay, ite_eq_right hi, ← hcells]
       exact Function.update_eq_self _ _
 
 private theorem rulerSaveFirst {M : HolzerLogtimeMachine} {w : List Bool} {time : ℕ}
@@ -178,7 +180,7 @@ private theorem rulerSaveCopy_run : ∀ k, k ≤ e + 1 → ∀ time,
   | zero =>
     intro _ time
     have hblank : bussRulerIndexTape e (e + 1) = none := by
-      rw [bussRulerIndexTape, if_neg (Nat.succ_ne_zero e), if_neg (by omega)]
+      rw [bussRulerIndexTape, ite_eq_right (Nat.succ_ne_zero e), ite_eq_right (by omega)]
     have ha := rulerSaveStep dst hd w time e (e + 1) (e + 1) heads cells hc
       2 3 .stay false (by
         rewrite [hblank]
@@ -221,7 +223,7 @@ private theorem rulerSaveRewind_run : ∀ j, j ≤ e → ∀ time,
   | succ j ih =>
     intro hj time
     have hseen : bussRulerIndexTape e (j + 1) = some (.inl false) := by
-      rw [bussRulerIndexTape, if_neg (Nat.succ_ne_zero j), if_pos hj]
+      rw [bussRulerIndexTape, ite_eq_right (Nat.succ_ne_zero j), ite_eq_left hj]
     have ha : bussStep (bussRulerSave dst).toMachine w time
         (rulerSaveAt dst heads cells e (j + 1) 0 1) =
         some (rulerSaveAt dst heads cells e j 0 1) := by
@@ -302,7 +304,7 @@ theorem bussRulerSave_exit_tapes {t : ℕ} (dst : Fin (t + 2)) (hd : dst ≠ 0)
   · intro i hz hi
     simp [hz, hi]
   · intro i hi
-    rw [if_neg hi]
+    rw [ite_eq_right hi]
 
 
 end Agafonov.Closing.Holzer2

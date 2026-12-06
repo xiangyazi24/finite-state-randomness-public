@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Theorem8Phase
+module
+public import Agafonov.MultiheadLanguage.Theorem8Phase
+@[expose] public section
 
 /-!
 # The orbit of a comparison phase
@@ -29,7 +31,7 @@ private theorem phasePosition_candidate (K n : ℕ) (hK : 3 ≤ K)
     phasePosition K n hK p q (theorem8PhaseCandidateHead K hK p) =
       theorem8Start n (p.val + 1) + q := by
   unfold phasePosition
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 private theorem phasePosition_control (K n : ℕ) (hK : 3 ≤ K)
     (p : Fin (K - 3)) (q : ℕ) :
@@ -37,7 +39,7 @@ private theorem phasePosition_control (K n : ℕ) (hK : 3 ≤ K)
       theorem8Tail K n + q / theorem8PhaseSpeed K p := by
   have hne := (theorem8PhaseCandidate_ne_control K hK p).symm
   unfold phasePosition
-  rw [if_neg hne, if_pos rfl]
+  rw [ite_eq_right hne, ite_eq_left rfl]
 
 private theorem phasePosition_ordinary (K n : ℕ) (hK : 3 ≤ K)
     (p : Fin (K - 3)) (q : ℕ) (h : Fin K)
@@ -47,7 +49,7 @@ private theorem phasePosition_ordinary (K n : ℕ) (hK : 3 ≤ K)
     phasePosition K n hK p q h =
       phaseOrdBase n p.val h.val + q / theorem8PhaseSpeed K p := by
   unfold phasePosition
-  rw [if_neg hc, if_neg hd, if_pos ha]
+  rw [ite_eq_right hc, ite_eq_right hd, ite_eq_left ha]
 
 private theorem phasePosition_other (K n : ℕ) (hK : 3 ≤ K)
     (p : Fin (K - 3)) (q : ℕ) (h : Fin K)
@@ -56,7 +58,7 @@ private theorem phasePosition_other (K n : ℕ) (hK : 3 ≤ K)
     (ha : ¬ (p.val ≤ h.val ∧ h.val < K - 3)) :
     phasePosition K n hK p q h = theorem8Length K n := by
   unfold phasePosition
-  rw [if_neg hc, if_neg hd, if_neg ha]
+  rw [ite_eq_right hc, ite_eq_right hd, ite_eq_right ha]
 
 private theorem phasePosition_boundaries (K n : ℕ) (hK : 3 ≤ K)
     (p : Fin (K - 3)) (h : Fin K) :
@@ -125,13 +127,13 @@ private theorem phaseQuotRem_succ (q S : ℕ) (hS : 0 < S) :
   have hdecomp := Nat.mod_add_div q S
   have hmod := Nat.mod_lt q hS
   by_cases hlast : q % S + 1 = S
-  · simp only [if_pos hlast]
+  · simp only [ite_eq_left hlast]
     apply (Nat.div_mod_unique hS).2
     constructor
     · rw [Nat.mul_add, Nat.mul_one]
       omega
     · exact hS
-  · simp only [if_neg hlast, Nat.add_zero]
+  · simp only [ite_eq_right hlast, Nat.add_zero]
     apply (Nat.div_mod_unique hS).2
     exact ⟨by omega, by omega⟩
 
@@ -160,25 +162,25 @@ private theorem phaseMicro_next (K : ℕ) (hK : 3 ≤ K) (p : Fin (K - 3))
   · have hn : ¬ (phaseMicroAt K p q).val + 1 < theorem8PhaseSpeed K p := by
       change ¬ q % theorem8PhaseSpeed K p + 1 < theorem8PhaseSpeed K p
       omega
-    rw [dif_neg hn]
+    rw [dite_eq_right hn]
     have he : theorem8MicroZero K = phaseMicroAt K p (q + 1) := by
       apply Fin.ext
       change 0 = (q + 1) % theorem8PhaseSpeed K p
-      rw [if_pos hl] at hrem
+      rw [ite_eq_left hl] at hrem
       exact hrem.symm
     rw [he]
   · have hlt : (phaseMicroAt K p q).val + 1 < theorem8PhaseSpeed K p := by
       change q % theorem8PhaseSpeed K p + 1 < theorem8PhaseSpeed K p
       have hm' := Nat.mod_lt q (theorem8PhaseSpeed_pos K p)
       omega
-    rw [dif_pos hlt]
+    rw [dite_eq_left hlt]
     have he : (⟨(phaseMicroAt K p q).val + 1,
         Nat.lt_of_lt_of_le hlt (theorem8_phase_speed_le_period K p)⟩ :
         Fin (theorem8Period K)) = phaseMicroAt K p (q + 1) := by
       apply Fin.ext
       change q % theorem8PhaseSpeed K p + 1 =
         (q + 1) % theorem8PhaseSpeed K p
-      rw [if_neg hl] at hrem
+      rw [ite_eq_right hl] at hrem
       exact hrem.symm
     rw [he]
 
@@ -198,15 +200,15 @@ private theorem phasePosition_succ (K n : ℕ) (hK : 3 ≤ K)
   have hd := (phaseQuotRem_succ q (theorem8PhaseSpeed K p)
     (theorem8PhaseSpeed_pos K p)).1
   by_cases hc : h = theorem8PhaseCandidateHead K hK p
-  · simp only [phasePosition, phaseIncrement, if_pos hc]
+  · simp only [phasePosition, phaseIncrement, ite_eq_left hc]
     omega
   · by_cases ht : h = theorem8PhaseControlHead K hK p
-    · simp only [phasePosition, phaseIncrement, if_neg hc, if_pos ht, hd,
+    · simp only [phasePosition, phaseIncrement, ite_eq_right hc, ite_eq_left ht, hd,
         Nat.add_assoc]
     · by_cases ha : p.val ≤ h.val ∧ h.val < K - 3
-      · simp only [phasePosition, phaseIncrement, if_neg hc, if_neg ht, if_pos ha,
+      · simp only [phasePosition, phaseIncrement, ite_eq_right hc, ite_eq_right ht, ite_eq_left ha,
           hd, Nat.add_assoc]
-      · simp only [phasePosition, phaseIncrement, if_neg hc, if_neg ht, if_neg ha,
+      · simp only [phasePosition, phaseIncrement, ite_eq_right hc, ite_eq_right ht, ite_eq_right ha,
           Nat.add_zero]
 
 private theorem phaseMove_nat (K : ℕ) (hK : 3 ≤ K) (p : Fin (K - 3))
@@ -347,7 +349,7 @@ private theorem phasePrefix_succ (K n : ℕ) (w : List (SigmaK K))
     (theorem8PhaseSpeed_pos K p)).1
   unfold phasePrefix
   by_cases hl : q % theorem8PhaseSpeed K p + 1 = theorem8PhaseSpeed K p
-  · rw [if_pos hl] at hd
+  · rw [ite_eq_left hl] at hd
     rw [hd]
     constructor
     · rintro ⟨hs, ho⟩
@@ -367,7 +369,7 @@ private theorem phasePrefix_succ (K n : ℕ) (w : List (SigmaK K))
         · exact ho i hi u hu'
         · rw [hu']
           exact hlast hl i hi
-  · rw [if_neg hl, Nat.add_zero] at hd
+  · rw [ite_eq_right hl, Nat.add_zero] at hd
     rw [hd]
     constructor
     · rintro ⟨hs, ho⟩
@@ -483,9 +485,9 @@ private theorem phaseLast_good (K n : ℕ) (hK : 3 ≤ K)
   change (if q % theorem8PhaseSpeed K p + 1 = theorem8PhaseSpeed K p then
     theorem8OrdinaryMismatch K hK p (observe false w c) else false) = false ↔ _
   by_cases hl : q % theorem8PhaseSpeed K p + 1 = theorem8PhaseSpeed K p
-  · rw [if_pos hl, phaseOrdinary_good K n hK w p q c hpos]
+  · rw [ite_eq_left hl, phaseOrdinary_good K n hK w p q c hpos]
     exact ⟨fun h _ => h, fun h => h hl⟩
-  · rw [if_neg hl]
+  · rw [ite_eq_right hl]
     exact ⟨fun _ hh => False.elim (hl hh), fun _ => rfl⟩
 
 /-- The phase orbit records the exact control, positions of every head,
@@ -589,7 +591,7 @@ theorem phaseClaim_holds (K : ℕ) (hK : 3 ≤ K) : PhaseClaim K hK := by
   have hstart : ckCtl K hK w τ = .compare phase (theorem8MicroZero K) := by
     rw [hctl]
     unfold theorem8PhaseControl
-    rw [dif_pos hp]
+    rw [dite_eq_left hp]
   have hstartPos : ∀ h, (ckRun K hK w τ).pos h =
       theorem8PhaseStart K n hK phase.val h := hpos
   have hinv := phaseOrbit K n hK w phase τ hlen hstart hstartPos

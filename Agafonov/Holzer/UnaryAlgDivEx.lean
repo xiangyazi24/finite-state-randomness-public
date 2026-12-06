@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgKit
-import Agafonov.Holzer.UnaryAlgHensRT
-import Agafonov.Holzer.UnaryAlgDivPure
+module
+public import Agafonov.Holzer.UnaryAlgKit
+public import Agafonov.Holzer.UnaryAlgHensRT
+public import Agafonov.Holzer.UnaryAlgDivPure
+@[expose] public section
 
 /-!
 # Exact division of a slot with carry, on the register machine (Theorem 17, upper bound)
@@ -367,7 +369,7 @@ theorem dv_hens (B : ℕ) (j : Fin n) :
     exact hf.reg i hi hn
   · rw [hoth j' hj']
     exact hf.slot j' hj'
-  · rw [if_pos rfl, hdvS, hyiS] at hsl
+  · rw [ite_eq_left rfl, hdvS, hyiS] at hsl
     rw [hsl, hu, hYq]
 
 /-- Exact division of the slot `j` by `B ^ sh * dd` with carry `hi`. -/

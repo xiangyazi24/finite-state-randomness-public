@@ -1,12 +1,14 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch41JoinNormal
-import Agafonov.Becher.Bch31Measurability
-import Agafonov.Becher.Bch53OracleRate
-import Agafonov.Becher.Bch53OracleUse
-import Agafonov.Becher.Bch54RecordInjection
-import Agafonov.WeightedNormalAlmostSure
-import Mathlib.MeasureTheory.Measure.Prod
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch41JoinNormal
+public import Agafonov.Becher.Bch31Measurability
+public import Agafonov.Becher.Bch53OracleRate
+public import Agafonov.Becher.Bch53OracleUse
+public import Agafonov.Becher.Bch54RecordInjection
+public import Agafonov.WeightedNormalAlmostSure
+public import Mathlib.MeasureTheory.Measure.Prod
+@[expose] public section
 
 /-!
 # Almost-sure finite-state independence
@@ -71,14 +73,14 @@ private theorem almostSure_conditional_deficit_null
     {b : ℕ} (hb : 2 ≤ b) (y : ℕ → Fin b) (hy : IsNormal y) :
     unifMeasure b (by omega) {x | rhoCond x y < 1} = 0 := by
   classical
-  letI : Countable (Transducer b 2) := countable_transducer b 2
+  let : Countable (Transducer b 2) := countable_transducer b 2
   have hset :
       {x : ℕ → Fin b | rhoCond x y < (1 : ℝ≥0∞)} =
         ⋃ C : {C : Transducer b 2 // Compressor C},
           {x | C.val.Accepts (input2 x y) ∧
             C.val.ratio Nat.two_pos (input2 x y) < 1} := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · intro hx
       obtain ⟨C, hC, hacc, hlt⟩ := (almostSure_ratio_deficit_iff x y).mp hx
@@ -142,7 +144,7 @@ private theorem almostSure_pair_deficits_null
        {p : (ℕ → Fin b) × (ℕ → Fin b) | rhoCond p.2 p.1 < 1}) = 0 := by
   have hbpos : 0 < b := by omega
   let μ := unifMeasure b hbpos
-  letI : IsProbabilityMeasure μ := by
+  let : IsProbabilityMeasure μ := by
     change IsProbabilityMeasure (LetterDistribution.uniform b hbpos).bernoulli
     infer_instance
   let J : Set ((ℕ → Fin b) × (ℕ → Fin b)) :=

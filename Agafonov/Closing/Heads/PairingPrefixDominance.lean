@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingReferenceFlag
-import Agafonov.Closing.Heads.PairingMaskBudget
+module
+public import Agafonov.Closing.Heads.PairingReferenceFlag
+public import Agafonov.Closing.Heads.PairingMaskBudget
+@[expose] public section
 
 /-!
 # Comparing the two paired tape laws on finite prefixes
@@ -28,9 +30,9 @@ theorem pairedProductTape_measurable : Measurable pairedProductTape := by
   let f (z : PairingReferenceSpace) (i : Fin 4) (n : ℕ) : Fin 2 :=
     ![z.1 (0,n),z.1 (1,n),z.2 (Sum.inl n),z.2 (Sum.inr n)] i
   have hm : Measurable f := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro n
     fin_cases i <;> simp [f] <;>
       first | exact (measurable_pi_apply _).comp measurable_fst
@@ -57,7 +59,7 @@ private theorem pairedProductEvent_measurable (P : Set (Fin 2 × ℕ → Fin 2))
       Prod.fst ⁻¹' P ∩ ((⋂ i : a, {z : PairingReferenceSpace | z.2 (Sum.inl i.val) = u i}) ∩
         (⋂ j : b, {z : PairingReferenceSpace | pairedProductTape z (4*j.val+3) = v j})) := by
     ext z
-    simp only [pairedProductEvent,Set.mem_setOf_eq,Set.mem_inter_iff,Set.mem_preimage,Set.mem_iInter]
+    simp only [pairedProductEvent,Set.mem_ofPred_eq,Set.mem_inter_iff,Set.mem_preimage,Set.mem_iInter]
   rw [he]
   exact (measurable_fst hP).inter ((MeasurableSet.iInter h₁).inter (MeasurableSet.iInter h₂))
 
@@ -85,7 +87,7 @@ theorem pairingPrefix_probability_le (P : Set (Fin 2 × ℕ → Fin 2))
     let B := fun i => f (1,i)
     have he : Prod.mk f ⁻¹' E = pairingDataCylinder (pairingDataAddress A B) (pairingDataMask A B) a b u v := by
       ext z
-      simp only [E,Set.mem_preimage,pairedProductEvent,pairedProductTape,Set.mem_setOf_eq,hf,true_and,
+      simp only [E,Set.mem_preimage,pairedProductEvent,pairedProductTape,Set.mem_ofPred_eq,hf,true_and,
         (pairingTape_roles _ _ _ _ _).2.2.2,pairingCopy_dataAddress,pairingDataCylinder]
       apply and_congr_right
       intro _
@@ -94,7 +96,7 @@ theorem pairingPrefix_probability_le (P : Set (Fin 2 × ℕ → Fin 2))
       cases pairingDataAddress A B i.val <;> rfl
     have hF' : Prod.mk f ⁻¹' F = pairingDataCylinder (pairingReferenceAddress A B) (fun _ => 0) a b u v := by
       ext z
-      simp only [F,Set.mem_preimage,pairingReferenceEvent,pairingDataCylinder,Set.mem_setOf_eq,hf,true_and,
+      simp only [F,Set.mem_preimage,pairingReferenceEvent,pairingDataCylinder,Set.mem_ofPred_eq,hf,true_and,
         referenceTape_copy,add_zero,A,B]
     rw [he,hF']
     apply (pairingPrefix_compare A B a b u v).trans

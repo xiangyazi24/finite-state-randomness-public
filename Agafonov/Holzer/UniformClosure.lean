@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformIndexedArithmetic
-import Agafonov.Holzer.IndexedFormulaSubst
+module
+public import Agafonov.Holzer.UniformIndexedArithmetic
+public import Agafonov.Holzer.IndexedFormulaSubst
+@[expose] public section
 
 /-!
 # Reduction closure of uniform NC¹ under the indexed projections, unconditionally

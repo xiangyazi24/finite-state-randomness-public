@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgHensRT
+module
+public import Agafonov.Holzer.UnaryAlgHensRT
+@[expose] public section
 
 /-!
 # A read-only residue pass on the register machine (Theorem 17)

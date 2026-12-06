@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.AlgebraicRealEncoding
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.SupportReachabilityBound
-import Agafonov.MatrixNormality.T36PolynomialConditions
-import Agafonov.MatrixNormality.StableCapitalGeometry
+module
+public import Agafonov.MatrixNormality.AlgebraicRealEncoding
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.SupportReachabilityBound
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+@[expose] public section
 
 /-!
 # Finite decision specifications for Theorem 36

@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 open scoped BigOperators
 
@@ -47,7 +49,7 @@ theorem caseTwo_riskZero_letter {q m : ℕ}
       ⟨a, ha⟩
     have hone : wordRisk M u = 1 := by
       unfold wordRisk
-      rw [if_neg huPos.ne', if_pos hdead]
+      rw [ite_eq_right huPos.ne', ite_eq_left hdead]
     have : (1 : ℝ) = 0 := hone.symm.trans hrisk
     norm_num at this
   have hChildNonneg (a : Fin q) : 0 ≤ t a := by
@@ -71,7 +73,7 @@ theorem caseTwo_riskZero_letter {q m : ℕ}
           (Real.log U -
             (q : ℝ)⁻¹ * (∑ a : Fin q, Real.log (t a))) = 0 := by
       unfold wordRisk at hrisk
-      simpa only [if_neg huPos.ne', if_neg hnotDead] using hrisk
+      simpa only [ite_eq_right huPos.ne', ite_eq_right hnotDead] using hrisk
     have hge :
         0 ≤ Real.log U -
           (q : ℝ)⁻¹ * (∑ a : Fin q, Real.log (t a)) := by

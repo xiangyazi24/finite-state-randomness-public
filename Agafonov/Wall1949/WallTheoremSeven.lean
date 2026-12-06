@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.WallAlignedSuperblocks
+module
+public import Agafonov.Closing.Umbrella.WallAlignedSuperblocks
+@[expose] public section
 
 /-!
 # Wall 1949, Section 3, Theorem 7: extracting every k-th digit
@@ -101,7 +103,7 @@ private theorem wallSeven_fillerWords_card
           exact hi
         change v j ∈ allowed j
         dsimp [allowed]
-        simpa only [dif_pos hj, Finset.mem_singleton] using hmatch
+        simpa only [dite_eq_left hj, Finset.mem_singleton] using hmatch
       · dsimp [allowed]
         simp [hj]
     · intro hv i
@@ -110,7 +112,7 @@ private theorem wallSeven_fillerWords_card
       have hmember := hv (retain i)
       change v (retain i) ∈ allowed (retain i) at hmember
       dsimp [allowed] at hmember
-      simp only [dif_pos hj, Finset.mem_singleton] at hmember
+      simp only [dite_eq_left hj, Finset.mem_singleton] at hmember
       have hi : pre (retain i) hj = i :=
         hInjective (hpre (retain i) hj)
       simpa only [hi] using hmember

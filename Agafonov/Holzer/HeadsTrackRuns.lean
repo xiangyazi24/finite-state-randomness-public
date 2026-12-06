@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadsTrackRound
+module
+public import Agafonov.Holzer.HeadsTrackRound
+@[expose] public section
 
 /-!
 # Heads to logspace: runs of the numeric track machine

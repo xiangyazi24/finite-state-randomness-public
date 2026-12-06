@@ -1,12 +1,14 @@
-import Agafonov.Algthermo.AdaptiveTrailerLookahead
-import Agafonov.Algthermo.FiniteRecurrenceSupport
+module
+public import Agafonov.Algthermo.AdaptiveTrailerLookahead
+public import Agafonov.Algthermo.FiniteRecurrenceSupport
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
 open Filter Topology Multihead
 open scoped BigOperators
 
-private noncomputable def arrivalPredicateCount
+noncomputable def arrivalPredicateCount
     (P : ℕ → Prop) (n : ℕ) : ℕ := by
   classical
   exact ((Finset.range n).filter P).card

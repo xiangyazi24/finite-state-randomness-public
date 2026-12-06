@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.ClassStationary
-import Agafonov.Closing.StorGibbs.StationaryDiscrimination
-import Agafonov.Closing.StorGibbs.EntranceProjection
+module
+public import Agafonov.Closing.StorGibbs.ClassStationary
+public import Agafonov.Closing.StorGibbs.StationaryDiscrimination
+public import Agafonov.Closing.StorGibbs.EntranceProjection
+@[expose] public section
 
 /-!
 # Suppression of a nonmatching class
@@ -101,7 +103,7 @@ theorem classEndLikelihood_tendsto_of_nonmatch {b d : ℕ}
   let N := restrictedEmission M F
   let P := cylinderProbability μ
   obtain ⟨hProb,hShift,φ,p,C,θ,K,_,_,_,hK,_,hBound⟩ := hG
-  letI : IsProbabilityMeasure μ := hProb
+  let : IsProbabilityMeasure μ := hProb
   obtain ⟨hP,hQB⟩ := gibbsCylinderProduct b hb μ hProb φ p K hK hBound
   have hD : 1 ≤ K^3 := one_le_pow₀ hK
   have hP₁ (w : List (Fin b)) : P w ≤ 1 := by
@@ -143,10 +145,10 @@ theorem classEndLikelihood_tendsto_of_nonmatch {b d : ℕ}
     apply Finset.sum_le_sum
     intro j _
     by_cases hj : j∈J
-    · rw [if_pos hj, otherClasses_restriction_preserves M hM hJ w i j hj |>.symm]
+    · rw [ite_eq_left hj, otherClasses_restriction_preserves M hM hJ w i j hj |>.symm]
       simpa only [one_mul] using mul_le_mul_of_nonneg_right (hα₁ i)
         (emissionProduct_nonnegative N hN _ _ _)
-    · rw [if_neg hj,mul_zero]
+    · rw [ite_eq_right hj,mul_zero]
       exact emissionProduct_nonnegative N hN _ _ _
   have hZero : Tendsto (fun n : ℕ => Real.exp (-δ*n)) atTop (𝓝 0) := by
     have hn : Tendsto (fun n : ℕ => δ*(n:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.const_mul_atTop hδ

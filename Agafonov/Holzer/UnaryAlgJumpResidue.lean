@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgJumpCoeffs
-import Agafonov.Holzer.UnaryAlgModPass
+module
+public import Agafonov.Holzer.UnaryAlgJumpCoeffs
+public import Agafonov.Holzer.UnaryAlgModPass
+@[expose] public section
 
 /-!
 # Marker-distance residues at a jump (Holzer, Theorem 17)

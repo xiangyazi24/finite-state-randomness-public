@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorCycles
+module
+public import Agafonov.Algthermo.SelectorCycles
+@[expose] public section
 
 /-!
 # Head counts under binary selection

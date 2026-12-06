@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.RandomFillWord
+module
+public import Agafonov.Kamae1973.RandomFillWord
+@[expose] public section
 
 /-!
 # Almost-sure normality of the random fill

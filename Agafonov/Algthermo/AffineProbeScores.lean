@@ -1,9 +1,11 @@
 -- Agafonov/Algthermo/AffineProbeScores.lean
 -- Agafonov/Algthermo/AffineProbeScores.lean
-import Agafonov.Algthermo.AffineProbeWagers
-import Agafonov.Algthermo.PairProfileObservations
-import Agafonov.MultiheadGamblerReindex
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AffineProbeWagers
+public import Agafonov.Algthermo.PairProfileObservations
+public import Agafonov.MultiheadGamblerReindex
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Empirical scores of conditional probe wagers
@@ -32,9 +34,9 @@ theorem affineEmpiricalScore_eq {D : Type*} [Fintype D]
       score (y t) = ∑ a : D, if y t = a then score a else 0 := by
     symm
     rw [Finset.sum_eq_single (y t)]
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
     · intro a _ ha
-      exact if_neg (Ne.symm ha)
+      exact ite_eq_right (Ne.symm ha)
     · intro h
       exact (h (Finset.mem_univ _)).elim
   calc
@@ -60,8 +62,8 @@ theorem affineEmpiricalScore_eq {D : Type*} [Fintype D]
           apply Finset.sum_congr rfl
           intro t _
           by_cases h : y t = a
-          · simp only [if_pos h, one_mul]
-          · simp only [if_neg h, zero_mul]
+          · simp only [ite_eq_left h, one_mul]
+          · simp only [ite_eq_right h, zero_mul]
         rw [hs, event_frequency_eq_sum]
         ring
 

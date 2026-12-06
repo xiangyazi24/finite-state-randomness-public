@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryGafPass
+module
+public import Agafonov.Holzer.UnaryGafPass
+@[expose] public section
 
 /-!
 # General affine passes: slot-level specifications (Theorem 17)
@@ -134,9 +136,9 @@ theorem gPass2_exec (E : Env R) (L : Fin 7 ↪ Fin R) (hpl : ∀ i, E.Plain (L i
   · have e1 : ∑ l ∈ range w, trO1 (gδ B K p1 m1 p2 m2 wr) B x1 x2 (ρ0 (L 5)) l * B ^ l =
         if wr then ∑ l ∈ range w, gD B K p1 m1 p2 m2 (ρ0 (L 5)) x1 x2 l * B ^ l else x1 := by
       cases wr
-      · simp only [hO1, Bool.false_eq_true, if_false]
+      · simp only [hO1, Bool.false_eq_true, ite_false]
         rw [sum_dg, Nat.mod_eq_of_lt hx1]
-      · simp only [hO1, if_true]
+      · simp only [hO1, ite_true]
     have e2 : ∑ l ∈ range w, trO2 (gδ B K p1 m1 p2 m2 wr) B x1 x2 (ρ0 (L 5)) l * B ^ l = x2 := by
       simp only [hO2]; rw [sum_dg, Nat.mod_eq_of_lt hx2]
     rw [e1, e2] at hex
@@ -176,9 +178,9 @@ theorem gPass1_exec (E : Env R) (L : Fin 7 ↪ Fin R) (hpl : ∀ i, E.Plain (L i
   · have e1 : ∑ l ∈ range w, trO (gδ1 B K p1 m1 wr) B x (ρ0 (L 5)) l * B ^ l =
         if wr then ∑ l ∈ range w, gD B K p1 m1 0 0 (ρ0 (L 5)) x 0 l * B ^ l else x := by
       cases wr
-      · simp only [hO, Bool.false_eq_true, if_false]
+      · simp only [hO, Bool.false_eq_true, ite_false]
         rw [sum_dg, Nat.mod_eq_of_lt hx]
-      · simp only [hO, if_true]
+      · simp only [hO, ite_true]
     rw [e1] at hex
     exact hex
 

@@ -1,6 +1,8 @@
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Int.Basic
+module
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Int.Basic
+@[expose] public section
 
 /-!
 # Holzer's marked finite-word machines

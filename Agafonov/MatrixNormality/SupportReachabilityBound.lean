@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.SupportAutomaton
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.List.TakeDrop
-import Mathlib.Data.Set.Finite.List
+module
+public import Agafonov.MatrixNormality.SupportAutomaton
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.List.TakeDrop
+public import Mathlib.Data.Set.Finite.List
+@[expose] public section
 
 /-!
 # Finite reachability tests for the support automaton

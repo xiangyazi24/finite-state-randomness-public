@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FairRootPredictable
-import Agafonov.Closing.Heads.BlindPhysicalStage
-import Mathlib.MeasureTheory.Measure.Prod
+module
+public import Agafonov.Closing.Heads.FairRootPredictable
+public import Agafonov.Closing.Heads.BlindPhysicalStage
+public import Mathlib.MeasureTheory.Measure.Prod
+@[expose] public section
 
 /-!
 # Raw-slot supply on independent virtual streams
@@ -25,9 +27,9 @@ private theorem blindVirtualPosition_le (x : ℕ → Fin 2) (n : ℕ) :
   | succ n ih =>
     rw [toggleRun]
     by_cases h : x n = 1
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       omega
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
       have H := Bool.toNat_le (!(toggleRun x n).1)
       omega
 
@@ -38,8 +40,14 @@ private theorem blindVirtualGuard_stable (v v' : ℕ → Fin 2) (m : ℕ)
   have hi := i.isLt
   have h₀ (j : ℕ) (hj : j ≤ 5) : v (0+16*i.val+j) = v' (0+16*i.val+j) := h _ (by omega)
   have h₁ : v (0+16*i.val+6) = v' (0+16*i.val+6) := h _ (by omega)
-  simp only [blindVirtualGuards,Finset.mem_filter,Finset.mem_univ,true_and,
-    blindSlotGuard,h₁]
+  have hmem (u : ℕ → Fin 2) :
+      i ∈ blindVirtualGuards u m ↔ blindSlotGuard u 0 i.val := by
+    change i ∈ Finset.univ.filter (fun j : Fin m => blindSlotGuard u 0 j.val) ↔ _
+    exact ⟨fun hu => (Finset.mem_filter.mp hu).2,
+      fun hu => Finset.mem_filter.mpr ⟨Finset.mem_univ _, hu⟩⟩
+  rw [hmem v, hmem v']
+  unfold blindSlotGuard
+  rw [h₁]
   apply and_congr_left
   intro _
   apply forall_congr'
@@ -79,15 +87,15 @@ theorem measurableSet_blindVirtualCount (m : ℕ) (c : ℝ) :
   let E : Set ((Fin L → Fin 2) × (Fin L → Fin 2)) :=
     {p | ((blindVirtualRetained (pad p.1) (pad p.2) m).card : ℝ) < c}
   have hm : Measurable read :=
-    (measurable_pi_lambda _ (fun i => (measurable_pi_apply i.val).comp measurable_fst)).prodMk
-      (measurable_pi_lambda _ (fun i => (measurable_pi_apply i.val).comp measurable_snd))
+    (Measurable.of_eval (fun i => (measurable_pi_apply i.val).comp measurable_fst)).prodMk
+      (Measurable.of_eval (fun i => (measurable_pi_apply i.val).comp measurable_snd))
   have hE : MeasurableSet E := MeasurableSet.of_discrete
   convert hm hE using 1
   ext p
   change ((blindVirtualRetained p.1 p.2 m).card : ℝ) < c ↔
     ((blindVirtualRetained (pad (read p).1) (pad (read p).2) m).card : ℝ) < c
   rw [blindVirtualRetained_stable p.1 (pad (read p).1) p.2 (pad (read p).2) m
-    (fun i hi => by simp only [pad,dif_pos (show i < L by dsimp [L]; omega),read]) (fun i hi => by simp only [pad,dif_pos (show i < L from hi),read])]
+    (fun i hi => by simp only [pad,dite_eq_left (show i < L by dsimp [L]; omega),read]) (fun i hi => by simp only [pad,dite_eq_left (show i < L from hi),read])]
 
 /-- The joint raw count falls below one half the expected guard
 count times one half the expected flank fraction only with the

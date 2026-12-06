@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.SectionFiveIndicatorAlgebra
+module
+public import Agafonov.Kamae1973.SectionFiveIndicatorAlgebra
+@[expose] public section
 
 /-!
 # Selection identities for binary indicators

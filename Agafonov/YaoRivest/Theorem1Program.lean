@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.Program
-import Mathlib.Data.List.FinRange
+module
+public import Agafonov.MultiheadLanguage.Program
+public import Mathlib.Data.List.FinRange
+@[expose] public section
 /-!
 # The straight-line upper bound for the head hierarchy
 Yao and Rivest, *k+1 heads are better than k*, J. ACM 25 (1978),
@@ -29,7 +31,7 @@ theorem yr_split_clean (w : List Sigma3) : yrClean (w.splitOn sep) := by
   induction w with
   | nil => simp
   | cons x w ih =>
-    rw [List.splitOn_cons_eq_if_modifyHead]
+    rw [List.splitOn_cons_eq_ite_modifyHead]
     by_cases hx : x = sep
     · subst x
       simp only [beq_iff_eq]
@@ -37,7 +39,7 @@ theorem yr_split_clean (w : List Sigma3) : yrClean (w.splitOn sep) := by
       rcases List.mem_cons.mp hu with rfl | hu
       · simp
       · exact ih u hu
-    · simp only [beq_iff_eq, if_neg hx]
+    · simp only [beq_iff_eq, ite_eq_right hx]
       obtain ⟨v, vs, hv⟩ := List.exists_cons_of_ne_nil (List.splitOn_ne_nil sep w)
       rw [hv] at ih ⊢
       intro u hu
@@ -125,11 +127,11 @@ theorem yr_field_cells (fs : List (List Sigma3)) (i : ℕ) (hi : i < fs.length) 
         have hh := congrArg List.length he
         simp only [List.length_drop, List.length_nil] at hh
         omega
-      rw [if_pos hn, List.intercalate_cons_of_ne_nil hne, List.append_assoc,
+      rw [ite_eq_left hn, List.intercalate_cons_of_ne_nil hne, List.append_assoc,
         List.getElem?_append_right (Nat.le_refl _)]
       simp
     · have hnil : fs.drop (i + 1) = [] := List.drop_eq_nil_of_le (by omega)
-      rw [if_neg hn, hnil, List.intercalate_singleton]
+      rw [ite_eq_right hn, hnil, List.intercalate_singleton]
       exact getElem?_neg _ _ (by omega)
 private def yrBitCell (c : Option Sigma3) : Prop := ∃ x, c = some x ∧ IsBit x
 private theorem yr_bits (fs : List (List Sigma3)) (hc : yrClean fs)
@@ -663,7 +665,7 @@ private theorem yr_stage {k : ℕ} (heads : List (Fin k)) (hn : heads.Nodup)
     by_cases htmEq : t = m
     · refine ⟨u, yr_plan_guard Hu ?_⟩
       intro fs _
-      simp only [yrStageGuard, if_neg hm, htmEq]
+      simp only [yrStageGuard, ite_eq_right hm, htmEq]
     have hgt : ls.length < m := by
       by_contra hnot
       exact htmEq (Nat.min_eq_left (by omega))
@@ -684,7 +686,7 @@ private theorem yr_stage {k : ℕ} (heads : List (Fin k)) (hn : heads.Nodup)
       (R := R - t) (m := m - t) (hbound := hbc) (hwidth := hwc) (hs := hnext) (top := false)
     refine ⟨z, yr_plan_guard (yr_plan_trans (yr_plan_trans Hu Ha) Hz) ?_⟩
     intro fs _
-    simp only [yrStageGuard, if_neg hm, if_neg (show m - t ≠ 0 by omega)]
+    simp only [yrStageGuard, ite_eq_right hm, ite_eq_right (show m - t ≠ 0 by omega)]
     rw [yr_matches_split fs a R m t htm]
     change (((yrBoundary top R fs ∧ yrMatches fs a R t) ∧
         (∀ j ∈ lefts, a + t < fs.length)) ∧
@@ -747,7 +749,7 @@ theorem exists_program_langPal (k b : ℕ) (_hk : 1 ≤ k) (hb : 1 ≤ b)
   change (∃ z, ExecProg w P (fun _ => 0) z) ↔ fs.length = 2 * b ∧ fs.reverse = fs
   have hg : yrStageGuard true 0 (2 * b - 1) b fs ↔
       fs.length = 2 * b ∧ yrMatches fs 0 (2 * b - 1) b := by
-    simp only [yrStageGuard, if_neg (show b ≠ 0 by omega), yrBoundary, if_true,
+    simp only [yrStageGuard, ite_eq_right (show b ≠ 0 by omega), yrBoundary, ite_true,
       show 2 * b - 1 + 1 = 2 * b by omega]
   constructor
   · rintro ⟨z, he⟩

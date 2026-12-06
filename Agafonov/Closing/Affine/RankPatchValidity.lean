@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.SelectedWindowNormality
-import Agafonov.Algthermo.NullKernelProgressions
-import Agafonov.Algthermo.PairProfileObservations
-import Agafonov.Closing.Affine.PastCoordinates
-import Agafonov.Kamae1973.SelectorCounts
+module
+public import Agafonov.Algthermo.SelectedWindowNormality
+public import Agafonov.Algthermo.NullKernelProgressions
+public import Agafonov.Algthermo.PairProfileObservations
+public import Agafonov.Closing.Affine.PastCoordinates
+public import Agafonov.Kamae1973.SelectorCounts
+@[expose] public section
 
 /-!
 # Counting clocks for physical rank patches
@@ -223,8 +225,8 @@ theorem rankPatchResidueLift_tendsto {D r : ℕ} (hD : 0 < D)
   have hC : 0 ≤ C := (abs_nonneg (f 0)).trans (hbound 0)
   have hLift (n : ℕ) : |rankPatchResidueLift D r f n| ≤ C := by
     by_cases hn : n % D = r
-    · simpa only [rankPatchResidueLift, if_pos hn] using hbound (n / D)
-    · simpa only [rankPatchResidueLift, if_neg hn, abs_zero] using hC
+    · simpa only [rankPatchResidueLift, ite_eq_left hn] using hbound (n / D)
+    · simpa only [rankPatchResidueLift, ite_eq_right hn, abs_zero] using hC
   refine scalarCesaro_of_phases _ C hLift D hD ?_
   intro s hs
   have hform :
@@ -239,11 +241,11 @@ theorem rankPatchResidueLift_tendsto {D r : ℕ} (hD : 0 < D)
     rw [hmod, hdiv]
   rw [hform]
   by_cases hsr : s = r
-  · simpa only [if_pos hsr] using h
+  · simpa only [ite_eq_left hsr] using h
   · have hzero : scalarCesaro (fun _ => (0 : ℝ)) = fun _ => 0 := by
       funext N
       simp only [scalarCesaro, Finset.sum_const_zero, zero_div]
-    simp only [if_neg hsr, hzero]
+    simp only [ite_eq_right hsr, hzero]
     exact tendsto_const_nhds
 
 /-- The first valid patch in an ordered finite family. -/
@@ -275,14 +277,14 @@ theorem sum_firstValidRankPatch_eq {P : Type*} [LinearOrder P] (S : Finset P)
       apply le_antisymm
       · exact le_of_not_gt fun hlt => (hq.2.2 p hfirst.1 hlt) hfirst.2.1
       · exact Finset.min'_le T q (Finset.mem_filter.mpr ⟨hq.1, hq.2.1⟩)
-    rw [if_pos hcover, Finset.sum_eq_single p, if_pos hfirst]
+    rw [ite_eq_left hcover, Finset.sum_eq_single p, ite_eq_left hfirst]
     · exact hf p hfirst.1 hfirst.2.1
     · intro q _ hq
-      exact if_neg (fun ht => hq (huniq q ht))
+      exact ite_eq_right (fun ht => hq (huniq q ht))
     · exact fun hpnot => (hpnot hfirst.1).elim
-  · rw [if_neg hcover]
+  · rw [ite_eq_right hcover]
     exact Finset.sum_eq_zero fun p _ =>
-      if_neg fun hp => hcover ⟨p, hp.1, hp.2.1⟩
+      ite_eq_right fun hp => hcover ⟨p, hp.1, hp.2.1⟩
 
 /-- Sum finitely many physical patch discrepancies and transfer from
 physical cutoffs to the corresponding rank cutoffs. -/
@@ -311,8 +313,8 @@ theorem covered_rankPatch_tendsto {e : ℕ → ℕ} (he : StrictMono e)
         apply Finset.sum_congr rfl
         intro n _
         by_cases hn : Kamae1973.rangeIndicator e n = true
-        · rw [if_pos hn]
-        · rw [if_neg hn]
+        · rw [ite_eq_left hn]
+        · rw [ite_eq_right hn]
           exact hzero n hn
       _ = ∑ t ∈ Finset.range N, g (e t) := by
         rw [selectedRange_filter he N]
@@ -358,7 +360,7 @@ theorem scalarCesaro_tendsto_of_rankPatch_approximations (z : ℕ → ℝ)
   intro ε hε
   have hhalf : 0 < ε / 2 := by linarith only [hε]
   obtain ⟨good, hdec, hlim, hmiss⟩ := h (ε / 2 / C) (div_pos hhalf hC)
-  letI := hdec
+  let := hdec
   let short := scalarCesaro (fun t => if good t then z t else 0)
   have hshort : ∀ᶠ N in atTop, |short N| < ε / 2 := by
     simpa only [Real.dist_eq, sub_zero] using Metric.tendsto_nhds.mp hlim _ hhalf

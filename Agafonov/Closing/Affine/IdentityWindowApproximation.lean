@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.IdentityWindowLimits
+module
+public import Agafonov.Closing.Affine.IdentityWindowLimits
+@[expose] public section
 
 /-!
 # Identity window approximations
@@ -22,7 +24,7 @@ theorem exists_identityWindow_upper_approximation {A : Type*} [Fintype A] (z : �
         limsup (fun N => conditionalBits z (C.observe z N) N) atTop + ε := by
   let L := Real.log (Fintype.card A : ℝ) / Real.log 2
   let H := limsup (fun N => conditionalBits z (C.observe z N) N) atTop
-  letI : Nonempty A := ⟨z 0⟩
+  let : Nonempty A := ⟨z 0⟩
   have hL : 0 ≤ L := div_nonneg (Real.log_nonneg (by
     exact_mod_cast (show 1 ≤ Fintype.card A from Fintype.card_pos))) (Real.log_nonneg (by norm_num))
   have hH : 0 ≤ H := le_limsup_of_frequently_le
@@ -72,7 +74,7 @@ theorem exists_identityWindow_upper_approximation {A : Type*} [Fintype A] (z : �
 theorem truncatedIdentity_le_pastEntropy {A : Type*} [Fintype A] (z : ℕ → A) :
     truncatedEntropy z [⟨1,Nat.zero_lt_one,0⟩] ≤ pastEntropy z := by
   classical
-  letI : Nonempty PastContext := ⟨⟨[],1,Nat.zero_lt_one,∅,by simp⟩⟩
+  let : Nonempty PastContext := ⟨⟨[],1,Nat.zero_lt_one,∅,by simp⟩⟩
   unfold pastEntropy
   apply le_ciInf
   intro C

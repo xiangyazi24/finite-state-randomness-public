@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorGatedPhysicalMatch
+module
+public import Agafonov.Closing.Heads.SelectorGatedPhysicalMatch
+@[expose] public section
 
 /-!
 # The finite contiguous copied rank interval of a geometric stage
@@ -28,9 +30,9 @@ theorem finiteSelectedRank_exists (F : ℕ → Prop) (N r : ℕ) (hr : r < retai
       · have H := hr
         rw [retained_succ] at H
         by_cases hF : F N
-        · rw [if_pos hF] at H
+        · rw [ite_eq_left hF] at H
           exact ⟨N,Nat.lt_succ_self _,hF,by omega⟩
-        · rw [if_neg hF,Nat.add_zero] at H
+        · rw [ite_eq_right hF,Nat.add_zero] at H
           exact (h H).elim
 
 /-- A selected physical time is in a half-open physical interval
@@ -40,7 +42,7 @@ theorem finiteSelectedRank_between (F : ℕ → Prop) (a b n : ℕ) (hf : F n)
   constructor
   · by_contra! h
     have H := retainedMonotone F (show n+1 ≤ a by omega)
-    rw [retained_succ,if_pos hf] at H
+    rw [retained_succ,ite_eq_left hf] at H
     omega
   · by_contra! h
     exact (not_lt_of_ge (retainedMonotone F h)) hb
@@ -118,7 +120,7 @@ theorem finiteSelectedRank_mono (F : ℕ → Prop) (a b : ℕ) (hb : F b)
     (h : retained F a ≤ retained F b) : a ≤ b := by
   by_contra! htime
   have H := retainedMonotone F (show b+1 ≤ a by omega)
-  rw [retained_succ,if_pos hb] at H
+  rw [retained_succ,ite_eq_left hb] at H
   omega
 
 /-- A subinterval of eligible pairs has the actual marked source

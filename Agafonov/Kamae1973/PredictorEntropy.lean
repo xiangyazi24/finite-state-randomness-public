@@ -1,9 +1,11 @@
-import Agafonov.Kamae1973.CorrelatedJoiningDefs
-import Agafonov.Kamae1973.EntropyIncrements
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.CorrelatedJoiningDefs
+public import Agafonov.Kamae1973.EntropyIncrements
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Entropy carried by finite binary predictors
@@ -43,7 +45,7 @@ private theorem predictor_true_factor
   by_cases hzero : μ.law m v = 0
   · simp [predictor, hzero,
       next_eq_zero_of_current_eq_zero μ m v true hzero]
-  · rw [predictor, if_neg hzero]
+  · rw [predictor, ite_eq_right hzero]
     calc
       μ.law m v *
           (μ.law (m + 1) (Fin.snoc v true) / μ.law m v) =
@@ -71,7 +73,7 @@ private theorem predictor_nonneg
     0 ≤ predictor μ m v := by
   by_cases hzero : μ.law m v = 0
   · simp [predictor, hzero]
-  · rw [predictor, if_neg hzero]
+  · rw [predictor, ite_eq_right hzero]
     exact div_nonneg
       (μ.nonneg (m + 1) (Fin.snoc v true)) (μ.nonneg m v)
 
@@ -86,7 +88,7 @@ private theorem predictor_le_one
     rw [Fintype.sum_bool] at hsum
     have hle : μ.law (m + 1) (Fin.snoc v true) ≤ μ.law m v := by
       linarith [μ.nonneg (m + 1) (Fin.snoc v false)]
-    rw [predictor, if_neg hzero]
+    rw [predictor, ite_eq_right hzero]
     apply (div_le_iff₀ hdenpos).2
     simpa using hle
 

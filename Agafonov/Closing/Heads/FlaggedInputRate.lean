@@ -1,8 +1,10 @@
-import Agafonov.Closing.Heads.AdaptiveFamily
-import Agafonov.Closing.Heads.BlockExceptionRates
-import Agafonov.Closing.Heads.FlagBlockGrid
-import Agafonov.Closing.Heads.FlaggedNoncontact
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.AdaptiveFamily
+public import Agafonov.Closing.Heads.BlockExceptionRates
+public import Agafonov.Closing.Heads.FlagBlockGrid
+public import Agafonov.Closing.Heads.FlaggedNoncontact
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Adaptive capital rates on the flagged source
@@ -95,7 +97,7 @@ private theorem flaggedLog_blocks {q k : ℕ} (g : ℕ → ℕ)
   have hs := (flagBlock_tail_summable k (2*c) (by positivity)).mul_left ((q : ℝ)*2^k)
   have hsum : (∑' j, fairRootLaw FlagCopyRoots (E j)) ≠ ∞ :=
     ne_top_of_le_ne_top hs.tsum_ofReal_ne_top
-      (ENNReal.tsum_le_tsum (fun j => (flaggedBlock_union g G j c).trans_eq (by
+      (tsum_le_tsum (fun j => (flaggedBlock_union g G j c).trans_eq (by
         congr 1
         ring_nf)))
   filter_upwards [ae_eventually_notMem (μ := fairRootLaw FlagCopyRoots) hsum] with z hz
@@ -131,7 +133,7 @@ theorem flaggedRoot_ae_normal_of_exception_length (g : ℕ → ℕ)
       (∀ s b, 0 < G.bet s b) →
       ∀ c : ℝ, 0 < c → ∀ᶠ n : ℕ in atTop,
         Real.log (G.finiteNormalizedCapital (prefixList (flaggedRootTape g z) n)) / (n : ℝ) < c := by
-    letI := adaptiveGambler_countable q k
+    let := adaptiveGambler_countable q k
     refine ae_all_iff.mpr (fun G => ?_)
     by_cases hG : ∀ s b, 0 < G.bet s b
     · have hp (s : Fin q) (b : Fin 2) : 0 < G.factor s b := by

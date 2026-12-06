@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindFlankLaw
-import Agafonov.Closing.Heads.BlindSourceAverage
+module
+public import Agafonov.Closing.Heads.BlindFlankLaw
+public import Agafonov.Closing.Heads.BlindSourceAverage
+@[expose] public section
 
 /-!
 # Fair copied target likelihood under four-flank qualification
@@ -51,7 +53,7 @@ theorem blindFiniteQualified_flip {L : ℕ} {J : Type*} (T : Finset J) (c : J �
         change (c i).val-2 ≤ p ∧ p ≤ (c i).val+2 at hp
         change 2 ≤ (c i).val at hlo
         omega
-    simp only [blindFiniteSource,dif_pos hL,blindSourceFlip,if_neg hne]
+    simp only [blindFiniteSource,dite_eq_left hL,blindSourceFlip,ite_eq_right hne]
   unfold blindFiniteQualified
   rw [blindFlankQualified_iff _ _ hlo,blindFlankQualified_iff _ _ hlo]
   change (blindFiniteSource (blindSourceFlip (c j) x) (v-2) = 0 ∧

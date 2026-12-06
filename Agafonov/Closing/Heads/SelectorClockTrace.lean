@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorClockMacroBlock
-import Agafonov.Closing.Heads.SelectorPairedHistoryProduct
+module
+public import Agafonov.Closing.Heads.SelectorClockMacroBlock
+public import Agafonov.Closing.Heads.SelectorPairedHistoryProduct
+@[expose] public section
 
 /-!
 # Decomposition of completed paired clock histories into rank blocks

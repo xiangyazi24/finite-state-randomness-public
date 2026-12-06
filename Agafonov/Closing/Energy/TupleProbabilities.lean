@@ -1,4 +1,6 @@
-import Agafonov.Closing.Energy.WeightedTupleExpectation
+module
+public import Agafonov.Closing.Energy.WeightedTupleExpectation
+@[expose] public section
 
 /-!
 # Probabilities on finite horizons of return blocks
@@ -38,8 +40,8 @@ theorem tupleProbability_mono {Ω : Type*} {ℓ : Ω → ℝ}
     (tupleProbability_summable p hℓ n Q)
   intro y
   by_cases hP : P y
-  · rw [if_pos hP, if_pos (h y hP)]
-  · rw [if_neg hP]
+  · rw [ite_eq_left hP, ite_eq_left (h y hP)]
+  · rw [ite_eq_right hP]
     split_ifs <;> first | exact plantingTupleWeight_nonneg p y | exact le_rfl
 
 /-- An event and its complement split the full probability. -/
@@ -74,7 +76,7 @@ theorem tupleProbability_union_le {Ω I : Type*} {ℓ : Ω → ℝ}
     split_ifs <;> first | exact plantingTupleWeight_nonneg p y | exact le_rfl
   split_ifs with h
   · obtain ⟨i, hi, hiy⟩ := h
-    simpa only [if_pos hiy] using Finset.single_le_sum (fun j _ => h0 j) hi
+    simpa only [ite_eq_left hiy] using Finset.single_le_sum (fun j _ => h0 j) hi
   · exact Finset.sum_nonneg (fun i _ => h0 i)
 
 end Agafonov.Closing.Energy

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SharpnessGroups
-import Agafonov.Closing.Heads.WindowCapitalLaw
+module
+public import Agafonov.Closing.Heads.SharpnessGroups
+public import Agafonov.Closing.Heads.WindowCapitalLaw
+@[expose] public section
 
 /-!
 # Proper parity marginals in square windows
@@ -20,7 +22,7 @@ private theorem sharpnessGroup_of_label {d : ℕ} (hd : 0 < d) (t m : ℕ)
     sharpnessGroupCell d (m, parityTapeSlot hd (sharpnessGroupCell d) t) = t := by
   by_cases h : t ∈ Set.range (sharpnessGroupCell d)
   · have hm : (Classical.choose h).1 = m := by simpa [parityTapeLabel,h] using hlabel
-    rw [parityTapeSlot, dif_pos h, ← hm]
+    rw [parityTapeSlot, dite_eq_left h, ← hm]
     exact Classical.choose_spec h
   · simp [parityTapeLabel, h] at hlabel
 

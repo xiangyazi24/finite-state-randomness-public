@@ -1,11 +1,13 @@
-import Agafonov.Kamae1973.MarkovApproximant
-import Agafonov.Kamae1973.PredictorEntropy
-import Agafonov.Kamae1973.LimitProfiles
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.MarkovApproximant
+public import Agafonov.Kamae1973.PredictorEntropy
+public import Agafonov.Kamae1973.LimitProfiles
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Positive-entropy correlated joinings
@@ -135,7 +137,7 @@ theorem approximant_uniform_gap {b : ℕ} (P : LetterDistribution b)
           (min (P.prob aStar) (predictor μ m v) -
             P.prob aStar * predictor μ m v) := by
     by_cases hv : ε ≤ predictor μ m v ∧ predictor μ m v ≤ 1 - ε
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       have hscalar :
           coeff ≤ min (P.prob aStar) (predictor μ m v) -
             P.prob aStar * predictor μ m v := by
@@ -147,7 +149,7 @@ theorem approximant_uniform_gap {b : ℕ} (P : LetterDistribution b)
             (min (P.prob aStar) (predictor μ m v) -
               P.prob aStar * predictor μ m v) :=
           mul_le_mul_of_nonneg_left hscalar (μ.nonneg m v)
-    · rw [if_neg hv, mul_zero]
+    · rw [ite_eq_right hv, mul_zero]
       exact mul_nonneg (μ.nonneg m v)
         (min_sub_mul_nonneg hpnonneg hpleone
           (predictor_nonneg μ m v) (predictor_le_one μ m v))

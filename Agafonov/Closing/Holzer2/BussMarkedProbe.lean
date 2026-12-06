@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer.LogtimeLayout
-import Agafonov.Closing.Holzer2.BussDecrement
+module
+public import Agafonov.Closing.Holzer.LogtimeLayout
+public import Agafonov.Closing.Holzer2.BussDecrement
+@[expose] public section
 
 /-!
 # Marked input access by two binary predecessors
@@ -60,7 +62,7 @@ theorem bussMarkFromProbes_correct (w bits : List Bool) (t₁ t₂ : ℕ)
         | none =>
             if second.2 || w[bussBinaryValue second.1]?.isSome then some HolzerTapeSym.right
             else none) = _
-      rw [Agafonov.Closing.Holzer.markedQuery, if_neg hnz, ← hf]
+      rw [Agafonov.Closing.Holzer.markedQuery, ite_eq_right hnz, ← hf]
       cases hq : w[bussBinaryValue first.1]? with
       | some b => rfl
       | none =>

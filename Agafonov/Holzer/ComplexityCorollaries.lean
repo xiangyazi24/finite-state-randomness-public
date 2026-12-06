@@ -1,6 +1,8 @@
-import Agafonov.Holzer.ComplexityTheorems
-import Agafonov.Holzer.GapPolyReduction
-import Agafonov.Holzer.UniformToNonuniform
+module
+public import Agafonov.Holzer.ComplexityTheorems
+public import Agafonov.Holzer.GapPolyReduction
+public import Agafonov.Holzer.UniformToNonuniform
+@[expose] public section
 
 /-!
 # Holzer, Corollary 16: `L/poly = NL/poly` and the one-way class

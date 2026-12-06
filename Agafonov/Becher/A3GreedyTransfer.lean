@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3Good
-import Agafonov.Becher.A3Emission
+module
+public import Agafonov.Becher.A3Good
+public import Agafonov.Becher.A3Emission
+@[expose] public section
 
 /-!
 # Transfer from greedy cylinders to the constructed streams

@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HeadRegisters
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+public import Agafonov.Holzer.HeadRegisters
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-!
 # Guarded register transfer
@@ -399,7 +401,7 @@ private theorem transfer_scaled_body_returns {k d : ℕ} {R S : HeadReg k d}
   by_cases hzero : headRegValue R u = 0
   · have ht : z = true := by simp [hflag,hzero]
     subst ht
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     apply transfer_returns_ret
     refine ⟨hf,hzero,?_⟩
     rw [hzero,Nat.mul_zero,Nat.zero_add] at he
@@ -407,7 +409,7 @@ private theorem transfer_scaled_body_returns {k d : ℕ} {R S : HeadReg k d}
   · have hpos : 0 < headRegValue R u := Nat.pos_of_ne_zero hzero
     have ht : z = false := by simp [hflag,hzero]
     subst ht
-    rw [if_neg Bool.false_ne_true]
+    rw [ite_eq_right Bool.false_ne_true]
     refine transfer_returns_bind (transfer_dec_returns hd w u hpos) ?_
     intro b v hv
     obtain ⟨hframe,hborrow,hval⟩ := hv

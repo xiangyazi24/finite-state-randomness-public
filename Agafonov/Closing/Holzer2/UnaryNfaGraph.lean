@@ -1,7 +1,9 @@
-import Agafonov.Closing.Holzer2.ReachabilityCounting
-import Agafonov.Closing.Holzer2.UnaryNfaCode
-import Agafonov.Holzer.SubsetKernel
-import Agafonov.Holzer.UnaryTransport
+module
+public import Agafonov.Closing.Holzer2.ReachabilityCounting
+public import Agafonov.Closing.Holzer2.UnaryNfaCode
+public import Agafonov.Holzer.SubsetKernel
+public import Agafonov.Holzer.UnaryTransport
+@[expose] public section
 
 /-!
 # The numbered configuration graph of a unary head automaton
@@ -66,11 +68,11 @@ theorem unaryNfaView_eq {k q : ℕ} (w : List (Fin 1)) (v : UnaryNfaVertex k q w
     HolzerRead w p
   unfold HolzerRead
   by_cases hl : p.val = 0
-  · rw [if_pos hl, dif_pos hl]
-  · rw [if_neg hl, dif_neg hl]
+  · rw [ite_eq_left hl, dite_eq_left hl]
+  · rw [ite_eq_right hl, dite_eq_right hl]
     by_cases hr : p.val = w.length + 1
-    · rw [if_pos hr, dif_pos hr]
-    · rw [if_neg hr, dif_neg hr]
+    · rw [ite_eq_left hr, dite_eq_left hr]
+    · rw [ite_eq_right hr, dite_eq_right hr]
       exact congrArg HolzerTapeSym.letter (Subsingleton.elim _ _)
 
 /-- Recover the movement candidate from the two coordinates. The edge
@@ -83,13 +85,13 @@ private theorem unaryNfaDirection_of_offset {p q : ℕ} {m : HolzerDir}
   cases m with
   | left =>
     simp only [HolzerOffset] at h
-    rw [unaryNfaDirection, if_pos (show q < p by omega)]
+    rw [unaryNfaDirection, ite_eq_left (show q < p by omega)]
   | stay =>
     simp only [HolzerOffset, add_zero] at h
-    rw [unaryNfaDirection, if_neg (show ¬ q < p by omega), if_neg (show ¬ p < q by omega)]
+    rw [unaryNfaDirection, ite_eq_right (show ¬ q < p by omega), ite_eq_right (show ¬ p < q by omega)]
   | right =>
     simp only [HolzerOffset] at h
-    rw [unaryNfaDirection, if_neg (show ¬ q < p by omega), if_pos (show p < q by omega)]
+    rw [unaryNfaDirection, ite_eq_right (show ¬ q < p by omega), ite_eq_left (show p < q by omega)]
 
 /-- Test the table entry and the legality of its motion at the numbered
 source vertex. -/

@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.StackCapture
-import Agafonov.Closing.StorGibbs.QueueCost
+module
+public import Agafonov.Closing.StorGibbs.StackCapture
+public import Agafonov.Closing.StorGibbs.QueueCost
+@[expose] public section
 
 /-!
 # The two-stack predictor's prefix cost

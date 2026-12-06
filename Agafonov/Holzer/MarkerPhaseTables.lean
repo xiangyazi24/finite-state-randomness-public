@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadProgramNumbering
-import Agafonov.Holzer.LemmaTwo
+module
+public import Agafonov.Holzer.HeadProgramNumbering
+public import Agafonov.Holzer.LemmaTwo
+@[expose] public section
 /-!
 # Marker-only schedules with finite data
 Holzer (2002), Definition 1, Lemma 2, and Theorem 26.

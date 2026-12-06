@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorGatedPhysicalMatch
-import Agafonov.Closing.Heads.SelectorCorridorFinite
-import Agafonov.Closing.Heads.PaddedRetainedSampling
+module
+public import Agafonov.Closing.Heads.SelectorGatedPhysicalMatch
+public import Agafonov.Closing.Heads.SelectorCorridorFinite
+public import Agafonov.Closing.Heads.PaddedRetainedSampling
+@[expose] public section
 
 /-!
 # Predictable source marks and finite target controls on an actual corridor
@@ -70,12 +72,12 @@ theorem corridorFiniteSelector_actual {q : ℕ} (R : SelectionRule 2 1 (Fin q))
       rw [List.length_append,retained_succ]
       by_cases hf : adaptiveFlag R x (a+n)
       · have hkeep : S.keep z = true := by change R.accepts z.1 = true; rw [hs]; exact hf
-        rw [if_pos hf]
-        simp only [Selector.select,hkeep,if_true,List.length_cons,List.length_nil]
+        rw [ite_eq_left hf]
+        simp only [Selector.select,hkeep,ite_true,List.length_cons,List.length_nil]
         omega
       · have hkeep : ¬ S.keep z = true := by change ¬ R.accepts z.1 = true; rw [hs]; exact hf
-        rw [if_neg hf]
-        simp only [Selector.select,if_neg hkeep,List.length_nil]
+        rw [ite_eq_right hf]
+        simp only [Selector.select,ite_eq_right hkeep,List.length_nil]
         omega
 
 /-- Mark an even retained leader read in the finite corridor replay. -/
@@ -99,12 +101,12 @@ theorem selectorEvenMark_count {Q : Type*} (S : Selector (Fin 2) Q) (s : Q)
       · have hlen : (S.select q [x n]).length = 1 := by simp [Selector.select,hk]
         rw [hlen]
         by_cases hp : (r+k)%2 = 0
-        · rw [if_pos ⟨hk,hp⟩]
+        · rw [ite_eq_left ⟨hk,hp⟩]
           omega
-        · rw [if_neg (fun h => hp h.2)]
+        · rw [ite_eq_right (fun h => hp h.2)]
           omega
       · have hlen : (S.select q [x n]).length = 0 := by simp [Selector.select,hk]
-        rw [hlen,if_neg (fun h => hk h.1)]
+        rw [hlen,ite_eq_right (fun h => hk h.1)]
         omega
 
 /-- A genuinely marked source read before the cap equals the

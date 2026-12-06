@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.RejoiningWordMix
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Closing.Heads.RejoiningWordMix
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite word law of the rejoining chain

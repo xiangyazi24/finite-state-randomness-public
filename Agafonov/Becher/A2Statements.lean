@@ -1,9 +1,11 @@
-import Agafonov.Becher.A2Compression
-import Agafonov.Becher.Bch33PrefixCodes
-import Agafonov.Becher.Bch33BlockMachine
-import Agafonov.BlockEntropy
-import Agafonov.NivenEquivalence
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.Becher.A2Compression
+public import Agafonov.Becher.Bch33PrefixCodes
+public import Agafonov.Becher.Bch33BlockMachine
+public import Agafonov.BlockEntropy
+public import Agafonov.NivenEquivalence
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Grouping, coding and the compression characterization

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindCollarOccupation
-import Agafonov.Closing.Heads.StrideRowOccupancy
+module
+public import Agafonov.Closing.Heads.BlindCollarOccupation
+public import Agafonov.Closing.Heads.StrideRowOccupancy
+@[expose] public section
 
 /-!
 # Summing erased displacement tests on a physical interval
@@ -75,7 +77,7 @@ theorem blindDrift_intervalBand_tail (k : ℕ) (F : List (Fin 2 × Bool) → Fin
           exact Nat.cast_le.mpr (Finset.card_le_card (fun i hi => by
             simp only [Finset.mem_filter] at hi ⊢
             exact hi)))
-      apply (not_lt_of_ge ?_) (Set.mem_setOf.mp hx)
+      apply (not_lt_of_ge ?_) (Set.mem_ofPred.mp hx)
       refine le_trans ?_ hocc
       exact Nat.cast_le.mpr (Finset.card_le_card (fun i hi => by
         simp only [Finset.mem_filter] at hi ⊢

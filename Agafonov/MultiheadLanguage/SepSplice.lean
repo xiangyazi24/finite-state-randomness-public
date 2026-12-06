@@ -1,11 +1,13 @@
-import Agafonov.MultiheadLanguage.SepLowerPairs
-import Agafonov.MultiheadLanguage.DataIndependent
-import Agafonov.MultiheadLanguage.Splice
-import Agafonov.MultiheadLanguage.PatternBound
-import Agafonov.YaoRivest.PatternCounting
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Set.Card
+module
+public import Agafonov.MultiheadLanguage.SepLowerPairs
+public import Agafonov.MultiheadLanguage.DataIndependent
+public import Agafonov.MultiheadLanguage.Splice
+public import Agafonov.MultiheadLanguage.PatternBound
+public import Agafonov.YaoRivest.PatternCounting
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Set.Card
+@[expose] public section
 
 /-!
 # Finite-pattern splicing for separated binary runs
@@ -519,7 +521,7 @@ theorem langSep_not_mem_RDiPrefix_of_hybrid
   let S : Set (List (SepCode h q N)) :=
     {l | l.length ≤ T ∧ l.head? = some startCode}
   obtain ⟨hfinite, hcard⟩ := card_patterns_lt startCode hC T hT
-  letI : Fintype S := hfinite.fintype
+  let : Fintype S := hfinite.fintype
   have hcount : Fintype.card S < Fintype.card (Fin d → Bool) := by
     calc
       Fintype.card S = Nat.card S := (Nat.card_eq_fintype_card).symm

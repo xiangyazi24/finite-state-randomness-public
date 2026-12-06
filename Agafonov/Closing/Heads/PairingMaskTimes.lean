@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.PairingClock
-import Agafonov.Closing.Heads.PairingPrefix
-import Agafonov.Closing.Heads.PairingMaskAddress
-import Agafonov.Algthermo.SelectionRanks
+module
+public import Agafonov.Closing.Heads.PairingClock
+public import Agafonov.Closing.Heads.PairingPrefix
+public import Agafonov.Closing.Heads.PairingMaskAddress
+public import Agafonov.Algthermo.SelectionRanks
+@[expose] public section
 
 /-!
 # Predictable power-of-two mask addresses
@@ -47,9 +49,9 @@ theorem pairingCount_attains {A B : ℕ → Fin 2} (n r : ℕ) (hr : 0 < r)
       exact ⟨j,hj.trans (Nat.lt_succ_self n),hs,hr'⟩
     · have he := pairingCount_succ A B n
       by_cases hs : pairingSync A B n
-      · rw [if_pos hs] at he
+      · rw [ite_eq_left hs] at he
         exact ⟨n,Nat.lt_succ_self n,hs,by omega⟩
-      · rw [if_neg hs, Nat.add_zero] at he
+      · rw [ite_eq_right hs, Nat.add_zero] at he
         omega
 
 /-- Every positive pair rank below an attained count has a physical

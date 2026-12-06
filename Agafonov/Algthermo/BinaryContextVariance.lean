@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.BinaryEntropyVariance
-import Agafonov.Algthermo.EmpiricalFiberVariance
-import Agafonov.Algthermo.NormalOutput
+module
+public import Agafonov.Algthermo.BinaryEntropyVariance
+public import Agafonov.Algthermo.EmpiricalFiberVariance
+public import Agafonov.Algthermo.NormalOutput
+@[expose] public section
 
 /-!
 # Empirical binary conditional variance
@@ -72,12 +74,12 @@ private theorem binaryFiber_entropy_sum {D : Type*} (I : Finset ℕ)
         rw [hc]
       rw [hnum]
       by_cases hz : z t = true
-      · rw [if_pos hz]
+      · rw [ite_eq_left hz]
         have hden : I.filter (fun u => c u = c t ∧ z u = z t) = T := by
           ext u
           simp only [T, J, Finset.mem_filter, hc, hz, and_assoc]
         rw [hden]
-      · rw [if_neg hz]
+      · rw [ite_eq_right hz]
         have hf : z t = false := by
           cases hzt : z t <;> simp_all
         have hden : I.filter (fun u => c u = c t ∧ z u = z t) = U := by
@@ -115,7 +117,8 @@ private theorem binaryFiber_entropy_sum {D : Type*} (I : Finset ℕ)
       _ = _ := hsplit
       _ = _ := by
         rw [hp, hA, hB, ← hT, ← hU, hq]
-        unfold Real.binEntropy
+        rw [Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub]
+        simp only [Real.negMulLog, Real.log_inv]
         ring
 
 /-- Filtering the same sample by the same predicate is independent
@@ -353,7 +356,7 @@ finite affine-past contexts. -/
 theorem pastEntropy_sq_le_binaryVariance_infimum (z : ℕ → Bool) :
     (pastEntropy z)^2 / 4 ≤
       ⨅ C : PastContext, limsup (binaryPastVariance z C) atTop := by
-  letI : Nonempty PastContext := ⟨⟨[], 1, by decide, ∅, by simp⟩⟩
+  let : Nonempty PastContext := ⟨⟨[], 1, by decide, ∅, by simp⟩⟩
   exact le_ciInf (pastEntropy_sq_le_binaryPastVariance z)
 
 end

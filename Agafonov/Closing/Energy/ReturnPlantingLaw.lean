@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnLaw
-import Agafonov.Closing.Energy.WeightedTupleExpectation
+module
+public import Agafonov.Closing.Energy.ReturnLaw
+public import Agafonov.Closing.Energy.WeightedTupleExpectation
+@[expose] public section
 
 /-!
 # The return-word law in the planting evaluator

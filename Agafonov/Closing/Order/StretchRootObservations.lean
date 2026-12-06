@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.StretchSignNormalization
-import Agafonov.Closing.Order.StretchPhases
-import Agafonov.Closing.Order.StretchRootCounts
+module
+public import Agafonov.Closing.Order.StretchSignNormalization
+public import Agafonov.Closing.Order.StretchPhases
+public import Agafonov.Closing.Order.StretchRootCounts
+@[expose] public section
 
 /-!
 # Root observations of a multiplicative stretch
@@ -63,7 +65,7 @@ theorem stretchRootTape_decodes {s L : ℕ} (hL : 0 < L) (g : Fin s → AffineFo
     intro x y h
     fin_cases x <;> fin_cases y <;> simp [kernelLetterSign] at h ⊢ <;> norm_num at h
   apply hinj
-  rw [letterSign_add, stretchRootTape, if_pos (stretchRootAt_active hv c i)]
+  rw [letterSign_add, stretchRootTape, ite_eq_left (stretchRootAt_active hv c i)]
   exact ht
 
 end

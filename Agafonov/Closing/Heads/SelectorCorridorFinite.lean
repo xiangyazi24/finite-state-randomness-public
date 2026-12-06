@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorCorridor
+module
+public import Agafonov.Closing.Heads.SelectorCorridor
+@[expose] public section
 
 /-!
 # One-input replay with a fixed finite corridor

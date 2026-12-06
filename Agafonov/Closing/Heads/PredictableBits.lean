@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FairRootPredictable
-import Agafonov.Algthermo.QuotaTiming
+module
+public import Agafonov.Closing.Heads.FairRootPredictable
+public import Agafonov.Algthermo.QuotaTiming
+@[expose] public section
 
 /-!
 # Cylinder law for predictable sampling of fresh roots
@@ -29,7 +31,7 @@ private theorem retained_prefix_congr (P Q : ℕ → Prop) (n : ℕ)
 private theorem retained_lt_of_selected {P : ℕ → Prop} {t n : ℕ} (ht : t < n) (hp : P t) :
     retained P t < retained P n := by
   have h := (retainedIntervalBound P (t+1) (n-(t+1))).1
-  rw [Nat.add_sub_of_le (Nat.succ_le_of_lt ht), retained_succ, if_pos hp] at h
+  rw [Nat.add_sub_of_le (Nat.succ_le_of_lt ht), retained_succ, ite_eq_left hp] at h
   omega
 
 private theorem nth_eq_of_retained {P : ℕ → Prop} {n m : ℕ} (hP : P n)
@@ -85,8 +87,6 @@ theorem predictableRoot_prefix_mass {I : Type*} [DecidableEq I]
     fun i j hij => Disjoint.mono Set.inter_subset_left Set.inter_subset_left (hdis m hij)
   have hun (m : ℕ) : F m =ᵐ[μ] ⋃ n, E m n := by
     filter_upwards [hinf] with x hx
-    apply propext
-    change x ∈ F m ↔ x ∈ (⋃ n, E m n)
     constructor
     · intro hf
       let n := Nat.nth (P x) m
@@ -108,8 +108,7 @@ theorem predictableRoot_prefix_mass {I : Type*} [DecidableEq I]
       simpa only [hr'] using hbefore t hlt hp'
   have hunD (m : ℕ) : F (m+1) =ᵐ[μ] (⋃ n, E m n ∩ D m n) := by
     filter_upwards [hun m] with x hx
-    have hx' : x ∈ F m ↔ x ∈ (⋃ n, E m n) := Iff.of_eq hx
-    apply propext
+    have hx' : x ∈ F m ↔ x ∈ (⋃ n, E m n) := hx
     change x ∈ F (m+1) ↔ x ∈ (⋃ n, E m n ∩ D m n)
     constructor
     · intro h

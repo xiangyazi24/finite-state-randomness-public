@@ -1,8 +1,10 @@
-import Agafonov.MultiheadHierarchyDirectionAssembly
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.MultiheadHierarchyDirectionAssembly
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Bounded inverse corridors for the finite-state hierarchy

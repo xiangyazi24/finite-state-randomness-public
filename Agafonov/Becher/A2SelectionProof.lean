@@ -1,12 +1,14 @@
-import Agafonov.Becher.A2Theorems
-import Agafonov.Becher.A2Selection
-import Agafonov.AgafonovTheorem
-import Agafonov.NivenNormalization
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Card
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Becher.A2Theorems
+public import Agafonov.Becher.A2Selection
+public import Agafonov.AgafonovTheorem
+public import Agafonov.NivenNormalization
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Restricted selection, finite records and selection compression
@@ -162,7 +164,7 @@ theorem restrictedSelectorDensityStatement_holds :
       _ ≤ _ := by
         refine liminf_le_liminf ?_ (by isBoundedDefault) (by isBoundedDefault)
         filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
-        rw [selectorPrefixRate, if_neg (show n ≠ 0 by omega)]
+        rw [selectorPrefixRate, ite_eq_right (show n ≠ 0 by omega)]
         exact ENNReal.div_le_div_right (by exact_mod_cast hfloor n) _
 
 private theorem single_length {a b q : ℕ} (C : SequentialTable a b 1 q)
@@ -187,7 +189,7 @@ private theorem embedding_output {a b q : ℕ} (C : SequentialTable a b 1 q)
       change (if (0 : Fin 2) = 0 then (C.step p x).2 0 else []) ++
         (C.withEmptySecond.runFrom (C.step p x).1 u).2 0 =
           (C.step p x).2 0 ++ (C.runFrom (C.step p x).1 u).2 0
-      rw [if_pos rfl, ih]
+      rw [ite_eq_left rfl, ih]
 
 private theorem embedding_length {a b q : ℕ} (C : SequentialTable a b 1 q)
     (u : List (Fin a)) :
@@ -409,7 +411,7 @@ private theorem selected_machine_records {a q s : ℕ}
     change (D.record u).2 0 =
       (if (0 : Fin 2) = 0 then (C.runFrom C.start (S.select S.start u)).2 0
         else (complement S).select S.start u) at he
-    rw [if_pos (rfl : (0 : Fin 2) = 0)] at he
+    rw [ite_eq_left (rfl : (0 : Fin 2) = 0)] at he
     change (D.record u).2 0 = (C.runFrom C.start (S.select S.start u)).2 0
     exact he
   have hright (u : List (Fin a)) :
@@ -419,7 +421,7 @@ private theorem selected_machine_records {a q s : ℕ}
     change (D.record u).2 1 =
       (if (1 : Fin 2) = 0 then (C.runFrom C.start (S.select S.start u)).2 0
         else (complement S).select S.start u) at he
-    rw [if_neg (by decide : (1 : Fin 2) ≠ 0)] at he
+    rw [ite_eq_right (by decide : (1 : Fin 2) ≠ 0)] at he
     change (D.record u).2 1 = (complement S).select S.start u
     exact he
   constructor
@@ -473,7 +475,7 @@ private theorem gain_at_prefix {a q r : ℕ}
   have hδfin := ne_top_of_le_ne_top ENNReal.one_ne_top hδ
   have htfin := ne_top_of_le_ne_top ENNReal.one_ne_top ht
   have hcost' : (C.totalLength (prefixList y k) : ℝ≥0∞)/(k : ℝ≥0∞) ≤ t := by
-    simpa only [SequentialTable.prefixRatio, if_neg (Nat.ne_of_gt hk),
+    simpa only [SequentialTable.prefixRatio, ite_eq_right (Nat.ne_of_gt hk),
       unit_same ha, ENNReal.ofReal_one, mul_one] using hcost
   have hcostR : (C.totalLength (prefixList y k) : ℝ)/(k : ℝ) ≤ t.toReal := by
     have hfin := ENNReal.div_ne_top
@@ -496,7 +498,7 @@ private theorem gain_at_prefix {a q r : ℕ}
   have hright : (1-δ*(1-t)).toReal = 1-δ.toReal*(1-t.toReal) := by
     simp only [ENNReal.toReal_sub_of_le hm ENNReal.one_ne_top, ENNReal.toReal_mul,
       ENNReal.toReal_sub_of_le ht ENNReal.one_ne_top, ENNReal.toReal_one]
-  simp only [SequentialTable.prefixRatio, if_neg (Nat.ne_of_gt hn),
+  simp only [SequentialTable.prefixRatio, ite_eq_right (Nat.ne_of_gt hn),
     unit_same ha, ENNReal.ofReal_one, mul_one]
   apply (ENNReal.toReal_le_toReal
     (ENNReal.div_ne_top (ENNReal.natCast_ne_top _) hnne)
@@ -521,7 +523,7 @@ private theorem selector_rate_le_one {a s : ℕ} (S : Selector (Fin a) (Fin s))
       filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
       have hnne : (n : ℝ≥0∞) ≠ 0 := by
         exact_mod_cast (show n ≠ 0 by omega)
-      rw [selectorPrefixRate, if_neg (show n ≠ 0 by omega),
+      rw [selectorPrefixRate, ite_eq_right (show n ≠ 0 by omega),
         ENNReal.div_le_iff hnne (ENNReal.natCast_ne_top n), one_mul]
       have h := S.select_length_le S.start (prefixList x n)
       rw [prefix_length] at h
@@ -561,7 +563,7 @@ private theorem selection_gain_eventual {a q s r : ℕ} (ha : 2 ≤ a)
     have hnpos := hkpos.trans_le hkn
     have hNM : max N M ≤ n := (le_max_left (max N M) 1).trans (hk.trans hkn)
     have hδn := hM n ((le_max_right N M).trans hNM)
-    rw [selectorPrefixRate, if_neg (Nat.ne_of_gt hnpos), hn] at hδn
+    rw [selectorPrefixRate, ite_eq_right (Nat.ne_of_gt hnpos), hn] at hδn
     have hs := hy n
     rw [hn] at hs
     have hlen : D.totalLength (prefixList x n) =
@@ -580,7 +582,7 @@ private theorem selection_gain_eventual {a q s r : ℕ} (ha : 2 ≤ a)
       ((ENNReal.continuous_const_mul hδfin).comp
         (ENNReal.continuous_sub_left ENNReal.one_ne_top))
   have hRlt : R < 1 := hR
-  letI : NeBot (𝓝[>] R) := nhdsGT_neBot_of_exists_gt ⟨1,hRlt⟩
+  let : NeBot (𝓝[>] R) := nhdsGT_neBot_of_exists_gt ⟨1,hRlt⟩
   have hlim : Tendsto (fun t : ℝ≥0∞ => 1-δ*(1-t))
       (𝓝[>] R) (𝓝 (1-δ*(1-R))) :=
     (hcont.tendsto R).mono_left nhdsWithin_le_nhds
@@ -608,7 +610,7 @@ theorem selectionCompressionStatement_holds : selectionCompressionStatement := b
   let R := C.streamRate ha ha y
   have hσpos : 0 < σ := hσ
   have hσle : σ ≤ 1 := selector_rate_le_one S x
-  letI : NeBot (𝓝[<] σ) := nhdsLT_neBot_of_exists_lt ⟨0,hσpos⟩
+  let : NeBot (𝓝[<] σ) := nhdsLT_neBot_of_exists_lt ⟨0,hσpos⟩
   have hcont : Continuous (fun δ : ℝ≥0∞ => 1-δ*(1-R)) :=
     (ENNReal.continuous_sub_left ENNReal.one_ne_top).comp
       (ENNReal.continuous_mul_const (ENNReal.sub_ne_top ENNReal.one_ne_top))
@@ -639,7 +641,7 @@ private theorem proper_density_bound {a q : ℕ} (S : Selector (Fin a) (Fin q))
   · filter_upwards [eventually_ge_atTop N, eventually_ge_atTop (1 : ℕ)] with n hn hnpos
     have hnne : (n : ℝ≥0∞) ≠ 0 := by
       exact_mod_cast (show n ≠ 0 by omega)
-    rw [selectorPrefixRate, if_neg (show n ≠ 0 by omega)]
+    rw [selectorPrefixRate, ite_eq_right (show n ≠ 0 by omega)]
     apply (ENNReal.le_div_iff_mul_le (Or.inl hnne)
       (Or.inl (ENNReal.natCast_ne_top n))).mpr
     calc

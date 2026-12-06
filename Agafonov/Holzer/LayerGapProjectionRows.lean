@@ -1,4 +1,6 @@
-import Agafonov.Holzer.LayerGapProjection
+module
+public import Agafonov.Holzer.LayerGapProjection
+@[expose] public section
 
 /-! # Indexed configuration-word literal projection
 
@@ -176,7 +178,7 @@ def viewDigit {k q n : ℕ} (c : HolzerConfig k q n)
   · by_cases hright : (c.pos i).val = n + 1
     · simp [hright]
     · have hb := (v i).isLt
-      rw [if_neg hzero, if_neg hright]
+      rw [ite_eq_right hzero, ite_eq_right hright]
       omega
 
 /-- Decoding a view digit recovers the buffered tape symbol (Holzer, Lemma 7). -/
@@ -261,7 +263,7 @@ theorem table_slot {k q n : ℕ} (F : Fin q → HolzerView Bool k → ℕ)
     rw [he]
     rfl
   unfold tableLookup
-  rw [hi, dif_pos t.isLt]
+  rw [hi, dite_eq_left t.isLt]
   change viewTable F t = _
   unfold viewTable
   change F (e.symm t).1

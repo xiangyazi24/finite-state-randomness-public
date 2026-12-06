@@ -1,5 +1,7 @@
-import Agafonov.BlockLawGambler
-import Agafonov.RationalLogScore
+module
+public import Agafonov.BlockLawGambler
+public import Agafonov.RationalLogScore
+@[expose] public section
 
 /-!
 # Exact aligned-block log score

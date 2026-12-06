@@ -1,11 +1,13 @@
-import Agafonov.MatrixNormality.T36CommonRootExistence
-import Mathlib.Data.List.GetD
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36CommonRootExistence
+public import Mathlib.Data.List.GetD
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Rational brackets for a common algebraic root
@@ -63,7 +65,7 @@ private theorem arrayCoefficient (a : RatPolyArray) :
       intro n
       cases n with
       | zero =>
-          simp [toPolynomial, Polynomial.coeff_add]
+          simp [toPolynomial]
       | succ n =>
           simp only [toPolynomial, Polynomial.coeff_add,
             Polynomial.coeff_C_succ, Polynomial.coeff_X_mul,
@@ -102,12 +104,12 @@ private theorem arrayTrimLead_nonzero :
       by_cases hzero : trim cs = [] ∧ c = 0
       · have hnil : trim (c :: cs) = [] := by
           change (if trim cs = [] ∧ c = 0 then [] else c :: trim cs) = []
-          rw [if_pos hzero]
+          rw [ite_eq_left hzero]
         exact (h hnil).elim
       · have hcons : trim (c :: cs) = c :: trim cs := by
           change (if trim cs = [] ∧ c = 0 then [] else c :: trim cs) =
             c :: trim cs
-          rw [if_neg hzero]
+          rw [ite_eq_right hzero]
         rw [hcons]
         cases ht : trim cs with
         | nil =>

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FlaggedRootWindows
-import Agafonov.Closing.Heads.RankCopyPlateau
+module
+public import Agafonov.Closing.Heads.FlaggedRootWindows
+public import Agafonov.Closing.Heads.RankCopyPlateau
+@[expose] public section
 
 /-!
 # Source ranks of a flag-and-copy block inside one lag phase
@@ -22,7 +24,7 @@ private theorem rankCopyCount_caught_up (g : ℕ → ℕ) (a i : ℕ)
   have hd : i-a ≠ 0 := by omega
   have hf (j : ℕ) (hj : j < i-a) : g (a+j) = g a := hflat _ (by omega) (by omega)
   have H := rankCopyCount_plateau g a (i-a) hf
-  rw [hdecomp,if_neg hd,max_eq_right ((rankCopyCount_le g a).trans (by omega))] at H
+  rw [hdecomp,ite_eq_right hd,max_eq_right ((rankCopyCount_le g a).trans (by omega))] at H
   exact H
 
 private theorem rank_window_bounds (f : ℕ → Fin 2) (N L t : ℕ) (ht : N ≤ t ∧ t < N+L) :
@@ -69,7 +71,8 @@ theorem flaggedPairRoot_clean_window (g : ℕ → ℕ) (f : ℕ → Fin 2)
       ¬ (R-(2*g a+2) ≤ r ∧ r ≤ R-(2*g a+2)+L+2)) :
     Set.InjOn (flaggedPairRoot g f) (Set.Ico N (N+L)) ∧
       ∀ u ∈ old, ∀ v ∈ Set.Ico N (N+L), flaggedPairRoot g f u ≠ flaggedPairRoot g f v := by
-  apply flaggedPairRoot_separation g f old _ (fun t ht v hv => (hold t ht).trans_le hv.1)
+  apply flaggedPairRoot_separation g f old (Set.Ico N (N+L))
+    (fun t ht v hv => (hold t ht).trans_le (Set.mem_Ico.mp hv).1)
   intro v hv _
   dsimp only
   intro hodd _ u hu hflag he

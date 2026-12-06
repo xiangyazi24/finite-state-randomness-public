@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.ExpectedFillDecomposition
-import Agafonov.Kamae1973.EmpiricalObservables
-import Agafonov.Kamae1973.SelectedPairProduct
-import Agafonov.Kamae1973.LocalCorrectionMean
+module
+public import Agafonov.Kamae1973.ExpectedFillDecomposition
+public import Agafonov.Kamae1973.EmpiricalObservables
+public import Agafonov.Kamae1973.SelectedPairProduct
+public import Agafonov.Kamae1973.LocalCorrectionMean
+@[expose] public section
 
 /-!
 # Expected frequencies for independent filling

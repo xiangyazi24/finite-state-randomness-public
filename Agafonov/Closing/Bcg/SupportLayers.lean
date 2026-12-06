@@ -1,4 +1,6 @@
-import Agafonov.MatrixNormality.T36CertificateTable
+module
+public import Agafonov.MatrixNormality.T36CertificateTable
+@[expose] public section
 
 /-!
 # Predecessor layers for the Case 0 test

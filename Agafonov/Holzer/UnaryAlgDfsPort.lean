@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgDfsPhase
+module
+public import Agafonov.Holzer.UnaryAlgDfsPhase
+@[expose] public section
 
 /-!
 # Register actions for reverse-search ports
@@ -260,7 +262,7 @@ theorem scanPort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState
         (viewOfIdx (n + 1) (j.val % viewCount n)) = none from hact] at haVal
       have hDef : ρb (rDef n) = 0 := haVal
       apply RowCorrect.ifZ_yes hDef
-      simp only [searchAction, dfsAct, scanPortIndex, dif_pos hportLt, actScan, hact, vr, Option.map_some]
+      simp only [searchAction, dfsAct, scanPortIndex, dite_eq_left hportLt, actScan, hact, vr, Option.map_some]
       exact scanNext_const h pb
   | some a =>
       rcases a with ⟨d, m⟩
@@ -300,18 +302,18 @@ theorem scanPort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState
         · apply RowCorrect.ifZ_yes (hCheckResult.2 hVi)
           have hmD (i : Fin (n + 1)) : ρd (rMv n i.val) = (m i).val :=
             (checkMoves_frame Z ρc _ _ (outputMove_ne i.isLt (by omega : 78 < 80))).trans (hmC i)
-          simp only [searchAction, dfsAct, scanPortIndex, dif_pos hportLt, actScan,
-            hact, vr, he, hLegal, hVi, true_and, if_true, Option.map_some]
+          simp only [searchAction, dfsAct, scanPortIndex, dite_eq_left hportLt, actScan,
+            hact, vr, he, hLegal, hVi, true_and, ite_true, Option.map_some]
           exact emitProbe_reverse h pd m hmD
         · apply RowCorrect.ifZ_no (fun h0 => hVi (hCheckResult.1 h0))
-          simp only [searchAction, dfsAct, scanPortIndex, dif_pos hportLt, actScan,
-            hact, vr, he, hLegal, hVi, true_and, if_false, Option.map_some]
+          simp only [searchAction, dfsAct, scanPortIndex, dite_eq_left hportLt, actScan,
+            hact, vr, he, hLegal, hVi, true_and, ite_false, Option.map_some]
           exact scanNext_const h pd
       · have he' : Ex.eval ρb (.reg (rDst n)) ≠ Ex.eval ρb (.reg (vertex n)) :=
           fun hh => he (hDest.symm.trans (hh.trans pb.vertex))
         apply RowCorrect.eqBranch_no he' htest
-        simp only [searchAction, dfsAct, scanPortIndex, dif_pos hportLt, actScan,
-          hact, vr, he, false_and, if_false, Option.map_some]
+        simp only [searchAction, dfsAct, scanPortIndex, dite_eq_left hportLt, actScan,
+          hact, vr, he, false_and, ite_false, Option.map_some]
         exact scanNext_const h pb.updateTest
 
 theorem probePort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState e}
@@ -352,7 +354,7 @@ theorem probePort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceStat
       h.two_le (by simp (disch := omega) [Env.RegsOk, Ex.regs, plain_lt]) (by change 4 ≤ 12; omega)
       (by simp only [Ex.ok, Ex.eval, hsB]; omega)
       (by simp only [Ex.eval, hsB])
-    simp only [searchAction, dfsAct, actProbe, va, if_pos hV, Option.map_some, dfsStateNumber]
+    simp only [searchAction, dfsAct, actProbe, va, ite_eq_left hV, Option.map_some, dfsStateNumber]
     exact hemit
   · have hn : Ex.eval ρa (.reg (rV n)) ≠ Ex.eval ρa (.reg (rDfsView n)) := by
       intro he
@@ -378,7 +380,7 @@ theorem probePort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceStat
         change RowResult n ((searchSource n e).act sa.val va) ρc at hVal
         rw [hact] at hVal
         apply RowCorrect.ifZ_yes (show ρc (rDef n) = 0 from hVal)
-        simp only [searchAction, dfsAct, actProbe, va, if_neg hV, hact, sa, Option.map_none]
+        simp only [searchAction, dfsAct, actProbe, va, ite_eq_right hV, hact, sa, Option.map_none]
         exact absentRow_spec ρc
     | some a =>
         rcases a with ⟨d, m⟩
@@ -386,7 +388,7 @@ theorem probePort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceStat
         rw [hact] at hVal
         have hDef : ρc (rDef n) = 1 := hVal.1
         apply RowCorrect.ifZ_no (show ρc (rDef n) ≠ 0 by omega)
-        simp only [searchAction, dfsAct, actProbe, va, if_neg hV, hact, sa, Option.map_some]
+        simp only [searchAction, dfsAct, actProbe, va, ite_eq_right hV, hact, sa, Option.map_some]
         exact scanNext_keep h pc m hVal.2.2
 
 /-- The last scan index is the sentinel for moving to the successor. -/
@@ -436,7 +438,7 @@ theorem scanEnd_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState 
       change RowResult n ((searchSource n e).act s.val v) ρc at hVal
       rw [hact] at hVal
       apply RowCorrect.ifZ_yes (show ρc (rDef n) = 0 from hVal)
-      simp only [searchAction, dfsAct, scanEndIndex, dif_neg hportEnd, actEnd, hact,
+      simp only [searchAction, dfsAct, scanEndIndex, dite_eq_right hportEnd, actEnd, hact,
         Option.map_some, dfsStateNumber]
       exact emitNumeral (Z := Z) ρc 2 1 h.two_le h.two_le
   | some a =>
@@ -476,8 +478,8 @@ theorem scanEnd_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState 
         keepMoves_spec ρc _ _ m (by have := h.two_le; omega)
           (by simp (disch := omega) [nex, scanIndex, Env.RegsOk, Ex.regs, plain_lt, plain_ge])
           (by change 6 ≤ 12; omega) hok hev hMov
-      simp only [searchAction, dfsAct, scanEndIndex, dif_neg hportEnd, actEnd, hact,
-        dif_pos (And.intro hd hv), Option.map_some]
+      simp only [searchAction, dfsAct, scanEndIndex, dite_eq_right hportEnd, actEnd, hact,
+        dite_eq_left (And.intro hd hv), Option.map_some]
       exact hr
 
 

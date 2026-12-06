@@ -1,7 +1,9 @@
 -- Agafonov/Algthermo/AdaptiveAlphabetBalance.lean
-import Agafonov.Algthermo.AdaptiveCapitalRate
-import Agafonov.Algthermo.AffineProbeProfiles
-import Agafonov.Algthermo.SelectionOutputRate
+module
+public import Agafonov.Algthermo.AdaptiveCapitalRate
+public import Agafonov.Algthermo.AffineProbeProfiles
+public import Agafonov.Algthermo.SelectionOutputRate
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -59,12 +61,12 @@ private theorem observation_subseq {D : Type*} [Fintype D]
       ∀ z, Tendsto (fun n => frequency (fun t => y t = z) (cut (φ n)))
         atTop (𝓝 (p z)) := by
   classical
-  letI : Encodable D := Fintype.toEncodable D
+  let : Encodable D := Fintype.toEncodable D
   let u : ℕ → (D → unitInterval) := fun n z =>
     ⟨frequency (fun t => y t = z) (cut n),
       frequency_mem_unitInterval (fun t => y t = z) (cut n)⟩
   have hcompact : IsCompact (Set.univ : Set (D → unitInterval)) := isCompact_univ
-  letI : MetricSpace (D → unitInterval) := PiCountable.metricSpace
+  let : MetricSpace (D → unitInterval) := PiCountable.metricSpace
   obtain ⟨v, _, φ, hφ, hv⟩ := hcompact.tendsto_subseq (x := u)
     (fun n => Set.mem_univ (u n))
   let p : D → ℝ := fun z => (v z : ℝ)
@@ -280,9 +282,9 @@ theorem adaptiveTapeLogCapital_rows {b q k : ℕ}
   intro t _
   symm
   rw [Finset.sum_eq_single (G.betState x t)]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
   · intro u _ hu
-    exact if_neg (Ne.symm hu)
+    exact ite_eq_right (Ne.symm hu)
   · intro hu
     exact (hu (Finset.mem_univ _)).elim
 

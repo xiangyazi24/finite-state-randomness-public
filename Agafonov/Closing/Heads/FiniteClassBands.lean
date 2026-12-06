@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FiniteClassPhysicalAtoms
-import Agafonov.Closing.Heads.FairRootFiber
+module
+public import Agafonov.Closing.Heads.FiniteClassPhysicalAtoms
+public import Agafonov.Closing.Heads.FairRootFiber
+@[expose] public section
 
 /-!
 # Conditional occupation bands in a finite closed class
@@ -84,7 +86,7 @@ theorem finiteClassPrefixBand_inter_le {Q : Type} (step : Q → Fin 2 → Q) (wt
   have hfinite (v : Fin n → Fin 2) (x z : ℕ → Fin 2)
       (h : ∀ i ∈ Finset.range n, x i = z i) : x ∈ E v ↔ z ∈ E v := by
     have he (i : Fin n) := h i.val (Finset.mem_range.mpr i.isLt)
-    exact and_congr (hP x z he) (by simp only [he,Set.mem_setOf_eq])
+    exact and_congr (hP x z he) (by simp only [he,Set.mem_ofPred_eq])
   have hinj (b : ℕ) (l : ℕ) : Function.Injective (fun j : Fin l => b+j.val) :=
     fun _ _ h => Fin.ext (Nat.add_left_cancel h)
   have hrow (v : Fin n → Fin 2) : μ (E v ∩ A) ≤ μ (E v)*κ := by
@@ -111,7 +113,7 @@ theorem finiteClassPrefixBand_inter_le {Q : Type} (step : Q → Fin 2 → Q) (wt
         finiteClassPrefixWeight step wt hC s z (n+m) < y+w) ↔ _
       rw [H,hU]
       unfold test finiteClassPrefixWeight
-      dsimp only [b,t,prefixList,Set.mem_setOf_eq]
+      dsimp only [b,t,prefixList,Set.mem_ofPred_eq]
       omega
     have htest : μ {z | test (fun i => z i.val)} ≤ κ := by
       change μ {z | b ≤ finiteClassPrefixWeight step wt hC t z m ∧

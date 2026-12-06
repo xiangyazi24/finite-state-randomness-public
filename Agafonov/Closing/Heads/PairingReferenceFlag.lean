@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingReferenceLaw
-import Agafonov.Closing.Heads.FairRootPredictable
+module
+public import Agafonov.Closing.Heads.PairingReferenceLaw
+public import Agafonov.Closing.Heads.FairRootPredictable
+@[expose] public section
 
 /-!
 # Conditional fairness of the reference flag columns
@@ -55,7 +57,7 @@ theorem pairingReferenceEvent_measurable (P : Set (Fin 2 × ℕ → Fin 2))
       Prod.fst ⁻¹' P ∩ ((⋂ i : a, {z : PairingReferenceSpace | z.2 (Sum.inl i.val) = u i}) ∩
         (⋂ j : b, {z : PairingReferenceSpace | pairingReferenceTape z (4*j.val+3) = v j})) := by
     ext z
-    simp only [pairingReferenceEvent,Set.mem_setOf_eq,Set.mem_inter_iff,Set.mem_preimage,Set.mem_iInter]
+    simp only [pairingReferenceEvent,Set.mem_ofPred_eq,Set.mem_inter_iff,Set.mem_preimage,Set.mem_iInter]
   rw [he]
   exact (measurable_fst hP).inter ((MeasurableSet.iInter h₁).inter (MeasurableSet.iInter h₂))
 
@@ -81,7 +83,7 @@ theorem pairingReferenceEvent_factor (P : Set (Fin 2 × ℕ → Fin 2)) (hP : Me
         pairingDataCylinder (pairingReferenceAddress (fun i => f (0,i)) (fun i => f (1,i)))
           (fun _ => 0) a b u v := by
       ext z
-      simp only [Set.mem_preimage,pairingReferenceEvent,pairingDataCylinder,Set.mem_setOf_eq,
+      simp only [Set.mem_preimage,pairingReferenceEvent,pairingDataCylinder,Set.mem_ofPred_eq,
         hf,true_and,referenceTape_copy,add_zero]
     rw [he]
     exact pairingReference_prefix_local _ _ _ _ N a b u v ha hb (hP₀ f hf) (hP₁ f hf)

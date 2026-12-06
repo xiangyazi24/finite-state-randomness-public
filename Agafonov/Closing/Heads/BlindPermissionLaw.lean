@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindBehavioralReplay
-import Agafonov.Closing.Heads.BlindIntervalOccupation
-import Agafonov.Closing.Heads.ToggleFairSpeed
+module
+public import Agafonov.Closing.Heads.BlindBehavioralReplay
+public import Agafonov.Closing.Heads.BlindIntervalOccupation
+public import Agafonov.Closing.Heads.ToggleFairSpeed
+@[expose] public section
 
 /-!
 # Fair occupation bounds for each prescribed blind entrance
@@ -37,7 +39,7 @@ theorem blindBehavioral_displacement (k : ℕ) (F : List (Fin 2 × Bool) → Fin
       (blindDriftIncrementInt F s b+blindDriftWordWeight k F s' w)
     rw [ih (s := s') (p := p') (c := c')]
     unfold blindDriftIncrementInt p' c'
-    by_cases h : b = 1 <;> simp only [h,if_true,if_false,Nat.cast_add,Nat.cast_zero] <;> ring
+    by_cases h : b = 1 <;> simp only [h,ite_true,ite_false,Nat.cast_add,Nat.cast_zero] <;> ring
 
 private theorem blindBehavioral_near_iff (k : ℕ) (F : List (Fin 2 × Bool) → Fin 2 → Bool)
     (s : BlindDriftState) (p c R : ℕ) (hR : 0 < R) (w : List (Fin 2)) :

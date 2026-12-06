@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectedWindowNormality
-import Agafonov.Algthermo.SelectedLetterBias
-import Agafonov.Algthermo.DeterministicPast
+module
+public import Agafonov.Algthermo.SelectedWindowNormality
+public import Agafonov.Algthermo.SelectedLetterBias
+public import Agafonov.Algthermo.DeterministicPast
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

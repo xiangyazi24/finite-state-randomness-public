@@ -1,12 +1,14 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.BernoulliFiniteLaw
-import Agafonov.WeightedOccupationAlmostSure
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.ENNReal.Real
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.BernoulliFiniteLaw
+public import Agafonov.WeightedOccupationAlmostSure
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Finite records and null limsup sets

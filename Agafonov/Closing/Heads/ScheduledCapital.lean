@@ -1,7 +1,10 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Real.Basic
+module
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Basic.Real.Basic
+@[expose] public section
 
 /-!
 # Fair capital on scheduled fresh data cells
@@ -53,7 +56,10 @@ theorem freshScheduleCapital_sum {Q : Type*}
         (2 : ℝ)^freshScheduleCount schedule := by
   classical
   induction schedule generalizing i state with
-  | nil => simp [freshScheduleCapital,freshScheduleCount]
+  | nil =>
+    simp [freshScheduleCapital, freshScheduleCount]
+    change Fintype.card (Fin 0 → Fin 2) = 1
+    simp only [Fintype.card_fun, Fintype.card_fin, pow_zero]
   | cons b w ih =>
     cases b
     · change (∑ root : Fin (freshScheduleCount w) → Fin 2,

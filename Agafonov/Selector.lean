@@ -3,7 +3,9 @@ Finite-word semantics of oblivious selection.
 Selection is decided from the state BEFORE the current symbol is read.
 The state type remains generic here; the public target uses `Fin q`.
 -/
-import Std
+module
+public import Std
+@[expose] public section
 
 namespace Agafonov
 

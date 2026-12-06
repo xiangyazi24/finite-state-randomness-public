@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.CompactConditionalCellLaws
-import Mathlib.Probability.ProductMeasure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Map
+module
+public import Agafonov.Kamae1973.CompactConditionalCellLaws
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Map
+@[expose] public section
 
 /-!
 # Relative Bernoulli products on quantization fibers
@@ -111,7 +113,7 @@ theorem relativeBernoulli_probability
     (q : CompactQuantization X P)
     (y : ℕ → Fin q.size) :
     IsProbabilityMeasure (relativeBernoulliMeasure P q y) := by
-  letI : ∀ i : ℕ,
+  let : ∀ i : ℕ,
       IsProbabilityMeasure (conditionalCellMeasure P q (y i)) :=
     fun i => conditionalCellMeasure_probability P q (y i)
   change IsProbabilityMeasure
@@ -132,7 +134,7 @@ theorem relativeBernoulli_exact_code_ae
   classical
   let μ : ℕ → Measure X :=
     fun i => conditionalCellMeasure P q (y i)
-  letI : ∀ i : ℕ, IsProbabilityMeasure (μ i) :=
+  let : ∀ i : ℕ, IsProbabilityMeasure (μ i) :=
     fun i => conditionalCellMeasure_probability P q (y i)
   have hcoordinate (i : ℕ) :
       ∀ᵐ ω ∂(relativeBernoulliMeasure P q y),
@@ -184,9 +186,9 @@ theorem relativeWindow_integral
     fun k => conditionalCellMeasure P q (y k)
   let ν : Fin r → Measure X :=
     fun j => conditionalCellMeasure P q (y (i + j.val))
-  letI : ∀ k : ℕ, IsProbabilityMeasure (μ k) :=
+  let : ∀ k : ℕ, IsProbabilityMeasure (μ k) :=
     fun k => conditionalCellMeasure_probability P q (y k)
-  letI : ∀ j : Fin r, IsProbabilityMeasure (ν j) :=
+  let : ∀ j : Fin r, IsProbabilityMeasure (ν j) :=
     fun j => conditionalCellMeasure_probability P q (y (i + j.val))
   have hindex (k : ↥s) :
       i + (e.symm k).val = k.val :=

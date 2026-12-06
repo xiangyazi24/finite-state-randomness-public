@@ -1,4 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-! A scalar finite-sum comparison underlying the extended-KL reference proof.
 This module is independent of the larger Agafonov import closure. It does not

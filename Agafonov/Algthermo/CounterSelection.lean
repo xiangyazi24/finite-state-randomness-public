@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.CounterSelectionMass
-import Agafonov.Algthermo.CounterDimension
-import Agafonov.NormalityDimension
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.CounterSelectionMass
+public import Agafonov.Algthermo.CounterDimension
+public import Agafonov.NormalityDimension
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Counter selection and finite-state dimension
@@ -204,7 +206,7 @@ theorem counterSelection : counterSelectionStatement := by
       (by decide : 2≤2) fairLaw selectionFair_full z)
     intro s hs
     obtain ⟨hs,Q,hQ,F,hF,hwin⟩ := hs
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     apply (div_le_iff₀ hpos).mpr
     by_cases h : s≤1
     · have H := counterSelection_success_bound P F hB x z hd hsel hpos s hs h hF hwin

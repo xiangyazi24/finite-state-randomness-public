@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.CounterBlockKernel
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Algthermo.CounterBlockKernel
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Causal probability bounds for storage machines
@@ -33,7 +35,7 @@ theorem storageMass_eq_causal_of_defined {C : Type}
       causalWagerMass (storageHistoryWager M τ bet) [] (prefixList x n) := by
   rw [causalWagerMass_prefix]
   unfold mass
-  rw [if_pos hd]
+  rw [ite_eq_left hd]
   calc
     _ = ∏ r : Fin (prefixList x n).length,
         ((storageHistoryWager M τ bet (prefixList x r.val)).weight
@@ -47,7 +49,7 @@ theorem storageMass_eq_causal_of_defined {C : Type}
         exact congrArg (fun o : Option C => bet (o.getD M.initial))
           ((congrArg (M.snapshot τ (prefixList x r.val))
             (prefix_length x r.val)).trans hsame)
-      have ha : (prefixList x n).get r = x r.val := by simp [prefixList]
+      have ha : (prefixList x n).get r = x r.val := by exact List.getElem_ofFn (f := fun j : Fin n => x j) r.isLt
       rw [hB, ha]
       cases hs : M.snapshot τ (prefixList x n) r.val with
       | none =>
@@ -65,8 +67,9 @@ private theorem word_as_tape_window (w : Word) :
   · exact prefix_length _ _
   · intro i hi hj
     have H : w[i]? = some w[i] := List.getElem?_eq_getElem hj
-    change (List.ofFn (fun j : Fin w.length => (w[j.val]?).getD 0))[i] = w[i]
-    simp only [List.getElem_ofFn, H, Option.getD_some]
+    calc
+      _ = (w[i]?).getD 0 := List.getElem_ofFn (f := fun j : Fin w.length => (w[j.val]?).getD 0) hi
+      _ = w[i] := by rw [H, Option.getD_some]
 
 /-- A possibly undefined finite word has no more mass than the
 completed normalized causal tree. -/
@@ -81,7 +84,7 @@ theorem storageMass_le_causal {C : Type}
     rw [hw] at he
     exact he.le
   · unfold mass
-    rw [if_neg hd]
+    rw [ite_eq_right hd]
     exact causalWagerMass_nonneg _ _ _
 
 /-- The actual mass of all binary words of any fixed length is
@@ -114,7 +117,7 @@ theorem storageMass_tape_mono {C : Type}
       ((storageHistoryWager M τ bet (prefixList x r)).weight (x r) : ℝ)
     change (∏ r : Fin n, f r.val) ≤ ∏ r : Fin a, f r.val
     rw [Fin.prod_univ_eq_prod_range f n, Fin.prod_univ_eq_prod_range f a]
-    apply Finset.prod_le_prod_of_subset_of_le_one (Finset.range_mono han)
+    apply Finset.prod_le_prod_of_subset_of_le_one₀ (Finset.range_mono han)
     · intro r _
       change (0 : ℝ) ≤
         ((storageHistoryWager M τ bet (prefixList x r)).weight (x r) : ℝ)
@@ -126,7 +129,7 @@ theorem storageMass_tape_mono {C : Type}
         (storageHistoryWager M τ bet (prefixList x r)) (x r)
   · have hz : mass M τ bet (prefixList x n) = 0 := by
       unfold mass
-      rw [if_neg hd]
+      rw [ite_eq_right hd]
     rw [hz]
     exact (storage_mass_bounds M τ bet (prefixList x a)).1
 

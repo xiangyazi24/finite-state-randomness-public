@@ -1,9 +1,11 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.NormNum
+module
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-! # Monotone tracking of a bounded sequence of delays
 

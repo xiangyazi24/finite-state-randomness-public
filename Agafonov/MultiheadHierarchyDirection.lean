@@ -1,7 +1,9 @@
-import Agafonov.MultiheadHierarchySlopes
-import Mathlib.Data.Rat.Floor
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.MultiheadHierarchySlopes
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Finite direction selection for the hierarchy theorem

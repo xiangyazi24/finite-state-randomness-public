@@ -1,6 +1,8 @@
-import Agafonov.FSD.SpectrumEntropy
-import Agafonov.FSD.SpectrumFrequencies
-import Agafonov.FSD.UniformGambler
+module
+public import Agafonov.FSD.SpectrumEntropy
+public import Agafonov.FSD.SpectrumFrequencies
+public import Agafonov.FSD.UniformGambler
+@[expose] public section
 
 /-!
 # Dimension of the explicit spectrum sequence
@@ -23,7 +25,7 @@ theorem spectrumDimension_holds : spectrumDimensionStatement := by
     unfold spectrumMass
     simp only [Function.comp_def]
     by_cases hw : w = (fun _ => 0)
-    · simpa only [if_pos hw, mul_one] using h
-    · simpa only [if_neg hw, mul_zero, add_zero] using h)
+    · simpa only [ite_eq_left hw, mul_one] using h
+    · simpa only [ite_eq_right hw, mul_zero, add_zero] using h)
 
 end Agafonov.FSD

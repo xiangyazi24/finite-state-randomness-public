@@ -1,10 +1,12 @@
-import Agafonov.Wall1949.WallMetricPowers
-import Agafonov.Wall1949.WallFourierConverse
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallMetricPowers
+public import Agafonov.Wall1949.WallFourierConverse
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Integer translation of Wall-uniform orbits

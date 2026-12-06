@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorRestartLaw
-import Agafonov.Closing.Heads.FairRootCylinderProduct
+module
+public import Agafonov.Closing.Heads.SelectorRestartLaw
+public import Agafonov.Closing.Heads.FairRootCylinderProduct
+@[expose] public section
 
 /-!
 # Exact product of marked physical history masses at a common rank

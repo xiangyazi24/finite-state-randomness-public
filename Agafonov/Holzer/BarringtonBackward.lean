@@ -1,7 +1,9 @@
-import Agafonov.Holzer.ComplexityStatement
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Logarithmic-depth formulas from bounded-width branching programs
@@ -89,7 +91,7 @@ theorem holzerIntervalReach_start {n : ℕ} (B : HolzerLayeredProgram n)
         rw [he] at hs
         exact ⟨ht,u,(ih u).mpr hu,hs⟩
 
-private def backwardOr {n : ℕ} {ι : Type} (f : ι → HolzerFormula n) :
+def backwardOr {n : ℕ} {ι : Type} (f : ι → HolzerFormula n) :
     List ι → HolzerFormula n
   | [] => .const false
   | i::is => .disj (f i) (backwardOr f is)
@@ -128,14 +130,14 @@ private theorem backwardOr_depth {n : ℕ} {ι : Type}
       rw [List.length_cons]
       omega
 
-private def backwardSlots (b : ℕ) : List (Fin b) :=
+def backwardSlots (b : ℕ) : List (Fin b) :=
   List.ofFn id
 
 private theorem backwardSlots_mem (b : ℕ) (i : Fin b) :
     i ∈ backwardSlots b :=
   List.mem_ofFn.mpr ⟨i,rfl⟩
 
-private def backwardEdge {n b : ℕ} (v : HolzerBranchNode n b)
+def backwardEdge {n b : ℕ} (v : HolzerBranchNode n b)
     (r : Fin b) : HolzerFormula n :=
   match v with
   | .query i l u =>
@@ -159,7 +161,7 @@ private theorem backwardEdge_depth {n b : ℕ}
     (backwardEdge v r).depth ≤ 3 := by
   cases v <;> simp [backwardEdge, HolzerFormula.depth]
 
-private def backwardLeaf {n : ℕ} (B : HolzerLayeredProgram n)
+def backwardLeaf {n : ℕ} (B : HolzerLayeredProgram n)
     (a len : ℕ) (s r : Fin B.width) : HolzerFormula n :=
   if len=0 then .const (decide (r=s))
   else if h : a < B.depth then backwardEdge (B.nodes ⟨a,h⟩ s) r
@@ -186,7 +188,7 @@ private theorem backwardLeaf_eval {n : ℕ} (B : HolzerLayeredProgram n)
       have he : len = 0 := by omega
       subst len
       have ha : a < B.depth := by omega
-      rw [backwardLeaf,if_neg (by decide : (1 : ℕ) ≠ 0),dif_pos ha,
+      rw [backwardLeaf,ite_eq_right (by decide : (1 : ℕ) ≠ 0),dite_eq_left ha,
         backwardEdge_eval]
       constructor
       · intro hs
@@ -196,7 +198,7 @@ private theorem backwardLeaf_eval {n : ℕ} (B : HolzerLayeredProgram n)
         subst u
         exact hs
 
-private def backwardFuel {n : ℕ} (B : HolzerLayeredProgram n) :
+def backwardFuel {n : ℕ} (B : HolzerLayeredProgram n) :
     ℕ → ℕ → ℕ → Fin B.width → Fin B.width → HolzerFormula n
   | 0,a,len,s,r => backwardLeaf B a len s r
   | h+1,a,len,s,r =>
@@ -217,9 +219,9 @@ private theorem backwardFuel_eval {n : ℕ} (B : HolzerLayeredProgram n)
       exact backwardLeaf_eval B x a len s r hsmall hbound
   | succ h ih =>
       by_cases hsmall : len ≤ 1
-      · rw [backwardFuel,if_pos hsmall]
+      · rw [backwardFuel,ite_eq_left hsmall]
         exact backwardLeaf_eval B x a len s r hsmall hbound
-      · rw [backwardFuel,if_neg hsmall,backwardOr_eval]
+      · rw [backwardFuel,ite_eq_right hsmall,backwardOr_eval]
         have hp : len ≤ 2^h*2 := by simpa only [pow_succ] using hcap
         have hm : len/2 ≤ 2^h := by omega
         have hr : len-len/2 ≤ 2^h := by omega
@@ -257,9 +259,9 @@ private theorem backwardFuel_depth {n : ℕ} (B : HolzerLayeredProgram n)
       exact backwardLeaf_depth B a len s r
   | succ h ih =>
       by_cases hsmall : len ≤ 1
-      · rw [backwardFuel,if_pos hsmall]
+      · rw [backwardFuel,ite_eq_left hsmall]
         exact (backwardLeaf_depth B a len s r).trans (by omega)
-      · rw [backwardFuel,if_neg hsmall]
+      · rw [backwardFuel,ite_eq_right hsmall]
         have hterm (u : Fin B.width) :
             (HolzerFormula.conj (backwardFuel B h a (len/2) s u)
               (backwardFuel B h (a+len/2) (len-len/2) u r)).depth ≤

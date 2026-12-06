@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.RejoiningWordWeights
-import Agafonov.Closing.Heads.FiniteUniformLaw
-import Agafonov.Closing.Heads.FairRootCylinders
+module
+public import Agafonov.Closing.Heads.RejoiningWordWeights
+public import Agafonov.Closing.Heads.FiniteUniformLaw
+public import Agafonov.Closing.Heads.FairRootCylinders
+@[expose] public section
 
 /-!
 # Uniform law for a resampled rejoining trajectory
@@ -63,8 +65,8 @@ the ordinary uniform binary vector distribution. -/
 theorem fairRoot_map_initialVector (n : ℕ) :
     (fairRootLaw ℕ).map (fun z (i : Fin n) => z i.val) = finiteUniformLaw (Fin n → Fin 2) := by
   let f (z : ℕ → Fin 2) (i : Fin n) := z i.val
-  have hf : Measurable f := measurable_pi_lambda _ (fun i => measurable_pi_apply i.val)
-  letI : IsProbabilityMeasure ((fairRootLaw ℕ).map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  have hf : Measurable f := Measurable.of_eval (fun i => measurable_pi_apply i.val)
+  let : IsProbabilityMeasure ((fairRootLaw ℕ).map f) := inferInstance
   apply finiteUniform_eq_of_singletons
   intro u
   rw [Measure.map_apply hf (measurableSet_singleton u)]

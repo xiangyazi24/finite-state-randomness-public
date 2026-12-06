@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteEmpiricalIntervals
-import Mathlib.Logic.Equiv.Prod
+module
+public import Agafonov.Kamae1973.FiniteEmpiricalIntervals
+public import Mathlib.Logic.Equiv.Prod
+@[expose] public section
 
 /-!
 # Selected-block geometry and empirical laws
@@ -165,7 +167,7 @@ private theorem sum_card_fibers
 private theorem selectedBlock_card_ne_zero
     (H Q : ℕ) (hH : 0 < H) (hQ : 2 ≤ Q) :
     Fintype.card (SelectedBlock H Q) ≠ 0 := by
-  letI : Nonempty (SelectedBlock H Q) :=
+  let : Nonempty (SelectedBlock H Q) :=
     ⟨⟨⟨0, hH⟩, ⟨0, by omega⟩⟩⟩
   exact Fintype.card_ne_zero
 

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussComposition
-import Agafonov.Closing.Holzer2.BussLengthRuler
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+public import Agafonov.Closing.Holzer2.BussLengthRuler
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # A right-to-left field extraction pass on Buss tapes
@@ -50,33 +52,33 @@ theorem bussFieldBits_append (q : List Bool) (a b : ℕ) :
   | succ a ih =>
       rw [Nat.succ_add, bussFieldBits_succ, bussFieldBits_succ, List.cons_append, ih, fieldDrop_take]
 
-private abbrev TakeState (C : ℕ) :=
+abbrev TakeState (C : ℕ) :=
   Fin 3 ⊕ (Bool × Fin (C + 1)) ⊕ Bool
 
-private def takeEnter {C : ℕ} : TakeState C := .inl 0
-private def takeRuler {C : ℕ} : TakeState C := .inl 1
-private def takeRulerRead {C : ℕ} : TakeState C := .inl 2
-private def takeTail {C : ℕ} (left : Fin (C + 1)) : TakeState C := .inr (.inl (false, left))
-private def takeTailRead {C : ℕ} (left : Fin (C + 1)) : TakeState C := .inr (.inl (true, left))
-private def takeRestore {C : ℕ} : TakeState C := .inr (.inr false)
-private def takeExit {C : ℕ} : TakeState C := .inr (.inr true)
+def takeEnter {C : ℕ} : TakeState C := .inl 0
+def takeRuler {C : ℕ} : TakeState C := .inl 1
+def takeRulerRead {C : ℕ} : TakeState C := .inl 2
+def takeTail {C : ℕ} (left : Fin (C + 1)) : TakeState C := .inr (.inl (false, left))
+def takeTailRead {C : ℕ} (left : Fin (C + 1)) : TakeState C := .inr (.inl (true, left))
+def takeRestore {C : ℕ} : TakeState C := .inr (.inr false)
+def takeExit {C : ℕ} : TakeState C := .inr (.inr true)
 
-private def takeCode (C : ℕ) : TakeState C ≃ Fin (Fintype.card (TakeState C)) :=
+def takeCode (C : ℕ) : TakeState C ≃ Fin (Fintype.card (TakeState C)) :=
   Fintype.equivFin _
 
-private abbrev TakeCell := Option (Bool ⊕ Fin 1)
+abbrev TakeCell := Option (Bool ⊕ Fin 1)
 
-private structure TakeCommand (C : ℕ) where
+structure TakeCommand (C : ℕ) where
   state : TakeState C
   rulerMove : Move
   quotientMove : Move
   emit : Option Bool
 
-private def takeBit : TakeCell → Bool
+def takeBit : TakeCell → Bool
   | some (.inl bit) => bit
   | _ => false
 
-private def takeCommand {C : ℕ} (phase : TakeState C) (ruler quotient : TakeCell) :
+def takeCommand {C : ℕ} (phase : TakeState C) (ruler quotient : TakeCell) :
     Option (TakeCommand C) :=
   match phase with
   | .inl s =>
@@ -95,7 +97,7 @@ private def takeCommand {C : ℕ} (phase : TakeState C) (ruler quotient : TakeCe
       else some ⟨takeRestore, .right, .stay, none⟩
   | .inr (.inr true) => none
 
-private def takeActions {C : ℕ} (seen : Fin 6 → TakeCell) (cmd : TakeCommand C) :
+def takeActions {C : ℕ} (seen : Fin 6 → TakeCell) (cmd : TakeCommand C) :
     Fin 6 → TakeCell × Move :=
   fun i =>
     if i = 0 then (seen i, cmd.rulerMove)
@@ -120,10 +122,10 @@ def bussFieldTake (C : ℕ) : HolzerLogtimeMachine where
     (takeCommand ((takeCode C).symm s) (seen 0) (seen 4)).map
       (fun cmd => (takeCode C cmd.state, takeActions seen cmd))
 
-private def takeTape (bits : List Bool) (p : ℕ) : TakeCell :=
+def takeTape (bits : List Bool) (p : ℕ) : TakeCell :=
   bits[p]?.map Sum.inl
 
-private def takeConfig (C : ℕ) (address q out : List Bool)
+def takeConfig (C : ℕ) (address q out : List Bool)
     (e mirror addrHead rp qp : ℕ) (phase : TakeState C) :
     HolzerLogtimeConfig (bussFieldTake C) :=
   ⟨takeCode C phase,

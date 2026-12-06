@@ -1,5 +1,7 @@
-import Agafonov.Holzer.AdviceLayerCommands
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.AdviceLayerCommands
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Correctness of the fixed layer-command scan
 
@@ -50,7 +52,7 @@ private theorem replay_decode_cons {C : ℕ} (a : AdviceLayerCommand C)
       a :: decodeAdviceLayerStream (adviceLayerBlockLength C) b := by
   have hh := adviceLayerBlockLength_pos C
   unfold decodeAdviceLayerStream
-  simp only [if_neg (Nat.ne_of_gt hh), List.length_append, adviceLayerCode_length,
+  simp only [ite_eq_right (Nat.ne_of_gt hh), List.length_append, adviceLayerCode_length,
     Nat.add_div_left _ hh, List.range_succ_eq_map, List.map_cons, List.map_map,
     replay_code_block_zero, decodeAdviceLayerCommand_code]
   apply congrArg (List.cons a)
@@ -143,11 +145,11 @@ private theorem replay_scan_boundary {C m : ℕ} (hm : 0 < m) (z : List Bool)
     rw [List.cons_append, adviceLayerReplayScan, hhead, hstep]
     by_cases hlast : j+1=m
     · have hlast' : (⟨j,hj⟩ : Fin m).val+1=m := hlast
-      rw [dif_pos hlast', hlast]
+      rw [dite_eq_left hlast', hlast]
       have hnil : xs = [] := List.eq_nil_of_length_eq_zero (by omega)
       rw [hnil, List.nil_append]
     · have hlast' : (⟨j,hj⟩ : Fin m).val+1 ≠ m := hlast
-      rw [dif_neg hlast']
+      rw [dite_eq_right hlast']
       apply ih (j+1) (by omega) (by omega)
       intro i hi
       have he := hf (i+1) (by
@@ -183,24 +185,24 @@ private theorem replay_scan_single {C m : ℕ} (hm : 0 < m) (z : List Bool)
     intro j
     dsimp only [p]
     by_cases hlt : j.val < k.val
-    · rw [if_pos (by omega : j.val ≤ k.val), if_pos (by omega : j.val+1 ≤ k.val)]
+    · rw [ite_eq_left (by omega : j.val ≤ k.val), ite_eq_left (by omega : j.val+1 ≤ k.val)]
       exact hs j (fun he => by
         have hv := congrArg Fin.val he
         omega)
     · by_cases he : j = k
       · subst j
-        rw [if_pos le_rfl, if_neg (by omega : ¬ k.val+1 ≤ k.val)]
+        rw [ite_eq_left le_rfl, ite_eq_right (by omega : ¬ k.val+1 ≤ k.val)]
         exact hk
       · have hv : j.val ≠ k.val := fun hh => he (Fin.ext hh)
-        rw [if_neg (by omega : ¬ j.val ≤ k.val),
-          if_neg (by omega : ¬ j.val+1 ≤ k.val)]
+        rw [ite_eq_right (by omega : ¬ j.val ≤ k.val),
+          ite_eq_right (by omega : ¬ j.val+1 ≤ k.val)]
         exact hu j he
   have hpzero : p 0 = s := by
     dsimp only [p]
-    rw [if_pos (Nat.zero_le _)]
+    rw [ite_eq_left (Nat.zero_le _)]
   have hpm : p m = u := by
     dsimp only [p]
-    rw [if_neg (by have h := k.isLt; omega : ¬ m ≤ k.val)]
+    rw [ite_eq_right (by have h := k.isLt; omega : ¬ m ≤ k.val)]
   have h := replay_scan_row hm z f p rest hp
   rw [hpzero, hpm] at h
   exact h
@@ -225,8 +227,8 @@ private theorem replay_layer_command {n C m : ℕ} (B : HolzerLayeredProgram n)
     adviceLayerCommandAt B hw m ⟨t.val+1, by have ht := t.isLt; omega⟩ j =
       .update (adviceLayerUpdateTable B hw m t j) := by
   unfold adviceLayerCommandAt
-  rw [dif_neg (by omega : t.val+1 ≠ 0),
-    dif_pos (show t.val+1 ≤ B.depth from t.isLt)]
+  rw [dite_eq_right (by omega : t.val+1 ≠ 0),
+    dite_eq_left (show t.val+1 ≤ B.depth from t.isLt)]
   have he : (⟨t.val+1-1, by have ht := t.isLt; omega⟩ : Fin B.depth) = t :=
     Fin.ext (by first | omega | (dsimp only; omega))
   change AdviceLayerCommand.update
@@ -246,13 +248,13 @@ private theorem replay_init_row {n C m : ℕ} (B : HolzerLayeredProgram n)
     (replayReady (adviceLayerEmbedSlot B hw B.start)) rest ?_ ?_ ?_
   · intro j hj
     have hn : j.val ≠ 0 := fun h => hj (Fin.ext h)
-    rw [replay_init_command, if_neg hn]
+    rw [replay_init_command, ite_eq_right hn]
     rfl
   · intro j hj
     have hn : j.val ≠ 0 := fun h => hj (Fin.ext h)
-    rw [replay_init_command, if_neg hn]
+    rw [replay_init_command, ite_eq_right hn]
     rfl
-  · rw [replay_init_command, if_pos rfl]
+  · rw [replay_init_command, ite_eq_left rfl]
     rfl
 private theorem replay_finish_row {n C m : ℕ} (B : HolzerLayeredProgram n)
     (hw : B.width ≤ C) (hm : 0 < m) (z : List Bool) (s : Fin B.width)
@@ -269,13 +271,13 @@ private theorem replay_finish_row {n C m : ℕ} (B : HolzerLayeredProgram n)
       (adviceLayerAcceptsSlot B (adviceLayerEmbedSlot B hw s))) rest ?_ ?_ ?_
   · intro j hj
     have hn : j.val ≠ 0 := fun h => hj (Fin.ext h)
-    rw [replay_finish_command, if_neg hn]
+    rw [replay_finish_command, ite_eq_right hn]
     rfl
   · intro j hj
     have hn : j.val ≠ 0 := fun h => hj (Fin.ext h)
-    rw [replay_finish_command, if_neg hn]
+    rw [replay_finish_command, ite_eq_right hn]
     rfl
-  · rw [replay_finish_command, if_pos rfl]
+  · rw [replay_finish_command, ite_eq_left rfl]
     rfl
 
 private def replayNodeUpdate {n C : ℕ} (B : HolzerLayeredProgram n)
@@ -292,7 +294,7 @@ private theorem replay_update_actual {n C m : ℕ} (B : HolzerLayeredProgram n)
     adviceLayerUpdateTable B hw m t j (adviceLayerEmbedSlot B hw s) b =
       replayNodeUpdate B hw m (B.nodes t s) j b := by
   unfold adviceLayerUpdateTable
-  rw [dif_pos (show (adviceLayerEmbedSlot B hw s).val < B.width from s.isLt)]
+  rw [dite_eq_left (show (adviceLayerEmbedSlot B hw s).val < B.width from s.isLt)]
   have he : (⟨(adviceLayerEmbedSlot B hw s).val, s.isLt⟩ : Fin B.width) = s :=
     Fin.ext rfl
   change replayNodeUpdate B hw m
@@ -324,9 +326,9 @@ private theorem replay_node_active {n C m : ℕ} (B : HolzerLayeredProgram n)
       if j=k then some (adviceLayerEmbedSlot B hw (if x i then u else l)) else none
     by_cases he : j=k
     · subst j
-      rw [if_pos (show k.val=m-n+i.val from rfl), if_pos rfl, hdata i k rfl]
+      rw [ite_eq_left (show k.val=m-n+i.val from rfl), ite_eq_left rfl, hdata i k rfl]
     · have hv : j.val ≠ m-n+i.val := fun h => he (Fin.ext h)
-      rw [if_neg hv, if_neg he]
+      rw [ite_eq_right hv, ite_eq_right he]
   | split _ _ => exact hdet.elim
   | relay u =>
     change r=u at hr
@@ -339,7 +341,7 @@ private theorem replay_node_active {n C m : ℕ} (B : HolzerLayeredProgram n)
     · subst j
       rfl
     · have hv : j.val ≠ 0 := fun h => he (Fin.ext h)
-      rw [if_neg hv, if_neg he]
+      rw [ite_eq_right hv, ite_eq_right he]
 private theorem replay_layer_row {n C m : ℕ} (B : HolzerLayeredProgram n)
     (hw : B.width ≤ C) (hm : 0 < m) (hn : n ≤ m)
     (z : List Bool) (x : Fin n → Bool)
@@ -368,18 +370,18 @@ private theorem replay_layer_row {n C m : ℕ} (B : HolzerLayeredProgram n)
     rw [replay_layer_command B hw t j]
     change (⟨a,(adviceLayerUpdateTable B hw m t j a
       (adviceLayerDataBit m z j)).getD a,none⟩ : AdviceLayerReplayState C) = replayReady a
-    rw [htab j, if_neg hj]
+    rw [htab j, ite_eq_right hj]
     rfl
   · intro j hj
     rw [replay_layer_command B hw t j]
     change (⟨a,(adviceLayerUpdateTable B hw m t j a
       (adviceLayerDataBit m z j)).getD b,none⟩ : AdviceLayerReplayState C) = ⟨a,b,none⟩
-    rw [htab j, if_neg hj]
+    rw [htab j, ite_eq_right hj]
     rfl
   · rw [replay_layer_command B hw t k]
     change (⟨a,(adviceLayerUpdateTable B hw m t k a
       (adviceLayerDataBit m z k)).getD a,none⟩ : AdviceLayerReplayState C) = ⟨a,b,none⟩
-    rw [htab k, if_pos rfl]
+    rw [htab k, ite_eq_left rfl]
     rfl
 
 private def replayNext {n b : ℕ} (x : Fin n → Bool) : HolzerBranchNode n b → Fin b
@@ -411,7 +413,7 @@ private theorem replay_slot_step {n : ℕ} (B : HolzerLayeredProgram n)
     HolzerBranchStep x (B.nodes ⟨t,ht⟩ (replaySlot B x t)) (replaySlot B x (t+1)) := by
   apply (replay_next_step x (B.nodes ⟨t,ht⟩ (replaySlot B x t))
     (replay_det_ne hd ⟨t,ht⟩ (replaySlot B x t)) _).mpr
-  rw [replaySlot, dif_pos ht]
+  rw [replaySlot, dite_eq_left ht]
 
 private theorem replay_slot_reach {n : ℕ} (B : HolzerLayeredProgram n)
     (x : Fin n → Bool) (hd : HolzerBPDeterministic B)
@@ -421,7 +423,7 @@ private theorem replay_slot_reach {n : ℕ} (B : HolzerLayeredProgram n)
   | zero => rfl
   | succ t ih =>
     have ht' : t < B.depth := by omega
-    rw [replaySlot, dif_pos ht']
+    rw [replaySlot, dite_eq_left ht']
     constructor
     · rintro ⟨h,r,hr,hs⟩
       have he := (ih (by omega) r).mp hr
@@ -492,7 +494,7 @@ private theorem replay_accepts_actual {n C : ℕ} (B : HolzerLayeredProgram n)
     (hw : B.width ≤ C) (s : Fin B.width) :
     adviceLayerAcceptsSlot B (adviceLayerEmbedSlot B hw s) = decide (s ∈ B.final) := by
   unfold adviceLayerAcceptsSlot
-  rw [dif_pos (show (adviceLayerEmbedSlot B hw s).val < B.width from s.isLt)]
+  rw [dite_eq_left (show (adviceLayerEmbedSlot B hw s).val < B.width from s.isLt)]
   have he : (⟨(adviceLayerEmbedSlot B hw s).val, s.isLt⟩ : Fin B.width) = s :=
     Fin.ext rfl
   change decide ((⟨(adviceLayerEmbedSlot B hw s).val,s.isLt⟩ : Fin B.width) ∈ B.final) =
@@ -571,7 +573,7 @@ theorem adviceReplay_correct {C : ℕ} (w : List Bool)
     dsimp only [z, rest, adviceLayerCodeRows]
     rw [List.append_assoc, adviceLayerDecode_prefix]
   change adviceReplayAtWidth C (adviceLayerBlockLength C) m z = true ↔ _
-  rw [adviceReplayAtWidth, dif_pos hm]
+  rw [adviceReplayAtWidth, dite_eq_left hm]
   change (adviceLayerReplayScan m hm z
     (decodeAdviceLayerStream (C := C) (adviceLayerBlockLength C) z)
     ⟨0,hm⟩ (adviceLayerReplayInitial C)).done.getD false = true ↔ _

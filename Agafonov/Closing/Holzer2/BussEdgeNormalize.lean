@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussEdgePayloadPair
+module
+public import Agafonov.Closing.Holzer2.BussEdgePayloadPair
+@[expose] public section
 
 /-!
 # Normalize the physical row and column words
@@ -14,7 +16,6 @@ open Agafonov.Holzer Agafonov.Holzer.Logspace
 
 noncomputable section
 
-private abbrev edgeTapes (k : ℕ) := bussCanonicalEdgePlacement k
 
 /-- The two raw words after the optional header and payload subtractions. -/
 def bussEdgeNormalizedWord (row col : List Bool) (shift : Bool)
@@ -27,7 +28,7 @@ def bussEdgeNumberSteps (k q e : ℕ) (row col : List Bool) : ℕ :=
   let C := bussDyadicWidthConstant k q
   let rewind := fun i : Fin 2 => bussRulerMovesSteps e
     ((bussFieldWidthPasses k (C + if i = 1 then 1 else 0)).map
-      (fun C => ((edgeTapes k).slot i, C, Move.left))) + 1
+      (fun C => ((bussCanonicalEdgePlacement k).slot i, C, Move.left))) + 1
   rewind 0 + rewind 1 + (row.length + 2 + rewind 0) +
     (col.length + 2 + rewind 1) + (col.length + 2 + rewind 1)
 
@@ -40,19 +41,19 @@ theorem bussCanonicalEdgeNormalize_run {k q : ℕ} (w row col : List Bool) (time
     (hcell : before.cells 0 = bussRulerIndexTape (bussRulerExponent w.length))
     (hrowLen : row.length = k * bussRulerExponent w.length + bussDyadicWidthConstant k q)
     (hcolLen : col.length = k * bussRulerExponent w.length + (bussDyadicWidthConstant k q + 1))
-    (hheads : before.heads ((edgeTapes k).slot 0) = row.length ∧
-      before.heads ((edgeTapes k).slot 1) = col.length)
-    (hcells : before.cells ((edgeTapes k).slot 0) = (fun p => row[p]?.map Sum.inl) ∧
-      before.cells ((edgeTapes k).slot 1) = fun p => col[p]?.map Sum.inl) :
+    (hheads : before.heads ((bussCanonicalEdgePlacement k).slot 0) = row.length ∧
+      before.heads ((bussCanonicalEdgePlacement k).slot 1) = col.length)
+    (hcells : before.cells ((bussCanonicalEdgePlacement k).slot 0) = (fun p => row[p]?.map Sum.inl) ∧
+      before.cells ((bussCanonicalEdgePlacement k).slot 1) = fun p => col[p]?.map Sum.inl) :
     let words := bussEdgeNormalizedWord row col before.data.1 before.data.2.relay
-    ∃ after, BussStagesRun w candidate (bussEdgeNumberStages (edgeTapes k) q) time before
+    ∃ after, BussStagesRun w candidate (bussEdgeNumberStages (bussCanonicalEdgePlacement k) q) time before
         (bussEdgeNumberSteps k q (bussRulerExponent w.length) row col) after ∧
       after.data = before.data ∧
-      (∀ side, after.heads ((edgeTapes k).slot side) = 0 ∧
-        after.cells ((edgeTapes k).slot side) = fun p => (words side)[p]?.map Sum.inl) ∧
-      ∀ i, i ≠ (edgeTapes k).slot 0 → i ≠ (edgeTapes k).slot 1 →
+      (∀ side, after.heads ((bussCanonicalEdgePlacement k).slot side) = 0 ∧
+        after.cells ((bussCanonicalEdgePlacement k).slot side) = fun p => (words side)[p]?.map Sum.inl) ∧
+      ∀ i, i ≠ (bussCanonicalEdgePlacement k).slot 0 → i ≠ (bussCanonicalEdgePlacement k).slot 1 →
         after.heads i = before.heads i ∧ after.cells i = before.cells i := by
-  let T := edgeTapes k
+  let T := bussCanonicalEdgePlacement k
   let e := bussRulerExponent w.length
   let rowOut := (bussFieldBorrow row (!before.data.2.relay 0)).1
   let colOut := (bussFieldBorrow (bussFieldBorrow col before.data.1).1 (!before.data.2.relay 1)).1
@@ -65,9 +66,9 @@ theorem bussCanonicalEdgeNormalize_run {k q : ℕ} (w row col : List Bool) (time
     (bussCanonicalEdgeSlot_nonzero k 0) (bussCanonicalEdgeSlot_nonzero k 1) h₀₁
     hhead hcell hrowLen hcolLen hheads.1 hheads.2 hcells.1 hcells.2
   have hrowWord : bussEdgeNormalizedWord row col before.data.1 before.data.2.relay 0 = rowOut :=
-    if_pos rfl
+    ite_eq_left rfl
   have hcolWord : bussEdgeNormalizedWord row col before.data.1 before.data.2.relay 1 = colOut :=
-    if_neg (by decide)
+    ite_eq_right (by decide)
   refine ⟨after, hrun, rfl, ?_, ?_⟩
   · intro side
     fin_cases side
@@ -111,9 +112,9 @@ theorem bussEdgeNumberSteps_le (k q e : ℕ) (row col : List Bool) (hk : 0 < k)
         rw [Nat.mul_add, Nat.mul_left_comm k 2 e, Nat.mul_comm k 6]
         omega
   let r₀ := bussRulerMovesSteps e
-    ((bussFieldWidthPasses k C).map (fun j => ((edgeTapes k).slot 0, j, Move.left)))
+    ((bussFieldWidthPasses k C).map (fun j => ((bussCanonicalEdgePlacement k).slot 0, j, Move.left)))
   let r₁ := bussRulerMovesSteps e
-    ((bussFieldWidthPasses k (C + 1)).map (fun j => ((edgeTapes k).slot 1, j, Move.left)))
+    ((bussFieldWidthPasses k (C + 1)).map (fun j => ((bussCanonicalEdgePlacement k).slot 1, j, Move.left)))
   have hr₀ : r₀ = 2 * (k * e) + C + 6 * k := hr _ _
   have hr₁ : r₁ = 2 * (k * e) + (C + 1) + 6 * k := hr _ _
   change row.length = k * e + C at hrow

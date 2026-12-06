@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgLook
+module
+public import Agafonov.Holzer.UnaryAlgLook
+@[expose] public section
 
 /-!
 # Packed width register for the unary hierarchy

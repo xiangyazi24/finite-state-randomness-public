@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.CausalEmissionLaw
-import Agafonov.Algthermo.BlindFeedback
+module
+public import Agafonov.Closing.Heads.CausalEmissionLaw
+public import Agafonov.Algthermo.BlindFeedback
+@[expose] public section
 
 /-!
 # Exact finite likelihood of a guarded noisy-copy word
@@ -65,8 +67,8 @@ theorem blindNoisyWord_mass (η : ℝ) (choice : List (Fin 2) → Option (Fin 2)
       apply Finset.sum_congr rfl
       intro a _
       by_cases he : blindNoisyStep choice (w.take i.val) a = w[i.val]
-      · simp only [if_pos he]
-      · simp only [if_neg he]
+      · simp only [ite_eq_left he]
+      · simp only [ite_eq_right he]
     _ = _ := by
       simp only [blindNoisyStep_row,div_eq_mul_inv,Finset.prod_mul_distrib,
         Finset.prod_const,Finset.card_univ,Fintype.card_fin,one_mul]

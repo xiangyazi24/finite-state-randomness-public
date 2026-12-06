@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.DyadicLocalEdges
+module
+public import Agafonov.Closing.Holzer2.DyadicLocalEdges
+@[expose] public section
 
 /-!
 # Finite successor table for numbered configuration slots
@@ -36,7 +38,7 @@ structure BussSlotFields (k q : ℕ) where
   atStart : Bool
   deriving Fintype
 
-private def bussSlotFields {k q n : ℕ} (c : HolzerConfig k q n)
+def bussSlotFields {k q n : ℕ} (c : HolzerConfig k q n)
     (v : Fin k → Fin 2) (m : Fin 2) : BussSlotFields k q :=
   ⟨c.state, v, m, layerGapBufferedView c v, decide (∀ i, (c.pos i).val = 1)⟩
 
@@ -47,11 +49,11 @@ def bussSlotDescription {k q n : ℕ} :
   | some (.inl j) => some (.inl j)
   | some (.inr (c, v, m)) => some (.inr (bussSlotFields c v m))
 
-private def bussAcceptingField {k q : ℕ} (M : HolzerMachine Bool k q)
+def bussAcceptingField {k q : ℕ} (M : HolzerMachine Bool k q)
     (s : BussSlotFields k q) : Prop :=
   (¬ ∃ a, HolzerEnabled M.instruction s.state s.view a) ∧ s.state ∈ M.final
 
-private def bussSameConfig {k q : ℕ} (s t : BussSlotFields k q) (same : Bool) : Prop :=
+def bussSameConfig {k q : ℕ} (s t : BussSlotFields k q) (same : Bool) : Prop :=
   s.state = t.state ∧ same = true
 
 /-- A fixed successor table takes the two slot descriptions,
@@ -81,7 +83,7 @@ def bussFiniteEdge {k q : ℕ} (M : HolzerMachine Bool k q) (det : Bool)
       s.mode ≠ 0 ∧ bussSameConfig s t same ∧ t.buffer = (fun _ => 0) ∧ t.mode = 0
   | _, _, _ => False
 
-private def positionRelation (left right : ℕ) : HolzerDir → Prop
+def positionRelation (left right : ℕ) : HolzerDir → Prop
   | .left => right + 1 = left
   | .stay => right = left
   | .right => right = left + 1
@@ -114,12 +116,12 @@ private theorem bussSameConfig_iff {k q n : ℕ} (c d : HolzerConfig k q n)
   rw [bussSameConfig, bussSlotSame, decide_eq_true_iff]
   change (c.state = d.state ∧
     ∀ i, bussSlotMoves (some (.inr (c, v, m))) (some (.inr (d, w, l))) i .stay = true) ↔ _
-  simp only [bussSlotMoves, decide_eq_true_iff, positionRelation]
+  simp only [bussSlotMoves, positionRelation]
   constructor
   · rintro ⟨hs, hp⟩
-    exact dyadicConfig_eq hs.symm (funext fun i => Fin.ext (hp i))
+    exact dyadicConfig_eq hs.symm (funext fun i => Fin.ext (@of_decide_eq_true _ (Classical.propDecidable _) (hp i)))
   · rintro rfl
-    exact ⟨rfl, fun _ => rfl⟩
+    exact ⟨rfl, fun _ => @decide_eq_true _ (Classical.propDecidable _) rfl⟩
 
 /-- Once the finite observations are supplied, the successor table
 agrees with the source graph for every slot and microphase. -/
@@ -171,7 +173,7 @@ theorem bussFiniteEdge_iff {k q n : ℕ} (M : HolzerMachine Bool k q) (det : Boo
                     c.state ∈ M.final
                 · simp [layerGapSuccessors, hm, ha, layerGapAcceptSlot]
                 · have hempty : layerGapSuccessors M det .finish (.inr (c, v, m)) bit = [] := by
-                    simp only [layerGapSuccessors, if_pos hm, if_neg ha]
+                    simp only [layerGapSuccessors, ite_eq_left hm, ite_eq_right ha]
                   rw [hempty]
                   exact ⟨fun h => (ha h.2).elim, fun h => by cases h⟩
               · simp [layerGapSuccessors, hm, layerGapLive, layerGapPending]
@@ -201,17 +203,17 @@ theorem bussFiniteEdge_iff {k q n : ℕ} (M : HolzerMachine Bool k q) (det : Boo
               rw [hstate]
               by_cases hm : m = 0
               · by_cases ha : HolzerEnabled M.instruction c.state (layerGapBufferedView c v) a
-                · rw [if_pos (And.intro hm ha)]
+                · rw [ite_eq_left (And.intro hm ha)]
                   have hmove : (d.state = a.1 ∧
                       ∀ i, bussSlotMoves (some (.inr (c, v, m))) (some (.inr (d, w, l))) i (a.2 i) = true) ↔
                       d = layerGapMoveConfig c a := by
                     rw [dyadicMotionFields_iff M c d v a ha]
-                    simp only [bussSlotMoves, decide_eq_true_iff, positionRelation]
+                    simp only [bussSlotMoves, positionRelation]
                     apply and_congr_right
                     intro _
                     apply forall_congr'
                     intro i
-                    cases a.2 i <;> rfl
+                    exact @decide_eq_true_iff _ (Classical.propDecidable _)
                   have hselected : (d.state = a.1 ∧
                       (∀ i, bussSlotMoves (some (.inr (c, v, m))) (some (.inr (d, w, l))) i (a.2 i) = true) ∧
                       w = (fun _ => 0) ∧ l = 1) ↔
@@ -237,7 +239,7 @@ theorem bussFiniteEdge_iff {k q n : ℕ} (M : HolzerMachine Bool k q) (det : Boo
                     c.state ∈ M.final
                 · simp [layerGapSuccessors, hm, ha, layerGapAcceptSlot]
                 · have hempty : layerGapSuccessors M det .finish (.inr (c, v, m)) bit = [] := by
-                    simp only [layerGapSuccessors, if_pos hm, if_neg ha]
+                    simp only [layerGapSuccessors, ite_eq_left hm, ite_eq_right ha]
                   rw [hempty]
                   exact ⟨fun h => (h.1 hm).elim, fun h => by cases h⟩
               · simp [layerGapSuccessors, layerGapLive, layerGapPending, hm]
@@ -258,13 +260,13 @@ theorem bussFiniteEdge_numbered {k q n : ℕ} (M : HolzerMachine Bool k q) (det 
   apply Bool.eq_iff_iff.mpr
   rw [dyadicConfigEdge_decode]
   cases hs : dyadicConfigDecode k q n u <;> cases ht : dyadicConfigDecode k q n v
-  · cases phase <;> simp [bussFiniteEdgeBit, bussFiniteEdge, bussSlotDescription]
+  · cases phase <;> simp [bussFiniteEdgeBit, bussFiniteEdge, bussSlotDescription] <;> exact decide_false _
   · rename_i t
     rcases t with j | ⟨c, buf, mode⟩ <;>
-      cases phase <;> simp [bussFiniteEdgeBit, bussFiniteEdge, bussSlotDescription]
+      cases phase <;> simp [bussFiniteEdgeBit, bussFiniteEdge, bussSlotDescription] <;> exact decide_false _
   · rename_i s
     rcases s with j | ⟨c, buf, mode⟩ <;>
-      cases phase <;> simp [bussFiniteEdgeBit, bussFiniteEdge, bussSlotDescription]
+      cases phase <;> simp [bussFiniteEdgeBit, bussFiniteEdge, bussSlotDescription] <;> exact decide_false _
   · rw [bussFiniteEdgeBit, decide_eq_true_iff, bussFiniteEdge_iff]
     simp [layerGapActualSuccessors]
 

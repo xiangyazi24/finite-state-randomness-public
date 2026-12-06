@@ -1,5 +1,7 @@
-import Agafonov.NonnegativeGambler
-import Agafonov.StrongPositive
+module
+public import Agafonov.NonnegativeGambler
+public import Agafonov.StrongPositive
+@[expose] public section
 
 namespace Agafonov
 namespace PositiveGambler

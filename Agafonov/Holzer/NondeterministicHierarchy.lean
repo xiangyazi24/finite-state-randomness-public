@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HierarchyProof
-import Agafonov.Holzer.UnaryOneHead
+module
+public import Agafonov.Holzer.HierarchyProof
+public import Agafonov.Holzer.UnaryOneHead
+@[expose] public section
 
 /-!
 # The nondeterministic hierarchy for two-way heads
@@ -64,7 +66,7 @@ Only the power-of-two part of the source language enters the image. -/
 def holzerUnaryPad (b : ℕ) (L : Set (List (Fin 1))) : Set (List (Fin 1)) :=
   {w | ∃ r : ℕ, List.replicate (2^r) 0 ∈ L ∧ w = List.replicate (2^(b*r)) 0}
 
-private abbrev UnaryNFA (k : ℕ) := HolzerUniformClass (Fin 1) k false false
+abbrev UnaryNFA (k : ℕ) := HolzerUniformClass (Fin 1) k false false
 
 /-- Monien's proof of Theorem 1, as used in Holzer Theorem 17(2).
 For the class of unary logspace languages supported on powers of two,

@@ -3,7 +3,9 @@ Copyright (c) 2026 lean-canny contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import Mathlib.Data.Real.Basic
+module
+public import Mathlib.Basic.Real.Basic
+@[expose] public section
 
 /-!
 Source: lean-canny, commit 970f28a5ecefc1327402ade16c068aa4b1b2c183,

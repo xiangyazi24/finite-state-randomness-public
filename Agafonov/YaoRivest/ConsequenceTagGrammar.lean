@@ -1,7 +1,9 @@
-import Agafonov.YaoRivest.Consequences
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.YaoRivest.Consequences
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # The regular tagged-field grammar
@@ -45,7 +47,7 @@ theorem upper_tag_tape_cons (f : UpperTagField) (fs : List UpperTagField) :
   cases fs with
   | nil => simp [upperTagTape,upperTagTail]
   | cons g gs =>
-      simp only [upperTagTape,upperTagTail,if_neg (List.cons_ne_nil g gs),
+      simp only [upperTagTape,upperTagTail,ite_eq_right (List.cons_ne_nil g gs),
         List.map_cons,List.intercalate_cons_cons,List.append_assoc,List.singleton_append]
 
 /-- D9: binary embeddings do not meet either separator. -/
@@ -389,16 +391,16 @@ private theorem upper_split_clean (w : List yrSigmaFour) :
   induction w with
   | nil => simp
   | cons a w ih =>
-      rw [List.splitOn_cons_eq_if_modifyHead]
+      rw [List.splitOn_cons_eq_ite_modifyHead]
       by_cases ha : a = yrFieldSep
       · subst a
         have hself : (yrFieldSep == yrFieldSep) = true := by decide
-        rw [if_pos hself]
+        rw [ite_eq_left hself]
         intro f hf
         rcases List.mem_cons.mp hf with rfl | hf
         · simp
         · exact ih f hf
-      · simp only [beq_iff_eq,if_neg ha]
+      · simp only [beq_iff_eq,ite_eq_right ha]
         obtain ⟨v,vs,hv⟩ := List.exists_cons_of_ne_nil (List.splitOn_ne_nil yrFieldSep w)
         rw [hv] at ih ⊢
         intro f hf

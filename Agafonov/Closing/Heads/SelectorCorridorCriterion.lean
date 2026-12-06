@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectionMotionReduction
-import Agafonov.Closing.Heads.SelectorClassCone
-import Agafonov.Algthermo.SelectorFreeCycles
+module
+public import Agafonov.Closing.Heads.SelectionMotionReduction
+public import Agafonov.Closing.Heads.SelectorClassCone
+public import Agafonov.Algthermo.SelectorFreeCycles
+@[expose] public section
 
 /-!
 # Reducing the selection witness to a prepared adaptive corridor

@@ -1,7 +1,9 @@
-import Agafonov.Closing.Energy.MatrixChannelCut
-import Agafonov.Closing.Energy.TropicalChannelCut
-import Agafonov.Closing.Energy.OrbitEnergy
-import Agafonov.Closing.Energy.ReturnOrbitAction
+module
+public import Agafonov.Closing.Energy.MatrixChannelCut
+public import Agafonov.Closing.Energy.TropicalChannelCut
+public import Agafonov.Closing.Energy.OrbitEnergy
+public import Agafonov.Closing.Energy.ReturnOrbitAction
+@[expose] public section
 
 /-!
 # Quasi-additivity of return-orbit energies

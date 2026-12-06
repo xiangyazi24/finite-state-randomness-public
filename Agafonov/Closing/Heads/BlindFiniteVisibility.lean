@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindStageExperiment
-import Agafonov.Closing.Heads.BlindPhysicalWriter
-import Agafonov.Closing.Heads.BlindVisibilityStage
+module
+public import Agafonov.Closing.Heads.BlindStageExperiment
+public import Agafonov.Closing.Heads.BlindPhysicalWriter
+public import Agafonov.Closing.Heads.BlindVisibilityStage
+@[expose] public section
 
 /-!
 # Fixed-interface visibility on the common finite experiment
@@ -46,7 +48,7 @@ theorem blindFiniteVisibility_tail {m H N d l : ℕ} (k : Fin m → ℕ) (F : �
     finiteUniformLaw (BlindFiniteStageSample H N d)
       {z | V < |blindFiniteVisibilitySum k F e j w letter old b start cutoff a R r z|} ≤
       (2*(D+1 : ℕ) : ℝ≥0∞)*ENNReal.ofReal (Real.exp (-V^2/(2*(D : ℝ)))) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   intro D
   let A := Fin (N/2-5) → Fin (2*d)
   let B := Fin H → Fin 2
@@ -82,7 +84,7 @@ theorem blindFiniteVisibility_scale_tail {m H N d l : ℕ} (k : Fin m → ℕ) (
     finiteUniformLaw (BlindFiniteStageSample H N d) {z | (K : ℝ)^3 <
       |blindFiniteVisibilitySum k F e j w letter old b start cutoff a (K^4) r z|} ≤
       (2*(K^4+1 : ℕ) : ℝ≥0∞)*ENNReal.ofReal (Real.exp (-(K : ℝ)^2/2)) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let D := blindResidueLength (K^4) r
   have hD : D ≤ K^4 := by unfold D blindResidueLength; omega
   have hD' : 0 < D := by

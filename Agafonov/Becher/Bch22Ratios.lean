@@ -1,6 +1,8 @@
 -- Agafonov/Becher/Bch22Ratios.lean
-import Agafonov.Becher.Transducer
-import Mathlib.Data.ENNReal.Inv
+module
+public import Agafonov.Becher.Transducer
+public import Mathlib.Basic.ENNReal.Inv
+@[expose] public section
 
 /-!
 # Basic compression ratio inequalities
@@ -32,7 +34,7 @@ theorem Transducer.computes_unique {b ℓ : ℕ} (M : Transducer b ℓ)
   have H : (prefixList y c.out.length)[i]? =
       (prefixList y' c.out.length)[i]? :=
     congrArg (fun w : List (Fin b) => w[i]?) he
-  simp only [prefixList,List.getElem?_ofFn,dif_pos hlt] at H
+  simp only [prefixList,List.getElem?_ofFn,dite_eq_left hlt] at H
   exact Option.some.inj H
 
 /-- The configuration after a successful finite run depends only
@@ -89,7 +91,7 @@ theorem Transducer.config_congr {b ℓ : ℕ} (M : Transducer b ℓ)
                 funext i
                 symm
                 apply hagree i.1 (d.pos i.1)
-                rw [hpos,if_pos i.property]
+                rw [hpos,ite_eq_left i.property]
                 exact Nat.lt_succ_self _
               have hn' : M.next x' d=M.next x d := by
                 unfold Transducer.next
@@ -123,7 +125,7 @@ private theorem copyTransducer_config (b : ℕ) (x : ℕ → Fin b) (t : ℕ) :
         rw [prefix_add,hsingle]
       rw [Transducer.config,ih,Option.bind_some]
       simp only [Transducer.next,copyConfig,copyTransducer,input1,Option.map_some,
-        Finset.mem_univ,if_true,hword]
+        Finset.mem_univ,ite_true,hword]
 
 /-- Every stream is the accepted output of its one-state copier. -/
 theorem copyTransducer_computes (b : ℕ) (x : ℕ → Fin b) :
@@ -166,7 +168,7 @@ theorem copyTransducer_ratio (b : ℕ) (x : ℕ → Fin b) :
       change (if t=0 then 0 else
         ((prefixList x t).length : ℝ≥0∞)/(t : ℝ≥0∞))=1
       have ht0 : t≠0 := by omega
-      rw [if_neg ht0,prefix_length]
+      rw [ite_eq_right ht0,prefix_length]
       have hcast : (t : ℝ≥0∞)≠0 := by exact_mod_cast ht0
       exact ENNReal.div_self hcast (ENNReal.natCast_ne_top t)
     _ = _ := Filter.liminf_const _
@@ -293,7 +295,7 @@ private theorem oracleLift_config_inv {b : ℕ} (M : Transducer b 1)
   | some c =>
       have H := oracleLift_config_some M x y t c hc
       refine ⟨c,?_,Option.some.inj (hd.symm.trans H)⟩
-      first | exact hc | rfl
+      rfl
 
 /-- Acceptance is preserved in both directions, including the
 unboundedness of the oracle cursor in the lifted machine. -/

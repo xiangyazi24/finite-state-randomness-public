@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.StretchPhaseLimits
-import Agafonov.Closing.Order.StretchRootObservations
+module
+public import Agafonov.Closing.Order.StretchPhaseLimits
+public import Agafonov.Closing.Order.StretchRootObservations
+@[expose] public section
 
 /-!
 # Limiting entropy of the active root tape
@@ -113,7 +115,7 @@ theorem stretch_phase_root_entropy {L s : ℕ} (hL : 0 < L) (g : Fin s → Affin
         congrArg Subtype.val (congrArg Prod.fst he)
       have hroot := congrFun (congrArg (fun z => z.2.2) he) i
       change stretchRootTape hL g (fullActiveStretches L.divisors N t) m t i = w i at hroot
-      rw [hphase, stretchRootTape, if_neg hinactive] at hroot
+      rw [hphase, stretchRootTape, ite_eq_right hinactive] at hroot
       exact hwi hroot.symm
     apply hw
     unfold q projected_law
@@ -122,8 +124,8 @@ theorem stretch_phase_root_entropy {L s : ℕ} (hL : 0 < L) (g : Fin s → Affin
     change @ite ℝ (w' = w) (Classical.propDecidable _) (stretchPhaseLaw p a (v, w')) 0 = 0
     by_cases he : w' = w
     · subst w'
-      rw [if_pos rfl, stretchPhaseLaw, hzero v, zero_div]
-    · rw [if_neg he]
+      rw [ite_eq_left rfl, stretchPhaseLaw, hzero v, zero_div]
+    · rw [ite_eq_right he]
   have ht := stretch_root_entropy_le q hq hqsum (stretchPhaseRoots a) hqsupport
   apply ht.trans
   calc

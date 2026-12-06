@@ -1,4 +1,6 @@
-import Agafonov.Holzer.LayerGapProjectionRows
+module
+public import Agafonov.Holzer.LayerGapProjectionRows
+@[expose] public section
 
 /-! # Indexed configuration-word literal projection
 
@@ -94,9 +96,9 @@ private theorem ixFlag (h : HolzerIndexedArithmeticStatement) {r k q : ℕ}
         apply ixPack h hn hs (ixConst h) hp
         intro j
         by_cases he : j = i
-        · simp only [he, if_pos]
+        · simp only [he, ite_eq_left]
           exact ixConst h
-        · simp only [he, if_false]
+        · simp only [he, ite_false]
           exact ixBit h hr j
       dsimp [edgeFlag]
       gap_arith h
@@ -269,22 +271,22 @@ private theorem flag_slot {k q n : ℕ} (M : HolzerMachine Bool k q)
             · have he1 : tableLookup (blockedCode M) n r = 1 := by
                 rw [he]
                 simp only [blockedCode]
-                rw [if_pos ha]
+                rw [ite_eq_left ha]
               have hsucc : layerGapSuccessors M det .finish
                   (Sum.inr (c, v, 0) : LayerGapConfigSlot k q n) b =
                     [layerGapAcceptSlot] := by
                 simp only [layerGapSuccessors]
-                rw [if_pos trivial, if_pos ha]
+                rw [ite_eq_left trivial, ite_eq_left ha]
               simp [edgeFlag, hn, hm0, he1, hja, hsucc]
             · have he1 : tableLookup (blockedCode M) n r ≠ 1 := by
                 rw [he]
                 simp only [blockedCode]
-                rw [if_neg ha]
+                rw [ite_eq_right ha]
                 omega
               have hsucc : layerGapSuccessors M det .finish
                   (Sum.inr (c, v, 0) : LayerGapConfigSlot k q n) b = [] := by
                 simp only [layerGapSuccessors]
-                rw [if_pos trivial, if_neg ha]
+                rw [ite_eq_left trivial, ite_eq_right ha]
               simp [edgeFlag, hn, hm0, he1, hsucc]
           · have hm1 : rowMode k r ≠ 0 := by
               rw [hm]
@@ -353,7 +355,7 @@ private theorem query_exact {k q n : ℕ}
             have hn := slot_nonzero c v m
             show (if (layerGapSlotEquiv k q n (.inr (c, v, m))).val = 0 then 0
               else rowPos k n (layerGapSlotEquiv k q n (.inr (c, v, m))).val i) = _
-            rw [if_neg hn, hp i]
+            rw [ite_eq_right hn, hp i]
           simp only [layerGapPhaseQuery, layerGapPositionQuery, hq]
 
 private def edgeCode {k q : ℕ} (M : HolzerMachine Bool k q) (det : Bool)
@@ -436,7 +438,7 @@ private theorem phase_exact {k q n : ℕ} (M : HolzerMachine Bool k q)
   obtain ⟨hz, hs⟩ := layerGapConfigPhaseAtStatement k q n l
   unfold phaseEdge
   by_cases h : l.val = 0
-  · rw [if_pos h, hz h]
+  · rw [ite_eq_left h, hz h]
     exact edge_exact M det .init r j
   · have hm :
         (l.val - 1) % layerGapMacroLength k q <
@@ -445,7 +447,7 @@ private theorem phase_exact {k q n : ℕ} (M : HolzerMachine Bool k q)
       exact Nat.mod_lt _ (by unfold layerGapMacroLength; omega)
     have he := hs (by omega)
     rw [List.getElem?_eq_getElem hm] at he
-    rw [if_neg h, dif_pos hm, Option.some.inj he]
+    rw [ite_eq_right h, dite_eq_left hm, Option.some.inj he]
     exact edge_exact M det _ r j
 
 private def tokenShape (i len b d z u L rem col tail ph : ℕ) : ℕ :=
@@ -552,12 +554,12 @@ private theorem token_exact {k q : ℕ} (M : HolzerMachine Bool k q)
       apply (Nat.div_lt_iff_lt_mul (by decide : 0 < 3)).mpr
       omega
     unfold layerGapProjectionCode
-    rw [layerGapConfigLiteral, if_pos hi']
+    rw [layerGapConfigLiteral, ite_eq_left hi']
     change _ =
       holzerLiteralCode (layerGapConfigKindLiteral M det n u (layerGapConfigKind d b z))
     unfold tokenCode tokenShape
     dsimp only
-    rw [if_pos hi]
+    rw [ite_eq_left hi]
     change
       (if z < d * (layerGapLayerSize b) then
         if z % (layerGapLayerSize b) = 0 then (if u.val = 0 then 0 else 1)
@@ -576,61 +578,61 @@ private theorem token_exact {k q : ℕ} (M : HolzerMachine Bool k q)
     · have hl : z / (layerGapLayerSize b) < d := (Nat.div_lt_iff_lt_mul hL).mpr h
       have hm : z % (layerGapLayerSize b) < 1 + b * (b + 1) := Nat.mod_lt _ hL
       by_cases hzero : z % (layerGapLayerSize b) = 0
-      · rw [if_pos h, if_pos hzero]
-        simp only [layerGapConfigKind, if_pos h, dif_pos hl, if_pos hzero,
+      · rw [ite_eq_left h, ite_eq_left hzero]
+        simp only [layerGapConfigKind, ite_eq_left h, dite_eq_left hl, ite_eq_left hzero,
           layerGapConfigKindLiteral]
         fin_cases u <;> rfl
       · have hr : (z % (layerGapLayerSize b) - 1) / (b + 1) < b :=
           (Nat.div_lt_iff_lt_mul (by omega : 0 < b + 1)).mpr (by omega)
         by_cases hj : (z % (layerGapLayerSize b) - 1) % (b + 1) < b
-        · rw [if_pos h, if_neg hzero, if_pos hj]
-          simp only [layerGapConfigKind, if_pos h, dif_pos hl, if_neg hzero,
-            dif_pos hr, dif_pos hj, layerGapConfigKindLiteral,
+        · rw [ite_eq_left h, ite_eq_right hzero, ite_eq_left hj]
+          simp only [layerGapConfigKind, ite_eq_left h, dite_eq_left hl, ite_eq_right hzero,
+            dite_eq_left hr, dite_eq_left hj, layerGapConfigKindLiteral,
             layerGapIndicatorBitLiteral]
           by_cases hu : u.val = 2
-          · rw [if_pos hu, if_pos hu]
+          · rw [ite_eq_left hu, ite_eq_left hu]
             exact phase_exact M det ⟨_, hl⟩ ⟨_, hr⟩ ⟨_, hj⟩
-          · rw [if_neg hu, if_neg hu]
+          · rw [ite_eq_right hu, ite_eq_right hu]
             rfl
-        · rw [if_pos h, if_neg hzero, if_neg hj]
-          simp only [layerGapConfigKind, if_pos h, dif_pos hl, if_neg hzero,
-            dif_pos hr, dif_neg hj, layerGapConfigKindLiteral]
+        · rw [ite_eq_left h, ite_eq_right hzero, ite_eq_right hj]
+          simp only [layerGapConfigKind, ite_eq_left h, dite_eq_left hl, ite_eq_right hzero,
+            dite_eq_left hr, dite_eq_right hj, layerGapConfigKindLiteral]
           fin_cases u <;> rfl
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       by_cases he : z - d * (layerGapLayerSize b) = 0
-      · rw [if_pos he]
-        simp only [layerGapConfigKind, if_neg h, if_pos he, layerGapConfigKindLiteral]
+      · rw [ite_eq_left he]
+        simp only [layerGapConfigKind, ite_eq_right h, ite_eq_left he, layerGapConfigKindLiteral]
         fin_cases u <;> rfl
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         by_cases ht : z - d * (layerGapLayerSize b) - 1 < b
-        · rw [if_pos ht]
-          simp only [layerGapConfigKind, if_neg h, if_neg he, dif_pos ht,
+        · rw [ite_eq_left ht]
+          simp only [layerGapConfigKind, ite_eq_right h, ite_eq_right he, dite_eq_left ht,
             layerGapConfigKindLiteral, tag_zero]
           by_cases htag : z - d * (layerGapLayerSize b) = 1
           · have htag' : z - d * (layerGapLayerSize b) - 1 = 0 := by omega
-            rw [if_pos htag]
+            rw [ite_eq_left htag]
             change _ =
               holzerLiteralCode
                 (layerGapConstantBitLiteral n
                   (if z - d * (layerGapLayerSize b) - 1 = 0 then .accept else .reject) u)
-            rw [if_pos htag']
+            rw [ite_eq_left htag']
             fin_cases u <;> rfl
           · have htag' : z - d * (layerGapLayerSize b) - 1 ≠ 0 := by omega
-            rw [if_neg htag]
+            rw [ite_eq_right htag]
             change _ =
               holzerLiteralCode
                 (layerGapConstantBitLiteral n
                   (if z - d * (layerGapLayerSize b) - 1 = 0 then .accept else .reject) u)
-            rw [if_neg htag']
+            rw [ite_eq_right htag']
             fin_cases u <;> rfl
         · have hend : z - d * (layerGapLayerSize b) = b + 1 := by omega
-          rw [if_neg ht]
-          simp only [layerGapConfigKind, if_neg h, if_neg he, dif_neg ht,
-            if_pos hend, layerGapConfigKindLiteral]
+          rw [ite_eq_right ht]
+          simp only [layerGapConfigKind, ite_eq_right h, ite_eq_right he, dite_eq_right ht,
+            ite_eq_left hend, layerGapConfigKindLiteral]
           fin_cases u <;> rfl
   · unfold tokenCode tokenShape
     dsimp only
-    rw [if_neg hi, layerGapProjectionCode_outside M det n i (Nat.not_lt.mp hi)]
+    rw [ite_eq_right hi, layerGapProjectionCode_outside M det n i (Nat.not_lt.mp hi)]
 
 /-- All literal codes are L-indexed under the arithmetic suppliers (Holzer, Lemma 7). -/
 theorem layerGapProjectionCode_indexed (h : HolzerIndexedArithmeticStatement)
@@ -658,10 +660,10 @@ theorem layerGapConfigWord_indexedProjection
     intro j
     rw [List.getElem?_ofFn]
     by_cases hj : j < layerGapProjectionLength k q w.length
-    · rw [dif_pos hj, layerGapConfigWord_literal M det w j hj,
+    · rw [dite_eq_left hj, layerGapConfigWord_literal M det w j hj,
         holzerIndexedProjectionLiterals_exact _ _ _ _ _
           (layerGapProjectionCode_valid M det _ _)]
-    · rw [dif_neg hj]
+    · rw [dite_eq_right hj]
       have hlen : (layerGapConfigWord M det w).length ≤ j := by
         rw [layerGapConfigWord_length]
         exact Nat.not_lt.mp hj

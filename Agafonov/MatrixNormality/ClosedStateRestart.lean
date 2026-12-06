@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.FutureBlockOccupation
-import Agafonov.MatrixNormality.SupportAutomaton
-import Agafonov.WeightedNormalAlmostSure
-import Agafonov.WeightedNormality
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.FutureBlockOccupation
+public import Agafonov.MatrixNormality.SupportAutomaton
+public import Agafonov.WeightedNormalAlmostSure
+public import Agafonov.WeightedNormality
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Restarting finite-state occupation after entrance into a closed component
@@ -108,7 +110,7 @@ private theorem reachState_occupation_ae {b ell : ℕ} (hb : 0 < b)
   refine ⟨ρ, ?_, ?_⟩
   · intro s hs
     change 0 < if hs' : M.Reaches e s then π ⟨s, hs'⟩ else 0
-    rw [dif_pos hs]
+    rw [dite_eq_left hs]
     exact hpos ⟨s, hs⟩
   · filter_upwards [hAE] with x hx s hs u
     have hstate (n : ℕ) :
@@ -155,7 +157,7 @@ private theorem reachState_occupation_ae {b ell : ℕ} (hb : 0 < b)
     have hfreq' := hfreq.congr
       (fun N : ℕ => congrArg (fun z : ℝ => z / (N : ℝ)) (hcount N))
     have hρ : ρ s = π (⟨s, hs⟩ : ReachState M e) :=
-      dif_pos hs
+      dite_eq_left hs
     rw [hρ]
     exact hfreq'
 
@@ -170,7 +172,7 @@ private theorem ae_tailShift {b : ℕ} (hb : 0 < b) (t : ℕ)
   let σ : (ℕ → Fin b) → (ℕ → Fin b) :=
     fun x i => x (t + i)
   have hmeas : Measurable σ :=
-    measurable_pi_lambda _ (fun i => measurable_pi_apply (t + i))
+    Measurable.of_eval (fun i => measurable_pi_apply (t + i))
   have hmap : ∀ᵐ y ∂(Measure.map σ μ), P y := by
     change ∀ᵐ y ∂(Measure.map
       (fun x : ℕ → Fin b => fun i => x (t + i))
@@ -282,7 +284,7 @@ theorem closedState_restart_occupation_ae {b ell : ℕ} (hb : 0 < b)
   have hπpos (e s : S) (he : M.ClosedState e)
       (hs : M.Reaches e s) : 0 < π e s := by
     dsimp [π]
-    rw [dif_pos he]
+    rw [dite_eq_left he]
     exact (reachState_occupation_ae (ell := ell) hb M e he).choose_spec.1 s hs
   have hshift (e : S) (he : M.ClosedState e) (t : ℕ) :
       ∀ᵐ x ∂μ, ∀ s, M.Reaches e s → ∀ u : Fin ell → Fin b,
@@ -307,7 +309,7 @@ theorem closedState_restart_occupation_ae {b ell : ℕ} (hb : 0 < b)
               (b : ℝ) ^ ell)))
       hbase
     filter_upwards [hs] with x hx s hreach u
-    simpa only [π, dif_pos he] using (hx s hreach u)
+    simpa only [π, dite_eq_left he] using (hx s hreach u)
   have hAll :
       ∀ᵐ x ∂μ,
         ∀ (e : S) (t : ℕ), M.ClosedState e →

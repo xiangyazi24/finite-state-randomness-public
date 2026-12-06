@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.FirstHitSupportAlignment
+module
+public import Agafonov.Closing.Umbrella.FirstHitSupportAlignment
+@[expose] public section
 
 /-!
 # Case 2, Claim 5: first-hit alignment and the exponential Live estimate

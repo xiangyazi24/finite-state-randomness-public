@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorMarkedParity
+module
+public import Agafonov.Closing.Heads.SelectorMarkedParity
+@[expose] public section
 
 /-!
 # Common physical rejoining markers for opposite-parity clocks

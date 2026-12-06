@@ -1,6 +1,8 @@
-import Init.Data.List.OfFn
-import Init.Data.List.Nat.TakeDrop
-import Init.Data.List.Lemmas
+module
+public import Init.Data.List.OfFn
+public import Init.Data.List.Nat.TakeDrop
+public import Init.Data.List.Lemmas
+@[expose] public section
 
 /-! A nested sequence of finite words of unbounded length determines a
 letter stream and all of its realized prefixes.
@@ -27,7 +29,7 @@ theorem exists_stream_of_nested_words {A : Type} [Inhabited A]
   intro i
   rw [List.getElem?_ofFn]
   by_cases hi : i < (w n).length
-  · rw [dif_pos hi]
+  · rw [dite_eq_left hi]
     have hs : (w n)[i]? = (w (N i))[i]? := by
       rcases Nat.le_total n (N i) with hn | hn
       · exact nestedPrefix_getElem?_eq (h _ _ hn) hi
@@ -36,6 +38,6 @@ theorem exists_stream_of_nested_words {A : Type} [Inhabited A]
     change some ((w (N i))[i]'(hN i)) = some (((w (N i))[i]?).getD default)
     rw [List.getElem?_eq_getElem (hN i)]
     rfl
-  · rw [dif_neg hi, List.getElem?_eq_none (Nat.le_of_not_gt hi)]
+  · rw [dite_eq_right hi, List.getElem?_eq_none (Nat.le_of_not_gt hi)]
 
 end Agafonov.Closing.Pushdown

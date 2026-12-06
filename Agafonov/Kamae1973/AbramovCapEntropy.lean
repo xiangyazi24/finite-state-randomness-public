@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.InducedCapRefinement
-import Agafonov.Kamae1973.FiniteLawFactorEntropy
+module
+public import Agafonov.Kamae1973.InducedCapRefinement
+public import Agafonov.Kamae1973.FiniteLawFactorEntropy
+@[expose] public section
 
 /-!
 # Entropy monotonicity under capped return-gap refinement

@@ -1,4 +1,6 @@
-import Agafonov.BlockDivergence
+module
+public import Agafonov.BlockDivergence
+@[expose] public section
 
 /-! The base-two Shannon entropy and literal aligned-block asymptotic entropy
 quantities in ADSD Section V. -/

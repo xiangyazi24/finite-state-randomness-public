@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.TypicalWordVariance
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.TypicalWordVariance
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Simultaneous mass of typical Bernoulli words

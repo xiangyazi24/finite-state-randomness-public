@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.HilbertProjectiveMetric
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Agafonov.MatrixNormality.CaseTwoLiveDecay
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.MatrixNormality.HilbertProjectiveMetric
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Agafonov.MatrixNormality.CaseTwoLiveDecay
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Hilbert continuity of live capital
@@ -55,7 +57,7 @@ private theorem liveHilbert_coordinate_lower {m : ℕ}
   have hOsc : HilbertDist E u v = A - B := by
     change (if he : E.Nonempty then
       E.sup' he f - E.inf' he f else 0) = A - B
-    simp only [dif_pos hE]
+    simp only [dite_eq_left hE]
     rfl
   have hCoords (i : Fin m) :
       Real.exp B * v i ≤ u i ∧

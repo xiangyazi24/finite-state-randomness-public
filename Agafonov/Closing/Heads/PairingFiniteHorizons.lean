@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingDataBlock
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.PairingDataBlock
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Uniform finite-horizon data multiplier bounds
@@ -94,7 +96,7 @@ theorem pairingFreshDataCapital_ae_uniform {q k : ℕ} (G : AdaptiveMultiheadGam
     intro j
     simp only [Function.comp_apply,r,← Real.exp_nat_mul,mul_comm (-ε)]
   have hfin : (∑' j, pairingReferenceLaw (⋃ n, E j n)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs'.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hbound)
+    ne_top_of_le_ne_top hs'.tsum_ofReal_ne_top (tsum_le_tsum hbound)
   filter_upwards [ae_eventually_notMem (μ := pairingReferenceLaw) hfin] with x hx
   filter_upwards [hx] with j hj N hn
   exact lt_of_not_ge (fun he => hj (Set.mem_iUnion.mpr ⟨⟨N,Nat.lt_succ_of_le hn⟩,he⟩))

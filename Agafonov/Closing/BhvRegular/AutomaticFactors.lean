@@ -1,5 +1,7 @@
-import Agafonov.Closing.BhvRegular.FactorWords
-import Mathlib.Data.Nat.Digits.Lemmas
+module
+public import Agafonov.Closing.BhvRegular.FactorWords
+public import Mathlib.Data.Nat.Digits.Lemmas
+@[expose] public section
 
 /-!
 # Factor complexity of automatic sequences
@@ -92,9 +94,9 @@ theorem factorPolynomial_of_automatic {S : Sequence} (hS : IsAutomatic S) :
     · simp [hq, typeOf, read]
     · have hqpos : 0 < q := Nat.pos_of_ne_zero hq
       have hne : b ^ k * q + r ≠ 0 := by positivity
-      rw [hM (b ^ k * q + r), if_neg hne, Nat.mul_comm (b ^ k) q,
+      rw [hM (b ^ k * q + r), ite_eq_right hne, Nat.mul_comm (b ^ k) q,
         digits_high_low hb1 hqpos k r hr]
-      simp only [Readout.eval, List.reverse_append, List.foldl_append, typeOf, if_neg hq, read]
+      simp only [Readout.eval, List.reverse_append, List.foldl_append, typeOf, ite_eq_right hq, read]
   have hcount := factorCount_le_aligned S (by positivity : 0 < b ^ k) hk typeOf read hblk
   simp only [Fintype.card_option, Fintype.card_fin] at hcount
   exact hcount.trans (by

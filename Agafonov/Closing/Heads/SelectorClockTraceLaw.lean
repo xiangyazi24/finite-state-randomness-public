@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorClockTrace
-import Agafonov.Closing.Heads.FairRootBlockPrescriptions
-import Agafonov.Closing.Heads.FairRootQueryComparison
+module
+public import Agafonov.Closing.Heads.SelectorClockTrace
+public import Agafonov.Closing.Heads.FairRootBlockPrescriptions
+public import Agafonov.Closing.Heads.FairRootQueryComparison
+@[expose] public section
 
 /-!
 # The common-root law and independently restarted clock transcripts

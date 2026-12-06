@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.AffineSelection
-import Agafonov.Algthermo.SortedSlopeGroups
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Tactic.LinearCombination
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Agafonov.Algthermo.SortedSlopeGroups
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Tactic.LinearCombination
+@[expose] public section
 
 /-!
 # Disjoint affine groups on a prime residue class
@@ -46,7 +48,7 @@ theorem affineCollisionPhases_card_le {r p : ℕ} (g : Fin r → AffineForm)
     (hg : Function.Injective (fun i => (g i).slope)) (hp : p.Prime)
     (hs : ∀ i, (g i).slope < p) : (affineCollisionPhases p g).card ≤ r * r := by
   classical
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   let roots (ij : Fin r × Fin r) : Finset (Fin p) :=
     Finset.univ.filter fun a => ij.1 ≠ ij.2 ∧ affinePhaseValue (g ij.1) a = affinePhaseValue (g ij.2) a
   have hroots (ij : Fin r × Fin r) : (roots ij).card ≤ 1 := by

@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.SelectionFiniteDriver
-import Agafonov.Algthermo.AdaptiveHeadPadding
-import Agafonov.Algthermo.SelectedHeadCount
-import Agafonov.Algthermo.DiscrepancySelection
+module
+public import Agafonov.Algthermo.SelectionFiniteDriver
+public import Agafonov.Algthermo.AdaptiveHeadPadding
+public import Agafonov.Algthermo.SelectedHeadCount
+public import Agafonov.Algthermo.DiscrepancySelection
+@[expose] public section
 
 /-!
 # Semantic implications for binary two-head selection

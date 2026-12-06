@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FlaggedSource
-import Agafonov.Closing.Heads.FlaggedWitness
+module
+public import Agafonov.Closing.Heads.FlaggedSource
+public import Agafonov.Closing.Heads.FlaggedWitness
+@[expose] public section
 
 /-!
 # The flag-and-copy separation

@@ -1,7 +1,9 @@
-import Agafonov.KamaeWeissTarget
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Data.Quot
-import Mathlib.Logic.Equiv.List
+module
+public import Agafonov.KamaeWeissTarget
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Quot
+public import Mathlib.Logic.Equiv.List
+@[expose] public section
 
 namespace Agafonov
 variable {α : Type u}

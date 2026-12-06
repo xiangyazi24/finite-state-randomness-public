@@ -1,7 +1,9 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.List.OfFn
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Executable linear consistency for Theorem 36
@@ -27,7 +29,7 @@ and the one-by-one system [0] x = [1] is rejected over Rat.
 namespace Agafonov
 namespace LinearConsistency
 
-private structure Equation (F : Type*) (n : ℕ) where
+structure Equation (F : Type*) (n : ℕ) where
   coeff : Fin n → F
   rhs : F
 
@@ -46,14 +48,14 @@ private def solvesRows {n : ℕ} (rows : List (Equation F n))
     (x : Fin n → F) : Prop :=
   ∀ e ∈ rows, rowEvalDiff e x = 0
 
-private def rowTail {n : ℕ} (e : Equation F (n + 1)) :
+def rowTail {n : ℕ} (e : Equation F (n + 1)) :
     Equation F n :=
   ⟨fun j => e.coeff j.succ, e.rhs⟩
 
-private def rowFactor {n : ℕ} (pivot e : Equation F (n + 1)) : F :=
+def rowFactor {n : ℕ} (pivot e : Equation F (n + 1)) : F :=
   e.coeff 0 * (pivot.coeff 0)⁻¹
 
-private def rowEliminate {n : ℕ} (pivot e : Equation F (n + 1)) :
+def rowEliminate {n : ℕ} (pivot e : Equation F (n + 1)) :
     Equation F n :=
   ⟨fun j =>
       e.coeff j.succ - rowFactor pivot e * pivot.coeff j.succ,
@@ -132,7 +134,7 @@ private theorem rowPivotHead_evalDiff_zero {n : ℕ}
       rw [mul_inv_cancel₀ hp]
       ring
 
-private def findPivot {n : ℕ} :
+def findPivot {n : ℕ} :
     List (Equation F (n + 1)) → Option (Equation F (n + 1))
   | [] => none
   | e :: es =>
@@ -235,7 +237,7 @@ private theorem exists_eliminate_iff {n : ℕ}
     rw [hpEq, mul_zero, sub_zero] at hres
     exact hres.symm.trans heq
 
-private def allZeroRhs : List (Equation F 0) → Bool
+def allZeroRhs : List (Equation F 0) → Bool
   | [] => true
   | e :: es => decide (e.rhs = 0) && allZeroRhs es
 
@@ -271,7 +273,7 @@ private theorem allZeroRhs_correct (rows : List (Equation F 0)) :
   · rintro ⟨x, hx⟩ e he
     simpa [rowEvalDiff] using hx e he
 
-private def consistentRows : (n : ℕ) → List (Equation F n) → Bool
+def consistentRows : (n : ℕ) → List (Equation F n) → Bool
   | 0, rows => allZeroRhs rows
   | n + 1, rows =>
       match findPivot rows with

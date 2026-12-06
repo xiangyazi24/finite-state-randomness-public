@@ -1,5 +1,7 @@
-import Agafonov.FSD.AccountSimulation
-import Agafonov.FSD.FrequencyTypeClass
+module
+public import Agafonov.FSD.AccountSimulation
+public import Agafonov.FSD.FrequencyTypeClass
+@[expose] public section
 
 /-!
 # An eventually periodic stream that defeats a gambler at a fixed frequency
@@ -42,7 +44,8 @@ private theorem gale_append (G : Gambler) (hG : G.accounts = 1) (s : ℝ) (w v :
   rw [Gambler.gale, Gambler.gale, Gambler.gale, G.capital_single hG,
     G.capital_single hG, (rebase G q).capital_single hG, G.multiplier_append]
   have he : (rebase G q).sole hG = G.sole hG := rfl
-  rw [he, rebase_multiplier]
+  rw [he]
+  erw [rebase_multiplier G q q (G.sole hG) v]
   change (2 : ℝ) ^ ((s-1) * (w ++ v).length) *
       ((G.seed (G.sole hG) * (G.multiplier (G.sole hG) G.start w *
         G.multiplier (G.sole hG) q v) : ℚ) : ℝ) =

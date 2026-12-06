@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.StorageRun
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Algthermo.StorageRun
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 namespace Agafonov.Algthermo.Storage
 

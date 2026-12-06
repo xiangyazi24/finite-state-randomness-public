@@ -1,8 +1,10 @@
-import Agafonov.Closing.Holzer2.UnaryNfaRegisterFile
-import Agafonov.Closing.Holzer2.UnaryNfaCapacity
-import Agafonov.Closing.Holzer2.UnaryNfaClassifierArithmetic
-import Agafonov.Closing.Holzer2.UnaryNfaAcceptArithmetic
-import Agafonov.Closing.Holzer2.UnarySimulation
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaRegisterFile
+public import Agafonov.Closing.Holzer2.UnaryNfaCapacity
+public import Agafonov.Closing.Holzer2.UnaryNfaClassifierArithmetic
+public import Agafonov.Closing.Holzer2.UnaryNfaAcceptArithmetic
+public import Agafonov.Closing.Holzer2.UnarySimulation
+@[expose] public section
 
 /-!
 # Finite-head recognition of the unary nonacceptance diagonal

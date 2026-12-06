@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindVirtualPhysical
-import Agafonov.Closing.Heads.ToggleFairSpeed
+module
+public import Agafonov.Closing.Heads.BlindVirtualPhysical
+public import Agafonov.Closing.Heads.ToggleFairSpeed
+@[expose] public section
 
 /-!
 # Capped source, transport and target concatenation
@@ -55,7 +57,7 @@ theorem blindStageVirtual_entrance (old source transport target : ℕ → Fin 2)
     t ≤ 4*N ∧ toggleRun (blindStageVirtualTape old source transport target N) start = (false,N+2) := by
   intro pilot t start
   have hex : ∃ t, t ≤ 4*N ∧ N+2 ≤ (toggleRun pilot (N+N/2+t)).2 := ⟨4*N,le_rfl,hcap⟩
-  have ht : t = Nat.find hex := by rw [show t = blindTransportCut pilot N from rfl,blindTransportCut,dif_pos hex]
+  have ht : t = Nat.find hex := by rw [show t = blindTransportCut pilot N from rfl,blindTransportCut,dite_eq_left hex]
   obtain ⟨r,hr,hrcap,he,hprev⟩ := blindTransport_first_hit pilot (N+N/2) (4*N) (N+2) hbefore hcap
   have hrEq : r = t := by
     apply le_antisymm
@@ -69,7 +71,7 @@ theorem blindStageVirtual_entrance (old source transport target : ℕ → Fin 2)
   have heq : toggleRun (blindStageVirtualTape old source transport target N) start = toggleRun pilot start :=
     blindStage_toggle_eq _ _ _ (fun i hi => by
       change (if i < start then pilot i else target (i-start)) = pilot i
-      exact if_pos hi)
+      exact ite_eq_left hi)
   rw [heq,show start = N+N/2+t from rfl,← hrEq]
   exact ⟨hrcap,blindTransport_first_hit_phase pilot _ r _ hr he hprev⟩
 
@@ -87,13 +89,13 @@ theorem blindStageVirtual_streams (old source transport target : ℕ → Fin 2)
   · intro i hi
     have hcut : N+i < start := by dsimp [start]; omega
     change (if N+i < start then pilot (N+i) else target (N+i-start)) = source i
-    rw [if_pos hcut]
+    rw [ite_eq_left hcut]
     change (if N+i < N then old (N+i) else
       if N+i < N+N/2 then source (N+i-N) else transport (N+i-(N+N/2))) = source i
-    rw [if_neg (by omega),if_pos (Nat.add_lt_add_left hi N),Nat.add_sub_cancel_left]
+    rw [ite_eq_right (by omega),ite_eq_left (Nat.add_lt_add_left hi N),Nat.add_sub_cancel_left]
   · intro i
     change (if start+i < start then pilot (start+i) else target (start+i-start)) = target i
-    rw [if_neg (by omega),Nat.add_sub_cancel_left]
+    rw [ite_eq_right (by omega),Nat.add_sub_cancel_left]
 
 /-- On a successful transport the physical raw candidates are
 exactly those of the independent virtual target and source streams. -/

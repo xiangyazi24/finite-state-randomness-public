@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.MatrixComponentGibbs
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.MatrixComponentGibbs
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Pressure bounds from returning matrix entries

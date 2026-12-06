@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FlaggedCleanGeometry
-import Agafonov.Closing.Heads.FlaggedWindowCapital
+module
+public import Agafonov.Closing.Heads.FlaggedCleanGeometry
+public import Agafonov.Closing.Heads.FlaggedWindowCapital
+@[expose] public section
 
 /-!
 # Eligibility of a flag-and-copy block from its preceding flags
@@ -67,7 +69,7 @@ theorem flaggedNoncontact_block_tail (g : ℕ → ℕ) (N L : ℕ)
   have he (f : ℕ → Fin 2) : eligible (fun i : Fin N => f i.val) ↔ flaggedNoncontact g f N L O := by
     apply flaggedNoncontact_congr g _ _ N L O hO
     intro t ht
-    exact dif_pos ht
+    exact dite_eq_left ht
   have hgeom (f : ℕ → Fin 2) (h : eligible (fun i : Fin N => f i.val)) :
       Function.Injective (fun j : Fin L => flaggedPairRoot g f (N+j.val)) ∧
       ∀ i : O, ∀ j : Fin L, flaggedPairRoot g f i.val ≠ flaggedPairRoot g f (N+j.val) := by

@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.RiskDefectIdentity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.RiskDefectIdentity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Exact algebraic-real input specifications

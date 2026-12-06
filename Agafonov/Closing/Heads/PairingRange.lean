@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingExcursionEvents
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.PairingExcursionEvents
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Almost-sure range of the regenerative pairing walk
@@ -35,10 +37,10 @@ private theorem pairingRange_bad_mass {I : Type*} [DecidableEq I] (a b : ℕ →
     by_cases h : 0 ≤ d z n
     · rw [abs_of_nonneg h] at hR
       exact Set.mem_iUnion.mpr ⟨(⟨n,by omega⟩,true),
-        by simpa only [E,if_true,Set.mem_setOf_eq] using mul_le_mul_of_nonneg_left hR ht⟩
+        by simpa only [E,ite_true,Set.mem_ofPred_eq] using mul_le_mul_of_nonneg_left hR ht⟩
     · rw [abs_of_neg (lt_of_not_ge h)] at hR
       exact Set.mem_iUnion.mpr ⟨(⟨n,by omega⟩,false),by
-        simpa only [E,Bool.false_eq_true,if_false,Set.mem_setOf_eq,mul_neg,neg_mul] using
+        simpa only [E,Bool.false_eq_true,ite_false,Set.mem_ofPred_eq,mul_neg,neg_mul] using
           mul_le_mul_of_nonneg_left hR ht⟩
   have hE (v : Fin (N+1) × Bool) : fairRootLaw I (E v) ≤ ENNReal.ofReal (Real.exp (4*t^2*N-t*R)) := by
     rcases v with ⟨n,e⟩
@@ -116,7 +118,7 @@ theorem pairing_ae_excursion_range {I : Type*} [DecidableEq I] (a b : ℕ → I)
   have hs : Summable (fun j : ℕ => (1/4 : ℝ)^j) :=
     summable_geometric_of_norm_lt_one (by norm_num [Real.norm_eq_abs])
   have hfin : (∑' j : ℕ, fairRootLaw I (E j)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hdom)
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum hdom)
   filter_upwards [ae_eventually_notMem (μ := fairRootLaw I) hfin] with z hz
   filter_upwards [hz] with j hj n hn
   exact lt_of_not_ge (fun h => hj ⟨n,hn,h⟩)

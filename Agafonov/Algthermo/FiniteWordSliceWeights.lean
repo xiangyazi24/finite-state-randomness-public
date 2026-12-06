@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.FiniteWordSlicePositions
-import Agafonov.Algthermo.PushdownConditionalEntropy
-import Mathlib.Algebra.BigOperators.Intervals
+module
+public import Agafonov.Algthermo.FiniteWordSlicePositions
+public import Agafonov.Algthermo.PushdownConditionalEntropy
+public import Mathlib.Algebra.BigOperators.Intervals
+@[expose] public section
 
 /-! Causal slice weights, disjoint paid reads, and aggregate duration charges. -/
 

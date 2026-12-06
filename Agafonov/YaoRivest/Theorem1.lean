@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.ProgramMachine
-import Agafonov.YaoRivest.Theorem1Lower
-import Agafonov.YaoRivest.Theorem1Program
+module
+public import Agafonov.MultiheadLanguage.ProgramMachine
+public import Agafonov.YaoRivest.Theorem1Lower
+public import Agafonov.YaoRivest.Theorem1Program
+@[expose] public section
 
 /-!
 # Theorem 1 of Yao and Rivest

@@ -1,7 +1,9 @@
-import Agafonov.Holzer.Machine
-import Agafonov.Holzer.LogSpaceDefinitions
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Logic.Relation
+module
+public import Agafonov.Holzer.Machine
+public import Agafonov.Holzer.LogSpaceDefinitions
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Logic.Relation
+@[expose] public section
 
 /-!
 # Structured head programs and their compilation contract

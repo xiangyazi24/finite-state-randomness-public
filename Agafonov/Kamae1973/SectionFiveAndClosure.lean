@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.SectionFivePairEmpiricalLaw
-import Agafonov.Kamae1973.SectionFiveEmpiricalMultiples
-import Agafonov.Kamae1973.CompleteDeterminism
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.SectionFivePairEmpiricalLaw
+public import Agafonov.Kamae1973.SectionFiveEmpiricalMultiples
+public import Agafonov.Kamae1973.CompleteDeterminism
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Closure of complete determinism under coordinatewise conjunction

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FlagBlockGrid
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Closing.Heads.FlagBlockGrid
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # Accumulating negligible exceptional lengths
@@ -151,7 +153,7 @@ theorem flagGrid_sublinear_charge (φ : ℕ → ℕ) (hφ : Monotone φ)
       · have H : (∑ i ∈ U j, fee i) ≤ ∑ i ∈ U j, if φ i < J then fee i else 0 := by
           apply Finset.sum_le_sum
           intro i hi
-          rw [if_pos ((Finset.mem_filter.mp hi).2 ▸ (lt_of_not_ge hjJ))]
+          rw [ite_eq_left ((Finset.mem_filter.mp hi).2 ▸ (lt_of_not_ge hjJ))]
         exact H.trans (by
           have h₁ : 0 ≤ (a/3)*(∑ i ∈ U j, len i) := by positivity
           have h₂ : 0 ≤ C*((j : ℝ)+1)^p := by positivity

@@ -1,5 +1,7 @@
-import Agafonov.MultiheadHierarchyCommon
-import Agafonov.MultiheadPredimension
+module
+public import Agafonov.MultiheadHierarchyCommon
+public import Agafonov.MultiheadPredimension
+@[expose] public section
 
 /-!
 # Fixed-head finite union instability

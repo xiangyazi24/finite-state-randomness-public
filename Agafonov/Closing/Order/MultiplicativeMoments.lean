@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NullKernelBlockTests
-import Agafonov.Algthermo.NullKernelGroupLaw
+module
+public import Agafonov.Algthermo.NullKernelBlockTests
+public import Agafonov.Algthermo.NullKernelGroupLaw
+@[expose] public section
 
 /-!
 # Affine moments of a multiplicative tape
@@ -92,7 +94,7 @@ theorem multiplicative_affine_moment_of_odd_root {I : Type*} [Fintype I]
   let S := (Finset.univ : Finset I).image offset
   let A := (S : Type)
   let label (j : I) : A := ⟨offset j, Finset.mem_image_of_mem _ (Finset.mem_univ j)⟩
-  letI : Nonempty A := ⟨label i⟩
+  let : Nonempty A := ⟨label i⟩
   have hroot (j : I) : label j = label i ↔
       (f j).offset * ((f i).slope : ℤ) = (f i).offset * ((f j).slope : ℤ) := by
     have H := scaled_offset_eq_iff (a := (f j).offset) (b := (f i).offset)

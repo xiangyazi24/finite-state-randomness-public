@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindPhysicalExperiment
-import Agafonov.Closing.Heads.BlindStageCoefficients
+module
+public import Agafonov.Closing.Heads.BlindPhysicalExperiment
+public import Agafonov.Closing.Heads.BlindStageCoefficients
+@[expose] public section
 
 /-!
 # Physical prefixes of the blind writer and its closing zero
@@ -38,7 +40,7 @@ theorem blindPhysicalWritten_parts {m : ℕ} (k : Fin m → ℕ) (F : ∀ j, Fee
   refine ⟨?_,?_,?_⟩
   · intro i hi
     change (if i < start then pilot i else target (i-start)) = pilot i
-    exact if_pos hi
+    exact ite_eq_left hi
   · exact (blindStageVirtual_streams old src transport target N).1
   · exact funext (blindStageVirtual_streams old src transport target N).2
 

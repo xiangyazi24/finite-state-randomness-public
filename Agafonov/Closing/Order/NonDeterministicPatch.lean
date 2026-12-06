@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.MaskDensityEntropy
-import Agafonov.Closing.Order.MaskZeroPadding
-import Agafonov.Closing.Order.RankPatchClock
+module
+public import Agafonov.Closing.Order.MaskDensityEntropy
+public import Agafonov.Closing.Order.MaskZeroPadding
+public import Agafonov.Closing.Order.RankPatchClock
+@[expose] public section
 
 /-!
 # Non-determinism of an effective rank chart
@@ -65,7 +67,7 @@ private theorem frequency_missing_from_submask {e : ℕ → ℕ} (he : StrictMon
 private theorem zeroPaddedMask_at_anchor {D s n : ℕ} (hD : 0 < D) (hs : s < D) (x : ℕ → Bool) :
     zeroPaddedMask D s x (D*n+s) = x n := by
   unfold zeroPaddedMask
-  rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hs, if_pos rfl,
+  rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hs, ite_eq_left rfl,
     Nat.mul_add_div hD, Nat.div_eq_of_lt hs, add_zero]
 
 /-- If suitable charts can cover the ranks to every accuracy level,

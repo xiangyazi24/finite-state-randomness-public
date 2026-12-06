@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorExitBounds
+module
+public import Agafonov.Algthermo.SelectorExitBounds
+@[expose] public section
 
 /-!
 # Replay of an adaptive gambler on a finite block
@@ -54,7 +56,7 @@ private theorem block_observe_eq (v w u : List (Fin 2)) (hlen : v.length = w.len
     observe (v ++ u) a t = observe (w ++ u) a t := by
   by_cases ht : t < (v ++ u).length
   · have htw : t < (w ++ u).length := by simpa only [List.length_append, hlen] using ht
-    simp only [observe, dif_pos ht, dif_pos htw]
+    simp only [observe, dite_eq_left ht, dite_eq_left htw]
     change (v ++ u)[t] = (w ++ u)[t]
     by_cases hv : t < v.length
     · rw [List.getElem_append_left hv, List.getElem_append_left (hlen ▸ hv)]
@@ -63,7 +65,7 @@ private theorem block_observe_eq (v w u : List (Fin 2)) (hlen : v.length = w.len
         List.getElem_append_right (hlen ▸ Nat.le_of_not_gt hv)]
       simp only [hlen]
   · have htw : ¬ t < (w ++ u).length := by simpa only [List.length_append, hlen] using ht
-    simp only [observe, dif_neg ht, dif_neg htw]
+    simp only [observe, dite_eq_right ht, dite_eq_right htw]
 
 /-- Two replays with the same incoming configuration and new leader word
 agree in states, positions and factors if the old words agree in every

@@ -1,6 +1,8 @@
-import Agafonov.Holzer.LayerGapTokenScan
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Sum
+module
+public import Agafonov.Holzer.LayerGapTokenScan
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Sum
+@[expose] public section
 
 /-!
 # A one-way scout/target walk
@@ -40,7 +42,7 @@ inductive LayerGapControl where
   | third (p : LayerGapPhase) (a b : Bool)
   deriving DecidableEq, Fintype
 
-private def layerGapCountNext (det : Bool) (c : Fin 3) : Option (Fin 3) :=
+def layerGapCountNext (det : Bool) (c : Fin 3) : Option (Fin 3) :=
   if h : c.val < layerGapDegreeCap det then
     some ⟨c.val + 1, by
       have hc : layerGapDegreeCap det ≤ 2 := by cases det <;> decide
@@ -187,9 +189,9 @@ theorem layerGap_actions_det :
       | some i =>
           simp only [layerGapActions,h]
           by_cases hr : v i = .right
-          · rw [if_pos hr]
+          · rw [ite_eq_left hr]
             exact layerGap_unique_single _
-          · rw [if_neg hr]
+          · rw [ite_eq_right hr]
             exact layerGap_unique_nil
   | second p a =>
       rw [layerGapActions]

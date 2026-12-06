@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgAffRT
+module
+public import Agafonov.Holzer.UnaryAlgAffRT
+@[expose] public section
 
 /-!
 # Sign of a shifted affine form (Theorem 17, winner selection)

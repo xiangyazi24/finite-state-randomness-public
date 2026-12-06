@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.ClosedStateRestart
-import Agafonov.MatrixNormality.SupportBottomComponent
+module
+public import Agafonov.MatrixNormality.ClosedStateRestart
+public import Agafonov.MatrixNormality.SupportBottomComponent
+@[expose] public section
 
 open Filter Topology MeasureTheory
 open scoped BigOperators

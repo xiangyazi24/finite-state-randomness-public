@@ -1,9 +1,11 @@
-import Agafonov.Wall1949.WallSparseDigitSeries
-import Agafonov.Wall1949.WallClassTwo
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallSparseDigitSeries
+public import Agafonov.Wall1949.WallClassTwo
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 open Filter Topology
 open scoped BigOperators
@@ -128,7 +130,7 @@ private theorem wallSparse_zero_count_bound
         wallSparse_zero_three_mul r hr a h0 h1 k
       by_cases hk : k = 0
       · subst hk
-        rw [if_pos hzfirst]
+        rw [ite_eq_left hzfirst]
         omega
       · have hkpos : 0 < k := by omega
         have hzsecond : d (3 * k + 1) = z :=

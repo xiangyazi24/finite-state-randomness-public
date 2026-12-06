@@ -1,17 +1,19 @@
-import Agafonov.Becher.A3Good
-import Agafonov.WeightedProduct
-import Agafonov.NivenBoundary
-import Agafonov.Becher.Bch54AcceptedRecords
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Logic.Equiv.Prod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Fintype.Pi
+module
+public import Agafonov.Becher.A3Good
+public import Agafonov.WeightedProduct
+public import Agafonov.NivenBoundary
+public import Agafonov.Becher.Bch54AcceptedRecords
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Logic.Equiv.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 /-!
 # Finite pattern concentration
 Álvarez, Becher and Carton, JCSS 103 (2019), Lemma 16.
@@ -42,7 +44,7 @@ private theorem sum_cylinder_weighted {a : ℕ} (μ : LetterDistribution a)
       · intro y _ hy
         have hn : ¬ ∀ i, x (e i) = y i :=
           fun h => hy (funext fun i => (h i).symm)
-        rw [if_neg hn, mul_zero, zero_mul]
+        rw [ite_eq_right hn, mul_zero, zero_mul]
       · simp
     _ = ∑ y : I → Fin a, (∑ x : J → Fin a,
         (∏ j, μ.prob (x j)) *
@@ -112,9 +114,9 @@ private theorem sum_phases (n r : ℕ) (hr : 0 < r) (F : ℕ → ℝ) :
   let s : Fin r := ⟨i % r, Nat.mod_lt _ hr⟩
   rw [Finset.sum_eq_single s]
   · have h : i % r = s.val := rfl
-    rw [if_pos h]
+    rw [ite_eq_left h]
   · intro j _ hj
-    apply if_neg
+    apply ite_eq_right
     intro he
     exact hj (Fin.ext he.symm)
   · simp
@@ -131,7 +133,7 @@ private theorem sum_phaseDeviation {a n : ℕ} (μ : LetterDistribution a)
   unfold phaseDeviation
   rw [sum_phases n u.length hu, Finset.sum_sub_distrib]
   have hn : u ≠ [] := List.ne_nil_of_length_pos hu
-  simp only [containedCount, if_neg hn, finiteSlidingCount, List.length_ofFn,
+  simp only [containedCount, ite_eq_right hn, finiteSlidingCount, List.length_ofFn,
     Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_sum]
 /-- The exponential moment of one Bernoulli indicator with mean p. -/
 private theorem bernoulli_exp_bound (p t : ℝ) (hp : 0 ≤ p) (ht : |t| ≤ 1) :
@@ -161,9 +163,9 @@ private theorem block_exp_bound {a : ℕ} (μ : LetterDistribution a)
       if v = u.get then μ.wordMass (List.ofFn v) * (Real.exp t - 1) else 0) =
         p * (Real.exp t - 1) := by
     rw [Finset.sum_eq_single u.get]
-    · rw [if_pos rfl, List.ofFn_get]
+    · rw [ite_eq_left rfl, List.ofFn_get]
     · intro v _ hv
-      exact if_neg hv
+      exact ite_eq_right hv
     · simp
   calc
     _ = Real.exp (-t * p) *
@@ -174,12 +176,12 @@ private theorem block_exp_bound {a : ℕ} (μ : LetterDistribution a)
       apply Finset.sum_congr rfl
       intro v _
       by_cases hv : v = u.get
-      · rw [if_pos hv, if_pos hv]
+      · rw [ite_eq_left hv, ite_eq_left hv]
         have he : t * (1 - p) = -t * p + t := by ring
         change μ.wordMass (List.ofFn v) * Real.exp (t * (1 - p)) = _
         rw [he, Real.exp_add]
         ring
-      · rw [if_neg hv, if_neg hv]
+      · rw [ite_eq_right hv, ite_eq_right hv]
         have he : t * (0 - p) = -t * p := by ring
         change μ.wordMass (List.ofFn v) * Real.exp (t * (0 - p)) = _
         rw [he, add_zero, mul_comm]
@@ -236,8 +238,8 @@ private theorem phase_exp_bound {a n : ℕ} (μ : LetterDistribution a)
       · exact fun h => funext h
       · exact fun h j => congrFun h j
     by_cases hb : (fun j => v (e (i,j))) = u.get
-    · rw [if_pos (hc.mpr hb), if_pos hb]
-    · rw [if_neg (fun h => hb (hc.mp h)), if_neg hb]
+    · rw [ite_eq_left (hc.mpr hb), ite_eq_left hb]
+    · rw [ite_eq_right (fun h => hb (hc.mp h)), ite_eq_right hb]
   have hcard : Fintype.card S ≤ n / u.length := by
     rw [Fintype.card_coe]
     exact phase_card_le n u.length s
@@ -263,7 +265,7 @@ private theorem phase_exp_bound {a n : ℕ} (μ : LetterDistribution a)
     _ = ∏ _i : S, ∑ v : Fin u.length → Fin a, μ.wordMass (List.ofFn v) * G v :=
       (Fintype.prod_sum (fun (_i : S) v => μ.wordMass (List.ofFn v) * G v)).symm
     _ ≤ ∏ _i : S, Real.exp (μ.wordMass u * t^2) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _
         exact Finset.sum_nonneg (fun v _ => mul_nonneg (μ.wordMass_nonneg _) (Real.exp_pos _).le)
       · intro i _

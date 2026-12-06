@@ -1,11 +1,13 @@
-import Agafonov.Wall1949.WallDeBruijnLocal
-import Agafonov.Wall1949.WallWindowMGF
-import Agafonov.Wall1949.WallDeBruijnGrowth
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDeBruijnLocal
+public import Agafonov.Wall1949.WallWindowMGF
+public import Agafonov.Wall1949.WallDeBruijnGrowth
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 
 /-!

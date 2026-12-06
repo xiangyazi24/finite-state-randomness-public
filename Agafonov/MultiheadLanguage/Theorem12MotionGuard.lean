@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Theorem12MotionCountdown
+module
+public import Agafonov.MultiheadLanguage.Theorem12MotionCountdown
+@[expose] public section
 
 /-!
 # Physical unary guard selection
@@ -24,10 +26,10 @@ inductive TwelveGuardMotionMode
 abbrev TwelveGuardMotionState (U : TwelveUnaryControl) :=
   Fin U.size × TwelveGuardMotionMode
 
-private def guardMotionMoves (d : TwoWayDir) : Fin 3 → TwoWayDir :=
+def guardMotionMoves (d : TwoWayDir) : Fin 3 → TwoWayDir :=
   ![d,TwoWayDir.stay,TwoWayDir.stay]
 
-private def guardMotionTick (U : TwelveUnaryControl)
+def guardMotionTick (U : TwelveUnaryControl)
     (a : TwelveGuardMotionState U) (v : Fin 3 → TwoWaySymbol Unit) :
     Option (TwelveGuardMotionState U × (Fin 3 → TwoWayDir)) :=
   match a.2 with
@@ -42,7 +44,7 @@ private def guardMotionTick (U : TwelveUnaryControl)
       else some (a,guardMotionMoves .left)
   | .done _ => none
 
-private def guardMotionAccept (U : TwelveUnaryControl) (a : TwelveGuardMotionState U) : Bool :=
+def guardMotionAccept (U : TwelveUnaryControl) (a : TwelveGuardMotionState U) : Bool :=
   match a.2 with
   | .done _ => true
   | _ => false
@@ -138,7 +140,7 @@ private theorem guardMotion_scan (U : TwelveUnaryControl) (n : ℕ) :
                 guardMotionMoves .right)) =
               some ((U.state (t+1),TwelveGuardMotionMode.scan (guardSeen (t+1))),
                 guardMotionMoves .right)
-          rw [if_neg hn,hseen]; rfl) rfl
+          rw [ite_eq_right hn,hseen]; rfl) rfl
       exact (ih ht').tail hs
 
 private theorem guardMotion_rewind (U : TwelveUnaryControl) (n : ℕ)
@@ -163,7 +165,7 @@ private theorem guardMotion_rewind (U : TwelveUnaryControl) (n : ℕ)
           change (if twoWayLetter (List.replicate n ()) (p+1) = .left then
             some ((a,TwelveGuardMotionMode.done b),guardMotionMoves .stay)
             else some ((a,TwelveGuardMotionMode.rewind b),guardMotionMoves .left)) = _
-          rw [if_neg hn]) rfl
+          rw [ite_eq_right hn]) rfl
       exact Relation.ReflTransGen.head hs (ih hb)
 
 /-- On every unary tape, the physical guard scan terminates at
@@ -190,7 +192,7 @@ theorem twelveGuardMotion_correct (U : TwelveUnaryControl) :
       change (if twoWayLetter (List.replicate n ()) (n+1) = .right then
           some ((U.state n,TwelveGuardMotionMode.rewind (guardSeen n)),guardMotionMoves .stay)
         else some ((U.tick (U.state n),TwelveGuardMotionMode.scan true),guardMotionMoves .right)) = _
-      rw [if_pos hm]) rfl
+      rw [ite_eq_left hm]) rfl
   let c := guardMotionConfig U (U.state n,.done (guardSeen n)) 0
   have hreach : Relation.ReflTransGen (TwoWayStep false (twelveGuardMotionMachine U)
       (List.replicate n ())) (guardMotionConfig U (U.start,.launch) 0) c :=

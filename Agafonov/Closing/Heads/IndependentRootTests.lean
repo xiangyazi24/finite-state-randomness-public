@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.StoppedReplayMass
+module
+public import Agafonov.Closing.Heads.StoppedReplayMass
+@[expose] public section
 
 /-!
 # Joint tests of two independent finite root vectors
@@ -31,11 +33,11 @@ theorem fairRoot_twoVectors_test {I : Type*} [DecidableEq I] {d n : ℕ}
   let E (v : Fin d → Fin 2) := P v ∩ T v
   have hP (v : Fin d → Fin 2) (x y : I → Fin 2) (h : ∀ i ∈ A, x i = y i) : x ∈ P v ↔ y ∈ P v := by
     have H (i : Fin d) := h _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))
-    simp only [P,Set.mem_setOf_eq,H]
+    simp only [P,Set.mem_ofPred_eq,H]
   have hT (v : Fin d → Fin 2) (x y : I → Fin 2) (h : ∀ i ∈ B, x i = y i) : x ∈ T v ↔ y ∈ T v := by
     have H : (fun j => x (b j)) = fun j => y (b j) := funext (fun j =>
       h _ (Finset.mem_image_of_mem _ (Finset.mem_univ j)))
-    simp only [T,Set.mem_setOf_eq,H]
+    simp only [T,Set.mem_ofPred_eq,H]
   have hrow (v : Fin d → Fin 2) :
       fairRootLaw I (E v) = ((2 : ℝ≥0∞)⁻¹)^d * rootTestFraction (test v) := by
     rw [show fairRootLaw I (E v) = fairRootLaw I (P v)*rootTestFraction (test v) from
@@ -46,7 +48,7 @@ theorem fairRoot_twoVectors_test {I : Type*} [DecidableEq I] {d n : ℕ}
     simpa only [P,Fintype.card_fin] using congrArg (fun x => x*rootTestFraction (test v)) H
   have hE : {z | test (fun i => z (a i)) (fun j => z (b j))} = ⋃ v, E v := by
     ext z
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion,Set.mem_inter_iff,E,P,T]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion,Set.mem_inter_iff,E,P,T]
     exact ⟨fun h => ⟨_,fun _ => rfl,h⟩,fun ⟨v,hv,h⟩ => (funext hv).symm ▸ h⟩
   have hd : Pairwise (fun u v : Fin d → Fin 2 => Disjoint (E u) (E v)) := by
     intro u v hne

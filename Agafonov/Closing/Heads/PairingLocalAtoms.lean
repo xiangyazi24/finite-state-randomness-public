@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingActiveSigns
-import Agafonov.Closing.Heads.FairCountAtoms
-import Agafonov.Closing.Heads.StoppedReplayMass
+module
+public import Agafonov.Closing.Heads.PairingActiveSigns
+public import Agafonov.Closing.Heads.FairCountAtoms
+public import Agafonov.Closing.Heads.StoppedReplayMass
+@[expose] public section
 
 /-!
 # Local atoms of the pairing walk
@@ -66,7 +68,7 @@ private theorem resampledPairing_atom_le {n : ℕ} (w : Fin n → PairingExcursi
   have he : {b | test b} =
       {b : Fin n → Fin 2 | base+2*(finiteOneCount (fun j => b (a j).val) : ℤ) = y} := by
     ext b
-    simp only [Set.mem_setOf_eq,test,resampledPairing_displacement,S,a,base]
+    simp only [Set.mem_ofPred_eq,test,resampledPairing_displacement,S,a,base]
   rw [he]
   exact fairRoot_linear_count_atom_le (fun j => (a j).val)
     (fun _ _ h => a.injective (Subtype.ext h)) base 2 y (by norm_num)
@@ -106,7 +108,7 @@ theorem pairingDisplacement_word_atom (n : ℕ) (y : ℤ) :
     · have hK : (K+1 : ℝ) ≤ (pairingSignCount w+1 : ℝ) := by
         exact_mod_cast Nat.succ_le_succ (Nat.le_of_not_gt hw)
       have hR := div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 2) (by positivity) hK
-      simpa only [if_neg hw,add_zero,A,Nat.cast_add,Nat.cast_one] using
+      simpa only [ite_eq_right hw,add_zero,A,Nat.cast_add,Nat.cast_one] using
         (resampledPairing_atom_le w y).trans (ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt hR))
   calc
     _ = ∑' w : Fin n → PairingExcursion, W w*(if P w then 1 else 0) := by
@@ -124,9 +126,9 @@ theorem pairingDisplacement_word_atom (n : ℕ) (y : ℤ) :
         simp [T]
       simpa only [W,T,he] using h.symm
     _ ≤ ∑' w : Fin n → PairingExcursion, W w*(A+(if pairingSignCount w < K then 1 else 0)) :=
-      ENNReal.tsum_le_tsum (fun w => mul_le_mul_right (hB w) (W w))
+      tsum_le_tsum (fun w => mul_le_mul_right (hB w) (W w))
     _ ≤ _ := by
-      simp_rw [mul_add,ENNReal.tsum_add,ENNReal.tsum_mul_right,hW,one_mul,mul_ite,mul_one,mul_zero]
+      simp_rw [mul_add,tsum_add,ENNReal.tsum_mul_right,hW,one_mul,mul_ite,mul_one,mul_zero]
       exact add_le_add_right (pairingSignCount_lower_tail n) _
 
 end

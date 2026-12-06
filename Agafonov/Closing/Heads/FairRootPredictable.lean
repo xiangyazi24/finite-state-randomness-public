@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootCylinders
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+@[expose] public section
 
 /-!
 # A root unread by a finite test stays fair
@@ -28,7 +30,7 @@ theorem measurableSet_of_finite_root_read {I : Type*} [DecidableEq I]
     ext z
     exact hP _ _ (fun i hi => by simp [X,pad,hi])
   rw [hE]
-  exact (measurable_pi_lambda _ (fun i => measurable_pi_apply i.val))
+  exact (Measurable.of_eval (fun i => measurable_pi_apply i.val))
     (Set.toFinite _).measurableSet
 
 /-- A predicate determined by a fixed finite set of roots has its
@@ -47,7 +49,7 @@ theorem fairRoot_finiteEvent_letter {I : Type*} [DecidableEq I] (Q : Finset I)
     exact hP _ _ (fun i hi => by simp [pad,X,hi])
   have hP' : P = ⋃ w ∈ B, C w := by
     ext z
-    simp only [Set.mem_iUnion, C, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, C, Set.mem_ofPred_eq]
     constructor
     · intro h
       exact ⟨X z,(hx z).1 h,rfl⟩
@@ -62,7 +64,7 @@ theorem fairRoot_finiteEvent_letter {I : Type*} [DecidableEq I] (Q : Finset I)
       exact ⟨w,hw,hc,hd⟩
     · rintro ⟨w,hw,hc,hd⟩
       exact ⟨⟨w,hw,hc⟩,hd⟩
-  have hmX : Measurable X := measurable_pi_lambda _ (fun i => measurable_pi_apply i.val)
+  have hmX : Measurable X := Measurable.of_eval (fun i => measurable_pi_apply i.val)
   have hmC (w : Q → Fin 2) : MeasurableSet (C w) := hmX (measurableSet_singleton _)
   have hmD : MeasurableSet D := by rw [hD]; exact measurable_pi_apply t (measurableSet_singleton _)
   have hc : (B : Set (Q → Fin 2)).PairwiseDisjoint C := by

@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.WallVariational
-import Agafonov.Algthermo.WallEntropyFormula
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.Algthermo.WallVariational
+public import Agafonov.Algthermo.WallEntropyFormula
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Entropy bounds at all return densities
@@ -60,7 +62,7 @@ theorem wallPressure_halfBound (ε β : ℝ) (hε : 0 < ε)
     exact div_le_div_of_nonneg_right
       (Real.log_le_log (div_pos hu0 (by norm_num)) hle)
       (Real.log_pos (by norm_num)).le
-  rw [pinningFreePressure, if_neg (not_le_of_gt hβ)]
+  rw [pinningFreePressure, ite_eq_right (not_le_of_gt hβ)]
   change β * ε - logBits (u - 1) / 2 ≤ β * ε / 2 + 1 / 2
   calc
     _ ≤ β * ε - (β * ε - 1) / 2 :=
@@ -228,7 +230,7 @@ theorem wallProfile_of_densityCluster (x : ℕ → Fin 2) (r : ℝ)
     (Set.range φ) (Set.infinite_range_of_injective hφ.injective)
   have ht := (density_range_limit hφ hlim).mono_left
     (inf_le_inf le_rfl (Filter.principal_mono.mpr hS))
-  letI : NeBot (atTop ⊓ Filter.principal S) := by
+  let : NeBot (atTop ⊓ Filter.principal S) := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
   exact ⟨S,μ,hμ,tendsto_nhds_unique (wallProfile_returnDensity x S μ hμ) ht⟩
@@ -252,7 +254,7 @@ theorem wallProfile_density_between (x : ℕ → Fin 2)
     (hμ : IsLimitProfile (wallLift x) S μ) :
     liminf (returnDensity x) atTop ≤ wallMarkMass μ ∧
       wallMarkMass μ ≤ limsup (returnDensity x) atTop := by
-  letI : NeBot (atTop ⊓ Filter.principal S) := by
+  let : NeBot (atTop ⊓ Filter.principal S) := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
   have hc : MapClusterPt (wallMarkMass μ) atTop (returnDensity x) :=

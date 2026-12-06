@@ -1,9 +1,11 @@
-import Agafonov.Becher.A3Coding
-import Agafonov.Becher.Bch54RecordInjection
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3Coding
+public import Agafonov.Becher.Bch54RecordInjection
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Uniform records for serial slices

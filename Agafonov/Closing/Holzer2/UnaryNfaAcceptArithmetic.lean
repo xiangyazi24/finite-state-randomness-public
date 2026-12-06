@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.UnaryNfaEdgeArithmetic
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaEdgeArithmetic
+@[expose] public section
 
 /-!
 # Register arithmetic for the universal unary final query
@@ -16,23 +18,23 @@ open scoped BigOperators
 
 noncomputable section
 
-private def acceptMoveDigit (k index i : ℕ) : ℕ :=
+def acceptMoveDigit (k index i : ℕ) : ℕ :=
   ((index % 3 ^ k) / 3 ^ i) % 3
 
-private def acceptViewRow (k n u : ℕ) : ℕ :=
+def acceptViewRow (k n u : ℕ) : ℕ :=
   (∑ i : Fin k, unaryViewDigitCode n (unaryVertexPosition k n u i.val) * 3 ^ i.val) +
     3 ^ k * (u / (n + 2) ^ k)
 
-private def acceptLegalFactor (k n u index i : ℕ) : ℕ :=
+def acceptLegalFactor (k n u index i : ℕ) : ℕ :=
   let view := unaryViewDigitCode n (unaryVertexPosition k n u i)
   let move := acceptMoveDigit k index i
   (if view = 0 then if move = 0 then 0 else 1 else 1) *
     (if view = 2 then if move = 2 then 0 else 1 else 1)
 
-private def acceptActionBound (k : ℕ) (a : Fin 3 → ℕ) : ℕ :=
+def acceptActionBound (k : ℕ) (a : Fin 3 → ℕ) : ℕ :=
   (Nat.unpair (a 1)).1 * 3 ^ k
 
-private def acceptActionRaw (k : ℕ) (a : Fin 4 → ℕ) : ℕ :=
+def acceptActionRaw (k : ℕ) (a : Fin 4 → ℕ) : ℕ :=
   let code := Nat.unpair (a 1)
   let mask := (Nat.unpair code.2).2
   let action := a 3 - 1
@@ -40,7 +42,7 @@ private def acceptActionRaw (k : ℕ) (a : Fin 4 → ℕ) : ℕ :=
   (if 0 < a 3 then 1 else 0) * (mask / 2 ^ offset % 2) *
     ∏ i : Fin k, acceptLegalFactor k (a 0) (a 2) action i.val
 
-private def acceptActionTest (k : ℕ) (a : Fin 4 → ℕ) : ℕ :=
+def acceptActionTest (k : ℕ) (a : Fin 4 → ℕ) : ℕ :=
   if acceptActionRaw k a = 1 then 1 else 0
 
 private theorem acceptTest_ne_zero (p : Prop) [Decidable p] :
@@ -180,7 +182,7 @@ private theorem acceptActionTest_action (k n code : ℕ)
   unfold acceptActionTest
   rw [acceptActionRaw_snoc]
   change (if ((if 0 < j + 1 then 1 else 0) * _ * _) = 1 then 1 else 0) ≠ 0 ↔ _
-  rw [acceptTest_ne_zero, if_pos (Nat.zero_lt_succ j), show j + 1 - 1 = j by omega, hoffset]
+  rw [acceptTest_ne_zero, ite_eq_left (Nat.zero_lt_succ j), show j + 1 - 1 = j by omega, hoffset]
   simp only [Nat.one_mul, unaryNfaNatMul_eq_one_iff, finprod_nat_one_iff,
     unaryNfaEnabled, Bool.and_eq_true_iff, decide_eq_true_iff, unaryNfaDecode_instruction_iff,
     hq, true_and]

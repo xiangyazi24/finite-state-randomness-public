@@ -1,7 +1,9 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Sets
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Set.Pairwise.Basic
+module
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Sets
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Set.Pairwise.Basic
+@[expose] public section
 
 /-!
 # Co-reachable paths in a complete macro automaton
@@ -77,7 +79,7 @@ private theorem macroPath_advance_with {A Q : Type*} [DecidableEq Q]
   by_cases ha : a = p
   · subst a
     simpa using hw
-  · simpa only [if_neg ha] using hf a
+  · simpa only [ite_eq_right ha] using hf a
 
 /-- Two same-word paths from a common start in a complete
 strongly connected finite labeled graph have mergeable endpoints. -/

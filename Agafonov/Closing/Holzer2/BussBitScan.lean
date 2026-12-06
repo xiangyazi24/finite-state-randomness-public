@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussComposition
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+@[expose] public section
 
 /-! # Read-only scans of a binary tape -/
 
@@ -15,11 +17,11 @@ variable {g T : ℕ} {σ : Type} [Fintype σ]
 def bussBitScanCode (σ : Type) [Fintype σ] : Bool × σ ≃ Fin (Fintype.card (Bool × σ)) :=
   Fintype.equivFin _
 
-private def scanMoves (tape : Fin (T + 2)) (seen : Fin (T + 2) → Option (Bool ⊕ Fin g))
+def scanMoves (tape : Fin (T + 2)) (seen : Fin (T + 2) → Option (Bool ⊕ Fin g))
     (move : Move) : Fin (T + 2) → Option (Bool ⊕ Fin g) × Move :=
   fun i => (seen i, if i = tape then move else .stay)
 
-private def scanTable (tape : Fin (T + 2)) (update : σ → Bool → σ) (control : Bool × σ)
+def scanTable (tape : Fin (T + 2)) (update : σ → Bool → σ) (control : Bool × σ)
     (seen : Fin (T + 2) → Option (Bool ⊕ Fin g)) :
     Option (Fin (Fintype.card (Bool × σ)) × (Fin (T + 2) → Option (Bool ⊕ Fin g) × Move)) :=
   if control.1 then none
@@ -82,8 +84,8 @@ private theorem scanWrite (tape : Fin (T + 2)) (initial : Option Bool → σ)
       Function.update heads tape (move.apply pos) i
     by_cases hi : i = tape
     · subst i
-      simp only [if_true, Function.update_self]
-    · simp only [if_neg hi, Function.update_of_ne hi, Move.apply]
+      simp only [ite_true, Function.update_self]
+    · simp only [ite_eq_right hi, Function.update_of_ne hi, Move.apply]
   · funext i
     exact Function.update_eq_self _ _
 
@@ -97,7 +99,7 @@ theorem bussBitScan_step_digit (tape : Fin (T + 2)) (initial : Option Bool → �
       some (bussBitScanConfig tape initial update accept heads cells (pos + 1) false
         (update state b)) := by
   rw [bussStep, scanAction]
-  simp only [scanTable, Bool.false_eq_true, if_false, Function.update_self, hb, Option.map_some]
+  simp only [scanTable, Bool.false_eq_true, ite_false, Function.update_self, hb, Option.map_some]
   exact congrArg some
     (scanWrite tape initial update accept heads cells pos state false (update state b) .right)
 
@@ -110,7 +112,7 @@ theorem bussBitScan_step_blank (tape : Fin (T + 2)) (initial : Option Bool → �
         (bussBitScanConfig tape initial update accept heads cells pos false state) =
       some (bussBitScanConfig tape initial update accept heads cells pos true state) := by
   rw [bussStep, scanAction]
-  simp only [scanTable, Bool.false_eq_true, if_false, Function.update_self, hb, Option.map_some]
+  simp only [scanTable, Bool.false_eq_true, ite_false, Function.update_self, hb, Option.map_some]
   exact congrArg some
     (scanWrite tape initial update accept heads cells pos state true state .stay)
 

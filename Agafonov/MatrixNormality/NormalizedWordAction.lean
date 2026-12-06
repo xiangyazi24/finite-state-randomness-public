@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+@[expose] public section
 
 /-!
 # Continuity of the normalized word action

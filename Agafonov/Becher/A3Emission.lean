@@ -1,18 +1,20 @@
-import Agafonov.Becher.A3Concentration
-import Agafonov.Becher.A3Good
-import Agafonov.WeightedProduct
-import Agafonov.NivenBoundary
-import Agafonov.Becher.Bch54AcceptedRecords
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Logic.Equiv.Prod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Fintype.Pi
+module
+public import Agafonov.Becher.A3Concentration
+public import Agafonov.Becher.A3Good
+public import Agafonov.WeightedProduct
+public import Agafonov.NivenBoundary
+public import Agafonov.Becher.Bch54AcceptedRecords
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Logic.Equiv.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 /-!
 # Finite pattern concentration
 Álvarez, Becher and Carton, JCSS 103 (2019), Lemma 16.
@@ -26,7 +28,7 @@ open scoped BigOperators ENNReal
 open Filter Topology MeasureTheory
 noncomputable section
 /-! ## Uniformity of the total finite emission (Proposition 17) -/
-private def rebaseDriver {a : ℕ} {Q : Type} (M : CompleteDriver a a Q) (p : Q) :
+def rebaseDriver {a : ℕ} {Q : Type} (M : CompleteDriver a a Q) (p : Q) :
     CompleteDriver a a Q := ⟨p,M.table⟩
 private def offsetCursor {Q : Type} (c d : Cursors Q) : Cursors Q :=
   ⟨d.state,c.left+d.left,c.right+d.right⟩
@@ -148,7 +150,7 @@ theorem emissionSplit_length {a : ℕ} {Q : Type} (M : CompleteDriver a a Q)
           have hh := ih (rebaseDriver M (f c))
           simp only [List.length_cons]
           omega
-private def prefixCylinder {a : ℕ} (u : List (Fin a)) : Set (ℕ → Fin a) :=
+def prefixCylinder {a : ℕ} (u : List (Fin a)) : Set (ℕ → Fin a) :=
   {x | prefixList x u.length = u}
 private theorem prefixCylinder_cons {a : ℕ} (x : ℕ → Fin a) (c : Fin a)
     (u : List (Fin a)) :
@@ -236,7 +238,7 @@ private theorem emissionAtom_measurable {a n : ℕ} {Q : Type} (M : CompleteDriv
 private theorem emissionAtom_real {a n : ℕ} {Q : Type} (ha : 0 < a)
     (M : CompleteDriver a a Q) (v : Fin n → Fin a) :
     (pairMeasure a ha).real (emissionAtom M v) = ((a : ℝ)^n)⁻¹ := by
-  letI : IsProbabilityMeasure (unifMeasure a ha) := by
+  let : IsProbabilityMeasure (unifMeasure a ha) := by
     unfold unifMeasure
     infer_instance
   rw [emissionAtom_rectangle,pairMeasure,measureReal_prod_prod,
@@ -269,7 +271,7 @@ theorem emission_bad_mass (a n : ℕ) (ha : 0 < a) (q : ℕ)
       (pairMeasure a ha).real (goodEvent M ε u n)ᶜ =
         (badWordCount u n ε : ℝ) / (a : ℝ)^n := by
   classical
-  letI : IsProbabilityMeasure (pairMeasure a ha) := by
+  let : IsProbabilityMeasure (pairMeasure a ha) := by
     unfold pairMeasure unifMeasure
     infer_instance
   let S : Finset (Fin n → Fin a) := Finset.univ.filter (fun v =>
@@ -306,7 +308,7 @@ theorem emission_bad_mass (a n : ℕ) (ha : 0 < a) (q : ℕ)
 Proposition 17. -/
 theorem uniformEmissionMass_holds : UniformEmissionMassStatement := by
   intro a n ha q M u ε
-  letI : IsProbabilityMeasure (pairMeasure a ha) := by
+  let : IsProbabilityMeasure (pairMeasure a ha) := by
     unfold pairMeasure unifMeasure
     infer_instance
   obtain ⟨hm,hb⟩ := emission_bad_mass a n ha q M u ε

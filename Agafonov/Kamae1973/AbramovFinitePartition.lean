@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.AbramovTailEntropy
-import Agafonov.Kamae1973.AbramovPastDecoder
-import Agafonov.Kamae1973.AbramovEntropyRateLimits
-import Agafonov.Kamae1973.AbramovCapEntropy
-import Mathlib.Order.Bounds.Basic
+module
+public import Agafonov.Kamae1973.AbramovTailEntropy
+public import Agafonov.Kamae1973.AbramovPastDecoder
+public import Agafonov.Kamae1973.AbramovEntropyRateLimits
+public import Agafonov.Kamae1973.AbramovCapEntropy
+public import Mathlib.Order.Bounds.Basic
+@[expose] public section
 
 /-!
 # Finite-partition form of Abramov's identity

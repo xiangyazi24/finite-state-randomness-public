@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryPow2
-import Agafonov.Holzer.OneHead
-import Mathlib.Computability.MyhillNerode
+module
+public import Agafonov.Holzer.UnaryPow2
+public import Agafonov.Holzer.OneHead
+public import Mathlib.Computability.MyhillNerode
+@[expose] public section
 
 /-!
 # One head is strictly weaker than two on a unary alphabet

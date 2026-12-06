@@ -1,4 +1,6 @@
-import Agafonov.Holzer.GapProgram
+module
+public import Agafonov.Holzer.GapProgram
+@[expose] public section
 
 /-!
 # The program family for the accessibility languages

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.PairProfileObservations
-import Agafonov.Kamae1973.SectionFiveFactorEntropy
-import Agafonov.Kamae1973.FiniteLawFactorEntropy
+module
+public import Agafonov.Algthermo.PairProfileObservations
+public import Agafonov.Kamae1973.SectionFiveFactorEntropy
+public import Agafonov.Kamae1973.FiniteLawFactorEntropy
+@[expose] public section
 
 /-!
 # Entropy of finite observations and subsamples
@@ -31,7 +33,7 @@ theorem sampleMass_nonneg {A : Type*} (x : ℕ → A) (N : ℕ) (a : A) :
 theorem sampleMass_sum {A : Type*} [Fintype A] (x : ℕ → A) {N : ℕ} (hN : 0 < N) :
     (∑ a, frequency (fun t => x t = a) N) = 1 := by
   have h := observed_frequency_eq_pushforward x (fun _ => ()) () N
-  simp only [samplePushforward, if_true] at h
+  simp only [samplePushforward, ite_true] at h
   rw [← h]
   have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   simp [frequency, hN']

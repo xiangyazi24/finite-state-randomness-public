@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectionFiniteDriver
-import Agafonov.Algthermo.AdaptiveLagRecurrence
-import Agafonov.Algthermo.FiniteRecurrenceSupport
+module
+public import Agafonov.Algthermo.SelectionFiniteDriver
+public import Agafonov.Algthermo.AdaptiveLagRecurrence
+public import Agafonov.Algthermo.FiniteRecurrenceSupport
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

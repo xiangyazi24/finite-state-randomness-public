@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.UniformWordConcentration
-import Mathlib.Algebra.Order.Monoid.WithTop
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.MatrixNormality.UniformWordConcentration
+public import Mathlib.Algebra.Order.Monoid.WithTop
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Concentration for lower-extended word supermartingales
@@ -38,7 +40,7 @@ def AbsorbsBottom {b : ℕ}
     D w = ⊥ → D (w ++ [a]) = ⊥
 
 /-- Common clipping scale for the alphabet and the upper increment. -/
-private noncomputable def clipSize (b : ℕ) (c₀ : ℝ) : ℝ :=
+noncomputable def clipSize (b : ℕ) (c₀ : ℝ) : ℝ :=
   (b : ℝ) * max 1 c₀
 
 private theorem clipSize_pos (b : ℕ) (hb : 0 < b) (c₀ : ℝ) :
@@ -60,7 +62,7 @@ private theorem clipSize_ge_cap (b : ℕ) (hb : 0 < b) (c₀ : ℝ) :
 /-- The one-step clipped increment: zero after death, `-B` on
 a newly dead edge, and `max (child - parent) (-B)` when both
 values are finite. The pattern match never subtracts bottom. -/
-private noncomputable def clipIncrement {b : ℕ}
+noncomputable def clipIncrement {b : ℕ}
     (D : List (Fin b) → WithBot ℝ) (c₀ : ℝ)
     (w : List (Fin b)) (a : Fin b) : ℝ :=
   match D w, D (w ++ [a]) with
@@ -70,7 +72,7 @@ private noncomputable def clipIncrement {b : ℕ}
 
 /-- Recursion on the reversed input gives the parent recurrence
 without choosing a prefix of a function-coded word. -/
-private noncomputable def clipOnReverse {b : ℕ}
+noncomputable def clipOnReverse {b : ℕ}
     (D : List (Fin b) → WithBot ℝ) (r c₀ : ℝ) :
     List (Fin b) → ℝ
   | [] => r

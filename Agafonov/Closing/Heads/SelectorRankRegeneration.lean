@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorRankLaw
+module
+public import Agafonov.Closing.Heads.SelectorRankLaw
+@[expose] public section
 
 /-!
 # Regenerative rank-block cylinder law

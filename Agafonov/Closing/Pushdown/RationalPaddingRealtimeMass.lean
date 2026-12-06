@@ -1,5 +1,7 @@
-import Agafonov.Closing.Pushdown.RationalPaddingRealtime
-import Agafonov.Algthermo.MirrorMacroGambler
+module
+public import Agafonov.Closing.Pushdown.RationalPaddingRealtime
+public import Agafonov.Algthermo.MirrorMacroGambler
+@[expose] public section
 
 /-! # Probability transport for periodically padded real-time pushdown gamblers
 
@@ -41,7 +43,7 @@ theorem liftPad_snapshot_realtime
     if h : r ≤ retainedRank p q N then Classical.choose (hT r h) else G.start
   have hc : ∀ r ≤ retainedRank p q N, G.toPushdown.control.trace w r = some (c r,r) := by
     intro r hr
-    simp only [c,dif_pos hr]
+    simp only [c,dite_eq_left hr]
     exact Classical.choose_spec (hT r hr)
   have hsrc := hc _ (hmono hn)
   have hdst := liftPad_trace_realtime G p q hp hq hpq hs x N c hc n hn
@@ -71,8 +73,8 @@ theorem padding_factor_prod (hq' : 0 < q) (hpq : p ≤ q) (f g : ℕ → ℝ)
   | succ N ih =>
     rw [Finset.prod_range_succ,ih,h,retainedRank_succ hpq hq']
     by_cases hi : N % q < p
-    · rw [if_pos hi,if_pos hi,Finset.prod_range_succ]
-    · rw [if_neg hi,if_neg hi,Nat.add_zero,mul_one]
+    · rw [ite_eq_left hi,ite_eq_left hi,Finset.prod_range_succ]
+    · rw [ite_eq_right hi,ite_eq_right hi,Nat.add_zero,mul_one]
 
 /-- On synthetic padding, a total real-time source and its lifted
 machine assign equal masses at corresponding prefixes. -/

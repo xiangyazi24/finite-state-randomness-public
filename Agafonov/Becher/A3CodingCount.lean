@@ -1,10 +1,12 @@
-import Agafonov.Becher.A3TheoremOne
-import Agafonov.Becher.Bch33PrefixCodes
-import Agafonov.Becher.Bch54AcceptedRecords
-import Agafonov.Becher.A2PrefixCodes
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3TheoremOne
+public import Agafonov.Becher.Bch33PrefixCodes
+public import Agafonov.Becher.Bch54AcceptedRecords
+public import Agafonov.Becher.A2PrefixCodes
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite codebooks and record estimates

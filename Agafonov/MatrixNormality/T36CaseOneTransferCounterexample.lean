@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Agafonov.MatrixNormality.T36PolynomialConditions
-import Agafonov.MatrixNormality.T36SentenceReverse
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+public import Agafonov.MatrixNormality.T36SentenceReverse
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # A counterexample to arbitrary-row risk transfer

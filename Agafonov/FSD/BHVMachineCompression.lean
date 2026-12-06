@@ -1,7 +1,9 @@
-import Agafonov.FSD.BHVCompressorEntropy
-import Agafonov.FSD.BHVLogLossTransport
-import Agafonov.FSD.CompressorGambler
-import Agafonov.FSD.GamblerCompressor
+module
+public import Agafonov.FSD.BHVCompressorEntropy
+public import Agafonov.FSD.BHVLogLossTransport
+public import Agafonov.FSD.CompressorGambler
+public import Agafonov.FSD.GamblerCompressor
+@[expose] public section
 
 /-!
 # Uniform finite-word comparisons between compression and log loss
@@ -57,7 +59,7 @@ theorem exists_predictor_of_compressor (C : Compressor) (hC : C.IL) {ε : ℝ} (
   have hlog := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (Real.rpow_pos_of_pos htwo x) hcap
   rw [Real.logb_rpow htwo (by norm_num), logb_capital p w.length hp] at hlog
-  rw [P.predictor.logLoss_eq_wordProbability, if_neg hp.ne']
+  rw [P.predictor.logLoss_eq_wordProbability, ite_eq_right hp.ne']
   apply ENNReal.ofReal_le_ofReal
   have hmul : (w.length : ℝ) / k * C.blockPenalty k ≤ ε * w.length := by
     calc
@@ -89,8 +91,8 @@ theorem exists_compressor_of_predictor (P : FinitePredictor) {ε : ℝ} (hε : 0
   refine ⟨C, hIL, fun w => ?_⟩
   rw [P.predictor.logLoss_eq_wordProbability]
   by_cases hz : P.predictor.wordProbability w = 0
-  · simp only [hz, if_true, top_add, le_top]
-  rw [if_neg hz]
+  · simp only [hz, ite_true, top_add, le_top]
+  rw [ite_eq_right hz]
   let p := P.predictor.wordProbability w
   have hp : 0 < p := lt_of_le_of_ne (P.predictor.wordProbability_mem w).1 (Ne.symm hz)
   have htwo : (0 : ℝ) < 2 := by norm_num

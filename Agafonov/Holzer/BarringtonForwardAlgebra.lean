@@ -1,7 +1,9 @@
-import Agafonov.Holzer.ComplexityStatement
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Group
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -31,10 +33,10 @@ induction in Barrington's theorem. -/
 def barringtonTarget (a : BarringtonPerm) : BarringtonPerm :=
   a * barringtonCycle * a⁻¹
 
-private def barringtonConjugatorS : BarringtonPerm :=
+def barringtonConjugatorS : BarringtonPerm :=
   Equiv.swap 1 3 * Equiv.swap 3 4
 
-private def barringtonConjugatorT : BarringtonPerm :=
+def barringtonConjugatorT : BarringtonPerm :=
   Equiv.swap 1 4 * Equiv.swap 2 3
 
 private theorem barringtonConjugateS :
@@ -252,13 +254,13 @@ theorem barringtonFormula_exists {n : ℕ} (f : HolzerFormula n) :
       refine ⟨[.constant (if b then barringtonTarget a else 1)], ?_, ?_⟩
       · simp [HolzerFormula.depth]
       · intro x
-        simp [barringtonValue, barringtonInstructionValue, HolzerFormula.eval]
+        cases b <;> simp [barringtonValue, barringtonInstructionValue, HolzerFormula.eval]
   | var i =>
       intro a
       refine ⟨[.query i 1 (barringtonTarget a)], ?_, ?_⟩
       · simp [HolzerFormula.depth]
       · intro x
-        simp [barringtonValue, barringtonInstructionValue, HolzerFormula.eval]
+        cases hx : x i <;> simp [barringtonValue, barringtonInstructionValue, HolzerFormula.eval, hx]
   | neg f ih =>
       intro a
       obtain ⟨p, hp, hv⟩ := ih a

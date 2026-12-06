@@ -1,6 +1,8 @@
-import Agafonov.Becher.A2PlainCodes
-import Agafonov.Becher.A2Compilers
-import Agafonov.Becher.A2Theorems
+module
+public import Agafonov.Becher.A2PlainCodes
+public import Agafonov.Becher.A2Compilers
+public import Agafonov.Becher.A2Theorems
+@[expose] public section
 
 /-!
 # Plain compression rate compatibility
@@ -136,7 +138,7 @@ theorem rate_approximation_to_holds :
     change (if n*r = 0 then 0 else
       ((blockOut r (fun u : Fin 1 → Fin r → Fin a => code (u 0))
         (input1 x) (n*r)).length : ℝ≥0∞)/((n*r : ℕ) : ℝ≥0∞)) ≤ _
-    rw [if_neg hm,plain_block_output hr code x n]
+    rw [ite_eq_right hm,plain_block_output hr code x n]
     exact h
   have hlim := plain_liminf_bound ha hb C x r hr (fun n => F (n*r)) t ε ht hpoint
   rw [hrate]
@@ -204,7 +206,7 @@ private theorem plain_macro_prefixRatio {a b r : ℕ} (ha : 2 ≤ a) (hb : 2 ≤
     (plainMacro code).prefixRatio (groupedCard_ge_two a r ha hr) hb (groupedStream r x) n =
       (plainCodedLength code x n : ℝ≥0∞)/
         (((n*r : ℕ) : ℝ≥0∞)*ENNReal.ofReal (informationUnit a b)) := by
-  rw [SequentialTable.prefixRatio,if_neg hn.ne',plain_macro_length,
+  rw [SequentialTable.prefixRatio,ite_eq_right hn.ne',plain_macro_length,
     a2_grouped_informationUnit,ENNReal.ofReal_mul (Nat.cast_nonneg r),
     ENNReal.ofReal_natCast,Nat.cast_mul,← mul_assoc]
 

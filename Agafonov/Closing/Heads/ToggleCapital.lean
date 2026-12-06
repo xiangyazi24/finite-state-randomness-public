@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AdaptiveAlphabetBalance
-import Agafonov.Algthermo.AdaptiveCapitalRate
-import Agafonov.Algthermo.BlindFeedback
-import Agafonov.Algthermo.AffineGambling
+module
+public import Agafonov.Algthermo.AdaptiveAlphabetBalance
+public import Agafonov.Algthermo.AdaptiveCapitalRate
+public import Agafonov.Algthermo.BlindFeedback
+public import Agafonov.Algthermo.AffineGambling
+@[expose] public section
 
 /-!
 # The guarded toggle wager
@@ -29,9 +31,9 @@ private theorem toggleWager_pos (θ : ℚ) (hθ : 0 ≤ θ) (hupper : θ < 1)
   | none => norm_num [toggleWager]
   | some a =>
     by_cases h : b = a
-    · simp only [toggleWager, if_pos h]
+    · simp only [toggleWager, ite_eq_left h]
       linarith
-    · simp only [toggleWager, if_neg h]
+    · simp only [toggleWager, ite_eq_right h]
       linarith
 
 private theorem toggleWager_sum (θ : ℚ) (prediction : Option (Fin 2)) :
@@ -171,9 +173,9 @@ theorem toggle_log_capital_lower {q : ℕ} (G : AdaptiveMultiheadGambler (Fin 2)
   unfold AdaptiveMultiheadGambler.factor
   simp only [Fintype.card_fin, Nat.cast_ofNat, hbet]
   by_cases h : toggleGuard x t
-  · rw [if_pos h, if_pos h, toggle_factor]
+  · rw [ite_eq_left h, ite_eq_left h, toggle_factor]
     exact log_signed_wager _ hθR hupperR _ _
-  · rw [if_neg h, if_neg h]
+  · rw [ite_eq_right h, ite_eq_right h]
     norm_num
     positivity
 

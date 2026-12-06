@@ -1,4 +1,6 @@
-import Agafonov.ResetMixtureLaw
+module
+public import Agafonov.ResetMixtureLaw
+@[expose] public section
 namespace Agafonov
 open scoped BigOperators Classical
 noncomputable section

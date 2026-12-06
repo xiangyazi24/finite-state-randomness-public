@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryDiag
+module
+public import Agafonov.Holzer.UnaryDiag
+@[expose] public section
 
 /-!
 # The drained table (Holzer 2002, Theorem 17, totalization)
@@ -87,7 +89,7 @@ theorem stepS_enter (N : ℕ) (t : Tab k) (c : Cfg k) :
       if t.fin c.1 = true then some (t.q, c.2) else none := by
   unfold enterDrain
   by_cases hf : t.fin c.1 = true
-  · simp only [hf, if_true, legal_stay, mvp_stay]
+  · simp only [hf, ite_true, legal_stay, mvp_stay]
   · simp [hf]
 
 /-- Away from `drain`, the drained table acts as `t` and otherwise drains a final blocked
@@ -97,7 +99,7 @@ theorem stepS_tbar_lt {N : ℕ} (hN : 1 ≤ N) (t : Tab k) (c : Cfg k) (hs : c.1
       (stepS N t c).or (if t.fin c.1 = true then some (t.q, c.2) else none) := by
   have hact : (tbar t).act c.1 (fun i => vw N (c.2 i)) =
       (legalAct t c.1 (fun i => vw N (c.2 i))).or (enterDrain t c.1) := by
-    simp only [tbar, if_pos hs]
+    simp only [tbar, ite_eq_left hs]
   unfold stepS
   rw [hact]
   unfold legalAct
@@ -109,10 +111,10 @@ theorem stepS_tbar_lt {N : ℕ} (hN : 1 ≤ N) (t : Tab k) (c : Cfg k) (hs : c.1
       obtain ⟨s', m⟩ := a
       by_cases hL : Legal N m c.2
       · have hv := (legal_iff_viewLegal hN m c.2).1 hL
-        simp only [hv, hL, if_true, Option.some_or]
+        simp only [hv, hL, ite_true, Option.some_or]
       · have hv : ¬ viewLegal (fun i => vw N (c.2 i)) m :=
           fun h => hL ((legal_iff_viewLegal hN m c.2).2 h)
-        simp only [hv, hL, if_false, Option.none_or]
+        simp only [hv, hL, ite_false, Option.none_or]
         exact stepS_enter N t c
 
 theorem sweep_legal (N : ℕ) (x : Fin k → ℕ) :
@@ -120,23 +122,23 @@ theorem sweep_legal (N : ℕ) (x : Fin k → ℕ) :
   intro i
   refine ⟨fun h => ?_, fun h => ?_⟩
   · by_cases h0 : vw N (x i) = 0
-    · simp only [h0, if_true] at h
+    · simp only [h0, ite_true] at h
       exact absurd h (by decide)
     · exact fun hx => h0 ((vw_eq_zero_iff N _).2 hx)
   · by_cases h0 : vw N (x i) = 0
-    · simp only [h0, if_true] at h
+    · simp only [h0, ite_true] at h
       exact absurd h (by decide)
-    · simp only [h0, if_false] at h
+    · simp only [h0, ite_false] at h
       exact absurd h (by decide)
 
 theorem sweep_mvp (N x : ℕ) :
     mvp (if vw N x = 0 then (1 : Fin 3) else 0) x = x - 1 := by
   by_cases h0 : vw N x = 0
   · have hx := (vw_eq_zero_iff N x).1 h0
-    simp only [h0, if_true]
+    simp only [h0, ite_true]
     rw [mvp_stay]
     omega
-  · simp only [h0, if_false]
+  · simp only [h0, ite_false]
     unfold mvp
     have h : (0 : Fin 3).val = 0 := rfl
     omega
@@ -146,23 +148,23 @@ theorem stepS_tbar_drain (N : ℕ) (t : Tab k) (x : Fin k → ℕ) :
     stepS N (tbar t) (t.q, x) =
       if ∀ i, x i = 0 then none else some (t.q, fun i => x i - 1) := by
   have hact : (tbar t).act t.q (fun i => vw N (x i)) = sweepAct t.q (fun i => vw N (x i)) := by
-    simp only [tbar, lt_irrefl, if_false, if_true]
+    simp only [tbar, lt_irrefl, ite_false, ite_true]
   unfold stepS
   rw [hact]
   unfold sweepAct
   by_cases hz : ∀ i, x i = 0
   · have hz' : ∀ i, vw N (x i) = 0 := fun i => (vw_eq_zero_iff N _).2 (hz i)
-    simp only [if_pos hz', if_pos hz]
+    simp only [ite_eq_left hz', ite_eq_left hz]
   · have hz' : ¬ ∀ i, vw N (x i) = 0 := fun h => hz fun i => (vw_eq_zero_iff N _).1 (h i)
-    simp only [hz', hz, if_false]
-    simp only [sweep_legal, if_true, sweep_mvp]
+    simp only [hz', hz, ite_false]
+    simp only [sweep_legal, ite_true, sweep_mvp]
 
 theorem stepS_tbar_big (N : ℕ) (t : Tab k) (c : Cfg k) (hs : t.q < c.1) :
     stepS N (tbar t) c = none := by
   have hact : (tbar t).act c.1 (fun i => vw N (c.2 i)) = none := by
     have h1 : ¬ c.1 < t.q := by omega
     have h2 : c.1 ≠ t.q := by omega
-    simp only [tbar, h1, h2, if_false]
+    simp only [tbar, h1, h2, ite_false]
   unfold stepS
   rw [hact]
 
@@ -172,7 +174,7 @@ theorem tbar_ok {t : Tab k} (ht : TabOk t) : TabOk (tbar t) := by
   · intro s v s' m h
     simp only [tbar] at h ⊢
     by_cases hs : s < t.q
-    · rw [if_pos hs] at h
+    · rw [ite_eq_left hs] at h
       cases hl : legalAct t s v with
       | none =>
           rw [hl, Option.none_or] at h
@@ -190,28 +192,28 @@ theorem tbar_ok {t : Tab k} (ht : TabOk t) : TabOk (tbar t) := by
               rw [ha] at hl
               by_cases hv : viewLegal v b2
               · dsimp only at hl
-                rw [if_pos hv] at hl
+                rw [ite_eq_left hv] at hl
                 simp only [Option.some.injEq] at hl h
                 subst hl
                 simp only [Prod.mk.injEq] at h
                 have := ht.2.1 s v b1 b2 ha
                 omega
               · dsimp only at hl
-                rw [if_neg hv] at hl
+                rw [ite_eq_right hv] at hl
                 cases hl
-    · rw [if_neg hs] at h
+    · rw [ite_eq_right hs] at h
       by_cases hq : s = t.q
-      · rw [if_pos hq] at h
+      · rw [ite_eq_left hq] at h
         unfold sweepAct at h
         split_ifs at h
         simp only [Option.some.injEq, Prod.mk.injEq] at h
         omega
-      · rw [if_neg hq] at h
+      · rw [ite_eq_right hq] at h
         cases h
   · intro s hs v
     have h1 : ¬ s < t.q := by simp only [tbar] at hs; omega
     have h2 : s ≠ t.q := by simp only [tbar] at hs; omega
-    simp only [tbar, h1, h2, if_false]
+    simp only [tbar, h1, h2, ite_false]
 
 /-- Appending runs. -/
 theorem runS_append (N : ℕ) (t : Tab k) (c : Cfg k) (m n : ℕ) :

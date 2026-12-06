@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorParityLift
-import Agafonov.Closing.Heads.SelectorCrossTiming
+module
+public import Agafonov.Closing.Heads.SelectorParityLift
+public import Agafonov.Closing.Heads.SelectorCrossTiming
+@[expose] public section
 
 /-!
 # Parity and both retained roles in a reached selector class
@@ -25,13 +27,13 @@ theorem selectorParityLift_run_snd {A Q : Type*} (S : Selector A Q) (s : Q × Bo
   | cons a w ih =>
       rw [Selector.run,ih]
       cases hk : S.keep s.1
-      · simp only [selectorParityLift,Selector.select,hk,Bool.false_eq_true,if_false]
-      · simp only [selectorParityLift,Selector.select,hk,if_true,List.length_cons]
+      · simp only [selectorParityLift,Selector.select,hk,Bool.false_eq_true,ite_false]
+      · simp only [selectorParityLift,Selector.select,hk,ite_true,List.length_cons]
         by_cases h : (S.select (S.step s.1 a) w).length%2 = 0
         · have h' : ¬ ((S.select (S.step s.1 a) w).length+1)%2 = 0 := by omega
-          rw [if_pos h,if_neg h']
+          rw [ite_eq_left h,ite_eq_right h']
         · have h' : ((S.select (S.step s.1 a) w).length+1)%2 = 0 := by omega
-          rw [if_neg h,if_pos h',Bool.not_not]
+          rw [ite_eq_right h,ite_eq_left h',Bool.not_not]
 
 private theorem selector_run_fold_eq {A Q : Type*} (S : Selector A Q) (s : Q) (w : List A) :
     S.run s w = w.foldl S.step s := by
@@ -66,9 +68,9 @@ theorem selectorParityLift_opposite_retained {A Q : Type} [Nonempty A] (S : Sele
   refine ⟨t,ht,hkeep,?_⟩
   change (M.run p v).2 = !s.2
   rw [selectorParityLift_run_snd,hsel]
-  simp only [List.length_nil,Nat.zero_mod,if_true]
+  simp only [List.length_nil,Nat.zero_mod,ite_true]
   change (if S.keep s.1 then !s.2 else s.2) = !s.2
-  rw [if_pos hk]
+  rw [ite_eq_left hk]
 
 /-- The class reached from the initial lifted vertex contains both
 retained parities and inherits the two unequal positive return ratios. -/

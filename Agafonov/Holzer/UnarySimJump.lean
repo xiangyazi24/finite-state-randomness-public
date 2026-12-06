@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnarySimTab
+module
+public import Agafonov.Holzer.UnarySimTab
+@[expose] public section
 
 /-!
 # The jump lemma for table machines

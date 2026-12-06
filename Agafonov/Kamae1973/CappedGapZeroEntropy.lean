@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.CappedGapEntropyTransfer
-import Agafonov.Kamae1973.BlockEntropyRatios
-import Agafonov.Kamae1973.EntropyIncrements
+module
+public import Agafonov.Kamae1973.CappedGapEntropyTransfer
+public import Agafonov.Kamae1973.BlockEntropyRatios
+public import Agafonov.Kamae1973.EntropyIncrements
+@[expose] public section
 
 /-!
 # Zero entropy for capped-gap limit profiles

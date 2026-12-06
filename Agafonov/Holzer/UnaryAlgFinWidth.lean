@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgInitWidth
+module
+public import Agafonov.Holzer.UnaryAlgInitWidth
+@[expose] public section
 
 /-!
 # The head program's minimum width test

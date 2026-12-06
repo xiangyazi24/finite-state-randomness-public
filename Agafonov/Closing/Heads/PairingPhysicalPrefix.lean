@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingPrefixDominance
+module
+public import Agafonov.Closing.Heads.PairingPrefixDominance
+@[expose] public section
 
 /-!
 # Flag fairness and comparison at physical cutoffs
@@ -101,7 +103,7 @@ private theorem reference_prefix_event (n : ℕ) (w : ℕ → Fin 2) :
       pairingReferenceEvent (flagPrefixSet n w) (srcPositions n) (copyPositions n)
         (fun i => w (4*i.val+2)) (fun i => w (4*i.val+3)) := by
   ext z
-  rw [Set.mem_setOf_eq,prefixWord_columns,pairingReferenceEvent,Set.mem_setOf_eq,flagPrefixSet_split]
+  rw [Set.mem_ofPred_eq,prefixWord_columns,pairingReferenceEvent,Set.mem_ofPred_eq,flagPrefixSet_split]
   simp only [(reference_aligned z _).1,(reference_aligned z _).2.1,(reference_aligned z _).2.2,and_assoc]
 
 private theorem actual_prefix_event (n : ℕ) (w : ℕ → Fin 2) :
@@ -109,7 +111,7 @@ private theorem actual_prefix_event (n : ℕ) (w : ℕ → Fin 2) :
       pairedProductEvent (flagPrefixSet n w) (srcPositions n) (copyPositions n)
         (fun i => w (4*i.val+2)) (fun i => w (4*i.val+3)) := by
   ext z
-  rw [Set.mem_setOf_eq,prefixWord_columns,pairedProductEvent,Set.mem_setOf_eq,flagPrefixSet_split]
+  rw [Set.mem_ofPred_eq,prefixWord_columns,pairedProductEvent,Set.mem_ofPred_eq,flagPrefixSet_split]
   have h (i : ℕ) := pairingTape_roles (fun j => z.1 (0,j)) (fun j => z.1 (1,j))
     (fun j => z.2 (Sum.inl j)) (fun j => z.2 (Sum.inr j)) i
   simp only [pairedProductTape,(h _).1,(h _).2.1,(h _).2.2.1,and_assoc]
@@ -169,7 +171,7 @@ theorem pairingReference_nextFlag (n : ℕ) (hn : n%4 < 2) (w : ℕ → Fin 2) (
     ext z
     change (z ∈ {z | ∀ t < n, pairingReferenceTape z t = w t} ∧ _) ↔ _
     rw [reference_prefix_event,hm]
-    simp only [pairingReferenceEvent,Set.mem_setOf_eq,Set.mem_inter_iff,P,u,v]
+    simp only [pairingReferenceEvent,Set.mem_ofPred_eq,Set.mem_inter_iff,P,u,v]
     tauto
   rw [hE,reference_prefix_event]
   refine pairingReference_freshFlag Q (flagPrescription w) j ?_ ?_ (srcPositions n) (copyPositions n) ?_ ?_ u v t ht bit

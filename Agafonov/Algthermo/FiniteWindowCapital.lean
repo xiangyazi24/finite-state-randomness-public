@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.ClockedLanguageSelection
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Algthermo.ClockedLanguageSelection
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Finite-window bank capital with an autonomous clock

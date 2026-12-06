@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.T36Poly
-import Agafonov.MatrixNormality.T36ETRFold
-import Agafonov.MatrixNormality.T36ETRSyntax
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.MatrixNormality.T36Poly
+public import Agafonov.MatrixNormality.T36ETRFold
+public import Agafonov.MatrixNormality.T36ETRSyntax
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-!
 # Computable polynomial word matrices for Theorem 36
@@ -163,7 +165,7 @@ theorem t36EntryIndex_injective {q m : ℕ} :
 
 /-- The polynomial expression matrix for a letter, with a variable
 at every encoded matrix-entry position (Theorem 36). -/
-private def t36LetterMatrixPoly {q m : ℕ} (a : Fin q) :
+def t36LetterMatrixPoly {q m : ℕ} (a : Fin q) :
     Matrix (Fin m) (Fin m)
       (T36Poly (T36MatrixEntryVars q m)) :=
   fun i j => .var (t36EntryVar (t36EntryIndex a i j))

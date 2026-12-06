@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.TupleProbabilities
-import Agafonov.Closing.Energy.ReturnWindowCovariance
+module
+public import Agafonov.Closing.Energy.TupleProbabilities
+public import Agafonov.Closing.Energy.ReturnWindowCovariance
+@[expose] public section
 
 /-!
 # Coarse-cell marginal laws
@@ -15,9 +17,9 @@ open scoped BigOperators Classical
 private theorem coarseSlot_prod_cond {I : Type*} [Fintype I] [DecidableEq I]
     (a : I → ℝ) (j : I) : (∏ i, if i = j then a i else 1) = a j := by
   rw [Finset.prod_eq_single j]
-  · exact if_pos rfl
+  · exact ite_eq_left rfl
   · intro i _ hi
-    exact if_neg hi
+    exact ite_eq_right hi
   · intro hj
     exact (hj (Finset.mem_univ j)).elim
 
@@ -32,14 +34,14 @@ theorem tupleProbability_slot {Ω : Type*} {ℓ : Ω → ℝ}
     dsimp only [f]
     apply mul_nonneg (p.nonneg x)
     by_cases hi : i = j
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       unfold returnWindowIndicator
       split_ifs <;> norm_num
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       exact zero_le_one
   have hsum (i : Fin n) : HasSum (f i) (if i = j then a else 1) := by
     by_cases hi : i = j
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       have he (x : Ω) : f i x = if P x then p.mass x else 0 := by
         by_cases h : P x <;> simp [f, hi, returnWindowIndicator, h]
       have hs : Summable (fun x => if P x then p.mass x else 0) := by
@@ -50,7 +52,7 @@ theorem tupleProbability_slot {Ω : Type*} {ℓ : Ω → ℝ}
           split_ifs <;> first | exact p.nonneg x | exact le_rfl
       rw [show f i = fun x => if P x then p.mass x else 0 from funext he]
       exact hs.hasSum
-    · simp only [f, if_neg hi, mul_one]
+    · simp only [f, ite_eq_right hi, mul_one]
       exact p.total
   have h := returnWindow_product_hasSum n f (fun i => if i = j then a else 1) h0 hsum
   have he (Y : Fin n → Ω) : (∏ i, f i (Y i)) =

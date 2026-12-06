@@ -1,6 +1,8 @@
-import Agafonov.Holzer.AdviceDagAccess
-import Agafonov.Holzer.HeadProgramNumbering
-import Mathlib.Data.Fintype.Option
+module
+public import Agafonov.Holzer.AdviceDagAccess
+public import Agafonov.Holzer.HeadProgramNumbering
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 /-! # The two-head interpreter
 Holzer (2002), Theorem 24. Each iteration implements exactly one
@@ -10,7 +12,7 @@ namespace Agafonov.Holzer
 open Logspace Relation
 local notation "CV" => adviceCounterValue
 
-private def dagSelect (b : Bool) : HeadProg 2 Unit :=
+def dagSelect (b : Bool) : HeadProg 2 Unit :=
   if b then headSeq skipField loadField else loadField
 
 private theorem dagSelect_det (b : Bool) : HeadDet (dagSelect b) := by
@@ -34,7 +36,7 @@ private theorem dag_select_exists (z : List Bool) (p : HeadPos 2 z.length)
       obtain ⟨q,hq,_,hv⟩ := dag_load_exists z r u hr (huc.trans hc)
       exact ⟨q,HeadExec.bind hu hq,hv⟩
 
-private def dagQuery : HeadProg 2 Unit :=
+def dagQuery : HeadProg 2 Unit :=
   headSeq loadField (headBind (.read adviceC) fun s =>
     match s with
     | .bit b => headSeq rewindC (dagSelect b)
@@ -97,7 +99,7 @@ private theorem dag_fail_noexec {ρ : Type} {z : List Bool}
     (h : HeadExec z (.fail : HeadProg 2 ρ) p r q) : False := by
   cases h
 
-private def dagSplit : HeadProg 2 Unit :=
+def dagSplit : HeadProg 2 Unit :=
   headBind (.pick (Finset.univ : Finset Bool)) dagSelect
 
 private theorem dag_split_result (z : List Bool) (p : HeadPos 2 z.length)
@@ -120,7 +122,7 @@ private theorem dag_split_result (z : List Bool) (p : HeadPos 2 z.length)
     · obtain ⟨q,hq,hv⟩ := dag_select_exists z p l r true ht hc
       exact ⟨q,HeadExec.bind (HeadExec.pick p (Finset.mem_univ true)) hq,hv.trans hr⟩
 
-private def dagNext (det : Bool) : Option AdviceDagToken → HeadProg 2 Unit
+def dagNext (det : Bool) : Option AdviceDagToken → HeadProg 2 Unit
   | some .query => dagQuery
   | some .relay => loadField
   | some .split => if det then .fail else dagSplit
@@ -205,7 +207,7 @@ private theorem dag_next_iff (det : Bool) (w : List Bool) (B : HolzerDagProgram 
       · rintro ⟨u,hu,_⟩
         simp only [HolzerDagStep,hn] at hu
 
-private def dagEnter : HeadProg 2 (Option AdviceDagToken) := headSeq dagSeek readToken
+def dagEnter : HeadProg 2 (Option AdviceDagToken) := headSeq dagSeek readToken
 
 private theorem dagEnter_det : HeadDet dagEnter := headSeq_det dagSeek_det readToken_det
 
@@ -225,7 +227,7 @@ private theorem dag_enter_exists (w : List Bool) (B : HolzerDagProgram w.length)
   rw [hqh]
   exact hfields
 
-private def dagDispatch (det : Bool) (t : Option AdviceDagToken) :
+def dagDispatch (det : Bool) (t : Option AdviceDagToken) :
     HeadProg 2 (Unit⊕Bool) :=
   if t=some .accept then .ret (.inr true)
   else headSeq (dagNext det t) (headSeq dagReset (.ret (.inl ())))
@@ -241,9 +243,9 @@ theorem dagRound_det : HeadDet (dagRound true ()) := by
   intro t
   unfold dagDispatch
   by_cases ht : t=some .accept
-  · rw [if_pos ht]
+  · rw [ite_eq_left ht]
     exact HeadDet.ret _
-  · rw [if_neg ht]
+  · rw [ite_eq_right ht]
     exact headSeq_det (dagNext_det t) (headSeq_det dagReset_det (HeadDet.ret _))
 
 private theorem dag_accept_tag {n b : ℕ} (node : HolzerDagNode n b) :
@@ -264,11 +266,11 @@ private theorem dag_round_sound (det : Bool) (w : List Bool) (B : HolzerDagProgr
   by_cases ha : B.nodes v=.accept
   · have htag : some (adviceDagBodyTag (adviceDagNodeBody (B.nodes v)))=some .accept :=
       congrArg some ((dag_accept_tag _).mpr ha)
-    rw [dagDispatch,if_pos htag] at hx
+    rw [dagDispatch,ite_eq_left htag] at hx
     exact Or.inr ⟨((headExec_ret_iff z _ s u q).mp hx).1,ha⟩
   · have htag : some (adviceDagBodyTag (adviceDagNodeBody (B.nodes v)))≠some .accept :=
       fun e => ha ((dag_accept_tag _).mp (Option.some.inj e))
-    rw [dagDispatch,if_neg htag] at hx
+    rw [dagDispatch,ite_eq_right htag] at hx
     obtain ⟨y,hy,hf⟩ := (headExec_seq_iff z _ _ u q s).mp hx
     obtain ⟨a,hr,hr'⟩ := (headExec_seq_iff z dagReset _ y q s).mp hf
     obtain ⟨hs,hqa⟩ := (headExec_ret_iff z _ s a q).mp hr'
@@ -296,7 +298,7 @@ private theorem dag_round_step (det : Bool) (w : List Bool) (B : HolzerDagProgra
   obtain ⟨q,hq,hqh,hqc⟩ := dag_reset_exists B w y
   have hr : HeadExec z (dagDispatch det (some (adviceDagBodyTag (adviceDagNodeBody (B.nodes v)))))
       u (.inl ()) q := by
-    rw [dagDispatch,if_neg htag]
+    rw [dagDispatch,ite_eq_right htag]
     exact HeadExec.bind hy (HeadExec.bind hq (HeadExec.ret _ q))
   exact ⟨q,HeadExec.bind hu hr,hqh,hqc.trans hval⟩
 
@@ -335,11 +337,11 @@ theorem dagRound_accept_iff (det : Bool) (w : List Bool) (B : HolzerDagProgram w
     have hr : HeadExec (adviceDagCode B++w)
         (dagDispatch det (some (adviceDagBodyTag (adviceDagNodeBody (B.nodes v)))))
         u (.inr true) u := by
-      rw [dagDispatch,if_pos htag]
+      rw [dagDispatch,ite_eq_left htag]
       exact HeadExec.ret _ u
     exact ⟨u,HeadExec.bind hu hr⟩
 
-private def dagLoop (det : Bool) : HeadProg 2 Bool :=
+def dagLoop (det : Bool) : HeadProg 2 Bool :=
   .loop (inferInstance : Fintype Unit) (dagRound det) ()
 
 private theorem dagLoop_det : HeadDet (dagLoop true) := by

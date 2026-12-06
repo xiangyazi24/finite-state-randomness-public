@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SelectedStartEntropy
-import Mathlib.Data.List.Sort
+module
+public import Agafonov.Kamae1973.SelectedStartEntropy
+public import Mathlib.Data.List.Sort
+@[expose] public section
 
 /-!
 # Capped-gap decoding

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AutomatonEnergy
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Order.ConditionallyCompleteLattice.Finset
+module
+public import Agafonov.Algthermo.AutomatonEnergy
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+@[expose] public section
 
 /-!
 # Finite max-plus run energies

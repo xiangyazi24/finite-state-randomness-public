@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPhaseContacts
-import Agafonov.Closing.Heads.SelectorClockScales
+module
+public import Agafonov.Closing.Heads.SelectorPhaseContacts
+public import Agafonov.Closing.Heads.SelectorClockScales
+@[expose] public section
 
 /-!
 # Vanishing physical costs in the selector lag phases

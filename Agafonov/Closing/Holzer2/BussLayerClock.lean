@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.DyadicLayerWord
-import Agafonov.Holzer.LayerGapConfigSlots
+module
+public import Agafonov.Closing.Holzer2.DyadicLayerWord
+public import Agafonov.Holzer.LayerGapConfigSlots
+@[expose] public section
 
 /-!
 # Layer and phase clocks in the dyadic layout
@@ -49,7 +51,7 @@ theorem dyadicLayerPhase_lookup (k q B l : ℕ)
   cases l with
   | zero => rfl
   | succ l =>
-      simp only [List.getElem?_cons_succ, Nat.succ_ne_zero, if_false, Nat.succ_sub_one]
+      simp only [List.getElem?_cons_succ, Nat.succ_ne_zero, ite_false, Nat.succ_sub_one]
       exact layerGapRounds_mod_lookup k q B l (by omega)
 
 /-- Split the layer number at the row width. The cutoff after the
@@ -121,7 +123,7 @@ theorem dyadicTerminalClock_past {B d z : ℕ} (hB : 2 ≤ B)
   have hz := Nat.div_add_mod z (dyadicLayerStride B)
   have ht : B + 1 < z - d * dyadicLayerStride B := by omega
   unfold dyadicLayerTokenAt dyadicTerminalTokenAt
-  rw [dif_neg (by omega), if_neg (by omega), dif_neg (by omega), if_neg (by omega)]
+  rw [dite_eq_right (by omega), ite_eq_right (by omega), dite_eq_right (by omega), ite_eq_right (by omega)]
 
 
 end Agafonov.Closing.Holzer2

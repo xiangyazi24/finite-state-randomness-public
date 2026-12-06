@@ -1,5 +1,7 @@
-import Agafonov.FSD.StatementsDLLM
-import Mathlib.Data.Finset.Max
+module
+public import Agafonov.FSD.StatementsDLLM
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 /-!
 # Counting extensions of a binary gale

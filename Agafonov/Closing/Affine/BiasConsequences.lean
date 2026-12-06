@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.BinaryContextVariance
-import Agafonov.Algthermo.SelectedLetterBias
-import Agafonov.Closing.Affine.BiasedAffineSource
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.BinaryContextVariance
+public import Agafonov.Algthermo.SelectedLetterBias
+public import Agafonov.Closing.Affine.BiasedAffineSource
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # From an affine residual to a selected-letter bias
@@ -42,7 +44,7 @@ private theorem exists_jointAll_selectedLetter_discrepancy {e : ℕ → ℕ} {b 
     · have hhit : (b : ℝ) * (if x t = d then (1 : ℝ) else 0) =
           if x t = d then (b : ℝ) else 0 := by
         by_cases h : x t = d <;> simp [h]
-      simp only [U, hz, if_true, mul_sub, hc, hhit, binaryMaskValue, mul_one]
+      simp only [U, hz, ite_true, mul_sub, hc, hhit, binaryMaskValue, mul_one]
       ring
     · simp [U, binaryMaskValue, hz]
   have hsame : (fun N => (b : ℝ) * scalarCesaro U N) =
@@ -75,7 +77,7 @@ private theorem masked_weight_mean_ge_neg_one (z : ℕ → Bool) {w : ℕ → �
         apply Finset.sum_le_sum
         intro t _
         by_cases hz : z t = true
-        · simpa only [binaryMaskValue, hz, if_true, mul_one] using (abs_le.mp (hunit t)).1
+        · simpa only [binaryMaskValue, hz, ite_true, mul_one] using (abs_le.mp (hunit t)).1
         · simp [binaryMaskValue, hz]
 
 /-- The variance-correlated null kernel produces the quantitative selected

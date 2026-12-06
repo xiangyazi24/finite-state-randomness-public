@@ -1,5 +1,13 @@
 # Third-party notice
 
+The library uses the following Apache License 2.0 packages. The links identify the licence at each pinned revision.
+
+| Package | Material | Licence |
+| --- | --- | --- |
+| lean-canny | Existential real arithmetic and its polynomial-space decision procedure. The adapted syntax and binary codec in [Canny](../Agafonov/Closing/Bcg2/Canny) retain their source notices and licence. | [Apache-2.0](https://github.com/edemaine/lean-canny/blob/970f28a5ecefc1327402ade16c068aa4b1b2c183/LICENSE) |
+| CSLib | Deterministic multi-tape Turing machines and their run semantics. | [Apache-2.0](https://github.com/leanprover/cslib/blob/98f9a62ac1fafa0d5091bbd78bc24091c5923aab/LICENSE) |
+| CSLib Frontier | Complexity classes and resource bounds for multi-tape machines. | [Apache-2.0](https://github.com/cslib-community/cslib-frontier/blob/6a504006935b57c5a45cc64fdf597ec883724ea5/LICENSE) |
+
 The MOD3 development in [Agafonov/Closing/ModThree](../Agafonov/Closing/ModThree) adapts code from [formalcs/circuit-complexity](https://github.com/formalcs/circuit-complexity) by Saint Wesonga and contributors, licensed under the Apache License, Version 2.0. The adapted files are BooleanDegree.lean, ModularDegree.lean and MultilinearMonomialCount.lean; namespaces and proof code have been changed.
 
 ## Apache License, Version 2.0

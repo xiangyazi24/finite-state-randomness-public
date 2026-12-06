@@ -1,4 +1,6 @@
-import Agafonov.WeightedSelectionDensity
+module
+public import Agafonov.WeightedSelectionDensity
+@[expose] public section
 
 /-!
 # Agafonov preservation for arbitrary full-support Bernoulli laws

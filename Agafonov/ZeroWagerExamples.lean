@@ -1,5 +1,7 @@
-import Agafonov.ResetRiskDichotomy
-import Agafonov.PositiveRiskExamples
+module
+public import Agafonov.ResetRiskDichotomy
+public import Agafonov.PositiveRiskExamples
+@[expose] public section
 
 /-! ADSD E04 and E05 with genuine ENNReal cumulative KL risk. -/
 namespace Agafonov.ZeroWagerExamples
@@ -94,7 +96,7 @@ theorem afterZero_survival (A B : ℝ) (hA : 0 < A) (hB : 0 < B) (hf : A + B = 2
   | succ n =>
     rw [prefixList_succ, WeightedGambler.capital]
     change 0 < (if x 0 = 0 then (2 : ℝ) else 0) * (afterZero A B hA hB hf).capital true _
-    rw [if_pos hx]
+    rw [ite_eq_left hx]
     exact mul_pos (by norm_num) (afterZero_tail_capital_pos A B hA hB hf _)
 
 theorem afterZero_risk_top (A B : ℝ) (hA : 0 < A) (hB : 0 < B) (hf : A + B = 2)
@@ -130,7 +132,7 @@ theorem E05_neutral_tail_capital (x : ℕ → Fin 2) (hx : x 0 = 0) (n : ℕ) :
     | cons a w ih => simpa [WeightedGambler.capital, G, afterZero] using ih
   rw [prefixList_succ, WeightedGambler.capital]
   change (if x 0 = 0 then (2 : ℝ) else 0) * G.capital true _ = 2
-  rw [if_pos hx, ht, mul_one]
+  rw [ite_eq_left hx, ht, mul_one]
 
 theorem E05_neutral_rationalWagers :
     (afterZero 1 1 (by norm_num) (by norm_num) (by norm_num)).RationalWagers := by

@@ -1,7 +1,9 @@
-import Agafonov.Wall1949.WallOVMetricRelative
-import Agafonov.Wall1949.WallOVTransversality
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+public import Agafonov.Wall1949.WallOVMetricRelative
+public import Agafonov.Wall1949.WallOVTransversality
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+@[expose] public section
 
 /-!
 # Finite positive top gaps in Wall's metric argument
@@ -82,7 +84,7 @@ private theorem topGapBad_eventually (h s : ℕ) (hs : 1 ≤ s) :
     (summable_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 3 / 10)
       (by norm_num : (3 / 10 : ℝ) < 1)).mul_left _
   apply ae_eventually_notMem
-  exact ne_of_lt ((ENNReal.tsum_le_tsum (fun L => topGapBad_measure h s L hs)).trans_lt
+  exact ne_of_lt ((tsum_le_tsum (fun L => topGapBad_measure h s L hs)).trans_lt
     hsum.tsum_ofReal_lt_top)
 
 private theorem topGapTail_bound (β : ℝ) (s L : ℕ) (hβ : β ∈ G)
@@ -121,7 +123,7 @@ private theorem topGap_pattern_representation (L : ℕ) (σ : ℕ → ℤ)
   refine ⟨p, ?_⟩
   intro j hj
   unfold topGapDigits
-  rw [dif_pos hj]
+  rw [dite_eq_left hj]
   rcases hσ j with h | h | h <;> simp [p, h]
 
 private theorem topGap_of_not_bad (h s L : ℕ) (β : ℝ) (hβ : β ∈ G)

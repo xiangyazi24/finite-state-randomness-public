@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.ReturnBaseLaw
-import Agafonov.Closing.Energy.PlantingDrift
-import Agafonov.Closing.Energy.WeightedPlantingExpectation
+module
+public import Agafonov.Closing.Energy.ReturnBaseLaw
+public import Agafonov.Closing.Energy.PlantingDrift
+public import Agafonov.Closing.Energy.WeightedPlantingExpectation
+@[expose] public section
 
 /-!
 # Strictly negative whole-word rate after planting
@@ -114,7 +116,7 @@ theorem plantingFullRate_negative {b d p : ℕ} (M : WeightedEdges b d)
   classical
   let I := ↥(returnClasses M v)
   obtain ⟨c0,hc0⟩ := returnClasses_nonempty M (by omega) hM v
-  letI : Nonempty I := ⟨⟨c0,hc0⟩⟩
+  let : Nonempty I := ⟨⟨c0,hc0⟩⟩
   let Q := baseReturnMacroLaw hb hv.1 p
   let m := uniformMeanEnergy (M.energy mode)
   let f (c : I) (w : List (Fin b)) := M.orbitEnergy mode c.val.1 c.val.2 w - m * w.length

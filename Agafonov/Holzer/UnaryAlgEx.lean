@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgTab
+module
+public import Agafonov.Holzer.UnaryAlgTab
+@[expose] public section
 
 /-!
 # Explicit-state wrappers for existential register programs (Theorem 17, register layer)

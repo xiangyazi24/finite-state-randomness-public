@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.JoiningLiftPainting
+module
+public import Agafonov.Kamae1973.JoiningLiftPainting
+@[expose] public section
 
 /-!
 # Counting pair words in a painted joining superblock

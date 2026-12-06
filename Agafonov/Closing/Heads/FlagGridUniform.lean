@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FlagGridOccupancy
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.FlagGridOccupancy
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Simultaneous lag bounds for deterministic intervals
@@ -37,8 +39,12 @@ theorem flagGrid_uniform_tail {I : Type*} [DecidableEq I]
   have he (d : D) :
       fairRootLaw I (E d) ≤ (H : ℝ≥0∞)*ENNReal.ofReal ((2 : ℝ)^(-t)) := by
     by_cases hd : H ≤ M d.1.val
-    · apply (measure_mono (show E d ⊆ _ from fun _ hx => hx.2.2)).trans
-      exact flagGrid_lag_tail addr ha M hM d.1.val d.2.1.val H κ d.2.2.val w hH hd hκ t
+    · have hsub : E d ⊆ {x : I → Fin 2 |
+          2*q*(d.2.1.val : ℝ)+(H : ℝ)*t <
+            (((Finset.Ico d.1.val (d.1.val+d.2.1.val)).filter (hit x d.2.2.val)).card : ℝ)} :=
+        fun _ hx => hx.2.2
+      exact (measure_mono hsub).trans
+        (flagGrid_lag_tail addr ha M hM d.1.val d.2.1.val H κ d.2.2.val w hH hd hκ t)
     · have he : E d = ∅ := Set.eq_empty_iff_forall_notMem.mpr (fun _ h => hd h.2.1)
       rw [he, measure_empty]
       positivity
@@ -73,7 +79,7 @@ theorem flagGrid_ae_uniform {I : Type*} [DecidableEq I]
       (((Finset.Ico a (a+L)).filter
         (fun i => backwardFlagBand (fun v => x (addr v)) (M i) (κ j) (H j) z (w j))).card : ℝ)}
   have hsum : (∑' j, fairRootLaw I (E j)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs (ENNReal.tsum_le_tsum (fun j =>
+    ne_top_of_le_ne_top hs (tsum_le_tsum (fun j =>
       flagGrid_uniform_tail addr ha M hM (B j) (Z j) (H j) (κ j) (w j) (hH j) (hκ j) (t j)))
   filter_upwards [ae_eventually_notMem (μ := fairRootLaw I) hsum] with x hx
   filter_upwards [hx] with j hj

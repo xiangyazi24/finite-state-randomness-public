@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CompactRandomFillLevel
-import Agafonov.Kamae1973.CompactNormalityReconstruction
+module
+public import Agafonov.Kamae1973.CompactRandomFillLevel
+public import Agafonov.Kamae1973.CompactNormalityReconstruction
+@[expose] public section
 
 /-!
 # Almost-sure compact normality of the random fill
@@ -52,7 +54,7 @@ theorem exists_compactNormal_randomFill
     (η : ℕ → X) (hη : IsCompactNormal P η) :
     ∃ z : ℕ → X,
       IsCompactNormal P (compactRandomFill τ η z) := by
-  haveI : (ae (Measure.infinitePi (fun _ : ℕ => P))).NeBot :=
+  have : (ae (Measure.infinitePi (fun _ : ℕ => P))).NeBot :=
     ae_neBot.2 (IsProbabilityMeasure.ne_zero _)
   exact (compactRandomFill_ae_normal P Q τ hτ hgrowth hfour η hη).exists
 

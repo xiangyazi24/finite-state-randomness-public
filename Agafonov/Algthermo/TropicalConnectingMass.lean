@@ -1,7 +1,9 @@
 -- Agafonov/Algthermo/TropicalConnectingMass.lean
-import Agafonov.Algthermo.TropicalRunEnergy
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.TropicalRunEnergy
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -177,7 +179,7 @@ theorem tropicalRunMass_le_wordMass {b d : ℕ} (M : WeightedEdges b d)
   unfold tropicalWordMass
   apply le_csSup (tropicalMassSet_finite M w).bddAbove
   have he : M.tropicalTupleMass w q=(2 : ℝ)^(M.tropicalRunWeight w q) :=
-    if_pos hq
+    ite_eq_left hq
   rw [← he]
   exact Set.mem_insert_of_mem _ (Set.mem_range_self q)
 
@@ -196,8 +198,8 @@ theorem exists_tropicalWordMass_run {b d : ℕ} (M : WeightedEdges b d)
   · exact (hw.ne' hz).elim
   · by_cases hl : M.Legal w q
     · refine ⟨q,hl,?_⟩
-      exact hq.symm.trans (if_pos hl)
-    · have he : M.tropicalTupleMass w q=0 := if_neg hl
+      exact hq.symm.trans (ite_eq_left hl)
+    · have he : M.tropicalTupleMass w q=0 := ite_eq_right hl
       exact (hw.ne' (hq.symm.trans he)).elim
 
 /-- On every word, including the empty word, a complete automaton's

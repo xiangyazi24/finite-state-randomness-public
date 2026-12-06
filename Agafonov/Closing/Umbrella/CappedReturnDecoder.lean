@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.AbramovFinitePast
-import Agafonov.Kamae1973.AbramovFiniteEntropyTools
+module
+public import Agafonov.Kamae1973.AbramovFinitePast
+public import Agafonov.Kamae1973.AbramovFiniteEntropyTools
+@[expose] public section
 
 /-!
 # Decoding binary suffixes from capped returns
@@ -39,7 +41,7 @@ private theorem returnPastBit_suffix
   have hpos : 0 < n - i.val := by omega
   have hle : n - i.val ≤ T := by omega
   unfold returnPastBit returnBinaryPastSuffix
-  rw [dif_pos ⟨hpos, hle⟩]
+  rw [dite_eq_left ⟨hpos, hle⟩]
   apply congrArg x
   apply Fin.ext
   change T - (n - i.val) = T - n + i.val
@@ -565,7 +567,7 @@ theorem returnFiniteHistory_decoder_error_le
         else μ.law T x) = 0 := by
     apply Finset.sum_eq_zero
     intro x _
-    rw [if_pos (returnFiniteHistory_decodes_suffix T n h x)]
+    rw [ite_eq_left (returnFiniteHistory_decodes_suffix T n h x)]
   rw [hzero]
   exact mul_nonneg (Nat.cast_nonneg n) (returnShortageMass_nonneg μ n (T - n))
 

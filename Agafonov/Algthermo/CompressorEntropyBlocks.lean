@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.CompressorEntropyGeometry
-import Agafonov.Algthermo.CompressorEntropySlicePositions
-import Agafonov.Algthermo.CompressorEntropyCoding
-import Mathlib.Algebra.BigOperators.Intervals
+module
+public import Agafonov.Algthermo.CompressorEntropyGeometry
+public import Agafonov.Algthermo.CompressorEntropySlicePositions
+public import Agafonov.Algthermo.CompressorEntropyCoding
+public import Mathlib.Algebra.BigOperators.Intervals
+@[expose] public section
 
 /-! Local block decoding and the conditional entropy of a block given
 its consumed stack segment and the two boundary states. -/
@@ -74,13 +76,13 @@ theorem compressor_block_spelling (w : Word) (k i : ℕ)
   · have hjw : i*k+j < w.length := by
       rw [Nat.succ_mul] at hb
       omega
-    rw [List.getElem?_ofFn, dif_pos hj]
+    rw [List.getElem?_ofFn, dite_eq_left hj]
     change some ((w[i*k+j]?).getD 0) =
       (compressorReadWord w (i*k) ((i+1)*k))[j]?
     rw [compressor_readWord_get w _ _ j (by rw [Nat.succ_mul]; omega),
       List.getElem?_eq_getElem hjw]
     rfl
-  · rw [List.getElem?_ofFn, dif_neg hj]
+  · rw [List.getElem?_ofFn, dite_eq_right hj]
     exact (List.getElem?_eq_none (by rw [hlen]; omega)).symm
 
 private theorem compressor_range_map_ofFn {A : Type} (f : ℕ → A)
@@ -362,7 +364,9 @@ theorem compressor_block_admissible (C : Compressor) (w : Word)
     refine ⟨w.take (i*k),base,?_⟩
     rw [List.length_take_of_le ha]
     exact (compressor_atRead_take C w (i*k) (i*k) le_rfl ha).trans hs
-  rw [compressorBlockAdmissible, compressor_block_spelling w k i hb]
+  unfold compressorBlockAdmissible
+  dsimp only
+  rw [compressor_block_spelling w k i hb]
   change compressorReachableLocal C (compressorBlockStart C w k i) ∧
     (C.toPushdown.rebasedControl (compressorBlockStart C w k i)).Defined
       C.timing (compressorBlockWord w k i) ∧
@@ -422,7 +426,7 @@ theorem compressor_block_kernel_score (C : Compressor) (w : Word)
   dsimp only
   have ha := compressor_block_admissible C w k i hb
   unfold compressorBlockKernel
-  rw [if_pos ha, compressor_block_spelling w k i hb]
+  rw [ite_eq_left ha, compressor_block_spelling w k i hb]
   change 0 < compressorWordWeight (C.emissionBound*k)
     (C.localOutput (compressorBlockStart C w k i) (compressorBlockWord w k i)) ∧
       logBits (1 / compressorWordWeight (C.emissionBound*k)

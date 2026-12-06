@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgJumpGeometry
+module
+public import Agafonov.Holzer.UnaryAlgJumpGeometry
+@[expose] public section
 
 /-!
 # Scheduling affine slot updates at a jump (Holzer, Theorem 17)
@@ -205,7 +207,7 @@ theorem jumpSchedulePhysical (B : ℕ) (hB : 2 ≤ B) (right side : Bool) (winne
         rw [he]
         exact List.mem_append_left (j :: rest) hw
       exact (hmem winner).mp hw' rfl
-    have heLoc : loc j = j.castSucc := if_neg hne
+    have heLoc : loc j = j.castSucc := ite_eq_right hne
     have hstep := RT.guard' static
       (jumpListStep (n := n) B hB loc seen (.slotWinner right) j (some winner)
         (by simpa using hne.symm) (P := I seen) (fun _ _ _ _ h => h.1) ?_)
@@ -222,7 +224,7 @@ theorem jumpSchedulePhysical (B : ℕ) (hB : 2 ≤ B) (right side : Bool) (winne
     have hg := h.1.1.geometry.frame h.1.2.1
     have hwin : winner ∉ slots := by rw [hmem]; simp
     have hp := jumpSlotPre_winner hg h.2.1 (h.1.oldSlot hwin)
-    rw [show loc winner = Fin.last n from if_pos rfl, ← h.2.2.1, ← h.2.2.2]
+    rw [show loc winner = Fin.last n from ite_eq_left rfl, ← h.2.2.1, ← h.2.2.2]
     exact hp
   refine RT.mono (RT.seq loop last) ?_ ?_
   · rintro W M a s hs ⟨rfl, hg, hp, hwin, hright, hside⟩

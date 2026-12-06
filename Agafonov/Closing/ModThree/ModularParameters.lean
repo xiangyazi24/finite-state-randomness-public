@@ -1,8 +1,10 @@
-import Agafonov.FSD.StatementsDLLM
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Algebra.GroupWithZero.Units.Fintype
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.GroupTheory.Perm.Cycle.Type
+module
+public import Agafonov.FSD.StatementsDLLM
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Algebra.GroupWithZero.Units.Fintype
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+@[expose] public section
 
 /-!
 # Input lengths and residue classes in the MOD3 lower bound
@@ -105,10 +107,10 @@ theorem cubic_root :
     letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     ∃ ω : GaloisField 2 2, ω ≠ 1 ∧ ω ^ 3 = 1 := by
   classical
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let K := GaloisField 2 2
-  letI : Fintype K := Fintype.ofFinite K
-  letI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  let : Fintype K := Fintype.ofFinite K
+  let : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have hc : Fintype.card K = 4 := by
     rw [← Nat.card_eq_fintype_card, show Nat.card K = 2 ^ 2 from GaloisField.card 2 2 (by decide)]
     norm_num

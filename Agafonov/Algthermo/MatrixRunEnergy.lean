@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.AutomatonEnergy
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AutomatonEnergy
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Sum-product run energies
@@ -62,13 +64,13 @@ theorem matrixTupleMass_eq {b d : ℕ} (M : WeightedEdges b d)
       else 0 := by
   classical
   by_cases h : M.Legal w q
-  · rw [if_pos h,Real.rpow_sum_of_pos (by norm_num : (0 : ℝ)<2)]
+  · rw [ite_eq_left h,Real.rpow_sum_of_pos (by norm_num : (0 : ℝ)<2)]
     unfold matrixTupleMass
     apply Finset.prod_congr rfl
     intro i _
     exact matrixOptionMass_eq
       (M.weight (q i.castSucc) (w.get i) (q i.succ)) (h i)
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hex : ∃ i : Fin w.length,
         M.weight (q i.castSucc) (w.get i) (q i.succ)=none := by
       by_cases hh : ∃ i : Fin w.length,
@@ -173,7 +175,7 @@ theorem matrixMass_pos {b d : ℕ} (M : WeightedEdges b d)
   obtain ⟨q,hq⟩ := hM w
   rw [matrixMass_eq_tupleSum]
   have hp : 0 < matrixTupleMass M w q := by
-    rw [matrixTupleMass_eq,if_pos hq]
+    rw [matrixTupleMass_eq,ite_eq_left hq]
     exact Real.rpow_pos_of_pos (by norm_num) _
   exact hp.trans_le (Finset.single_le_sum
     (fun p _ => matrixTupleMass_nonneg M w p) (Finset.mem_univ q))
@@ -240,7 +242,7 @@ theorem matrixEnergy_append_le {b d : ℕ} (M : WeightedEdges b d)
       cases v with
       | nil => simp [hnil]
       | cons c v =>
-          simp only [WeightedEdges.energy,List.cons_append,List.isEmpty_cons,Bool.false_eq_true,if_false,
+          simp only [WeightedEdges.energy,List.cons_append,List.isEmpty_cons,Bool.false_eq_true,ite_false,
             matrixRunSize_eq_logMass]
           exact (matrixLog_mono (matrixMass_pos M hM _) (matrixMass_append_le M (a::u) (c::v))).trans_eq
             (matrixLog_mul (matrixMass_pos M hM (a::u)) (matrixMass_pos M hM (c::v)))
@@ -306,7 +308,7 @@ theorem matrixMass_bounds {b d : ℕ} (M : WeightedEdges b d)
   constructor
   · calc
       _ ≤ matrixTupleMass M w q := by
-        rw [matrixTupleMass_eq,if_pos hq]
+        rw [matrixTupleMass_eq,ite_eq_left hq]
         apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
         have h := (abs_le.mp (matrixTupleWeight_abs_le M w q)).1
         simpa only [neg_mul] using h

@@ -1,7 +1,9 @@
-import Agafonov.Wall1949.WallOVMetricStatements
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallOVMetricStatements
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite signed polynomials in Wall’s integer-difference estimate

@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.DiagonalConcatenation
+module
+public import Agafonov.Kamae1973.DiagonalConcatenation
+@[expose] public section
 
 /-!
 # Theorem 1: diagonal realization of an ergodic limit profile

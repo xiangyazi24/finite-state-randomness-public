@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPairedHistory
-import Agafonov.Closing.Heads.SelectorPairedMarkers
+module
+public import Agafonov.Closing.Heads.SelectorPairedHistory
+public import Agafonov.Closing.Heads.SelectorPairedMarkers
+@[expose] public section
 
 /-!
 # A finite capped macro block of the paired physical selector
@@ -112,7 +114,7 @@ theorem selectorClockCut_eq_of_boundary {q : ℕ} (R : SelectionRule 2 1 (Fin q)
   let T (w : List (Fin 2 × Fin 2)) (a : Fin 2) := selectorPairedRoot p (selectorFreeTrailerRoot R s p w a)
   have h : ∃ m ≤ H, selectorClockBoundary R s p B (selectorPairedWord R s p x m) := ⟨n,hn,hbound⟩
   unfold selectorClockCut
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   let m := Classical.choose h
   have hm := Classical.choose_spec h
   have H (a b : ℕ) (hab : a ≤ b)
@@ -131,7 +133,7 @@ theorem selectorClockCut_eq_of_boundary {q : ℕ} (R : SelectionRule 2 1 (Fin q)
   · exact H m n hmn hm.2 hbound
   · exact (H n m (le_of_not_ge hmn) hbound hm.2).symm
 
-private theorem clockFold_closed {q : ℕ} (R : SelectionRule 2 1 (Fin q))
+theorem clockFold_closed {q : ℕ} (R : SelectionRule 2 1 (Fin q))
     (D : Finset ((Fin q × Fin 2) × Bool)) (hD : ClosedLetterClass (selectorParityLift (selectorFreeControl R)).step D)
     (p : Bool) (s : (Fin q × Fin 2) × Bool) (hs : s ∈ D) (w : List (Fin 2 × Fin 2)) :
     w.foldl (selectorMarkedParity (selectorFreeControl R) p).step s ∈ D := by

@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryDiagTbarRun
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.Holzer.UnaryDiagTbarRun
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-!
 # Tables over an arbitrary finite control type
@@ -64,7 +66,7 @@ theorem mkTab_act (D : Ctl k C) (c0 c : C) (v : Fin k → Fin 3) :
       (D.act c v).map (fun p => ((startEquiv c0 p.1).val, p.2)) := by
   have h := (startEquiv c0 c).isLt
   show (if h : (startEquiv c0 c).val < Fintype.card C then _ else none) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have e : (startEquiv c0).symm ⟨(startEquiv c0 c).val, h⟩ = c :=
     Equiv.symm_apply_apply _ _
   rw [e]
@@ -73,7 +75,7 @@ theorem mkTab_fin (D : Ctl k C) (c0 c : C) :
     (mkTab D c0).fin (startEquiv c0 c).val = D.fin c := by
   have h := (startEquiv c0 c).isLt
   show (if h : (startEquiv c0 c).val < Fintype.card C then _ else false) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have e : (startEquiv c0).symm ⟨(startEquiv c0 c).val, h⟩ = c :=
     Equiv.symm_apply_apply _ _
   rw [e]
@@ -88,7 +90,7 @@ theorem mkTab_ok (D : Ctl k C) (c0 : C) : TabOk (mkTab D c0) := by
           (D.act ((startEquiv c0).symm ⟨s, h⟩) v).map
             (fun p => ((startEquiv c0 p.1).val, p.2))
           else none) = some (s', m) := h
-      rw [dif_pos hs] at h'
+      rw [dite_eq_left hs] at h'
       cases hd : D.act ((startEquiv c0).symm ⟨s, hs⟩) v with
       | none => rw [hd] at h'; cases h'
       | some p =>
@@ -101,12 +103,12 @@ theorem mkTab_ok (D : Ctl k C) (c0 : C) : TabOk (mkTab D c0) := by
           (D.act ((startEquiv c0).symm ⟨s, h⟩) v).map
             (fun p => ((startEquiv c0 p.1).val, p.2))
           else none) = some (s', m) := h
-      rw [dif_neg hs] at h'
+      rw [dite_eq_right hs] at h'
       cases h'
   · intro s hs v
     have hq : (mkTab D c0).q = Fintype.card C := rfl
     show (if h : s < Fintype.card C then _ else none) = none
-    rw [dif_neg (by omega)]
+    rw [dite_eq_right (by omega)]
 
 theorem stepS_mkTab (D : Ctl k C) (c0 : C) (N : ℕ) (p : C × (Fin k → ℕ)) :
     stepS N (mkTab D c0) (encC c0 p) = (stepC N D p).map (encC c0) := by
@@ -120,9 +122,9 @@ theorem stepS_mkTab (D : Ctl k C) (c0 : C) (N : ℕ) (p : C × (Fin k → ℕ)) 
   | some a =>
       obtain ⟨c', m⟩ := a
       by_cases hL : Legal N m p.2
-      · simp only [Option.map_some, if_pos hL]
+      · simp only [Option.map_some, ite_eq_left hL]
         rfl
-      · simp only [Option.map_some, if_neg hL]
+      · simp only [Option.map_some, ite_eq_right hL]
         rfl
 
 theorem runS_mkTab (D : Ctl k C) (c0 : C) (N : ℕ) (p : C × (Fin k → ℕ)) (n : ℕ) :

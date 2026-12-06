@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.PushdownBlockEntropy
-import Agafonov.Algthermo.PushdownSlices
+module
+public import Agafonov.Algthermo.PushdownBlockEntropy
+public import Agafonov.Algthermo.PushdownSlices
+@[expose] public section
 
 /-! Empirical block and segment costs as grouped finite logarithmic sums. -/
 
@@ -148,7 +150,7 @@ theorem empiricalSurprisal_le_description_cost
         exact False.elim (hfalse (Finset.mem_univ _))
     · have E : ∀ b : B, V b d = 0 := by
         intro b
-        exact if_neg (fun he => h ⟨b, he⟩)
+        exact ite_eq_right (fun he => h ⟨b, he⟩)
       simpa [E] using hweight d
   have hvs : ∑ b : B, v b ≤ 1 := by
     dsimp only [v]
@@ -174,7 +176,7 @@ theorem empiricalSurprisal_le_description_cost
     intro j
     simp only [Finset.mem_filter]
     by_cases hj : j ∈ S
-    · simp only [hj, true_and, obs', dif_pos hj, dif_pos hi]
+    · simp only [hj, true_and, obs', dite_eq_left hj, dite_eq_left hi]
       exact ⟨fun hh => congrArg Subtype.val hh, fun hh => Subtype.ext hh⟩
     · simp [hj]
   rw [← E]

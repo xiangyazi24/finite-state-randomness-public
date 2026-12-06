@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+@[expose] public section
 
 /-!
 # Selection by observation histories

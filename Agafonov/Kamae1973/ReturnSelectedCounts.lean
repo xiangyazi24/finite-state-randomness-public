@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.ReturnGapWords
-import Agafonov.Kamae1973.SpliceDefinitions
-import Agafonov.Kamae1973.ErgodicBlockPainting
-import Agafonov.Kamae1973.CappedGapGeometry
-import Agafonov.Kamae1973.SelectorCounts
+module
+public import Agafonov.Kamae1973.ReturnGapWords
+public import Agafonov.Kamae1973.SpliceDefinitions
+public import Agafonov.Kamae1973.ErgodicBlockPainting
+public import Agafonov.Kamae1973.CappedGapGeometry
+public import Agafonov.Kamae1973.SelectorCounts
+@[expose] public section
 
 /-!
 # Exact counts at selected positions
@@ -26,7 +28,7 @@ noncomputable def returnSelectedCount (τ : ℕ → ℕ) (N : ℕ) : ℕ :=
 
 /-- The image of the physical cutoff set under the selected clock,
 as in Kamae (1973), Lemma 4.2, p. 143. -/
-def returnSelectedCutoffs (τ : ℕ → ℕ)
+noncomputable def returnSelectedCutoffs (τ : ℕ → ℕ)
     (S : Set ℕ) : Set ℕ :=
   returnSelectedCount τ '' S
 
@@ -60,9 +62,6 @@ theorem returnSelectedCount_eq_rangeOneCount
   classical
   unfold returnSelectedCount countBelow rangeOneCount
   congr 1
-  ext i
-  simp only [Finset.mem_filter, Finset.mem_range]
-  exact and_congr_right fun _ => (rangeIndicator_eq_true_iff τ i).symm
 
 private theorem returnCountP_range_filter (p : ℕ → Bool) (N : ℕ) :
     ((Finset.range N).filter fun i => p i = true).card =
@@ -96,8 +95,6 @@ private theorem returnWordCount_ofFn_card
       rw [← returnCountP_range_filter
         (fun i => decide (wordAt x i n = w)) N]
       congr 1
-      ext i
-      simp
 
 /-- The number of one-letter true occurrences equals the selected
 position count, including at cutoff zero. Kamae (1973), §3.1. -/

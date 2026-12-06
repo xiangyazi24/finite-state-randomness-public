@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorPhaseBounds
-import Agafonov.Closing.Heads.SelectorPhaseEdges
-import Agafonov.Closing.Heads.PhaseLengthSums
+module
+public import Agafonov.Closing.Heads.SelectorPhaseBounds
+public import Agafonov.Closing.Heads.SelectorPhaseEdges
+public import Agafonov.Closing.Heads.PhaseLengthSums
+@[expose] public section
 
 /-!
 # Physical length of exceptional selector blocks

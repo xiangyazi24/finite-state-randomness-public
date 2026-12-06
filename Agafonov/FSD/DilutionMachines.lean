@@ -1,4 +1,6 @@
-import Agafonov.FSD.AccountCapital
+module
+public import Agafonov.FSD.AccountCapital
+@[expose] public section
 
 /-!
 # Phase-counter gamblers for dilution
@@ -91,6 +93,11 @@ private theorem compressedMachine_bet (G : Gambler) (a b : ℕ) (ha : 0 < a)
 private theorem runFrom_cons (G : Gambler) (q : Fin G.states) (v : Bool) (w : Word) :
     G.runFrom q (v :: w) = G.runFrom (G.step q v) w := rfl
 
+private theorem dilutionMultiplier_cons (G : Gambler) (j : Fin G.accounts)
+    (q : Fin G.states) (v : Bool) (w : Word) :
+    G.multiplier j q (v :: w) = 2 * (if v then G.bet q j else 1 - G.bet q j) *
+      G.multiplier j (G.step q v) w := rfl
+
 private theorem paddedMachine_data (G : Gambler) (a b : ℕ) (hab : a < b)
     (q : Fin G.states) (i : Fin b) (j : Fin G.accounts) (w : Word)
     (hw : i.val + w.length ≤ a) :
@@ -102,7 +109,7 @@ private theorem paddedMachine_data (G : Gambler) (a b : ℕ) (hab : a < b)
   let H := paddedMachine G a b (by omega)
   change H.runFrom _ _ = _ ∧ H.multiplier _ _ _ = _
   induction w generalizing q i with
-  | nil => simp [Gambler.runFrom, Gambler.multiplier]
+  | nil => exact ⟨rfl, rfl⟩
   | cons v w ih =>
       have hlt : i.val < a := by simp only [List.length_cons] at hw; omega
       have hin : i.val + 1 < b := by omega
@@ -112,18 +119,19 @@ private theorem paddedMachine_data (G : Gambler) (a b : ℕ) (hab : a < b)
         simp only [List.length_cons] at hw
         omega
       have hu : H.step (phaseState G b q i) v = phaseState G b (G.step q v) i' := by
-        rw [paddedMachine_step, if_pos hlt, nextPhase_of_lt _ _ hin]
+        rw [paddedMachine_step, ite_eq_left hlt, nextPhase_of_lt _ _ hin]
       have hbet : H.bet (phaseState G b q i) j = G.bet q j := by
-        rw [paddedMachine_bet, if_pos hlt]
+        rw [paddedMachine_bet, ite_eq_left hlt]
       obtain ⟨hstate, hmult⟩ := ih (G.step q v) i' hlen
       constructor
-      · rw [runFrom_cons, hu, hstate, runFrom_cons]
+      · erw [runFrom_cons H (phaseState G b q i) v w, hu, hstate, runFrom_cons G q v w]
         congr 1
         apply Fin.ext
         simp only [List.length_cons]
         dsimp [i']
         omega
-      · rw [Gambler.multiplier, hu, hbet, hmult, Gambler.multiplier]
+      · erw [dilutionMultiplier_cons H j (phaseState G b q i) v w, hu, hbet, hmult,
+          dilutionMultiplier_cons G j q v w]
 
 private theorem paddedMachine_zeros (G : Gambler) (a b : ℕ) (hb : 0 < b)
     (q : Fin G.states) (i : Fin b) (j : Fin G.accounts) (d : ℕ)
@@ -138,21 +146,25 @@ private theorem paddedMachine_zeros (G : Gambler) (a b : ℕ) (hb : 0 < b)
   | zero => omega
   | succ d ih =>
       have hbet : H.bet (phaseState G b q i) j = 0 := by
-        rw [paddedMachine_bet, if_neg (not_lt.mpr ha)]
-      rw [List.replicate_succ, runFrom_cons, Gambler.multiplier, hbet]
-      simp only [Bool.false_eq_true, if_false, sub_zero, mul_one]
+        rw [paddedMachine_bet, ite_eq_right (not_lt.mpr ha)]
+      rw [List.replicate_succ]
+      erw [runFrom_cons H (phaseState G b q i) false (List.replicate d false),
+        dilutionMultiplier_cons H j (phaseState G b q i) false (List.replicate d false), hbet]
+      simp only [Bool.false_eq_true, ite_false, sub_zero, mul_one]
       have hstep : H.step (phaseState G b q i) false = phaseState G b q (nextPhase hb i) := by
-        rw [paddedMachine_step, if_neg (not_lt.mpr ha)]
-      rw [hstep]
+        rw [paddedMachine_step, ite_eq_right (not_lt.mpr ha)]
+      erw [hstep]
       by_cases hl : i.val + 1 = b
       · have hz : d = 0 := by omega
-        rw [hz, nextPhase_of_eq _ _ hl]
-        norm_num [Gambler.runFrom, Gambler.multiplier]
+        erw [hz, nextPhase_of_eq _ _ hl]
+        change phaseState G b q ⟨0, hb⟩ = phaseState G b q ⟨0, hb⟩ ∧
+          (2 : ℚ) * 1 = 2 ^ (0+1)
+        exact ⟨rfl, by norm_num⟩
       · have hin : i.val + 1 < b := by omega
-        rw [nextPhase_of_lt _ _ hin]
+        erw [nextPhase_of_lt _ _ hin]
         obtain ⟨hq, hm⟩ := ih ⟨i.val + 1, hin⟩ (by simpa using Nat.le_succ_of_le ha)
           (by change i.val + 1 + d = b; omega)
-        rw [hq, hm, pow_succ, mul_comm 2]
+        erw [hq, hm, pow_succ, mul_comm 2]
         exact ⟨rfl, rfl⟩
 
 private theorem compressedMachine_data (G : Gambler) (a b : ℕ) (ha : 0 < a)
@@ -170,18 +182,21 @@ private theorem compressedMachine_data (G : Gambler) (a b : ℕ) (ha : 0 < a)
   | cons v w ih =>
       have hbet : H.bet (phaseState G a q i) j = G.bet q j :=
         compressedMachine_bet G a b ha q i j
-      rw [runFrom_cons, Gambler.multiplier, hbet, Gambler.multiplier, List.cons_append, runFrom_cons]
+      erw [runFrom_cons H (phaseState G a q i) v w,
+        dilutionMultiplier_cons H j (phaseState G a q i) v w, hbet,
+        dilutionMultiplier_cons G j q v w, List.cons_append,
+        runFrom_cons G q v (w ++ List.replicate (b-a) false)]
       by_cases hl : i.val + 1 = a
       · have hz : w.length = 0 := by simp only [List.length_cons] at hw; omega
         have hm : w = [] := List.length_eq_zero_iff.mp hz
         subst w
-        rw [compressedMachine_step, if_pos hl, nextPhase_of_eq _ _ hl]
-        simp [Gambler.runFrom, Gambler.multiplier]
+        erw [compressedMachine_step G a b ha q i v, ite_eq_left hl, nextPhase_of_eq _ _ hl]
+        exact ⟨rfl, rfl⟩
       · have hin : i.val + 1 < a := by omega
-        rw [compressedMachine_step, if_neg hl, nextPhase_of_lt _ _ hin]
+        erw [compressedMachine_step G a b ha q i v, ite_eq_right hl, nextPhase_of_lt _ _ hin]
         obtain ⟨hs, hm⟩ := ih (G.step q v) ⟨i.val + 1, hin⟩
           (by change i.val + 1 + w.length = a; simp only [List.length_cons] at hw; omega)
-        rw [hs, hm]
+        erw [hs, hm]
         exact ⟨rfl, rfl⟩
 
 private theorem multiplier_le_pow (G : Gambler) (j : Fin G.accounts) (q : Fin G.states)
@@ -191,7 +206,7 @@ private theorem multiplier_le_pow (G : Gambler) (j : Fin G.accounts) (q : Fin G.
   | cons b w ih =>
       have hbet : 0 ≤ (if b then G.bet q j else 1 - G.bet q j) ∧
           (if b then G.bet q j else 1 - G.bet q j) ≤ 1 := by
-        cases b <;> simp only [Bool.false_eq_true, if_false, if_true]
+        cases b <;> simp only [Bool.false_eq_true, ite_false, ite_true]
         · exact ⟨sub_nonneg.mpr (G.bet_mem q j).2, sub_le_self _ (G.bet_mem q j).1⟩
         · exact G.bet_mem q j
       rw [Gambler.multiplier, List.length_cons, pow_succ]
@@ -216,7 +231,11 @@ private theorem paddedMachine_block (G : Gambler) (a b : ℕ) (hab : a < b)
     omega
   obtain ⟨hs', hm'⟩ := paddedMachine_zeros G a b (by omega) (G.runFrom q w)
     ⟨0 + w.length, by omega⟩ j (b - a) hi hj
-  rw [Gambler.runFrom_append, Gambler.multiplier_append, hs, hm, hs', hm']
+  let H := paddedMachine G a b (by omega)
+  erw [Gambler.runFrom_append H (phaseState G b q ⟨0, by omega⟩) w
+      (List.replicate (b-a) false),
+    Gambler.multiplier_append H j (phaseState G b q ⟨0, by omega⟩) w
+      (List.replicate (b-a) false), hs, hm, hs', hm']
   exact ⟨rfl, rfl⟩
 
 private theorem compressedMachine_block (G : Gambler) (a b : ℕ) (ha : 0 < a)

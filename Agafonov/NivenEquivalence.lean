@@ -1,5 +1,7 @@
-import Agafonov.NivenConcentration
-import Agafonov.NivenBlocking
+module
+public import Agafonov.NivenConcentration
+public import Agafonov.NivenBlocking
+@[expose] public section
 
 /-!
 # Weighted Niven equivalence

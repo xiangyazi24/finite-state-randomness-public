@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallCyclicWindowLex
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Wall1949.WallCyclicWindowLex
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Forced paths in a cyclic de Bruijn word

@@ -3,7 +3,9 @@ Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Samuel Schlesinger
 -/
-import Mathlib.Data.Nat.Size
+module
+public import Mathlib.Data.Nat.Size
+@[expose] public section
 
 /-!
 # Canonical little-endian binary fields
@@ -19,7 +21,7 @@ The natural field of the ETR codec rejects every redundant high zero.
 namespace Agafonov.Closing.Bcg2.Canny.BinaryNatCode
 
 /-- Interpret a list of binary digits from least to most significant. -/
-private def value : List Bool → ℕ
+def value : List Bool → ℕ
   | [] => 0
   | b :: bs => (if b then 1 else 0) + 2 * value bs
 
@@ -28,7 +30,8 @@ private theorem value_bits (n : ℕ) : value n.bits = n := by
   | zero => rfl
   | bit b n hn ih =>
     rw [Nat.bits_append_bit n b hn, value, ih]
-    cases b <;> simp [Nat.bit] <;> omega
+    cases b <;> simp [Nat.bit]
+    omega
 
 /-- Parse a natural number requiring its canonical binary expansion. -/
 def decode? (bits : List Bool) : Option ℕ :=

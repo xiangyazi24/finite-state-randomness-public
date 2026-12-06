@@ -1,7 +1,9 @@
-import Agafonov.YaoRivest.Consequences
-import Agafonov.YaoRivest.Theorem1Program
-import Agafonov.MultiheadLanguage.ProgramMachine
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.YaoRivest.Consequences
+public import Agafonov.YaoRivest.Theorem1Program
+public import Agafonov.MultiheadLanguage.ProgramMachine
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # The two-head full complement in Yao and Rivest
@@ -17,83 +19,6 @@ the full complement, including all malformed inputs.
 -/
 
 namespace Agafonov.MultiheadLanguage
-
-/-! The relevant private transition equations of ProgramMachine are
-reproduced here to expose its termination argument. The table is
-definitionally equal to the imported compiler; its language theorem
-is reused without repeating the compiler correctness proof. -/
-
-private abbrev PMPos (k : ℕ) := Fin k → ℕ
-private abbrev PMMask (k : ℕ) := Fin k → Bool
-private abbrev PMLetters (k : ℕ) := Fin k → Option Sigma3
-private def pmZero {k : ℕ} : PMMask k := fun _ => false
-private def pmOne {k : ℕ} (i : Fin k) : PMMask k := fun j => decide (j = i)
-private def pmTwo {k : ℕ} (i j : Fin k) : PMMask k := fun l => decide (l = i ∨ l = j)
-private def pmBit (a : Option Sigma3) : Prop := a ≠ none ∧ a ≠ some sep
-private def pmLoop {k : ℕ} (c : Instr k) (a : PMLetters k) : Prop :=
-  match c with
-  | .skipField i => pmBit (a i)
-  | .compare i j => i ≠ j ∧ (pmBit (a i) ∧ a i = a j)
-  | .atEnd _ => False
-private def pmDone {k : ℕ} (c : Instr k) (a : PMLetters k) : Prop :=
-  match c with
-  | .skipField i => a i = some sep
-  | .compare i j => i ≠ j ∧ IsFieldEnd (a i) ∧ IsFieldEnd (a j)
-  | .atEnd i => a i = none
-private instance pmLoopDec {k : ℕ} (c : Instr k) (a : PMLetters k) :
-    Decidable (pmLoop c a) := by
-  cases c with
-  | skipField i =>
-    change Decidable (a i ≠ none ∧ a i ≠ some sep)
-    infer_instance
-  | compare i j =>
-    change Decidable (i ≠ j ∧ ((a i ≠ none ∧ a i ≠ some sep) ∧ a i = a j))
-    infer_instance
-  | atEnd _ =>
-    change Decidable False
-    infer_instance
-private instance pmDoneDec {k : ℕ} (c : Instr k) (a : PMLetters k) :
-    Decidable (pmDone c a) := by
-  cases c with
-  | skipField i =>
-    change Decidable (a i = some sep)
-    infer_instance
-  | compare i j =>
-    change Decidable (i ≠ j ∧ (a i = none ∨ a i = some sep) ∧
-      (a j = none ∨ a j = some sep))
-    infer_instance
-  | atEnd i =>
-    change Decidable (a i = none)
-    infer_instance
-private def pmLoopMask {k : ℕ} : Instr k → PMMask k
-  | .skipField i => pmOne i
-  | .compare i j => pmTwo i j
-  | .atEnd _ => pmZero
-private def pmDoneMask {k : ℕ} : Instr k → PMMask k
-  | .skipField i => pmOne i
-  | .compare _ _ => pmZero
-  | .atEnd _ => pmZero
-private def pmStart (n : ℕ) : Fin (n + 2) := ⟨0, by omega⟩
-private def pmAccept (n : ℕ) : Fin (n + 2) := ⟨n, by omega⟩
-private def pmReject (n : ℕ) : Fin (n + 2) := ⟨n + 1, by omega⟩
-private def pmNext {n : ℕ} (pc : Fin (n + 2)) (h : pc.val < n) : Fin (n + 2) :=
-  ⟨pc.val + 1, by omega⟩
-private def pmHalt (n : ℕ) (pc : Fin (n + 2)) : Option Bool :=
-  if pc.val < n then none else some (decide (pc.val = n))
-private def pmAction {k n : ℕ} (pc : Fin (n + 2)) (h : pc.val < n)
-    (c : Instr k) (a : PMLetters k) : Action (n + 2) k :=
-  if pmLoop c a then (pc, pmLoopMask c)
-  else if pmDone c a then (pmNext pc h, pmDoneMask c)
-  else (pmReject n, pmZero)
-
-/-- The compiled machine of a program. -/
-private def yrProgramTable {k : ℕ} (P : List (Instr k)) : Machine Sigma3 k (P.length + 2) where
-  start := pmStart P.length
-  halt := pmHalt P.length
-  delta := fun pc v =>
-    if h : pc.val < P.length then {pmAction pc h (P[pc.val]'h) v.letters}
-    else ∅
-
 
 private theorem pm_halt_none {n : ℕ} (pc : Fin (n + 2)) :
     pmHalt n pc = none ↔ pc.val < n := by
@@ -175,18 +100,18 @@ the successor state and position vector; legality is the destination bound. -/
 private theorem pm_step_running {k : ℕ} (P : List (Instr k)) (w : List Sigma3)
     (pc : Fin (P.length + 2)) (h : pc.val < P.length) (s : PMPos k)
     (d : Config k (P.length + 2)) :
-    Step false (yrProgramTable P) w ⟨pc, s⟩ d ↔
+    Step false (progMachine P) w ⟨pc, s⟩ d ↔
       d.state = (pmAction pc h (P[pc.val]'h) (pmLetters w s)).1 ∧
       d.pos = pmAdvance s (pmAction pc h (P[pc.val]'h) (pmLetters w s)).2 ∧
       pmBound w d.pos := by
-  have hh : (yrProgramTable P).halt pc = none := (pm_halt_none pc).mpr h
-  have ht : (yrProgramTable P).delta pc (observe false w ⟨pc, s⟩) =
+  have hh : (progMachine P).halt pc = none := (pm_halt_none pc).mpr h
+  have ht : (progMachine P).delta pc (observe false w ⟨pc, s⟩) =
       {pmAction pc h (P[pc.val]'h) (pmLetters w s)} := by
     change (if h' : pc.val < P.length then
       {pmAction pc h' (P[pc.val]'h') (pmLetters w s)} else ∅) = _
-    rw [dif_pos h]
-  change ((yrProgramTable P).halt pc = none ∧
-    ∃ a ∈ (yrProgramTable P).delta pc (observe false w ⟨pc, s⟩),
+    rw [dite_eq_left h]
+  change ((progMachine P).halt pc = none ∧
+    ∃ a ∈ (progMachine P).delta pc (observe false w ⟨pc, s⟩),
       d.state = a.1 ∧ (∀ i, d.pos i = s i + (a.2 i).toNat) ∧ pmBound w d.pos) ↔ _
   rw [hh, ht]
   constructor
@@ -206,16 +131,10 @@ private theorem pm_emit {k : ℕ} (P : List (Instr k)) (w : List Sigma3)
     (hc : (P[pc.val]'h) = c) (s : PMPos k) (a : Action (P.length + 2) k)
     (ha : pmAction pc h c (pmLetters w s) = a)
     (hb : pmBound w (pmAdvance s a.2)) :
-    Step false (yrProgramTable P) w ⟨pc, s⟩ ⟨a.1, pmAdvance s a.2⟩ := by
+    Step false (progMachine P) w ⟨pc, s⟩ ⟨a.1, pmAdvance s a.2⟩ := by
   apply (pm_step_running P w pc h s _).mpr
   rw [hc, ha]
   exact ⟨rfl, rfl, hb⟩
-
-/-- The transition equations used for the termination argument are
-those of the imported straight-line compiler. -/
-private theorem yr_program_table_eq {k : ℕ} (P : List (Instr k)) :
-    yrProgramTable P = progMachine P := by
-  rfl
 
 private theorem yr_advance_mono {k : ℕ} (s : PMPos k) (m : PMMask k)
     (i : Fin k) : s i ≤ pmAdvance s m i := by
@@ -257,8 +176,8 @@ private theorem yr_rank_drop (P : List (Instr 2)) (w : List Sigma3)
 
 private theorem yr_program_progress (P : List (Instr 2)) (w : List Sigma3)
     (pc : Fin (P.length + 2)) (s : PMPos 2)
-    (hb : pmBound w s) (hr : (yrProgramTable P).halt pc = none) :
-    ∃ d, Step false (yrProgramTable P) w ⟨pc,s⟩ d ∧
+    (hb : pmBound w s) (hr : (progMachine P).halt pc = none) :
+    ∃ d, Step false (progMachine P) w ⟨pc,s⟩ d ∧
       pmBound w d.pos ∧ yrProgramRank P w d < yrProgramRank P w ⟨pc,s⟩ := by
   have hp : pc.val < P.length := (pm_halt_none pc).mp hr
   let c := P[pc.val]'hp
@@ -268,7 +187,7 @@ private theorem yr_program_progress (P : List (Instr 2)) (w : List Sigma3)
     have hd : pmBound w d.pos := pm_loop_bound w c s hb hl
     have ha : pmAction pc hp c (pmLetters w s) = (pc,m) := by
       unfold pmAction
-      rw [if_pos hl]
+      rw [ite_eq_left hl]
     refine ⟨d, pm_emit P w pc hp c rfl s (pc,m) ha hd, hd, ?_⟩
     apply yr_rank_drop P w ⟨pc,s⟩ d le_rfl (yr_advance_mono s m) hd
     obtain ⟨i, hi⟩ := yr_loop_moves c (pmLetters w s) hl
@@ -283,7 +202,7 @@ private theorem yr_program_progress (P : List (Instr 2)) (w : List Sigma3)
       have hbound : pmBound w d.pos := pm_done_bound w c s hb hd
       have ha : pmAction pc hp c (pmLetters w s) = (pmNext pc hp,m) := by
         unfold pmAction
-        rw [if_neg hl, if_pos hd]
+        rw [ite_eq_right hl, ite_eq_left hd]
       refine ⟨d, pm_emit P w pc hp c rfl s (pmNext pc hp,m) ha hbound, hbound, ?_⟩
       apply yr_rank_drop P w ⟨pc,s⟩ d
         (show pc.val ≤ pc.val + 1 from Nat.le_succ _) (yr_advance_mono s m) hbound
@@ -297,7 +216,7 @@ private theorem yr_program_progress (P : List (Instr 2)) (w : List Sigma3)
         simpa only [m, pmZero, Bool.toNat_false, Nat.add_zero] using hb i
       have ha : pmAction pc hp c (pmLetters w s) = (pmReject P.length,m) := by
         unfold pmAction
-        rw [if_neg hl, if_neg hd]
+        rw [ite_eq_right hl, ite_eq_right hd]
       refine ⟨d, pm_emit P w pc hp c rfl s (pmReject P.length,m) ha hbound, hbound, ?_⟩
       have hlt : pc.val < d.state.val := by
         change pc.val < P.length + 1
@@ -310,17 +229,16 @@ theorem yr_program_halts (P : List (Instr 2)) (w : List Sigma3) :
     ∃ d, Relation.ReflTransGen (Step false (progMachine P) w)
         (initial (progMachine P)) d ∧
       ∃ b : Bool, (progMachine P).halt d.state = some b := by
-  rw [← yr_program_table_eq P]
   have aux (N : ℕ) : ∀ c : Config 2 (P.length + 2),
       pmBound w c.pos → yrProgramRank P w c = N →
-        ∃ d, Relation.ReflTransGen (Step false (yrProgramTable P) w) c d ∧
-          ∃ b : Bool, (yrProgramTable P).halt d.state = some b := by
+        ∃ d, Relation.ReflTransGen (Step false (progMachine P) w) c d ∧
+          ∃ b : Bool, (progMachine P).halt d.state = some b := by
     refine Nat.strongRecOn (motive := fun N => ∀ c : Config 2 (P.length + 2),
       pmBound w c.pos → yrProgramRank P w c = N →
-        ∃ d, Relation.ReflTransGen (Step false (yrProgramTable P) w) c d ∧
-          ∃ b : Bool, (yrProgramTable P).halt d.state = some b) N ?_
+        ∃ d, Relation.ReflTransGen (Step false (progMachine P) w) c d ∧
+          ∃ b : Bool, (progMachine P).halt d.state = some b) N ?_
     intro n ih c hb he
-    cases hh : (yrProgramTable P).halt c.state with
+    cases hh : (progMachine P).halt c.state with
     | some b => exact ⟨c, Relation.ReflTransGen.refl, b, hh⟩
     | none =>
         obtain ⟨d, hs, hd, hlt⟩ := yr_program_progress P w c.state c.pos hb hh
@@ -329,7 +247,7 @@ theorem yr_program_halts (P : List (Instr 2)) (w : List Sigma3) :
           exact hlt
         obtain ⟨e, hreach, b, hhalt⟩ := ih _ hlt' d hd rfl
         exact ⟨e, hreach.head hs, b, hhalt⟩
-  exact aux _ (initial (yrProgramTable P)) (fun _ => Nat.zero_le _) rfl
+  exact aux _ (initial (progMachine P)) (fun _ => Nat.zero_le _) rfl
 
 /-! A halt exchange is sound for these terminating deterministic programs.
 No complementation closure for general multi-head automata is assumed. -/
@@ -534,10 +452,10 @@ private theorem yr_skip_many (fs : List (List Sigma3)) (hc : yrClean fs)
         · rw [he]
           exact ⟨hn, ht, fun j hj => (hrest j hj).trans (huj j hj).symm⟩
 
-private def yrPairPrefix (i j : ℕ) : List (Instr 2) :=
+def yrPairPrefix (i j : ℕ) : List (Instr 2) :=
   List.replicate i (.skipField 0) ++ List.replicate j (.skipField 1)
 
-private def yrPairProgram (i j : ℕ) : List (Instr 2) :=
+def yrPairProgram (i j : ℕ) : List (Instr 2) :=
   yrPairPrefix i j ++ [.compare 0 1]
 
 private theorem yr_two_indices (i : Fin 2) : i = 0 ∨ i = 1 := by
@@ -627,7 +545,7 @@ theorem yr_pair_program_spec (w : List Sigma3) (i j : ℕ) :
     exact (yr_pair_exec fs hclean hf i j t).mpr
       ⟨hi,hj,he,by simp [t],by simp [t]⟩
 
-private def yrCountProgram (m : ℕ) : List (Instr 2) :=
+def yrCountProgram (m : ℕ) : List (Instr 2) :=
   yrPairProgram m m ++ [.atEnd 0]
 
 /-- Theorem 2: two distinct physical heads may compare the same field without
@@ -648,7 +566,7 @@ theorem yr_count_program_spec (w : List Sigma3) (m : ℕ) :
     have hnone : (yrTape fs)[u 0]? = none := hend'.1
     rw [hu0, (yr_field_cells fs m hm).2] at hnone
     by_cases hh : m + 1 < fs.length
-    · rw [if_pos hh] at hnone
+    · rw [ite_eq_left hh] at hnone
       cases hnone
     · omega
   · intro hn
@@ -660,12 +578,12 @@ theorem yr_count_program_spec (w : List Sigma3) (m : ℕ) :
       (yr_exec_single _ _ _ _).mpr ?_⟩
     refine ⟨?_, rfl⟩
     change (yrTape fs)[yrFieldEnd fs m]? = none
-    rw [(yr_field_cells fs m hm).2, if_neg (show ¬ m + 1 < fs.length by omega)]
+    rw [(yr_field_cells fs m hm).2, ite_eq_right (show ¬ m + 1 < fs.length by omega)]
 
 /-! Finite union of failed tests. The grammar failure branch is
 outside the field comparisons, so it includes every malformed word. -/
 
-private def yrTestProgram (b : ℕ) (r : Fin (b + 1)) : List (Instr 2) :=
+def yrTestProgram (b : ℕ) (r : Fin (b + 1)) : List (Instr 2) :=
   if r.val = 0 then yrCountProgram (2 * b - 1)
   else yrPairProgram (r.val - 1) (2 * b - 1 - (r.val - 1))
 
@@ -683,7 +601,7 @@ theorem yr_test_programs_iff (b : ℕ) (hb : 1 ≤ b) (w : List Sigma3) :
     have hcount : ProgAccepts (yrCountProgram (2 * b - 1)) w := by
       have hzero : (0 : Fin (b + 1)).val = 0 := by simp
       unfold yrTestProgram at hz
-      rw [if_pos hzero] at hz
+      rw [ite_eq_left hzero] at hz
       exact hz
     have hlen := (yr_count_program_spec w (2 * b - 1)).mp hcount
     change fs.length = 2 * b - 1 + 1 at hlen
@@ -695,7 +613,7 @@ theorem yr_test_programs_iff (b : ℕ) (hb : 1 ≤ b) (w : List Sigma3) :
       have he : yrTestProgram b r = yrPairProgram i (2 * b - 1 - i) := by
         change (if i + 1 = 0 then yrCountProgram (2 * b - 1)
           else yrPairProgram (i + 1 - 1) (2 * b - 1 - (i + 1 - 1))) = _
-        rw [if_neg (by omega : i + 1 ≠ 0), Nat.add_sub_cancel]
+        rw [ite_eq_right (by omega : i + 1 ≠ 0), Nat.add_sub_cancel]
       rw [he] at ht
       simpa only [Nat.zero_add] using ((yr_pair_program_spec w i (2 * b - 1 - i)).mp ht).2.2
     exact ⟨hn,(yr_pal_iff fs b hn).mpr hm⟩
@@ -703,11 +621,11 @@ theorem yr_test_programs_iff (b : ℕ) (hb : 1 ≤ b) (w : List Sigma3) :
     have hn : fs.length = 2 * b := hw.1
     have hm := (yr_pal_iff fs b hn).mp hw.2
     by_cases hr : r.val = 0
-    · rw [yrTestProgram, if_pos hr]
+    · rw [yrTestProgram, ite_eq_left hr]
       apply (yr_count_program_spec w _).mpr
       change fs.length = 2 * b - 1 + 1
       omega
-    · rw [yrTestProgram, if_neg hr]
+    · rw [yrTestProgram, ite_eq_right hr]
       apply (yr_pair_program_spec w _ _).mpr
       have hlt := r.isLt
       refine ⟨by change r.val - 1 < fs.length; omega,

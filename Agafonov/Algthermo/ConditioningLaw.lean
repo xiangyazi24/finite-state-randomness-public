@@ -1,24 +1,26 @@
-import Agafonov.Algthermo.WindowOrder
-import Agafonov.Algthermo.PairProfileObservations
-import Agafonov.Algthermo.UniformProjection
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Indexed
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Real.Basic
+module
+public import Agafonov.Algthermo.WindowOrder
+public import Agafonov.Algthermo.PairProfileObservations
+public import Agafonov.Algthermo.UniformProjection
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Basic.Real.Basic
+@[expose] public section
 
 /-!
 # Composing finite coordinate projections
@@ -82,8 +84,7 @@ theorem projected_law_comp
         · subst b
           simp
         · simp [h, Ne.symm h]
-      simp only [pwise, Finset.sum_ite_eq', Finset.mem_univ, if_true, Function.comp_apply]
-      rfl
+      simp only [pwise, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Function.comp_apply]
 
 /-- Dropping the middle component sums over its fibers (Kamae–Weiss, Lemma O). -/
 theorem projected_law_drop_middle
@@ -315,7 +316,7 @@ private theorem projected_law_equiv
     projected_law p e b = p (e.symm b) := by
   classical
   unfold projected_law
-  have H (a : A) : e a = b ↔ a = e.symm b := e.apply_eq_iff_eq_symm_apply
+  have H (a : A) : e a = b ↔ a = e.symm b := e.eq_symm_apply.symm
   simp [H]
 
 /-- A bijective recoding preserves entropy (Kamae–Weiss, Lemma O). -/

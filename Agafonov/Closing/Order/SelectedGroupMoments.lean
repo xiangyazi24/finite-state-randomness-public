@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.ActiveQueryMoments
-import Agafonov.Closing.Order.PeriodicTape
-import Agafonov.Closing.Order.CoreWindows
+module
+public import Agafonov.Closing.Order.ActiveQueryMoments
+public import Agafonov.Closing.Order.PeriodicTape
+public import Agafonov.Closing.Order.CoreWindows
+@[expose] public section
 
 /-!
 # Selected contrast moments of a periodic group sampler
@@ -132,7 +134,7 @@ theorem selected_periodic_contrast_mean {e : ℕ → ℕ} (he : StrictMono e)
   rw [← Finset.add_sum_erase _ _ hmem]
   have hnone (j : ℕ) (hj : j ∈ (Finset.univ.image L).erase g) :
       (if S = queriedSlots L K j then v j else 0) = 0 := by
-    apply if_neg
+    apply ite_eq_right
     intro H'
     have heq := (hgroup j).mp H' |>.1
     have hlabel := congrArg (periodicLabel P o) heq

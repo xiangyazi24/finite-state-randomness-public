@@ -1,8 +1,10 @@
-import Agafonov.Holzer.UniformIndexEncoding
-import Agafonov.Holzer.BranchingProgram
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.Holzer.UniformIndexEncoding
+public import Agafonov.Holzer.BranchingProgram
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Uniform fixed-width instruction streams
@@ -18,7 +20,7 @@ noncomputable section
 
 /-- The fixed finite set of maps on a width-b state space has b^b
 elements. -/
-private theorem cwMapCard (b : ℕ) :
+theorem cwMapCard (b : ℕ) :
     Fintype.card (Fin b → Fin b) = b^b := by
   rw [Fintype.card_pi_const,Fintype.card_fin]
 
@@ -121,7 +123,7 @@ theorem cwStreamInstruction_valid (S : CWStreamSpec) (n t : ℕ)
     (∃ f, cwStreamInstruction S n t = .constMap f) ∨
     (∃ j f₀ f₁, cwStreamInstruction S n t = .queryMap j f₀ f₁) := by
   unfold cwStreamInstruction
-  rw [if_pos ht]
+  rw [ite_eq_left ht]
   unfold cwStreamDecodeDescriptor
   obtain h | h := S.descriptor_valid n t ht
   · rcases h with ⟨htag,_haddr,_hmaps,_hcode⟩

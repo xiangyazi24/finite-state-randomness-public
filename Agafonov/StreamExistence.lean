@@ -1,4 +1,6 @@
-import Agafonov.Stream
+module
+public import Agafonov.Stream
+@[expose] public section
 
 namespace Agafonov.Selector
 variable {α : Type u} {Q : Type v}

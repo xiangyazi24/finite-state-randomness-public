@@ -1,4 +1,6 @@
-import Agafonov.AlgthermoLeaves.VisibleOptimalityStageRate
+module
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityStageRate
+@[expose] public section
 
 /-!
 # Ordinary success of the visible macro gambler

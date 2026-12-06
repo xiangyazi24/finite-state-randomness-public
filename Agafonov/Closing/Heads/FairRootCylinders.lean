@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.KernelGroupProcess
-import Mathlib.Probability.UniformOn
+module
+public import Agafonov.Algthermo.KernelGroupProcess
+public import Mathlib.Probability.UniformOn
+@[expose] public section
 
 /-!
 # Finite cylinders of independent binary roots
@@ -75,11 +77,11 @@ theorem fairRoot_query_mass {I A B : Type*} [DecidableEq I] [Fintype A] [Fintype
         exact (hz (old a) (Finset.mem_image.mpr ⟨a,Finset.mem_univ _,rfl⟩)).trans (hz₀ a)
     have hwU (a : A) : w (old a) = z₀ (old a) := by
       have hno : ¬ ∃ b, fresh b = old a := fun ⟨b,hb⟩ => hdisj a b hb.symm
-      simp only [w, dif_neg hno]
+      simp only [w, dite_eq_right hno]
     have hwV (b : B) : w (fresh b) = v b := by
       have hex : ∃ j, fresh j = fresh b := ⟨b,rfl⟩
       unfold w
-      rw [dif_pos hex, hfresh (Classical.choose_spec hex)]
+      rw [dite_eq_left hex, hfresh (Classical.choose_spec hex)]
     have hUV : {z : I → Fin 2 | (∀ a, z (old a) = u a) ∧ (∀ b, z (fresh b) = v b)} =
         {z | ∀ i ∈ U ∪ V, z i = w i} := by
       ext z

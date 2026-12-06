@@ -1,4 +1,6 @@
-import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+module
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+@[expose] public section
 
 /-!
 # Increasing cutoff selection

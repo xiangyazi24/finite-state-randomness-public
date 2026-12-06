@@ -1,4 +1,6 @@
-import Agafonov.Closing.Energy.CommonMarker
+module
+public import Agafonov.Closing.Energy.CommonMarker
+@[expose] public section
 
 /-!
 # Max-product masses on return channels

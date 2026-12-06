@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.PaintedPrefixCounts
+module
+public import Agafonov.Closing.Umbrella.PaintedPrefixCounts
+@[expose] public section
 
 /-!
 # Uniform prefix estimates inside a painted stage
@@ -324,7 +326,7 @@ theorem StageAssignmentData.prefix_count_le {b : ℕ}
           data.offsets hKH hr).filter (stageHit x a w)).card : ℕ) : ℝ) = A := by
     have hcount :=
       prefixInternalHitCount_eq data filler x hx hKH hr w
-    simpa [A] using hcount
+    exact hcount
   have htotalCount :
       C = ((((Finset.range s).filter (stageHit x a w)).card : ℕ) : ℝ) := by
     dsimp [C]

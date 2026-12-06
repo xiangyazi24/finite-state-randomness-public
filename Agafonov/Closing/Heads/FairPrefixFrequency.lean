@@ -1,4 +1,6 @@
-import Agafonov.WeightedNormalAlmostSure
+module
+public import Agafonov.WeightedNormalAlmostSure
+@[expose] public section
 
 /-!
 # A frequency law from finite fair prefixes
@@ -26,7 +28,7 @@ private theorem prefixPredicate_mass_le_uniform {Ω : Type*} [MeasurableSpace Ω
   let B := Finset.univ.filter P
   have hE : {z | P (fun i => y z i.val)} = ⋃ w ∈ B, {z | (fun i => y z i.val) = w} := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · intro h
       exact ⟨_,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,rfl⟩

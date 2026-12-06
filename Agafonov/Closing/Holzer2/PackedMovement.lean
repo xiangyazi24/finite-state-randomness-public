@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.PackedBits
+module
+public import Agafonov.Closing.Holzer2.PackedBits
+@[expose] public section
 
 /-!
 # Marker crossings with interleaved high coordinates
@@ -17,7 +19,7 @@ open Agafonov.Holzer.Logspace
 def packedStop {b : ℕ} (marker : Fin b) (d : Fin (2 ^ b)) : Bool :=
   decide ((groupBit d marker).val = 1)
 
-private def crossingReset {K : ℕ} (up : Bool) (s : Fin K) : HeadProg K Unit :=
+def crossingReset {K : ℕ} (up : Bool) (s : Fin K) : HeadProg K Unit :=
   if up then incN s 2 else headSeq (lengthH s) (mvH s .left)
 
 private theorem ct_crossingReset {K : ℕ} {w : List Bool}
@@ -27,7 +29,7 @@ private theorem ct_crossingReset {K : ℕ} {w : List Bool}
         ∀ i, i ≠ s → z i = c i) := by
   cases up
   · unfold crossingReset
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     refine ct_seq (ct_lengthH s c) ?_
     intro v _ ⟨hv, hvf⟩
     refine ct_weaken (ct_dec' s v (by omega)) ?_
@@ -39,7 +41,7 @@ private theorem ct_crossingReset {K : ℕ} {w : List Bool}
     change z s = 2
     omega
 
-private def packedCrossing {K b : ℕ} (up : Bool) (marker i : Fin b)
+def packedCrossing {K b : ℕ} (up : Bool) (marker i : Fin b)
     (u s : Fin K) : HeadProg K (Bool × Bool) :=
   headSeq (clrH s) (headBind
     (scanPackedGroups (by positivity : 0 < 2 ^ b) u s (packedStop marker)
@@ -107,7 +109,7 @@ private theorem crossing_result {K b : ℕ} {w : List Bool}
       z s + groupTrack i result.1 * w.length = dest := by
     have hn : 0 < w.length := by rw [hN]; positivity
     cases up
-    · simp only [Bool.false_eq_true, if_false] at hz hs hm
+    · simp only [Bool.false_eq_true, ite_false] at hz hs hm
       have hi : 0 < groupTrack i ds := by
         by_contra h
         rw [show groupTrack i ds = 0 by omega, Nat.zero_mul, hs, Nat.zero_add] at hm
@@ -117,7 +119,7 @@ private theorem crossing_result {K b : ℕ} {w : List Bool}
       have he := congrArg (fun d : ℕ => d * w.length) hr
       simp only [Nat.add_mul, Nat.one_mul] at he
       omega
-    · simp only [if_true] at hz hs hm
+    · simp only [ite_true] at hz hs hm
       have hi : groupTrack i ds + 1 < 2 ^ ds.length := by
         by_contra h
         have hk : 2 ^ ds.length ≤ groupTrack i ds + 1 := by omega
@@ -160,12 +162,12 @@ theorem ct_packedMove {K b : ℕ} {w : List Bool}
   refine ct_bind (ct_read s c) ?_
   intro a v hb ⟨rfl, hleft, hright⟩
   by_cases he : a = (if up then .rightEnd else .leftEnd)
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     refine crossing_result up marker i hmi u s hus hmark hN v hu dest hdest ?_ hm
     cases up
     · exact hleft.mp he
     · exact hright.mp he
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     cases up
     · have hc : 1 ≤ v s := by
         by_contra h
@@ -174,7 +176,7 @@ theorem ct_packedMove {K b : ℕ} {w : List Bool}
       intro y _ ⟨hy, hyf⟩
       refine ct_ret ⟨ds, rfl, hmark, (hyf u hus).trans hu, fun _ _ => rfl, ?_, hz, hf,
         fun j _ hj => hyf j hj⟩
-      simp only [Bool.false_eq_true, if_false] at hm
+      simp only [Bool.false_eq_true, ite_false] at hm
       omega
     · have hc : v s < w.length + 1 := by
         by_contra h
@@ -183,7 +185,7 @@ theorem ct_packedMove {K b : ℕ} {w : List Bool}
       intro y _ ⟨hy, hyf⟩
       refine ct_ret ⟨ds, rfl, hmark, (hyf u hus).trans hu, fun _ _ => rfl, ?_, hz, hf,
         fun j _ hj => hyf j hj⟩
-      simp only [if_true] at hm
+      simp only [ite_true] at hm
       omega
 
 

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgDfsRow
-import Agafonov.Holzer.UnaryAlgMoveCheck
+module
+public import Agafonov.Holzer.UnaryAlgDfsRow
+public import Agafonov.Holzer.UnaryAlgMoveCheck
+@[expose] public section
 
 /-!
 # Movement vectors in register row queries
@@ -117,12 +119,12 @@ theorem moveViolations_zero (v m : Fin (n + 1) → Fin 3) :
   · intro h i
     have hz := h i.val i.isLt
     rw [bv_eq_zero _ _ (mvN_le _ _) (mvN_le _ _)] at hz
-    simp only [mvN, dif_pos i.isLt] at hz
+    simp only [mvN, dite_eq_left i.isLt] at hz
     exact ⟨fun hv hm => hz.1 ⟨congrArg Fin.val hm, congrArg Fin.val hv⟩,
       fun hv hm => hz.2 ⟨congrArg Fin.val hm, congrArg Fin.val hv⟩⟩
   · intro h i hi
     rw [bv_eq_zero _ _ (mvN_le _ _) (mvN_le _ _)]
-    simp only [mvN, dif_pos hi]
+    simp only [mvN, dite_eq_left hi]
     exact ⟨fun hm => (h ⟨i, hi⟩).1 (Fin.ext hm.2) (Fin.ext hm.1),
       fun hm => (h ⟨i, hi⟩).2 (Fin.ext hm.2) (Fin.ext hm.1)⟩
 
@@ -177,7 +179,7 @@ theorem checkMoves_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (vReg : Fin (Rn n)
           change (1 - Ex.eval (run j) (trit j (.reg vReg))) * (1 - Ex.eval (run j) (move j)) +
             (Ex.eval (run j) (trit j (.reg vReg)) - 1) * (Ex.eval (run j) (move j) - 1) = _
           rw [htrit, hm]
-          simp only [bv, mvN, dif_pos hj', h]
+          simp only [bv, mvN, dite_eq_left hj', h]
           ac_rfl
         have hlimit (a b : ℕ) (ha : a ≤ 1) (hb : b ≤ 1) : a * b ≤ W :=
           (Nat.mul_le_mul ha hb).trans (by omega)

@@ -1,12 +1,14 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
-import Agafonov.Algthermo.AdaptiveAlphabetBalance
-import Agafonov.Algthermo.AdaptiveStateDensity
-import Mathlib.Order.Filter.Finite
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+public import Agafonov.Algthermo.AdaptiveAlphabetBalance
+public import Agafonov.Algthermo.AdaptiveStateDensity
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Adaptive gambling and exponential capital
@@ -253,7 +255,7 @@ theorem adaptiveRowLogScore_eventually_bounded {b q : ℕ} (hb : 2 ≤ b)
       | zero => rfl
       | succ d ih =>
         rw [Nat.add_succ, rowLogScore_succ, ih,
-          if_neg (hno (N+d) (by omega)), add_zero]
+          ite_eq_right (hno (N+d) (by omega)), add_zero]
     refine ⟨adaptiveRowLogScore G x s N, eventually_atTop.2 ⟨N,?_⟩⟩
     intro n hn
     obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le hn

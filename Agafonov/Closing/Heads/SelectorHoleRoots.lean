@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPreparedBlockMatch
+module
+public import Agafonov.Closing.Heads.SelectorPreparedBlockMatch
+@[expose] public section
 
 /-!
 # Disjoint raw input coordinates for a withheld source block
@@ -98,7 +100,7 @@ any observed coordinate. -/
 theorem selectorHoleExterior_eq (a c t : ℕ) (raw : ℕ → Fin 2) (i : ℕ) (hi : i < t)
     (hout : i < a ∨ c ≤ i) : selectorHoleExterior a c t (fun j => raw j.val) i = raw i := by
   have h : i ∈ selectorHoleOutside a c t := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hi,hout⟩
-  simp only [selectorHoleExterior,dif_pos h]
+  simp only [selectorHoleExterior,dite_eq_left h]
 
 end
 end Agafonov.Closing.Heads

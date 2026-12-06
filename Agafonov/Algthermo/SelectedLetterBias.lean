@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.NormalOutput
-import Agafonov.NivenCounts
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.NormalOutput
+public import Agafonov.NivenCounts
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -85,8 +87,8 @@ theorem selectedPhysicalLetterDiscrepancy_rank {e : ℕ → ℕ}
     apply Finset.sum_congr rfl
     intro n _
     by_cases hn : Kamae1973.rangeIndicator e n = true
-    · simp only [f, if_pos hn, mul_one]
-    · simp only [if_neg hn, mul_zero]
+    · simp only [f, ite_eq_left hn, mul_one]
+    · simp only [ite_eq_right hn, mul_zero]
   change selectedPhysicalLetterDiscrepancy e x a N = _
   calc
     _ = selectedPhysicalLetterDiscrepancy e x a (e M) := by
@@ -129,10 +131,10 @@ theorem singletonBlockCount_frequency {b : ℕ} (x : ℕ → Fin b)
           rw [beq_iff_eq]
           simp [prefixList]
         by_cases h : x t = a
-        · simp only [blockIndicator, if_pos h, if_pos (ht.mpr h)]
+        · simp only [blockIndicator, ite_eq_left h, ite_eq_left (ht.mpr h)]
         · have hh : ¬ (prefixList (fun j => x (t + j)) [a].length == [a]) = true :=
             fun hbe => h (ht.mp hbe)
-          simp only [blockIndicator, if_neg h, if_neg hh]
+          simp only [blockIndicator, ite_eq_right h, ite_eq_right hh]
       _ = _ := (blockCount_eq_sum x [a] M).symm
   calc
     frequency (fun t => x t = a) M =

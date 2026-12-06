@@ -1,7 +1,9 @@
-import Agafonov.Becher.A3Balance
-import Agafonov.AgafonovTheorem
-import Agafonov.Algthermo.SelectorNormalRuns
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.Becher.A3Balance
+public import Agafonov.AgafonovTheorem
+public import Agafonov.Algthermo.SelectorNormalRuns
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Complete copying schedules and ordinary selections
@@ -57,7 +59,7 @@ def exchange {b : ℕ} (M : CompleteDriver a b Q) : CompleteDriver b a Q where
   start := M.start
   table p := (M.table p).swap
 
-private def exchangeCursor (c : Cursors Q) : Cursors Q :=
+def exchangeCursor (c : Cursors Q) : Cursors Q :=
   ⟨c.state,c.right,c.left⟩
 
 private theorem exchange_next {b : ℕ} (M : CompleteDriver a b Q)

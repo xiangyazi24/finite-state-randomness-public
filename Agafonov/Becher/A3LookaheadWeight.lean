@@ -1,4 +1,6 @@
-import Agafonov.Becher.A3Lookahead
+module
+public import Agafonov.Becher.A3Lookahead
+@[expose] public section
 
 /-!
 # Stationary weights of full buffers
@@ -38,7 +40,7 @@ private theorem refill_pair_bijective {α : Type} {k : ℕ} (hk : 0 < k) :
           change i.val - 1 + 1 = i.val
           omega
         have hv := congrFun hr j
-        simp only [refill,dif_pos hj,he] at hv
+        simp only [refill,dite_eq_left hj,he] at hv
         exact hv
     · let j : Fin k := ⟨k-1,by omega⟩
       have hj : j.val+1 = k := by
@@ -78,8 +80,8 @@ private theorem refillWeight_ite_congr {P Q : Prop} [Decidable P] [Decidable Q]
     (h : P ↔ Q) (z : ℝ) :
     (if P then z else 0) = (if Q then z else 0) := by
   by_cases hp : P
-  · rw [if_pos hp, if_pos (h.mp hp)]
-  · rw [if_neg hp, if_neg (fun hq => hp (h.mpr hq))]
+  · rw [ite_eq_left hp, ite_eq_left (h.mp hp)]
+  · rw [ite_eq_right hp, ite_eq_right (fun hq => hp (h.mpr hq))]
 
 /-- The incoming refill mass reduces to the consumed-letter mass.
 Use the actual finite alphabet in the indicator sums. -/
@@ -113,7 +115,7 @@ private theorem sum_refill {a k : ℕ} {Q : Type} (hk : 0 < k)
             ⟨fun h => h.1, fun h => ⟨h,rfl⟩⟩) z
       · intro V _ hV
         change (if f c = r ∧ V = W then z else 0) = 0
-        exact if_neg (fun h => hV h.2)
+        exact ite_eq_right (fun h => hV h.2)
       · intro hW
         exact (hW (Finset.mem_univ W)).elim
 
@@ -136,7 +138,7 @@ private theorem kernel_left_letters {a b : ℕ} {Q : Type}
     intro c _
     have hc : M.target p (.inr c) = none := by
       rw [M.target_eq_table_match p (.inr c), ht]
-    apply if_neg
+    apply ite_eq_right
     intro he
     have hn : (none : Option Q) = some r := hc.symm.trans he
     cases hn
@@ -168,7 +170,7 @@ private theorem kernel_right_letters {a b : ℕ} {Q : Type}
     intro c _
     have hc : M.target p (.inl c) = none := by
       rw [M.target_eq_table_match p (.inl c), ht]
-    apply if_neg
+    apply ite_eq_right
     intro he
     have hn : (none : Option Q) = some r := hc.symm.trans he
     cases hn
@@ -207,7 +209,7 @@ private theorem buffer_kernel_left {a b k l : ℕ} {Q : Type}
     rw [ht]
   rw [kernel_left_letters (fullBuffer M hk hl u₀ v₀) (p,U,V) (r,w,z) g hg]
   by_cases hv : V = z
-  · rw [if_pos hv]
+  · rw [ite_eq_left hv]
     apply Finset.sum_congr rfl
     intro c _
     have he : g c = (r,w,z) ↔ f (U ⟨0,hk⟩) = r ∧ refill U c = w := by
@@ -218,10 +220,10 @@ private theorem buffer_kernel_left {a b k l : ℕ} {Q : Type}
       · rintro ⟨hp,hu⟩
         exact Prod.ext hp (Prod.ext hu hv)
     exact @refillWeight_ite_congr _ _ (Classical.propDecidable _) _ he ((a : ℝ)⁻¹)
-  · rw [if_neg hv]
+  · rw [ite_eq_right hv]
     apply Finset.sum_eq_zero
     intro c _
-    apply if_neg
+    apply ite_eq_right
     intro he
     exact hv (congrArg (fun s : BufferedState a b k l Q => s.2.2) he)
 
@@ -248,7 +250,7 @@ private theorem buffer_kernel_right {a b k l : ℕ} {Q : Type}
     rw [ht]
   rw [kernel_right_letters (fullBuffer M hk hl u₀ v₀) (p,U,V) (r,w,z) g hg]
   by_cases hu : U = w
-  · rw [if_pos hu]
+  · rw [ite_eq_left hu]
     apply Finset.sum_congr rfl
     intro c _
     have he : g c = (r,w,z) ↔ f (V ⟨0,hl⟩) = r ∧ refill V c = z := by
@@ -259,10 +261,10 @@ private theorem buffer_kernel_right {a b k l : ℕ} {Q : Type}
       · rintro ⟨hp,hv⟩
         exact Prod.ext hp (Prod.ext hu hv)
     exact @refillWeight_ite_congr _ _ (Classical.propDecidable _) _ he ((b : ℝ)⁻¹)
-  · rw [if_neg hu]
+  · rw [ite_eq_right hu]
     apply Finset.sum_eq_zero
     intro c _
-    apply if_neg
+    apply ite_eq_right
     intro he
     exact hu (congrArg (fun s : BufferedState a b k l Q => s.2.1) he)
 
@@ -286,9 +288,9 @@ private theorem buffer_incoming_left {a b k l : ℕ} {Q : Type}
       apply Finset.sum_congr rfl
       intro U _
       rw [Finset.sum_eq_single z]
-      · rw [he U z, if_pos rfl, hA U]
+      · rw [he U z, ite_eq_left rfl, hA U]
       · intro V _ hV
-        rw [he U V, if_neg hV, mul_zero]
+        rw [he U V, ite_eq_right hV, mul_zero]
       · intro hz
         exact (hz (Finset.mem_univ z)).elim
     _ = A w * B z * (∑ U : Fin k → Fin a, ∑ c : Fin a,
@@ -321,9 +323,9 @@ private theorem buffer_incoming_right {a b k l : ℕ} {Q : Type}
       apply Finset.sum_congr rfl
       intro V _
       rw [Finset.sum_eq_single w]
-      · rw [he w V, if_pos rfl, hB V]
+      · rw [he w V, ite_eq_left rfl, hB V]
       · intro U _ hU
-        rw [he U V, if_neg hU, mul_zero]
+        rw [he U V, ite_eq_right hU, mul_zero]
       · intro hw
         exact (hw (Finset.mem_univ w)).elim
     _ = A w * B z * (∑ V : Fin l → Fin b, ∑ c : Fin b,
@@ -448,7 +450,7 @@ private theorem weight_eq_on_class {a b : ℕ} {Q : Type} [Fintype Q]
   have he := M.componentLaw_unique ha hb C hC
     (fun p => if p ∈ C then ls p else 0) ρ (hls.1 C hC) hρ
   have h := congrFun he s
-  rw [if_pos hs] at h
+  rw [ite_eq_left hs] at h
   exact h
 
 /-- Lemma 10: the component weight is the base stationary law
@@ -502,7 +504,7 @@ theorem lookaheadWeightStatement_holds : lookaheadWeightStatement := by
         · intro t ht
           have ht' : t.2.2 = s.2.2 := ht
           change 0 < π t.1 * (uniformBuffer a k t.2.1 * pointBuffer s.2.2 t.2.2)
-          simp only [pointBuffer,if_pos ht',mul_one]
+          simp only [pointBuffer,ite_eq_left ht',mul_one]
           exact mul_pos (hπpos t.1) (hApos t.2.1)
         · intro t ht
           have ht' : t.2.2 ≠ s.2.2 := ht
@@ -527,7 +529,7 @@ theorem lookaheadWeightStatement_holds : lookaheadWeightStatement := by
         · intro t ht
           have ht' : t.2.1 = s.2.1 := ht
           change 0 < π t.1 * (pointBuffer s.2.1 t.2.1 * uniformBuffer b l t.2.2)
-          simp only [pointBuffer,if_pos ht',one_mul]
+          simp only [pointBuffer,ite_eq_left ht',one_mul]
           exact mul_pos (hπpos t.1) (hBpos t.2.2)
         · intro t ht
           have ht' : t.2.1 ≠ s.2.1 := ht

@@ -1,8 +1,10 @@
-import Agafonov.Closing.Heads.PairingController
-import Agafonov.Closing.Heads.PairingLogClock
-import Agafonov.Closing.Heads.PairingMaskLaw
-import Agafonov.Closing.Heads.PolynomialCapital
-import Agafonov.Closing.Heads.PairingPrefixDominance
+module
+public import Agafonov.Closing.Heads.PairingController
+public import Agafonov.Closing.Heads.PairingLogClock
+public import Agafonov.Closing.Heads.PairingMaskLaw
+public import Agafonov.Closing.Heads.PolynomialCapital
+public import Agafonov.Closing.Heads.PairingPrefixDominance
+@[expose] public section
 
 /-!
 # Polynomial rate of the three-head alarm capital

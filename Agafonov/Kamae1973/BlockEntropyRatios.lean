@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.ZeroEntropyDisjoint
-import Agafonov.Kamae1973.CompleteDeterminism
+module
+public import Agafonov.Kamae1973.ZeroEntropyDisjoint
+public import Agafonov.Kamae1973.CompleteDeterminism
+@[expose] public section
 
 /-!
 # Entropy-rate block ratios

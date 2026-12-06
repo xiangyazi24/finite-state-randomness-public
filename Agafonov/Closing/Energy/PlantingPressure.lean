@@ -1,9 +1,11 @@
-import Agafonov.Closing.Energy.PlantingDeficits
-import Agafonov.Closing.Energy.PlantingDensity
-import Agafonov.Closing.Energy.DeficitFamilyRates
-import Agafonov.Closing.Energy.CommonMarker
-import Agafonov.Algthermo.AutomatonDimensionJump
-import Agafonov.Algthermo.TropicalPressureEnvelope
+module
+public import Agafonov.Closing.Energy.PlantingDeficits
+public import Agafonov.Closing.Energy.PlantingDensity
+public import Agafonov.Closing.Energy.DeficitFamilyRates
+public import Agafonov.Closing.Energy.CommonMarker
+public import Agafonov.Algthermo.AutomatonDimensionJump
+public import Agafonov.Algthermo.TropicalPressureEnvelope
+@[expose] public section
 
 /-!
 # The negative-temperature word bound
@@ -77,11 +79,11 @@ theorem negativeNormal_wordBound {b d : ℕ} (hb : 2 ≤ b)
   let S : Finset (Fin p → ReturnLetter v) := {W}
   let r (X : Fin p → ReturnLetter v) : ℝ := if X = W then 1 else 0
   have hr (X) : 0 ≤ r X := by dsimp only [r]; split_ifs <;> norm_num
-  have hS (X) (hx : X ∉ S) : r X = 0 := if_neg (fun h => hx (Finset.mem_singleton.mpr h))
+  have hS (X) (hx : X ∉ S) : r X = 0 := ite_eq_right (fun h => hx (Finset.mem_singleton.mpr h))
   let R : PlantingLaw (Fin p → ReturnLetter v) returnMacroLength :=
     supportedPlantingLaw S r hr hS (by simp [S,r])
   have hRS (X : Fin p → ReturnLetter v) (hx : X ∉ S) : R.mass X = 0 := hS X hx
-  have hRW : R.mass W = 1 := if_pos rfl
+  have hRW : R.mass W = 1 := ite_eq_left rfl
   let Q := baseReturnMacroLaw hb hv.1 p
   have hQ : ∀ X : Fin p → ReturnLetter v, 0 < Q.mass X := baseReturnMacroLaw_pos hb hv.1
   obtain ⟨D,hD,hcenter,hsecond⟩ := exists_plantingDensity_secondMoment Q R hQ S hRS

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.ComplexitySixteenIII
-import Agafonov.Holzer.SubsetSimulation
+module
+public import Agafonov.Holzer.ComplexitySixteenIII
+public import Agafonov.Holzer.SubsetSimulation
+@[expose] public section
 
 /-!
 # Nonuniform comparisons with polynomial advice

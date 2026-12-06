@@ -1,4 +1,6 @@
-import Agafonov.AlgthermoLeaves.VisibleOptimalityConstants
+module
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityConstants
+@[expose] public section
 
 /-!
 # Visible optimality theorem

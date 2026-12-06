@@ -1,5 +1,7 @@
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Product weights and binary resampling
@@ -22,7 +24,7 @@ theorem finiteWordWeights_tsum {A : Type*} (f : A → ℝ≥0∞) (n : ℕ) :
   | zero => simp [tsum_fintype]
   | succ n ih =>
     rw [← (Fin.consEquiv (fun _ : Fin (n+1) => A)).tsum_eq
-      (fun w => ∏ i, f (w i)),ENNReal.tsum_prod']
+      (fun w => ∏ i, f (w i)),tsum_prod']
     simp only [Fin.consEquiv_apply,Fin.prod_univ_succ,Fin.cons_zero,Fin.cons_succ]
     simp_rw [ENNReal.tsum_mul_left,ih,ENNReal.tsum_mul_right,pow_succ']
 
@@ -59,7 +61,7 @@ theorem finiteWordWeights_resample {A : Type*} (f : A → ℝ≥0∞)
       ← mul_pow,ENNReal.mul_inv_cancel (by norm_num) (by norm_num),one_pow]
   change (∑' p : (Fin n → A) × (Fin n → Fin 2), M (wordLetterEquiv e n (P p))) =
     ∑' p : (Fin n → A) × (Fin n → Fin 2), M (P p) at hswap
-  rw [ENNReal.tsum_prod',ENNReal.tsum_prod'] at hswap
+  rw [tsum_prod',tsum_prod'] at hswap
   calc
     _ = ∑' a : Fin n → A, ∑' b : Fin n → Fin 2, M (wordLetterEquiv e n (P (a,b))) := by
       apply tsum_congr

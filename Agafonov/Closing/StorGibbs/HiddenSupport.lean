@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.ClosedClasses
-import Agafonov.FiniteStationary
+module
+public import Agafonov.Closing.StorGibbs.ClosedClasses
+public import Agafonov.FiniteStationary
+@[expose] public section
 
 /-!
 # Closed classes of the hidden transition matrix

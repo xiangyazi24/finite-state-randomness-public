@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AffineMomentEstimates
+module
+public import Agafonov.Algthermo.AffineMomentEstimates
+@[expose] public section
 
 /-!
 # Residuals on a finite past-context sample
@@ -37,7 +39,7 @@ theorem exists_context_projection {C D : Type*} (I : Finset ℕ)
   intro t ht
   have hx : ∃ s ∈ I, d s = d t := ⟨t, ht, rfl⟩
   have H := Classical.choose_spec hx
-  simpa only [f, dif_pos hx] using h _ H.1 t ht H.2
+  simpa only [f, dite_eq_left hx] using h _ H.1 t ht H.2
 
 /-- The coarse residual correlates with a binary observable on its
 retained phase block. The early sample costs at most one quarter per point. -/
@@ -80,7 +82,7 @@ theorem block_residual_test_bound {C D : Type*} (I E : Finset ℕ)
   have hagree (t : ℕ) (ht : t ∈ I) (htE : t ∉ E) : u t = g (d t) := by
     have hx : ∃ s, s ∈ I ∧ s ∉ E ∧ d s = d t := ⟨t, ht, htE, rfl⟩
     obtain ⟨hs, hsE, hst⟩ := Classical.choose_spec hx
-    simpa only [g, dif_pos hx] using (hclean _ hs hsE _ ht htE hst).symm
+    simpa only [g, dite_eq_left hx] using (hclean _ hs hsE _ ht htE hst).symm
   let a := fun t => v t - empiricalFiberMean I v d (d t)
   let b := fun t => empiricalFiberMean I v d (d t) - empiricalFiberMean I v c (c t)
   have hzero : (∑ t ∈ I, a t * g (d t)) = 0 :=
@@ -102,13 +104,13 @@ theorem block_residual_test_bound {C D : Type*} (I E : Finset ℕ)
         apply Finset.sum_le_sum
         intro t ht
         by_cases htE : t ∈ E
-        · rw [if_pos htE, abs_mul]
+        · rw [ite_eq_left htE, abs_mul]
           have hdiff := (abs_sub _ _).trans (add_le_add (hu t ht) (hg (d t)))
           calc
             _ ≤ 1 * (1 + 1) := mul_le_mul
               (empiricalCentered_abs_le I v d hv t ht) hdiff (abs_nonneg _) zero_le_one
             _ = _ := by norm_num
-        · rw [if_neg htE, hagree t ht htE, sub_self, mul_zero, abs_zero]
+        · rw [ite_eq_right htE, hagree t ht htE, sub_self, mul_zero, abs_zero]
       _ = _ := by
         have heq : I.filter (fun t => t ∈ E) = E := by
           ext t

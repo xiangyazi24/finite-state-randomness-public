@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.BlindDrift
-import Agafonov.Algthermo.QuotaReplayQueue
-import Agafonov.Algthermo.SelectorCycles
-import Agafonov.RecurrentComponent
+module
+public import Agafonov.Closing.Heads.BlindDrift
+public import Agafonov.Algthermo.QuotaReplayQueue
+public import Agafonov.Algthermo.SelectorCycles
+public import Agafonov.RecurrentComponent
+@[expose] public section
 
 /-!
 # A common entrance word for the erased blind chain

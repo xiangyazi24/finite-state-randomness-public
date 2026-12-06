@@ -1,11 +1,13 @@
-import Agafonov.Holzer.UniformDescentBounds
-import Agafonov.Holzer.UniformDescentCorrect
-import Agafonov.Holzer.UniformDescentReg
-import Agafonov.Holzer.UniformHeightReg
-import Agafonov.Holzer.UniformNCStream
-import Agafonov.Holzer.UniformFormulaLabels
-import Agafonov.Holzer.UniformIndexedArithmetic
-import Agafonov.Holzer.UniformRegToIndexed
+module
+public import Agafonov.Holzer.UniformDescentBounds
+public import Agafonov.Holzer.UniformDescentCorrect
+public import Agafonov.Holzer.UniformDescentReg
+public import Agafonov.Holzer.UniformHeightReg
+public import Agafonov.Holzer.UniformNCStream
+public import Agafonov.Holzer.UniformFormulaLabels
+public import Agafonov.Holzer.UniformIndexedArithmetic
+public import Agafonov.Holzer.UniformRegToIndexed
+@[expose] public section
 
 /-!
 # Uniform formulas give uniform constant-width streams

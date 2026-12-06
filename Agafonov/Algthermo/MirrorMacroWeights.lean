@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.MirrorMacroGambler
-import Mathlib.Tactic.FinCases
-import Agafonov.Algthermo.StorageMassBounds
+module
+public import Agafonov.Algthermo.MirrorMacroGambler
+public import Mathlib.Tactic.FinCases
+public import Agafonov.Algthermo.StorageMassBounds
+@[expose] public section
 
 /-! Weights within one buffered macro. A matching macro uses the
 matched wager at every position; an unmatched macro has at most one
@@ -41,7 +43,7 @@ private theorem macroPositionWeight_low_spec {k : ℕ} (ε : ℚ) (he : ε ≤ 1
     have hh : macroPositionWeight ε v (some a) i = 1 - ε := by
       change mirrorWagerWeight ε (if (∀ j < i, v j = macroWordReverse a j) then
         some (macroWordReverse a i) else none) (v i) = 1 - ε
-      rw [if_pos H, E, mirror_weight_some, if_pos rfl]
+      rw [ite_eq_left H, E, mirror_weight_some, ite_eq_left rfl]
     rw [hh] at h
     linarith
   · have hh : macroPositionWeight ε v (some a) i = 1/2 := by
@@ -91,7 +93,7 @@ theorem macroPositionWeight_prod_ge {k : ℕ} (ε : ℚ) (hp : 0 ≤ ε) (he : �
       exact (Finset.mem_erase.mp hi).1 (macroPositionWeight_low_unique ε he v top hlow hbad)
     have hprod : (1/2 : ℚ)^(S.erase j).card ≤ ∏ i ∈ S.erase j, W i := by
       rw [← Finset.prod_const]
-      exact Finset.prod_le_prod (fun _ _ => by norm_num) hg
+      exact Finset.prod_le_prod₀ (fun _ _ => by norm_num) hg
     have hf : (1/2 : ℚ)^S.card ≤ (1/2 : ℚ)^(S.erase j).card := by
       apply pow_le_pow_of_le_one (by norm_num) (by norm_num)
       exact Finset.card_le_card (Finset.erase_subset _ _)
@@ -104,7 +106,7 @@ theorem macroPositionWeight_prod_ge {k : ℕ} (ε : ℚ) (hp : 0 ≤ ε) (he : �
       exact le_of_not_gt (fun hi' => h ⟨i,hi,hi'⟩)
     have hprod : (1/2 : ℚ)^S.card ≤ ∏ i ∈ S, W i := by
       rw [← Finset.prod_const]
-      exact Finset.prod_le_prod (fun _ _ => by norm_num) hg
+      exact Finset.prod_le_prod₀ (fun _ _ => by norm_num) hg
     exact (mul_le_of_le_one_left (by positivity) (he.trans (by norm_num))).trans hprod
 
 private theorem mirrorWeight_floor (ε : ℚ) (he : ε ≤ 1/2)

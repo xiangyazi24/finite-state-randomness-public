@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgInitHeader
+module
+public import Agafonov.Holzer.UnaryAlgInitHeader
+@[expose] public section
 
 /-!
 # Bounded initialization for the unary hierarchy
@@ -15,7 +17,7 @@ open Agafonov.Holzer Agafonov.Holzer.Diag
 
 variable {n B W M : ℕ}
 
-private def divideCode (n : ℕ) : RMCmd (Rn n) n :=
+def divideCode (n : ℕ) : RMCmd (Rn n) n :=
   assign (envR n) (rX n) (.div (.reg (rX n)) (.reg (rE0 n)))
 
 private theorem divideCode_run (w e x : ℕ) (he : 0 < e) (hcap : e ≤ W) (hx : x ≤ W) :
@@ -65,7 +67,7 @@ private theorem cutoffScan_exec {R S : ℕ} (r : Fin R) (c d : RMCmd R S)
     RMExec B W M (cmpCScan r c d d m) s t := by
   induction m generalizing s with
   | zero =>
-    rw [if_neg (Nat.not_lt_zero _)] at hh
+    rw [ite_eq_right (Nat.not_lt_zero _)] at hh
     by_cases hz : s.reg r = 0
     · rw [s.setReg_self r 0 hz] at hh
       exact RMExec.ifZ_z hz hh
@@ -75,7 +77,7 @@ private theorem cutoffScan_exec {R S : ℕ} (r : Fin R) (c d : RMCmd R S)
       exact RMExec.ifZ_nz (Nat.pos_of_ne_zero hz) (RMExec.seq hc hh)
   | succ m ih =>
     by_cases hz : s.reg r = 0
-    · rw [if_pos (by omega), s.setReg_self r 0 hz] at hh
+    · rw [ite_eq_left (by omega), s.setReg_self r 0 hz] at hh
       exact RMExec.ifZ_z hz hh
     · have hlt : (s.setReg r (s.reg r - 1)).reg r < m ↔ s.reg r < m + 1 := by
         simp only [RMState.setReg, Function.update_self]; omega
@@ -83,7 +85,7 @@ private theorem cutoffScan_exec {R S : ℕ} (r : Fin R) (c d : RMCmd R S)
         simpa only [hlt, RMState.setReg_setReg] using hh)
       exact RMExec.ifZ_nz (Nat.pos_of_ne_zero hz) (RMExec.seq (RMExec.dec _ _) h')
 
-private def seedHeadsCmd (n : ℕ) : ℕ → RMCmd (Rn n) n
+def seedHeadsCmd (n : ℕ) : ℕ → RMCmd (Rn n) n
   | 0 => .skip
   | j + 1 => .seq (seedHeadsCmd n j) (setC (rHd n j) j)
 
@@ -154,12 +156,12 @@ theorem initCmd_run (c : RMCmd (Rn n) n) (hW : 2 ≤ W)
     by_cases hg : initCutoff n B e ≤ W
     · have hp := prepareCmd_run (B := B) (M := M) W e hW ((initCutoff_heads he).trans hg)
       obtain ⟨t, hQ, hc⟩ := hnext e j he hj hg (rm_exec_inv hp hready)
-      refine ⟨t, by simpa only [if_pos hg] using hQ, cutoffScan_exec _ _ _ _ _ _ ?_⟩
-      rw [if_neg (htest.mpr hg), hreset]
+      refine ⟨t, by simpa only [ite_eq_left hg] using hQ, cutoffScan_exec _ _ _ _ _ _ ?_⟩
+      rw [ite_eq_right (htest.mpr hg), hreset]
       exact RMExec.seq hp hc
-    · refine ⟨ready, by simpa only [if_neg hg] using header_reject (n := n) W e,
+    · refine ⟨ready, by simpa only [ite_eq_right hg] using header_reject (n := n) W e,
         cutoffScan_exec _ _ _ _ _ _ ?_⟩
-      rw [if_pos (by by_contra hn; exact hg (htest.mp hn)), hreset]
+      rw [ite_eq_left (by by_contra hn; exact hg (htest.mp hn)), hreset]
       exact RMExec.skip _
   obtain ⟨t, ht, htail⟩ := hfinish
   exact ⟨e, j, t, he, hj, ht, RMExec.seq (hhead.exec _) (RMExec.seq (hload.exec _)

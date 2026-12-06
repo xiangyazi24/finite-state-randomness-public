@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.StorageRun
+module
+public import Agafonov.Algthermo.StorageRun
+@[expose] public section
 
 /-! A finite control trace can restart at an observed cut on the unread suffix. -/
 

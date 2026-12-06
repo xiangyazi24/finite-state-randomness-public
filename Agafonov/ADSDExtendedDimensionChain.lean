@@ -1,5 +1,7 @@
-import Agafonov.ADSDExtendedSupportedBaseline
-import Agafonov.ADSDExtendedNullLetter
+module
+public import Agafonov.ADSDExtendedSupportedBaseline
+public import Agafonov.ADSDExtendedNullLetter
+@[expose] public section
 
 /-!
 # The extended-real dimension chain for non-point-mass laws

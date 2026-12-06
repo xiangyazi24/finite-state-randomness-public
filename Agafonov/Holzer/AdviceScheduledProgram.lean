@@ -1,5 +1,7 @@
-import Agafonov.Holzer.AdviceScheduledSlots
-import Agafonov.Holzer.HeadsTrackCore
+module
+public import Agafonov.Holzer.AdviceScheduledSlots
+public import Agafonov.Holzer.HeadsTrackCore
+@[expose] public section
 
 /-!
 # Scheduled uniform machines as constant-width programs
@@ -14,7 +16,7 @@ namespace Agafonov.Holzer
 
 noncomputable section
 
-private def adviceAdvance {k q n : ℕ} (M : HolzerMachine Bool k q)
+def adviceAdvance {k q n : ℕ} (M : HolzerMachine Bool k q)
     (p : AdviceAddress k n) (s : AdviceStatus q)
     (v : AdviceBits k) : AdviceStatus q := by
   classical
@@ -41,7 +43,7 @@ private theorem advice_advance_step {k q : ℕ} (M : HolzerMachine Bool k q)
       (adviceView c.pos (adviceBit (HolzerBPInput w) c.pos)) u := ⟨a,he⟩
   have hchoose : Classical.choose hex = a :=
     hd _ _ _ _ (Classical.choose_spec hex) he
-  simp only [adviceAdvance,dif_pos hex,hchoose,ha.2.1]
+  simp only [adviceAdvance,dite_eq_left hex,hchoose,ha.2.1]
 
 private theorem advice_advance_blocked {k q : ℕ}
     (M : HolzerMachine Bool k q) (w : List Bool) (t : ℕ)
@@ -55,13 +57,13 @@ private theorem advice_advance_blocked {k q : ℕ}
       (adviceView c.pos (adviceBit (HolzerBPInput w) c.pos)) a := by
     rw [advice_view_actual]
     exact (Logspace.heads_uniform_blocked M w t c).mp hb
-  simp only [adviceAdvance,dif_neg hn]
+  simp only [adviceAdvance,dite_eq_right hn]
 
-private def adviceCommit {k q n : ℕ} (M : HolzerMachine Bool k q)
+def adviceCommit {k q n : ℕ} (M : HolzerMachine Bool k q)
     (p : AdviceAddress k n) : AdviceLayer n (AdviceWork k q) :=
   fun z => .relay (adviceReady (adviceAdvance M p z.1 z.2))
 
-private def adviceMacro {k q n : ℕ} (M : HolzerMachine Bool k q)
+def adviceMacro {k q n : ℕ} (M : HolzerMachine Bool k q)
     (p : AdviceAddress k n) : List (AdviceLayer n (AdviceWork k q)) :=
   adviceReads p ++ [adviceCommit M p]
 
@@ -97,7 +99,7 @@ private theorem advice_macro_det {k q n : ℕ} (M : HolzerMachine Bool k q)
     subst f
     trivial
 
-private def adviceLayers {k q : ℕ} (M : HolzerMachine Bool k q)
+def adviceLayers {k q : ℕ} (M : HolzerMachine Bool k q)
     (hP : HolzerP (HolzerUniformExecution M)) (n : ℕ) :
     ℕ → List (AdviceLayer n (AdviceWork k q))
   | 0 => []

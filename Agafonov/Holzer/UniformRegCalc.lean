@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegPrims
+module
+public import Agafonov.Holzer.UniformRegPrims
+@[expose] public section
 
 /-!
 # Calculus of register-computable functions
@@ -83,14 +85,14 @@ theorem RegComp.table {f : (Fin r → ℕ) → ℕ} (hf : RegComp r f) (t : ℕ 
       (RegComp.indEq hf (RegComp.const r i.val)))
   refine RegComp.of_eq (fun a => ?_) h
   by_cases ha : f a < n
-  · rw [if_pos ha, Finset.sum_eq_single (⟨f a, ha⟩ : Fin n)]
+  · rw [ite_eq_left ha, Finset.sum_eq_single (⟨f a, ha⟩ : Fin n)]
     · simp
     · intro i _ hi
       have : f a ≠ i.val := fun e => hi (Fin.ext e.symm)
       simp [this]
     · intro hh
       exact absurd (Finset.mem_univ _) hh
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     apply Finset.sum_eq_zero
     intro i _
     have : f a ≠ i.val := by

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootFiniteFiber
+module
+public import Agafonov.Closing.Heads.FairRootFiniteFiber
+@[expose] public section
 
 /-!
 # Uniform tests under a finite bijective encoding
@@ -28,7 +30,7 @@ theorem fairRoot_encodedFiber_le {I J A : Type*} [DecidableEq I] [Fintype J]
   let E (v : Q → Fin 2) : Set (I → Fin 2) := P v ∩ {z | test v (e (fun j => z (a j)))}
   have hlocal (v : Q → Fin 2) (x y : I → Fin 2) (h : ∀ i ∈ Q, x i = y i) : x ∈ P v ↔ y ∈ P v := by
     have H (i : Q) := h i.val i.property
-    simp only [P,Set.mem_setOf_eq,H]
+    simp only [P,Set.mem_ofPred_eq,H]
   have hrow (v : Q → Fin 2) : μ (E v) ≤ μ (P v)*B := by
     let W := (Finset.univ : Finset A).filter (test v)
     let C (w : A) : Set (I → Fin 2) := P v ∩ {z | ∀ j, z (a j) = (e.symm w) j}
@@ -67,7 +69,7 @@ theorem fairRoot_encodedFiber_le {I J A : Type*} [DecidableEq I] [Fintype J]
   have hsum : ∑' v, μ (P v) = 1 := by rw [← measure_iUnion hdis hmeas,hun,measure_univ]
   calc
     _ ≤ ∑' v, μ (E v) := (measure_mono hsub).trans (measure_iUnion_le _)
-    _ ≤ ∑' v, μ (P v)*B := ENNReal.tsum_le_tsum hrow
+    _ ≤ ∑' v, μ (P v)*B := tsum_le_tsum hrow
     _ = B := by rw [ENNReal.tsum_mul_right,hsum,one_mul]
 
 

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Energy.WeightedTupleExpectation
+module
+public import Agafonov.Closing.Energy.WeightedTupleExpectation
+@[expose] public section
 
 /-!
 # Deficit windows and countable covariance
@@ -90,14 +92,14 @@ theorem returnWindowCount_sq_hasSum {Ω J : Type*} [Fintype J]
         simpa only [returnWindow_indicator_sq] using hE i
       have hc := returnWindow_indicator_cov_hasSum hq (hE i) (hE i) hprod
       have he : p - p ^ 2 = p * (1 - p) := by ring
-      simpa only [Z, M, if_pos rfl, he] using hc
+      simpa only [Z, M, ite_eq_left rfl, he] using hc
     · have hc := returnWindow_indicator_cov_hasSum hq (hE i) (hE j) (hPair i j h)
-      simpa only [Z, M, if_neg h, sub_self] using hc
+      simpa only [Z, M, ite_eq_right h, sub_self] using hc
   have hdiag (i : J) : (∑ j, M i j) = p * (1 - p) := by
     rw [Finset.sum_eq_single i]
-    · simp only [M, if_pos rfl]
+    · simp only [M, ite_eq_left rfl]
     · intro j _ hj
-      exact if_neg (Ne.symm hj)
+      exact ite_eq_right (Ne.symm hj)
     · intro hi
       exact (hi (Finset.mem_univ i)).elim
   have hSum : HasSum (fun x => ∑ i, ∑ j, q x * (Z i x * Z j x))
@@ -206,7 +208,7 @@ theorem returnWindow_product_hasSum {Ω : Type*} (n : ℕ)
   classical
   induction n with
   | zero =>
-      letI : Unique (Fin 0 → Ω) :=
+      let : Unique (Fin 0 → Ω) :=
         { default := fun i => i.elim0
           uniq := fun _ => funext fun i => i.elim0 }
       simpa only [Fin.prod_univ_zero] using
@@ -243,9 +245,9 @@ theorem returnWindow_product_hasSum {Ω : Type*} (n : ℕ)
 private theorem returnWindow_prod_select {J : Type*} [Fintype J] [DecidableEq J]
     (f : J → ℝ) (j : J) : (∏ i, if i = j then f i else 1) = f j := by
   rw [Finset.prod_eq_single j]
-  · exact if_pos rfl
+  · exact ite_eq_left rfl
   · intro i _ hi
-    exact if_neg hi
+    exact ite_eq_right hi
   · intro hj
     exact (hj (Finset.mem_univ j)).elim
 
@@ -253,8 +255,8 @@ private theorem returnWindow_singleton_hasSum {Ω : Type*} (q : Ω → ℝ) (u :
     HasSum (fun x => q x * returnWindowIndicator (fun x => x = u) x) (q u) := by
   classical
   have h := hasSum_single (f := fun x => q x * returnWindowIndicator (fun x => x = u) x)
-    u (fun x hx => by simp only [returnWindowIndicator, if_neg hx, mul_zero])
-  simpa only [returnWindowIndicator, if_pos rfl, if_true, mul_one] using h
+    u (fun x hx => by simp only [returnWindowIndicator, ite_eq_right hx, mul_zero])
+  simpa only [returnWindowIndicator, ite_eq_left rfl, ite_true, mul_one] using h
 
 private theorem returnWindowIndicator_nonneg {Ω : Type*} (E : Ω → Prop) (x : Ω) :
     0 ≤ returnWindowIndicator E x := by
@@ -273,8 +275,8 @@ theorem returnWindow_iid_event_hasSum {Ω : Type*} {ℓ : Ω → ℝ} (P : Plant
   let a : Fin n → ℝ := fun i => if i = j then P.mass u else 1
   have h (i : Fin n) : HasSum (f i) (a i) := by
     by_cases h : i = j
-    · simpa only [f, a, I, if_pos h] using returnWindow_singleton_hasSum P.mass u
-    · simpa only [f, a, if_neg h, mul_one] using P.total
+    · simpa only [f, a, I, ite_eq_left h] using returnWindow_singleton_hasSum P.mass u
+    · simpa only [f, a, ite_eq_right h, mul_one] using P.total
   have h0 (i : Fin n) (x : Ω) : 0 ≤ f i x := by
     unfold f
     apply mul_nonneg (P.nonneg x)
@@ -302,12 +304,12 @@ theorem returnWindow_iid_pair_hasSum {Ω : Type*} {ℓ : Ω → ℝ} (P : Planti
   have h (i : Fin n) : HasSum (f i) (a i) := by
     by_cases hij : i = j
     · subst i
-      simpa only [f, a, I, if_pos rfl, if_true, if_neg hjk, mul_one] using
+      simpa only [f, a, I, ite_eq_left rfl, ite_true, ite_eq_right hjk, mul_one] using
         returnWindow_singleton_hasSum P.mass u
     · by_cases hik : i = k
-      · simpa only [f, a, I, if_neg hij, if_pos hik, one_mul] using
+      · simpa only [f, a, I, ite_eq_right hij, ite_eq_left hik, one_mul] using
           returnWindow_singleton_hasSum P.mass u
-      · simpa only [f, a, if_neg hij, if_neg hik, mul_one] using P.total
+      · simpa only [f, a, ite_eq_right hij, ite_eq_right hik, mul_one] using P.total
   have h0 (i : Fin n) (x : Ω) : 0 ≤ f i x := by
     unfold f
     apply mul_nonneg (P.nonneg x) (mul_nonneg ?_ ?_) <;>
@@ -367,10 +369,10 @@ theorem returnWindow_iid_event_expectation {Ω : Type*} {ℓ : Ω → ℝ}
       by_cases h : y j = u
       · have hy : y ∈ S := h
         rw [Set.indicator_of_mem hy]
-        simp only [returnWindowIndicator, if_pos h, mul_one, f]
+        simp only [returnWindowIndicator, ite_eq_left h, mul_one, f]
       · have hy : y ∉ S := h
         rw [Set.indicator_of_notMem hy]
-        simp only [returnWindowIndicator, if_neg h, mul_zero]
+        simp only [returnWindowIndicator, ite_eq_right h, mul_zero]
     _ = ∑' y : S, f y.val := by rw [tsum_subtype]
     _ = ∑' z : Fin n → Ω, f (j.insertNth u z) := by
       exact (e.tsum_eq (fun y : S => f y.val)).symm

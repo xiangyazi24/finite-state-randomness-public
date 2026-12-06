@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPhysicalRootCoupling
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalRootCoupling
+@[expose] public section
 
 /-!
 # Matched physical stage histories and their free root cylinders

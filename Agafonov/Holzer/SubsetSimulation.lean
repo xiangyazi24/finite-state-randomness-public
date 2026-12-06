@@ -1,5 +1,10 @@
-import Agafonov.Holzer.NonuniformSubset
-import Mathlib.Data.Fintype.Sum
+module
+public import Agafonov.Holzer.NonuniformSubset
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 /-!
 # Uniform subset simulation
@@ -51,7 +56,7 @@ private theorem subDecision_accept {α : Type} {k q : ℕ}
     (M : HolzerMachine α k q) (S : Finset (Fin q)) (v : HolzerView α k)
     (h : subAcceptHere M S v) : subDecision M S v = subTerminal true := by
   unfold subDecision
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 private theorem subDecision_reject {α : Type} {k q : ℕ}
     (M : HolzerMachine α k q) (S : Finset (Fin q)) (v : HolzerView α k)
@@ -59,7 +64,7 @@ private theorem subDecision_reject {α : Type} {k q : ℕ}
     (hm : ¬ ∃ m, HolzerSubsetMotion M.instruction S v m) :
     subDecision M S v = subTerminal false := by
   unfold subDecision
-  rw [if_neg ha, dif_neg hm]
+  rw [ite_eq_right ha, dite_eq_right hm]
 
 private theorem subDecision_pending {α : Type} {k q : ℕ}
     (M : HolzerMachine α k q) (S : Finset (Fin q)) (v : HolzerView α k)
@@ -68,7 +73,7 @@ private theorem subDecision_pending {α : Type} {k q : ℕ}
     subDecision M S v = subPending (holzerSubsetTargets M.instruction S v) m := by
   have hex : ∃ u, HolzerSubsetMotion M.instruction S v u := ⟨m,hm⟩
   unfold subDecision
-  rw [if_neg ha, dif_pos hex]
+  rw [ite_eq_right ha, dite_eq_left hex]
   exact congrArg (subPending (holzerSubsetTargets M.instruction S v))
     (holzerSubsetMotion_unique (Classical.choose_spec hex) hm)
 
@@ -175,11 +180,11 @@ private theorem subUniform_oneWay {α : Type} {k q : ℕ}
           change (if subAllowed M m then some (.inl S,m) else none) =
             some ((subControlCode k q).symm a.1,a.2) at hp
           by_cases h : subAllowed M m
-          · rw [if_pos h] at hp
+          · rw [ite_eq_left h] at hp
             have hm := congrArg Prod.snd (Option.some.inj hp)
             rw [← hm]
             exact h hw i
-          · rw [if_neg h] at hp
+          · rw [ite_eq_right h] at hp
             cases hp
       | inr b =>
           change none = some ((subControlCode k q).symm a.1,a.2) at hp
@@ -279,7 +284,7 @@ private theorem subPending_step {α : Type} {k q : ℕ}
     rw [hc] at hp
     change (if subAllowed M m then some (.inl S,m) else none) =
       some (subDecode d,u) at hp
-    rw [if_pos ha] at hp
+    rw [ite_eq_left ha] at hp
     have he := Option.some.inj hp
     have hv : m = u :=
       congrArg (fun p : SubControl k q × (Fin k → HolzerDir) => p.2) he
@@ -290,7 +295,7 @@ private theorem subPending_step {α : Type} {k q : ℕ}
     rw [hc]
     change (if subAllowed M m then some (.inl S,m) else none) =
       some (subDecode d,m)
-    rw [if_pos ha,hs]
+    rw [ite_eq_left ha,hs]
 
 private theorem subTerminal_blocked {α : Type} {k q : ℕ}
     (M : HolzerMachine α k q) (w : List α) (t : ℕ)
@@ -328,7 +333,7 @@ private theorem subPending_exists {α : Type} {k q : ℕ}
     rw [hc,(subControlCode k q).symm_apply_apply]
     change (if subAllowed M m then some ((Sum.inl S : SubControl k q),m) else none) =
       some ((Sum.inl S : SubControl k q),m)
-    rw [if_pos ha]
+    rw [ite_eq_left ha]
   obtain ⟨d,hd⟩ := HolzerLocalStep_exists (subUniformInstruction M) w c a hen
   exact ⟨d,a,subUniformInstruction M,rfl,hd⟩
 

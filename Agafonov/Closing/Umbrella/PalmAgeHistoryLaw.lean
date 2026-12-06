@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.AbramovAgeHistoryTable
-import Agafonov.Kamae1973.AbramovFiniteEntropyTools
-import Agafonov.Kamae1973.InducedCapRefinement
+module
+public import Agafonov.Kamae1973.AbramovAgeHistoryTable
+public import Agafonov.Kamae1973.AbramovFiniteEntropyTools
+public import Agafonov.Kamae1973.InducedCapRefinement
+@[expose] public section
 
 /-!
 # Finite Palm age and history laws
@@ -89,8 +91,8 @@ private theorem returnPalmMixedJoint_eq_pushforward
       (∀ i : Fin p,
           returnRecapLetter K (d i.castSucc) = z.1 i) ∧
         returnRecapLetter L (d (Fin.last p)) = z.2
-  · rw [if_pos h, if_pos (hiff.mp h)]
-  · rw [if_neg h, if_neg (fun hp => h (hiff.mpr hp))]
+  · rw [ite_eq_left h, ite_eq_left (hiff.mp h)]
+  · rw [ite_eq_right h, ite_eq_right (fun hp => h (hiff.mpr hp))]
 
 /-- The mixed Palm joint table is nonnegative because it is a finite
 pushforward of the nonnegative capped block law. -/
@@ -181,8 +183,8 @@ private theorem returnPalmMixedJoint_sameCap
       apply Finset.sum_congr rfl
       intro d _
       by_cases hd : d = Fin.snoc v b
-      · rw [if_pos ((hcond d).2 hd), if_pos hd]
-      · rw [if_neg (fun h => hd ((hcond d).1 h)), if_neg hd]
+      · rw [ite_eq_left ((hcond d).2 hd), ite_eq_left hd]
+      · rw [ite_eq_right (fun h => hd ((hcond d).1 h)), ite_eq_right hd]
     _ = (inducedCappedLaw μ K hρ).law (p + 1) (Fin.snoc v b) := by
       simp
 
@@ -293,9 +295,9 @@ theorem returnPalmMixedJoint_first
         intro d _
         by_cases hfirst : ∀ i : Fin p,
             returnRecapLetter K (d i.castSucc) = v i
-        · rw [if_pos hfirst, if_pos ((hprefix d).mp hfirst)]
-        · rw [if_neg hfirst,
-            if_neg (fun h => hfirst ((hprefix d).mpr h))]
+        · rw [ite_eq_left hfirst, ite_eq_left ((hprefix d).mp hfirst)]
+        · rw [ite_eq_right hfirst,
+            ite_eq_right (fun h => hfirst ((hprefix d).mpr h))]
       _ = ∑ z : (Fin p → Fin (D + 1)) × Fin (D + 1),
           if returnRecapBlock K (Fin.init (returnPalmSameCapEquiv p D z)) = v
           then lamProfile.law (p + 1) (returnPalmSameCapEquiv p D z) else 0 :=
@@ -318,7 +320,7 @@ theorem returnPalmMixedJoint_first
         apply Finset.sum_congr rfl
         intro w _
         by_cases hw : returnRecapBlock K w = v
-        · simp only [if_pos hw]
+        · simp only [ite_eq_left hw]
           exact lamProfile.prefix_consistent p w
         · simp [hw]
   calc

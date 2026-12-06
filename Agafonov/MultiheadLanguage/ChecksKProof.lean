@@ -1,9 +1,11 @@
-import Agafonov.MultiheadLanguage.ChecksK
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.SplitIfs
+module
+public import Agafonov.MultiheadLanguage.ChecksK
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.SplitIfs
+@[expose] public section
 
 /-!
 # The cell equations for the witness language
@@ -106,7 +108,7 @@ private theorem trackSlice_getD {K : ℕ} (w : List (SigmaK K))
 private theorem trackSlice_getD_lt {K : ℕ} (w : List (SigmaK K))
     (start track len q : ℕ) (hq : q < len) :
     (trackSlice w start track len).getD q 2 = trackAt w (start + q) track := by
-  rw [trackSlice_getD, if_pos hq]
+  rw [trackSlice_getD, ite_eq_left hq]
 
 /-- In-range trackAt is the track of the corresponding list cell. -/
 private theorem trackAt_eq_track {K : ℕ} {w : List (SigmaK K)}
@@ -524,7 +526,7 @@ theorem langK_iff_checks : langKChecksStatement := by
               (4 * n * m - n * ((m + i - m) * (m + i - m - 1)))
           else []) =
         scaleWord (y (m + i)) (4 * n * m - n * (i * (i - 1)))
-      rw [if_neg hj0, if_neg hjm, if_pos hjupper]
+      rw [ite_eq_right hj0, ite_eq_right hjm, ite_eq_left hjupper]
       simp only [Nat.add_sub_cancel_left]
     have htrack0 :
         ∀ (p : ℕ) (hp : p < w.length), track w[p] 0 = (y 0).getD p 2 := by

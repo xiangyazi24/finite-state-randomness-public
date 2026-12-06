@@ -1,7 +1,9 @@
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Logic.Relation
+module
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Logic.Relation
+@[expose] public section
 
 /-!
 # One-way multi-head finite automata recognizing languages

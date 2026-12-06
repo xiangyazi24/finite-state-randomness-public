@@ -1,7 +1,9 @@
-import Agafonov.Holzer.BranchingProgram
-import Agafonov.Holzer.LemmaTwo
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.Holzer.BranchingProgram
+public import Agafonov.Holzer.LemmaTwo
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Configuration slots for layered branching programs

@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.MirrorStageGeometry
-import Agafonov.NivenCounts
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.Algthermo.MirrorStageGeometry
+public import Agafonov.NivenCounts
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-! Within-word occurrence counts for the lexicographic stages and their mirrors. -/
 
@@ -189,7 +191,7 @@ theorem mirrorWordRank_bit (w : Word) (i : Nat) (hi : i < w.length) :
       Nat.testBit_two_pow_mul_add _ (mirrorWordRank_lt w)]
     cases i with
     | zero =>
-      simp only [Nat.sub_zero, lt_self_iff_false, if_false, List.getElem_cons_zero]
+      simp only [Nat.sub_zero, lt_self_iff_false, ite_false, List.getElem_cons_zero]
       have hb := b.isLt
       rcases (show b.val = 0 ∨ b.val = 1 by omega) with hh | hh
       · have he : b = 0 := Fin.ext hh
@@ -200,7 +202,7 @@ theorem mirrorWordRank_bit (w : Word) (i : Nat) (hi : i < w.length) :
       have hlt : i < w.length := by simpa using hi
       have h' : w.length-1-i < w.length := by omega
       have h'' : w.length-(i+1) = w.length-1-i := by omega
-      simp only [if_pos h', h'', List.getElem_cons_succ]
+      simp only [ite_eq_left h', h'', List.getElem_cons_succ]
       exact ih i hlt
 
 /-- The actual letters in a slice of a lexicographic word. -/
@@ -334,12 +336,14 @@ private theorem lexStageStartCount_split (j M r : Nat) (w : Word)
       ∑ u ∈ Finset.range (j-r),
         ((Finset.range M).filter (fun m => lexWordSlice j m (r+u) w.length = w)).card := by
   rw [lexStageStartCount, finiteWordStartCount, sum_range_mul_eq_blocks, Finset.sum_comm]
-  simp only [finiteWordWindow, lexWordSlice]
   have hd : j = r+(j-r) := by omega
   conv_lhs =>
     arg 1
     rw [hd]
-  simp only [Finset.sum_range_add, Nat.add_assoc, Finset.card_eq_sum_ones, Finset.sum_filter]
+  simp only [Finset.sum_range_add, Finset.card_eq_sum_ones]
+  simp_rw [Finset.sum_filter]
+  simp only [finiteWordWindow, lexWordSlice, Nat.add_assoc]
+  rfl
 
 /-- Before the end of a stage, the scaled occurrence-count error is bounded by the
 within-word geometric error and the number of uncounted boundary starts. -/
@@ -541,14 +545,14 @@ theorem stageHalf_error (j n : Nat) (w : Word) (d : Bool)
     have H' : 2^w.length*(2^j*(w.length-1)+j) ≤ (2^w.length*w.length)*2^j :=
       H.trans_eq (by ac_rfl)
     cases d
-    · simpa only [Bool.false_eq_true, if_false] using (by
+    · simpa only [Bool.false_eq_true, ite_false] using (by
         have h := lexStageStartCount_discrepancy j n w hw hr hn
         dsimp only at h
         rw [stageHalfError, Nat.add_mul, Nat.mul_assoc]
         rw [Nat.pow_succ] at h
         omega : 2^w.length*lexStageStartCount j n w ≤ n+stageHalfError w*2^j ∧
           n ≤ 2^w.length*lexStageStartCount j n w+stageHalfError w*2^j)
-    · simpa only [if_true] using (by
+    · simpa only [ite_true] using (by
         have h := reverseLexStageStartCount_discrepancy j n w hw hr hn
         dsimp only at h
         rw [stageHalfError, Nat.add_mul, Nat.mul_assoc]

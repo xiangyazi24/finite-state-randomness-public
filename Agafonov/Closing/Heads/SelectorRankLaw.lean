@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorRankBlocks
-import Agafonov.Closing.Heads.FairRootCylinders
+module
+public import Agafonov.Closing.Heads.SelectorRankBlocks
+public import Agafonov.Closing.Heads.FairRootCylinders
+@[expose] public section
 
 /-!
 # Fair word cylinders of a fixed selected count

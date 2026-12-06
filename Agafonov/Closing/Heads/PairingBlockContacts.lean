@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingDataBlock
-import Agafonov.Closing.Heads.PairingDataCells
+module
+public import Agafonov.Closing.Heads.PairingDataBlock
+public import Agafonov.Closing.Heads.PairingDataCells
+@[expose] public section
 
 /-!
 # Charging finite block skips to distinct physical contacts

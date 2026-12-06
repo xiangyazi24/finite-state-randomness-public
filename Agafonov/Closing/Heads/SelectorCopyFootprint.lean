@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.SelectorCopyRoots
-import Agafonov.Algthermo.SelectorFreshWords
-import Agafonov.Closing.Heads.SelectorRankLaw
-import Agafonov.Closing.Heads.FairRootPredictable
+module
+public import Agafonov.Closing.Heads.SelectorCopyRoots
+public import Agafonov.Algthermo.SelectorFreshWords
+public import Agafonov.Closing.Heads.SelectorRankLaw
+public import Agafonov.Closing.Heads.FairRootPredictable
+@[expose] public section
 
 /-!
 # Root footprint at a stopped selector-copy word
@@ -70,15 +72,15 @@ private theorem selectorConsumed_before {q : ℕ} (S : Selector (Fin 2) (Fin q))
   have hplen := S.select_length_le s p
   have hvlen := S.select_length_le (S.step (S.run s p) a) v
   by_cases hs : S.keep (S.run s p) = true
-  · rw [if_pos hs]
+  · rw [ite_eq_left hs]
     conv_rhs => rw [he,Selector.select_append]
-    simp only [List.length_append,Selector.select,if_pos hs,List.length_cons]
+    simp only [List.length_append,Selector.select,ite_eq_left hs,List.length_cons]
     omega
-  · rw [if_neg hs]
+  · rw [ite_eq_right hs]
     have hnew : (S.select s w).length =
         (S.select s p).length+(S.select (S.step (S.run s p) a) v).length := by
       conv_lhs => rw [he,Selector.select_append]
-      simp only [Selector.select,if_neg hs,List.length_append]
+      simp only [Selector.select,ite_eq_right hs,List.length_append]
     have hwlen : w.length = p.length+v.length+1 := by
       conv_lhs => rw [he]
       simp only [List.length_append,List.length_cons,Nat.add_assoc]
@@ -105,13 +107,13 @@ theorem selectorCopyQueries_even_fresh {q : ℕ} (S : Selector (Fin 2) (Fin q)) 
   change selectorCopyRoot S s g p = _ at hj
   unfold selectorCopyRoot at hj
   by_cases hb : S.keep (S.run s p) = true
-  · rw [if_pos hb] at hj
+  · rw [ite_eq_left hb] at hj
     have hpos := firstRoot_rank_le g (S.select s p).length i (Sum.inl.inj hj)
     change (if S.keep (S.run s p) then _ else _) at H
-    rw [if_pos hb,h] at H
+    rw [ite_eq_left hb,h] at H
     change (S.select s p).length < 2*a at H
     omega
-  · rw [if_neg hb] at hj
+  · rw [ite_eq_right hb] at hj
     cases hj
 
 /-- A discarded root whose address is at least the discarded count
@@ -127,12 +129,12 @@ theorem selectorCopyQueries_discard_fresh {q : ℕ} (S : Selector (Fin 2) (Fin q
   change selectorCopyRoot S s g p = _ at hj
   unfold selectorCopyRoot at hj
   by_cases hb : S.keep (S.run s p) = true
-  · rw [if_pos hb] at hj
+  · rw [ite_eq_left hb] at hj
     cases hj
-  · rw [if_neg hb] at hj
+  · rw [ite_eq_right hb] at hj
     have h₁ := Sum.inr.inj hj
     change (if S.keep (S.run s p) then _ else _) at H
-    rw [if_neg hb,h₁] at H
+    rw [ite_eq_right hb,h₁] at H
     omega
 
 end

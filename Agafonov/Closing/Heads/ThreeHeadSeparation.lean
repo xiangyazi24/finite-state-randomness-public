@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingCapitalRate
-import Agafonov.Closing.Heads.PairingDimension
+module
+public import Agafonov.Closing.Heads.PairingCapitalRate
+public import Agafonov.Closing.Heads.PairingDimension
+@[expose] public section
 
 /-!
 # Adaptive three-head separation

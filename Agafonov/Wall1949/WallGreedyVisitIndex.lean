@@ -1,4 +1,6 @@
-import Agafonov.Wall1949.WallGreedyOrder
+module
+public import Agafonov.Wall1949.WallGreedyOrder
+@[expose] public section
 
 /-!
 # Visit indices of states in Wall's greedy cycle
@@ -57,12 +59,12 @@ private theorem wallOdd_val_mod_local (H : ℕ) (p : Fin (2 * H)) :
   rw [wallOdd_val_if]
   by_cases hp : p.val < H
   · have hlt : 2 * p.val + 1 < 2 * H := by omega
-    rw [if_pos hp, Nat.mod_eq_of_lt hlt]
+    rw [ite_eq_left hp, Nat.mod_eq_of_lt hlt]
   · have hge : H ≤ p.val := by omega
     have hlt : 2 * (p.val - H) + 1 < 2 * H := by omega
     have hdecomp :
         2 * p.val + 1 = 2 * H + (2 * (p.val - H) + 1) := by omega
-    rw [if_neg hp, hdecomp, Nat.add_mod]
+    rw [ite_eq_right hp, hdecomp, Nat.add_mod]
     simp [Nat.mod_eq_of_lt hlt]
 
 private theorem wallEven_val_mod_local (H : ℕ) (p : Fin (2 * H)) :
@@ -70,11 +72,11 @@ private theorem wallEven_val_mod_local (H : ℕ) (p : Fin (2 * H)) :
   rw [wallEven_val_if]
   by_cases hp : p.val < H
   · have hlt : 2 * p.val < 2 * H := by omega
-    rw [if_pos hp, Nat.mod_eq_of_lt hlt]
+    rw [ite_eq_left hp, Nat.mod_eq_of_lt hlt]
   · have hge : H ≤ p.val := by omega
     have hlt : 2 * (p.val - H) < 2 * H := by omega
     have hdecomp : 2 * p.val = 2 * H + 2 * (p.val - H) := by omega
-    rw [if_neg hp, hdecomp, Nat.add_mod]
+    rw [ite_eq_right hp, hdecomp, Nat.add_mod]
     simp [Nat.mod_eq_of_lt hlt]
 
 private theorem wallGreedy_odd_parent_value (n : ℕ) (hn : 1 ≤ n)
@@ -189,7 +191,7 @@ theorem wallGreedy_odd_visit_index (n : ℕ) (hn : 1 ≤ n)
       (lt_of_le_of_lt hk hminlt) htlt (hkv.trans htval.symm)
     omega
   have hstep := wallGreedy_step n (min i j)
-  rw [if_neg hnot] at hstep
+  rw [ite_eq_right hnot] at hstep
   have hnext : (wallGreedy n (min i j + 1)).val = s := by
     have h := congrArg Fin.val hstep
     rw [hOddCandidate] at h
@@ -265,7 +267,7 @@ theorem wallGreedy_even_visit_index (n : ℕ) (hn : 1 ≤ n)
     wallGreedy_even_parent_value n hn s hs heven
       (wallGreedy n (max i j)) (by rw [← hhalf]; exact hcur)
   have hstep := wallGreedy_step n (max i j)
-  rw [if_pos hvisit] at hstep
+  rw [ite_eq_left hvisit] at hstep
   have hnext : (wallGreedy n (max i j + 1)).val = s := by
     have h := congrArg Fin.val hstep
     rw [hEvenCandidate] at h

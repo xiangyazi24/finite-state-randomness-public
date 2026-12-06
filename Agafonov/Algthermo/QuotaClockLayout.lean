@@ -1,11 +1,13 @@
-import Agafonov.Algthermo.QuotaFiniteControl
-import Agafonov.Algthermo.QuotaTiming
-import Agafonov.Algthermo.AffineCycleBuffers
-import Agafonov.Algthermo.AffineMacroNormality
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Finset.Sort
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.QuotaFiniteControl
+public import Agafonov.Algthermo.QuotaTiming
+public import Agafonov.Algthermo.AffineCycleBuffers
+public import Agafonov.Algthermo.AffineMacroNormality
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

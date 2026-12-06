@@ -1,4 +1,6 @@
-import Agafonov.Becher.A3Line
+module
+public import Agafonov.Becher.A3Line
+@[expose] public section
 
 /-!
 # Universal fairness through line schedules
@@ -146,12 +148,13 @@ private theorem relabel_reaches_iff (M : CompleteDriver a b Q) (e : Q ≃ R)
         M.Adj (e.symm r) (e.symm s) := by
       apply (M.relabel_adj_iff e (e.symm r) (e.symm s)).mp
       simpa using hrs
-    have hh := Relation.ReflTransGen.lift e.symm hstep h
+    have hh := Relation.ReflTransGen.lift e.symm hstep _ _ h
+    change Relation.ReflTransGen M.Adj (e.symm (e p)) (e.symm (e q)) at hh
     change Relation.ReflTransGen M.Adj p q
     simpa only [Equiv.symm_apply_apply] using hh
   · intro h
     exact Relation.ReflTransGen.lift e
-      (fun r s hrs => (M.relabel_adj_iff e r s).mpr hrs) h
+      (fun r s hrs => (M.relabel_adj_iff e r s).mpr hrs) _ _ h
 
 private theorem relabel_closed_iff (M : CompleteDriver a b Q) (e : Q ≃ R)
     (D : Set R) : (M.relabel e).ClosedClass D ↔ M.ClosedClass (e ⁻¹' D) := by
@@ -298,7 +301,7 @@ private theorem componentWeight_nonneg (M : CompleteDriver a b Q)
   · obtain ⟨C,hC,hp⟩ := h
     have hh := (hπ.1 C hC).2.1 p hp
     change 0 < (if p ∈ C then π p else 0) at hh
-    rw [if_pos hp] at hh
+    rw [ite_eq_left hp] at hh
     exact hh.le
   · rw [hπ.2 p h]
 
@@ -311,7 +314,7 @@ private theorem universalEdgeFair_of_positive_stateFair {a b : ℕ} (ha : 0 < a)
     UniversalEdgeFair x y := by
   classical
   intro q M
-  letI : Fintype M.LegalEdge := Fintype.ofFinite _
+  let : Fintype M.LegalEdge := Fintype.ofFinite _
   obtain ⟨π,hπ,hbase⟩ := h q M
   obtain ⟨le,hle,hline⟩ := M.line.stateFair_of_universal x y h
   have hw := (positiveAlphabetLineWeight_holds a b ha hb q M π le hπ hle).2
@@ -326,7 +329,7 @@ private theorem universalEdgeFair_of_positive_stateFair {a b : ℕ} (ha : 0 < a)
     have hlim (c : Fin a ⊕ Fin b) :
         Tendsto (M.edgeFrequency x y p c) atTop (𝓝 (if seen c then L else 0)) := by
       by_cases hc : seen c
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         let e : M.LegalEdge := ⟨(p,c),hallowed c hc⟩
         have hvisit : ∃ t, (M.line.run x y t).state = some e := by
           obtain ⟨t,ht⟩ := hc
@@ -335,7 +338,7 @@ private theorem universalEdgeFair_of_positive_stateFair {a b : ℕ} (ha : 0 < a)
         have he : le (some e) = L := hw e
         rw [he] at hh
         exact hh
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
         exact tendsto_const_nhds.congr (fun t => (M.edge_unseen_frequency x y p c hc t).symm)
     have hsum := tendsto_finsetSum Finset.univ (fun c _ => hlim c)
     have hs : Tendsto (M.stateFrequency x y p) atTop
@@ -356,8 +359,8 @@ private theorem universalEdgeFair_of_positive_stateFair {a b : ℕ} (ha : 0 < a)
     have hdiff (c : Fin a ⊕ Fin b) :
         0 ≤ (if M.allowed p c then L else 0) - (if seen c then L else 0) := by
       by_cases hc : seen c
-      · rw [if_pos hc, if_pos (hallowed c hc), sub_self]
-      · rw [if_neg hc, sub_zero]
+      · rw [ite_eq_left hc, ite_eq_left (hallowed c hc), sub_self]
+      · rw [ite_eq_right hc, sub_zero]
         split
         · exact hL
         · exact le_rfl
@@ -368,7 +371,7 @@ private theorem universalEdgeFair_of_positive_stateFair {a b : ℕ} (ha : 0 < a)
     refine ⟨L, ?_⟩
     intro c hc
     have hh := hzero c (Finset.mem_univ c)
-    rw [if_pos hc] at hh
+    rw [ite_eq_left hc] at hh
     have he : (if seen c then L else 0) = L := (sub_eq_zero.mp hh).symm
     have hf := hlim c
     rwa [he] at hf

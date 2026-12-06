@@ -1,4 +1,6 @@
-import Agafonov.ADSDExtendedGale
+module
+public import Agafonov.ADSDExtendedGale
+@[expose] public section
 
 /-!
 # Extended-real finite-state exponent sets
@@ -109,7 +111,7 @@ theorem extendedFiniteStateSuccessExponents_eq_finiteStateSuccessExponents_of_fu
       finiteStateSuccessExponents α x := by
   ext s
   simp only [extendedFiniteStateSuccessExponents, finiteStateSuccessExponents,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hs_nonneg, Q, hQ, G, hrat, hsuccess⟩
     exact ⟨hs_nonneg, Q, hQ, G, hrat,
@@ -129,7 +131,7 @@ theorem extendedFiniteStateStrongSuccessExponents_eq_finiteStateStrongSuccessExp
       finiteStateStrongSuccessExponents α x := by
   ext s
   simp only [extendedFiniteStateStrongSuccessExponents,
-    finiteStateStrongSuccessExponents, Set.mem_setOf_eq]
+    finiteStateStrongSuccessExponents, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hs_nonneg, Q, hQ, G, hrat, hsuccess⟩
     exact ⟨hs_nonneg, Q, hQ, G, hrat,

@@ -1,7 +1,9 @@
 -- Agafonov/MultiheadLanguage/AnBnLower.lean
-import Agafonov.MultiheadLanguage.DefinitionFive
-import Mathlib.Data.Fintype.Card
-import Mathlib.Logic.Function.Basic
+module
+public import Agafonov.MultiheadLanguage.DefinitionFive
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Logic.Function.Basic
+@[expose] public section
 
 /-!
 # The one-head lower bound for equal unary blocks

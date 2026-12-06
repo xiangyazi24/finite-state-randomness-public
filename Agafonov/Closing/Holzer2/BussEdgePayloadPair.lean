@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussEdgePayload
+module
+public import Agafonov.Closing.Holzer2.BussEdgePayload
+@[expose] public section
 
 /-!
 # Read both normalized Buss slots

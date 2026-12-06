@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.CorrelatedJoining
-import Agafonov.Kamae1973.PairGenericPainting
-import Agafonov.Kamae1973.CollectiveContradiction
-import Agafonov.Kamae1973.EntropyIncrements
+module
+public import Agafonov.Kamae1973.CorrelatedJoining
+public import Agafonov.Kamae1973.PairGenericPainting
+public import Agafonov.Kamae1973.CollectiveContradiction
+public import Agafonov.Kamae1973.EntropyIncrements
+@[expose] public section
 
 /-!
 # Condition one implies complete determinism

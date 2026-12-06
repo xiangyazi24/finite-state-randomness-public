@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.PlantingExpectation
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Analysis.Normed.Group.InfiniteSum
+module
+public import Agafonov.Closing.Energy.PlantingExpectation
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+@[expose] public section
 
 /-!
 # Planting for countable laws with finite length moment

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.CounterSelectionProduct
-import Agafonov.Algthermo.CounterWordEntropy
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.CounterSelectionProduct
+public import Agafonov.Algthermo.CounterWordEntropy
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Exact mass of a counter selection product
@@ -42,12 +44,12 @@ private theorem selectionEarly_decision {m : ℕ} (P : CounterSelector m)
         (fun H => by rw [hτ] at H; cases H) hmin
     have hD := Control.selectionDecision_of_snapshot P x hr c hsnap
     have hflag : selectionFlagAt P x n t r=none :=
-      if_neg (fun H => H.2 hf)
-    simp only [selectionRememberedDecision,hflag,if_pos hτ,Option.getD_none]
+      ite_eq_right (fun H => H.2 hf)
+    simp only [selectionRememberedDecision,hflag,ite_eq_left hτ,Option.getD_none]
     exact hD.symm
   · have hflag : selectionFlagAt P x n t r=some (P.decision (prefixList x r)) :=
-      if_pos ⟨hτ,hf⟩
-    simp only [selectionRememberedDecision,hflag,if_pos hτ,Option.getD_some]
+      ite_eq_left ⟨hτ,hf⟩
+    simp only [selectionRememberedDecision,hflag,ite_eq_left hτ,Option.getD_some]
 
 private theorem selectionRead_decision {m : ℕ} (P : CounterSelector m)
     {B : ℕ} (hB : P.toCounterMachine.control.Bounded B)
@@ -70,7 +72,7 @@ private theorem selectionRead_decision {m : ℕ} (P : CounterSelector m)
       exact M.selectionLate_minimal hB w hc
     have hsnap : M.snapshot P.timing w r=some c :=
       M.selectionSnapshot_of_minimal P.timing w hc (fun _ => hs) hmin
-    rw [selectionRememberedDecision,if_neg hτ]
+    rw [selectionRememberedDecision,ite_eq_right hτ]
     exact (Control.selectionDecision_of_snapshot P x hr c hsnap).symm
 
 private theorem selectionFlag_silent {m : ℕ} (P : CounterSelector m)
@@ -82,10 +84,10 @@ private theorem selectionFlag_silent {m : ℕ} (P : CounterSelector m)
   have hf := P.toCounterMachine.control.not_firstReadRank_after_silent (prefixList x n) hc
   by_cases hτ : P.timing = .early
   · have H : selectionFlagAt P x n (t+1) r=some (P.decision (prefixList x r)) :=
-      if_pos ⟨hτ,hf⟩
-    rw [if_pos hτ,H,selectionEarly_decision P x c hc hτ]
-  · have H : selectionFlagAt P x n (t+1) r=none := if_neg (fun H => hτ H.1)
-    rw [if_neg hτ,H]
+      ite_eq_left ⟨hτ,hf⟩
+    rw [ite_eq_left hτ,H,selectionEarly_decision P x c hc hτ]
+  · have H : selectionFlagAt P x n (t+1) r=none := ite_eq_right (fun H => hτ H.1)
+    rw [ite_eq_right hτ,H]
 
 private theorem selectionState_succ {m : ℕ} {Q : Type}
     (P : CounterSelector m) (F : WeightedGambler fairLaw Q) (x : Tape) (r : ℕ) :
@@ -95,11 +97,11 @@ private theorem selectionState_succ {m : ℕ} {Q : Type}
       else F.run F.start (selectedWord P.decision (prefixList x r)) := by
   rw [selectedWord_tape_succ]
   by_cases h : P.decision (prefixList x r)=true
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     change F.machine.run F.start (selectedWord P.decision (prefixList x r)++[x r]) =
       F.step (F.machine.run F.start (selectedWord P.decision (prefixList x r))) (x r)
     exact F.machine.run_append F.start (selectedWord P.decision (prefixList x r)) [x r]
-  · simp only [if_neg h,List.append_nil]
+  · simp only [ite_eq_right h,List.append_nil]
 
 theorem selectionTrace_silent_step {C : Type} (M : Control C)
     (w : Word) (t r : ℕ) (c d : C)
@@ -161,7 +163,7 @@ theorem selectionGambler_annotated_trace {m : ℕ} {Q : Type} [Fintype Q]
         have hfirst : M.firstReadRank w 0 0 := by
           intro u hu
           omega
-        exact if_neg (fun H => H.2 hfirst)
+        exact ite_eq_right (fun H => H.2 hfirst)
       rw [hq,hf]
       rfl
   | succ t ih =>
@@ -207,7 +209,7 @@ theorem selectionGambler_annotated_trace {m : ℕ} {Q : Type} [Fintype Q]
           selectionRead_decision P hB x c hc hs
         have hf : f (t+1) (r+1)=none := by
           have H := M.firstReadRank_after_read hB w hc
-          exact if_neg (fun h => h.2 H)
+          exact ite_eq_right (fun h => h.2 H)
         have hq := selectionState_succ P F x r
         have hmove : A.advance z (some (x r))=
             some (selectionLift P d (q (r+1)) (f (t+1) (r+1))) := by
@@ -293,7 +295,7 @@ theorem selectionGambler_wagerProduct {m : ℕ} {Q : Type} [Fintype Q]
   have hdef : G.toCounterMachine.control.Defined G.timing w :=
     selectionGambler_defined P F W hB x n hd
   unfold CounterGambler.wordMass mass
-  rw [if_pos hdef]
+  rw [ite_eq_left hdef]
   calc
     _ = ∏ i : Fin w.length,v i.val := by
       apply Finset.prod_congr rfl
@@ -303,7 +305,8 @@ theorem selectionGambler_wagerProduct {m : ℕ} {Q : Type} [Fintype Q]
       obtain ⟨c,f,hc,hg⟩ := selectionGambler_snapshot P F W hB x n i.val hd hr
       have hD := Control.selectionDecision_of_snapshot P x hr c hc
       let q := F.run F.start (selectedWord P.decision (prefixList x i.val))
-      have ha : w.get i=x i.val := by simp [w,prefixList]
+      have ha : w.get i=x i.val :=
+        List.getElem_ofFn (f := fun j : Fin n => x j) i.isLt
       change ((G.toCounterMachine.control.snapshot P.timing w i.val).map
         (fun c => ((G.bet c.1 (signs c.2)).weight (w.get i) : ℝ))).getD 0 = v i.val
       change G.toCounterMachine.control.snapshot P.timing w i.val =
@@ -323,9 +326,9 @@ theorem selectionGambler_wagerProduct {m : ℕ} {Q : Type} [Fintype Q]
             (if P.decision (prefixList x i.val) then F.wager q (x i.val) else 1/2)
           rw [← hD]
           by_cases h : P.decision (prefixList x i.val)=true
-          · simp only [if_pos h]
+          · simp only [ite_eq_left h]
             exact hW q _
-          · simp only [if_neg h]
+          · simp only [ite_eq_right h]
             norm_num [selectionFairWager]
     _ = _ := congrArg (fun k : ℕ => ∏ i : Fin k,v i.val) (prefix_length x n)
 
@@ -378,12 +381,12 @@ theorem selectionGambler_mass_eq {m : ℕ} {Q : Type} [Fintype Q]
         from selectedWord_tape_succ _ _ _]
       by_cases h : P.decision (prefixList x n)=true
       · have hsub : n+1-((u n).length+1)=n-(u n).length := by omega
-        simp only [v,if_pos h,List.length_append,List.length_singleton,hsub]
+        simp only [v,ite_eq_left h,List.length_append,List.length_singleton,hsub]
         rw [selectionFiniteMass_snoc]
         ring
       · have hn : (u n).length≤n := selectedWord_tape_length_le _ _ _
         have hsub : n+1-(u n).length=(n-(u n).length)+1 := by omega
-        simp only [v,if_neg h,List.append_nil,hsub,pow_succ]
+        simp only [v,ite_eq_right h,List.append_nil,hsub,pow_succ]
         ring
 
 end

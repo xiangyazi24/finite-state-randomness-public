@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.ErgodicBlockPainting
-import Agafonov.Kamae1973.SpliceDefinitions
-import Agafonov.Kamae1973.FiniteVectorBalance
-import Mathlib.Order.LiminfLimsup
+module
+public import Agafonov.Kamae1973.ErgodicBlockPainting
+public import Agafonov.Kamae1973.SpliceDefinitions
+public import Agafonov.Kamae1973.FiniteVectorBalance
+public import Mathlib.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Painted sequences for the fixed-accuracy ergodic approximation

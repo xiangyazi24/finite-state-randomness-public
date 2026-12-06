@@ -1,10 +1,12 @@
-import Agafonov.Wall1949.WallConcatLocalDiscrepancy
-import Agafonov.Wall1949.WallConditionG
-import Agafonov.Wall1949.WallDeBruijnGrowth
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallConcatLocalDiscrepancy
+public import Agafonov.Wall1949.WallConditionG
+public import Agafonov.Wall1949.WallDeBruijnGrowth
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 
 /-!

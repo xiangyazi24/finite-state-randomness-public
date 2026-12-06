@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.CopyOutputCylinders
-import Agafonov.Closing.Heads.CopyOutputUpper
-import Agafonov.Closing.Heads.FlaggedCopyTape
-import Agafonov.Algthermo.AdaptiveGambling
+module
+public import Agafonov.Closing.Heads.CopyOutputCylinders
+public import Agafonov.Closing.Heads.CopyOutputUpper
+public import Agafonov.Closing.Heads.FlaggedCopyTape
+public import Agafonov.Algthermo.AdaptiveGambling
+@[expose] public section
 
 /-!
 # Assembling the flag-and-copy witness

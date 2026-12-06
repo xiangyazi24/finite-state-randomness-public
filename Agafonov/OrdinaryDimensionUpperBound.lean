@@ -1,4 +1,6 @@
-import Agafonov.BlockGamblerRealization
+module
+public import Agafonov.BlockGamblerRealization
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

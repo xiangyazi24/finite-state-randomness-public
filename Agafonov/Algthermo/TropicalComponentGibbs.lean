@@ -1,8 +1,10 @@
 -- Agafonov/Algthermo/TropicalComponentGibbs.lean
 -- Agafonov/Algthermo/TropicalComponentGibbs.lean
-import Agafonov.Algthermo.TropicalComponentPressure
-import Agafonov.Algthermo.TropicalGibbsLaws
-import Mathlib.Topology.MetricSpace.Basic
+module
+public import Agafonov.Algthermo.TropicalComponentPressure
+public import Agafonov.Algthermo.TropicalGibbsLaws
+public import Mathlib.Topology.MetricSpace.Basic
+@[expose] public section
 
 /-!
 # Gibbs laws and pressure comparison for tropical components

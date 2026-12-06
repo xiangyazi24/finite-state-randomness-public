@@ -1,11 +1,13 @@
-import Agafonov.MatrixNormality.ProbabilisticBettingAutomaton
-import Agafonov.MatrixNormality.NormalMatrixConvergence
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.MatrixNormality.ProbabilisticBettingAutomaton
+public import Agafonov.MatrixNormality.NormalMatrixConvergence
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Exponential convergence of probabilistic expected capital
@@ -30,7 +32,7 @@ noncomputable def pbaFinEquiv {S : Type*} [Fintype S] :
     S ≃ Fin (Fintype.card S) :=
   Fintype.equivFin S
 
-private noncomputable def pbaFinTransport {q : ℕ}
+noncomputable def pbaFinTransport {q : ℕ}
     {S : Type*} [Fintype S]
     (B : ProbabilisticBettingAutomaton q S) :
     ProbabilisticBettingAutomaton q (Fin (Fintype.card S)) := by
@@ -67,8 +69,9 @@ private theorem pbaFinTransport_startRow {q : ℕ}
     (pbaFinTransport B).startRow i =
       B.startRow ((pbaFinEquiv (S := S)).symm i) := by
   classical
-  simp [pbaFinTransport, ProbabilisticBettingAutomaton.startRow,
-    Equiv.symm_apply_eq]
+  by_cases h : i = (pbaFinEquiv (S := S)) B.start <;>
+    simp [pbaFinTransport, ProbabilisticBettingAutomaton.startRow,
+      Equiv.symm_apply_eq, h]
 
 private theorem pbaFinTransport_matrix {q : ℕ}
     {S : Type*} [Fintype S]

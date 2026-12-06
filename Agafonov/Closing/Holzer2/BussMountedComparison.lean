@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussFieldCompare
-import Agafonov.Closing.Holzer2.BussTapeEmbed
+module
+public import Agafonov.Closing.Holzer2.BussFieldCompare
+public import Agafonov.Closing.Holzer2.BussTapeEmbed
+@[expose] public section
 
 /-!
 # Comparing Buss fields on selected tapes
@@ -15,9 +17,9 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private abbrev MountedComparisonCell := Option (Bool ⊕ Fin 1)
+abbrev MountedComparisonCell := Option (Bool ⊕ Fin 1)
 
-private abbrev localComparison : BussRoutine 1 4 bussFieldCompare.control :=
+abbrev localComparison : BussRoutine 1 4 bussFieldCompare.control :=
   BussRoutine.ofMachine bussFieldCompare
 
 /-- The field comparison routine on the six tapes selected by `E`. -/
@@ -36,7 +38,7 @@ def bussMountedComparisonRead (state : Fin bussFieldCompare.control) : Option Bu
   let (done, result) := (Fintype.equivFin (Bool × BussComparison)).symm state
   if done then some result else none
 
-private def mountedCompareIdle {t : ℕ} (E : Fin 6 ↪ Fin (t + 2))
+def mountedCompareIdle {t : ℕ} (E : Fin 6 ↪ Fin (t + 2))
     (heads : Fin (t + 2) → ℕ) (cells : Fin (t + 2) → ℕ → MountedComparisonCell) :
     HolzerLogtimeConfig bussFieldCompare :=
   ⟨bussFieldCompare.start none, fun i => heads (E i), fun i => cells (E i)⟩
@@ -133,7 +135,11 @@ theorem bussMountedComparison_run {t : ℕ} (E : Fin 6 ↪ Fin (t + 2))
   rw [hlocal.1] at hr
   change _ = some (bussTapeEmbedConfig localComparison E last heads cells) at hr
   rw [ho] at hr
-  exact ⟨by simpa only [Option.map_some, hi] using hr, by rwa [ho] at hb⟩
+  change bussContinue (localComparison.embedTapes E).toMachine w time
+    (some (bussTapeEmbedConfig localComparison E first heads cells))
+      (pairs.length + 1) = some (bussMountedComparisonExit E heads cells pairs) at hr
+  rw [hi] at hr
+  exact ⟨hr, by rwa [ho] at hb⟩
 
 /-- Read the completed comparison in the public finite-control representation. -/
 theorem bussMountedComparisonExit_read {t : ℕ} (E : Fin 6 ↪ Fin (t + 2))

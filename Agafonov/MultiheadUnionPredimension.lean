@@ -1,6 +1,8 @@
-import Agafonov.MultiheadUnionSuccess
-import Agafonov.MultiheadGamblerReindex
-import Agafonov.MultiheadPredimension
+module
+public import Agafonov.MultiheadUnionSuccess
+public import Agafonov.MultiheadGamblerReindex
+public import Agafonov.MultiheadPredimension
+@[expose] public section
 
 /-!
 # Union stability of the multi-head predimensions

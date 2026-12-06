@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.SelectorCyclePotential
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.Algthermo.AdaptiveStateRecurrence
-import Agafonov.RecurrentComponent
-import Agafonov.WeightedNormalAlmostSure
-import Agafonov.NivenBoundary
+module
+public import Agafonov.Algthermo.SelectorCyclePotential
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.Algthermo.AdaptiveStateRecurrence
+public import Agafonov.RecurrentComponent
+public import Agafonov.WeightedNormalAlmostSure
+public import Agafonov.NivenBoundary
+@[expose] public section
 
 /-!
 # Normal runs of a finite selector
@@ -97,7 +99,7 @@ theorem normal_extends_word {b : ℕ} (hb : 0 < b) (u : List (Fin b)) :
   · exact prefix_length _ _
   · intro i _ hi
     simp only [prefixList, List.getElem_ofFn]
-    exact (dif_pos hi : (if hn : i < u.length then u[i]
+    exact (dite_eq_left hi : (if hn : i < u.length then u[i]
       else y (i - u.length)) = u[i])
 
 private theorem selectorRun_foldl {α Q : Type}
@@ -281,7 +283,7 @@ theorem normalWord_forces_density {b : ℕ}
           have hs : F (i + j) ≤ ∑ k ∈ Finset.range L, F (i + k) :=
             Finset.single_le_sum (fun k _ => Nat.zero_le (F (i + k)))
               (Finset.mem_range.mpr hj)
-          have hsingle : F (i + j) = 1 := if_pos hp
+          have hsingle : F (i + j) = 1 := ite_eq_left hp
           rw [hsingle] at hs
           simpa [normalWordIndicator, hhit] using hs
         · simp [normalWordIndicator, hhit]

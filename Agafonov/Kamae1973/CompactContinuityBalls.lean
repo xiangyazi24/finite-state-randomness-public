@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.CompactContinuitySpheres
-import Mathlib.MeasureTheory.Measure.Support
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+public import Agafonov.Kamae1973.CompactContinuitySpheres
+public import Mathlib.MeasureTheory.Measure.Support
+public import Mathlib.Topology.MetricSpace.ProperSpace
+@[expose] public section
 
 /-!
 # A nontrivial continuity ball for a compact Borel probability

@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.SelectorFreshWords
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
+public import Agafonov.Algthermo.SelectorFreshWords
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -183,9 +185,9 @@ theorem exitPair_markov {E B : Type*} [Fintype E] [Fintype B]
       apply Finset.sum_le_sum
       intro b _
       by_cases h : T ≤ test e b
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         exact mul_le_mul_of_nonneg_left h (hmass e b)
-      · rw [if_neg h, zero_mul]
+      · rw [ite_eq_right h, zero_mul]
         exact mul_nonneg (hmass e b) (htest e b)
     _ ≤ C := hmean
 

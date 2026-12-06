@@ -40,7 +40,7 @@ theorem prefixAlgebra_isSetRing : IsSetRing (prefixAlgebra (α := α)) where
     obtain ⟨S', rfl⟩ := prefixAlgebra_enlarge S hS (Nat.le_max_left n m)
     obtain ⟨T', rfl⟩ := prefixAlgebra_enlarge T hT (Nat.le_max_right n m)
     exact ⟨max n m, S' ∪ T', rfl⟩
-  diff_mem := by
+  sdiff_mem := by
     rintro s t ⟨n, S, hS⟩ ⟨m, T, hT⟩
     obtain ⟨S', rfl⟩ := prefixAlgebra_enlarge S hS (Nat.le_max_left n m)
     obtain ⟨T', rfl⟩ := prefixAlgebra_enlarge T hT (Nat.le_max_right n m)
@@ -100,7 +100,7 @@ theorem measure_le_of_prefixAtom_le (ν μ : Measure (ℕ → α))
       apply add_le_add
       · exact add_le_add le_rfl (measure_mono (show t \ s ⊆ t ∆ s from fun _ hx => Or.inl hx))
       · exact measure_mono (by intro x hx; exact Or.inr hx)
-    _ = μ s + (μ + ν) (t ∆ s) := by rw [Measure.add_apply, add_assoc]
+    _ = μ s + (μ + ν) (t ∆ s) := by rw [add_apply, add_assoc]
     _ ≤ μ s + ε := add_le_add le_rfl hclose.le
 
 end MeasureDomination

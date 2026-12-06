@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorReturnMarkers
+module
+public import Agafonov.Algthermo.SelectorReturnMarkers
+@[expose] public section
 
 /-!
 # Rank-aligned blocks with rejoining returns
@@ -50,7 +52,7 @@ private theorem selectorRankBlock_exists {q : ℕ} (S : Selector (Fin 2) (Fin q)
     refine ⟨(0::u)++v,?_,?_⟩
     · rw [Selector.select_append, List.length_append]
       change (S.select s (0::u)).length + (S.select t v).length = k+1
-      simp only [Selector.select,hks,if_true,hsel,List.length_singleton,hv]
+      simp only [Selector.select,hks,ite_true,hsel,List.length_singleton,hv]
       omega
     · simpa only [Selector.run_append, Selector.run] using hkeep
 
@@ -63,7 +65,7 @@ theorem selectorRankBlock_no_extension {q : ℕ} (S : Selector (Fin 2) (Fin q))
   | nil => rfl
   | cons a w =>
     rw [← he, Selector.select_append, List.length_append] at huv
-    simp only [Selector.select, hkeep, if_true, List.length_cons] at huv
+    simp only [Selector.select, hkeep, ite_true, List.length_cons] at huv
     omega
 
 /-- A common rank-block size and a common nonzero displacement of
@@ -98,7 +100,7 @@ theorem selectorRankBlock_rejoining {q : ℕ} (S : Selector (Fin 2) (Fin q))
     Nat.add_le_add_right (Finset.le_sup (f := fun s => (S.select s (access s)).length) hs) _
   have hacc : S.run s (access s) = z := by
     rw [selectorRun_eq_foldl]
-    simpa only [access, dif_pos hs] using Classical.choose_spec (hC.2.2 s hs z hz)
+    simpa only [access, dite_eq_left hs] using Classical.choose_spec (hC.2.2 s hs z hz)
   obtain ⟨w,hcount,hkeep⟩ := selectorRankBlock_exists S C hC z hz hkz (K-(r+c)) z hz hkz
   refine ⟨access s ++ (a++w),access s ++ (b++w),?_,?_,?_,?_,?_⟩
   · simp only [Selector.select_append, List.length_append, hacc, ha, hcount]

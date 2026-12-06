@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingGridContacts
+module
+public import Agafonov.Closing.Heads.PairingGridContacts
+@[expose] public section
 
 /-!
 # Interpolation between pairing horizons

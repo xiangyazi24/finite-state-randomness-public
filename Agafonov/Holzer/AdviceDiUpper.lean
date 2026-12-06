@@ -1,7 +1,9 @@
-import Agafonov.Holzer.AdviceScheduledProgram
-import Agafonov.Holzer.GapReduction
-import Agafonov.Holzer.ComplexityTheorems
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.AdviceScheduledProgram
+public import Agafonov.Holzer.GapReduction
+public import Agafonov.Holzer.ComplexityTheorems
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Advice upper inclusion
@@ -31,13 +33,13 @@ private theorem advice_prefix_eval (a w : List Bool)
     rw [List.length_append]
     exact hi
   by_cases h : i.val < a.length
-  · rw [advicePrefixLiteral,dif_pos h]
+  · rw [advicePrefixLiteral,dite_eq_left h]
     change a[i.val]'h = (a++w)[i.val]'hz
-    rw [List.getElem_append,dif_pos h]
+    rw [List.getElem_append,dite_eq_left h]
   · have hj : i.val-a.length < w.length := by omega
-    rw [advicePrefixLiteral,dif_neg h]
+    rw [advicePrefixLiteral,dite_eq_right h]
     change w[i.val-a.length]'hj = (a++w)[i.val]'hz
-    rw [List.getElem_append,dif_neg h]
+    rw [List.getElem_append,dite_eq_right h]
 
 /-- Transport the input assignment at a variable length, avoiding
 dependent rewriting of an individual program's length index

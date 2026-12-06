@@ -1,15 +1,17 @@
-import Agafonov.Wall1949.WallDistributionAndDigits
-import Agafonov.UniformFrequency
-import Agafonov.NivenBoundary
-import Mathlib.Data.Nat.Count
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fin.Rev
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDistributionAndDigits
+public import Agafonov.UniformFrequency
+public import Agafonov.NivenBoundary
+public import Mathlib.Data.Nat.Count
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Radix cylinders and finite block counts

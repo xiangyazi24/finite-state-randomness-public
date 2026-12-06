@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.ChannelMixing
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Closing.Energy.ChannelMixing
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Mean rates from individual starting clusters

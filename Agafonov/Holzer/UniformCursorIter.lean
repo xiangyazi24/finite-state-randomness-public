@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformCursorStreamReg
-import Agafonov.Holzer.UniformDescentReg
+module
+public import Agafonov.Holzer.UniformCursorStreamReg
+public import Agafonov.Holzer.UniformDescentReg
+@[expose] public section
 
 /-!
 # The address scan as a register-computable iteration
@@ -96,7 +98,6 @@ theorem curPackedStep_pack {E : CurEnv} {p R M : ℕ} (hE : EnvBnd M E) (hR : M 
   have hR0 : 0 < R := by omega
   unfold curPackedStep
   rw [curUnpack_curPack hR0 hd, pathStep_eq]
-  try rfl
 
 theorem curPacked_iter {E : CurEnv} {p R M : ℕ} (hE : EnvBnd M E) (hR : M + p + 2 ≤ R) (i : ℕ) :
     (curPackedStep E p R)^[i] (curPack R (pathRun E p 0).1 (pathRun E p 0).2) =
@@ -307,8 +308,8 @@ theorem regComp_cwStreamLabel (S : CWStreamSpec) (hS : CWStreamIndexable S) :
   refine RegComp.of_eq (fun a => ?_) hfin
   rw [formulaLabel_numeric S (a 0) (streamEnv S (a 0)) (streamEnv_ok S (a 0)) (a 1)]
   by_cases hz : a 1 = 0
-  · simp only [hz, if_true]
-  · simp only [hz, if_false]
+  · simp only [hz, ite_true]
+  · simp only [hz, ite_false]
     have hok := pathRun_ok (streamEnv_bnd S (a 0)) (a 1) (a 1)
     have hM := (streamEnv_bnd S (a 0)).M11
     have hP : (pathRun (streamEnv S (a 0)) (a 1) (a 1)).2 < cwRf S a := by

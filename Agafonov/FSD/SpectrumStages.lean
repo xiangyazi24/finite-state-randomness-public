@@ -1,5 +1,7 @@
-import Agafonov.FSD.StatementsDLLM
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.FSD.StatementsDLLM
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 /-!
 # Stage coordinates for the rational dimension spectrum

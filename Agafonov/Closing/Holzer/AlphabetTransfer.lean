@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer.BlockQueries
-import Agafonov.Holzer.ArbitraryDagWidth
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Closing.Holzer.BlockQueries
+public import Agafonov.Holzer.ArbitraryDagWidth
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Binary and finite-alphabet head equalities
@@ -117,9 +119,9 @@ private theorem replace_accepts {α : Type} {m n : ℕ} (enum : α ≃ Fin m) (h
     (B : HolzerGenProgram Bool (n * m)) (x : Fin n → α) :
     HolzerGenBPAccepts (replaceQueries enum hm B) x ↔
       HolzerGenBPAccepts B (encodeInput enum hm x) := by
-  change (∃ r, HolzerGenBPReach (replaceQueries enum hm B) x B.depth r ∧ r ∈ B.final) ↔ _
+  change (∃ r : Fin B.width, HolzerGenBPReach (replaceQueries enum hm B) x B.depth r ∧ r ∈ B.final) ↔
+    ∃ r : Fin B.width, HolzerGenBPReach B (encodeInput enum hm x) B.depth r ∧ r ∈ B.final
   simp only [replace_reach]
-  rfl
 
 private def blockLanguage {α : Type} {m : ℕ} (enum : α ≃ Fin m) (hm : 0 < m)
     (L : Set (List α)) : Set (List Bool) :=
@@ -169,7 +171,7 @@ private theorem blockLanguage_forward {α : Type} {m : ℕ} (enum : α ≃ Fin m
     2 * C, D * (m + 1), e, by omega, Nat.mul_pos hD (Nat.succ_pos _), ?_, ?_⟩
   · intro N
     by_cases h : (N / m) * m = N
-    · simp only [binaryFamily, dif_pos h]
+    · simp only [binaryFamily, dite_eq_left h]
       have hle : N / m ≤ N := Nat.div_le_self _ _
       refine ⟨?_, ?_, fun hd => blockQueryProgram_det _ _ _ _ ((hb _).2.2 hd)⟩
       · rw [blockQueryProgram_width]
@@ -184,14 +186,14 @@ private theorem blockLanguage_forward {α : Type} {m : ℕ} (enum : α ≃ Fin m
           _ ≤ (D * (N + 1)^e) * (m + 1) :=
             Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _))
           _ = _ := by ac_rfl
-    · simp only [binaryFamily, dif_neg h, rejectProgram]
+    · simp only [binaryFamily, dite_eq_right h, rejectProgram]
       exact ⟨Nat.succ_le_of_lt (Nat.mul_pos (by omega) (Nat.pow_pos (by omega))),
         Nat.zero_le _, fun _ t => t.elim0⟩
   · intro w
     change (∃ h : (w.length / m) * m = w.length,
       List.ofFn (decodeInput enum hm h (HolzerGenBPInput w)) ∈ L) ↔ _
     by_cases h : (w.length / m) * m = w.length
-    · simp only [binaryFamily, dif_pos h, blockQueryProgram_accepts]
+    · simp only [binaryFamily, dite_eq_left h, blockQueryProgram_accepts]
       let y := decodeInput enum hm h (HolzerGenBPInput w)
       have hf (u : List α) (n : ℕ) (he : u.length = n) (z : Fin n → α)
           (hz : HolzerGenBPInput u = fun j => z (Fin.cast he j)) :
@@ -202,7 +204,7 @@ private theorem blockLanguage_forward {α : Type} {m : ℕ} (enum : α ≃ Fin m
           List.ofFn (decodeInput enum hm h' (HolzerGenBPInput w)) ∈ L) ↔ List.ofFn y ∈ L from
         ⟨fun ⟨_, ht⟩ => ht, fun ht => ⟨h, ht⟩⟩).trans
         (hf _ _ List.length_ofFn y (input_ofFn _ _))
-    · simp only [binaryFamily, dif_neg h]
+    · simp only [binaryFamily, dite_eq_right h]
       constructor
       · rintro ⟨he, _⟩
         exact (h he).elim
@@ -251,8 +253,8 @@ theorem nuAlphabetEquality_of_binary {l r : ℕ} {det : Bool}
     (h : HolzerNuClass Bool l det false = HolzerNuClass Bool r det false) :
     HolzerNuAlphabetEquality l r det := by
   intro α finite nonempty
-  letI := finite
-  letI := nonempty
+  let := finite
+  let := nonempty
   let enum := Fintype.equivFin α
   have hm : 0 < Fintype.card α := Fintype.card_pos
   rw [HolzerGenLemmaTwelveStatement_holds Bool l hl det,

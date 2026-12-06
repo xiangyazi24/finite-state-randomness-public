@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.QueueReplay
-import Agafonov.Closing.StorGibbs.StageCosts
+module
+public import Agafonov.Closing.StorGibbs.QueueReplay
+public import Agafonov.Closing.StorGibbs.StageCosts
+@[expose] public section
 
 /-!
 # The queue predictor's prefix cost

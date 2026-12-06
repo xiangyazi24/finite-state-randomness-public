@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindPreparedPhysical
-import Agafonov.Closing.Heads.BlindStageFinish
+module
+public import Agafonov.Closing.Heads.BlindPreparedPhysical
+public import Agafonov.Closing.Heads.BlindStageFinish
+@[expose] public section
 
 /-!
 # The restricted blind separator
@@ -39,7 +41,7 @@ private theorem blindPrepared_packet (η : ℚ) (hη : 0 < η) (hηmax : η ≤ 
   have hP : P.Finite := (blindStagePacket_finite packet).preimage
     (show Set.InjOn (Sum.inr : Record → BlindStageTest) P from
       fun _ _ _ _ h => Sum.inr.inj h)
-  letI : Fintype P := hP.fintype
+  let : Fintype P := hP.fintype
   let m := Fintype.card P
   let e := Fintype.equivFin P
   let record (j : Fin m) := (e.symm j).val

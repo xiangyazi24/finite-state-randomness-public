@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Model
+module
+public import Agafonov.MultiheadLanguage.Model
+@[expose] public section
 
 /-!
 # Head programs over the alphabet `{0, 1, *}`

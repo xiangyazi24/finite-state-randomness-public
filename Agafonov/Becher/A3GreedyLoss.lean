@@ -1,12 +1,14 @@
-import Agafonov.Becher.A3Good
-import Agafonov.Becher.A3Thresholds
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.Becher.A3Good
+public import Agafonov.Becher.A3Thresholds
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Scaled greedy cylinder loss
@@ -173,7 +175,7 @@ private theorem wordAtom_real {a H : ℕ} (ha : 0 < a) (v : Fin H → Fin a) :
 
 private theorem depthAtom_real {a H : ℕ} (ha : 0 < a) (c : DepthCode a H) :
     (pairMeasure a ha).real (depthAtom ha c) = ((a : ℝ)^(2*H))⁻¹ := by
-  letI : IsProbabilityMeasure (unifMeasure a ha) := by
+  let : IsProbabilityMeasure (unifMeasure a ha) := by
     unfold unifMeasure
     infer_instance
   rw [depthAtom,pairMeasure,measureReal_prod_prod,wordAtom_real ha,wordAtom_real ha]
@@ -193,7 +195,7 @@ private theorem finite_event_measure (a : ℕ) (ha : 0 < a) (H : ℕ)
         ((∑ c : DepthCode a H, (if B (codePair ha c) = true then 1 else 0) : ℕ) : ℝ) /
           (a : ℝ)^(2*H) := by
   classical
-  letI : IsProbabilityMeasure (pairMeasure a ha) := by
+  let : IsProbabilityMeasure (pairMeasure a ha) := by
     unfold pairMeasure unifMeasure
     infer_instance
   have he : {z | B z = true} = ⋃ c : DepthCode a H, selectedAtom ha B c := by
@@ -204,16 +206,16 @@ private theorem finite_event_measure (a : ℕ) (ha : 0 < a) (H : ℕ)
       obtain ⟨c,hc⟩ := depthAtom_cover ha H z
       have hh := hB z (codePair ha c) ((depthAtom_mem ha c z).mp hc)
       have hcB : B (codePair ha c) = true := hh.symm.trans hz
-      exact Set.mem_iUnion.mpr ⟨c, by simpa only [selectedAtom,if_pos hcB] using hc⟩
+      exact Set.mem_iUnion.mpr ⟨c, by simpa only [selectedAtom,ite_eq_left hcB] using hc⟩
     · intro hz
       obtain ⟨c,hc⟩ := Set.mem_iUnion.mp hz
       by_cases hcB : B (codePair ha c) = true
-      · rw [selectedAtom,if_pos hcB] at hc
+      · rw [selectedAtom,ite_eq_left hcB] at hc
         exact (hB z (codePair ha c) ((depthAtom_mem ha c z).mp hc)).trans hcB
       · simp [selectedAtom,hcB] at hc
   have hm (c : DepthCode a H) : MeasurableSet (selectedAtom ha B c) := by
     by_cases h : B (codePair ha c) = true
-    · rw [selectedAtom,if_pos h]
+    · rw [selectedAtom,ite_eq_left h]
       exact depthAtom_measurable ha c
     · simp [selectedAtom,h]
   have hd : Pairwise (fun c d : DepthCode a H =>
@@ -221,7 +223,7 @@ private theorem finite_event_measure (a : ℕ) (ha : 0 < a) (H : ℕ)
     intro c d hcd
     by_cases hc : B (codePair ha c) = true
     · by_cases hg : B (codePair ha d) = true
-      · simp only [selectedAtom,if_pos hc,if_pos hg]
+      · simp only [selectedAtom,ite_eq_left hc,ite_eq_left hg]
         exact depthAtom_disjoint ha hcd
       · simp [selectedAtom,hg]
     · simp [selectedAtom,hc]
@@ -338,7 +340,7 @@ private theorem prefixes_fit (a : ℕ) (ha : 0 < a) (h : 2 ≤ a) (j : ℕ) :
 private theorem chosenMass_measure (a : ℕ) (ha : 0 < a) (h : 2 ≤ a) (j : ℕ) :
     chosenMass a ha j = (pairMeasure a ha).real
       (stageEvent a ha j (prefixes a ha j)) := by
-  letI : IsProbabilityMeasure (pairMeasure a ha) := by
+  let : IsProbabilityMeasure (pairMeasure a ha) := by
     unfold pairMeasure unifMeasure
     infer_instance
   cases j with
@@ -374,11 +376,15 @@ private theorem child_event_iff (a : ℕ) (ha : 0 < a) (j k : ℕ)
     z ∈ stageEvent a ha k (child j p c) ↔
       z ∈ stageEvent a ha k p ∧ sideLetter j p z = c := by
   by_cases h : j%2=0
-  · simp only [child,sideLetter,if_pos h,stageEvent,prefixEvent,
-      Set.mem_inter_iff,Set.mem_setOf_eq,prefix_append_letter]
+  · have hc : child j p c = (p.1 ++ [c], p.2) := ite_eq_left h
+    rw [hc]
+    simp only [sideLetter,ite_eq_left h,stageEvent,prefixEvent,
+      Set.mem_inter_iff,Set.mem_ofPred_eq,prefix_append_letter]
     tauto
-  · simp only [child,sideLetter,if_neg h,stageEvent,prefixEvent,
-      Set.mem_inter_iff,Set.mem_setOf_eq,prefix_append_letter]
+  · have hc : child j p c = (p.1, p.2 ++ [c]) := ite_eq_right h
+    rw [hc]
+    simp only [sideLetter,ite_eq_right h,stageEvent,prefixEvent,
+      Set.mem_inter_iff,Set.mem_ofPred_eq,prefix_append_letter]
     tauto
 
 private theorem child_event_union (a : ℕ) (ha : 0 < a) (j k : ℕ)
@@ -422,7 +428,7 @@ private theorem stage_event_succ (a : ℕ) (ha : 0 < a) (j : ℕ)
       stageEvent a ha j p ∩ stageConstraint a ha j := by
   ext z
   simp only [stageEvent,prefixEvent,rationalIntersection,stageConstraint,
-    Set.mem_inter_iff,Set.mem_setOf_eq,allRationalGood_succ_iff]
+    Set.mem_inter_iff,Set.mem_ofPred_eq,allRationalGood_succ_iff]
   tauto
 
 /-- The first actual test is at exponent 97, so the rational threshold
@@ -431,7 +437,7 @@ private theorem stageConstraint_bad (a : ℕ) (ha : 0 < a) (h : 2 ≤ a) (j : �
     MeasurableSet (stageConstraint a ha j) ∧
       (pairMeasure a ha).real (stageConstraint a ha j)ᶜ ≤
         (((horizon a (j+1) : ℕ) : ℝ)^2)⁻¹ := by
-  letI : IsProbabilityMeasure (pairMeasure a ha) := by
+  let : IsProbabilityMeasure (pairMeasure a ha) := by
     unfold pairMeasure unifMeasure
     infer_instance
   have hH : a^(96+j+1) ≤ horizon a (j+1) := by
@@ -496,7 +502,7 @@ share of the mass left after the next rational constraint. The
 threshold bound is strong enough for the frozen scaled loss. -/
 theorem GreedyScaledLossStatement_holds : GreedyScaledLossStatement := by
   intro a ha h j
-  letI : IsProbabilityMeasure (pairMeasure a ha) := by
+  let : IsProbabilityMeasure (pairMeasure a ha) := by
     unfold pairMeasure unifMeasure
     infer_instance
   let p := prefixes a ha j
@@ -508,9 +514,15 @@ theorem GreedyScaledLossStatement_holds : GreedyScaledLossStatement := by
       (child j p d).1.length ≤ horizon a (j+1) ∧
         (child j p d).2.length ≤ horizon a (j+1) := by
     by_cases he : j%2=0
-    · simp only [child,if_pos he,List.length_append,List.length_singleton]
+    · have hc : child j p d = (p.1 ++ [d], p.2) := ite_eq_left he
+      rw [hc]
+      change (p.1 ++ [d]).length ≤ _ ∧ p.2.length ≤ _
+      rw [List.length_append, List.length_singleton]
       exact ⟨by omega,by omega⟩
-    · simp only [child,if_neg he,List.length_append,List.length_singleton]
+    · have hc : child j p d = (p.1, p.2 ++ [d]) := ite_eq_right he
+      rw [hc]
+      change p.1.length ≤ _ ∧ (p.2 ++ [d]).length ≤ _
+      rw [List.length_append, List.length_singleton]
       exact ⟨by omega,by omega⟩
   have hcylinder (d : Fin a) :=
     cylinderCount_measure a ha h j (child j p d) (hchild d).1 (hchild d).2
@@ -537,7 +549,7 @@ theorem GreedyScaledLossStatement_holds : GreedyScaledLossStatement := by
   have hdif := measureReal_mono (μ := pairMeasure a ha) hsub
   have hparent : chosenMass a ha j =
       (pairMeasure a ha).real (stageEvent a ha j p) := chosenMass_measure a ha h j
-  have hsplit := measureReal_inter_add_diff (μ := pairMeasure a ha)
+  have hsplit := measureReal_inter_add_sdiff (μ := pairMeasure a ha)
     (s := stageEvent a ha j p) hgood.1
   rw [← stage_event_succ a ha j p,← hparent] at hsplit
   have hdrop : chosenMass a ha j ≤ (a : ℝ)*chosenMass a ha (j+1) +

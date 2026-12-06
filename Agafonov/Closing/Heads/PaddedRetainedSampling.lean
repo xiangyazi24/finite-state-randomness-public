@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PredictableBits
-import Agafonov.Closing.Heads.IndependentRootTests
+module
+public import Agafonov.Closing.Heads.PredictableBits
+public import Agafonov.Closing.Heads.IndependentRootTests
+@[expose] public section
 
 /-!
 # Predictable retained letters on a finite source interval
@@ -58,7 +60,7 @@ private theorem paddedRetained_count_ge (H m : ℕ) (keep : List (Fin 2) → Pro
   | succ m ih =>
       have hsel : paddedRetainedFlag H keep z (H+m) := Or.inl (Nat.le_add_right _ _)
       have hstep := retained_succ (paddedRetainedFlag H keep z) (H+m)
-      rw [if_pos hsel] at hstep
+      rw [ite_eq_left hsel] at hstep
       change m+1 ≤ retained (paddedRetainedFlag H keep z) (H+m+1)
       rw [hstep]
       exact Nat.succ_le_succ ih
@@ -125,12 +127,12 @@ theorem paddedRetainedSample_test (H m : ℕ) (keep : List (Fin 2) → Prop)
     let pad (i : ℕ) := if hi : i < m then v ⟨i,hi⟩ else 0
     have he : C v = {z | ∀ j < m, paddedRetainedSample H keep z j = pad j} := by
       ext z
-      simp only [C,Set.mem_setOf_eq,funext_iff,S]
+      simp only [C,Set.mem_ofPred_eq,funext_iff,S]
       constructor
       · intro hz j hj
-        simpa only [pad,dif_pos hj] using hz ⟨j,hj⟩
+        simpa only [pad,dite_eq_left hj] using hz ⟨j,hj⟩
       · intro hz j
-        simpa only [pad,dif_pos j.isLt] using hz j.val j.isLt
+        simpa only [pad,dite_eq_left j.isLt] using hz j.val j.isLt
     rw [he]
     exact paddedRetainedSample_cylinder H m keep pad
   have hmeas (v : Fin m → Fin 2) : MeasurableSet (C v) := by
@@ -138,13 +140,13 @@ theorem paddedRetainedSample_test (H m : ℕ) (keep : List (Fin 2) → Prop)
     intro x y h
     have he : S x = S y := funext (fun j => paddedRetainedSample_congr H m keep x y
       (fun i hi => h i (Finset.mem_range.mpr hi)) j)
-    simp only [C,Set.mem_setOf_eq,he]
+    simp only [C,Set.mem_ofPred_eq,he]
   have hd : (W : Set (Fin m → Fin 2)).PairwiseDisjoint C := by
     intro u _ v _ hne
     exact Set.disjoint_left.mpr (fun z hu hv => hne (hu.symm.trans hv))
   have hE : {z | test (S z)} = ⋃ v ∈ W, C v := by
     ext z
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion,W,Finset.mem_filter,Finset.mem_univ,true_and,C]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion,W,Finset.mem_filter,Finset.mem_univ,true_and,C]
     exact ⟨fun h => ⟨S z,h,rfl⟩,fun ⟨v,hv,he⟩ => he.symm ▸ hv⟩
   change fairRootLaw ℕ {z | test (S z)} = _
   rw [hE,measure_biUnion_finset hd (fun v _ => hmeas v)]
@@ -182,8 +184,8 @@ theorem paddedRetainedSample_finite_test (H m : ℕ) (keep : List (Fin 2) → Pr
       funext j
       apply paddedRetainedSample_congr H m keep
       intro i hi
-      simp only [paddedRetainedInput,dif_pos hi]
-    rw [hword,Set.mem_setOf_eq]
+      simp only [paddedRetainedInput,dite_eq_left hi]
+    rw [hword,Set.mem_ofPred_eq]
   rw [he,paddedRetainedSample_test]
 
 /-- A fresh target vector remains independent of a padded, predictably

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.ActiveQueryReindex
-import Agafonov.Closing.Order.PeriodicTape
-import Agafonov.Closing.Order.ScalarMeanLimits
+module
+public import Agafonov.Closing.Order.ActiveQueryReindex
+public import Agafonov.Closing.Order.PeriodicTape
+public import Agafonov.Closing.Order.ScalarMeanLimits
+@[expose] public section
 
 /-!
 # Affine cylinder limits for periodic group sampling

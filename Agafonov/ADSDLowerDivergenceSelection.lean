@@ -1,7 +1,9 @@
-import Agafonov.BlockDivergence
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Order.Filter.AtTopBot.Basic
+module
+public import Agafonov.BlockDivergence
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Order.Filter.AtTopBot.Basic
+@[expose] public section
 
 /-!
 # Equation (25) in the proof of Lemma V.1

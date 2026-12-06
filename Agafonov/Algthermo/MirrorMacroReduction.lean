@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownEntropy
+module
+public import Agafonov.Algthermo.PushdownEntropy
+@[expose] public section
 
 /-!
 # Reduced macro stacks
@@ -26,11 +28,11 @@ theorem mirrorMacroStep_reduced (rev : A → A) (a : A) (s : List A)
     (hs : reducedMirrorStack rev s) :
     reducedMirrorStack rev (mirrorMacroStep rev a s).1 := by
   by_cases h : s.head? = some (rev a)
-  · rw [mirrorMacroStep, if_pos h]
+  · rw [mirrorMacroStep, ite_eq_left h]
     cases s with
     | nil => simp at h
     | cons b t => exact hs.2
-  · rw [mirrorMacroStep, if_neg h]
+  · rw [mirrorMacroStep, ite_eq_right h]
     exact ⟨h,hs⟩
 
 /-- On a reduced stack the reversed macro undoes the action, and

@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-! A finite leader word forces an unbounded trailer to advance.
 Counting its occurrences on a normal tape gives a positive lower speed. -/

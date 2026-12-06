@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnarySimCycle
+module
+public import Agafonov.Holzer.UnarySimCycle
+@[expose] public section
 
 /-!
 # The simulation state of the upper-bound algorithm (Theorem 17)
@@ -55,17 +57,17 @@ def St.step (N : ℕ) (t : Tab (n + 1)) (st : St n) : Option (St n) :=
 theorem step_none {N : ℕ} {t : Tab (n + 1)} {st : St n}
     (h : st.step N t = none) : stepS N t (st.cfg N) = none := by
   unfold St.step at h
-  unfold stepS
-  simp only [St.cfg]
   split at h
   · rename_i hact
-    rw [hact]
+    simp only [stepS, St.cfg, hact]
   · rename_i s' mv hact
     split at h
     · exact absurd h (by simp)
     · rename_i hleg
-      rw [hact]
-      simp only [if_neg hleg]
+      simp only [stepS, St.cfg, hact]
+      change (if Legal N mv (fun h => st.lp N (st.f h)) then
+        some (s', fun i => mvp (mv i) (st.lp N (st.f i))) else none) = none
+      exact ite_eq_right hleg
 
 theorem step_some {N : ℕ} {t : Tab (n + 1)} {st st' : St n}
     (hN : st.e + 1 ≤ N)
@@ -77,11 +79,11 @@ theorem step_some {N : ℕ} {t : Tab (n + 1)} {st st' : St n}
     split at h
     · rename_i hleg
       cases h
-      unfold stepS
-      simp only [St.cfg]
-      rw [hact]
-      simp only [if_pos hleg]
-      congr 1
+      simp only [stepS, St.cfg, hact]
+      change (if Legal N mv (fun h => st.lp N (st.f h)) then
+        some (s', fun i => mvp (mv i) (st.lp N (st.f i))) else none) = _
+      rw [ite_eq_left hleg]
+      apply congrArg some
       refine Prod.ext rfl ?_
       funext h0
       show mvp (mv h0) (st.lp N (st.f h0)) = St.lp N _ (st.f h0)
@@ -101,8 +103,8 @@ theorem step_some {N : ℕ} {t : Tab (n + 1)} {st st' : St n}
         rw [hj, lp_last, lp_last]
         simp only [mvp, hs]
         cases hA : st.α
-        · simp only [apos, hA, Bool.false_eq_true, if_false] at h1' h2' ⊢
-        · simp only [apos, hA, if_true] at h1' h2' ⊢
+        · simp only [apos, hA, Bool.false_eq_true, ite_false] at h1' h2' ⊢
+        · simp only [apos, hA, ite_true] at h1' h2' ⊢
           omega
     · exact absurd h (by simp)
 
@@ -128,7 +130,7 @@ theorem reanchor_cfg {N : ℕ} {st : St n} (j : Fin n) (hx : st.xs j ≤ N) :
       show apos N (decide (N - st.xs i < st.xs i))
         (if N - st.xs i < st.xs i then N - st.xs i else st.xs i) = st.xs i
       by_cases hlt : N - st.xs i < st.xs i
-      · simp only [apos, hlt, decide_true, if_true]
+      · simp only [apos, hlt, decide_true, ite_true]
         omega
       · simp [apos, hlt]
     · have hne : i.castSucc ≠ j.castSucc := fun h => hij (Fin.castSucc_injective _ h)

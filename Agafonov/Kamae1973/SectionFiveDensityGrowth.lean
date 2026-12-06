@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SectionFiveIndicatorAlgebra
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.LiminfLimsup
+module
+public import Agafonov.Kamae1973.SectionFiveIndicatorAlgebra
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Positive lower density and support enumeration

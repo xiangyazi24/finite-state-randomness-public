@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformCursorEnv
+module
+public import Agafonov.Holzer.UniformCursorEnv
+@[expose] public section
 
 /-!
 # Digit bounds along the address scan
@@ -42,9 +44,9 @@ theorem childN_ok {M : ℕ} {E : CurEnv} (hE : EnvBnd M E) (x : CurN)
       (ha : p → NumOK M E.dep a) (hb : ¬ p → NumOK M E.dep b) :
       NumOK M E.dep (if p then a else b) := by
     by_cases hp : p
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       exact ha hp
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       exact hb hp
   have hAbsent : NumOK M E.dep absentN := absent_ok hE.M11
   have inc_le (u : ℕ) (hu : ¬ E.b ≤ u) : u + 1 ≤ M :=

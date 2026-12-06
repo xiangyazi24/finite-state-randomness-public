@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.CopyPredictionCapital
-import Agafonov.Algthermo.AdaptiveHeadPadding
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+public import Agafonov.Closing.Heads.CopyPredictionCapital
+public import Agafonov.Algthermo.AdaptiveHeadPadding
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 /-!
 # Upper adaptive dimension of an ordered copy stream

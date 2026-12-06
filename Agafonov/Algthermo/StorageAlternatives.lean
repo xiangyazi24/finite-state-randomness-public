@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.PushdownEntropy
-import Mathlib.Computability.Partrec
+module
+public import Agafonov.Algthermo.PushdownEntropy
+public import Mathlib.Computability.Partrec
+@[expose] public section
 
 /-! Counters, queues, two stacks, finite turns, and visibly determined stack operations
 in the storage comparisons of the half-barrier theorem. -/

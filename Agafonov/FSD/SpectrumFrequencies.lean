@@ -1,7 +1,9 @@
-import Agafonov.FSD.SpectrumAverages
-import Agafonov.FSD.SpectrumCycleCounts
-import Agafonov.Kamae1973.EmpiricalLaw
-import Agafonov.RealNormality
+module
+public import Agafonov.FSD.SpectrumAverages
+public import Agafonov.FSD.SpectrumCycleCounts
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Agafonov.RealNormality
+@[expose] public section
 
 /-!
 # Sliding frequencies of the rational spectrum sequence

@@ -1,6 +1,8 @@
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Real.Basic
+module
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Basic.Real.Basic
+@[expose] public section
 
 /-!
 # Mixing for a finite doubly stochastic kernel

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.JoiningMarginals
-import Agafonov.Kamae1973.LimitProfiles
+module
+public import Agafonov.Kamae1973.JoiningMarginals
+public import Agafonov.Kamae1973.LimitProfiles
+@[expose] public section
 
 /-!
 # Marginalization of empirical joining profiles

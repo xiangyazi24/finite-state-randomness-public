@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.PlantingDeficits
-import Agafonov.Closing.Energy.ChannelSeparation
-import Agafonov.Closing.Energy.EqualReturnCounts
+module
+public import Agafonov.Closing.Energy.PlantingDeficits
+public import Agafonov.Closing.Energy.ChannelSeparation
+public import Agafonov.Closing.Energy.EqualReturnCounts
+@[expose] public section
 
 /-!
 # A nonnegative active mixture from the word bound
@@ -68,8 +70,8 @@ private theorem finiteWeightedAtoms_sum {ι Ω : Type*} [Fintype ι] [DecidableE
       apply Finset.sum_congr rfl
       intro i _
       by_cases h : X i = x
-      · simp only [if_pos h]
-      · simp only [if_neg h, zero_mul]
+      · simp only [ite_eq_left h]
+      · simp only [ite_eq_right h, zero_mul]
     _ = ∑ i : ι, ∑ x ∈ S, if X i = x then a i * g x else 0 := Finset.sum_comm
     _ = _ := by
       apply Finset.sum_congr rfl
@@ -120,7 +122,7 @@ private theorem activeNegativeCombination_contradicts_wordBound {b d : ℕ} (M :
     change (∑ i : ι, if X i = Y then ω i else 0) = 0
     apply Finset.sum_eq_zero
     intro i _
-    exact if_neg fun h => hY (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, h⟩)
+    exact ite_eq_right fun h => hY (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, h⟩)
   have hr1 : ∑ Y ∈ S, r Y = 1 := by
     have he : (∑ Y ∈ S, r Y) = ∑ i, ω i := by
       have hh : (∑ Y ∈ S, r Y * 1) = ∑ i, ω i * 1 :=
@@ -196,10 +198,10 @@ theorem exists_activeSimplex_of_wordBound {b d : ℕ} (M : WeightedEdges b d)
   let I := ↥(Finset.univ.filter (M.ActiveOrbit mode v))
   obtain ⟨a, _, _, hzero, _, hactive, _⟩ := baseOrbitRates M mode hb hM hv
   obtain ⟨c, hc⟩ := hzero
-  letI : Nonempty I := ⟨⟨c.val, Finset.mem_filter.mpr
+  let : Nonempty I := ⟨⟨c.val, Finset.mem_filter.mpr
     ⟨Finset.mem_univ _, (hactive c).2 hc⟩⟩⟩
   let Ω := {Y : List (ReturnLetter v) // Y ≠ []}
-  letI : Nonempty Ω := ⟨⟨[returnMarkerLetter v], List.cons_ne_nil _ _⟩⟩
+  let : Nonempty Ω := ⟨⟨[returnMarkerLetter v], List.cons_ne_nil _ _⟩⟩
   let F (Y : List (ReturnLetter v)) (c : I) :=
     let w := (Y.map Subtype.val).flatten
     M.orbitEnergy mode c.val.1 c.val.2 w -

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FairRootCylinders
-import Agafonov.Algthermo.SelectorFreshWords
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Agafonov.Algthermo.SelectorFreshWords
+@[expose] public section
 
 /-!
 # Fresh coordinates after a causal source prefix

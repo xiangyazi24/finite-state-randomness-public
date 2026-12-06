@@ -1,6 +1,8 @@
-import Agafonov.FSD.SpectrumCircuits
-import Agafonov.FSD.SpectrumRegisters
-import Agafonov.FSD.CircuitQueryMachine
+module
+public import Agafonov.FSD.SpectrumCircuits
+public import Agafonov.FSD.SpectrumRegisters
+public import Agafonov.FSD.CircuitQueryMachine
+@[expose] public section
 
 /-!
 # Uniformity of the depth-two spectrum circuits
@@ -153,7 +155,7 @@ private theorem holds_conjunction (r : ℚ) (n g : ℕ) :
     refine ⟨⟨g, by change g < spectrumTop n + 1; omega⟩, rfl, ?_⟩
     change spectrumGate r n g = .conjunction
     have hh : g < spectrumTop n ∧ spectrumActive r n (g - 2 * n) := ⟨ht, ha⟩
-    simp only [spectrumGate, dif_neg (not_lt.mpr hn), if_pos hh]
+    simp only [spectrumGate, dite_eq_right (not_lt.mpr hn), ite_eq_left hh]
 
 private theorem holds_disjunction (r : ℚ) (n g : ℕ) :
     (CircuitFact.disjunction g).Holds (spectrumCircuit r n) ↔
@@ -173,7 +175,7 @@ private theorem holds_disjunction (r : ℚ) (n g : ℕ) :
   · rintro ⟨hn, ht, ha⟩
     refine ⟨⟨g, Nat.lt_succ_of_le ht⟩, rfl, ?_⟩
     change spectrumGate r n g = .disjunction
-    simp only [spectrumGate, dif_neg (not_lt.mpr hn), if_neg
+    simp only [spectrumGate, dite_eq_right (not_lt.mpr hn), ite_eq_right
       (show ¬ (g < spectrumTop n ∧ spectrumActive r n (g - 2 * n)) from
         fun h => ha ⟨hn, h.1, h.2⟩)]
 
@@ -204,7 +206,7 @@ private theorem holds_literal (r : ℚ) (n g i : ℕ) (b : Bool) :
     have hi : n - 1 - g / 2 < n := by omega
     refine ⟨⟨g, ht⟩, ⟨n - 1 - g / 2, hi⟩, rfl, rfl, ?_⟩
     change spectrumGate r n g = .literal ⟨n - 1 - g / 2, hi⟩ b
-    rw [spectrumGate, dif_pos hg]
+    rw [spectrumGate, dite_eq_left hg]
     have h : decide (g % 2 = 1) = b := by
       cases b
       · simp_all

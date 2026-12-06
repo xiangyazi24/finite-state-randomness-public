@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgFieldPack
+module
+public import Agafonov.Holzer.UnaryAlgFieldPack
+@[expose] public section
 
 /-!
 # Packing the move fields of a search transition
@@ -14,7 +16,7 @@ open Agafonov.Holzer Agafonov.Holzer.Diag
 
 variable {n : ℕ}
 
-private def moveFieldE (n i : ℕ) : Ex (Rn n) :=
+def moveFieldE (n i : ℕ) : Ex (Rn n) :=
   .add (.reg (rMv n i)) (.mul (.const 4) (.reg (packDigit n)))
 
 def writeMoves (n i : ℕ) : ℕ → RMCmd (Rn n) n
@@ -84,7 +86,7 @@ theorem writeMoves_run {B W M : ℕ} (ρ : Fin (Rn n) → ℕ) (hc : Ex.Clean (e
   have heq : fieldPack 2 (n + 1) (fun j => ρ (rMv n (0 + j))) = movePack m := by
     apply hfields
     intro i hi
-    simpa only [Nat.zero_add, dif_pos hi] using hread ⟨i, hi⟩
+    simpa only [Nat.zero_add, dite_eq_left hi] using hread ⟨i, hi⟩
   rw [heq] at h
   exact h
 

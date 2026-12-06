@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.PushdownSelection
-import Agafonov.Algthermo.CounterBlockTrace
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.Algthermo.PushdownSelection
+public import Agafonov.Algthermo.CounterBlockTrace
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Selection ranks and snapshot clocks
@@ -116,7 +118,7 @@ theorem selectionSnapshot_of_minimal (M : Control C) (τ : Timing)
   have hhi : Nat.find h ≤ t := Nat.find_min' h ⟨c,hc,hs⟩
   have ht : M.time τ w r = some t := by
     unfold Control.time
-    rw [dif_pos h,le_antisymm hhi hlo]
+    rw [dite_eq_left h,le_antisymm hhi hlo]
   simp [Control.snapshot,ht,hc]
 
 /-- Stable configurations at a defined rank cannot be preceded by
@@ -173,7 +175,8 @@ theorem selectedWord_tape_formula (keep : Word → Bool) (x : Tape) (n : ℕ) :
       (if keep (prefixList x i.val) then some (x i.val) else none)
   rw [selectionTake_tape x n i.val i.isLt.le]
   have H : (prefixList x n).get (Fin.cast (prefix_length x n).symm i) = x i.val := by
-    simp [prefixList]
+    exact List.getElem_ofFn (f := fun j : Fin n => x j)
+      (Fin.cast (prefix_length x n).symm i).isLt
   rw [H]
 
 /-- Each next read appends exactly one letter or none. -/

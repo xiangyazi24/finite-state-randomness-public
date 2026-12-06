@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryRMAsg
-import Agafonov.Holzer.UnaryRMHoare
+module
+public import Agafonov.Holzer.UnaryRMAsg
+public import Agafonov.Holzer.UnaryRMHoare
+@[expose] public section
 
 /-!
 # Existential register programs (Theorem 17, register layer)

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.NormalPressureEquilibria
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.NormalPressureEquilibria
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Wordwise deficits and negative temperatures

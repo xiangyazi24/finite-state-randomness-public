@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.SelectorCycles
-import Agafonov.AdaptivePredimension
+module
+public import Agafonov.Algthermo.SelectorCycles
+public import Agafonov.AdaptivePredimension
+@[expose] public section
 
 /-!
 # Adaptive head padding and predimension
@@ -24,14 +26,14 @@ theorem paddedAdaptiveMoves_castLE {k l : ℕ} (hkl : k ≤ l)
     (v : Fin k → Bool) (i : Fin k) :
     paddedAdaptiveMoves (l:=l) v (Fin.castLE hkl i) = v i := by
   change (if hi : i.val < k then v ⟨i.val,hi⟩ else false) = v i
-  rw [dif_pos i.isLt]
+  rw [dite_eq_left i.isLt]
 
 /-- Every additional head is stationary. -/
 theorem paddedAdaptiveMoves_extra {k l : ℕ}
     (v : Fin k → Bool) (j : Fin l) (hj : k ≤ j.val) :
     paddedAdaptiveMoves v j = false := by
   unfold paddedAdaptiveMoves
-  rw [dif_neg (Nat.not_lt_of_ge hj)]
+  rw [dite_eq_right (Nat.not_lt_of_ge hj)]
 
 /-- Embed an adaptive controller at any larger trailing-head count. -/
 def padAdaptiveHeads {b q k l : ℕ}

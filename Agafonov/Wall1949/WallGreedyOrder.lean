@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallGreedyExtremal
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallGreedyExtremal
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Predecessors in Wall's prefer-one greedy cycle
@@ -36,7 +38,7 @@ theorem wallGreedy_predecessor_value (n j : ℕ) (hj : 0 < j) :
   by_cases hmem :
       wallOdd (2 ^ (n - 1)) (wallGreedy n (j - 1)) ∈
         wallGreedyVisited n (j - 1)
-  · rw [if_pos hmem] at hstep
+  · rw [ite_eq_left hmem] at hstep
     have hlow :
         (wallGreedy n j).val / 2 =
           (wallGreedy n (j - 1)).val % (2 ^ (n - 1)) := by
@@ -65,7 +67,7 @@ theorem wallGreedy_predecessor_value (n j : ℕ) (hj : 0 < j) :
         rw [Nat.mod_eq_sub_mod hp', Nat.mod_eq_of_lt hsub]
       rw [hrem] at hlow
       omega
-  · rw [if_neg hmem] at hstep
+  · rw [ite_eq_right hmem] at hstep
     have hlow :
         (wallGreedy n j).val / 2 =
           (wallGreedy n (j - 1)).val % (2 ^ (n - 1)) := by

@@ -1,8 +1,10 @@
-import Agafonov.Becher.A3CodingCount
-import Agafonov.Becher.A3CodingDefect
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.Becher.A3CodingCount
+public import Agafonov.Becher.A3CodingDefect
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Physical-block records and codes
@@ -51,8 +53,8 @@ private theorem row_block_cursor_succ {a b q : ℕ}
   cases ht : M.table c.state with
   | inl f =>
       by_cases hp : c.state = p
-      · simp only [rowBlock, ht, if_pos hp]
-      · simp only [rowBlock, ht, if_neg hp]
+      · simp only [rowBlock, ht, ite_eq_left hp]
+      · simp only [rowBlock, ht, ite_eq_right hp]
   | inr f => simp only [rowBlock, ht]
 
 /-- Theorem 1: the segment endpoint is the actual driver endpoint. -/
@@ -80,9 +82,9 @@ theorem row_block_lengths {a b q : ℕ} (M : CompleteDriver a b (Fin q))
       cases ht : M.table c.state with
       | inl f =>
           by_cases hp : c.state = p
-          · simp only [rowBlock,ht,if_pos hp,List.length_cons]
+          · simp only [rowBlock,ht,ite_eq_left hp,List.length_cons]
             omega
-          · simp only [rowBlock,ht,if_neg hp,List.length_cons]
+          · simp only [rowBlock,ht,ite_eq_right hp,List.length_cons]
             omega
       | inr f =>
           simp only [rowBlock,ht]
@@ -101,8 +103,8 @@ private theorem row_primary_succ_left {a b q : ℕ}
     (rowBlock M p x y c (n+1)).primary =
       x c.left :: (rowBlock M p x y (M.next x y c) n).primary := by
   by_cases hp : c.state = p
-  · simp only [rowBlock,ht,if_pos hp]
-  · simp only [rowBlock,ht,if_neg hp]
+  · simp only [rowBlock,ht,ite_eq_left hp]
+  · simp only [rowBlock,ht,ite_eq_right hp]
 
 /-- Theorem 1: recover the exact consumed primary segment. -/
 theorem row_block_primary {a b q : ℕ} (M : CompleteDriver a b (Fin q))
@@ -152,14 +154,14 @@ theorem row_block_replay {a b q : ℕ} (M : CompleteDriver a b (Fin q))
       cases ht : M.table c.state with
       | inl f =>
           by_cases hp : c.state = p
-          · simp only [rowBlock,ht,if_pos hp] at hs hu ⊢
+          · simp only [rowBlock,ht,ite_eq_left hp] at hs hu ⊢
             obtain ⟨hc,hs'⟩ := List.cons.inj hs
             have hn : M.next x y c = M.next x' y c := by
               simp only [CompleteDriver.next,ht,hc]
             rw [← hn] at hs' hu ⊢
             obtain ⟨he,hw⟩ := ih (M.next x y c) hs' hu
             exact ⟨he,congrArg₂ List.cons hc hw⟩
-          · simp only [rowBlock,ht,if_neg hp] at hs hu ⊢
+          · simp only [rowBlock,ht,ite_eq_right hp] at hs hu ⊢
             obtain ⟨hc,hu'⟩ := List.cons.inj hu
             have hn : M.next x y c = M.next x' y c := by
               simp only [CompleteDriver.next,ht,hc]
@@ -208,12 +210,12 @@ theorem row_block_score {a b q : ℕ} (M : CompleteDriver a b (Fin q))
       cases ht : M.table (M.run x y T).state with
       | inl f =>
           by_cases hp : (M.run x y T).state = p
-          · rw [if_pos hp] at hstep
-            simp only [rowBlock,ht,if_pos hp,row_word_score_cons]
+          · rw [ite_eq_left hp] at hstep
+            simp only [rowBlock,ht,ite_eq_left hp,row_word_score_cons]
             rw [hn,ih,htime]
             linarith only [hstep]
-          · rw [if_neg hp] at hstep
-            simp only [rowBlock,ht,if_neg hp]
+          · rw [ite_eq_right hp] at hstep
+            simp only [rowBlock,ht,ite_eq_right hp]
             rw [hn,ih,htime]
             linarith only [hstep]
       | inr f =>
@@ -221,7 +223,7 @@ theorem row_block_score {a b q : ℕ} (M : CompleteDriver a b (Fin q))
             intro he
             have hb : M.table p = Sum.inr f := by rw [← he]; exact ht
             simp [CompleteDriver.leftSide,hb] at hleft
-          rw [if_neg hp] at hstep
+          rw [ite_eq_right hp] at hstep
           simp only [rowBlock,ht]
           rw [hn,ih,htime]
           linarith only [hstep]

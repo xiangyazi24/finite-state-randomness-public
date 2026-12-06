@@ -1,6 +1,8 @@
-import Agafonov.FiniteStateDimension
-import Agafonov.MultiheadGales
-import Agafonov.BlockEntropy
+module
+public import Agafonov.FiniteStateDimension
+public import Agafonov.MultiheadGales
+public import Agafonov.BlockEntropy
+@[expose] public section
 
 /-! Deterministic storage machines and betting snapshots in the half-barrier theorem.
 A machine may enter an infinite sequence of silent steps. Every observation is obtained

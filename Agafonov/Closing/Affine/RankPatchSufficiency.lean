@@ -1,8 +1,10 @@
-import Agafonov.Closing.Affine.ClockOrthogonality
-import Agafonov.Closing.Affine.RankMatching
-import Agafonov.Closing.Affine.RankPatchValidity
-import Mathlib.Data.Int.Interval
-import Mathlib.Tactic.LinearCombination
+module
+public import Agafonov.Closing.Affine.ClockOrthogonality
+public import Agafonov.Closing.Affine.RankMatching
+public import Agafonov.Closing.Affine.RankPatchValidity
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Tactic.LinearCombination
+@[expose] public section
 
 /-!
 # Joint normality from affine rank covers and clock orthogonality
@@ -45,17 +47,17 @@ private theorem frequency_le_sum_of_cover {I : Type*} [Fintype I]
   intro t _
   by_cases ht : P t
   · obtain ⟨i, hi⟩ := h t ht
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
     let hit (j : I) : ℝ := @ite ℝ (Q j t) (Classical.propDecidable _) 1 0
     change (1 : ℝ) ≤ ∑ j : I, hit j
     calc
-      (1 : ℝ) = hit i := (if_pos hi).symm
+      (1 : ℝ) = hit i := (ite_eq_left hi).symm
       _ ≤ ∑ j : I, hit j := by
         apply Finset.single_le_sum (f := hit) _ (Finset.mem_univ i)
         intro j _
         unfold hit
         split <;> norm_num
-  · rw [if_neg ht]
+  · rw [ite_eq_right ht]
     exact Finset.sum_nonneg (fun j _ => by by_cases hj : Q j t <;> simp [hj])
 
 private theorem lower_affineRank_bounds (a : AffineForm) :
@@ -217,7 +219,7 @@ private theorem exists_rankLine_eventual_cover {e : ℕ → ℕ} (hc : Comparabl
         have hsum :
             (∑ t ∈ Finset.range N, @ite ℝ (∀ x ∈ F, ¬ rankLine e 1 x t)
               (Classical.propDecidable _) 1 0) = 0 :=
-          Finset.sum_eq_zero fun t _ => if_neg (hnot t)
+          Finset.sum_eq_zero fun t _ => ite_eq_right (hnot t)
         rw [hsum, zero_div]
       simpa only [hz] using hε
   · obtain ⟨F, hF, hf⟩ := hc a (by omega) ε hε
@@ -249,7 +251,7 @@ theorem exists_rankCellLine_eventual_cover {e : ℕ → ℕ} (he : StrictMono e)
     exact hG p.1 (Finset.mem_product.mp hp).1
   · have hpoint (t : ℕ) (ht : ∀ v ∈ F, ¬ rankCellLine e a v t) : ∃ i, Q i t := by
       by_cases hbad : ∀ v ∈ G, ¬ rankLine e a.slope v t
-      · exact ⟨0, by simpa only [Q, if_pos rfl] using hbad⟩
+      · exact ⟨0, by simpa only [Q, ite_eq_left rfl] using hbad⟩
       by_cases hgap : L ≤ (rankCellDifference e a t).natAbs
       · exact ⟨1, by simpa [Q] using hgap⟩
       exfalso
@@ -497,18 +499,18 @@ private theorem rankPatch_score_tendsto {P : Type*} [Fintype P] [LinearOrder P]
           firstValidRankPatch S (validRankPatch e anchor a target enabled n) p := by
         simp only [firstValidRankPatch, hsame]
       by_cases hval : firstValidRankPatch S (validRankPatch e anchor a target enabled n) p
-      · simp only [V, if_pos (Hfirst.mpr hval), if_pos hval, mul_one]
+      · simp only [V, ite_eq_left (Hfirst.mpr hval), ite_eq_left hval, mul_one]
       · have hfalse : ¬ firstValidRankPatch S
             (valid (fun j => z ((g j).cell n)) (fun i => decide (X i n = 0))) p :=
           fun h => hval (Hfirst.mp h)
-        simp only [V, if_neg hfalse, if_neg hval, mul_zero]
+        simp only [V, ite_eq_right hfalse, ite_eq_right hval, mul_zero]
   · have hfalse (n : ℕ) :
         ¬ firstValidRankPatch S (validRankPatch e anchor a target enabled n) p :=
       fun h => hp h.2.1.1
     have hfun :
         (fun n => @ite ℝ (firstValidRankPatch S (validRankPatch e anchor a target enabled n) p)
           (Classical.propDecidable _) (U (fun i => x ((target p i).cell n))) 0) = fun _ => 0 :=
-      funext fun n => if_neg (hfalse n)
+      funext fun n => ite_eq_right (hfalse n)
     rw [hfun]
     change Tendsto (fun N : ℕ => (∑ _n ∈ Finset.range N, (0 : ℝ)) / (N : ℝ))
       atTop (𝓝 0)
@@ -564,7 +566,7 @@ theorem rankPatch_centered_tendsto {e : ℕ → ℕ} (he : StrictMono e)
     have hβ : intercept r p i := ⟨β₀, hβ₀⟩
     have hβeq : β r p i = β₀ := by
       dsimp only [β]
-      rw [dif_pos hβ]
+      rw [dite_eq_left hβ]
       have hpos := (hF i _ (hmem p i)).1
       have hne : ((line p i).1 : ℤ) ≠ 0 := by exact_mod_cast hpos.ne'
       exact (Int.mul_eq_mul_left_iff hne).mp (hβ.choose_spec.trans hβ₀.symm)
@@ -597,12 +599,12 @@ theorem rankPatch_centered_tendsto {e : ℕ → ℕ} (he : StrictMono e)
     · have hpos : (anchor p.1).cell (n / D) = n := by
         rw [hanchor, ← hmod, Nat.div_add_mod]
       unfold physical rankPatchResidueLift raw
-      rw [if_pos hmod]
-      apply if_neg
+      rw [ite_eq_left hmod]
+      apply ite_eq_right
       intro hp
       have hv := (hp.2.1 : valid p.1 (n / D) p.2).2.1
       exact hn (by rwa [hpos] at hv)
-    · simp only [physical, rankPatchResidueLift, if_neg hmod]
+    · simp only [physical, rankPatchResidueLift, ite_eq_right hmod]
   · have hcast : ∀ᶠ t in atTop, ∀ i, ((a i).cell t : ℤ) = integerAddress (a i) t :=
       eventually_all.mpr fun i => eventually_cell_cast (a i)
     have htarget : ∀ᶠ t in atTop, ∀ r p i,
@@ -636,7 +638,7 @@ theorem rankPatch_centered_tendsto {e : ℕ → ℕ} (he : StrictMono e)
         have hconst : ((line p i).1 : ℤ) * β r p i =
             ((line p i).2.1 : ℤ) * (r.val : ℤ) + (line p i).2.2 := by
           dsimp only [β]
-          rw [dif_pos hβ]
+          rw [dite_eq_left hβ]
           exact hβ.choose_spec
         have hcastTarget : ((target r p i).cell j : ℤ) = integerAddress (target r p i) j :=
           htargetT r p i
@@ -663,7 +665,7 @@ theorem rankPatch_centered_tendsto {e : ℕ → ℕ} (he : StrictMono e)
     · have hmatch : (∑ p : P, physical (r, p) (e t)) = ∑ p : P, raw r p j := by
         apply Finset.sum_congr rfl
         intro p _
-        exact if_pos hrt.symm
+        exact ite_eq_left hrt.symm
       rw [hmatch]
       have hscore :=
         sum_firstValidRankPatch_eq (Finset.univ : Finset P) (valid r j)
@@ -677,7 +679,7 @@ theorem rankPatch_centered_tendsto {e : ℕ → ℕ} (he : StrictMono e)
       apply Finset.sum_eq_zero
       intro p _
       have hn : e t % D ≠ s.val := fun h => hs (Fin.ext (h.symm.trans hrt.symm))
-      simp only [physical, rankPatchResidueLift, if_neg hn]
+      simp only [physical, rankPatchResidueLift, ite_eq_right hn]
     · simp
 
 private theorem rankPatch_pattern_tendsto {e : ℕ → ℕ} (he : StrictMono e)
@@ -700,18 +702,18 @@ private theorem rankPatch_pattern_tendsto {e : ℕ → ℕ} (he : StrictMono e)
     unfold U centeredSourceWord
     rw [sub_div, one_div]
     by_cases hv : v = w
-    · simp only [if_pos hv]
+    · simp only [ite_eq_left hv]
       change B / B - B⁻¹ = 1 - B⁻¹
       rw [div_self hBpos.ne']
-    · simp only [if_neg hv, zero_div]
+    · simp only [ite_eq_right hv, zero_div]
   have hU₁ (v : Fin m → Fin b) : |U v| ≤ 1 := by
     rw [hUf]
     have hlo := inv_nonneg.mpr hBpos.le
     have hhi := inv_le_one_of_one_le₀ hB
     by_cases hv : v = w
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       exact abs_le.mpr ⟨by linarith only [hhi], by linarith only [hlo]⟩
-    · rw [if_neg hv]
+    · rw [ite_eq_right hv]
       exact abs_le.mpr ⟨by linarith only [hhi], by linarith only [hlo]⟩
   have h := rankPatch_centered_tendsto he hg hc hz hb x hx a ha U hU₀ hU₁
   have hsum := h.add_const B⁻¹

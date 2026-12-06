@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformBarringtonWords
+module
+public import Agafonov.Holzer.UniformBarringtonWords
+@[expose] public section
 
 /-!
 # Random access to padded Barrington instructions
@@ -193,7 +195,7 @@ private theorem barrington_padding_get {n : ℕ} (i : BarringtonInstruction n)
   by_cases hz : j=0
   · subst j
     rfl
-  · simp only [List.getElem?_cons, if_neg hz]
+  · simp only [List.getElem?_cons, ite_eq_right hz]
     exact List.getElem?_replicate_of_lt (by omega)
 
 private theorem barrington_identity_get {n : ℕ} {L j : ℕ} (hj : j<L) :

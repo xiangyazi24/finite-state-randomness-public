@@ -1,10 +1,12 @@
-import Agafonov.Kamae1973.CompactBernoulliNormality
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
-import Mathlib.Probability.ProductMeasure
+module
+public import Agafonov.Kamae1973.CompactBernoulliNormality
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
+public import Mathlib.Probability.ProductMeasure
+@[expose] public section
 
 /-!
 # Empirical measures and continuity sets
@@ -35,7 +37,7 @@ theorem empiricalPointMeasure_isProbabilityMeasure
     IsProbabilityMeasure (empiricalPointMeasure y N) := by
   constructor
   classical
-  simp [empiricalPointMeasure, Measure.smul_apply, Finset.sum_apply]
+  simp [empiricalPointMeasure]
   exact ENNReal.inv_mul_cancel (by exact_mod_cast hN) (ENNReal.natCast_ne_top N)
 
 private theorem continuous_integrable_of_compact
@@ -56,7 +58,7 @@ private theorem empiricalPointMeasure_integral
   have hInt : ∀ i ∈ Finset.range N,
       Integrable F (Measure.dirac (y i)) := by
     intro i hi
-    letI : IsProbabilityMeasure (Measure.dirac (y i)) :=
+    let : IsProbabilityMeasure (Measure.dirac (y i)) :=
       Measure.dirac.isProbabilityMeasure
     exact continuous_integrable_of_compact
       (Measure.dirac (y i)) F hF
@@ -80,8 +82,8 @@ private theorem empiricalPointMeasure_apply
       (((Finset.range N).filter (fun i => y i ∈ E)).card : ℝ≥0∞) /
         (N : ℝ≥0∞) := by
   classical
-  rw [empiricalPointMeasure, Measure.smul_apply, smul_eq_mul,
-    Measure.coe_finsetSum, Finset.sum_apply]
+  rw [empiricalPointMeasure, smul_apply, smul_eq_mul,
+    FunLike.coe_sum, Finset.sum_apply]
   simp only [Measure.dirac_apply, Set.indicator_apply, Pi.one_apply]
   rw [Finset.sum_boole, div_eq_mul_inv, mul_comm]
 
@@ -112,7 +114,11 @@ private theorem empiricalPointMeasure_tendsto_probability
           ProbabilityMeasure Y))
       atTop
       (𝓝 (⟨μ, inferInstance⟩ : ProbabilityMeasure Y)) := by
-  rw [ProbabilityMeasure.tendsto_iff_forall_integral_tendsto]
+  refine (ProbabilityMeasure.tendsto_iff_forall_integral_tendsto
+    (μs := fun N : ℕ => (⟨empiricalPointMeasure y (N + 1),
+      empiricalPointMeasure_isProbabilityMeasure y (Nat.succ_ne_zero N)⟩ :
+        ProbabilityMeasure Y))
+    (μ := (⟨μ, inferInstance⟩ : ProbabilityMeasure Y))).2 ?_
   intro f
   let F : Y → ℝ := fun x => f x
   have hF : Continuous F := f.continuous

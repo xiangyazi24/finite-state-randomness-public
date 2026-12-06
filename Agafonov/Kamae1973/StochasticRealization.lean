@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.JoiningRealization
-import Agafonov.Kamae1973.JoiningMarginals
+module
+public import Agafonov.Kamae1973.JoiningRealization
+public import Agafonov.Kamae1973.JoiningMarginals
+@[expose] public section
 
 /-!
 # Kakutani's generic-point corollary

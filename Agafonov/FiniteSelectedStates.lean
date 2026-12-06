@@ -1,8 +1,10 @@
-import Agafonov.FiniteBetting
-import Mathlib.Data.Set.Finite.Basic
-import Agafonov.PositiveDensity
-import Agafonov.OutputTimes
-import Agafonov.GamblingConverse
+module
+public import Agafonov.FiniteBetting
+public import Mathlib.Data.Set.Finite.Basic
+public import Agafonov.PositiveDensity
+public import Agafonov.OutputTimes
+public import Agafonov.GamblingConverse
+@[expose] public section
 
 namespace Agafonov.Selector
 open Agafonov.PositiveGambler

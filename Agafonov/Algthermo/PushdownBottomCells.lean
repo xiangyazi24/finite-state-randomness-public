@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownBlockEntropy
+module
+public import Agafonov.Algthermo.PushdownBlockEntropy
+@[expose] public section
 
 /-! A block preserves every cell strictly below its entire height trajectory. -/
 

@@ -1,12 +1,14 @@
-import Agafonov.Becher.A3RowBlocks
-import Agafonov.Becher.A3SerialRatio
-import Mathlib.Data.Fintype.OfMap
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Becher.A3RowBlocks
+public import Agafonov.Becher.A3SerialRatio
+public import Mathlib.Data.Fintype.OfMap
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Row gain and serial clock
@@ -30,12 +32,12 @@ abbrev RowBuffer (a k : ℕ) :=
   {b : ℕ × (List (Fin a) × List (Fin a)) //
     b.1 < k ∧ b.2.1.length + b.2.2.length ≤ b.1}
 
-private def rowBufferIndex {a k : ℕ} (b : RowBuffer a k) : Fin k × RowRecord a k := by
+def rowBufferIndex {a k : ℕ} (b : RowBuffer a k) : Fin k × RowRecord a k := by
   have hp := b.property.1
   have hlen := b.property.2
   exact (⟨b.val.1,hp⟩,rowEncode b.val.2.1 b.val.2.2 (by omega) (by omega))
 
-private theorem row_buffer_index_inj {a k : ℕ} :
+theorem row_buffer_index_inj {a k : ℕ} :
     Function.Injective (rowBufferIndex (a := a) (k := k)) := by
   intro b c h
   have hp : b.val.1 = c.val.1 := congrArg (fun z : Fin k × RowRecord a k => z.1.val) h
@@ -47,31 +49,31 @@ private theorem row_buffer_index_inj {a k : ℕ} :
 local instance (a k : ℕ) : Fintype (RowBuffer a k) :=
   Fintype.ofInjective rowBufferIndex row_buffer_index_inj
 
-private def rowEmpty {a k : ℕ} (hk : 0 < k) : RowBuffer a k :=
+def rowEmpty {a k : ℕ} (hk : 0 < k) : RowBuffer a k :=
   ⟨(0,([],[])),hk,Nat.zero_le _⟩
 
-private def rowAdd {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
+def rowAdd {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
     (w : List (Fin a) × List (Fin a)) : List (Fin a) × List (Fin a) :=
   match c with
   | .inl z => if s=p then (w.1++[z],w.2) else (w.1,w.2++[z])
   | .inr _ => w
 
-private theorem row_add_length {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
+theorem row_add_length {a base q : ℕ} (p s : Fin q) (c : Fin a ⊕ Fin base)
     (w : List (Fin a) × List (Fin a)) :
     (rowAdd p s c w).1.length+(rowAdd p s c w).2.length ≤ w.1.length+w.2.length+1 := by
   cases c with
   | inl z =>
       by_cases hp : s=p
-      · simp only [rowAdd,if_pos hp,List.length_append,List.length_singleton]
+      · simp only [rowAdd,ite_eq_left hp,List.length_append,List.length_singleton]
         omega
-      · simp only [rowAdd,if_neg hp,List.length_append,List.length_singleton]
+      · simp only [rowAdd,ite_eq_right hp,List.length_append,List.length_singleton]
         omega
   | inr z =>
       exact Nat.le_succ _
 
 /-- Theorem 1: append a primary letter if appropriate; emit one
 complete codeword at a physical boundary, including empty-primary blocks. -/
-private def rowBufferStep {a base q k : ℕ} (hk : 0 < k) (p s : Fin q)
+def rowBufferStep {a base q k : ℕ} (hk : 0 < k) (p s : Fin q)
     (code : RowRecord a k → List (Fin a)) (buffer : RowBuffer a k)
     (c : Fin a ⊕ Fin base) : RowBuffer a k × List (Fin a) := by
   let w := rowAdd p s c buffer.val.2
@@ -195,7 +197,7 @@ theorem row_clock_slice {a base q s k : ℕ} (M : CompleteDriver a base (Fin q))
   have hi : i < (M.run x y (n*k)).left := by omega
   have hi' : i < (M.run x' y (n*k)).left := by rw [← hcursor]; exact hi
   have h := congrArg (fun w : List (Fin a) => w[i]?) hprefix
-  simp only [prefixList,List.getElem?_ofFn,dif_pos hi,dif_pos hi'] at h
+  simp only [prefixList,List.getElem?_ofFn,dite_eq_left hi,dite_eq_left hi'] at h
   exact Option.some.inj h
 
 private theorem row_score_increment_le {a base q : ℕ} (ha : 2 ≤ a)
@@ -208,13 +210,13 @@ private theorem row_score_increment_le {a base q : ℕ} (ha : 2 ≤ a)
   have haP := zero_lt_one.trans haR
   rw [row_score_succ]
   by_cases hp : (M.run x y T).state=p
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     apply add_le_add le_rfl
     apply Real.log_le_log (mul_pos haP (hr _))
     calc
       _ ≤ (a : ℝ)*1 := mul_le_mul_of_nonneg_left (r.prob_le_one _) haP.le
       _ = _ := mul_one _
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     exact add_le_add le_rfl (Real.log_pos haR).le
 
 private theorem row_score_gap {a base q : ℕ} (ha : 2 ≤ a)
@@ -254,7 +256,7 @@ theorem row_rate_of_charge {a base q s : ℕ} (ha : 2 ≤ a)
   obtain ⟨T,hT⟩ := exists_nat_gt (4*B/g)
   have hTB := (div_lt_iff₀ hg).mp hT
   unfold SerialTransducer.normalizedRatio
-  rw [if_pos hacc]
+  rw [ite_eq_left hacc]
   refine lt_of_le_of_lt ?_ hv
   apply liminf_le_of_frequently_le'
   apply frequently_atTop.mpr
@@ -291,7 +293,7 @@ theorem row_rate_of_charge {a base q s : ℕ} (ha : 2 ≤ a)
     change (c.out.length : ℝ) ≤ (1-g/(2*L))*(c.cursor.left : ℝ)
     exact le_of_mul_le_mul_right (hnet'.trans_eq he.symm) hL
   refine ⟨n,(le_max_left N (max T 1)).trans hn,?_⟩
-  simp only [hc,if_neg hpos.ne',hfactor,one_mul]
+  simp only [hc,ite_eq_right hpos.ne',hfactor,one_mul]
   rw [← ENNReal.ofReal_natCast c.out.length,
     ← ENNReal.ofReal_natCast c.cursor.left,← ENNReal.ofReal_div_of_pos hpR]
   exact ENNReal.ofReal_le_ofReal hratio

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingDataLogBound
-import Agafonov.Closing.Heads.PairingGridInterpolation
-import Agafonov.Closing.Heads.AdaptiveFamily
+module
+public import Agafonov.Closing.Heads.PairingDataLogBound
+public import Agafonov.Closing.Heads.PairingGridInterpolation
+public import Agafonov.Closing.Heads.AdaptiveFamily
+@[expose] public section
 
 /-!
 # Full finite-head dimension of the pairing tape
@@ -88,7 +90,7 @@ theorem pairingTape_ae_allHeadNormal : ∀ᵐ z ∂pairingReferenceLaw, AllHeadN
       ∀ G : AdaptiveMultiheadGambler (Fin 2) (Fin q) k, (∀ s b, 0 < G.bet s b) →
         ∀ c : ℝ, 0 < c → ∀ᶠ n : ℕ in atTop,
           Real.log (G.finiteNormalizedCapital (prefixList (pairedProductTape z) n))/(n : ℝ) < c := by
-    letI := adaptiveGambler_countable q k
+    let := adaptiveGambler_countable q k
     apply ae_all_iff.mpr
     intro G
     by_cases hG : ∀ s b, 0 < G.bet s b

@@ -1,11 +1,13 @@
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Agafonov.Algthermo.AffineNormality
-import Agafonov.Algthermo.ProfileMarginal
-import Mathlib.Order.Filter.Cofinite
-import Agafonov.Algthermo.SortedSlopeGroups
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.List.Nodup
+module
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Agafonov.Algthermo.AffineNormality
+public import Agafonov.Algthermo.ProfileMarginal
+public import Mathlib.Order.Filter.Cofinite
+public import Agafonov.Algthermo.SortedSlopeGroups
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.List.Nodup
+@[expose] public section
 
 /-!
 # Finite empirical profile projections
@@ -74,8 +76,8 @@ theorem observed_frequency_eq_pushforward {D E : Type*} [Fintype D]
     apply Finset.sum_congr rfl
     intro w _
     by_cases H : g w = a
-    · simp only [if_pos H]
-    · simp only [if_neg H, Finset.sum_const_zero, zero_mul]
+    · simp only [ite_eq_left H]
+    · simp only [ite_eq_right H, Finset.sum_const_zero, zero_mul]
 
 /-- Any fixed observation of one empirical profile converges along that
 same profile's cutoffs. No second profile extraction is taken. -/
@@ -95,8 +97,8 @@ theorem tendsto_observed_profile {D E : Type*} [Fintype D]
   apply tendsto_finsetSum
   intro w _
   by_cases H : g w = a
-  · simpa only [if_pos H] using h w
-  · simp only [if_neg H]
+  · simpa only [ite_eq_left H] using h w
+  · simp only [ite_eq_right H]
     exact tendsto_const_nhds
 
 /-- The sliding empirical mass of a block equals its whole-block
@@ -194,7 +196,7 @@ theorem profile_limit_eq_on_refinement {C : Type*}
     (hp : ∀ w, Tendsto (fun N => v N w) (atTop ⊓ Filter.principal S) (𝓝 (p w)))
     (hq : ∀ w, Tendsto (fun N => v N w) (atTop ⊓ Filter.principal T) (𝓝 (q w))) :
     p = q := by
-  letI : (atTop ⊓ Filter.principal T).NeBot :=
+  let : (atTop ⊓ Filter.principal T).NeBot :=
     Nat.cofinite_eq_atTop ▸ infT.cofinite_inf_principal_neBot
   funext w
   exact tendsto_nhds_unique

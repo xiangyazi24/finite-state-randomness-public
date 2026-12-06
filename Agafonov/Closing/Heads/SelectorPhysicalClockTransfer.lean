@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPhysicalPairMatch
-import Agafonov.Closing.Heads.SelectorClockBandConditioning
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalPairMatch
+public import Agafonov.Closing.Heads.SelectorClockBandConditioning
+@[expose] public section
 
 /-!
 # Transferring complete physical-clock tests at a fixed interface

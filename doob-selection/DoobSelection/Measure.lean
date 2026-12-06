@@ -27,7 +27,7 @@ def prefixVector (n : ℕ) (x : ℕ → α) : Fin n → α := fun i => x i
 theorem measurable_prefixVector [Fintype α] [DecidableEq α]
     [MeasurableSpace α] [MeasurableSingletonClass α]
     (n : ℕ) : Measurable (prefixVector (α := α) n) := by
-  exact measurable_pi_lambda _ (fun i => measurable_pi_apply (i : ℕ))
+  exact Measurable.of_eval (fun i => measurable_pi_apply (i : ℕ))
 
 /-- An exact input prefix cylinder. -/
 def atom (n : ℕ) (w : Fin n → α) : Set (ℕ → α) := prefixVector n ⁻¹' {w}
@@ -89,7 +89,7 @@ theorem measurableSet_prefixEvent (M : Selector α Q) (q : Q) (n : ℕ) (v : Lis
   have hm := (measurable_of_finite f).comp (measurable_prefixVector n)
   have he : prefixEvent M q n v = (f ∘ prefixVector n) ⁻¹' {true} := by
     ext x
-    simp only [prefixEvent, mem_setOf_eq, mem_preimage, mem_singleton_iff,
+    simp only [prefixEvent, Set.mem_ofPred_eq, mem_preimage, mem_singleton_iff,
       Function.comp_apply, f, decide_eq_true_eq]
     rfl
   rw [he]
@@ -115,7 +115,7 @@ theorem bernoulli_prefixEvent (μ : Measure α) [IsProbabilityMeasure μ]
     (fun w => v.IsPrefix (M.select q (List.ofFn w)))
   have he : prefixEvent M q n v = prefixVector n ⁻¹' (s : Set (Fin n → α)) := by
     ext x
-    simp only [prefixEvent, mem_setOf_eq, mem_preimage, Finset.mem_coe, s,
+    simp only [prefixEvent, Set.mem_ofPred_eq, mem_preimage, Finset.mem_coe, s,
       Finset.mem_filter, Finset.mem_univ, true_and]
     rfl
   rw [he, ← sum_measure_preimage_singleton s (fun w _ => measurableSet_atom n w)]

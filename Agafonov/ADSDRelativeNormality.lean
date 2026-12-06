@@ -1,10 +1,12 @@
-import Agafonov.ADSDRelativeBlockKL
-import Agafonov.ADSDRelativePinsker
-import Agafonov.NivenEquivalence
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+public import Agafonov.ADSDRelativeBlockKL
+public import Agafonov.ADSDRelativePinsker
+public import Agafonov.NivenEquivalence
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+@[expose] public section
 
 /-!
 # Relative divergence and weighted normality

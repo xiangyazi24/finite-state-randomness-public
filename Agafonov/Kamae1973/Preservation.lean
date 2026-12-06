@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.SelectorFrequency
-import Agafonov.Kamae1973.ZeroEntropyDisjoint
-import Agafonov.Kamae1973.LimitProfiles
-import Mathlib.Data.Nat.Nth
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+module
+public import Agafonov.Kamae1973.SelectorFrequency
+public import Agafonov.Kamae1973.ZeroEntropyDisjoint
+public import Agafonov.Kamae1973.LimitProfiles
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+@[expose] public section
 
 /-!
 # Preservation assembly for Kamae's selector lemma

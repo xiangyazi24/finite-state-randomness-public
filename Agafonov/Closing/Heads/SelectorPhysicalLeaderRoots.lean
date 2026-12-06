@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPhysicalHistory
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalHistory
+@[expose] public section
 
 /-!
 # Physical representatives of the retained shared roots

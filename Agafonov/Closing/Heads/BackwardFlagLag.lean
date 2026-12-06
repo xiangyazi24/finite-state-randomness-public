@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FlagWaitingTime
-import Agafonov.Algthermo.QuotaTiming
+module
+public import Agafonov.Closing.Heads.FlagWaitingTime
+public import Agafonov.Algthermo.QuotaTiming
+@[expose] public section
 
 /-!
 # Truncated backward flag lags
@@ -86,7 +88,7 @@ theorem backwardFlagBand_mass_le {I : Type*} [DecidableEq I]
     have hlabel : E t = {x | x (u (Fin.last t)) = 1 ∧
         (Finset.univ.filter (fun i : Fin t => x (u i.castSucc) = 1)).card = κ-1} := by
       ext x
-      simp only [E,Set.mem_setOf_eq,reversedFlags]
+      simp only [E,Set.mem_ofPred_eq,reversedFlags]
       rw [show (Finset.univ.filter (fun i : Fin t => x (u i.castSucc) = 1)).card =
           retained (fun j => x (a (M-1-j)) = 1) t from
         count_flagFin_eq_retained (fun j => x (a (M-1-j))) t]
@@ -107,7 +109,7 @@ theorem backwardFlagBand_mass_le {I : Type*} [DecidableEq I]
     simpa only [Fintype.card_coe,Fintype.card_fin] using Fintype.card_le_of_injective f hf
   have hunion : {x | backwardFlagBand (fun i => x (a i)) M κ H z w} = ⋃ t ∈ S, E t := by
     ext x
-    simp only [backwardFlagBand,Set.mem_setOf_eq,Set.mem_iUnion]
+    simp only [backwardFlagBand,Set.mem_ofPred_eq,Set.mem_iUnion]
     constructor
     · rintro ⟨t,ht,hz,hw,h₁,h₂⟩
       exact ⟨t,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr ht,hz,hw⟩,h₁,h₂⟩

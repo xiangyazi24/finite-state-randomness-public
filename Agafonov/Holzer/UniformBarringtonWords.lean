@@ -1,8 +1,10 @@
-import Agafonov.Holzer.BarringtonForward
-import Agafonov.Holzer.UniformFormulaLabels
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.BarringtonForward
+public import Agafonov.Holzer.UniformFormulaLabels
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Explicit padded Barrington words
 Barrington's five-permutation construction, in the execution-order
@@ -332,7 +334,7 @@ theorem uniformBarringtonWord_length {n : ℕ} (f : HolzerFormula n)
           rw [pow_succ, Nat.mul_comm]
       | conj g k =>
           by_cases he : e
-          · simp only [uniformBarringtonWord, if_pos he]
+          · simp only [uniformBarringtonWord, ite_eq_left he]
             rw [uniformBarringtonOrBlock_length a
               (uniformBarringtonWord g h (a * uniformBarringtonConjugatorS) (!e))
               (uniformBarringtonWord k h (a * uniformBarringtonConjugatorT) (!e))
@@ -341,7 +343,7 @@ theorem uniformBarringtonWord_length {n : ℕ} (f : HolzerFormula n)
               (ih k (a * uniformBarringtonConjugatorT) (!e))
               (Nat.pow_pos (by decide))]
             rw [pow_succ, Nat.mul_comm]
-          · simp only [uniformBarringtonWord, if_neg he]
+          · simp only [uniformBarringtonWord, ite_eq_right he]
             rw [uniformBarringtonAndBlock_length
               (uniformBarringtonWord g h (a * uniformBarringtonConjugatorS) e)
               (uniformBarringtonWord k h (a * uniformBarringtonConjugatorT) e)
@@ -351,7 +353,7 @@ theorem uniformBarringtonWord_length {n : ℕ} (f : HolzerFormula n)
             rw [pow_succ, Nat.mul_comm]
       | disj g k =>
           by_cases he : e
-          · simp only [uniformBarringtonWord, if_pos he]
+          · simp only [uniformBarringtonWord, ite_eq_left he]
             rw [uniformBarringtonAndBlock_length
               (uniformBarringtonWord g h (a * uniformBarringtonConjugatorS) e)
               (uniformBarringtonWord k h (a * uniformBarringtonConjugatorT) e)
@@ -359,7 +361,7 @@ theorem uniformBarringtonWord_length {n : ℕ} (f : HolzerFormula n)
               (ih g (a * uniformBarringtonConjugatorS) e)
               (ih k (a * uniformBarringtonConjugatorT) e)]
             rw [pow_succ, Nat.mul_comm]
-          · simp only [uniformBarringtonWord, if_neg he]
+          · simp only [uniformBarringtonWord, ite_eq_right he]
             rw [uniformBarringtonOrBlock_length a
               (uniformBarringtonWord g h (a * uniformBarringtonConjugatorS) (!e))
               (uniformBarringtonWord k h (a * uniformBarringtonConjugatorT) (!e))

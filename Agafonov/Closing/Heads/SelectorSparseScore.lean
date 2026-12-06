@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorGatedSource
-import Agafonov.Closing.Heads.PredictableSignRate
-import Mathlib.Probability.Independence.InfinitePi
+module
+public import Agafonov.Closing.Heads.SelectorGatedSource
+public import Agafonov.Closing.Heads.PredictableSignRate
+public import Mathlib.Probability.Independence.InfinitePi
+@[expose] public section
 
 /-!
 # The output score of the geometrically gated selector
@@ -18,7 +20,7 @@ open scoped BigOperators ENNReal Classical
 
 noncomputable section
 
-private def selectorShiftFresh (u : List (Fin 2)) (f : ℕ → Fin 2) (i : ℕ) : Fin 2 :=
+def selectorShiftFresh (u : List (Fin 2)) (f : ℕ → Fin 2) (i : ℕ) : Fin 2 :=
   if u.length ≤ i then f (i-u.length) else 0
 
 /-- Extend the prescribed access word with raw roots starting
@@ -32,7 +34,7 @@ copies a letter and the finite output predictor tests it. -/
 def selectorCopiedTest {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K M P : ℕ) (w : List (Fin 2)) : Prop :=
   (selectorGatedCopy R K M P w).isSome ∧ (selectorSparseNext R P w).isSome
 
-private def selectorFreshScoreCoeff {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K M P : ℕ)
+def selectorFreshScoreCoeff {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K M P : ℕ)
     (u w : List (Fin 2)) : ℝ :=
   let v := selectorGatedWord R K M P u (selectorShiftFresh u (fun j => w[j]?.getD 0)) w.length
   if (selectorGatedCopy R K M P v).isSome then 0 else
@@ -61,10 +63,10 @@ private theorem selectorGatedContinuation_prefix_coeff {q : ℕ} (R : SelectionR
   have hr (i : ℕ) (hi : i < u.length+j) : selectorShiftFresh u raw i = selectorShiftFresh u f i := by
     unfold selectorShiftFresh
     by_cases h : u.length ≤ i
-    · rw [if_pos h,if_pos h]
+    · rw [ite_eq_left h,ite_eq_left h]
       have h' : i-u.length < j := by omega
-      simp only [raw,prefixList,List.getElem?_ofFn,dif_pos h',Option.getD_some]
-    · rw [if_neg h,if_neg h]
+      simp only [raw,prefixList,List.getElem?_ofFn,dite_eq_left h',Option.getD_some]
+    · rw [ite_eq_right h,ite_eq_right h]
   unfold selectorFreshScoreCoeff
   rw [prefix_length,selectorGatedWord_congr_fresh R K M P u _ _ j hr]
   rw [← selectorGatedTape_prefix R K M P u (selectorShiftFresh u f) j]
@@ -80,7 +82,7 @@ private theorem selectorGatedContinuation_one_score {q : ℕ} (R : SelectionRule
   intro x w
   have hx := selectorGatedTape_next R K M P u (selectorShiftFresh u f) (u.length+j) (Nat.le_add_right _ _)
   have hraw : selectorShiftFresh u f (u.length+j) = f j := by
-    simp only [selectorShiftFresh,if_pos (Nat.le_add_right _ _),Nat.add_sub_cancel_left]
+    simp only [selectorShiftFresh,ite_eq_left (Nat.le_add_right _ _),Nat.add_sub_cancel_left]
   have hnext : x (u.length+j) = (selectorGatedCopy R K M P w).getD (f j) := by
     dsimp only at hx
     rwa [hraw] at hx
@@ -167,19 +169,19 @@ private theorem selectorGatedTape_shift {q : ℕ} (R : SelectionRule 2 1 (Fin q)
       selectorGatedContinuation R K M P u (fun i => raw (u.length+i)) := by
   have hraw (i : ℕ) (hi : u.length ≤ i) :
       selectorShiftFresh u (fun j => raw (u.length+j)) i = raw i := by
-    simp only [selectorShiftFresh,if_pos hi,Nat.add_sub_of_le hi]
+    simp only [selectorShiftFresh,ite_eq_left hi,Nat.add_sub_of_le hi]
   funext i
   unfold selectorGatedContinuation selectorGatedTape
   by_cases h : i < u.length
-  · rw [if_pos h,if_pos h]
-  · rw [if_neg h,if_neg h,hraw i (by omega)]
+  · rw [ite_eq_left h,ite_eq_left h]
+  · rw [ite_eq_right h,ite_eq_right h,hraw i (by omega)]
     rw [selectorGatedWord_congr_suffix R K M P u raw _ (i-u.length)
       (fun j hj _ => (hraw j hj).symm)]
 
 private theorem selectorRawShift_preserving (u : List (Fin 2)) :
     MeasurePreserving (fun (raw : ℕ → Fin 2) (i : ℕ) => raw (u.length+i))
       (fairRootLaw ℕ) (fairRootLaw ℕ) := by
-  refine ⟨measurable_pi_lambda _ (fun i => measurable_pi_apply _),?_⟩
+  refine ⟨Measurable.of_eval (fun i => measurable_pi_apply _),?_⟩
   unfold fairRootLaw
   exact Measure.map_infinitePi_infinitePi_of_inj (fun a b h => Nat.add_left_cancel h)
 

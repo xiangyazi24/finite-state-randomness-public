@@ -1,7 +1,9 @@
-import Mathlib.Data.Nat.Log
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # A sublinear lag with dyadic constant phases

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.TrackCompileEffect
+module
+public import Agafonov.Holzer.TrackCompileEffect
+@[expose] public section
 
 /-!
 # Compiling numeric track machines: forced sweeps and boot
@@ -32,11 +34,10 @@ theorem track_scan_row_step (P : TrackMachine F Λ) (w : List Bool)
   · change trackPhysicalTable P (.scan l a) (readInput w p)
       (trackTape (bs ++ b :: cs) (bs.length + 1)) =
         {trackStayAction (.scan l r.1) (.row r.2) .right}
-    simp only [trackTape_row, trackPhysicalTable, hop]
-    all_goals rfl
+    simp only [trackTape_row, trackPhysicalTable, hop, r]
   · rw [track_stay_execute P w _ _ _ _ _ _ _ hp, trackTape_replace]
-    simp [Move.apply, List.append_assoc]
-    all_goals rfl
+    simp [Move.apply, List.append_assoc, r]
+    rfl
 
 omit [Fintype F] [Fintype Λ] in
 private theorem track_end_ordinary (l : Λ) (op : TrackOp F Λ)
@@ -79,8 +80,7 @@ theorem track_scan_end_chain (P : TrackMachine F Λ) (w : List Bool)
       · change trackPhysicalTable P (.scan l a) (readInput w p)
           (trackTape bs (bs.length + 1)) =
             {trackStayAction (.growEnd next) (.row b) .right}
-        simp only [trackTape_end, trackPhysicalTable, hop, trackAtEnd]
-        all_goals rfl
+        simp only [trackTape_end, trackPhysicalTable, hop, trackAtEnd, b]
       · rw [track_stay_execute P w _ _ _ _ _ _ _ hp]
         change trackAt (.growEnd next) p (bs.length + 1 + 1)
           (Function.update (trackTapeWith .endMark bs) (bs.length + 1) (.row b)) =
@@ -115,8 +115,7 @@ theorem track_scan_end_chain (P : TrackMachine F Λ) (w : List Bool)
       · change trackPhysicalTable P (.scan l a) (readInput w p)
           (trackTape bs (bs.length + 1)) =
             {trackStayAction (.returnTo next) .endMark .left}
-        simp only [trackTape_end, trackPhysicalTable, hop, hend]
-        all_goals rfl
+        simp only [trackTape_end, trackPhysicalTable, hop, hend, next]
       · have h := track_keep_execute P w (.scan l a) (.returnTo next) p
           (bs.length + 1) (trackTape bs) .left hp
         rw [trackTape_end] at h
@@ -236,7 +235,8 @@ theorem track_boot_chain (P : TrackMachine F Λ) (w : List Bool) :
     · have h := track_keep_execute P w .bootBack (.ready P.start) 0 1
         (trackTape bs) .left (Nat.zero_le _)
       refine h.trans ?_
-      simp [trackBoundary, trackAt, TrackMachine.initial, trackRows, bs, b, Move.apply]
+      simp [Move.apply, trackBoundary, TrackMachine.initial, bs, b, trackRows]
+      rfl
   have h0 : (trackCompile P).initial.workHead < 1 + 2 := by
     simp [trackCompile, Machine.initial]
   have h1 : x.workHead < 1 + 2 := by simp [x, trackAt]

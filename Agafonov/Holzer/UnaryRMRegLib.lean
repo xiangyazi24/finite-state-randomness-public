@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryRMHoare
+module
+public import Agafonov.Holzer.UnaryRMHoare
+@[expose] public section
 
 /-!
 # Register-machine macro library (register level)

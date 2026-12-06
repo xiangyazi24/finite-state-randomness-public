@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectorSourceRates
-import Agafonov.Algthermo.AdaptiveAlphabetBalance
-import Mathlib.Data.Nat.Sqrt
+module
+public import Agafonov.Algthermo.SelectorSourceRates
+public import Agafonov.Algthermo.AdaptiveAlphabetBalance
+public import Mathlib.Data.Nat.Sqrt
+@[expose] public section
 
 /-!
 # Capital bounds on square blocks

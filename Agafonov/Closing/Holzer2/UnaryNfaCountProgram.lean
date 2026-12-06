@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.UnaryNfaCountedScan
-import Agafonov.Closing.Holzer2.BoundedRegisterLoop
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaCountedScan
+public import Agafonov.Closing.Holzer2.BoundedRegisterLoop
+@[expose] public section
 
 /-!
 # Inductive counting over head registers
@@ -23,9 +25,8 @@ def unaryNfaCountRegisters : UnaryNfaScanRegisters 13 where
     have he : 7 = i.val := congrArg Fin.val h
     omega
 
-private abbrev R := unaryNfaCountRegisters
 
-private theorem countFrame_at {a b : Fin 13 → ℕ} (h : UnaryNfaScanFrame R a b)
+private theorem countFrame_at {a b : Fin 13 → ℕ} (h : UnaryNfaScanFrame unaryNfaCountRegisters a b)
     (i : Fin 13) (hi : i ≠ 1 ∧ i ≠ 7 ∧ i ≠ 4 ∧ i ≠ 5 ∧ i ≠ 6) :
     b i = a i :=
   h i hi.1 hi.2.1 hi.2.2.1 hi.2.2.2.1 hi.2.2.2.2
@@ -34,16 +35,16 @@ private theorem countFrame_at {a b : Fin 13 → ℕ} (h : UnaryNfaScanFrame R a 
 def UnaryNfaCountInput (n code : ℕ) (a : Fin 13 → ℕ) : Prop := a 8 = n ∧ a 9 = code
 
 private theorem countInput_frame {a b : Fin 13 → ℕ} {n code : ℕ}
-    (h : UnaryNfaScanFrame R a b) (ha : UnaryNfaCountInput n code a) :
+    (h : UnaryNfaScanFrame unaryNfaCountRegisters a b) (ha : UnaryNfaCountInput n code a) :
     UnaryNfaCountInput n code b :=
   ⟨(countFrame_at h 8 (by decide)).trans ha.1, (countFrame_at h 9 (by decide)).trans ha.2⟩
 
-private def countNextTest {K d : ℕ} (L : UniformRegLayout K d (13 + 2))
+def countNextTest {K d : ℕ} (L : UniformRegLayout K d (13 + 2))
     (edgeTest queryTest : HeadProg K Bool) : HeadProg K Unit :=
-  headBind (unaryNfaCountedScan L R 10 edgeTest queryTest) fun hit =>
+  headBind (unaryNfaCountedScan L unaryNfaCountRegisters 10 edgeTest queryTest) fun hit =>
     if hit then (RCmd.inc 12).compile L else .ret ()
 
-private def countNextLayer {K d : ℕ} (L : UniformRegLayout K d (13 + 2))
+def countNextLayer {K d : ℕ} (L : UniformRegLayout K d (13 + 2))
     (edgeTest queryTest : HeadProg K Bool) : HeadProg K Unit :=
   headSeq ((RCmd.seq (.clear 11) (.clear 12)).compile L)
     (headSeq (boundedRegisterLoop L 11 3 (countNextTest L edgeTest queryTest))
@@ -53,8 +54,8 @@ private theorem countNextLayer_returns {K d N n code : ℕ}
     (L : UniformRegLayout K d (13 + 2)) {w : List Bool}
     (edge : Fin N → Fin N → Bool) (start : Fin N)
     {edgeTest queryTest : HeadProg K Bool}
-    (het : UnaryNfaPathEdgeSpecAt L R.path w edge edgeTest (UnaryNfaCountInput n code))
-    (hqt : ∀ target : Fin N, UnaryNfaScanQuerySpecAt L R w (reachQuery edge target)
+    (het : UnaryNfaPathEdgeSpecAt L unaryNfaCountRegisters.path w edge edgeTest (UnaryNfaCountInput n code))
+    (hqt : ∀ target : Fin N, UnaryNfaScanQuerySpecAt L unaryNfaCountRegisters w (reachQuery edge target)
       queryTest (fun a => UnaryNfaCountInput n code a ∧ a 11 = target.val))
     {a : Fin 13 → ℕ} {p : HeadPos K w.length} (hp : RInv L p a)
     (ha : UnaryNfaCountInput n code a) (hsource : a 0 = start.val) (hlimit : a 3 = N)
@@ -73,16 +74,16 @@ private theorem countNextLayer_returns {K d N n code : ℕ}
           I (b 11 + 1) (uniformRegWrite c 11 (b 11 + 1))) := by
     let target : Fin N := ⟨b 11, hi⟩
     obtain ⟨hin, hsrc, htime, hold, hprefix⟩ := hI
-    have het' : UnaryNfaPathEdgeSpecAt L R.path w edge edgeTest
+    have het' : UnaryNfaPathEdgeSpecAt L unaryNfaCountRegisters.path w edge edgeTest
         (fun x => UnaryNfaCountInput n code x ∧ x 11 = target.val) :=
       fun x p s t hx h => het x p s t hx h.1
     have harg : b 10 = reachableCount edge start (b 2) := by rw [hold, htime, hprev]
-    have hstable {x y : Fin 13 → ℕ} (hf : UnaryNfaScanFrame R x y)
+    have hstable {x y : Fin 13 → ℕ} (hf : UnaryNfaScanFrame unaryNfaCountRegisters x y)
         (hx : UnaryNfaCountInput n code x ∧ x 11 = target.val) :
         UnaryNfaCountInput n code y ∧ y 11 = target.val :=
       ⟨countInput_frame hf hx.1, (countFrame_at hf 11 (by decide)).trans hx.2⟩
     unfold countNextTest
-    refine transfer_returns_bind (unaryNfaCountedScan_returns L R 10
+    refine transfer_returns_bind (unaryNfaCountedScan_returns L unaryNfaCountRegisters 10
       (fun h => countFrame_at h 10 (by decide)) het' (hqt target) hstable
       ⟨hin, rfl⟩ start hb hsrc hlim harg) ?_
     rintro bit q ⟨c, hc, hf, hquery⟩
@@ -179,7 +180,7 @@ then test whether any reachable vertex is a blocked final configuration. -/
 def unaryNfaCountProgram {K d : ℕ} (L : UniformRegLayout K d (13 + 2))
     (edgeTest queryTest acceptTest : HeadProg K Bool) : HeadProg K Bool :=
   headSeq (boundedRegisterLoop L 2 3 (countNextLayer L edgeTest queryTest))
-    (unaryNfaCountedScan L R 10 edgeTest acceptTest)
+    (unaryNfaCountedScan L unaryNfaCountRegisters 10 edgeTest acceptTest)
 
 /-- With data registers initialized, the returned hit bit is exactly
 the existential reachability query (Immerman, Theorem 1). -/
@@ -187,10 +188,10 @@ theorem unaryNfaCountProgram_returns {K d N n code : ℕ}
     (L : UniformRegLayout K d (13 + 2)) {w : List Bool}
     (edge : Fin N → Fin N → Bool) (start : Fin N) (accept : Fin N → Bool)
     {edgeTest queryTest acceptTest : HeadProg K Bool}
-    (het : UnaryNfaPathEdgeSpecAt L R.path w edge edgeTest (UnaryNfaCountInput n code))
-    (hqt : ∀ target : Fin N, UnaryNfaScanQuerySpecAt L R w (reachQuery edge target)
+    (het : UnaryNfaPathEdgeSpecAt L unaryNfaCountRegisters.path w edge edgeTest (UnaryNfaCountInput n code))
+    (hqt : ∀ target : Fin N, UnaryNfaScanQuerySpecAt L unaryNfaCountRegisters w (reachQuery edge target)
       queryTest (fun a => UnaryNfaCountInput n code a ∧ a 11 = target.val))
-    (hat : UnaryNfaScanQuerySpecAt L R w accept acceptTest (UnaryNfaCountInput n code))
+    (hat : UnaryNfaScanQuerySpecAt L unaryNfaCountRegisters w accept acceptTest (UnaryNfaCountInput n code))
     {a : Fin 13 → ℕ} {p : HeadPos K w.length} (hp : RInv L p a)
     (ha : UnaryNfaCountInput n code a) (hsrc : a 0 = start.val) (hlim : a 3 = N)
     (hzero : a 2 = 0) (hone : a 10 = 1) :
@@ -217,7 +218,7 @@ theorem unaryNfaCountProgram_returns {K d N n code : ℕ}
     (countNextLayer L edgeTest queryTest) N I hbody hp hlim (by omega) hI) ?_
   rintro _ q ⟨b, hb, hbl, hbt, hin, hbs, hprev⟩
   have hexpected : b 10 = reachableCount edge start (b 2) := by rwa [hbt]
-  refine transfer_returns_weaken (unaryNfaCountedScan_returns L R 10
+  refine transfer_returns_weaken (unaryNfaCountedScan_returns L unaryNfaCountRegisters 10
     (fun h => countFrame_at h 10 (by decide)) het hat
     (fun hf => countInput_frame hf) hin start hb hbs hbl hexpected) ?_
   rintro hit _ ⟨_, _, _, hs⟩

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPhysicalPairMatch
-import Agafonov.Closing.Heads.SelectorGatedSource
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalPairMatch
+public import Agafonov.Closing.Heads.SelectorGatedSource
+@[expose] public section
 
 /-!
 # The gated source matches the physical paired-clock interface

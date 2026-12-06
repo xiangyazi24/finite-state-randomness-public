@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.ClassProjection
+module
+public import Agafonov.Closing.StorGibbs.ClassProjection
+@[expose] public section
 
 /-!
 # First entrances and likelihoods resolved by closed class
@@ -48,16 +50,16 @@ private theorem closed_projection_wordProduct (hM : ∀ a i j, 0 ≤ M a i j)
     if i ∈ J then emissionProduct M v i j else 0
   by_cases hi : i ∈ J
   · by_cases hj : j ∈ J
-    · rw [if_pos hj, if_pos (hJS hi), if_pos hi]
-    · rw [if_neg hj, if_pos hi, classEmissionProduct_zero M J hM hJ v i j hi hj]
+    · rw [ite_eq_left hj, ite_eq_left (hJS hi), ite_eq_left hi]
+    · rw [ite_eq_right hj, ite_eq_left hi, classEmissionProduct_zero M J hM hJ v i j hi hj]
   · by_cases hj : j ∈ J
     · by_cases hiS : i ∈ S
       · obtain ⟨K,hKc,hiK⟩ := Finset.mem_biUnion.mp hiS
         have hK := (mem_closedClasses _).mp hKc
         have hjK : j ∉ K := fun hjK => hi ((hK.eq_of_mem _ hJ hjK hj) ▸ hiK)
-        rw [if_pos hj, if_pos hiS, if_neg hi, classEmissionProduct_zero M K hM hK v i j hiK hjK]
-      · rw [if_pos hj, if_neg hiS, if_neg hi]
-    · rw [if_neg hj, if_neg hi]
+        rw [ite_eq_left hj, ite_eq_left hiS, ite_eq_right hi, classEmissionProduct_zero M K hM hK v i j hiK hjK]
+      · rw [ite_eq_left hj, ite_eq_right hiS, ite_eq_right hi]
+    · rw [ite_eq_right hj, ite_eq_right hi]
 
 /-- The complement projection annihilates every selected subclass projection. -/
 theorem outside_class_projection {d : ℕ} {S J : Finset (Fin d)} (h : J ⊆ S) :
@@ -66,7 +68,7 @@ theorem outside_class_projection {d : ℕ} {S J : Finset (Fin d)} (h : J ⊆ S) 
   ext i j
   rw [mul_stateProjection_apply]
   by_cases hj : j∈J
-  · rw [if_pos hj]
+  · rw [ite_eq_left hj]
     by_cases he : i=j
     · subst i
       simp [stateProjection,h hj]

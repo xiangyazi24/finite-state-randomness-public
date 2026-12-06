@@ -1,5 +1,7 @@
-import Agafonov.DivergenceRationalScore
-import Agafonov.OrdinaryDimensionBound
+module
+public import Agafonov.DivergenceRationalScore
+public import Agafonov.OrdinaryDimensionBound
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

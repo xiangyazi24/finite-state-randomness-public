@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.FiniteTurnControl
-import Agafonov.Algthermo.PushdownSlices
+module
+public import Agafonov.Algthermo.FiniteTurnControl
+public import Agafonov.Algthermo.PushdownSlices
+@[expose] public section
 
 /-! A linear trace clock for controls with a uniform bound on intervals
 that do not consume input, for either snapshot convention. -/
@@ -27,7 +29,7 @@ theorem Control.bounded_trace_clock {C : Type} (M : Control C)
     {d : ℕ} (hb : M.Bounded d) (w : Word) {t r : ℕ} {c : C}
     (h : M.trace w t = some (c, r)) : t ≤ (d + 1) * r + d := by
   induction t using Nat.strong_induction_on generalizing c r with
-  | h t ih =>
+  | ind t ih =>
     obtain ⟨j, hj, e, he, hentry⟩ := M.trace_rank_entry w h
     have htail : t - j ≤ d := by
       apply hb w j (t - j) e c r he

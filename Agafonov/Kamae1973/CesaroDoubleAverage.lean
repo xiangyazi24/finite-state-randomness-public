@@ -1,5 +1,7 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+module
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+@[expose] public section
 
 /-!
 # Cesàro convergence of double averages

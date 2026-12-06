@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.FiniteTurnTrace
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Algthermo.FiniteTurnTrace
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Defined snapshots and the height of finite-turn computations
@@ -198,7 +200,7 @@ theorem storage_mass_bounds {C : Type} (M : Control C) (τ : Timing)
           · exact_mod_cast (bet c).nonneg (w.get r)
           · exact_mod_cast wager_weight_le_one (bet c) (w.get r)
     exact ⟨Finset.prod_nonneg (fun r _ => (h r).1),
-      Finset.prod_le_one (fun r _ => (h r).1) (fun r _ => (h r).2)⟩
+      Finset.prod_le_one₀ (fun r _ => (h r).1) (fun r _ => (h r).2)⟩
   · exact ⟨le_rfl,zero_le_one⟩
 
 /-- A positive word mass entails the full defined-snapshot condition. -/

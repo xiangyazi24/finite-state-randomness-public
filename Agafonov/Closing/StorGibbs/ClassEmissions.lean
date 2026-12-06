@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.HiddenSupport
-import Agafonov.Closing.StorGibbs.EmissionMarginals
+module
+public import Agafonov.Closing.StorGibbs.HiddenSupport
+public import Agafonov.Closing.StorGibbs.EmissionMarginals
+@[expose] public section
 
 /-!
 # Word laws of a closed hidden class

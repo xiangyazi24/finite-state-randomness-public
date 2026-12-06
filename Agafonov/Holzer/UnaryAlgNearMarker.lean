@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgReanchor
-import Agafonov.Holzer.UnaryAlgOrd
+module
+public import Agafonov.Holzer.UnaryAlgReanchor
+public import Agafonov.Holzer.UnaryAlgOrd
+@[expose] public section
 
 /-!
 # The near-marker cases of a checkpoint (Holzer, Theorem 17)
@@ -16,7 +18,7 @@ open Agafonov.Holzer Agafonov.Holzer.Diag
 
 variable {n B W M Z e : ℕ}
 
-private def markerLimitE (n : ℕ) (offset : ℕ) : Ex (Rn n) :=
+def markerLimitE (n : ℕ) (offset : ℕ) : Ex (Rn n) :=
   .add (.mul (.const 2) (.reg (rQ n))) (.const offset)
 
 private theorem markerLimit_regs (n offset : ℕ) : (envR n).RegsOk (markerLimitE n offset) := by
@@ -45,7 +47,7 @@ private theorem nearAssign_run {st : St n} {s : RMState (Rn n) n}
   (assign_run (B := B) (M := M) (S := n) (envR n) d expr s.reg hr hok h.good.hc
     hdep hd.1).exec s.slot
 
-private def markerBranch (j : Fin n) (right : Bool) (hit miss : RMCmd (Rn n) n) :
+def markerBranch (j : Fin n) (right : Bool) (hit miss : RMCmd (Rn n) n) :
     RMCmd (Rn n) n :=
   .seq (assign (envR n) (rC n) (markerLimitE n 3)) <|
   .seq (markerScan j right) <|
@@ -118,7 +120,7 @@ private theorem markerBranch_run {st : St n} {s : RMState (Rn n) n} (j : Fin n) 
   obtain ⟨t, ht, hr⟩ := ht
   exact ⟨t, ht, RMExec.seq ha (RMExec.seq hb (RMExec.seq hu hr))⟩
 
-private def markerSearch (done far : RMCmd (Rn n) n) :
+def markerSearch (done far : RMCmd (Rn n) n) :
     List (Fin n) → RMCmd (Rn n) n
   | [] => far
   | j :: js =>

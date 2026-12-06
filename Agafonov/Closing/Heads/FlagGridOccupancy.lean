@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.BackwardFlagLag
-import Agafonov.Closing.Heads.FairWindowIndependence
-import Agafonov.Closing.Heads.FlagCountTail
-import Agafonov.Closing.Heads.FlagResidueOccupancy
+module
+public import Agafonov.Closing.Heads.BackwardFlagLag
+public import Agafonov.Closing.Heads.FairWindowIndependence
+public import Agafonov.Closing.Heads.FlagCountTail
+public import Agafonov.Closing.Heads.FlagResidueOccupancy
+@[expose] public section
 
 /-!
 # Occupation of lag bands on a fixed grid
@@ -84,8 +86,8 @@ private theorem retained_localFlagBand (f : ℕ → Fin 2) (M H n : ℕ) (hn : n
     have he : (∃ _ : n < H, reversedFlags f M n = 1) ↔ reversedFlags f M n = 1 :=
       ⟨fun ⟨_,h⟩ => h,fun h => ⟨by omega,h⟩⟩
     by_cases h : reversedFlags f M n = 1
-    · rw [if_pos h,if_pos (he.mpr h)]
-    · rw [if_neg h,if_neg (fun hh => h (he.mp hh))]
+    · rw [ite_eq_left h,ite_eq_left (he.mpr h)]
+    · rw [ite_eq_right h,ite_eq_right (fun hh => h (he.mp hh))]
 
 private theorem localFlagBand_iff (f : ℕ → Fin 2) (M κ H z w : ℕ) :
     localFlagBand κ H z w (fun t => reversedFlags f M t.val) ↔
@@ -110,7 +112,7 @@ private theorem finiteBoolean_measure {Ω : Type*} [MeasurableSpace Ω] (μ : Me
       cases b x <;> decide
     have hm : MeasurableSet {x | b x = true} := hb (measurableSet_singleton true)
     have hn : μ {x | b x = true} ≤ 1 := (measure_mono (Set.subset_univ _)).trans_eq measure_univ
-    simp only [Bool.false_eq_true,if_false]
+    simp only [Bool.false_eq_true,ite_false]
     rw [he, measure_compl hm (measure_ne_top μ _), measure_univ,
       ← ENNReal.toReal_one, ← ENNReal.toReal_sub_of_le hn ENNReal.one_ne_top,
       ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self)]
@@ -154,7 +156,7 @@ theorem flagGrid_lag_tail {I : Type*} [DecidableEq I]
   have hm_le : m ≤ 1 := (measure_mono (Set.subset_univ _)).trans_eq measure_univ
   have hm (i : Fin n) : m = fairRootLaw I {x | hit x (e i).val} := by
     let f (x : I → Fin 2) (j : Fin H) := x (u i j)
-    have hmi : Measurable f := measurable_pi_lambda _ (fun j => measurable_pi_apply (u i j))
+    have hmi : Measurable f := Measurable.of_eval (fun j => measurable_pi_apply (u i j))
     have hmap : (fairRootLaw I).map f = fairRootLaw (Fin H) := by
       unfold fairRootLaw f
       apply Measure.map_infinitePi_infinitePi_of_inj

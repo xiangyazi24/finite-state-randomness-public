@@ -1,5 +1,7 @@
-import Agafonov.ADSDExtendedExponentSets
-import Agafonov.ADSDSupportedDimensionBaseline
+module
+public import Agafonov.ADSDExtendedExponentSets
+public import Agafonov.ADSDSupportedDimensionBaseline
+@[expose] public section
 
 /-!
 # Extended-real dimension on supported streams

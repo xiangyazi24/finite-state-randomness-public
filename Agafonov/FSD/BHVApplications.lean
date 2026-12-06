@@ -1,5 +1,7 @@
-import Agafonov.FSD.BHVLogLossTransport
-import Agafonov.NormalityDimension
+module
+public import Agafonov.FSD.BHVLogLossTransport
+public import Agafonov.NormalityDimension
+@[expose] public section
 
 /-!
 # Normality and periodic classes

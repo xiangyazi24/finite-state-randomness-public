@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.SectionFiveFactorLanguage
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.Kamae1973.EmpiricalLaw
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+public import Agafonov.Kamae1973.SectionFiveFactorLanguage
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-!
 # Entropy bounds from factor complexity

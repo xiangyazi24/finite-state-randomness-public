@@ -1,4 +1,6 @@
-import Agafonov.ResetMixtureCapital
+module
+public import Agafonov.ResetMixtureCapital
+@[expose] public section
 
 namespace Agafonov
 open scoped BigOperators Classical

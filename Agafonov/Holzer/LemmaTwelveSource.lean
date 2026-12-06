@@ -1,4 +1,6 @@
-import Agafonov.Holzer.LemmaTwelveSchedule
+module
+public import Agafonov.Holzer.LemmaTwelveSchedule
+@[expose] public section
 
 /-!
 # A single source-slot operation for a layered branching program
@@ -137,18 +139,18 @@ theorem bpChoose_functional {k C n b : ℕ} (head : Fin k)
   apply bpStationary_functional
   intro s obs a z ha hz
   by_cases hp : s.1.2 = 1
-  · rw [if_pos hp] at ha hz
+  · rw [ite_eq_left hp] at ha hz
     obtain ⟨x,hx,rfl⟩ := List.mem_map.mp ha
     obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hz
     rw [bpSides_unique v h (obs head) x y hx hy]
-  · rw [if_neg hp] at ha hz
+  · rw [ite_eq_right hp] at ha hz
     exact (List.mem_singleton.mp ha).trans (List.mem_singleton.mp hz).symm
 
 theorem bpChoose_inactive {k C b : ℕ} (w : List Bool) (head : Fin k)
     (v : HolzerBranchNode w.length b) (c d : BpConfiguration (BpControl C k) k w.length)
     (h : c.1.1.2 ≠ 1) :
     BpExec w [bpChoose head v] c d ↔ d = c := by
-  rw [bpExec_single, bpChoose, bpStationary_step, if_neg h]
+  rw [bpExec_single, bpChoose, bpStationary_step, ite_eq_right h]
   constructor
   · rintro ⟨hs,hp⟩
     exact Prod.ext (List.mem_singleton.mp hs) hp
@@ -228,7 +230,7 @@ theorem bpSource_inactive {k C b : ℕ} (w : List Bool) (head : Fin k)
   have hsel (r : BpConfiguration (BpControl C k) k w.length) :
       BpExec w (bpSelect (e u) 1) c r ↔ r = c := by
     change BpExec w (bpSelect (e u) 1) (bpAt e ph s) r ↔ _
-    rw [bpSelect_correct, if_neg hne]
+    rw [bpSelect_correct, ite_eq_right hne]
   have hquery : bpQueryWalk head (e u) v c.1 = none := by
     change bpQueryWalk head (e u) v (bpStatus k (e s).1 ph) = none
     rcases hp with h | h <;> rw [h] <;> rfl

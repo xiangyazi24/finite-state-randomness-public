@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AutomatonEnergy
+module
+public import Agafonov.Algthermo.AutomatonEnergy
+@[expose] public section
 
 /-!
 # First returns and active channel variances

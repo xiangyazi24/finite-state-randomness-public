@@ -1,7 +1,9 @@
-import Agafonov.Closing.Pushdown.SelectionPushdownProduct
-import Agafonov.Algthermo.StorageTraceRestart
-import Agafonov.Algthermo.StorageMassBounds
-import Agafonov.Algthermo.CounterSelectionMass
+module
+public import Agafonov.Closing.Pushdown.SelectionPushdownProduct
+public import Agafonov.Algthermo.StorageTraceRestart
+public import Agafonov.Algthermo.StorageMassBounds
+public import Agafonov.Algthermo.CounterSelectionMass
+@[expose] public section
 
 /-! # Initialization and stable rank-zero starts for pushdown products
 
@@ -130,7 +132,7 @@ theorem pdStableRestart_snapshot_pos (G : PushdownGambler) (c : G.toPushdown.Con
   have hmin : ∀ u < t, ¬ M.atSnapshot G.timing w r u := by
     have he : ∃ v, M.atSnapshot G.timing w r v := ⟨t,d,htrace,hstable⟩
     unfold Control.time at ht
-    rw [dif_pos he] at ht
+    rw [dite_eq_left he] at ht
     intro u hu hU
     have hlow := Nat.find_min' he hU
     have hft := Option.some.inj ht
@@ -148,6 +150,7 @@ theorem pdStableRestart_snapshot_pos (G : PushdownGambler) (c : G.toPushdown.Con
   change A.snapshot G.timing w r = M.snapshot G.timing w r
   rw [ha]
   simp [Control.snapshot,ht,htrace]
+  rfl
 
 /-- Stable rank-zero snapshots of the restarted run are its new start. -/
 theorem pdStableRestart_snapshot_zero (G : PushdownGambler) (c : G.toPushdown.Config)
@@ -280,7 +283,7 @@ theorem pdStableRestart_mass (G : PushdownGambler) (c : G.toPushdown.Config)
         (pdStableRestart_snapshot_pos G c hs s hstart w r (Nat.pos_of_ne_zero hR)
           (hd r hr))).trans (hd r hr)
   unfold PushdownGambler.wordMass mass
-  rw [if_pos hdef,if_pos hd]
+  rw [ite_eq_left hdef,ite_eq_left hd]
   apply Finset.prod_congr rfl
   intro r _
   by_cases hr : r.val = 0

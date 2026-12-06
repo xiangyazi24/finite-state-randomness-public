@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AdaptiveStateRecurrence
+module
+public import Agafonov.Algthermo.AdaptiveStateRecurrence
+@[expose] public section
 
 /-!
 # A single trailer with finite lookahead
@@ -127,14 +129,14 @@ theorem exists_trailerLookahead {b q : ℕ} {R : Type*} [Fintype R]
         constructor
         · change (Sum.inl (⟨0, hN⟩ : Fin N) :
               TrailerLookaheadState b q L N R) = _
-          rw [dif_pos hN]
+          rw [dite_eq_left hN]
         · change 0 = min 0 P
           exact (Nat.zero_min _).symm
     | succ n ih =>
         intro hn
         have hlt : n < N := by omega
         obtain ⟨hs, hp⟩ := ih (by omega)
-        rw [dif_pos hlt] at hs
+        rw [dite_eq_left hlt] at hs
         constructor
         · change (H.step (H.betState x n)
               (fun i => x (H.position x n i)) (x n)).1 = _
@@ -153,7 +155,7 @@ theorem exists_trailerLookahead {b q : ℕ} {R : Type*} [Fintype R]
                 Nat.min_eq_right (show P ≤ n + 1 by omega)]
             simp [h]
   have hbase := hwarm N le_rfl
-  rw [dif_neg (lt_irrefl N),
+  rw [dite_eq_right (lt_irrefl N),
     Nat.min_eq_right (show P ≤ N from hfit)] at hbase
   have hactive : ∀ t,
       H.betState x (N + t) = Sum.inr (payload t) ∧

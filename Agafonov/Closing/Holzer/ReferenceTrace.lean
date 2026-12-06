@@ -1,4 +1,6 @@
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # The tally reference at defined times
@@ -27,7 +29,7 @@ private theorem step_motion (w : List Bool) (t : ℕ)
   subst δ
   change u ∈ (if HolzerObserve w c 0 = .letter true then {rightStep} else ∅) ∧ _ at hmem
   by_cases hb : HolzerObserve w c 0 = .letter true
-  · have hu : u = rightStep := by simpa only [hb, if_pos, Finset.mem_singleton] using hmem.1
+  · have hu : u = rightStep := by simpa only [hb, ite_eq_left, Finset.mem_singleton] using hmem.1
     subst u
     exact ⟨hb, fun i => by
       have hi := hpos i
@@ -68,7 +70,7 @@ private theorem advance_live :
     · change rightStep ∈ (if HolzerObserve [true] start 0 = .letter true then
         {rightStep} else ∅)
       have ht : HolzerObserve [true] start 0 = .letter true := rfl
-      rw [if_pos ht]
+      rw [ite_eq_left ht]
       exact Finset.mem_singleton_self _
     · rw [hv i]
       constructor <;> intro h <;> cases h

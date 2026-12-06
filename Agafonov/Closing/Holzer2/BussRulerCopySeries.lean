@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussStageSequence
-import Agafonov.Closing.Holzer2.BussRulerCopy
+module
+public import Agafonov.Closing.Holzer2.BussStageSequence
+public import Agafonov.Closing.Holzer2.BussRulerCopy
+@[expose] public section
 
 /-!
 # Copying successive Buss coordinate fields

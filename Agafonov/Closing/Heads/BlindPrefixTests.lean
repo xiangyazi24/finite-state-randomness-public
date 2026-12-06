@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindTestPackets
-import Agafonov.Closing.Heads.BlindPhysicalStage
+module
+public import Agafonov.Closing.Heads.BlindTestPackets
+public import Agafonov.Closing.Heads.BlindPhysicalStage
+@[expose] public section
 
 /-!
 # Locality of the blind diagonal's finite prefix tests
@@ -100,9 +102,9 @@ theorem blindToggleCorrelation_prefix_eq (x y : ℕ → Fin 2) (n : ℕ) (h : �
   have ht := blindStage_toggle_eq x y i (fun j hj => h j (hj.trans hi'))
   rw [ht]
   by_cases hg : toggleGuard x i
-  · rw [if_pos hg,if_pos (hguard.mp hg),h i hi',
+  · rw [ite_eq_left hg,ite_eq_left (hguard.mp hg),h i hi',
       h _ ((toggleGuardHoldsPosition y i (hguard.mp hg)).2.trans hi')]
-  · rw [if_neg hg,if_neg (fun H => hg (hguard.mpr H))]
+  · rw [ite_eq_right hg,ite_eq_right (fun H => hg (hguard.mpr H))]
 
 end
 end Agafonov.Closing.Heads

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgAff
+module
+public import Agafonov.Holzer.UnaryAlgAff
+@[expose] public section
 
 /-!
 # Affine slot passes as existential register programs (Theorem 17)

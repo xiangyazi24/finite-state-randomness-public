@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorPhysicalGridTail
-import Agafonov.Closing.Heads.SelectorPhysicalRangeTransfer
-import Agafonov.Closing.Heads.SelectorStageSupplyLaw
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalGridTail
+public import Agafonov.Closing.Heads.SelectorPhysicalRangeTransfer
+public import Agafonov.Closing.Heads.SelectorStageSupplyLaw
+@[expose] public section
 
 /-!
 # Uniform finite interfaces for the actual paired stage

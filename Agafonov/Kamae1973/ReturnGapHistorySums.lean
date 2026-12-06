@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.ReturnGapMass
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+public import Agafonov.Kamae1973.ReturnGapMass
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+@[expose] public section
 
 /-!
 # Finite return-history sums
@@ -398,7 +400,7 @@ private theorem historyRightTail_summable_and_tsum
   | zero =>
       constructor
       · classical
-        letI : Unique (ReturnGapTuple 0) :=
+        let : Unique (ReturnGapTuple 0) :=
           { default := fun i => i.elim0
             uniq := by
               intro d

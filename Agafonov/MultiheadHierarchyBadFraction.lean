@@ -1,8 +1,10 @@
-import Agafonov.MultiheadHierarchyPrefixEvent
-import Agafonov.MultiheadHierarchyPivots
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadHierarchyPrefixEvent
+public import Agafonov.MultiheadHierarchyPivots
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov
 

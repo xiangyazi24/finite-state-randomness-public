@@ -1,4 +1,6 @@
-import Agafonov.NivenNormalization
+module
+public import Agafonov.NivenNormalization
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

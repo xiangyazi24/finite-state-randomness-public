@@ -1,5 +1,7 @@
-import Agafonov.Holzer.SubsetKernel
-import Mathlib.Logic.Relation
+module
+public import Agafonov.Holzer.SubsetKernel
+public import Mathlib.Logic.Relation
+@[expose] public section
 
 /-!
 # A graph for a one-head computation

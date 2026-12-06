@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussFieldTake
-import Agafonov.Closing.Holzer2.BussControlResume
+module
+public import Agafonov.Closing.Holzer2.BussFieldTake
+public import Agafonov.Closing.Holzer2.BussControlResume
+@[expose] public section
 
 /-!
 # Repeated ruler-controlled field extraction
@@ -15,10 +17,10 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private abbrev bussFieldStage (C : ℕ) : BussRoutine 1 4 (bussFieldTake C).control :=
+abbrev bussFieldStage (C : ℕ) : BussRoutine 1 4 (bussFieldTake C).control :=
   BussRoutine.ofMachine (bussFieldTake C)
 
-private def bussFieldStop : BussRoutine 1 4 1 where
+def bussFieldStop : BussRoutine 1 4 1 where
   start := fun _ => 0
   accept := fun _ => true
   query := fun _ => false
@@ -70,8 +72,9 @@ theorem bussFieldSequence_run (cs : List ℕ) (w address q out : List Bool)
       z.head = result.head ∧ z.cells = result.cells := by
   induction cs generalizing q out time with
   | nil =>
+      have hb : bussFieldBits q 0 = [] := List.ofFn_zero
       refine ⟨bussFieldSequenceEntry [] address q out e mirror addrHead, rfl, rfl, ?_, ?_⟩ <;>
-        simp [bussFieldSequenceEntry, bussFieldSequenceWidth, bussFieldBits]
+        (simp [bussFieldSequenceEntry, bussFieldSequenceWidth, hb]; rfl)
   | cons C cs ih =>
       let F := bussFieldStage C
       let G := (bussFieldSequence cs).2

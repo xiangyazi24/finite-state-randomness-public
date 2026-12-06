@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.UnaryNfaGraph
-import Agafonov.Closing.Holzer2.UnaryNfaRegisterArithmetic
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaGraph
+public import Agafonov.Closing.Holzer2.UnaryNfaRegisterArithmetic
+@[expose] public section
 
 /-!
 # Numerical inputs to the unary counting recognizer

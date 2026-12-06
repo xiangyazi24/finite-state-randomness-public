@@ -1,6 +1,8 @@
-import Agafonov.NivenFrequency
-import Agafonov.WeightedProduct
-import Mathlib.Data.Nat.ModEq
+module
+public import Agafonov.NivenFrequency
+public import Agafonov.WeightedProduct
+public import Mathlib.Data.Nat.ModEq
+@[expose] public section
 namespace Agafonov
 open scoped BigOperators
 

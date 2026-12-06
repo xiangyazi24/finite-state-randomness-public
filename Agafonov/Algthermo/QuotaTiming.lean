@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.QuotaSelection
-import Agafonov.Algthermo.SelectionRanks
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.QuotaSelection
+public import Agafonov.Algthermo.SelectionRanks
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Physical-time bounds for exact quota
@@ -25,9 +27,9 @@ theorem retainedIntervalBound (P : ℕ → Prop) (a d : ℕ) :
   | succ d ih =>
       rw [show a + (d + 1) = (a + d) + 1 by omega, retained_succ]
       by_cases hp : P (a + d)
-      · rw [if_pos hp]
+      · rw [ite_eq_left hp]
         omega
-      · rw [if_neg hp]
+      · rw [ite_eq_right hp]
         omega
 
 /-- A realized quota is no greater than its block length. -/

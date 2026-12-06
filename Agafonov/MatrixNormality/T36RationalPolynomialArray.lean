@@ -1,9 +1,11 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.CharZero.Infinite
+module
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.List.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.CharZero.Infinite
+@[expose] public section
 
 /-!
 # Rational coefficient arrays for the exact backend of Theorem 36
@@ -107,13 +109,13 @@ theorem evalHorner_trim {R : Type*} [CommRing R]
         (if trim as = [] ∧ a = 0 then [] else a :: trim as) =
           f a + x * evalHorner f x as
       by_cases h : trim as = [] ∧ a = 0
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         rcases h with ⟨ht, ha⟩
         rw [ha, map_zero]
         simp only [zero_add]
         rw [← ih, ht]
         simp [evalHorner]
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         change f a + x * evalHorner f x (trim as) =
           f a + x * evalHorner f x as
         rw [ih]
@@ -248,9 +250,9 @@ theorem trim_length_le (p : RatPolyArray) :
       change (if trim as = [] ∧ a = 0 then ([] : RatPolyArray)
         else a :: trim as).length ≤ (a :: as).length
       by_cases h : trim as = [] ∧ a = 0
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         simp
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         simp only [List.length_cons]
         omega
 
@@ -349,9 +351,9 @@ private theorem divStep_remainder_lt (d : RatPolyArray) (hd : 0 < d.length)
     omega
   rw [hdiv]
   by_cases h : t.length < d.length
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact h
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     dsimp only
     have hs : (sub t.dropLast
         (scale (lead t / lead d) d.dropLast)).length ≤
@@ -382,7 +384,7 @@ theorem divRem_remainder_lt (p d : RatPolyArray)
   have hdiv : divRem p d =
       (trim (divRemAux (trim d) p).1, trim (divRemAux (trim d) p).2) := by
     unfold divRem
-    simp only [if_neg hd]
+    simp only [ite_eq_right hd]
   rw [hdiv]
   exact (trim_length_le (divRemAux (trim d) p).2).trans_lt
     (divRemAux_remainder_lt (trim d) hdpos p)

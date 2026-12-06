@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorRankTimes
-import Agafonov.Closing.Heads.SelectorDiscardSupply
-import Agafonov.Closing.Heads.SelectorDiscardWindows
+module
+public import Agafonov.Closing.Heads.SelectorRankTimes
+public import Agafonov.Closing.Heads.SelectorDiscardSupply
+public import Agafonov.Closing.Heads.SelectorDiscardWindows
+@[expose] public section
 
 /-!
 # The physical clock of the retained ranks
@@ -29,7 +31,7 @@ theorem selectorPosition_spec {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s : Fin 
     (g : ℕ → ℕ) (x : SelectorCopyRoots → Fin 2) (r : ℕ)
     (h : ∃ n, selectorCopyAtRank S s g x r n) :
     selectorCopyAtRank S s g x r (selectorPosition S s g x r) := by
-  rw [selectorPosition,dif_pos h]
+  rw [selectorPosition,dite_eq_left h]
   exact Nat.find_spec h
 
 /-- The retained-rank clock is strictly increasing when every

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformSeek
-import Agafonov.Holzer.UniformRegToIndexed
+module
+public import Agafonov.Holzer.UniformSeek
+public import Agafonov.Holzer.UniformRegToIndexed
+@[expose] public section
 
 /-!
 # The initialisation and step fragments of a stream machine
@@ -200,7 +202,8 @@ theorem fSeekSigma_inj : Function.Injective (fSeekSigma a b) := by
   have h' := congrArg Fin.val h
   fin_cases i <;> fin_cases j <;> first
     | rfl
-    | (exfalso; simp [fSeekSigma, rI, rZ, sAddr, sY] at h' <;> omega)
+    | (exfalso; simp [fSeekSigma, rI, rZ, sAddr, sY] at h')
+  all_goals omega
 
 /-- The seek layout. -/
 def fSeek : UniformInputLayout ((5 + a + b + 2) * d + 1) d 3 :=

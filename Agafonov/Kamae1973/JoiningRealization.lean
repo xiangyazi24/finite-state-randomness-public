@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.JoiningLift
-import Agafonov.Kamae1973.DiagonalConcatenation
+module
+public import Agafonov.Kamae1973.JoiningLift
+public import Agafonov.Kamae1973.DiagonalConcatenation
+@[expose] public section
 
 /-!
 # Theorem 2, first clause: lifting a limit profile to a joining

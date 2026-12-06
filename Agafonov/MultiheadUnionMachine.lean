@@ -1,4 +1,6 @@
-import Agafonov.MultiheadFiniteWord
+module
+public import Agafonov.MultiheadFiniteWord
+@[expose] public section
 
 /-!
 # The product machine for Theorem 7.1
@@ -34,7 +36,7 @@ variable [Fintype α] [Fintype T₁] [Fintype T₂]
 variable [Fintype Q₁] [Fintype Q₂]
 
 /-- Rational bounds for an index in the finite allocation grid. -/
-private theorem unionWeight_bounds (D : ℕ) (hD : 0 < D)
+theorem unionWeight_bounds (D : ℕ) (hD : 0 < D)
     (j : Fin (D + 1)) :
     0 ≤ (j.val : ℚ) / (D : ℚ) ∧
       (j.val : ℚ) / (D : ℚ) ≤ 1 := by

@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.EmpiricalLaw
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.Kamae1973.SectionFiveShiftedEmpiricalLaw
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.Kamae1973.SectionFiveShiftedEmpiricalLaw
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-!
 # Splitting sliding empirical block laws

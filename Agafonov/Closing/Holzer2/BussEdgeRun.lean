@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussEdgeNumerical
-import Agafonov.Closing.Holzer2.BussEdgeTime
-import Agafonov.Closing.Holzer2.BussEdgeWorkspace
+module
+public import Agafonov.Closing.Holzer2.BussEdgeNumerical
+public import Agafonov.Closing.Holzer2.BussEdgeTime
+public import Agafonov.Closing.Holzer2.BussEdgeWorkspace
+@[expose] public section
 
 /-!
 # Run the numbered dyadic edge evaluator
@@ -16,7 +18,6 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private abbrev edgeTapes (k : ℕ) := bussCanonicalEdgePlacement k
 
 /-- The address decoder supplies the ruler and both slot numbers.
 The coordinate and oracle workspace starts at the blank origin. -/
@@ -31,11 +32,11 @@ structure BussEdgeInput {k q : ℕ} (w row col : List Bool)
   /-- The column includes an additional bit for the header. -/
   columnLength : col.length = k * bussRulerExponent w.length + (bussDyadicWidthConstant k q + 1)
   /-- The row and column are initially scanned to their first blanks. -/
-  slotHeads : before.heads ((edgeTapes k).slot 0) = row.length ∧
-    before.heads ((edgeTapes k).slot 1) = col.length
+  slotHeads : before.heads ((bussCanonicalEdgePlacement k).slot 0) = row.length ∧
+    before.heads ((bussCanonicalEdgePlacement k).slot 1) = col.length
   /-- The two raw slot tapes contain the indicated fields. -/
-  slotCells : before.cells ((edgeTapes k).slot 0) = (fun p => row[p]?.map Sum.inl) ∧
-    before.cells ((edgeTapes k).slot 1) = fun p => col[p]?.map Sum.inl
+  slotCells : before.cells ((bussCanonicalEdgePlacement k).slot 0) = (fun p => row[p]?.map Sum.inl) ∧
+    before.cells ((bussCanonicalEdgePlacement k).slot 1) = fun p => col[p]?.map Sum.inl
   /-- Every tape outside the decoder's image is empty and at the origin. -/
   workspace : ∀ j, 9 ≤ j.val → before.heads j = 0 ∧ before.cells j = fun _ => none
 
@@ -56,7 +57,7 @@ theorem bussCanonicalEdgeProgram_run {k q : ℕ} (M : HolzerMachine Bool k q) (d
     (hcol : bussLowValue col = (slots 1).val + before.data.1.toNat)
     (hrelay : ∀ side, before.data.2.relay side = decide ((slots side).val = 0))
     (hcandidate : before.data.2.candidate = candidate) :
-    let G := bussEdgeProgram (edgeTapes k) M det seed
+    let G := bussEdgeProgram (bussCanonicalEdgePlacement k) M det seed
     let edge := dyadicConfigEdge (dyadicConfigEmbedding k q w.length)
       M det (HolzerBPInput w) before.data.2.phase (slots 0) (slots 1)
     ∃ steps z, steps ≤ 2 * bussEdgeTimeConstant k q * (Nat.log 2 (w.length + 2) + 1) ∧
@@ -65,7 +66,7 @@ theorem bussCanonicalEdgeProgram_run {k q : ℕ} (M : HolzerMachine Bool k q) (d
       holzerLogtimeAction G.routine.toMachine w (time + steps) z = none ∧
       (G.routine.accept z.state = true ↔
         (layerGapCode (layerGapIndicator edge))[before.data.2.remainder.val]? = candidate) := by
-  let T := edgeTapes k
+  let T := bussCanonicalEdgePlacement k
   let e := bussRulerExponent w.length
   let a := bussEdgeNumberSteps k q e row col
   let words := bussEdgeNormalizedWord row col before.data.1 before.data.2.relay
@@ -90,12 +91,12 @@ theorem bussCanonicalEdgeProgram_run {k q : ℕ} (M : HolzerMachine Bool k q) (d
     obtain ⟨hr, hc⟩ := bussEdgeNormalized_value row col (slots 0).val (slots 1).val before.data.1 hrow hcol
     fin_cases side
     · change bussLowValue (words 0) = (slots 0).val - 1
-      have he : words 0 = (bussFieldBorrow row (!before.data.2.relay 0)).1 := if_pos rfl
+      have he : words 0 = (bussFieldBorrow row (!before.data.2.relay 0)).1 := ite_eq_left rfl
       rw [he, hrelay]
       exact hr
     · change bussLowValue (words 1) = (slots 1).val - 1
       have hn : (1 : Fin 2) ≠ 0 := by decide
-      simpa only [words, bussEdgeNormalizedWord, if_neg hn, hrelay] using hc
+      simpa only [words, bussEdgeNormalizedWord, ite_eq_right hn, hrelay] using hc
   have hslot0 : (0 : Fin ((11 + 2 * k) + 2)) ≠ T.slot 0 := (bussCanonicalEdgeSlot_nonzero k 0).symm
   have hslot1 : (0 : Fin ((11 + 2 * k) + 2)) ≠ T.slot 1 := (bussCanonicalEdgeSlot_nonzero k 1).symm
   have hpos0 (side : Fin 2) (i : Fin k) : (0 : Fin ((11 + 2 * k) + 2)) ≠ T.position side i :=

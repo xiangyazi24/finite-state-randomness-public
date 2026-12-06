@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.StretchPhaseInformation
-import Agafonov.Closing.Order.StretchCorrelationThreshold
+module
+public import Agafonov.Closing.Order.StretchPhaseInformation
+public import Agafonov.Closing.Order.StretchCorrelationThreshold
+@[expose] public section
 
 /-!
 # The weighted information bound for active stretches

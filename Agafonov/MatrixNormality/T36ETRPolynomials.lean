@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.T36Poly
-import Agafonov.MatrixNormality.T36ETRSyntax
-import Agafonov.MatrixNormality.T36PolynomialConditions
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Mathlib.Data.Matrix.Mul
+module
+public import Agafonov.MatrixNormality.T36Poly
+public import Agafonov.MatrixNormality.T36ETRSyntax
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Mathlib.Data.Matrix.Mul
+@[expose] public section
 
 /-!
 # Computable polynomial expressions for finite eigenrow tests

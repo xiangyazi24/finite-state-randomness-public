@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UnaryAlgJumpExecute
-import Agafonov.Holzer.UnaryAlgCheckpointRun
-import Agafonov.Holzer.UnaryAlgCheckpointWinner
-import Agafonov.Holzer.UnaryAlgOrbit
+module
+public import Agafonov.Holzer.UnaryAlgJumpExecute
+public import Agafonov.Holzer.UnaryAlgCheckpointRun
+public import Agafonov.Holzer.UnaryAlgCheckpointWinner
+public import Agafonov.Holzer.UnaryAlgOrbit
+@[expose] public section
 
 /-!
 # The far checkpoint at a prime radix (Holzer, Theorem 17)

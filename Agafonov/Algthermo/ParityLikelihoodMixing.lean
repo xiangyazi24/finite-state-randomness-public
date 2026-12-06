@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.ParityLikelihoodMeasure
-import Mathlib.MeasureTheory.PiSystem
-import Mathlib.MeasureTheory.MeasurableSpace.Pi
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
-import Mathlib.Data.Fin.Tuple.Basic
+module
+public import Agafonov.Algthermo.ParityLikelihoodMeasure
+public import Mathlib.MeasureTheory.PiSystem
+public import Mathlib.MeasureTheory.MeasurableSpace.Pi
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 /-!
 # Stationarity and mixing of parity emissions
@@ -180,8 +182,8 @@ theorem parityLikelihood_stationary_measure
     MeasurePreserving (tapeShift 1) μ μ := by
   classical
   have hm := parityLikelihood_shift_measurable 1
-  letI : IsProbabilityMeasure (Measure.map (tapeShift 1) μ) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
+  let : IsProbabilityMeasure (Measure.map (tapeShift 1) μ) :=
+    inferInstance
   refine ⟨hm,parityLikelihood_measure_ext _ _ (fun w => ?_)⟩
   change (Measure.map (tapeShift 1) μ (parityCylinder w)).toReal =
     cylinderProbability μ w

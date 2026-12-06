@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.UnaryNfaGraph
-import Agafonov.Closing.Holzer2.UnaryNfaRegisterArithmetic
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaGraph
+public import Agafonov.Closing.Holzer2.UnaryNfaRegisterArithmetic
+@[expose] public section
 
 /-!
 # Register arithmetic for universal unary configuration edges
@@ -22,17 +24,17 @@ def unaryVertexPosition (k n vertex i : ℕ) : ℕ :=
 def unaryViewDigitCode (n p : ℕ) : ℕ :=
   if p = 0 then 0 else if p = n + 1 then 2 else 1
 
-private def moveDigit (p q : ℕ) : ℕ :=
+def moveDigit (p q : ℕ) : ℕ :=
   if q < p then 0 else if p < q then 2 else 1
 
-private def edgeAddress (k q n u v : ℕ) : ℕ :=
+def edgeAddress (k q n u v : ℕ) : ℕ :=
   let a := (∑ i : Fin k, moveDigit (unaryVertexPosition k n u i.val) (unaryVertexPosition k n v i.val) * 3 ^ i.val) +
     3 ^ k * (v / (n + 2) ^ k)
   let row := (∑ i : Fin k, unaryViewDigitCode n (unaryVertexPosition k n u i.val) * 3 ^ i.val) +
     3 ^ k * (u / (n + 2) ^ k)
   q + (a + (q * 3 ^ k) * row)
 
-private def shortMotion (k n u v : ℕ) (i : Fin k) : ℕ :=
+def shortMotion (k n u v : ℕ) (i : Fin k) : ℕ :=
   let p := unaryVertexPosition k n u i.val
   let q := unaryVertexPosition k n v i.val
   (if p < q + 2 then 1 else 0) * (if q < p + 2 then 1 else 0)
@@ -188,7 +190,7 @@ private theorem edgeMotion_legal {k q n : ℕ} (u v : UnaryNfaVertex k q n)
 /-- A positive state count is preserved by table decoding. -/
 theorem unaryNfaDecode_state_count {k code : ℕ} (h : 0 < (Nat.unpair code).1) :
     (unaryNfaDecode k code).1 = (Nat.unpair code).1 := by
-  simp only [unaryNfaDecode, dif_pos h]
+  simp only [unaryNfaDecode, dite_eq_left h]
 
 /-- The register edge indicator agrees with the actual unary graph at
 all valid source and destination codes (Monien, Lemma 1). -/

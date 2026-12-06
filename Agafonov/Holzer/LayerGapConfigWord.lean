@@ -1,5 +1,7 @@
-import Agafonov.Holzer.LayerGapConfigPaths
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Holzer.LayerGapConfigPaths
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 /-!
 # Rectangular configuration words
 Holzer (2002), Lemma 7. The grammar is uniquely decodable, even
@@ -162,7 +164,7 @@ theorem layerGapInstance_word_injective :
   rfl
 private theorem gapOfFn_lookup {α : Type} {b : ℕ} (f : Fin b → α) (i : Fin b) :
     (List.ofFn f)[i.val]? = some (f i) := by
-  rw [List.getElem?_ofFn,dif_pos i.isLt]
+  rw [List.getElem?_ofFn,dite_eq_left i.isLt]
 /-- Every layer and the terminal body are nonempty and all rows obey
 the syntactic degree cap, including unreachable rows (Lemma 7). -/
 theorem layerGapConfig_valid {k q : ℕ} (M : HolzerMachine Bool k q)
@@ -532,7 +534,7 @@ theorem layerGapConfigWord_literal {k q : ℕ} (M : HolzerMachine Bool k q) (det
     omega
   have he : 3*z+u.val=i := Nat.div_add_mod i 3
   have ho := layerGapConfigIndexStatement d b z hz
-  rw [layerGapConfigLiteral,if_pos hi]
+  rw [layerGapConfigLiteral,ite_eq_left hi]
   change (layerGapConfigWord M det w)[i]? =
     some ((layerGapConfigKindLiteral M det w.length u (layerGapConfigKind d b z)).eval
       (HolzerBPInput w))
@@ -570,6 +572,6 @@ theorem layerGapConfigWord_literal {k q : ℕ} (M : HolzerMachine Bool k q) (det
 theorem layerGapConfigLiteral_outside {k q : ℕ} (M : HolzerMachine Bool k q) (det : Bool)
     (n i : ℕ) (hi : 3*layerGapConfigTokenCount k q n ≤ i) :
     layerGapConfigLiteral M det n i = .const false := by
-  rw [layerGapConfigLiteral,if_neg (Nat.not_lt.mpr hi)]
+  rw [layerGapConfigLiteral,ite_eq_right (Nat.not_lt.mpr hi)]
 end
 end Agafonov.Holzer

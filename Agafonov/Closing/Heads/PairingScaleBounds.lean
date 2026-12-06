@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingPhysicalStrips
-import Agafonov.Closing.Heads.PairingFiniteHorizons
+module
+public import Agafonov.Closing.Heads.PairingPhysicalStrips
+public import Agafonov.Closing.Heads.PairingFiniteHorizons
+@[expose] public section
 
 /-!
 # Sublinear contact constants at the pairing scales

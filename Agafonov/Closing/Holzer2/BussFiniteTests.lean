@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussFieldCompare
-import Mathlib.Data.Nat.ModEq
+module
+public import Agafonov.Closing.Holzer2.BussFieldCompare
+public import Mathlib.Data.Nat.ModEq
+@[expose] public section
 
 /-!
 # Constant-state numerical tests on dyadic fields

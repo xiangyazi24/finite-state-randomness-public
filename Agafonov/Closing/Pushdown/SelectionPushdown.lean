@@ -1,6 +1,8 @@
-import Agafonov.Closing.Pushdown.SelectionPushdownMass
-import Agafonov.Closing.Pushdown.SelectionPushdownStable
-import Agafonov.Closing.Pushdown.SelectionDimension
+module
+public import Agafonov.Closing.Pushdown.SelectionPushdownMass
+public import Agafonov.Closing.Pushdown.SelectionPushdownStable
+public import Agafonov.Closing.Pushdown.SelectionDimension
+@[expose] public section
 
 /-! Theorem 8.2: positive-density pushdown selection transfers
 finite-state success to the original input. -/
@@ -12,7 +14,7 @@ open Agafonov Agafonov.Algthermo.Storage
 /-- The admitted product has the exact selected-word mass. -/
 theorem timedSelectionProductMass : SelectionProductMass := by
   intro P Q hQ F W x hd hW
-  letI : Fintype Q := hQ
+  let : Fintype Q := hQ
   obtain ⟨G,hG,hm⟩ := pdSelection_admitted P F.start F.step W x hd
   refine ⟨G,hG,?_⟩
   intro n

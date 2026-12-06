@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.FiniteWordSliceGeometry
+module
+public import Agafonov.Algthermo.FiniteWordSliceGeometry
+@[expose] public section
 
 /-!
 # Positive slices of a finite word

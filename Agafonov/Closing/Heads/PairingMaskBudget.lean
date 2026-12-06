@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingReferenceTape
-import Agafonov.Closing.Heads.PairingClock
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.Closing.Heads.PairingReferenceTape
+public import Agafonov.Closing.Heads.PairingClock
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 /-!
 # Polynomial prefix cost of the power-of-two masks
@@ -31,7 +33,7 @@ private theorem pairingCount_le_second (A B : ℕ → Fin 2) (n : ℕ) :
     · rw [pairingRun_sync A B n h]
       exact Nat.add_le_add_right ih 1
     · have hc := pairingCount_succ A B n
-      rw [if_neg h,Nat.add_zero] at hc
+      rw [ite_eq_right h,Nat.add_zero] at hc
       rw [hc]
       exact ih.trans (pairingSecond_mono A B (Nat.le_succ n))
 
@@ -41,12 +43,12 @@ private theorem pairingCount_injective_on_sync {A B : ℕ → Fin 2} {i j : ℕ}
   rcases lt_trichotomy i j with hij | he | hji
   · have hmono := pairingCount_mono_for_budget A B (Nat.succ_le_of_lt hij)
     change (pairingRun A B (i+1)).2.2 ≤ (pairingRun A B j).2.2 at hmono
-    rw [pairingCount_succ A B j,if_pos hj] at h
+    rw [pairingCount_succ A B j,ite_eq_left hj] at h
     omega
   · exact he
   · have hmono := pairingCount_mono_for_budget A B (Nat.succ_le_of_lt hji)
     change (pairingRun A B (j+1)).2.2 ≤ (pairingRun A B i).2.2 at hmono
-    rw [pairingCount_succ A B i,if_pos hi] at h
+    rw [pairingCount_succ A B i,ite_eq_left hi] at h
     omega
 
 /-- There are at most logarithmically many power-of-two copies in

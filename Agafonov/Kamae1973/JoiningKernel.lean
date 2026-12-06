@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.JoiningMarginals
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.Kamae1973.JoiningMarginals
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-!
 # Conditional block kernels for joinings
@@ -22,7 +24,7 @@ theorem nonempty_left_of_joining
     (ν : BlockFamily (A × C)) : Nonempty A := by
   classical
   by_contra hA
-  letI : IsEmpty A := ⟨fun a => hA ⟨a⟩⟩
+  let : IsEmpty A := ⟨fun a => hA ⟨a⟩⟩
   have hnorm := ν.normalized 1
   have hsum : (∑ w : Fin 1 → A × C, ν.law 1 w) = 0 := by
     simp
@@ -67,13 +69,13 @@ theorem conditionalBlockKernel_sum
     (∑ b : Fin L → A, conditionalBlockKernel ν L c b) = 1 := by
   classical
   by_cases h : (secondMarginal ν).law L c = 0
-  · simp only [conditionalBlockKernel, dif_pos h]
+  · simp only [conditionalBlockKernel, dite_eq_left h]
     exact (firstMarginal ν).normalized L
   · have hsum :
         (∑ b : Fin L → A, ν.law L (fun i => (b i, c i))) =
           (secondMarginal ν).law L c := by
       rfl
-    simp only [conditionalBlockKernel, dif_neg h, div_eq_mul_inv]
+    simp only [conditionalBlockKernel, dite_eq_right h, div_eq_mul_inv]
     rw [← Finset.sum_mul, hsum, mul_inv_cancel₀ h]
 
 /-- Multiplying the conditional kernel by the conditioning marginal
@@ -102,7 +104,7 @@ theorem conditionalBlockKernel_disintegrates
         simpa [hsum] using hle
       exact le_antisymm hleZero (ν.nonneg L (fun i => (b i, c i)))
     simp [conditionalBlockKernel, h, hzero]
-  · simp only [conditionalBlockKernel, dif_neg h]
+  · simp only [conditionalBlockKernel, dite_eq_right h]
     calc
       (secondMarginal ν).law L c *
           (ν.law L (fun i => (b i, c i)) /

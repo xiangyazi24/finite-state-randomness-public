@@ -1,9 +1,11 @@
 -- Agafonov/Algthermo/FiniteTurnPreservation.lean
-import Agafonov.Algthermo.FiniteTurnControl
-import Agafonov.Algthermo.CounterFiniteState
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.ENNReal.Real
+module
+public import Agafonov.Algthermo.FiniteTurnControl
+public import Agafonov.Algthermo.CounterFiniteState
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Basic.ENNReal.Real
+@[expose] public section
 
 /-!
 # Finite-turn dimension preservation
@@ -33,7 +35,7 @@ theorem successful_mass_eq_topWagers
       ∏ i : Fin n, ((tapeTopWager G x i.val).weight (x i.val) : ℝ) := by
   have hd := successful_windows_defined G x s strong h n
   unfold PushdownGambler.wordMass mass
-  rw [if_pos hd]
+  rw [ite_eq_left hd]
   calc
     _ = ∏ i : Fin (prefixList x n).length,
         ((tapeTopWager G x i.val).weight (x i.val) : ℝ) := by
@@ -53,7 +55,7 @@ theorem successful_mass_eq_topWagers
           x i.val n i.val le_rfl hi]
         exact hc
       have hletter : (prefixList x n).get i = x i.val := by
-        simp [prefixList]
+        exact List.getElem_ofFn (f := fun j : Fin n => x j) i.isLt
       rw [hc,hletter]
       have htop : tapeTopState G x i.val = (c.state,c.top) := by
         exact congrArg (fun o => topControlState G.toPushdown
@@ -66,7 +68,7 @@ theorem successful_mass_eq_topWagers
       (fun m : ℕ => ∏ i : Fin m, ((tapeTopWager G x i.val).weight (x i.val) : ℝ))
       (prefix_length x n)
 
-private theorem wagerControl_fair_factor (W : Wager) (a : Bit) :
+theorem wagerControl_fair_factor (W : Wager) (a : Bit) :
     fairLaw.prob a * (2 * (W.weight a : ℝ)) = (W.weight a : ℝ) := by
   change (2 : ℝ)⁻¹ * (2 * (W.weight a : ℝ)) = _
   ring
@@ -145,18 +147,18 @@ theorem finiteTurns_exists_finiteMass
   let F := wagerControlGambler (encode 0) next bet
   have hbet (n : ℕ) : bet (encode n) = tapeTopWager G x n := by
     by_cases hn : n < U
-    · have H : encode n = Sum.inl ⟨n,hn⟩ := dif_pos hn
+    · have H : encode n = Sum.inl ⟨n,hn⟩ := dite_eq_left hn
       exact congrArg bet H
-    · have H : encode n = Sum.inr (tapeTopState G x n) := dif_neg hn
+    · have H : encode n = Sum.inr (tapeTopState G x n) := dite_eq_right hn
       exact congrArg bet H
   have hstep (n : ℕ) : next (encode n) (x n) = encode (n+1) := by
     by_cases hn : n < U
-    · have H : encode n = Sum.inl ⟨n,hn⟩ := dif_pos hn
+    · have H : encode n = Sum.inl ⟨n,hn⟩ := dite_eq_left hn
       exact congrArg (fun q : Q => next q (x n)) H
-    · have H : encode n = Sum.inr (tapeTopState G x n) := dif_neg hn
+    · have H : encode n = Sum.inr (tapeTopState G x n) := dite_eq_right hn
       have hn' : ¬ n+1 < U := by omega
       have H' : encode (n+1) = Sum.inr (tapeTopState G x (n+1)) :=
-        dif_neg hn'
+        dite_eq_right hn'
       rw [H,H']
       exact congrArg Sum.inr (hU n (Nat.le_of_not_lt hn))
   have hrun (n : ℕ) : F.run F.start (prefixList x n) = encode n := by
@@ -190,7 +192,7 @@ theorem finiteTurns_exists_finiteMass
         exact (Fin.prod_univ_castSucc
           (fun i : Fin (n+1) =>
             ((tapeTopWager G x i.val).weight (x i.val) : ℝ))).symm
-  letI : Fintype Q := by dsimp [Q]; infer_instance
+  let : Fintype Q := by dsimp [Q]; infer_instance
   refine ⟨finiteMass F,⟨Q,inferInstance,F,
     wagerControlGambler_rational (encode 0) next bet,rfl⟩,?_⟩
   intro n

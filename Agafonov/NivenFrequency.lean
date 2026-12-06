@@ -1,4 +1,6 @@
-import Agafonov.NivenPhases
+module
+public import Agafonov.NivenPhases
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

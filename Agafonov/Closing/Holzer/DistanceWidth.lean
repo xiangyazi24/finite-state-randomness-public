@@ -1,6 +1,8 @@
-import Agafonov.Holzer.DagDistanceWidth
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Sort
+module
+public import Agafonov.Holzer.DagDistanceWidth
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Sort
+@[expose] public section
 
 /-!
 # Shortest-distance levels and polynomial-size programs
@@ -58,7 +60,7 @@ private theorem indexOriginal {n : ℕ} (B : HolzerDagProgram n)
   classical
   have h : originalNode B v ∈ reachableNodes B := (reachableOrder B v).property
   unfold reachableIndex
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have he : (⟨originalNode B v, h⟩ : reachableNodes B) = reachableOrder B v :=
     Subtype.ext rfl
   rw [he, OrderIso.symm_apply_apply]
@@ -115,9 +117,9 @@ private theorem reachable_steps {n : ℕ} (B : HolzerDagProgram n) (x : Fin n �
   cases node with
   | query i l r =>
     cases hx : x i
-    · simp only [renumber, hx, Bool.false_eq_true, if_false]
+    · simp only [renumber, hx, Bool.false_eq_true, ite_false]
       exact eq_index B v l (hm l (Or.inl rfl))
-    · simp only [renumber, hx, if_true]
+    · simp only [renumber, hx, ite_true]
       exact eq_index B v r (hm r (Or.inr rfl))
   | split l r =>
     exact or_congr (eq_index B v l (hm l (Or.inl rfl))) (eq_index B v r (hm r (Or.inr rfl)))

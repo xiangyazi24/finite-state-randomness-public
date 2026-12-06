@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgJumpResidue
+module
+public import Agafonov.Holzer.UnaryAlgJumpResidue
+@[expose] public section
 
 /-!
 # Computing the new anchor offset (Holzer, Theorem 17)
@@ -60,12 +62,12 @@ private theorem jumpRemainderValue {N : ℕ} {a : JumpOffsetInput n} {virtual re
   have hcoord : (jumpCoordinateExpr n virtual).eval a.entry.reg = a.coordinate % D := by
     cases virtual
     · exact ha.slot_input rfl
-    · simp only [jumpCoordinateExpr, if_true, Ex.eval]
+    · simp only [jumpCoordinateExpr, ite_true, Ex.eval]
       rw [ha.virtual_input rfl]
   have hdist : (jumpDistanceExpr n virtual reverse).eval a.entry.reg = a.distance N reverse % D := by
     cases reverse
     · exact hcoord
-    · simp only [jumpDistanceExpr, if_true, Ex.eval]
+    · simp only [jumpDistanceExpr, ite_true, Ex.eval]
       rw [hcoord, ha.end_input]
       exact jumpSubMod_eq ha.divisor ha.coordinate
   simp only [jumpRemainderExpr, Ex.eval, ha.count]

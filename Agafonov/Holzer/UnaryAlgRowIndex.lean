@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgPackStart
-import Agafonov.Holzer.UnaryAlgDfsRowSpec
-import Agafonov.Holzer.UnaryAlgLoopEntry
+module
+public import Agafonov.Holzer.UnaryAlgPackStart
+public import Agafonov.Holzer.UnaryAlgDfsRowSpec
+public import Agafonov.Holzer.UnaryAlgLoopEntry
+@[expose] public section
 
 /-!
 # Preparing the state and view of each encoder query (Holzer, Theorem 17)
@@ -49,7 +51,7 @@ theorem rowBounds_entry {B W M e : ℕ} {s : RMState (Rn n) n} (hB : 2 ≤ B)
   rw [dfsNumberSize_eq]
   exact totalStateCount_le_sq n B e hs.1.pos
 
-private def accessE (n : ℕ) (c : Ex (Rn n) → Ex (Rn n) → Ex (Rn n)) : Ex (Rn n) :=
+def accessE (n : ℕ) (c : Ex (Rn n) → Ex (Rn n) → Ex (Rn n)) : Ex (Rn n) :=
   c (.reg (packIndex n)) (.const (3 ^ (n + 1)))
 
 def splitIndex (n : ℕ) : RMCmd (Rn n) n :=

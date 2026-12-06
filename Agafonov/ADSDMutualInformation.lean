@@ -1,9 +1,11 @@
-import Agafonov.FiniteKLSupport
-import Agafonov.BlockEntropy
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.ENNReal.Real
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.FiniteKLSupport
+public import Agafonov.BlockEntropy
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite-alphabet mutual information

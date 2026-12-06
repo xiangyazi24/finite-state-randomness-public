@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.PastContextRefinement
-import Mathlib.Algebra.Order.Ring.Abs
+module
+public import Agafonov.Algthermo.PastContextRefinement
+public import Mathlib.Algebra.Order.Ring.Abs
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -233,7 +235,7 @@ theorem empiricalFiberSquaredError_perturbation_le {D : Type*} (I : Finset ℕ)
         (v t - m (d t)) ^ 2 + if c t ≠ d t then 1 else 0 := by
     by_cases he : c t = d t
     · simp [he]
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       calc
         _ ≤ 1 := unit_sub_square_le_one (hv t ht)
           (empiricalFiberMean_unit I v d hv (c t))

@@ -1,10 +1,12 @@
 -- Agafonov/Algthermo/AffineProbeWagers.lean
 -- Agafonov/Algthermo/AffineProbeWagers.lean
-import Agafonov.Algthermo.AffineProbeClock
-import Agafonov.Algthermo.AffinePhaseExtraction
-import Agafonov.Algthermo.PhaseMass
-import Agafonov.Algthermo.ResetCode
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AffineProbeClock
+public import Agafonov.Algthermo.AffinePhaseExtraction
+public import Agafonov.Algthermo.PhaseMass
+public import Agafonov.Algthermo.ResetCode
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Conditional wagers on affine probe cycles
@@ -40,8 +42,8 @@ theorem affineConditionalMass_cast {b d : ℕ} {C : Type*}
   apply Finset.sum_congr rfl
   intro v _
   by_cases h : (List.ofFn v).take w.length = w
-  · simp only [if_pos h]
-  · simp only [if_neg h, Rat.cast_zero]
+  · simp only [ite_eq_left h]
+  · simp only [ite_eq_right h, Rat.cast_zero]
 
 theorem affineConditionalMass_empty {b d : ℕ} {C : Type*}
     (Q : C → (Fin d → Fin b) → ℚ) (c : C) (hs : ∀ c, ∑ w, Q c w = 1) :
@@ -94,13 +96,13 @@ theorem affineConditionalWager_pos {b d : ℕ} {C : Type*}
     0 < affineConditionalWager Q c w a := by
   unfold affineConditionalWager
   by_cases hw : w.length < d
-  · rw [if_pos hw]
+  · rw [ite_eq_left hw]
     apply div_pos
     · apply affineConditionalMass_pos hb Q hp
       simp only [List.length_append, List.length_singleton]
       omega
     · exact affineConditionalMass_pos hb Q hp c w hw.le
-  · rw [if_neg hw]
+  · rw [ite_eq_right hw]
     apply inv_pos.mpr
     exact_mod_cast (show 0 < b by omega)
 
@@ -110,10 +112,10 @@ theorem affineConditionalWager_sum {b d : ℕ} {C : Type*}
     (∑ a : Fin b, affineConditionalWager Q c w a) = 1 := by
   unfold affineConditionalWager
   by_cases hw : w.length < d
-  · simp only [if_pos hw]
+  · simp only [ite_eq_left hw]
     rw [← Finset.sum_div, affineConditionalMass_children Q c w hw]
     exact div_self (affineConditionalMass_pos hb Q hp c w hw.le).ne'
-  · simp only [if_neg hw, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+  · simp only [ite_eq_right hw, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul]
     exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (show b ≠ 0 by omega))
 
@@ -127,27 +129,27 @@ in a wager. -/
 def probeWagerActive (d : ℕ) (s : S.Clock) : Prop :=
   S.warmup + d ≤ s.val ∧ s.val < S.warmup + d + d
 
-private abbrev WagerMemory (b k d : ℕ) :=
+abbrev WagerMemory (b k d : ℕ) :=
   ProbeBuffer b k d × ResetMemory (Fin b) (d + 1)
 
-private def probeWagerInitial (blank : Fin b) : WagerMemory b k d :=
+def probeWagerInitial (blank : Fin b) : WagerMemory b k d :=
   (fun _ _ => blank, ⟨[], Nat.succ_pos d⟩)
 
-private def probeWagerAdvance (s : S.Clock) (m : WagerMemory b k d)
+def probeWagerAdvance (s : S.Clock) (m : WagerMemory b k d)
     (_obs : Fin k → Fin b) (a : Fin b) : ResetMemory (Fin b) (d + 1) := by
   classical
   exact if S.probeWagerActive d s then
     resetMemoryStep (Nat.succ_pos d) m.2 a
   else ⟨[], Nat.succ_pos d⟩
 
-private def probeWagerWeights
+def probeWagerWeights
     (Q : ProbeBuffer b k d → (Fin d → Fin b) → ℚ)
     (s : S.Clock) (m : WagerMemory b k d) (a : Fin b) : ℚ := by
   classical
   exact if S.probeWagerActive d s then affineConditionalWager Q m.1 m.2.val a
     else (b : ℚ)⁻¹
 
-private theorem probeWagerWeights_pos (hb : 2 ≤ b)
+theorem probeWagerWeights_pos (hb : 2 ≤ b)
     (Q : ProbeBuffer b k d → (Fin d → Fin b) → ℚ) (hp : ∀ c w, 0 < Q c w)
     (s : S.Clock) (m : WagerMemory b k d) (a : Fin b) :
     0 < S.probeWagerWeights Q s m a := by
@@ -158,15 +160,15 @@ private theorem probeWagerWeights_pos (hb : 2 ≤ b)
   · apply inv_pos.mpr
     exact_mod_cast (show 0 < b by omega)
 
-private theorem probeWagerWeights_sum (hb : 2 ≤ b)
+theorem probeWagerWeights_sum (hb : 2 ≤ b)
     (Q : ProbeBuffer b k d → (Fin d → Fin b) → ℚ) (hp : ∀ c w, 0 < Q c w)
     (s : S.Clock) (m : WagerMemory b k d) :
     (∑ a : Fin b, S.probeWagerWeights Q s m a) = 1 := by
   classical
   by_cases h : S.probeWagerActive d s
-  · simp only [probeWagerWeights, if_pos h]
+  · simp only [probeWagerWeights, ite_eq_left h]
     exact affineConditionalWager_sum hb Q hp m.1 m.2.val
-  · simp only [probeWagerWeights, if_neg h, Finset.sum_const, Finset.card_univ,
+  · simp only [probeWagerWeights, ite_eq_right h, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul]
     exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (show b ≠ 0 by omega))
 
@@ -274,7 +276,7 @@ theorem probeWager_memory (hd : 0 < d) (hperiod : d + d ≤ S.period)
             (G.betState x (B + (d - 1))).2
             (fun i => x (G.position (B + (d - 1)) i)) (x (B + (d - 1)))).val = []
           unfold probeWagerAdvance
-          rw [if_neg hnot]
+          exact congrArg (fun w : ResetMemory (Fin b) (d + 1) => w.val) (ite_eq_right hnot)
         _ = prefixList z 0 := (prefix_zero z).symm
   | succ j ih =>
       have hj' : j < d := by omega
@@ -298,10 +300,16 @@ theorem probeWager_memory (hd : 0 < d) (hperiod : d + d ≤ S.period)
         (G.betState x (B + d + j)).2
         (fun i => x (G.position (B + d + j) i)) (x (B + d + j))).val =
           prefixList z j ++ [z j]
-      unfold probeWagerAdvance resetMemoryStep
-      rw [if_pos ha, dif_pos hs]
-      change (G.betState x (B + d + j)).2.2.val ++ [z j] = _
-      rw [hmem]
+      unfold probeWagerAdvance
+      calc
+        _ = (resetMemoryStep (Nat.succ_pos d) (G.betState x (B + d + j)).2.2
+            (x (B + d + j))).val :=
+          congrArg (fun w : ResetMemory (Fin b) (d + 1) => w.val) (ite_eq_left ha)
+        _ = (G.betState x (B + d + j)).2.2.val ++ [x (B + d + j)] := by
+          unfold resetMemoryStep
+          exact congrArg (fun w : ResetMemory (Fin b) (d + 1) => w.val)
+            (dite_eq_left hs)
+        _ = _ := congrArg (fun u : List (Fin b) => u ++ [z j]) hmem
 
 private theorem probeWager_unit_of_inactive (x : ℕ → Fin b) (n : ℕ)
     (ha : ¬ S.probeWagerActive d
@@ -312,7 +320,7 @@ private theorem probeWager_unit_of_inactive (x : ℕ → Fin b) (n : ℕ)
   change (Fintype.card (Fin b) : ℝ) *
     (S.probeWagerWeights Q ((S.probeWagerMachine hb blank Q hp).betState x n).1
       ((S.probeWagerMachine hb blank Q hp).betState x n).2 (x n) : ℝ) = 1
-  simp only [probeWagerWeights, if_neg ha, Fintype.card_fin, Rat.cast_inv,
+  simp only [probeWagerWeights, ite_eq_right ha, Fintype.card_fin, Rat.cast_inv,
     Rat.cast_natCast]
   exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (show b ≠ 0 by omega))
 
@@ -375,8 +383,8 @@ theorem probeWager_target_factor (hd : 0 < d) (hperiod : d + d ≤ S.period)
     (S.probeWagerWeights Q (G.betState x (B + d + j)).1
       (G.betState x (B + d + j)).2 (z j) : ℝ) = _
   have hlt : (prefixList z j).length < d := by rw [prefix_length]; exact hj
-  simp only [probeWagerWeights, if_pos ha, hctx, hm, affineConditionalWager,
-    if_pos hlt, Fintype.card_fin, Rat.cast_div]
+  simp only [probeWagerWeights, ite_eq_left ha, hctx, hm, affineConditionalWager,
+    ite_eq_left hlt, Fintype.card_fin, Rat.cast_div]
   rw [AdaptiveMultiheadGambler.prefixList_snoc' z j]
 
 /-- Unit multipliers preserve capital over an entire finite interval. -/

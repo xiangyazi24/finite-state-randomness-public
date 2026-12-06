@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussDyadicSymbolSpec
-import Agafonov.Closing.Holzer2.DyadicLocalEdges
+module
+public import Agafonov.Closing.Holzer2.BussDyadicSymbolSpec
+public import Agafonov.Closing.Holzer2.DyadicLocalEdges
+@[expose] public section
 
 /-!
 # The dyadic reduction selects Boolean literals
@@ -98,35 +100,35 @@ theorem bussDyadicLiteral_eval {k q : ℕ} (M : HolzerMachine Bool k q) (det : B
         (fun token => layerGapConstantBitLiteral w.length token u)).map
       (fun a => a.eval (HolzerBPInput w))
   by_cases hl : l < B * H + 1
-  · simp only [dif_pos hl]
+  · simp only [dite_eq_left hl]
     by_cases hr : r < B
-    · simp only [dif_pos hr, dyadicRowTokenAt]
+    · simp only [dite_eq_left hr, dyadicRowTokenAt]
       change (some (if r = 0 ∧ c = 0 then LayerGapToken.layer
         else if c = dyadicRowStride B - 1 then LayerGapToken.row
         else layerGapIndicator
           (dyadicEdgeAt (bussDyadicEdgeAt M det w ⟨l, hl⟩ ⟨r, hr⟩) j))).bind
           (fun token => (layerGapCode token)[u.val]?) = _
       by_cases hx : r = 0 ∧ c = 0
-      · simp only [if_pos hx]
+      · simp only [ite_eq_left hx]
         exact constantBit_eq (HolzerBPInput w) u .layer
       by_cases hd : c = dyadicRowStride B - 1
-      · simp only [if_neg hx, if_pos hd]
+      · simp only [ite_eq_right hx, ite_eq_left hd]
         exact constantBit_eq (HolzerBPInput w) u .row
-      simp only [if_neg hx, if_neg hd]
+      simp only [ite_eq_right hx, ite_eq_right hd]
       change (layerGapCode (layerGapIndicator
         (dyadicEdgeAt (bussDyadicEdgeAt M det w ⟨l, hl⟩ ⟨r, hr⟩) j)))[u.val]? = _
       change (layerGapCode (layerGapIndicator
         (if hj : j < B then bussDyadicEdgeAt M det w ⟨l, hl⟩ ⟨r, hr⟩ ⟨j, hj⟩
         else false)))[u.val]? = _
       by_cases hj : j < B
-      · simp only [dif_pos hj]
+      · simp only [dite_eq_left hj]
         rw [bussDyadicEdgeAt, ← dyadicConfigEdgeLiteral_eval]
         exact indicatorBit_eq (HolzerBPInput w) u _
-      · simp only [dif_neg hj]
+      · simp only [dite_eq_right hj]
         exact constantBit_eq (HolzerBPInput w) u .zero
-    · simp only [dif_neg hr]
+    · simp only [dite_eq_right hr]
       rfl
-  · simp only [dif_neg hl]
+  · simp only [dite_eq_right hl]
     cases dyadicTerminalTokenAt (fun m : Fin B => decide (m.val = 0))
         (z - (B * H + 1) * dyadicLayerStride B) with
     | none => rfl

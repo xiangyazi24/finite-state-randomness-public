@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.CausalHitMoments
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+public import Agafonov.Closing.Heads.CausalHitMoments
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+@[expose] public section
 
 /-!
 # Countable weighted moments of predictable counts
@@ -28,7 +30,7 @@ theorem weightedCausalHit_moment_le {A : Type*} (weight : A → ℝ≥0∞)
       _ = ∑' a : A, weight a*r^(hit u a).toNat *
           (∑' w : Fin n → A, (∏ i, weight (w i))*r^causalHitCount hit (u++[a]) (List.ofFn w)) := by
         rw [← (Fin.consEquiv (fun _ : Fin (n+1) => A)).tsum_eq
-          (fun w => (∏ i, weight (w i))*r^causalHitCount hit u (List.ofFn w)),ENNReal.tsum_prod']
+          (fun w => (∏ i, weight (w i))*r^causalHitCount hit u (List.ofFn w)),tsum_prod']
         congr 1
         funext a
         rw [← ENNReal.tsum_mul_left]
@@ -40,7 +42,7 @@ theorem weightedCausalHit_moment_le {A : Type*} (weight : A → ℝ≥0∞)
         simp only [Fin.cons_zero,Fin.cons_succ,causalHitCount,pow_add]
         ac_rfl
       _ ≤ ∑' a : A, (weight a*r^(hit u a).toNat)*B^n :=
-        ENNReal.tsum_le_tsum (fun a => mul_le_mul_right (ih (u++[a])) _)
+        tsum_le_tsum (fun a => mul_le_mul_right (ih (u++[a])) _)
       _ ≤ _ := by
         rw [ENNReal.tsum_mul_right,pow_succ']
         exact mul_le_mul_left (hrow u) _
@@ -58,21 +60,24 @@ theorem weightedCausalHit_upper_tail {A : Type*} (weight : A → ℝ≥0∞)
         weight a + if hit v a then weight a else 0 := by
       cases hit v a <;> simp [mul_two]
     simp_rw [he]
-    rw [ENNReal.tsum_add,hweight]
+    rw [tsum_add,hweight]
     exact add_le_add_right (hrow v) _
   calc
     _ ≤ ∑' w : Fin n → A, (∏ i, weight (w i)) *
       (2 : ℝ≥0∞)^causalHitCount hit u (List.ofFn w)*((2 : ℝ≥0∞)⁻¹)^K := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro w
+      change (if K ≤ causalHitCount hit u (List.ofFn w) then ∏ i, weight (w i) else 0) ≤
+        (∏ i, weight (w i)) * (2 : ℝ≥0∞)^causalHitCount hit u (List.ofFn w) *
+          ((2 : ℝ≥0∞)⁻¹)^K
       by_cases hw : K ≤ causalHitCount hit u (List.ofFn w)
-      · rw [if_pos hw,← ENNReal.inv_pow]
+      · rw [ite_eq_left hw,← ENNReal.inv_pow]
         have hpow := pow_le_pow_right₀ (by norm_num : (1 : ℝ≥0∞) ≤ 2) hw
         calc
           (∏ i, weight (w i)) = ((∏ i, weight (w i))*(2 : ℝ≥0∞)^K)*((2 : ℝ≥0∞)^K)⁻¹ := by
             rw [mul_assoc,ENNReal.mul_inv_cancel (by positivity) (by simp),mul_one]
           _ ≤ _ := by gcongr
-      · rw [if_neg hw]
+      · rw [ite_eq_right hw]
         exact zero_le
     _ ≤ _ := by
       rw [ENNReal.tsum_mul_right]

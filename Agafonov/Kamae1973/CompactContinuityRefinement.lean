@@ -1,10 +1,12 @@
-import Agafonov.Kamae1973.CompactContinuityQuantization
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.MeasureTheory.MeasurableSpace.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.MeasureTheory.MeasurableSpace.Instances
-import Mathlib.MeasureTheory.OuterMeasure.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+module
+public import Agafonov.Kamae1973.CompactContinuityQuantization
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+public import Mathlib.MeasureTheory.OuterMeasure.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+@[expose] public section
 
 /-!
 # Common refinements of continuity quantizations
@@ -88,7 +90,7 @@ theorem exists_common_continuity_refinement
   let fiber : Fin q.size × Fin u.size → Set X :=
     fun p => quantizationCell q p.1 ∩ quantizationCell u p.2
   let I : Type := {p : Fin q.size × Fin u.size // (fiber p).Nonempty}
-  letI : Fintype I := Fintype.ofFinite I
+  let : Fintype I := Fintype.ofFinite I
   have hI : Nonempty I := by
     obtain ⟨x, _hx⟩ := q.onto ⟨0, q.size_pos⟩
     exact ⟨⟨(q.code x, u.code x),

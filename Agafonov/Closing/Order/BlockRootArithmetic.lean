@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.MultiplicativeMoments
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.Factorial.Basic
+module
+public import Agafonov.Closing.Order.MultiplicativeMoments
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.Factorial.Basic
+@[expose] public section
 
 /-!
 # A unique root in maximal-slope blocks
@@ -191,8 +193,9 @@ theorem exists_unique_block_root {I : Type*} [Fintype I] [Nonempty I]
     have Hg := congrArg (fun n : ℤ => n % (Q : ℤ)) hz
     change ((Q : ℤ) * (f i').offset + j'.val) % (Q : ℤ) =
       ((Q : ℤ) * (f i).offset + j.val) % (Q : ℤ) at Hg
-    rw [hmod, hmod] at Hg
-    exact_mod_cast Hg
+    have He : (j'.val : ℤ) = (j.val : ℤ) :=
+      (hmod (f i').offset j').symm.trans (Hg.trans (hmod (f i).offset j))
+    exact_mod_cast He
   have hoff : (f i').offset = (f i).offset := by
     apply mul_left_cancel₀ hQz
     change (Q : ℤ) * (f i').offset + j'.val = (Q : ℤ) * (f i).offset + j.val at hz

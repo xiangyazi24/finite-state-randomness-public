@@ -1,10 +1,11 @@
-import Agafonov.Holzer.ComplexityStatement
-import Agafonov.Holzer.GenPackLayers
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Option
-
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Agafonov.Holzer.GenPackLayers
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 /-!
 # Linear-width programs for monotone graph accessibility
 
@@ -25,9 +26,9 @@ open Relation
 
 noncomputable section
 
-private abbrev GapPair (m : ℕ) := Fin m × Fin m
-private abbrev GapTriple (m : ℕ) := Fin m × Fin m × Fin m
-private abbrev GapRelation (m : ℕ) := Fin m → Fin m → Prop
+abbrev GapPair (m : ℕ) := Fin m × Fin m
+abbrev GapTriple (m : ℕ) := Fin m × Fin m × Fin m
+abbrev GapRelation (m : ℕ) := Fin m → Fin m → Prop
 
 def gapFunctional {m : ℕ} (E : GapRelation m) : Prop :=
   ∀ i j k, E i j → E i k → j = k
@@ -146,7 +147,7 @@ private theorem gapWalk_progress {m : ℕ} (det : Bool) (E : GapRelation m)
           exact (ha ⟨hfst, hedge, hpath⟩).elim
         · exact hp j hj he hjg
 
-private def gapRepeat {m : ℕ} (ps : List (GapPair m)) :
+def gapRepeat {m : ℕ} (ps : List (GapPair m)) :
     ℕ → List (GapPair m)
   | 0 => []
   | t + 1 => ps ++ gapRepeat ps t
@@ -192,10 +193,10 @@ private theorem gapRepeat_complete {m : ℕ} (det : Bool) (E : GapRelation m)
       exact (gapWalk_append det E ps (gapRepeat ps t) v goal).mpr
         ⟨r, hr, ih r hrg hbudget⟩
 
-private def gapPairs (m : ℕ) : List (GapPair m) :=
+def gapPairs (m : ℕ) : List (GapPair m) :=
   List.ofFn (Fintype.equivFin (GapPair m)).symm
 
-private def gapTriples (m : ℕ) : List (GapTriple m) :=
+def gapTriples (m : ℕ) : List (GapTriple m) :=
   List.ofFn (Fintype.equivFin (GapTriple m)).symm
 
 private theorem gapPairs_mem {m : ℕ} (i j : Fin m) :
@@ -219,7 +220,7 @@ def gapOrigin {m : ℕ} (hm : 0 < m) : Fin m := ⟨0, hm⟩
 
 def gapTarget {m : ℕ} (hm : 0 < m) : Fin m := ⟨m - 1, by omega⟩
 
-private def gapCell {n m : ℕ} (h : n = m * m) (i j : Fin m) : Fin n :=
+def gapCell {n m : ℕ} (h : n = m * m) (i j : Fin m) : Fin n :=
   ⟨i.val * m + j.val, by
     have hi : i.val + 1 ≤ m := i.isLt
     have hj := j.isLt
@@ -304,10 +305,10 @@ theorem gapReach_word (w : List Bool) {m : ℕ} (h : w.length = m * m)
 
 /-! The two-layer macros use the shared list-of-layers semantics. -/
 
-private abbrev GapState (m : ℕ) := Option (Fin m × Bool)
-private abbrev GapLayer (n m : ℕ) := HolzerPackLayer Bool n (GapState m)
+abbrev GapState (m : ℕ) := Option (Fin m × Bool)
+abbrev GapLayer (n m : ℕ) := HolzerPackLayer Bool n (GapState m)
 
-private def gapClean {m : ℕ} (v : Fin m) : GapState m := some (v, false)
+def gapClean {m : ℕ} (v : Fin m) : GapState m := some (v, false)
 
 private theorem gapPath_two {n : ℕ} {S : Type} (x : Fin n → Bool)
     (f g : HolzerPackLayer Bool n S) (s r : S) :
@@ -321,13 +322,13 @@ private theorem gapPath_two {n : ℕ} {S : Type} (x : Fin n → Bool)
   · rintro ⟨u, hu, hr⟩
     exact ⟨u, hu, r, hr, rfl⟩
 
-private def gapChooseLayer {n m : ℕ} (det : Bool) : GapLayer n m
+def gapChooseLayer {n m : ℕ} (det : Bool) : GapLayer n m
   | none => .relay none
   | some (v, _) =>
       if det then .relay (some (v, true))
       else .split (gapClean v) (some (v, true))
 
-private def gapQueryLayer {n m : ℕ} (h : n = m * m) (p : GapPair m) :
+def gapQueryLayer {n m : ℕ} (h : n = m * m) (p : GapPair m) :
     GapLayer n m
   | none => .relay none
   | some (v, false) => .relay (gapClean v)
@@ -335,7 +336,7 @@ private def gapQueryLayer {n m : ℕ} (h : n = m * m) (p : GapPair m) :
       if v = p.1 ∧ p.1.val < p.2.val ∧ b = true
       then gapClean p.2 else gapClean v)
 
-private def gapMoveMacro {n m : ℕ} (det : Bool) (h : n = m * m)
+def gapMoveMacro {n m : ℕ} (det : Bool) (h : n = m * m)
     (p : GapPair m) : List (GapLayer n m) :=
   [gapChooseLayer det, gapQueryLayer h p]
 
@@ -367,7 +368,7 @@ private theorem gapQuery_step {n m : ℕ} (h : n = m * m) (x : Fin n → Bool)
   change (s = (if v = p.1 ∧ p.1.val < p.2.val ∧
     x (gapCell h p.1 p.2) = true then gapClean p.2 else gapClean v)) ↔ _
   by_cases ha : v = p.1 ∧ p.1.val < p.2.val ∧ x (gapCell h p.1 p.2) = true
-  · rw [if_pos ha]
+  · rw [ite_eq_left ha]
     change s = gapClean p.2 ↔
       (s = gapClean v ∧ ¬ (v = p.1 ∧ p.1.val < p.2.val ∧
         x (gapCell h p.1 p.2) = true)) ∨
@@ -379,7 +380,7 @@ private theorem gapQuery_step {n m : ℕ} (h : n = m * m) (x : Fin n → Bool)
     · rintro (⟨_, hn⟩ | ⟨hs, _⟩)
       · exact (hn ha).elim
       · exact hs
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     change s = gapClean v ↔
       (s = gapClean v ∧ ¬ (v = p.1 ∧ p.1.val < p.2.val ∧
         x (gapCell h p.1 p.2) = true)) ∨
@@ -419,7 +420,7 @@ private theorem gapMove_path {n m : ℕ} (det : Bool) (h : n = m * m)
       exact ⟨some (v, true), (gapChoose_step x det v _).mpr (Or.inl rfl),
         (gapQuery_step h x p v s).mpr (Or.inr ⟨hs, hv, hp⟩)⟩
 
-private def gapWalkLayers {n m : ℕ} (det : Bool) (h : n = m * m)
+def gapWalkLayers {n m : ℕ} (det : Bool) (h : n = m * m)
     (ps : List (GapPair m)) : List (GapLayer n m) :=
   ps.flatMap (gapMoveMacro det h)
 
@@ -458,7 +459,7 @@ private theorem gapWalkLayers_none {n m : ℕ} (det : Bool) (h : n = m * m)
   simp only [gapMoveMacro, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl <;> rfl
 
-private def gapBadBits {m : ℕ} (p : GapTriple m) (a b : Bool) : Prop :=
+def gapBadBits {m : ℕ} (p : GapTriple m) (a b : Bool) : Prop :=
   p.2.1 ≠ p.2.2 ∧ (p.1.val < p.2.1.val ∧ a = true) ∧
     (p.1.val < p.2.2.val ∧ b = true)
 
@@ -466,12 +467,12 @@ private def gapBad {n m : ℕ} (h : n = m * m) (x : Fin n → Bool)
     (p : GapTriple m) : Prop :=
   gapBadBits p (x (gapCell h p.1 p.2.1)) (x (gapCell h p.1 p.2.2))
 
-private def gapCheckRead {n m : ℕ} (h : n = m * m) (p : GapTriple m) :
+def gapCheckRead {n m : ℕ} (h : n = m * m) (p : GapTriple m) :
     GapLayer n m
   | none => .relay none
   | some (v, _) => .query (gapCell h p.1 p.2.1) (fun b => some (v, b))
 
-private def gapCheckTest {n m : ℕ} (h : n = m * m) (p : GapTriple m) :
+def gapCheckTest {n m : ℕ} (h : n = m * m) (p : GapTriple m) :
     GapLayer n m := by
   classical
   exact fun
@@ -479,7 +480,7 @@ private def gapCheckTest {n m : ℕ} (h : n = m * m) (p : GapTriple m) :
     | some (v, a) => .query (gapCell h p.1 p.2.2) (fun b =>
         if gapBadBits p a b then none else gapClean v)
 
-private def gapCheckMacro {n m : ℕ} (h : n = m * m) (p : GapTriple m) :
+def gapCheckMacro {n m : ℕ} (h : n = m * m) (p : GapTriple m) :
     List (GapLayer n m) :=
   [gapCheckRead h p, gapCheckTest h p]
 
@@ -496,20 +497,20 @@ private theorem gapCheck_path {n m : ℕ} (h : n = m * m) (x : Fin n → Bool)
     subst u
     change s = (if gapBad h x p then none else gapClean v) at hs
     by_cases hb : gapBad h x p
-    · rw [if_pos hb] at hs
+    · rw [ite_eq_left hb] at hs
       exact Or.inl ⟨hs, hb⟩
-    · rw [if_neg hb] at hs
+    · rw [ite_eq_right hb] at hs
       exact Or.inr ⟨hs, hb⟩
   · intro hs
     refine ⟨some (v, x (gapCell h p.1 p.2.1)), rfl, ?_⟩
     change s = (if gapBad h x p then none else gapClean v)
     rcases hs with ⟨he, hb⟩ | ⟨he, hb⟩
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       exact he
-    · rw [if_neg hb]
+    · rw [ite_eq_right hb]
       exact he
 
-private def gapCheckLayers {n m : ℕ} (h : n = m * m)
+def gapCheckLayers {n m : ℕ} (h : n = m * m)
     (ps : List (GapTriple m)) : List (GapLayer n m) :=
   ps.flatMap (gapCheckMacro h)
 
@@ -571,7 +572,7 @@ private theorem gapChecks_functional {n m : ℕ} (h : n = m * m)
   · intro hg p _ hb
     exact hb.1 (hg p.1 p.2.1 p.2.2 hb.2.1 hb.2.2)
 
-private def gapValidation {n m : ℕ} (det : Bool) (h : n = m * m) :
+def gapValidation {n m : ℕ} (det : Bool) (h : n = m * m) :
     List (GapLayer n m) :=
   if det then gapCheckLayers h (gapTriples m) else []
 
@@ -599,7 +600,7 @@ private theorem gapValidation_complete {n m : ℕ} (det : Bool) (h : n = m * m)
       exact gapCheckLayers_complete h x (gapTriples m) v
         ((gapChecks_functional h x).mpr (hd rfl))
 
-private def gapLayers {n m : ℕ} (det : Bool) (h : n = m * m) :
+def gapLayers {n m : ℕ} (det : Bool) (h : n = m * m) :
     List (GapLayer n m) :=
   gapValidation det h ++ gapWalkLayers det h (gapRepeat (gapPairs m) m)
 
@@ -700,12 +701,12 @@ private theorem gapLayers_det {n m : ℕ} (h : n = m * m)
 
 /-! Specialize the shared arbitrary-alphabet numbering to binary nodes. -/
 
-private def gapBinaryNode {n b : ℕ} : HolzerGenNode Bool n b → HolzerBranchNode n b
+def gapBinaryNode {n b : ℕ} : HolzerGenNode Bool n b → HolzerBranchNode n b
   | .query i f => .query i (f false) (f true)
   | .split l r => .split l r
   | .relay r => .relay r
 
-private def gapBinaryProgram {n : ℕ} (B : HolzerGenProgram Bool n) :
+def gapBinaryProgram {n : ℕ} (B : HolzerGenProgram Bool n) :
     HolzerLayeredProgram n :=
   ⟨B.width, B.depth, B.start, B.final, fun t s => gapBinaryNode (B.nodes t s)⟩
 

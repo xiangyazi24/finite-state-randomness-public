@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.DiscrepancyReplayBounds
-import Agafonov.Algthermo.SelectedHeadCount
-import Agafonov.Algthermo.QuotaCapitalTransfer
+module
+public import Agafonov.Algthermo.DiscrepancyReplayBounds
+public import Agafonov.Algthermo.SelectedHeadCount
+public import Agafonov.Algthermo.QuotaCapitalTransfer
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -174,7 +176,7 @@ theorem discrepancySelection_of_finiteReplay
   intro hd
   obtain ⟨A, hA, S, he⟩ :=
     discrepancyFiniteLanguage (by decide : 2 ≤ (2 : ℕ)) G L hL x hd
-  letI : Fintype A := hA
+  let : Fintype A := hA
   have hdS : BoundedDiscrepancy (fun n => S.accepts (S.run x n).1 = true) := by
     rw [he]
     exact hd

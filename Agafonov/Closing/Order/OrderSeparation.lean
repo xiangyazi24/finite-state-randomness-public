@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.MultiplicativeSelection
-import Agafonov.Closing.Order.NormalMultiplicativeSign
-import Agafonov.Closing.Order.Staircase
+module
+public import Agafonov.Closing.Order.MultiplicativeSelection
+public import Agafonov.Closing.Order.NormalMultiplicativeSign
+public import Agafonov.Closing.Order.Staircase
+@[expose] public section
 
 /-!
 # Separation between the selection orders

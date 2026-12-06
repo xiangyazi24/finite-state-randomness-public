@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SelectorCounting
-import Agafonov.Kamae1973.BinaryOneSiteMass
+module
+public import Agafonov.Kamae1973.SelectorCounting
+public import Agafonov.Kamae1973.BinaryOneSiteMass
+@[expose] public section
 
 /-!
 # Selected-prefix counting bridges
@@ -104,7 +106,7 @@ private theorem rangeOneCount_succ_at_image_private
     (rangeIndicator_eq_true_iff τ (τ j)).2 ⟨j, rfl⟩
   calc
     rangeOneCount τ (τ j + 1) = rangeOneCount τ (τ j) + 1 := by
-      rw [rangeOneCount_succ_eq_private τ (τ j), if_pos hhit]
+      rw [rangeOneCount_succ_eq_private τ (τ j), ite_eq_left hhit]
     _ = j + 1 := by
       rw [rangeIndicator_count_below hτ j]
 

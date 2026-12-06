@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootCylinders
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+@[expose] public section
 
 /-!
 # Product law for disjoint prescribed root cylinders with repetitions
@@ -30,7 +32,7 @@ theorem fairRoot_cylinderProduct {I J A B : Type*} [DecidableEq I] [DecidableEq 
     have hleft : {x : I → Fin 2 | (∀ i, x (old i) = u i) ∧ (∀ j, x (shift (fresh j)) = v j)} =
         {x | (∀ i, x (old i) = u i) ∧ (∀ j : Q, x (shift j.val) = y j.val)} := by
       ext x
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       apply and_congr_right
       intro _
       constructor

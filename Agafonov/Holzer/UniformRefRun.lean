@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformMachineStep
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.UniformMachineStep
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # The reference run of a machine with position-independent trajectories
@@ -54,7 +56,7 @@ theorem act0_eq_some (M : HolzerMachine Bool k q) (hdet : HolzerDeterministic M.
     (h : HolzerEnabled M.instruction s v a) : act0 M s v = some a := by
   unfold act0
   have hex : ∃ a, HolzerEnabled M.instruction s v a := ⟨a, h⟩
-  rw [dif_pos hex, hdet s v _ a hex.choose_spec h]
+  rw [dite_eq_left hex, hdet s v _ a hex.choose_spec h]
 
 theorem refRun_zero (M : HolzerMachine Bool k q) (n : ℕ) (w : List Bool) :
     refRun M n w 0 = refInit M := rfl
@@ -98,14 +100,19 @@ theorem observe_eq_refView {w : List Bool} (c : HolzerConfig k q w.length) :
     HolzerObserve w c = refView w.length w (HolzerPositions c) := by
   funext i
   have hp := (c.pos i).isLt
-  simp only [HolzerObserve, HolzerRead, refView, HolzerPositions]
+  simp only [HolzerObserve, HolzerRead, refView]
   by_cases h0 : (c.pos i).val = 0
-  · rw [dif_pos h0, if_pos h0]
-  · by_cases h1 : (c.pos i).val = w.length + 1
-    · rw [dif_neg h0, dif_pos h1, if_neg h0, if_pos h1]
-    · have hlt : (c.pos i).val - 1 < w.length := by omega
-      rw [dif_neg h0, dif_neg h1, if_neg h0, if_neg h1, List.getD_eq_getElem?_getD,
-        List.getElem?_eq_getElem hlt, Option.getD_some]
+  · have h0' : HolzerPositions c i = 0 := h0
+    rw [dite_eq_left h0, ite_eq_left h0']
+  · have h0' : HolzerPositions c i ≠ 0 := h0
+    by_cases h1 : (c.pos i).val = w.length + 1
+    · have h1' : HolzerPositions c i = w.length + 1 := h1
+      rw [dite_eq_right h0, dite_eq_left h1, ite_eq_right h0', ite_eq_left h1']
+    · have h1' : HolzerPositions c i ≠ w.length + 1 := h1
+      have hlt : (c.pos i).val - 1 < w.length := by omega
+      rw [dite_eq_right h0, dite_eq_right h1, ite_eq_right h0', ite_eq_right h1']
+      simp only [HolzerPositions, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt,
+        Option.getD_some]
 
 theorem legal_refView {n : ℕ} {w : List Bool} {p : Fin k → ℕ} {m : Fin k → HolzerDir}
     (h : HolzerLegal (refView n w p) m) (i : Fin k) :

@@ -1,12 +1,14 @@
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.MatrixNormality.HilbertProjectiveMetric
-import Agafonov.MatrixNormality.SupportAutomaton
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.MatrixNormality.HilbertProjectiveMetric
+public import Agafonov.MatrixNormality.SupportAutomaton
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Risk continuity on an exact positive-support stratum
@@ -196,7 +198,7 @@ private theorem riskCont_log_extrema {m : ℕ}
   have hD : HilbertDist F y x = A - B := by
     change (if h : F.Nonempty then
       F.sup' h f - F.inf' h f else 0) = A - B
-    (simp only [dif_pos hF]; rfl)
+    (simp only [dite_eq_left hF]; rfl)
   refine ⟨A, B, hD, ?_⟩
   intro i
   by_cases hi : i ∈ F
@@ -494,7 +496,7 @@ theorem riskCont_risk_lipschitz {q m : ℕ}
   have hDpos : 0 ≤ HilbertDist F y x := hilbert_nonneg F hF y x
   by_cases hxzero : RowMass ux = 0
   · have hyzero : RowMass uy = 0 := hsame.mpr hxzero
-    simp only [wordRisk, if_pos hxzero, if_pos hyzero, sub_self,
+    simp only [wordRisk, ite_eq_left hxzero, ite_eq_left hyzero, sub_self,
       abs_zero]
     linarith
   have hxpos : 0 < RowMass ux :=
@@ -507,9 +509,9 @@ theorem riskCont_risk_lipschitz {q m : ℕ}
     have hdeadY : ∃ a : Fin q,
         RowMass (Matrix.vecMul uy (M a)) = 0 :=
       ⟨a, (hchild a).mpr ha⟩
-    simp only [wordRisk, if_neg hxzero, if_neg hyzero,
-      if_pos (⟨a, ha⟩ : ∃ a : Fin q, RowMass (Matrix.vecMul ux (M a)) = 0),
-      if_pos hdeadY, sub_self, abs_zero]
+    simp only [wordRisk, ite_eq_right hxzero, ite_eq_right hyzero,
+      ite_eq_left (⟨a, ha⟩ : ∃ a : Fin q, RowMass (Matrix.vecMul ux (M a)) = 0),
+      ite_eq_left hdeadY, sub_self, abs_zero]
     linarith
   have hdeadY : ¬ ∃ a : Fin q,
       RowMass (Matrix.vecMul uy (M a)) = 0 := by
@@ -542,10 +544,10 @@ theorem riskCont_risk_lipschitz {q m : ℕ}
     riskCont_min_lipschitz _ _ (A - B) hD hgap.2
       (by linarith [hgap.1])
   have hriskX : wordRisk M ux = min 1 (riskCont_logGap M ux) := by
-    simp only [wordRisk, if_neg hxzero, if_neg hdead]
+    simp only [wordRisk, ite_eq_right hxzero, ite_eq_right hdead]
     rfl
   have hriskY : wordRisk M uy = min 1 (riskCont_logGap M uy) := by
-    simp only [wordRisk, if_neg hyzero, if_neg hdeadY]
+    simp only [wordRisk, ite_eq_right hyzero, ite_eq_right hdeadY]
     rfl
   rw [hriskY, hriskX]
   calc

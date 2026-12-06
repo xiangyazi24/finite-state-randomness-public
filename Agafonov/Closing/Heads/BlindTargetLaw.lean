@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindNoisyWordLaw
-import Agafonov.Closing.Heads.BlindPrefixTests
-import Agafonov.Closing.Heads.BlindTargetWrite
+module
+public import Agafonov.Closing.Heads.BlindNoisyWordLaw
+public import Agafonov.Closing.Heads.BlindPrefixTests
+public import Agafonov.Closing.Heads.BlindTargetWrite
+@[expose] public section
 
 /-!
 # Identifying the actual stage target with its causal law

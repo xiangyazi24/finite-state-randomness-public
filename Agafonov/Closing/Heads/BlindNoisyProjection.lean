@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindNoisyWordLaw
-import Agafonov.Closing.Heads.BlindGuardAveraging
+module
+public import Agafonov.Closing.Heads.BlindNoisyWordLaw
+public import Agafonov.Closing.Heads.BlindGuardAveraging
+@[expose] public section
 
 /-!
 # Averaged noisy-copy mass for a prescribed target word
@@ -104,7 +106,7 @@ theorem blindNoisyWord_sum_projection {L n : ℕ} (η : ℝ)
         simpa [List.getElem?_ofFn, i.isLt,eq_comm] using H
       · rintro rfl
         rfl
-    simp only [hiff,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    simp only [hiff,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   calc
     _ = ∑ w : Fin n → Fin 2, ∑ x : Fin L → Fin 2,
         stat x (List.ofFn w)*∑ v : Fin n → Bool × Fin 2, p v*(if E x v = List.ofFn w then 1 else 0) := by

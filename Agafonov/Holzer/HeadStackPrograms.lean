@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadRegisterTransfer
+module
+public import Agafonov.Holzer.HeadRegisterTransfer
+@[expose] public section
 
 /-!
 # Base-g stack programs on head registers
@@ -136,9 +138,9 @@ private theorem stack_divide_body_det {k g : ℕ} (hg : 0 < g)
     intro borrow
     cases borrow
     · by_cases h : r.val+1 < g
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         exact HeadDet.ret _
-      · rw [dif_neg h]
+      · rw [dite_eq_right h]
         apply transfer_det_bind hi
         intro carry
         cases carry
@@ -186,7 +188,7 @@ private theorem stack_divide_body_returns {k d g : ℕ}
   by_cases hzero : headRegValue R u = 0
   · have ht : z = true := by simp [hflag,hzero]
     subst ht
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     apply transfer_returns_ret
     refine ⟨hframe,hzero,?_,?_⟩
     · have he : headRegValue R p = g*headRegValue T u+r.val := by omega
@@ -196,7 +198,7 @@ private theorem stack_divide_body_returns {k d g : ℕ}
   · have hpos : 0 < headRegValue R u := Nat.pos_of_ne_zero hzero
     have ht : z = false := by simp [hflag,hzero]
     subst ht
-    rw [if_neg Bool.false_ne_true]
+    rw [ite_eq_right Bool.false_ne_true]
     refine transfer_returns_bind (transfer_dec_returns hd w u hpos) ?_
     intro borrow v hv
     obtain ⟨hfv,hborrow,hval⟩ := hv
@@ -209,12 +211,12 @@ private theorem stack_divide_body_returns {k d g : ℕ}
       rw [hval,hT]
       omega
     have hlt : headRegValue R v < headRegValue R u := by omega
-    rw [if_neg Bool.false_ne_true]
+    rw [ite_eq_right Bool.false_ne_true]
     by_cases h : r.val+1 < g
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       apply transfer_returns_ret
       exact ⟨⟨hfv',hb⟩,hlt⟩
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
       have he : r.val+1 = g := by omega
       have hb' : headRegValue R v+g*(headRegValue T v+1) =
           headRegValue R p := by

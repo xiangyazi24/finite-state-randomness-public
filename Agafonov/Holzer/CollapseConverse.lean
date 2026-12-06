@@ -1,8 +1,10 @@
-import Agafonov.Holzer.CollapseReplay
-import Agafonov.Holzer.LemmaTwelveSource
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.CollapseReplay
+public import Agafonov.Holzer.LemmaTwelveSource
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Constant-width programs to synchronized machines
@@ -169,7 +171,7 @@ private theorem collapse_fold_mem {k b C : ℕ} (w : List Bool) (head : Fin k)
   | cons i is ih =>
       rw [collapseFold,ih]
       by_cases hi : e i ∈ A
-      · rw [collapseAddSet,if_pos hi,Finset.mem_union,
+      · rw [collapseAddSet,ite_eq_left hi,Finset.mem_union,
           collapse_successors_mem w head p e (nodes i) r]
         constructor
         · rintro ((hR | hs) | ⟨j,hj,hA,hstep⟩)
@@ -182,7 +184,7 @@ private theorem collapse_fold_mem {k b C : ℕ} (w : List Bool) (head : Fin k)
             · subst j
               exact Or.inl (Or.inr hstep)
             · exact Or.inr ⟨j,hj,hA,hstep⟩
-      · rw [collapseAddSet,if_neg hi]
+      · rw [collapseAddSet,ite_eq_right hi]
         constructor
         · rintro (hR | ⟨j,hj,hA,hstep⟩)
           · exact Or.inl hR
@@ -302,7 +304,7 @@ private theorem collapse_reach_mem {k C : ℕ} (w : List Bool) (head : Fin k)
       exact e.injective.eq_iff
   | succ t ih =>
       have hlt : t < B.depth := ht
-      rw [collapseReachSet,dif_pos hlt,collapse_layer_mem]
+      rw [collapseReachSet,dite_eq_left hlt,collapse_layer_mem]
       constructor
       · rintro ⟨i,hi,hs⟩
         exact ⟨hlt,i,(ih (by omega) i).mp hi,hs⟩
@@ -320,7 +322,7 @@ private theorem collapse_sweeps_correct {k C : ℕ} (w : List Bool) (head : Fin 
   | zero => rfl
   | succ t ih =>
       have hlt : t < B.depth := ht
-      rw [collapseSweeps,dif_pos hlt,collapseReachSet,dif_pos hlt]
+      rw [collapseSweeps,dite_eq_left hlt,collapseReachSet,dite_eq_left hlt]
       rw [bpExec_prefix_eq w _ _ _ _ d
         (fun z => ih (by omega) z)]
       exact collapse_layer_correct w head B e ⟨t,hlt⟩ bflag
@@ -333,7 +335,7 @@ private theorem collapse_sweeps_length {k n C : ℕ} (head : Fin k)
   | zero => simp [collapseSweeps]
   | succ t ih =>
       have hlt : t < B.depth := ht
-      rw [collapseSweeps,dif_pos hlt,List.length_append,ih (by omega),
+      rw [collapseSweeps,dite_eq_left hlt,List.length_append,ih (by omega),
         collapse_layer_length]
       ring
 
@@ -348,7 +350,7 @@ private theorem collapse_sweeps_tables {k n C : ℕ} (head : Fin k)
   | succ t ih =>
       have hlt : t < B.depth := ht
       intro δ h
-      rw [collapseSweeps,dif_pos hlt,List.mem_append] at h
+      rw [collapseSweeps,dite_eq_left hlt,List.mem_append] at h
       exact h.elim (ih (by omega) δ) (collapse_layer_tables head B e ⟨t,hlt⟩ δ)
 
 private def collapseInit {n C : ℕ} (B : HolzerLayeredProgram n)

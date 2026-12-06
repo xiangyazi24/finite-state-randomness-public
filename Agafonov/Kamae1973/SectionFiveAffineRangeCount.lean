@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SectionFiveAffineSelector
-import Mathlib.Algebra.Order.Floor.Ring
+module
+public import Agafonov.Kamae1973.SectionFiveAffineSelector
+public import Mathlib.Algebra.Order.Floor.Ring
+@[expose] public section
 
 /-!
 # Range criterion for affine-floor selectors

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformCursorReg
-import Agafonov.Holzer.UniformHeightReg
+module
+public import Agafonov.Holzer.UniformCursorReg
+public import Agafonov.Holzer.UniformHeightReg
+@[expose] public section
 
 /-!
 # The environment of an indexable stream is register computable
@@ -59,7 +61,7 @@ theorem regComp_decN (S : CWStreamSpec) {c s : (Fin r → ℕ) → ℕ}
   · by_cases h2 : c y < S.b ^ S.b
     · have hlt : s y + S.b * c y < S.b * S.b ^ S.b := state_pack_lt _ _ _ h1 h2
       have hq : 0 < S.b := by omega
-      simp only [if_pos h1, if_pos h2, if_pos hlt, state_pack_div hq _ _ h1,
+      simp only [ite_eq_left h1, ite_eq_left h2, ite_eq_left hlt, state_pack_div hq _ _ h1,
         state_pack_mod _ _ h1, one_mul]
     · simp [decN, h1, h2]
   · simp [decN, h1]
@@ -74,7 +76,7 @@ theorem streamEnv_reg (S : CWStreamSpec) (hS : CWStreamIndexable S)
     have tab := RegComp.table hu (accN S) S.b
     refine RegComp.of_eq (fun y => ?_) tab
     by_cases h : u y < S.b
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       rfl
     · simp [h, streamEnv, accN]
   · intro a l s t ha hl hs ht

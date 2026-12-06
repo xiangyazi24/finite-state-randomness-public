@@ -1,7 +1,9 @@
-import Agafonov.Closing.Order.ClockEntropy
-import Agafonov.Closing.Order.MaskProgressions
-import Agafonov.Algthermo.SortedSlopeGroups
-import Agafonov.Kamae1973.SectionFiveShiftedEmpiricalLaw
+module
+public import Agafonov.Closing.Order.ClockEntropy
+public import Agafonov.Closing.Order.MaskProgressions
+public import Agafonov.Algthermo.SortedSlopeGroups
+public import Agafonov.Kamae1973.SectionFiveShiftedEmpiricalLaw
+@[expose] public section
 
 /-!
 # Finite affine traces of deterministic masks
@@ -115,7 +117,7 @@ theorem VanishingBlockEntropy.fin_vector {n : ℕ} {A : Fin n → Type*}
     have H : ∀ N : ℕ, 0 < N →
         finiteLawEntropy (empiricalLaw (fun t i => x i t) N 1) = 0 := by
       intro N hN
-      letI : Unique (∀ i : Fin 0, A i) := ⟨⟨fun i => i.elim0⟩,
+      let : Unique (∀ i : Fin 0, A i) := ⟨⟨fun i => i.elim0⟩,
         fun a => funext fun i => i.elim0⟩
       have hlaw := empiricalLaw_sum_eq_one (fun t i => x i t) hN 1
       rw [Fintype.sum_unique] at hlaw

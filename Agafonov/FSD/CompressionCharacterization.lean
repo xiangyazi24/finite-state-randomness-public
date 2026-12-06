@@ -1,6 +1,8 @@
-import Agafonov.FSD.GamblerCompressor
-import Agafonov.FSD.CompressorGambler
-import Agafonov.FSD.UniformGambler
+module
+public import Agafonov.FSD.GamblerCompressor
+public import Agafonov.FSD.CompressorGambler
+public import Agafonov.FSD.UniformGambler
+@[expose] public section
 
 /-!
 # The compression characterization

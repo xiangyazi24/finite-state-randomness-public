@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.PushdownHalfBarrier
-import Agafonov.Algthermo.PushdownBoundedInclusion
+module
+public import Agafonov.Algthermo.PushdownHalfBarrier
+public import Agafonov.Algthermo.PushdownBoundedInclusion
+@[expose] public section
 
 /-!
 # Rational-rate witness assembly

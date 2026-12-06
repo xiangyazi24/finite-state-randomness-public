@@ -1,6 +1,8 @@
-import Agafonov.Holzer.LayerGapEncoding
-import Agafonov.Holzer.HeadProgramNumbering
-import Agafonov.Holzer.UniformStatement
+module
+public import Agafonov.Holzer.LayerGapEncoding
+public import Agafonov.Holzer.HeadProgramNumbering
+public import Agafonov.Holzer.UniformStatement
+@[expose] public section
 
 /-!
 # Right-moving finite controllers on two unread suffixes
@@ -145,7 +147,7 @@ theorem layerGap_motion_sound (w : List Bool) (p q : HeadPos 2 w.length)
             fun h => hj (layerGap_head_injective h)
           refine ⟨pre,?_,?_⟩
           · simpa [layerGapApply,hj] using he
-          · simp only [layerGapMotion,if_neg hh,HolzerOffset,add_zero] at hm
+          · simp only [layerGapMotion,ite_eq_right hh,HolzerOffset,add_zero] at hm
             omega
 
 /-- A permitted suffix operation has a bounded physical realization. -/

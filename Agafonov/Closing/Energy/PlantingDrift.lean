@@ -1,9 +1,11 @@
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FunProp
+module
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FunProp
+@[expose] public section
 
 /-!
 # Uniform negative drift under planting
@@ -44,7 +46,7 @@ theorem eventual_plantingDrift_negative {I : Type*} [Fintype I] [Nonempty I]
     by_cases haz : a i = 0
     · apply Eventually.of_forall
       intro η hη
-      have hcoef : δ ≤ -z i := by simpa only [e, if_pos haz] using hδe i
+      have hcoef : δ ≤ -z i := by simpa only [e, ite_eq_left haz] using hδe i
       have hmul := mul_le_mul_of_nonneg_right (le_neg_of_le_neg hcoef) hη
       rw [haz, mul_zero, zero_add, mul_comm η]
       exact hmul

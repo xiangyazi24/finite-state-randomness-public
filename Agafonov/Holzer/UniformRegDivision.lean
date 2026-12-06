@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformRegProduct
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UniformRegProduct
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-! # Guarded division, power and logarithm
 Holzer (2002), Lemma 7. The shared exact register contracts account for
 all guard failures as well as the successful framed endpoints. -/
@@ -12,7 +14,7 @@ section Arithmetic
 variable {k d : ℕ} (L : UniformRegLayout k d 7) (w : List Bool)
 local notation "A" => L.values
 local notation "C" => headCap w.length d
-private def geTest (T : UniformRegTriple k d) : HeadProg k Bool :=
+def geTest (T : UniformRegTriple k d) : HeadProg k Bool :=
   headBind (uniformCompare T) (fun o => .ret (decide (o≠.less)))
 private theorem geTest_det (T : UniformRegTriple k d) : HeadDet (geTest T) :=
   HeadDet.bind (uniformCompare_det T) (fun _ => HeadDet.ret _)
@@ -37,17 +39,17 @@ private theorem geTest_iff (T : UniformRegTriple k d)
       decide (V T.y p≤V T.x p) := by
     by_cases hlt : V T.x p<V T.y p
     · have hnot : ¬ V T.y p≤V T.x p := by omega
-      rw [uniformOrder,if_pos hlt,decide_eq_false hnot] ; rfl
+      rw [uniformOrder,ite_eq_left hlt,decide_eq_false hnot] ; rfl
     · have hle : V T.y p≤V T.x p := by omega
-      rw [uniformOrder,if_neg hlt]
+      rw [uniformOrder,ite_eq_right hlt]
       by_cases heq : V T.x p=V T.y p
-      · rw [if_pos heq,decide_eq_true hle] ; rfl
-      · rw [if_neg heq,decide_eq_true hle] ; rfl
+      · rw [ite_eq_left heq,decide_eq_true hle] ; rfl
+      · rw [ite_eq_right heq,decide_eq_true hle] ; rfl
   rw [hbool]
-private def whileBody (test : HeadProg k Bool) (body : HeadProg k Unit)
+def whileBody (test : HeadProg k Bool) (body : HeadProg k Unit)
     (_ : Unit) : HeadProg k (Unit⊕Unit) :=
   headBind test (fun b => if b then headSeq body (.ret (.inl ())) else .ret (.inr ()))
-private def whileProg (test : HeadProg k Bool) (body : HeadProg k Unit) : HeadProg k Unit :=
+def whileProg (test : HeadProg k Bool) (body : HeadProg k Unit) : HeadProg k Unit :=
   .loop (inferInstance : Fintype Unit) (whileBody test body) ()
 private theorem while_det {test : HeadProg k Bool} {body : HeadProg k Unit}
     (ht : HeadDet test) (hb : HeadDet body) : HeadDet (whileProg test body) := by
@@ -88,7 +90,7 @@ private theorem while_unroll (test : HeadProg k Bool) (body : HeadProg k Unit)
     unfold whileBody
     rw [pure_bind w _ _ p u _ s ht]
     by_cases hd : D
-    · rw [if_pos (decide_eq_true hd),headExec_seq_iff]
+    · rw [ite_eq_left (decide_eq_true hd),headExec_seq_iff]
       constructor
       · rintro ⟨v,hv,hr⟩
         obtain ⟨hs,hu⟩ := (headExec_ret_iff w (Sum.inl () : Unit⊕Unit) s v u).mp hr
@@ -99,7 +101,7 @@ private theorem while_unroll (test : HeadProg k Bool) (body : HeadProg k Unit)
         · exact (hn hd).elim
         · subst s
           exact ⟨u,h,HeadExec.ret (Sum.inl () : Unit⊕Unit) u⟩
-    · rw [if_neg (by simp [hd]),headExec_ret_iff]
+    · rw [ite_eq_right (by simp [hd]),headExec_ret_iff]
       simp [hd]
   rw [whileProg,loop_unroll]
   constructor
@@ -115,7 +117,7 @@ private theorem while_unroll (test : HeadProg k Bool) (body : HeadProg k Unit)
     · subst q
       exact Or.inl ((hbody (Sum.inr ()) p).mpr (Or.inl ⟨hn,rfl,rfl⟩))
     · exact Or.inr ⟨(),u,(hbody (Sum.inl ()) u).mpr (Or.inr ⟨hd,rfl,hb⟩),hr⟩
-private def divTest : HeadProg k Bool :=
+def divTest : HeadProg k Bool :=
   headBind (uniformZero (L.reg 1)) (fun b =>
     if b then .ret false
     else geTest (L.triple 3 1 4 (by decide) (by decide) (by decide)))
@@ -133,17 +135,17 @@ private theorem divTest_iff (p q : HeadPos k w.length) (b : Bool) (hz : Z (A p))
   rw [pure_bind w _ _ p q (decide (A p 1=0)) b
     (fun s u => (uniformZero_iff (L.reg 1) w p u s).trans (and_comm))]
   by_cases h : A p 1=0
-  · rw [if_pos (decide_eq_true h),headExec_ret_iff]
+  · rw [ite_eq_left (decide_eq_true h),headExec_ret_iff]
     simp [h]
-  · rw [if_neg (by simp [h]),geTest_iff w
+  · rw [ite_eq_right (by simp [h]),geTest_iff w
       (L.triple 3 1 4 (by decide) (by decide) (by decide)) p q b hz]
     have hp : 0<A p 1 := by omega
     change (b=decide (A p 1≤A p 3) ∧ q=p) ↔ _
     simp [hp]
-private def divStep : HeadProg k Unit :=
+def divStep : HeadProg k Unit :=
   headSeq (binAt L (some false) 1 3 (by decide) (by decide) (by decide))
     (uniformShift true (L.reg 2))
-private def divLoop : HeadProg k Unit := whileProg (divTest L) (divStep L)
+def divLoop : HeadProg k Unit := whileProg (divTest L) (divStep L)
 private theorem divLoop_det : HeadDet (divLoop L) :=
   while_det (divTest_det L)
     (headSeq_det (binary_det _ (some false)) (uniformShift_det true _))
@@ -245,7 +247,7 @@ theorem uniformDivMod_iff (p q : HeadPos k w.length) (hz : A p 4=0) :
       A q=W (W (A p) 3 (A p 0%A p 1)) 2 (A p 0/A p 1) := by
   rw [rex_iff L w (rex_div L w) p q hz]
   simp
-private def powBody : HeadProg k Unit :=
+def powBody : HeadProg k Unit :=
   headSeq (binAt L none 2 3 (by decide) (by decide) (by decide))
     (headSeq (uniformClear (L.reg 2)) (mulLoop L))
 private theorem powBody_det : HeadDet (powBody L) :=
@@ -274,7 +276,7 @@ private theorem rex_powBody :
     · rfl
     · rfl
     · rfl
-private def powLoop : HeadProg k Unit := uniformRepeat (L.reg 5) (powBody L)
+def powLoop : HeadProg k Unit := uniformRepeat (L.reg 5) (powBody L)
 private theorem powLoop_det : HeadDet (powLoop L) :=
   uniformRepeat_det _ (powBody_det L)
 private theorem rex_powLoop :
@@ -301,7 +303,7 @@ private theorem rex_powLoop :
       · change a 2*a 1^(a 5)=a 2
         rw [h,pow_zero,Nat.mul_one]
       · change (if a 5=0 then a 3 else 0)=a 3
-        rw [if_pos h]
+        rw [ite_eq_left h]
       · rfl
       · exact h.symm
       · rfl
@@ -342,7 +344,7 @@ private theorem rex_powLoop :
       · change (a 2*a 1)*a 1^(a 5-1)=a 2*a 1^(a 5)
         exact he.symm
       · change (if a 5-1=0 then 0 else 0)=(if a 5=0 then a 3 else 0)
-        rw [if_neg hn]
+        rw [ite_eq_right hn]
         split <;> rfl
       · rfl
       · rfl
@@ -402,7 +404,7 @@ theorem uniformPower_iff (b : ℕ) (p q : HeadPos k w.length) (hz : A p 4=0) :
       A q=W (W (W (W (A p) 1 b) 5 0) 3 0) 2 (b^(A p 0)) :=
   rex_iff L w (rex_power L w b) p q hz
 private def logInv (a : RV) : Prop := Z a ∧ a 1=2 ∧ a 2=0 ∧ a 3=0
-private def logStep : HeadProg k Unit :=
+def logStep : HeadProg k Unit :=
   headSeq
     (headSeq
       (headSeq
@@ -464,7 +466,7 @@ private theorem rex_logStep :
     · change 0+a 5/a 1=a 5/2
       rw [Nat.zero_add,hy]
     · rfl
-private def logLoop : HeadProg k Unit :=
+def logLoop : HeadProg k Unit :=
   whileProg (geTest (L.triple 5 1 4 (by decide) (by decide) (by decide))) (logStep L)
 private theorem logLoop_det : HeadDet (logLoop L) :=
   while_det (geTest_det _) (logStep_det L)
@@ -487,7 +489,7 @@ private theorem rex_logLoop :
     exact h
   · intro a hv _ hn
     have hl : Nat.log2 (a 5)=0 := by
-      rw [Nat.log2_def,if_neg hn]
+      rw [Nat.log2_def,ite_eq_right hn]
     have he : (if a 5=0 then 0 else 1)=a 5 := by
       split <;> omega
     refine ⟨by rw [hl,Nat.add_zero]; exact hv 6,?_⟩
@@ -503,7 +505,7 @@ private theorem rex_logLoop :
       rw [hl,Nat.add_zero]
   · intro a _ hi hd
     have hl : Nat.log2 (a 5)=Nat.log2 (a 5/2)+1 := by
-      rw [Nat.log2_def,if_pos hd]
+      rw [Nat.log2_def,ite_eq_left hd]
     have hp : a 5/2≠0 := by omega
     have hn : a 5≠0 := by omega
     refine ⟨?_,fun _ => hi,fun _ => ?_,fun _ => ?_⟩
@@ -521,7 +523,7 @@ private theorem rex_logLoop :
       · rfl
       · rfl
       · change (if a 5/2=0 then 0 else 1)=(if a 5=0 then 0 else 1)
-        rw [if_neg hp,if_neg hn]
+        rw [ite_eq_right hp,ite_eq_right hn]
       · change a 6+1+Nat.log2 (a 5/2)=a 6+Nat.log2 (a 5)
         rw [hl] ; ac_rfl
 /-- Floor binary logarithm of zero, returning count in six. One holds two,

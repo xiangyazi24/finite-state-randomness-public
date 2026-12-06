@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.IdentityWindowUpper
+module
+public import Agafonov.Closing.Affine.IdentityWindowUpper
+@[expose] public section
 
 /-!
 # Summing the finite identity-window upper estimate
@@ -70,7 +72,7 @@ theorem identityUpper_finite_bound {A : Type*} [Fintype A] (z : ℕ → A) (C : 
   let charge (v : ℕ × ℕ) : ℝ :=
     if v.1 ∈ E then residue v.1 v.2 + (if good v.1 v.2 then 0 else (N : ℝ)*L)
     else ((N / v.1 : ℕ) : ℝ) * L
-  letI : Nonempty A := ⟨z 0⟩
+  let : Nonempty A := ⟨z 0⟩
   have hL : 0 ≤ L := div_nonneg (Real.log_nonneg (by
     exact_mod_cast (show 1 ≤ Fintype.card A from Fintype.card_pos))) (Real.log_nonneg (by norm_num))
   have hε : 0 ≤ ε := div_nonneg (by
@@ -113,7 +115,7 @@ theorem identityUpper_finite_bound {A : Type*} [Fintype A] (z : ℕ → A) (C : 
         rw [← add_mul, hKM] at herr
         change _ ≤ (if a ∈ E then residue a c + (if good a c then 0 else (N : ℝ)*L)
           else ((N/a : ℕ) : ℝ)*L) + (K₀ : ℝ)*ε
-        rw [if_pos ha,if_pos hg,add_zero]
+        rw [ite_eq_left ha,ite_eq_left hg,add_zero]
         apply hslot.trans
         rw [add_assoc]
         exact add_le_add le_rfl herr
@@ -122,18 +124,18 @@ theorem identityUpper_finite_bound {A : Type*} [Fintype A] (z : ℕ → A) (C : 
         have h := hbase.trans (mul_le_mul_of_nonneg_right hdiv hL)
         change _ ≤ (if a ∈ E then residue a c + (if good a c then 0 else (N : ℝ)*L)
           else ((N/a : ℕ) : ℝ)*L) + (K₀ : ℝ)*ε
-        rw [if_pos ha,if_neg hg]
+        rw [ite_eq_left ha,ite_eq_right hg]
         linarith only [h,hnon,mul_nonneg (Nat.cast_nonneg K₀) hε]
     · change _ ≤ (if a ∈ E then residue a c + (if good a c then 0 else (N : ℝ)*L)
         else ((N/a : ℕ) : ℝ)*L) + (K₀ : ℝ)*ε
-      rw [if_neg ha]
+      rw [ite_eq_right ha]
       exact hbase.trans (le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg _) hε))
   have hsum := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hpoint i)
   rw [Finset.sum_add_distrib, sum_identityWindowIndex] at hsum
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
   have hinner (a : ℕ) (ha : a ∈ E) :
       (∑ c ∈ Finset.range (a*R), charge (a,c)) ≤ (R : ℝ)*F + ((2*B : ℕ) : ℝ)*(N : ℝ)*L := by
-    simp only [charge, if_pos ha, Finset.sum_add_distrib]
+    simp only [charge, ite_eq_left ha, Finset.sum_add_distrib]
     have hres := sampleConditionalBitSum_sum_residues_le z (C.observe z N) N (hD a (hED ha))
     have hre : (∑ c ∈ Finset.range (a*R), residue a c) ≤ (R : ℝ)*F := by
       rw [sum_identityWindow_offset_residues a R (fun r => sampleConditionalBitSum
@@ -154,7 +156,7 @@ theorem identityUpper_finite_bound {A : Type*} [Fintype A] (z : ℕ → A) (C : 
     exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hb) (mul_nonneg (Nat.cast_nonneg N) hL)
   have houter (a : ℕ) (ha : a ∉ E) :
       (∑ c ∈ Finset.range (a*R), charge (a,c)) ≤ (R : ℝ)*(N : ℝ)*L := by
-    simp only [charge, if_neg ha, Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_mul]
+    simp only [charge, ite_eq_right ha, Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_mul]
     have H : (a : ℝ) * ((N / a : ℕ) : ℝ) ≤ N := by
       exact_mod_cast (show a * (N/a) ≤ N by
         simpa only [Nat.mul_comm a (N/a)] using Nat.div_mul_le_self N a)

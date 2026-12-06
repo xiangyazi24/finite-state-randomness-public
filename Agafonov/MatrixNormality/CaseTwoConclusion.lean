@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.CaseTwoClaimFiveRate
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.CaseTwoClaimFiveRate
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The Case Two finite-word conclusion

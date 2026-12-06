@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorCopyFootprint
-import Agafonov.Closing.Heads.SelectorUniformDuration
-import Agafonov.Closing.Heads.IndependentRootTests
+module
+public import Agafonov.Closing.Heads.SelectorCopyFootprint
+public import Agafonov.Closing.Heads.SelectorUniformDuration
+public import Agafonov.Closing.Heads.IndependentRootTests
+@[expose] public section
 
 /-!
 # Conditional probability of a copied selection window
@@ -19,23 +21,23 @@ open scoped BigOperators ENNReal Classical
 
 noncomputable section
 
-private def prefixOf (u v : List (Fin 2)) : Prop := ∃ w, v = u++w
+def prefixOf (u v : List (Fin 2)) : Prop := ∃ w, v = u++w
 
-private def copiedWindowEvenRoot (a : ℕ) {p : ℕ} (i : Fin p) : SelectorCopyRoots :=
+def copiedWindowEvenRoot (a : ℕ) {p : ℕ} (i : Fin p) : SelectorCopyRoots :=
   .inl (.inl (a+i.val))
 
-private def copiedWindowFreshRoot {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s : Fin q)
+def copiedWindowFreshRoot {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s : Fin q)
     (a p m : ℕ) (u : List (Fin 2)) : Fin (p+m) → SelectorCopyRoots :=
   Fin.addCases (fun j => .inl (.inl (a+p+j.val)))
     (fun j => .inr (u.length-(S.select s u).length+j.val))
 
-private def copiedWindowSelected {p m : ℕ} (e : Fin p → Fin 2) (v : Fin (p+m) → Fin 2)
+def copiedWindowSelected {p m : ℕ} (e : Fin p → Fin 2) (v : Fin (p+m) → Fin 2)
     (j : ℕ) : Fin 2 :=
   if hj : j/2 < p then
     if j%2 = 0 then v ((⟨j/2,hj⟩ : Fin p).castAdd m) else e ⟨j/2,hj⟩
   else 0
 
-private def copiedWindowDiscarded {p m : ℕ} (v : Fin (p+m) → Fin 2) (j : ℕ) : Fin 2 :=
+def copiedWindowDiscarded {p m : ℕ} (v : Fin (p+m) → Fin 2) (j : ℕ) : Fin 2 :=
   if hj : j < m then v ((⟨j,hj⟩ : Fin m).natAdd p) else 0
 
 private def windowOddAddress {p : ℕ} (i : Fin p) : ℕ ⊕ ℕ := .inl (2*i.val+1)
@@ -79,17 +81,17 @@ private theorem windowSelected_eq (x : ℕ ⊕ ℕ → Fin 2) (p m i : ℕ) (hi 
     copiedWindowSelected (x ∘ windowOddAddress) (x ∘ windowFreshAddress p m) i = x (.inl i) := by
   have hp : i/2 < p := by omega
   by_cases h : i%2 = 0
-  · simp only [copiedWindowSelected,dif_pos hp,if_pos h,Function.comp_apply,
+  · simp only [copiedWindowSelected,dite_eq_left hp,ite_eq_left h,Function.comp_apply,
       windowFreshAddress,Fin.addCases_left]
     congr 2
     omega
-  · simp only [copiedWindowSelected,dif_pos hp,if_neg h,Function.comp_apply,windowOddAddress]
+  · simp only [copiedWindowSelected,dite_eq_left hp,ite_eq_right h,Function.comp_apply,windowOddAddress]
     congr 2
     omega
 
 private theorem windowDiscarded_eq (x : ℕ ⊕ ℕ → Fin 2) (p m i : ℕ) (hi : i < m) :
     copiedWindowDiscarded (x ∘ windowFreshAddress p m) i = x (.inr i) := by
-  simp only [copiedWindowDiscarded,dif_pos hi,Function.comp_apply,windowFreshAddress,Fin.addCases_right]
+  simp only [copiedWindowDiscarded,dite_eq_left hi,Function.comp_apply,windowFreshAddress,Fin.addCases_right]
 
 /-- Finite word test that the next window reaches its prescribed
 retained rank at physical time m. -/
@@ -134,17 +136,17 @@ theorem selectorCopiedWindowTest_eq {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s 
     have hp : i/2 < p := by omega
     by_cases h : i%2 = 0
     · have he : rankCopyRoot g (2*(a+p)+i) = .inl (a+p+i/2) := by
-        rw [rankCopyRoot,if_pos (by omega : (2*(a+p)+i)%2 = 0)]
+        rw [rankCopyRoot,ite_eq_left (by omega : (2*(a+p)+i)%2 = 0)]
         congr 1
         omega
-      simp only [he,copiedWindowSelected,dif_pos hp,if_pos h,Function.comp_apply,
+      simp only [he,copiedWindowSelected,dite_eq_left hp,ite_eq_left h,Function.comp_apply,
         copiedWindowFreshRoot,Fin.addCases_left]
     · have he : 2*(a+p)+i = 2*(a+p+i/2)+1 := by omega
-      simp only [he,hcopy (i/2) hp,copiedWindowSelected,dif_pos hp,if_neg h,Function.comp_apply,
+      simp only [he,hcopy (i/2) hp,copiedWindowSelected,dite_eq_left hp,ite_eq_right h,Function.comp_apply,
         copiedWindowEvenRoot]
   · intro i hi
     have hm : i < m := by omega
-    simp only [copiedWindowDiscarded,dif_pos hm,Function.comp_apply,copiedWindowFreshRoot,
+    simp only [copiedWindowDiscarded,dite_eq_left hm,Function.comp_apply,copiedWindowFreshRoot,
       Fin.addCases_right,hu]
 
 /-- Conditional lag transport at an earlier causal prefix. The
@@ -226,7 +228,7 @@ theorem selectorCopiedWindow_uniform_average {q : ℕ} (S : Selector (Fin 2) (Fi
       selectorCopiedWindowTest S p m s (z ∘ windowOddAddress) (z ∘ windowFreshAddress p m)} =
       {z | selectorCausalAtRank S s (z ∘ Sum.inl) (z ∘ Sum.inr) (2*p) m} := by
     ext z
-    simp only [Set.mem_setOf_eq,selectorCopiedWindowTest]
+    simp only [Set.mem_ofPred_eq,selectorCopiedWindowTest]
     apply selectorCausalAtRank_congr
     · exact windowSelected_eq z p m
     · exact fun i hi => windowDiscarded_eq z p m i (by omega)
@@ -291,17 +293,17 @@ theorem selectorCopiedTargetWord_eq {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s 
     have hp : i/2 < p := by have := hi.trans_le (hlen.trans hm); omega
     by_cases h : i%2 = 0
     · have he : rankCopyRoot g (2*b+i) = .inl (b+i/2) := by
-        rw [rankCopyRoot,if_pos (by omega : (2*b+i)%2 = 0)]
+        rw [rankCopyRoot,ite_eq_left (by omega : (2*b+i)%2 = 0)]
         congr 1
         omega
-      simp only [he,copiedWindowSelected,dif_pos hp,if_pos h,Function.comp_apply,
+      simp only [he,copiedWindowSelected,dite_eq_left hp,ite_eq_left h,Function.comp_apply,
         selectorTargetFreshRoot,Fin.addCases_left]
     · have he : 2*b+i = 2*(b+i/2)+1 := by omega
-      simp only [he,hcopy (i/2) hp,copiedWindowSelected,dif_pos hp,if_neg h,Function.comp_apply,
+      simp only [he,hcopy (i/2) hp,copiedWindowSelected,dite_eq_left hp,ite_eq_right h,Function.comp_apply,
         copiedWindowEvenRoot]
   · intro i hi
     have hi' := hi.trans_le (Nat.sub_le _ _)
-    simp only [copiedWindowDiscarded,dif_pos hi',Function.comp_apply,selectorTargetFreshRoot,Fin.addCases_right]
+    simp only [copiedWindowDiscarded,dite_eq_left hi',Function.comp_apply,selectorTargetFreshRoot,Fin.addCases_right]
 
 end
 end Agafonov.Closing.Heads

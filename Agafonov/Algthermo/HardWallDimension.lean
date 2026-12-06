@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.CounterPinning
+module
+public import Agafonov.Algthermo.CounterPinning
+@[expose] public section
 
 /-!
 # The pointwise return-density spectrum of a walk above a hard wall

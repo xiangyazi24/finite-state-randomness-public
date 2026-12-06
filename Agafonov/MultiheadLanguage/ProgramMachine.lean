@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Program
+module
+public import Agafonov.MultiheadLanguage.Program
+@[expose] public section
 
 /-!
 # Compilation of straight-line head programs
@@ -11,24 +13,24 @@ one finishing step; two different kinds of field end may be compared.
 -/
 
 namespace Agafonov.MultiheadLanguage
-private abbrev PMPos (k : ℕ) := Fin k → ℕ
-private abbrev PMMask (k : ℕ) := Fin k → Bool
-private abbrev PMLetters (k : ℕ) := Fin k → Option Sigma3
-private def pmZero {k : ℕ} : PMMask k := fun _ => false
-private def pmOne {k : ℕ} (i : Fin k) : PMMask k := fun j => decide (j = i)
-private def pmTwo {k : ℕ} (i j : Fin k) : PMMask k := fun l => decide (l = i ∨ l = j)
-private def pmBit (a : Option Sigma3) : Prop := a ≠ none ∧ a ≠ some sep
-private def pmLoop {k : ℕ} (c : Instr k) (a : PMLetters k) : Prop :=
+abbrev PMPos (k : ℕ) := Fin k → ℕ
+abbrev PMMask (k : ℕ) := Fin k → Bool
+abbrev PMLetters (k : ℕ) := Fin k → Option Sigma3
+def pmZero {k : ℕ} : PMMask k := fun _ => false
+def pmOne {k : ℕ} (i : Fin k) : PMMask k := fun j => decide (j = i)
+def pmTwo {k : ℕ} (i j : Fin k) : PMMask k := fun l => decide (l = i ∨ l = j)
+def pmBit (a : Option Sigma3) : Prop := a ≠ none ∧ a ≠ some sep
+def pmLoop {k : ℕ} (c : Instr k) (a : PMLetters k) : Prop :=
   match c with
   | .skipField i => pmBit (a i)
   | .compare i j => i ≠ j ∧ (pmBit (a i) ∧ a i = a j)
   | .atEnd _ => False
-private def pmDone {k : ℕ} (c : Instr k) (a : PMLetters k) : Prop :=
+def pmDone {k : ℕ} (c : Instr k) (a : PMLetters k) : Prop :=
   match c with
   | .skipField i => a i = some sep
   | .compare i j => i ≠ j ∧ IsFieldEnd (a i) ∧ IsFieldEnd (a j)
   | .atEnd i => a i = none
-private instance pmLoopDec {k : ℕ} (c : Instr k) (a : PMLetters k) :
+instance pmLoopDec {k : ℕ} (c : Instr k) (a : PMLetters k) :
     Decidable (pmLoop c a) := by
   cases c with
   | skipField i =>
@@ -40,7 +42,7 @@ private instance pmLoopDec {k : ℕ} (c : Instr k) (a : PMLetters k) :
   | atEnd _ =>
     change Decidable False
     infer_instance
-private instance pmDoneDec {k : ℕ} (c : Instr k) (a : PMLetters k) :
+instance pmDoneDec {k : ℕ} (c : Instr k) (a : PMLetters k) :
     Decidable (pmDone c a) := by
   cases c with
   | skipField i =>
@@ -53,22 +55,22 @@ private instance pmDoneDec {k : ℕ} (c : Instr k) (a : PMLetters k) :
   | atEnd i =>
     change Decidable (a i = none)
     infer_instance
-private def pmLoopMask {k : ℕ} : Instr k → PMMask k
+def pmLoopMask {k : ℕ} : Instr k → PMMask k
   | .skipField i => pmOne i
   | .compare i j => pmTwo i j
   | .atEnd _ => pmZero
-private def pmDoneMask {k : ℕ} : Instr k → PMMask k
+def pmDoneMask {k : ℕ} : Instr k → PMMask k
   | .skipField i => pmOne i
   | .compare _ _ => pmZero
   | .atEnd _ => pmZero
-private def pmStart (n : ℕ) : Fin (n + 2) := ⟨0, by omega⟩
-private def pmAccept (n : ℕ) : Fin (n + 2) := ⟨n, by omega⟩
-private def pmReject (n : ℕ) : Fin (n + 2) := ⟨n + 1, by omega⟩
-private def pmNext {n : ℕ} (pc : Fin (n + 2)) (h : pc.val < n) : Fin (n + 2) :=
+def pmStart (n : ℕ) : Fin (n + 2) := ⟨0, by omega⟩
+def pmAccept (n : ℕ) : Fin (n + 2) := ⟨n, by omega⟩
+def pmReject (n : ℕ) : Fin (n + 2) := ⟨n + 1, by omega⟩
+def pmNext {n : ℕ} (pc : Fin (n + 2)) (h : pc.val < n) : Fin (n + 2) :=
   ⟨pc.val + 1, by omega⟩
-private def pmHalt (n : ℕ) (pc : Fin (n + 2)) : Option Bool :=
+def pmHalt (n : ℕ) (pc : Fin (n + 2)) : Option Bool :=
   if pc.val < n then none else some (decide (pc.val = n))
-private def pmAction {k n : ℕ} (pc : Fin (n + 2)) (h : pc.val < n)
+def pmAction {k n : ℕ} (pc : Fin (n + 2)) (h : pc.val < n)
     (c : Instr k) (a : PMLetters k) : Action (n + 2) k :=
   if pmLoop c a then (pc, pmLoopMask c)
   else if pmDone c a then (pmNext pc h, pmDoneMask c)
@@ -91,11 +93,11 @@ theorem progMachine_deterministic {k : ℕ} (P : List (Instr k)) :
         {pmAction pc h' (P[pc.val]'h') v.letters} else ∅) at ha
     change b ∈ (if h' : pc.val < P.length then
         {pmAction pc h' (P[pc.val]'h') v.letters} else ∅) at hb
-    rw [dif_pos h] at ha hb
+    rw [dite_eq_left h] at ha hb
     exact (Finset.mem_singleton.mp ha).trans (Finset.mem_singleton.mp hb).symm
   · change a ∈ (if h' : pc.val < P.length then
         {pmAction pc h' (P[pc.val]'h') v.letters} else ∅) at ha
-    rw [dif_neg h] at ha
+    rw [dite_eq_right h] at ha
     simp at ha
 private theorem pm_halt_none {n : ℕ} (pc : Fin (n + 2)) :
     pmHalt n pc = none ↔ pc.val < n := by
@@ -382,7 +384,7 @@ private theorem pm_step_running {k : ℕ} (P : List (Instr k)) (w : List Sigma3)
       {pmAction pc h (P[pc.val]'h) (pmLetters w s)} := by
     change (if h' : pc.val < P.length then
       {pmAction pc h' (P[pc.val]'h') (pmLetters w s)} else ∅) = _
-    rw [dif_pos h]
+    rw [dite_eq_left h]
   change ((progMachine P).halt pc = none ∧
     ∃ a ∈ (progMachine P).delta pc (observe false w ⟨pc, s⟩),
       d.state = a.1 ∧ (∀ i, d.pos i = s i + (a.2 i).toNat) ∧ pmBound w d.pos) ↔ _
@@ -414,14 +416,14 @@ private theorem pm_emit_loop {k : ℕ} (P : List (Instr k)) (w : List Sigma3)
     (hl : pmLoop c (pmLetters w s)) :
     Step false (progMachine P) w ⟨pc, s⟩ ⟨pc, pmAdvance s (pmLoopMask c)⟩ := by
   exact pm_emit P w pc h c hc s (pc, pmLoopMask c)
-    (by unfold pmAction; rw [if_pos hl]) (pm_loop_bound w c s hb hl)
+    (by unfold pmAction; rw [ite_eq_left hl]) (pm_loop_bound w c s hb hl)
 private theorem pm_emit_done {k : ℕ} (P : List (Instr k)) (w : List Sigma3)
     (pc : Fin (P.length + 2)) (h : pc.val < P.length) (c : Instr k)
     (hc : (P[pc.val]'h) = c) (s : PMPos k) (hb : pmBound w s)
     (hd : pmDone c (pmLetters w s)) :
     Step false (progMachine P) w ⟨pc, s⟩ ⟨pmNext pc h, pmAdvance s (pmDoneMask c)⟩ := by
   exact pm_emit P w pc h c hc s (pmNext pc h, pmDoneMask c)
-    (by unfold pmAction; rw [if_neg (pm_done_not_loop c _ hd), if_pos hd])
+    (by unfold pmAction; rw [ite_eq_right (pm_done_not_loop c _ hd), ite_eq_left hd])
     (pm_done_bound w c s hb hd)
 private abbrev PMReach {k : ℕ} (P : List (Instr k)) (w : List Sigma3) :=
   Relation.ReflTransGen (Step false (progMachine P) w)
@@ -525,7 +527,7 @@ private theorem pm_good_step {k : ℕ} (P : List (Instr k)) (w : List Sigma3)
   change pc.val ≤ P.length ∧ ∃ t, ExecProg w (P.drop pc.val) s t
   refine ⟨by omega, ?_⟩
   by_cases hl : pmLoop instr (pmLetters w s)
-  · rw [pmAction, if_pos hl] at hdata
+  · rw [pmAction, ite_eq_left hl] at hdata
     change pc' = pc ∧ s' = pmAdvance s (pmLoopMask instr) ∧ pmBound w s' at hdata
     obtain ⟨hpc, hpos, _⟩ := hdata
     subst pc'
@@ -539,7 +541,7 @@ private theorem pm_good_step {k : ℕ} (P : List (Instr k)) (w : List Sigma3)
     rw [hdrop]
     exact ⟨u, he, hrest⟩
   · by_cases hd : pmDone instr (pmLetters w s)
-    · rw [pmAction, if_neg hl, if_pos hd] at hdata
+    · rw [pmAction, ite_eq_right hl, ite_eq_left hd] at hdata
       change pc' = pmNext pc h ∧ s' = pmAdvance s (pmDoneMask instr) ∧ pmBound w s' at hdata
       obtain ⟨hpc, hpos, _⟩ := hdata
       subst pc'
@@ -550,7 +552,7 @@ private theorem pm_good_step {k : ℕ} (P : List (Instr k)) (w : List Sigma3)
       refine ⟨t, ?_⟩
       rw [hdrop]
       exact ⟨pmAdvance s (pmDoneMask instr), he, ht⟩
-    · rw [pmAction, if_neg hl, if_neg hd] at hdata
+    · rw [pmAction, ite_eq_right hl, ite_eq_right hd] at hdata
       have hn : pc'.val = P.length + 1 := congrArg Fin.val hdata.1
       have hle := hg.1
       omega

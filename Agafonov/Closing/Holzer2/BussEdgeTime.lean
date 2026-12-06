@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussEdgeNormalize
+module
+public import Agafonov.Closing.Holzer2.BussEdgeNormalize
+@[expose] public section
 
 /-!
 # Time of the numbered edge scans

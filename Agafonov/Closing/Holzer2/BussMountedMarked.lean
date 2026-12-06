@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussLoadMarked
+module
+public import Agafonov.Closing.Holzer2.BussLoadMarked
+@[expose] public section
 
 /-!
 # Mounted marked-input lookups
@@ -15,7 +17,7 @@ noncomputable section
 
 variable {t : ℕ}
 
-private abbrev mountedMarkedRoutine : BussRoutine 1 4 bussLoadMarked.control :=
+abbrev mountedMarkedRoutine : BussRoutine 1 4 bussLoadMarked.control :=
   BussRoutine.ofMachine bussLoadMarked
 
 /-- Install the marked lookup on the selected tapes. -/

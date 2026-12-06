@@ -1,8 +1,10 @@
-import Agafonov.MultiheadLanguage.Theorem12Orbit
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.MultiheadLanguage.Theorem12Orbit
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Affine arithmetic for guarded marker-phase certificates

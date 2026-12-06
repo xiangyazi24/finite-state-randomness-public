@@ -1,4 +1,6 @@
-import Agafonov.Wall1949.WallDigitExtraction
+module
+public import Agafonov.Wall1949.WallDigitExtraction
+@[expose] public section
 
 /-!
 # The recurring radix word and its real

@@ -1,7 +1,9 @@
-import Agafonov.Closing.Pushdown.SelectionMacroBatch
-import Agafonov.Closing.Pushdown.SelectionStageOutput
-import Agafonov.Algthermo.MirrorSelectionTransport
-import Agafonov.Algthermo.CutMirrorSchedule
+module
+public import Agafonov.Closing.Pushdown.SelectionMacroBatch
+public import Agafonov.Closing.Pushdown.SelectionStageOutput
+public import Agafonov.Algthermo.MirrorSelectionTransport
+public import Agafonov.Algthermo.CutMirrorSchedule
+@[expose] public section
 
 /-! # Repeated batches of reflected macro words
 

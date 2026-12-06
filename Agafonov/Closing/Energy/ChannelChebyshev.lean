@@ -1,6 +1,8 @@
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Chebyshev bounds for channel increments

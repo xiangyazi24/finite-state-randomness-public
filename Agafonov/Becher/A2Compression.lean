@@ -1,7 +1,9 @@
-import Agafonov.Becher.Transducer
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.ENNReal.Inv
+module
+public import Agafonov.Becher.Transducer
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.ENNReal.Inv
+@[expose] public section
 
 /-!
 # Finite information-lossless compression
@@ -135,7 +137,7 @@ theorem withEmptySecond_empty (C : SequentialTable a b 1 q)
   | cons x u ih =>
       change (if (1 : Fin 2) = 0 then (C.step p x).2 0 else []) ++
         (C.withEmptySecond.runFrom (C.step p x).1 u).2 1 = []
-      rw [if_neg (by decide : (1 : Fin 2) ≠ 0), List.nil_append]
+      rw [ite_eq_right (by decide : (1 : Fin 2) ≠ 0), List.nil_append]
       exact ih (C.step p x).1
 
 end SequentialTable

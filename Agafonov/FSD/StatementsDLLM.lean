@@ -1,7 +1,9 @@
-import Agafonov.FiniteStateDimension
-import Agafonov.Holzer.UniformIndexEncoding
-import Agafonov.Target
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+public import Agafonov.FiniteStateDimension
+public import Agafonov.Holzer.UniformIndexEncoding
+public import Agafonov.Target
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+@[expose] public section
 
 /-!
 # Finite-state dimension in binary Cantor space

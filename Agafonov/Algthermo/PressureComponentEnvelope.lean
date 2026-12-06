@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.NormalPressureEquilibria
-import Mathlib.Order.Filter.Finite
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.NormalPressureEquilibria
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite pressure envelopes and uniform Gibbs rigidity

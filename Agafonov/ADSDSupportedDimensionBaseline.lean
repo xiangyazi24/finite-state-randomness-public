@@ -1,5 +1,7 @@
-import Agafonov.ADSDRelativeBlockKL
-import Agafonov.DimensionBaseline
+module
+public import Agafonov.ADSDRelativeBlockKL
+public import Agafonov.DimensionBaseline
+@[expose] public section
 
 /-!
 # Supported finite-state dimension baseline
@@ -100,13 +102,13 @@ theorem ADSD_exists_rational_supported_strong_gale_above_one {b : ℕ}
     if ha : 0 < α.prob a then ((r a : ℝ) / R) / α.prob a else 0
   have hpay_nonneg (a : Fin b) : 0 ≤ pay a := by
     by_cases ha : 0 < α.prob a
-    · simp only [pay, dif_pos ha]
+    · simp only [pay, dite_eq_left ha]
       exact (div_pos (div_pos (hrpos a ha) hRpos) ha).le
     · simp [pay, ha]
   have hpay (a : Fin b) :
       α.prob a * pay a = (r a : ℝ) / R := by
     by_cases ha : 0 < α.prob a
-    · simp only [pay, dif_pos ha]
+    · simp only [pay, dite_eq_left ha]
       field_simp [ne_of_gt ha]
     · have hz : α.prob a = 0 :=
         le_antisymm (le_of_not_gt ha) (α.nonneg a)
@@ -145,7 +147,7 @@ theorem ADSD_exists_rational_supported_strong_gale_above_one {b : ℕ}
         rw [← Real.rpow_sub ha]
         rw [show 1 - s - 1 = -s by ring,
           Real.rpow_neg (α.nonneg a), one_div]
-      simp only [growth, pay, dif_pos ha]
+      simp only [growth, pay, dite_eq_left ha]
       calc
         1 < ((r a : ℝ) / R) / α.prob a ^ s :=
           (one_lt_div (Real.rpow_pos_of_pos ha s)).mpr hp

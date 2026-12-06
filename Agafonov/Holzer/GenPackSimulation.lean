@@ -1,4 +1,6 @@
-import Agafonov.Holzer.GenPackValidator
+module
+public import Agafonov.Holzer.GenPackValidator
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -234,7 +236,7 @@ theorem holzerPackProgram_accepts {α : Type} [Fintype α] {n k : ℕ}
     have hv' := (holzerPackTestLayers_ready x (holzerPackChecks n hk) v).mp hv
     by_cases hf : HolzerPackFormat hk x
     · have hall := (holzerPackChecks_format hk x).mpr hf
-      rw [if_pos hall] at hv'
+      rw [ite_eq_left hall] at hv'
       subst v
       have hz' := (holzerPackPath_one x _ _ _).mp hz
       change z = holzerPackActive B.start at hz'
@@ -248,7 +250,7 @@ theorem holzerPackProgram_accepts {α : Type} [Fintype α] {n k : ℕ}
       exact ⟨hf, u, hs, hmem⟩
     · have hall : ¬ ∀ c ∈ holzerPackChecks n hk, holzerPackCheckPass x c :=
         fun h => hf ((holzerPackChecks_format hk x).mp h)
-      rw [if_neg hall] at hv'
+      rw [ite_eq_right hall] at hv'
       subst v
       have hz' := (holzerPackPath_one x _ _ _).mp hz
       change z = none at hz'
@@ -262,7 +264,7 @@ theorem holzerPackProgram_accepts {α : Type} [Fintype α] {n k : ℕ}
     rw [holzerPackPath_append]
     refine ⟨holzerPackReady, ?_, ?_⟩
     · apply (holzerPackTestLayers_ready x (holzerPackChecks n hk) _).mpr
-      rw [if_pos ((holzerPackChecks_format hk x).mpr hf)]
+      rw [ite_eq_left ((holzerPackChecks_format hk x).mpr hf)]
     · rw [holzerPackPath_append]
       refine ⟨holzerPackActive B.start, ?_, ?_⟩
       · exact (holzerPackPath_one x _ _ _).mpr rfl

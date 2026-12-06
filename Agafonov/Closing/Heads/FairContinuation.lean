@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootFiber
+module
+public import Agafonov.Closing.Heads.FairRootFiber
+@[expose] public section
 
 /-!
 # Bounded finite experiments after a fair prefix
@@ -30,17 +32,17 @@ theorem fairRoot_finiteContinuation_le (n m : ℕ) (good : (Fin n → Fin 2) →
       test (fun i => x i.val) (fun i => x (n+i.val))} ⊆ ⋃ v, E v := by
     rintro x ⟨hx,ht⟩
     refine Set.mem_iUnion.mpr ⟨fun i => x i.val,?_⟩
-    simpa only [E,if_pos hx] using (show x ∈ P (fun i => x i.val) ∩
+    simpa only [E,ite_eq_left hx] using (show x ∈ P (fun i => x i.val) ∩
       {z | test (fun i => x i.val) (fun i => z (n+i.val))} from ⟨fun _ => rfl,ht⟩)
   have hmass (v : Fin n → Fin 2) : μ (P v) = ((2 : ℝ≥0∞)⁻¹)^n := by
     simpa only [μ,P,Fintype.card_fin] using fairRoot_injective_mass
       (fun i : Fin n => i.val) v (fun _ _ e => Fin.ext e)
   have hrow (v : Fin n → Fin 2) : μ (E v) ≤ μ (P v)*δ := by
     by_cases hv : good v
-    · simp only [E,if_pos hv]
+    · simp only [E,ite_eq_left hv]
       have hfinite (x y : ℕ → Fin 2) (he : ∀ i ∈ Finset.range n, x i = y i) : x ∈ P v ↔ y ∈ P v := by
         have H (i : Fin n) := he i.val (Finset.mem_range.mpr i.isLt)
-        simp only [P,Set.mem_setOf_eq,H]
+        simp only [P,Set.mem_ofPred_eq,H]
       have hshift := fairRoot_finiteEvent_test (Finset.range n) (P v) hfinite
         (fun i : Fin m => n+i.val) (fun _ _ e => Fin.ext (Nat.add_left_cancel e))
         (fun i hi => by have := Finset.mem_range.mp hi; omega) (test v)
@@ -50,7 +52,7 @@ theorem fairRoot_finiteContinuation_le (n m : ℕ) (good : (Fin n → Fin 2) →
       rw [hshift,← hbase]
       have H := h v hv
       gcongr
-    · simp only [E,if_neg hv,measure_empty,zero_le]
+    · simp only [E,ite_eq_right hv,measure_empty,zero_le]
   have htotal : (∑ v : Fin n → Fin 2, μ (P v)) = 1 := by
     simp only [hmass,Finset.sum_const,Finset.card_univ,Fintype.card_fun,Fintype.card_fin,nsmul_eq_mul,
       Nat.cast_pow,Nat.cast_ofNat,← mul_pow]

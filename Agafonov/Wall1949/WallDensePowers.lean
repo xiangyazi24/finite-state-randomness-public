@@ -1,10 +1,12 @@
-import Agafonov.Wall1949.WallRealFoundations
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Order.Filter.Finite
-import Mathlib.Topology.Algebra.Order.Floor
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallRealFoundations
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 open Filter Topology
 

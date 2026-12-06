@@ -1,14 +1,16 @@
-import Agafonov.Algthermo.CounterPinning
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.List.OfFn
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Real.Sqrt
+module
+public import Agafonov.Algthermo.CounterPinning
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Real.Sqrt
+@[expose] public section
 
 /-! Exponential estimates for the binary hard-wall transfer operator. -/
 
@@ -67,7 +69,7 @@ theorem tendsto_normalized_log_of_exponential_comparison (F : ℕ → ℝ) (r : 
     filter_upwards [hcF,hlim,pos] with n hn hg hpos
     exact (div_le_div_of_nonneg_right (Real.log_le_log hpos hn) (Nat.cast_nonneg n)).trans_lt hg
 
-private def wallTransfer (u : ℝ) (f : ℕ→ℝ) : ℕ→ℝ
+def wallTransfer (u : ℝ) (f : ℕ→ℝ) : ℕ→ℝ
   | 0 => f 1
   | 1 => u*f 0+f 2
   | h+2 => f (h+1)+f (h+3)
@@ -398,10 +400,10 @@ theorem hardWallPartition_eq_wallCount (ε β : ℝ) (n : ℕ) :
   have G : wallGood 0 (List.ofFn w) ↔ ∀ j≤n,0≤walkHeight (List.ofFn w) j := by
     simp [wallGood]
   by_cases H : wallGood 0 (List.ofFn w)
-  · rw [if_pos (G.mp H),if_pos H,pinningEnergy_eq_wallVisits ε _ H]
+  · rw [ite_eq_left (G.mp H),ite_eq_left H,pinningEnergy_eq_wallVisits ε _ H]
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
     ring_nf
-  · rw [if_neg (fun x=>H (G.mpr x)),if_neg H]
+  · rw [ite_eq_right (fun x=>H (G.mpr x)),ite_eq_right H]
 
 private def wallBulk (m h : ℕ) : ℝ :=
   if h≤m then (h:ℝ)*((m:ℝ)-(h:ℝ)) else 0
@@ -426,7 +428,7 @@ private theorem wallBulk_inside {m h : ℕ} (hh : 0<h) (hm : h<m) :
   have A : (1:ℝ)≤h := by exact_mod_cast hh
   have B : (h:ℝ)+1≤m := by exact_mod_cast hm
   have H := mul_nonneg (sub_nonneg.mpr A) (sub_nonneg.mpr ((le_sub_iff_add_le).mpr (by simpa only [add_comm] using B)))
-  rw [wallBulk,if_pos hm.le]
+  rw [wallBulk,ite_eq_left hm.le]
   calc
     _ ≤ ((h:ℝ)-1)*((m:ℝ)-1-(h:ℝ))+((m:ℝ)-1) := le_add_of_nonneg_left H
     _ = _ := by ring
@@ -460,13 +462,13 @@ private theorem wallBulk_subsolution {u : ℝ} (hu : 0≤u) {m : ℕ} (hm : 2≤
     | succ h =>
       cases h with
       | zero =>
-        simp only [wallTransfer,wallBulk,if_pos (Nat.zero_le m),if_pos hm,
-          if_pos (show 1≤m by omega),Nat.cast_zero,
+        simp only [wallTransfer,wallBulk,ite_eq_left (Nat.zero_le m),ite_eq_left hm,
+          ite_eq_left (show 1≤m by omega),Nat.cast_zero,
           show ((2:ℕ):ℝ)=2 by norm_num]
         ring
       | succ h =>
-        simp only [wallTransfer,wallBulk,if_pos (show h+1≤m by omega),
-          if_pos (show h+2≤m by omega),if_pos (show h+3≤m by omega),
+        simp only [wallTransfer,wallBulk,ite_eq_left (show h+1≤m by omega),
+          ite_eq_left (show h+2≤m by omega),ite_eq_left (show h+3≤m by omega),
           Nat.cast_succ]
         ring
   rw [laplace,sub_mul]
@@ -586,7 +588,7 @@ theorem hardWall_pinning_limit {ε : ℝ} (he : 0 < ε) (β : ℝ) :
         Real.rpow_le_rpow_of_exponent_le (by norm_num : (1:ℝ) ≤ 2) hβ
     have H := (wall_subcritical_limit hu.le hu₂).div_const (Real.log 2)
     rw [div_self Hz] at H
-    simpa only [pinningFreePressure,if_pos Hb, logBits, hardWallPartition_eq_wallCount,
+    simpa only [pinningFreePressure,ite_eq_left Hb, logBits, hardWallPartition_eq_wallCount,
       div_right_comm] using H
   · have hβ : 1 < β*ε := (div_lt_iff₀ he).mp (lt_of_not_ge Hb)
     have hu₂ : 2 < u := by
@@ -595,7 +597,7 @@ theorem hardWall_pinning_limit {ε : ℝ} (he : 0 < ε) (β : ℝ) :
     have H := (wall_supercritical_limit hu₂).div_const (Real.log 2)
     have hs : 0 < u-1 := sub_pos.mpr (lt_trans (by norm_num) hu₂)
     have E : Real.log (u / Real.sqrt (u-1)) / Real.log 2 = pinningFreePressure ε β := by
-      rw [pinningFreePressure,if_neg Hb, Real.log_div hu.ne' (Real.sqrt_pos.2 hs).ne',
+      rw [pinningFreePressure,ite_eq_right Hb, Real.log_div hu.ne' (Real.sqrt_pos.2 hs).ne',
         hlog, Real.log_sqrt hs.le]
       unfold logBits
       change _ = β*ε - Real.log (u-1)/Real.log 2/2

@@ -1,17 +1,19 @@
-import Agafonov.ADSDAlignedSurprisal
-import Agafonov.ADSDSameIndexBlockLaw
-import Agafonov.BlockCapitalScore
-import Agafonov.RationalLogScore
-import Agafonov.BlockLawGambler
-import Agafonov.BlockPrefixState
-import Agafonov.FiniteStateDimension
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Order.Filter.Finite
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.ADSDAlignedSurprisal
+public import Agafonov.ADSDSameIndexBlockLaw
+public import Agafonov.BlockCapitalScore
+public import Agafonov.RationalLogScore
+public import Agafonov.BlockLawGambler
+public import Agafonov.BlockPrefixState
+public import Agafonov.FiniteStateDimension
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Fixed-block gale for the entropy-dimension theorem

@@ -1,4 +1,6 @@
-import Agafonov.WeightedOccupationTypicality
+module
+public import Agafonov.WeightedOccupationTypicality
+@[expose] public section
 
 /-! The high-mass typical-word assertion corresponding to Schnorr--Stimm (4.6). -/
 namespace Agafonov
@@ -44,10 +46,10 @@ theorem eventually_typical_wordMass (M : Selector (Fin b) Q)
     apply Finset.sum_le_sum
     intro w _
     by_cases hw : good w
-    · simp only [hw, not_true_eq_false, if_false]
+    · simp only [hw, not_true_eq_false, ite_false]
       exact div_nonneg (mul_nonneg (α.wordMass_nonneg _)
         (M.uniformPathDiscrepancy_nonneg F m _)) hnR.le
-    · simp only [hw, not_false_eq_true, if_true]
+    · simp only [hw, not_false_eq_true, ite_true]
       have h := mul_le_mul_of_nonneg_left (hb w hw) (α.wordMass_nonneg (List.ofFn w))
       simpa only [μ, mul_div_assoc, mul_comm ε] using h
   have htotal : (∑ w ∈ Finset.univ.filter good, μ w) +

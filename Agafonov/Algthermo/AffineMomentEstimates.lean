@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.EmpiricalFiberVariance
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Real.Sqrt
+module
+public import Agafonov.Algthermo.EmpiricalFiberVariance
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Real.Sqrt
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

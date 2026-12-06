@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.MirrorLiteralProduct
-import Agafonov.Algthermo.CutMirrorSchedule
+module
+public import Agafonov.Algthermo.MirrorLiteralProduct
+public import Agafonov.Algthermo.CutMirrorSchedule
+@[expose] public section
 
 namespace Agafonov.Algthermo.Storage
 open scoped Classical BigOperators
@@ -30,15 +32,17 @@ private theorem mirrorHalfMacros_cell_nat (u : Word) (k q : ℕ) (hu : u.length=
         reflectedMacros macroWordReverse (mirrorHalfMacros u k q))[j]'(hj0)) i) := by
   let l := mirrorHalfMacros u k q
   have hl : l.length=q := List.length_ofFn
+  have hcell (b : ℕ) (hb : b < l.length) (ii : Fin k) :
+      (l[b]'hb) ii = (u[b*k+ii.val]?).getD 0 :=
+    congrFun (List.getElem_ofFn (f := fun a : Fin q => fun ii : Fin k =>
+      (u[a.val*k+ii.val]?).getD 0) (i := b) hb) ii
   change (u++u.reverse)[j*k+i.val]? =
     some (((l++reflectedMacros macroWordReverse l)[j]'(hj0)) i)
   by_cases hj : j<q
   · have huj : j*k+i.val<u.length := hu ▸ macro_cell_lt hj i.isLt
     have hlj : j<l.length := by omega
     simp only [List.getElem?_append_left huj,List.getElem_append_left hlj]
-    unfold l mirrorHalfMacros
-    rw [List.getElem_ofFn,List.getElem?_eq_getElem huj]
-    rfl
+    simp only [hcell j hlj i, List.getElem?_eq_getElem huj, Option.getD_some]
   · have hqj : q ≤ j := by omega
     let a := j-q
     have hj2 : j<q+q := by
@@ -55,7 +59,22 @@ private theorem mirrorHalfMacros_cell_nat (u : Word) (k q : ℕ) (hu : u.length=
     have har : a*k+i.val<u.length := hu ▸ macro_cell_lt ha i.isLt
     rw [List.getElem?_append_right hcut,hindex,List.getElem?_reverse har]
     have hlj : l.length≤j := by omega
-    simp only [List.getElem_append_right hlj,reflectedMacros,List.getElem_map,List.getElem_reverse,macroWordReverse]
+    have hA : a < (reflectedMacros macroWordReverse l).length := by
+      simpa only [reflectedMacros, List.length_map, List.length_reverse, hl] using ha
+    have heA : j - l.length = a := by rw [hl]
+    have happend : (l ++ reflectedMacros macroWordReverse l)[j]'hj0 =
+        (reflectedMacros macroWordReverse l)[a]'hA :=
+      (List.getElem_append_right (as := l) (bs := reflectedMacros macroWordReverse l)
+        (i := j) hlj (h₂ := hj0)).trans (getElem_congr_idx heA)
+    have haRev : a < l.reverse.length := by
+      simpa only [List.length_reverse, hl] using ha
+    have hmap : (reflectedMacros macroWordReverse l)[a]'hA =
+        macroWordReverse (l.reverse[a]'haRev) := List.getElem_map macroWordReverse
+    have hback : l.length-1-a < l.length := by omega
+    have hreverse : l.reverse[a]'haRev = l[l.length-1-a]'hback :=
+      List.getElem_reverse haRev
+    rw [happend, hmap, hreverse]
+    change u[u.length-1-(a*k+i.val)]? = some ((l[l.length-1-a]'hback) (Fin.rev i))
     have hrev : u.length-1-(a*k+i.val)=(q-1-a)*k+(k-1-i.val) := by
       rw [hu]
       exact macro_reverse_rank ha i.isLt
@@ -63,14 +82,9 @@ private theorem mirrorHalfMacros_cell_nat (u : Word) (k q : ℕ) (hu : u.length=
     have hvalid : (q-1-a)*k+(k-1-i.val)<u.length :=
       hu ▸ macro_cell_lt (by omega) (by omega)
     rw [List.getElem?_eq_getElem hvalid]
-    unfold l mirrorHalfMacros
-    rw [List.getElem_ofFn]
-    simp only [Fin.val_rev,List.length_ofFn]
-    have hind : (q-1-(j-q))*k+(k-(i.val+1))=(q-1-a)*k+(k-1-i.val) := by
-      dsimp [a]
-      omega
-    rw [hind,List.getElem?_eq_getElem hvalid]
-    rfl
+    rw [hcell (l.length-1-a) hback (Fin.rev i), hl, Fin.val_rev]
+    have hind : (q-1-a)*k+(k-(i.val+1))=(q-1-a)*k+(k-1-i.val) := by omega
+    simp only [hind, List.getElem?_eq_getElem hvalid, Option.getD_some]
 
 theorem mirrorHalfMacros_cell (u : Word) (k q : ℕ) (hu : u.length=q*k)
     (j : Fin ((mirrorHalfMacros u k q ++
@@ -116,7 +130,7 @@ private theorem mirrorEndpoint_floor (w : Word) (n b : ℕ) (hb : n+b≤w.length
   rw [pow_mul]
   have hpow : (∏ _i : Fin b,(1/2:ℝ)^(t+1)) = ((1/2:ℝ)^(t+1))^b := by simp
   rw [← hpow]
-  apply Finset.prod_le_prod (fun _ _ => by positivity)
+  apply Finset.prod_le_prod₀ (fun _ _ => by positivity)
   intro i _
   obtain ⟨c,hc⟩ := mirrorMacroGambler_snapshot k hk phase ε he hle τ w (n+i.val)
     (by have := i.isLt; omega)

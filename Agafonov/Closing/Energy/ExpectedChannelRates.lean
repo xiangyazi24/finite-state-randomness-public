@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.WeightedExpectation
-import Agafonov.Closing.Energy.QuasiadditiveRates
+module
+public import Agafonov.Closing.Energy.WeightedExpectation
+public import Agafonov.Closing.Energy.QuasiadditiveRates
+@[expose] public section
 
 /-!
 # Expected return-channel rates

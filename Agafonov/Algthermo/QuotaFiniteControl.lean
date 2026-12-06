@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.QuotaSelection
-import Agafonov.Algthermo.SelectionRanks
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Algthermo.QuotaSelection
+public import Agafonov.Algthermo.SelectionRanks
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Finite control along a run of positive quota
@@ -55,7 +57,7 @@ theorem retainedIncrease_hasSelection (P : ℕ → Prop) (a d : ℕ)
       · exact ⟨a + d, by omega, by omega, hp⟩
       · have hs : retained P (a + (d + 1)) = retained P (a + d) := by
           rw [show a + (d + 1) = (a + d) + 1 by omega,
-            retained_succ, if_neg hp, add_zero]
+            retained_succ, ite_eq_right hp, add_zero]
         rw [hs] at h
         obtain ⟨t, hta, ht, hP⟩ := ih h
         exact ⟨t, hta, by omega, hP⟩
@@ -179,7 +181,7 @@ private theorem bankRule_run {b k : ℕ} {Q : Type}
         ((if h : z.1 ∈ F then some (⟨z.1, h⟩ : ↥F) else none),
           fun i => (R.run x n).2 i + (z.2 i).toNat) =
         (some ⟨z.1, hz⟩, fun i => (R.run x n).2 i + (z.2 i).toNat)
-      rw [dif_pos hz]
+      rw [dite_eq_left hz]
 
 /-- A finite autonomous clock can be represented by its possible future
 output streams. Equality of streams makes shifting a well-defined update. -/
@@ -329,7 +331,7 @@ theorem quotaFiniteSimulation {b k : ℕ} {Q : Type}
     bankRule_run R x F hbank n
   by_cases hc : R.clocked
   · obtain ⟨m, ⟨N, T, hT, hp⟩, hm⟩ := hc
-    letI : Fintype (PeriodicTrack m) := (periodicTrack_finite m N T hT hp).fintype
+    let : Fintype (PeriodicTrack m) := (periodicTrack_finite m N T hT hp).fintype
     have hmove (n : ℕ) :
         (B.step (B.run x n).1 (selectionObservation B x n)).2 = m n := by
       unfold selectionObservation

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectionCriterion
-import Agafonov.Closing.Heads.SelectorCycleInput
+module
+public import Agafonov.Closing.Heads.SelectionCriterion
+public import Agafonov.Closing.Heads.SelectorCycleInput
+@[expose] public section
 
 /-!
 # The one-head selector cycle criterion

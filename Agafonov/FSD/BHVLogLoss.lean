@@ -1,7 +1,9 @@
-import Agafonov.FSD.StatementsBHV
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.ENNReal.Real
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.FSD.StatementsBHV
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite log loss and word probabilities
@@ -30,7 +32,7 @@ private theorem surprisal_mul {p q : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (hq : 0
     neg_nonneg.mpr (Real.logb_nonpos (by norm_num) hp hp')
   have hlogq : 0 ≤ -Real.logb 2 q :=
     neg_nonneg.mpr (Real.logb_nonpos (by norm_num) hq hq')
-  simp only [surprisal, if_neg hpz, if_neg hqz, if_neg (mul_ne_zero hpz hqz),
+  simp only [surprisal, ite_eq_right hpz, ite_eq_right hqz, ite_eq_right (mul_ne_zero hpz hqz),
     Real.logb_mul hpz hqz, neg_add, ENNReal.ofReal_add hlogp hlogq]
 
 /-- A predictor's probabilities belong to the unit interval (Section 2.1). -/
@@ -64,6 +66,7 @@ private theorem Predictor.logLoss_cons (P : Predictor) (b : Bool) (w : Word) :
   simp only [surprisal, Fin.val_zero, List.take_zero, List.get_eq_getElem,
     List.getElem_cons_zero, Fin.val_succ, List.take_succ_cons, List.getElem_cons_succ,
     Predictor.after_prob, List.singleton_append, Predictor.logLoss]
+  rfl
 
 /-- Word loss adds across a prefix and its extension, using conditional
 wagers on the extension (Bourke, Hitchcock and Vinodchandran, 2005, Section 2.1). -/
@@ -134,7 +137,7 @@ theorem FinitePredictor.after_predictor (G : FinitePredictor) (u : Word) :
   simp only [FinitePredictor.after, FinitePredictor.predictor, Predictor.after,
     Readout.eval, List.foldl_append]
 
-private theorem uniform_wager_bounds {Q : Type} (G : WeightedGambler
+theorem uniform_wager_bounds {Q : Type} (G : WeightedGambler
     (LetterDistribution.uniform 2 (by decide)) Q) (q : Q) (a : Fin 2) :
     0 ≤ G.wager q a ∧ G.wager q a ≤ 1 := by
   have h0 (b : Fin 2) : 0 ≤ G.wager q b :=
@@ -265,8 +268,9 @@ private theorem fromWeighted_probability_from {Q : Type} [Fintype Q] (G : Weight
   | nil => simp [binaryMassFrom, LetterDistribution.wordMass, WeightedGambler.capital,
       Predictor.wordProbability]
   | cons b w ih =>
-    rw [binaryMassFrom_cons, Predictor.wordProbability_cons, atControl_cons, fromWeighted_step,
-      fromWeighted_wager, ih]
+    rw [binaryMassFrom_cons, Predictor.wordProbability_cons]
+    erw [atControl_cons (FinitePredictor.ofWeightedGambler G hG) (Fintype.equivFin Q q) b,
+      fromWeighted_step G hG q b, fromWeighted_wager G hG q b, ih (G.step q (encodeBit b))]
 
 /-- Recovering a finite predictor from a rational uniform gambler preserves
 the entire word likelihood (Bourke, Hitchcock and Vinodchandran, Section 2.1). -/

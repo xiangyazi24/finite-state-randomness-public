@@ -1,7 +1,9 @@
-import Agafonov.Holzer.HeadRegisterTransfer
-import Agafonov.Holzer.HeadDigitMotion
-import Agafonov.Holzer.HeadExecShape
-import Agafonov.Holzer.UnaryHeadProg
+module
+public import Agafonov.Holzer.HeadRegisterTransfer
+public import Agafonov.Holzer.HeadDigitMotion
+public import Agafonov.Holzer.HeadExecShape
+public import Agafonov.Holzer.UnaryHeadProg
+@[expose] public section
 
 /-!
 # A two-head deterministic recognizer of the lengths 2^r - 1
@@ -136,7 +138,14 @@ theorem tr_left {k : ℕ} {w : List Bool} (i : Fin k) (u : HeadPos k w.length)
 /-- Control states of the halving loop. -/
 inductive P2State
   | sweep | cur | odd1 | copy | dec
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- The finite set of all constructors of P2State. -/
+instance : Fintype P2State where
+  elems := {.sweep,.cur,.odd1,.copy,.dec}
+  complete := by
+    intro x
+    cases x <;> simp
 
 /-- One round of the halving loop, one control state at a time. -/
 def pow2Body : P2State → HeadProg 2 (P2State ⊕ Bool)

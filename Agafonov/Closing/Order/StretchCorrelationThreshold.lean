@@ -1,8 +1,10 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # A threshold estimate for stretched source correlations
@@ -36,9 +38,9 @@ theorem stretch_correlation_threshold {P J : Type*} (phases : Finset P) (windows
         apply Finset.sum_le_sum
         intro j hj
         by_cases h : large p j
-        · rw [if_pos h]
+        · rw [ite_eq_left h]
           exact (hc p hp j hj).trans (by linarith)
-        · rw [if_neg h, add_zero]
+        · rw [ite_eq_right h, add_zero]
           exact le_of_not_gt h
       _ = _ := by
         rw [Finset.sum_add_distrib, ← Finset.sum_filter]

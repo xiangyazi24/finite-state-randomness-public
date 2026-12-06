@@ -1,10 +1,19 @@
-import Agafonov.Kamae1973.CompactQuantizationFamily
-import Agafonov.Kamae1973.Statements
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Data.Set.Pairwise.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Basic
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+module
+public import Agafonov.Kamae1973.CompactQuantizationFamily
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Basic.ENNReal.BigOperators
+public import Mathlib.Data.Set.Pairwise.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Measure.CompleteLattice
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Filter
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Module
+public import Mathlib.MeasureTheory.Measure.OuterMeasure
+public import Mathlib.MeasureTheory.Measure.Sum
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+@[expose] public section
 
 namespace Agafonov.Kamae1973
 

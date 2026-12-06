@@ -1,9 +1,11 @@
-import Agafonov.Kamae1973.CompactRelativeStrongLaw
-import Mathlib.Topology.ContinuousMap.Bounded.Basic
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Bases
+module
+public import Agafonov.Kamae1973.CompactRelativeStrongLaw
+public import Mathlib.Topology.ContinuousMap.Bounded.Basic
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Bases
+@[expose] public section
 
 /-!
 # Countable dense families of compact window tests
@@ -29,11 +31,11 @@ theorem exists_countable_window_test_family
         ∀ ε : ℝ, 0 < ε →
           ∃ G ∈ D, ∀ w : Fin r → X, |F w - G w| < ε) := by
   classical
-  haveI : CompactSpace (Fin r → X) := inferInstance
-  haveI : SecondCountableTopology (Fin r → X) := inferInstance
-  haveI : LocallyCompactSpace (Fin r → X) := inferInstance
-  haveI : SecondCountableTopology ℝ := inferInstance
-  haveI : TopologicalSpace.SeparableSpace C((Fin r → X), ℝ) :=
+  have : CompactSpace (Fin r → X) := inferInstance
+  have : SecondCountableTopology (Fin r → X) := inferInstance
+  have : LocallyCompactSpace (Fin r → X) := inferInstance
+  have : SecondCountableTopology ℝ := inferInstance
+  have : TopologicalSpace.SeparableSpace C((Fin r → X), ℝ) :=
     inferInstance
   obtain ⟨s, hs_count, hs_dense⟩ :
       ∃ s : Set C((Fin r → X), ℝ), s.Countable ∧ Dense s :=

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.SubsetKernel
-import Mathlib.Data.Fin.Basic
+module
+public import Agafonov.Holzer.SubsetKernel
+public import Mathlib.Data.Fin.Basic
+@[expose] public section
 
 /-!
 # Head monotonicity and conditional complexity comparison

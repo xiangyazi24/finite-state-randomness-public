@@ -1,6 +1,8 @@
-import Agafonov.Holzer.GeneralProgramStatement
-import Mathlib.Data.Nat.Basic
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.Holzer.GeneralProgramStatement
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Virtual reads of tuple-packed words

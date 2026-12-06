@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingTape
+module
+public import Agafonov.Closing.Heads.PairingTape
+@[expose] public section
 
 /-!
 # Prefix determination of internal pairs

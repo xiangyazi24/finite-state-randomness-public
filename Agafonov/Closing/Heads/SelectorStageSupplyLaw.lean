@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPhysicalFreshWindow
-import Agafonov.Closing.Heads.SelectorPhysicalRangeTransfer
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalFreshWindow
+public import Agafonov.Closing.Heads.SelectorPhysicalRangeTransfer
+@[expose] public section
 
 /-!
 # Retained supply in raw and aligned-copy physical windows

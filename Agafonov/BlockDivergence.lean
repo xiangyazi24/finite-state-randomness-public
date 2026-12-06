@@ -1,5 +1,7 @@
-import Agafonov.FiniteKLSupport
-import Agafonov.NivenSourceConventions
+module
+public import Agafonov.FiniteKLSupport
+public import Agafonov.NivenSourceConventions
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

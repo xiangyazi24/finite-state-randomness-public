@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussAddressDecode
-import Agafonov.Closing.Holzer2.BussControlCarry
+module
+public import Agafonov.Closing.Holzer2.BussAddressDecode
+public import Agafonov.Closing.Holzer2.BussControlCarry
+@[expose] public section
 
 /-!
 # Mounted decoding with retained capped-address flags
@@ -16,17 +18,17 @@ noncomputable section
 
 variable {T : ℕ}
 
-private abbrev DecodeFlags := Fin 3 × Bool
+abbrev DecodeFlags := Fin 3 × Bool
 
-private abbrev decodeRoutine (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H) :
+abbrev decodeRoutine (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H) :
     BussRoutine 1 7 (bussAddressDecode ops H hH).control :=
   BussRoutine.ofMachine (bussAddressDecode ops H hH)
 
-private abbrev mountedDecodeRoutine (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H)
+abbrev mountedDecodeRoutine (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H)
     (E : Fin 9 ↪ Fin (T + 2)) : BussRoutine 1 T (bussAddressDecode ops H hH).control :=
   (decodeRoutine ops H hH).embedTapes E
 
-private def initialDecodeFlags (_ : Option Bool) : DecodeFlags := (0, false)
+def initialDecodeFlags (_ : Option Bool) : DecodeFlags := (0, false)
 
 /-- Widen the decoder and retain the cap result during the widening. -/
 abbrev bussMountedAddressDecode (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H)
@@ -34,7 +36,7 @@ abbrev bussMountedAddressDecode (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH :
     BussRoutine 1 T (Fintype.card (DecodeFlags × Fin (bussAddressDecode ops H hH).control)) :=
   (mountedDecodeRoutine ops H hH E).carry initialDecodeFlags
 
-private def decodeStart (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H)
+def decodeStart (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H)
     (candidate : Option Bool) : Fin (bussAddressDecode ops H hH).control :=
   (bussAddressDecodeEntry ops H hH candidate [] [] 0 0 0).state
 

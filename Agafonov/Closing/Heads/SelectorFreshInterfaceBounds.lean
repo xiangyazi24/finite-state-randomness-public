@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorStageSupplyLaw
-import Agafonov.Closing.Heads.SelectorGatedPhysicalMatch
+module
+public import Agafonov.Closing.Heads.SelectorStageSupplyLaw
+public import Agafonov.Closing.Heads.SelectorGatedPhysicalMatch
+@[expose] public section
 
 /-!
 # Uniform retained supply for all raw windows in a geometric stage

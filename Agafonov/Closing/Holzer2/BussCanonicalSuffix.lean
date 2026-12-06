@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussCappedReduction
+module
+public import Agafonov.Closing.Holzer2.BussCappedReduction
+@[expose] public section
 
 /-!
 # Canonical reduction from a bounded suffix
@@ -40,12 +42,12 @@ theorem bussCanonicalReduction_of_boundedSuffix (f : List Bool → List Bool) (C
   refine ⟨steps, z, ht, hr, hs, ?_⟩
   by_cases he : rest = []
   · have ho : decide (rest ≠ []) = false := by simp [he]
-    simpa only [ho, Bool.false_eq_true, if_false, if_pos he] using ha
+    simpa only [ho, Bool.false_eq_true, ite_false, ite_eq_left he] using ha
   · have ho : decide (rest ≠ []) = true := by simp [he]
     have hh : (if decide (rest ≠ []) then none else (f w)[3 * bussBinaryValue out.1 + out.2.val]?) = none :=
-      if_pos ho
+      ite_eq_left ho
     rw [hh] at ha
-    rwa [if_neg he]
+    rwa [ite_eq_right he]
 
 
 end Agafonov.Closing.Holzer2

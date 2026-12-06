@@ -1,11 +1,13 @@
-import Agafonov.Becher.A3Thresholds
-import Agafonov.UniformFrequency
-import Agafonov.NivenWindowCounting
-import Agafonov.NivenBoundary
-import Agafonov.WeightedProduct
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3Thresholds
+public import Agafonov.UniformFrequency
+public import Agafonov.NivenWindowCounting
+public import Agafonov.NivenBoundary
+public import Agafonov.WeightedProduct
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Bounded domination and normality

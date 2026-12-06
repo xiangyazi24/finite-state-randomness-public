@@ -1,4 +1,6 @@
-import Agafonov.WindowAverages
+module
+public import Agafonov.WindowAverages
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

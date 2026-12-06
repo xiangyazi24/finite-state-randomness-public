@@ -1,5 +1,7 @@
-import Agafonov.Holzer.GeneralProgramStatement
-import Agafonov.Holzer.BranchingProgramProof
+module
+public import Agafonov.Holzer.GeneralProgramStatement
+public import Agafonov.Holzer.BranchingProgramProof
+@[expose] public section
 
 /-!
 # General-alphabet configuration graph

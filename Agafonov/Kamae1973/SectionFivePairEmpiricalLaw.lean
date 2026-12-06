@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.SectionFiveBinaryOperations
-import Agafonov.Kamae1973.FiniteLawFactorEntropy
-import Agafonov.Kamae1973.EmpiricalLaw
-import Mathlib.Data.Fin.Tuple.Basic
+module
+public import Agafonov.Kamae1973.SectionFiveBinaryOperations
+public import Agafonov.Kamae1973.FiniteLawFactorEntropy
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 /-!
 # Pair empirical laws and finite Boolean factors

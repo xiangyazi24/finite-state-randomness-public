@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingWalk
-import Agafonov.Closing.Heads.PairingDisplacementMoment
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+public import Agafonov.Closing.Heads.PairingWalk
+public import Agafonov.Closing.Heads.PairingDisplacementMoment
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+@[expose] public section
 
 /-!
 # The one-excursion law of the pairing walk
@@ -57,10 +59,10 @@ theorem pairingExcursion_tsum (f : PairingExcursion → ℝ≥0∞) :
     (∑' e, f e) = (∑ a : Fin 2, f (.equal a)) +
       ((∑' n : ℕ, f (.first n))+(∑' n : ℕ, f (.second n))) := by
   rw [← pairingExcursionEquiv.tsum_eq f]
-  rw [Summable.tsum_sum ENNReal.summable ENNReal.summable]
+  rw [Summable.tsum_sum CompleteLattice.summable CompleteLattice.summable]
   change (∑' a : Fin 2, f (.equal a)) +
     (∑' v : ℕ ⊕ ℕ, f (Sum.elim PairingExcursion.first PairingExcursion.second v)) = _
-  rw [tsum_fintype,Summable.tsum_sum ENNReal.summable ENNReal.summable]
+  rw [tsum_fintype,Summable.tsum_sum CompleteLattice.summable CompleteLattice.summable]
   rfl
 
 private theorem pairingExcursionMoment_branch (t : ℝ) (ht : t ≤ 1/4) :

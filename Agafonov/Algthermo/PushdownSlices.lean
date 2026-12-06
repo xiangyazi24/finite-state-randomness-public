@@ -1,7 +1,9 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.List.Range
-import Agafonov.Algthermo.PushdownEntropy
+module
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.List.Range
+public import Agafonov.Algthermo.PushdownEntropy
+@[expose] public section
 
 /-! Stack residues and paid reads in the equality case of the half-barrier inequality.
 Block indices start at zero. Owner zero denotes the initial stack, and positive owner
@@ -148,7 +150,7 @@ theorem localTerminalTime_spec
     (h : ∃ t, localTerminalAt M q a t) :
     localTerminalAt M q a (localTerminalTime M q a) := by
   unfold localTerminalTime
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Nat.find_spec h
 
 /-- The selected terminal time is no later than any terminal time. -/
@@ -158,7 +160,7 @@ theorem localTerminalTime_le
     localTerminalTime M q a ≤ t := by
   have hex : ∃ s, localTerminalAt M q a s := ⟨t,h⟩
   unfold localTerminalTime
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Nat.find_min' hex h
 
 /-- The first terminal time is unique: trace persistence rules out a later
@@ -402,8 +404,8 @@ private theorem cutOwners_sum (m : ℕ → ℕ) (hit : ℕ → ℕ → Prop)
         (if hit i j then 1 else 0 : ℕ) ≤ dead i j+touch j := by
       by_cases h : hit i j
       · by_cases a : ∀ p, p<m i → cutOwner m i p≠j
-        · have D : dead i j=1 := if_pos ⟨h,a⟩
-          rw [if_pos h,D]
+        · have D : dead i j=1 := ite_eq_left ⟨h,a⟩
+          rw [ite_eq_left h,D]
           exact Nat.le_add_right 1 _
         · have eq : j=cutOwner m i (m i) := by
             obtain ⟨p, hp⟩ := H i j h
@@ -412,8 +414,8 @@ private theorem cutOwners_sum (m : ℕ → ℕ) (hit : ℕ → ℕ → Prop)
               · exact hh
               · exact False.elim (a fun q hq ne => hh (ne ▸ cutOwner_mono m i hq.le))
             · exact hp.2 ▸ cutOwner_mono m i hp.1
-          have T : touch j=1 := if_pos eq
-          rw [if_pos h,T]
+          have T : touch j=1 := ite_eq_left eq
+          rw [ite_eq_left h,T]
           exact Nat.le_add_left 1 _
       · simp [h]
     calc
@@ -422,8 +424,8 @@ private theorem cutOwners_sum (m : ℕ → ℕ) (hit : ℕ → ℕ → Prop)
       _ ≤ _ := by
         have ht : (∑ j ∈ Finset.range (i+1), touch j)=1 := by
           rw [Finset.sum_eq_single (cutOwner m i (m i))]
-          · exact if_pos rfl
-          · intro a _ ne; exact if_neg ne
+          · exact ite_eq_left rfl
+          · intro a _ ne; exact ite_eq_right ne
           · intro no; exact False.elim (no (Finset.mem_range.mpr (Nat.lt_succ_of_le (cutOwner_le m i (m i)))))
         rw [ht]
         exact Nat.add_le_add_right (Finset.sum_le_sum_of_subset (Finset.range_subset_range.mpr (Nat.succ_le_of_lt (Finset.mem_range.mp hi)))) _
@@ -437,7 +439,7 @@ private theorem cutOwners_sum (m : ℕ → ℕ) (hit : ℕ → ℕ → Prop)
       · exact False.elim (hu (by simp [dead,a]))
     have a := hitDead hi
     have e := hitDead hx
-    refine ⟨?_, if_pos a⟩
+    refine ⟨?_, ite_eq_left a⟩
     by_cases ne : i=x
     · exact ne
     · obtain ⟨p, _, P⟩ := H i j a.1
@@ -495,8 +497,8 @@ theorem slice_count_bound (G : PushdownGambler) (w : Word) (k N : ℕ) :
   apply Finset.sum_congr rfl
   intro j _
   by_cases h : hit i j
-  · exact (if_pos h).trans (if_pos h).symm
-  · exact (if_neg h).trans (if_neg h).symm
+  · exact (ite_eq_left h).trans (ite_eq_left h).symm
+  · exact (ite_eq_right h).trans (ite_eq_right h).symm
 
 private theorem owner_le_block (G : PushdownGambler) (w : Word) (k i p : ℕ) :
     owner G w k i p ≤ i := by
@@ -513,7 +515,7 @@ private theorem owner_ne_prior (G : PushdownGambler) (w : Word) (k i j p : ℕ)
     j < owner G w k (i + 1 + s) p := by
   induction s with
   | zero =>
-      rw [Nat.add_zero, owner, if_neg (Nat.not_lt.mpr hp)]
+      rw [Nat.add_zero, owner, ite_eq_right (Nat.not_lt.mpr hp)]
       exact Nat.lt_succ_of_le hj
   | succ s ih =>
       rw [Nat.add_succ, owner]

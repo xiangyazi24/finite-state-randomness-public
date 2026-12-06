@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussRulerMove
-import Agafonov.Closing.Holzer2.BussControlResume
+module
+public import Agafonov.Closing.Holzer2.BussRulerMove
+public import Agafonov.Closing.Holzer2.BussControlResume
+@[expose] public section
 
 /-!
 # Successive head movements using a shared Buss ruler
@@ -20,17 +22,17 @@ abbrev BussRulerMoveSpec (t : ℕ) := Fin (t + 2) × ℕ × Move
 
 variable {t : ℕ}
 
-private abbrev rulerMoveRoutine (m : BussRulerMoveSpec t) :
+abbrev rulerMoveRoutine (m : BussRulerMoveSpec t) :
     BussRoutine 1 t (bussRulerMove m.2.1 m.1 m.2.2).control :=
   BussRoutine.ofMachine (bussRulerMove m.2.1 m.1 m.2.2)
 
-private def rulerMovesControl : List (BussRulerMoveSpec t) → ℕ
+def rulerMovesControl : List (BussRulerMoveSpec t) → ℕ
   | [] => 1
   | m :: ms =>
       Fintype.card (Option Bool × (Fin (bussRulerMove m.2.1 m.1 m.2.2).control ⊕
         Fin (rulerMovesControl ms)))
 
-private def rulerMovesRoutine (ms : List (BussRulerMoveSpec t)) : BussRoutine 1 t (rulerMovesControl ms) :=
+def rulerMovesRoutine (ms : List (BussRulerMoveSpec t)) : BussRoutine 1 t (rulerMovesControl ms) :=
   match ms with
   | [] =>
       { start := fun _ => (0 : Fin 1)
@@ -47,7 +49,7 @@ each movement into the next routine or the stopped terminal control. -/
 abbrev bussRulerMoves (ms : List (BussRulerMoveSpec t)) : HolzerLogtimeMachine :=
   (rulerMovesRoutine ms).toMachine
 
-private def rulerMoveHeads (e : ℕ) (heads : Fin (t + 2) → ℕ) (m : BussRulerMoveSpec t) :
+def rulerMoveHeads (e : ℕ) (heads : Fin (t + 2) → ℕ) (m : BussRulerMoveSpec t) :
     Fin (t + 2) → ℕ :=
   Function.update heads m.1 (bussRulerMovePosition m.2.2 (e + m.2.1) (heads m.1))
 

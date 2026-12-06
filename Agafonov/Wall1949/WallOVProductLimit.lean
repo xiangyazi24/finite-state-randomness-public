@@ -1,4 +1,6 @@
-import Agafonov.Wall1949.WallOVNonresonance
+module
+public import Agafonov.Wall1949.WallOVNonresonance
+@[expose] public section
 
 /-!
 # Fourier limits of Wall's finite products

@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.PrefixSecondMoment
+module
+public import Agafonov.Closing.StorGibbs.PrefixSecondMoment
+@[expose] public section
 
 /-!
 # Finite future observations of prefix likelihoods

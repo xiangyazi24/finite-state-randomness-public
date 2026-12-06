@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingExcursionWeights
-import Agafonov.Closing.Heads.RejoiningWordMix
-import Agafonov.Closing.Heads.WeightedWordLaw
+module
+public import Agafonov.Closing.Heads.PairingExcursionWeights
+public import Agafonov.Closing.Heads.RejoiningWordMix
+public import Agafonov.Closing.Heads.WeightedWordLaw
+@[expose] public section
 
 /-!
 # Independent fair signs in the pairing excursion law
@@ -47,9 +49,9 @@ theorem pairingSignExchange_displacement (e : PairingExcursion) (b : Fin 2) :
       if pairingUnitExcursion e then -1+2*(b.val : ℤ) else e.displacement := by
   change (rejoiningWordSwitch (.first 0) (.second 0) (e,b)).1.displacement = _
   by_cases h : pairingUnitExcursion e
-  · rw [if_pos h,rejoiningWord_weight PairingExcursion.displacement h]
+  · rw [ite_eq_left h,rejoiningWord_weight PairingExcursion.displacement h]
     norm_num [PairingExcursion.displacement,PairingExcursion.firstFlags,PairingExcursion.secondFlags]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have h₁ : e ≠ .first 0 := fun he => h (Or.inl he)
     have h₂ : e ≠ .second 0 := fun he => h (Or.inr he)
     simp [rejoiningWordSwitch,h₁,h₂]
@@ -72,7 +74,7 @@ private theorem pairingSignCount_row :
     rw [tsum_eq_sum (s := ({PairingExcursion.first 0,PairingExcursion.second 0} : Finset PairingExcursion))]
     · rw [Finset.sum_pair (by decide)]
       simp only [l,f,pairingUnitExcursion,pairingExcursionWeight_unit.1,pairingExcursionWeight_unit.2,
-        true_or,or_true,if_true,htwo]
+        true_or,or_true,ite_true,htwo]
       rw [show (2 : ℝ≥0∞)⁻¹ = ENNReal.ofReal (1/2) from htwo,
         ← ENNReal.ofReal_pow (by norm_num : (0 : ℝ) ≤ 1/2),
         ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ (1/2)^3),
@@ -81,14 +83,14 @@ private theorem pairingSignCount_row :
       norm_num
     · intro e he
       have h : ¬ pairingUnitExcursion e := by simpa [pairingUnitExcursion] using he
-      simp only [l,if_neg h]
+      simp only [l,ite_eq_right h]
   have hg (e : PairingExcursion) : g e + l e = f e := by
     by_cases h : pairingUnitExcursion e
-    · simp only [g,l,if_pos h,pow_one,← mul_add]
+    · simp only [g,l,ite_eq_left h,pow_one,← mul_add]
       rw [htwo,← ENNReal.ofReal_add (by norm_num : (0 : ℝ) ≤ 1/2) (by norm_num),
         show (1/2 : ℝ)+1/2 = 1 by norm_num,ENNReal.ofReal_one,mul_one]
     · simp [g,l,h]
-  have hsum := ENNReal.tsum_add (f := g) (g := l)
+  have hsum := tsum_add (f := g) (g := l)
   rw [tsum_congr hg,pairingExcursionWeight_tsum,hl] at hsum
   have htop : (∑' e, g e) ≠ ∞ := by
     apply ne_top_of_le_ne_top ENNReal.one_ne_top
@@ -116,11 +118,13 @@ theorem pairingSignCount_lower_tail (n : ℕ) :
     simp only [f,Finset.prod_mul_distrib, pairingSignCount,Finset.card_filter,Finset.prod_pow_eq_pow_sum]
   calc
     _ ≤ ∑' w : Fin n → PairingExcursion, (∏ i, f (w i)) * (2 : ℝ≥0∞)^K := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro w
+      change (if pairingSignCount w < K then ∏ i, pairingExcursionWeight (w i) else 0) ≤
+        (∏ i, f (w i)) * (2 : ℝ≥0∞)^K
       rw [hprod,mul_assoc]
       by_cases h : pairingSignCount w < K
-      · rw [if_pos h,show r^pairingSignCount w = ((2 : ℝ≥0∞)^pairingSignCount w)⁻¹ by
+      · rw [ite_eq_left h,show r^pairingSignCount w = ((2 : ℝ≥0∞)^pairingSignCount w)⁻¹ by
           rw [← ENNReal.inv_pow]]
         have hp := pow_le_pow_right₀ (by norm_num : (1 : ℝ≥0∞) ≤ 2) h.le
         have hd : 1 ≤ ((2 : ℝ≥0∞)^pairingSignCount w)⁻¹*(2 : ℝ≥0∞)^K := by
@@ -130,7 +134,7 @@ theorem pairingSignCount_lower_tail (n : ℕ) :
             _ ≤ _ := by gcongr
         conv_lhs => rw [← mul_one (∏ i, pairingExcursionWeight (w i))]
         gcongr
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         exact zero_le
     _ = (ENNReal.ofReal (7/8))^n*(2 : ℝ≥0∞)^K := by
       rw [ENNReal.tsum_mul_right,finiteWordWeights_tsum,pairingSignCount_row]

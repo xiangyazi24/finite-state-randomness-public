@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.LimitProfiles
-import Agafonov.Kamae1973.PaintingSchedule
-import Agafonov.Kamae1973.FiniteLawCalculus
-import Mathlib.Data.Nat.Nth
+module
+public import Agafonov.Kamae1973.LimitProfiles
+public import Agafonov.Kamae1973.PaintingSchedule
+public import Agafonov.Kamae1973.FiniteLawCalculus
+public import Mathlib.Data.Nat.Nth
+@[expose] public section
 
 /-!
 # Fast endpoint extraction inside a limit profile

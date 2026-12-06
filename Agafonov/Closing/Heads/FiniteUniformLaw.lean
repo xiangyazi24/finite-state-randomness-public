@@ -1,6 +1,8 @@
-import Mathlib.Probability.Distributions.Uniform
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+module
+public import Mathlib.Probability.Distributions.Uniform
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+@[expose] public section
 
 /-!
 # Counting events under finite uniform laws
@@ -20,13 +22,17 @@ noncomputable section
 
 /-- Uniform probability on a nonempty finite measurable type. -/
 def finiteUniformLaw (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A] : Measure A :=
-  (PMF.uniformOfFintype A).toMeasure
+  Measure.uniformOfFinset (Finset.univ : Finset A)
 
 /-- The uniform finite measure has total mass one. -/
 instance (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A] :
     IsProbabilityMeasure (finiteUniformLaw A) := by
-  unfold finiteUniformLaw
-  infer_instance
+  constructor
+  rw [finiteUniformLaw, Measure.uniformOfFinset, sum_apply]
+  simp only [smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul,
+    mul_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
+    (ENNReal.natCast_ne_top _)
 
 /-- An event's uniform probability is its cardinality divided by the
 cardinality of the finite sample space. -/
@@ -34,21 +40,17 @@ theorem finiteUniform_event {A : Type*} [Fintype A] [Nonempty A]
     [MeasurableSpace A] [MeasurableSingletonClass A] (P : A → Prop) :
     finiteUniformLaw A {a | P a} =
       ((Finset.univ.filter P).card : ℝ≥0∞)*(Fintype.card A : ℝ≥0∞)⁻¹ := by
-  unfold finiteUniformLaw
-  rw [PMF.toMeasure_apply_fintype]
-  simp only [PMF.uniformOfFintype_apply,Set.indicator_apply,Set.mem_setOf_eq,
-    ← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
+  simp only [finiteUniformLaw, Measure.uniformOfFinset_apply, Set.mem_ofPred_eq,
+    Finset.card_univ, div_eq_mul_inv]
 
 /-- The common singleton masses determine the finite uniform law. -/
 theorem finiteUniform_eq_of_singletons {A : Type*} [Fintype A] [Nonempty A]
     [MeasurableSpace A] [MeasurableSingletonClass A] (μ : Measure A) [IsProbabilityMeasure μ]
     (h : ∀ a : A, μ {a} = (Fintype.card A : ℝ≥0∞)⁻¹) : μ = finiteUniformLaw A := by
-  symm
-  unfold finiteUniformLaw
-  apply (PMF.toMeasure_eq_iff_eq_toPMF (PMF.uniformOfFintype A) μ).2
-  apply PMF.ext
+  apply Measure.ext_of_singleton
   intro a
-  rw [PMF.uniformOfFintype_apply,Measure.toPMF_apply,h a]
+  rw [h a]
+  simp [finiteUniformLaw]
 
 /-- An exact double counting identity transports an event between
 one uniform space and a pair of uniform spaces. -/
@@ -61,8 +63,7 @@ theorem finiteUniform_prod_transfer {A B : Type*} [Fintype A] [Nonempty A]
       finiteUniformLaw A {a | T a} := by
   have hE : MeasurableSet {z : A × B | P z.1 z.2} := (Set.toFinite _).measurableSet
   have hμ (a : A) : finiteUniformLaw A {a} = (Fintype.card A : ℝ≥0∞)⁻¹ := by
-    unfold finiteUniformLaw
-    rw [PMF.toMeasure_apply_singleton _ a (measurableSet_singleton a),PMF.uniformOfFintype_apply]
+    simp [finiteUniformLaw]
   have h₀ : (Fintype.card B : ℝ≥0∞) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   rw [Measure.prod_apply hE,lintegral_fintype,finiteUniform_event]
   calc

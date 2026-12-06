@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformTupleCursor
-import Agafonov.Holzer.HeadsTrackCore
+module
+public import Agafonov.Holzer.UniformTupleCursor
+public import Agafonov.Holzer.HeadsTrackCore
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -82,11 +84,11 @@ theorem uniformCursorAction_selected {r k q : ℕ}
   classical
   unfold uniformCursorAction at hact
   by_cases h : ∃ a, HolzerEnabled H.instruction x.state (uniformCursorView b x) a
-  · simp only [dif_pos h] at hact
+  · simp only [dite_eq_left h] at hact
     have heq : h.choose = a := Option.some.inj hact
     subst a
     exact h.choose_spec
-  · simp only [dif_neg h] at hact
+  · simp only [dite_eq_right h] at hact
     cases hact
 
 private theorem uniformCursorAction_none_iff {r k q : ℕ}

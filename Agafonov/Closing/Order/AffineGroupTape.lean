@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.ActiveQueryMoments
-import Agafonov.Closing.Order.AffineGroupNormality
+module
+public import Agafonov.Closing.Order.ActiveQueryMoments
+public import Agafonov.Closing.Order.AffineGroupNormality
+@[expose] public section
 
 /-!
 # Independent words on disjoint affine groups
@@ -38,7 +40,7 @@ theorem affineGroupAddress_outside {r : ℕ} (hr : 0 < r) (g : Fin r → AffineF
     (ht : ∀ n i, (g i).cell n ≠ t) :
     affineGroupAddress hr g t = (Sum.inr t, ⟨0, hr⟩) := by
   unfold affineGroupAddress
-  exact dif_neg (fun ⟨a, ha⟩ => ht a.1 a.2 ha)
+  exact dite_eq_right (fun ⟨a, ha⟩ => ht a.1 a.2 ha)
 
 /-- Different physical cells never share both their label and their slot. -/
 theorem affineGroupAddress_injective {r : ℕ} (hr : 0 < r) (g : Fin r → AffineForm) :

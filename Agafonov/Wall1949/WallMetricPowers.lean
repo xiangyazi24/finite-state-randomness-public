@@ -1,17 +1,19 @@
-import Agafonov.Wall1949.WallFourierConverse
-import Agafonov.Wall1949.WallMetricSquareBound
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Algebra.Order.ToIntervalMod
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallFourierConverse
+public import Agafonov.Wall1949.WallMetricSquareBound
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Algebra.Order.ToIntervalMod
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Metric uniform distribution of exponential powers
@@ -143,7 +145,7 @@ private theorem wallMetric_bad_measure
       rw [← ofReal_measureReal hfin]
       apply ENNReal.ofReal_le_ofReal
       simpa only [div_eq_mul_inv] using hreal
-    simpa only [wallMetricBad, if_neg hj, E, A, b, C, μ] using henn
+    simpa only [wallMetricBad, ite_eq_right hj, E, A, b, C, μ] using henn
 
 /-- Summability of all square-index Chebyshev exceptional measures. -/
 private theorem wallMetric_bad_summable
@@ -162,7 +164,7 @@ private theorem wallMetric_bad_summable
         (volume.restrict (Ioc (k : ℝ) ((k : ℝ) + 1)))
           (wallMetricBad ρ h p j)) ≤
       ∑' j : ℕ, ENNReal.ofReal (C * (((j : ℝ) ^ 2)⁻¹)) := by
-    apply ENNReal.tsum_le_tsum
+    apply tsum_le_tsum
     intro j
     simpa only [C, mul_assoc] using
       wallMetric_bad_measure ρ hρ h hh k p j
@@ -202,7 +204,7 @@ private theorem wallMetric_square_ae_local
   have hbad :
       ¬ ((((j : ℝ) ^ 2) / ((p : ℝ) + 1)) ^ 2 ≤
         wallMetricEnergy ρ h (j ^ 2) x) := by
-    simpa only [wallMetricBad, if_neg hjne, Set.mem_setOf_eq] using hj
+    simpa only [wallMetricBad, ite_eq_right hjne, Set.mem_ofPred_eq] using hj
   have hlt :
       ‖wallWeylSum (fun n : ℕ => x * ρ ^ n) h (j ^ 2)‖ ^ 2 <
         (((j : ℝ) ^ 2) / ((p : ℝ) + 1)) ^ 2 :=
@@ -458,7 +460,7 @@ theorem wallMetric_countable_ae_UD
     (hR1 : ∀ ρ ∈ R, 1 < ρ) :
     ∀ᵐ x ∂MeasureTheory.volume,
       ∀ ρ ∈ R, WallUD (fun j : ℕ => x * ρ ^ j) := by
-  letI : Countable R := hR.to_subtype
+  let : Countable R := hR.to_subtype
   have hρ (ρ : R) :
       ∀ᵐ x ∂volume, WallUD (fun j : ℕ => x * (ρ : ℝ) ^ j) :=
     wallMetric_ae_UD (ρ : ℝ) (hR1 ρ ρ.property)

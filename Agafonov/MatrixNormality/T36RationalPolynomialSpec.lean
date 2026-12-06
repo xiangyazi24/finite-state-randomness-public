@@ -1,4 +1,6 @@
-import Agafonov.MatrixNormality.T36RationalPolynomialArray
+module
+public import Agafonov.MatrixNormality.T36RationalPolynomialArray
+@[expose] public section
 
 /-!
 # Rational polynomial specifications for Theorem 36
@@ -85,17 +87,17 @@ private theorem trim_idempotent (p : RatPolyArray) :
       by_cases h : trim as = [] ∧ a = 0
       · have hzero : trim (a :: as) = [] := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) = []
-          rw [if_pos h]
+          rw [ite_eq_left h]
         rw [hzero]
         rfl
       · have hcons : trim (a :: as) = a :: trim as := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) =
             a :: trim as
-          rw [if_neg h]
+          rw [ite_eq_right h]
         rw [hcons]
         change (if trim (trim as) = [] ∧ a = 0 then []
           else a :: trim (trim as)) = a :: trim as
-        rw [ih, if_neg h]
+        rw [ih, ite_eq_right h]
 
 /-- A nonzero trimmed polynomial has nonzero leading coefficient. -/
 private theorem lead_trim_ne_zero :
@@ -110,12 +112,12 @@ private theorem lead_trim_ne_zero :
       by_cases h : trim as = [] ∧ a = 0
       · have hzero : trim (a :: as) = [] := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) = []
-          rw [if_pos h]
+          rw [ite_eq_left h]
         exact False.elim (hp hzero)
       · have hcons : trim (a :: as) = a :: trim as := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) =
             a :: trim as
-          rw [if_neg h]
+          rw [ite_eq_right h]
         rw [hcons]
         cases hs : trim as with
         | nil =>
@@ -213,7 +215,7 @@ private theorem horner_divStep {R : Type*} [CommRing R]
         (add (shift qr.1) [lead t / lead d],
           sub t.dropLast (scale (lead t / lead d) d.dropLast))) =
           (trim (shift qr.1), t)
-      rw [if_pos hlt]
+      rw [ite_eq_left hlt]
     rw [hstep]
     change evalHorner f x (trim (shift qr.1)) *
         evalHorner f x d + evalHorner f x t =
@@ -232,7 +234,7 @@ private theorem horner_divStep {R : Type*} [CommRing R]
           sub t.dropLast (scale (lead t / lead d) d.dropLast))) =
           (add (shift qr.1) [k],
             sub t.dropLast (scale k d.dropLast))
-      rw [if_neg hlt]
+      rw [ite_eq_right hlt]
     have hpow : t.dropLast.length = d.dropLast.length := by
       simp only [List.length_dropLast]
       omega

@@ -1,11 +1,13 @@
-import Agafonov.Wall1949.WallInterleaving
-import Agafonov.Wall1949.WallTranslationMetric
-import Mathlib.Data.Set.Countable
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Wall1949.WallInterleaving
+public import Agafonov.Wall1949.WallTranslationMetric
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Radical bases and conditional failure of translation closure

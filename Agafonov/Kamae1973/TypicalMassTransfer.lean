@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.TypicalWordMass
-import Agafonov.Kamae1973.FiniteEntropy
+module
+public import Agafonov.Kamae1973.TypicalWordMass
+public import Agafonov.Kamae1973.FiniteEntropy
+@[expose] public section
 
 /-!
 # Transferring first-coordinate mass to typical words
@@ -176,14 +178,14 @@ theorem moveMassToGood_nonneg {U V : Type*}
   intro z
   unfold moveMassToGood
   by_cases hz : z.1 = uZero
-  · rw [if_pos hz]
+  · rw [ite_eq_left hz]
     exact add_nonneg (hp0 z)
       (Finset.sum_nonneg fun u _ => hp0 (u, z.2))
-  · rw [if_neg hz]
+  · rw [ite_eq_right hz]
     by_cases hgood : good z.1
-    · rw [if_pos hgood]
+    · rw [ite_eq_left hgood]
       exact hp0 z
-    · rw [if_neg hgood]
+    · rw [ite_eq_right hgood]
 
 /-- Moving bad first-coordinate mass fiberwise preserves total mass.  This is
 the normalization identity in Kamae (1973), Theorem 3, p. 139. -/

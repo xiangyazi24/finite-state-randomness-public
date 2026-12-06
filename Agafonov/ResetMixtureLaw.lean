@@ -1,4 +1,6 @@
-import Agafonov.BlockCapitalScore
+module
+public import Agafonov.BlockCapitalScore
+@[expose] public section
 
 namespace Agafonov
 open scoped BigOperators Classical

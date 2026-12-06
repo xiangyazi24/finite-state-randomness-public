@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.Theorem8Claims
-import Mathlib.Data.Nat.Choose.Basic
+module
+public import Agafonov.MultiheadLanguage.Theorem8Claims
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 
 /-!
 # Local arithmetic and transition laws for a comparison phase
@@ -57,10 +59,10 @@ private theorem phaseControl_val (K : ℕ) (hK : 3 ≤ K) (p : Fin (K - 3)) :
     · have hh : theorem8PhaseControlHead K hK p =
           theorem8InitialCandidateHead K hK := by
         unfold theorem8PhaseControlHead
-        rw [dif_neg hz, dif_pos ho]
+        rw [dite_eq_right hz, dite_eq_left ho]
       calc
         _ = K - 3 := congrArg Fin.val hh
-        _ = _ := by rw [if_neg hz, if_pos ho]
+        _ = _ := by rw [ite_eq_right hz, ite_eq_left ho]
     · unfold theorem8PhaseControlHead
       simp [hz, ho]
 
@@ -73,12 +75,12 @@ theorem theorem8PhaseCandidate_ne_control (K : ℕ) (hK : 3 ≤ K)
   have hv := congrArg (fun h : Fin K => h.val) heq
   rw [phaseCandidate_val, phaseControl_val] at hv
   by_cases hz : p.val = 0
-  · simp only [if_pos hz] at hv
+  · simp only [ite_eq_left hz] at hv
     omega
   · by_cases ho : p.val = 1
-    · simp only [if_neg hz, if_pos ho] at hv
+    · simp only [ite_eq_right hz, ite_eq_left ho] at hv
       omega
-    · simp only [if_neg hz, if_neg ho] at hv
+    · simp only [ite_eq_right hz, ite_eq_right ho] at hv
       omega
 
 /-- An ordinary head at or after the phase index is not the candidate head. -/
@@ -91,9 +93,9 @@ theorem theorem8OrdinaryHead_ne_candidate (K : ℕ) (hK : 3 ≤ K)
     congrArg (fun h : Fin K => h.val) heq
   rw [phaseCandidate_val] at hv
   by_cases hz : p.val = 0
-  · rw [if_pos hz] at hv
+  · rw [ite_eq_left hz] at hv
     omega
-  · rw [if_neg hz] at hv
+  · rw [ite_eq_right hz] at hv
     omega
 
 /-- An ordinary head at or after the phase index is not the control head. -/
@@ -106,12 +108,12 @@ theorem theorem8OrdinaryHead_ne_control (K : ℕ) (hK : 3 ≤ K)
     congrArg (fun h : Fin K => h.val) heq
   rw [phaseControl_val] at hv
   by_cases hz : p.val = 0
-  · rw [if_pos hz] at hv
+  · rw [ite_eq_left hz] at hv
     omega
   · by_cases ho : p.val = 1
-    · simp only [if_neg hz, if_pos ho] at hv
+    · simp only [ite_eq_right hz, ite_eq_left ho] at hv
       omega
-    · simp only [if_neg hz, if_neg ho] at hv
+    · simp only [ite_eq_right hz, ite_eq_right ho] at hv
       omega
 
 /-- The phase-control counter advances within a macrostep and resets at its end. -/
@@ -368,7 +370,7 @@ private theorem phaseStart_clock (K n : ℕ) (hK : 3 ≤ K) (p : ℕ)
     (h : Fin K) (hh : h.val = K - 1) :
     theorem8PhaseStart K n hK p h = theorem8Length K n := by
   unfold theorem8PhaseStart
-  rw [if_pos hh]
+  rw [ite_eq_left hh]
 
 private theorem phaseStart_initControl (K n : ℕ) (hK : 3 ≤ K) (p : ℕ)
     (h : Fin K) (hh : h.val = K - 2) :
@@ -376,7 +378,7 @@ private theorem phaseStart_initControl (K n : ℕ) (hK : 3 ≤ K) (p : ℕ)
       (if p = 0 then theorem8Tail K n else theorem8Length K n) := by
   have hn : h.val ≠ K - 1 := by omega
   unfold theorem8PhaseStart
-  rw [if_neg hn, if_pos hh]
+  rw [ite_eq_right hn, ite_eq_left hh]
 
 private theorem phaseStart_initCandidate (K n : ℕ) (hK : 3 ≤ K) (p : ℕ)
     (h : Fin K) (hh : h.val = K - 3) :
@@ -386,7 +388,7 @@ private theorem phaseStart_initCandidate (K n : ℕ) (hK : 3 ≤ K) (p : ℕ)
   have hn : h.val ≠ K - 1 := by omega
   have hn' : h.val ≠ K - 2 := by omega
   unfold theorem8PhaseStart
-  rw [if_neg hn, if_neg hn', if_pos hh]
+  rw [ite_eq_right hn, ite_eq_right hn', ite_eq_left hh]
 
 private theorem phaseStart_ordinary (K n : ℕ) (hK : 3 ≤ K) (p : ℕ)
     (h : Fin K) (hh : h.val < K - 3) :
@@ -398,7 +400,7 @@ private theorem phaseStart_ordinary (K n : ℕ) (hK : 3 ≤ K) (p : ℕ)
   have hn' : h.val ≠ K - 2 := by omega
   have hn'' : h.val ≠ K - 3 := by omega
   unfold theorem8PhaseStart
-  rw [if_neg hn, if_neg hn', if_neg hn'']
+  rw [ite_eq_right hn, ite_eq_right hn', ite_eq_right hn'']
 
 theorem phaseStart_candidate_pair (K n : ℕ) (hK : 3 ≤ K)
     (p : Fin (K - 3)) :
@@ -412,11 +414,11 @@ theorem phaseStart_candidate_pair (K n : ℕ) (hK : 3 ≤ K)
     phaseCandidate_val K hK p
   have hp : p.val < K - 3 := p.isLt
   by_cases hz : p.val = 0
-  · have hh : h.val = K - 3 := hv.trans (if_pos hz)
+  · have hh : h.val = K - 3 := hv.trans (ite_eq_left hz)
     rw [phaseStart_initCandidate K n hK p.val h hh,
       phaseStart_initCandidate K n hK (p.val + 1) h hh]
     simp [hz, theorem8Start, theorem8Triangular]
-  · have hh : h.val = p.val - 1 := hv.trans (if_neg hz)
+  · have hh : h.val = p.val - 1 := hv.trans (ite_eq_right hz)
     have hord : h.val < K - 3 := by omega
     have he : h.val + 1 = p.val := by omega
     have hle : p.val ≤ h.val + 1 := by omega
@@ -424,7 +426,7 @@ theorem phaseStart_candidate_pair (K n : ℕ) (hK : 3 ≤ K)
     have htwo : p.val + 1 = h.val + 2 := by omega
     rw [phaseStart_ordinary K n hK p.val h hord,
       phaseStart_ordinary K n hK (p.val + 1) h hord,
-      if_pos hle, if_neg hnle, if_pos htwo]
+      ite_eq_left hle, ite_eq_right hnle, ite_eq_left htwo]
     simp only [theorem8Start, he, theorem8Triangular_succ p.val, Nat.add_assoc]
 
 theorem phaseStart_control_pair (K n : ℕ) (hK : 3 ≤ K)
@@ -440,19 +442,19 @@ theorem phaseStart_control_pair (K n : ℕ) (hK : 3 ≤ K)
     phaseControl_val K hK p
   have hp : p.val < K - 3 := p.isLt
   by_cases hz : p.val = 0
-  · have hh : h.val = K - 2 := hv.trans (if_pos hz)
+  · have hh : h.val = K - 2 := hv.trans (ite_eq_left hz)
     rw [phaseStart_initControl K n hK p.val h hh,
       phaseStart_initControl K n hK (p.val + 1) h hh]
     simp [hz]
   · by_cases ho : p.val = 1
     · have hh : h.val = K - 3 := by
-        rw [if_neg hz, if_pos ho] at hv
+        rw [ite_eq_right hz, ite_eq_left ho] at hv
         exact hv
       rw [phaseStart_initCandidate K n hK p.val h hh,
         phaseStart_initCandidate K n hK (p.val + 1) h hh]
       simp [ho]
     · have hh : h.val = p.val - 2 := by
-        rw [if_neg hz, if_neg ho] at hv
+        rw [ite_eq_right hz, ite_eq_right ho] at hv
         exact hv
       have hord : h.val < K - 3 := by omega
       have hnle : ¬ p.val ≤ h.val + 1 := by omega
@@ -461,7 +463,7 @@ theorem phaseStart_control_pair (K n : ℕ) (hK : 3 ≤ K)
       have hne : p.val + 1 ≠ h.val + 2 := by omega
       rw [phaseStart_ordinary K n hK p.val h hord,
         phaseStart_ordinary K n hK (p.val + 1) h hord,
-        if_neg hnle, if_pos he, if_neg hnle', if_neg hne]
+        ite_eq_right hnle, ite_eq_left he, ite_eq_right hnle', ite_eq_right hne]
 
 theorem phaseStart_ordinary_pair (K n : ℕ) (hK : 3 ≤ K)
     (p : Fin (K - 3)) (h : Fin K) (ha : p.val ≤ h.val ∧ h.val < K - 3) :
@@ -472,7 +474,7 @@ theorem phaseStart_ordinary_pair (K n : ℕ) (hK : 3 ≤ K)
   have hc : p.val + 1 ≤ h.val + 1 := by omega
   rw [phaseStart_ordinary K n hK p.val h ha.2,
     phaseStart_ordinary K n hK (p.val + 1) h ha.2,
-    if_pos hb, if_pos hc]
+    ite_eq_left hb, ite_eq_left hc]
   apply Prod.ext
   · change theorem8Block n * (1 + theorem8Triangular (h.val + 1) + p.val) =
       phaseOrdBase n p.val h.val
@@ -506,28 +508,28 @@ theorem phaseStart_inactive_pair (K n : ℕ) (hK : 3 ≤ K)
     · have hz : p.val ≠ 0 := by
         intro he
         apply hnd
-        rw [if_pos he]
+        rw [ite_eq_left he]
         exact hinit
       have hz' : p.val + 1 ≠ 0 := by omega
       rw [phaseStart_initControl K n hK p.val h hinit,
         phaseStart_initControl K n hK (p.val + 1) h hinit,
-        if_neg hz, if_neg hz']
+        ite_eq_right hz, ite_eq_right hz']
     · by_cases hinit' : h.val = K - 3
       · have hz : p.val ≠ 0 := by
           intro he
           apply hnc
-          rw [if_pos he]
+          rw [ite_eq_left he]
           exact hinit'
         have ho : p.val ≠ 1 := by
           intro he
           apply hnd
-          rw [if_neg hz, if_pos he]
+          rw [ite_eq_right hz, ite_eq_left he]
           exact hinit'
         have hz' : p.val + 1 ≠ 0 := by omega
         have ho' : p.val + 1 ≠ 1 := by omega
         rw [phaseStart_initCandidate K n hK p.val h hinit',
           phaseStart_initCandidate K n hK (p.val + 1) h hinit',
-          if_neg hz, if_neg ho, if_neg hz', if_neg ho']
+          ite_eq_right hz, ite_eq_right ho, ite_eq_right hz', ite_eq_right ho']
       · have hsmall : h.val < K - 3 := by omega
         have hlt : h.val < p.val := by
           by_contra hn
@@ -536,20 +538,20 @@ theorem phaseStart_inactive_pair (K n : ℕ) (hK : 3 ≤ K)
         have hn : p.val ≠ h.val + 1 := by
           intro he
           apply hnc
-          rw [if_neg hz]
+          rw [ite_eq_right hz]
           omega
         have hn' : p.val ≠ h.val + 2 := by
           intro he
           have ho : p.val ≠ 1 := by omega
           apply hnd
-          rw [if_neg hz, if_neg ho]
+          rw [ite_eq_right hz, ite_eq_right ho]
           omega
         have hle : ¬ p.val ≤ h.val + 1 := by omega
         have hle' : ¬ p.val + 1 ≤ h.val + 1 := by omega
         have he' : p.val + 1 ≠ h.val + 2 := by omega
         rw [phaseStart_ordinary K n hK p.val h hsmall,
           phaseStart_ordinary K n hK (p.val + 1) h hsmall,
-          if_neg hle, if_neg hn', if_neg hle', if_neg he']
+          ite_eq_right hle, ite_eq_right hn', ite_eq_right hle', ite_eq_right he']
 
 
 end Agafonov.MultiheadLanguage

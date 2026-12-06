@@ -1,4 +1,6 @@
-import Agafonov.MultiheadHierarchyCommon
+module
+public import Agafonov.MultiheadHierarchyCommon
+@[expose] public section
 
 /-!
 # The hierarchy stream is the repaired transform
@@ -24,12 +26,12 @@ theorem transformSubset_univ {h : ℕ} (A : MultiheadRepairedMachine.Schedule h)
     by_cases hn : n = 0
     · simp [hn]
     · by_cases hm : n % A.period = 0
-      · simp only [hn, hm, dif_neg, dif_pos, not_false_eq_true]
+      · simp only [hn, hm, dite_eq_right, dite_eq_left, not_false_eq_true]
         rw [← Finset.sum_coe_sort Finset.univ
           (fun i : Fin h => A.transform S (n / A.period * A.rate i))]
         refine Finset.sum_congr rfl fun j _ => ?_
         exact ih _ (A.copy_lt (Nat.pos_of_ne_zero hn) hm _)
-      · simp only [hn, hm, dif_neg, not_false_eq_true]
+      · simp only [hn, hm, dite_eq_right, not_false_eq_true]
         rfl
 
 /-- The binary hierarchy stream of a Boolean source is the repaired transform of the encoded

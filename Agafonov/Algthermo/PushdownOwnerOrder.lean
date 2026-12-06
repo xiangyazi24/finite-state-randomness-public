@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownSlices
+module
+public import Agafonov.Algthermo.PushdownSlices
+@[expose] public section
 
 /-! Owner order and separation of distinct slices cut from one residue. -/
 

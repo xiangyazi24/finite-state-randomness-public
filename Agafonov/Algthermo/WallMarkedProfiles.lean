@@ -1,11 +1,13 @@
-import Agafonov.Algthermo.HardWallDimension
-import Agafonov.Algthermo.EquilibriumDimension
-import Agafonov.Kamae1973.MarginalProfiles
-import Agafonov.Kamae1973.FiniteLawFactorEntropy
-import Agafonov.Kamae1973.EmpiricalObservables
-import Agafonov.AdaptiveMultihead
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.List.TakeDrop
+module
+public import Agafonov.Algthermo.HardWallDimension
+public import Agafonov.Algthermo.EquilibriumDimension
+public import Agafonov.Kamae1973.MarginalProfiles
+public import Agafonov.Kamae1973.FiniteLawFactorEntropy
+public import Agafonov.Kamae1973.EmpiricalObservables
+public import Agafonov.AdaptiveMultihead
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.List.TakeDrop
+@[expose] public section
 
 /-!
 # Finite reconstruction of wall marks
@@ -186,7 +188,7 @@ theorem wallProfile_invalid_zero (x : ℕ → Fin 2) (hx : StaysAboveWall x)
   have hne : (atTop ⊓ Filter.principal S).NeBot := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
-  letI : NeBot (atTop ⊓ Filter.principal S) := hne
+  let : NeBot (atTop ⊓ Filter.principal S) := hne
   have he : (fun N => empiricalLaw (wallLift x) N n w) = fun _ => (0 : ℝ) :=
     funext fun N => wallEmpirical_invalid_zero x hx N n w hw
   have h := hμ.2 n w

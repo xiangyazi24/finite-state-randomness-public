@@ -1,7 +1,9 @@
-import Agafonov.ADSDBoundarySupportRestriction
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.ADSDBoundarySupportRestriction
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Finite rational codes for the boundary support face

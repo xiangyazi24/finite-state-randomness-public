@@ -1,8 +1,10 @@
-import Agafonov.Closing.Heads.BlindBlockRecords
-import Agafonov.Closing.Heads.BlindFinitePermission
-import Agafonov.Closing.Heads.BlindCenteredTail
-import Agafonov.Closing.Heads.BlindPredictableMaximum
-import Agafonov.Closing.Heads.BlindStageTargetMean
+module
+public import Agafonov.Closing.Heads.BlindBlockRecords
+public import Agafonov.Closing.Heads.BlindFinitePermission
+public import Agafonov.Closing.Heads.BlindCenteredTail
+public import Agafonov.Closing.Heads.BlindPredictableMaximum
+public import Agafonov.Closing.Heads.BlindStageTargetMean
+@[expose] public section
 
 /-!
 # Joint finite maximal tests for centered stage scores
@@ -29,7 +31,7 @@ theorem blindFiniteStage_pilot_preserving (H N d : ℕ) (hH : N/2 ≤ H) (hd : 0
       Fin.addCases (fun i : Fin (N/2) => z.1.2 ⟨i.val,i.isLt.trans_le hH⟩) z.2)
       (finiteUniformLaw (BlindFiniteStageSample H N d))
       (finiteUniformLaw (Fin (N/2+4*N) → Fin 2)) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let A := Fin (N/2-5) → Fin (2*d)
   let B := Fin H → Fin 2
   let C := Fin (4*N) → Fin 2
@@ -68,7 +70,7 @@ theorem blindFinitePilot_centered_tail {H N d : ℕ} (hH : N/2 ≤ H) (hd : 0 < 
       let pilot := blindTransportPilot old (finiteEmissionDraws z.1.2) (finiteEmissionDraws z.2) N
       ∃ n ≤ D, V < |∑ i ∈ Finset.range n, coeff pilot (N+i)*bitSign (pilot (N+i))|} ≤
       (2*(D+1 : ℕ) : ℝ≥0∞)*ENNReal.ofReal (Real.exp (-V^2/(2*(D : ℝ)))) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   intro D
   let f (x : ℕ → Fin 2) (i : ℕ) := -coeff (fun j => if j < N then old j else x (j-N)) (N+i)
   have hf (x : ℕ → Fin 2) (i : ℕ) : |f x i| ≤ 1 := by unfold f; rw [abs_neg]; exact hcoeff _ _
@@ -78,8 +80,8 @@ theorem blindFinitePilot_centered_tail {H N d : ℕ} (hH : N/2 ≤ H) (hd : 0 < 
     apply hpref
     intro j hj
     by_cases H' : j < N
-    · simp only [if_pos H']
-    · rw [if_neg H',if_neg H',h _ (by omega)]
+    · simp only [ite_eq_left H']
+    · rw [ite_eq_right H',ite_eq_right H',h _ (by omega)]
   let P (v : Fin D → Fin 2) : Prop := ∃ n ≤ D,
     V < |∑ i ∈ Finset.range n, f (finiteEmissionDraws v) i*kernelLetterSign (finiteEmissionDraws v i)|
   have hE : {x : ℕ → Fin 2 | ∃ n ≤ D, V < |∑ i ∈ Finset.range n, f x i*kernelLetterSign (x i)|} =
@@ -93,8 +95,8 @@ theorem blindFinitePilot_centered_tail {H N d : ℕ} (hH : N/2 ≤ H) (hd : 0 < 
       intro i hi
       have hi' := (Finset.mem_range.mp hi).trans_le hn
       rw [hpred x (finiteEmissionDraws (fun j : Fin D => x j.val)) i
-        (fun j hj => by simp only [finiteEmissionDraws,dif_pos (hj.trans hi')])]
-      simp only [finiteEmissionDraws,dif_pos hi']
+        (fun j hj => by simp only [finiteEmissionDraws,dite_eq_left (hj.trans hi')])]
+      simp only [finiteEmissionDraws,dite_eq_left hi']
     exact ⟨fun ⟨n,hn,hv⟩ => ⟨n,hn,he n hn ▸ hv⟩,fun ⟨n,hn,hv⟩ => ⟨n,hn,(he n hn).symm ▸ hv⟩⟩
   have hmass := blindPredictable_prefix_sum_tail D f hf hpred V hV
   rw [hE,fairRoot_finiteVector_event] at hmass
@@ -111,15 +113,15 @@ theorem blindFinitePilot_centered_tail {H N d : ℕ} (hH : N/2 ≤ H) (hd : 0 < 
     let v := finiteEmissionDraws (read z)
     have hv (i : ℕ) (hi : i < D) : x (N+i) = v i := by
       unfold x blindTransportPilot v finiteEmissionDraws read
-      rw [if_neg (by omega : ¬ N+i < N),dif_pos hi]
+      rw [ite_eq_right (by omega : ¬ N+i < N),dite_eq_left hi]
       by_cases h : i < N/2
-      · rw [if_pos (Nat.add_lt_add_left h N)]
-        simp only [Nat.add_sub_cancel_left,dif_pos (h.trans_le hH)]
+      · rw [ite_eq_left (Nat.add_lt_add_left h N)]
+        simp only [Nat.add_sub_cancel_left,dite_eq_left (h.trans_le hH)]
         have he : (⟨i,hi⟩ : Fin D) = (⟨i,h⟩ : Fin (N/2)).castAdd (4*N) := rfl
         rw [he,Fin.addCases_left]
       · have h' : i-N/2 < 4*N := by dsimp [D] at hi; omega
-        rw [if_neg (by omega : ¬ N+i < N+N/2)]
-        rw [show N+i-(N+N/2) = i-N/2 by omega,dif_pos h']
+        rw [ite_eq_right (by omega : ¬ N+i < N+N/2)]
+        rw [show N+i-(N+N/2) = i-N/2 by omega,dite_eq_left h']
         have he : (⟨i,hi⟩ : Fin D) = (⟨i-N/2,h'⟩ : Fin (4*N)).natAdd (N/2) := Fin.ext (by dsimp; omega)
         rw [he,Fin.addCases_right]
     have hp (i : ℕ) (hi : i < D) : coeff x (N+i) =
@@ -127,8 +129,8 @@ theorem blindFinitePilot_centered_tail {H N d : ℕ} (hH : N/2 ≤ H) (hd : 0 < 
       apply hpref
       intro j hj
       by_cases h : j < N
-      · simp only [if_pos h,x,blindTransportPilot]
-      · rw [if_neg h,← hv (j-N) (by omega),Nat.add_sub_of_le (by omega)]
+      · simp only [ite_eq_left h,x,blindTransportPilot]
+      · rw [ite_eq_right h,← hv (j-N) (by omega),Nat.add_sub_of_le (by omega)]
     have he (n : ℕ) (hn : n ≤ D) :
       (∑ i ∈ Finset.range n, coeff x (N+i)*bitSign (x (N+i))) =
         ∑ i ∈ Finset.range n, f v i*kernelLetterSign (v i) := by
@@ -171,7 +173,7 @@ theorem blindFiniteTarget_centered_tail {m H N d : ℕ} (k : Fin m → ℕ) (F :
     finiteUniformLaw (BlindFiniteStageSample H N d)
       {z | ∃ n ≤ L, V < |blindFiniteTargetTrace k F hH old b R coeff z n|} ≤
       (2*(L+1 : ℕ) : ℝ≥0∞)*ENNReal.ofReal (Real.exp (-V^2/(8*(L : ℝ)))) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   intro L
   let A := Fin L → Fin (2*d)
   let B := Fin H → Fin 2

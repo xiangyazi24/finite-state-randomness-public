@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.TropicalComponentGibbs
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Card
+module
+public import Agafonov.Algthermo.TropicalComponentGibbs
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 /-!
 # Reachability ranks and cyclic components

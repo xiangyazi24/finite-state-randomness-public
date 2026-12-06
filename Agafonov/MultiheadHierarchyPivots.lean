@@ -1,10 +1,12 @@
-import Agafonov.MultiheadPrimeArithmetic
-import Agafonov.MultiheadSequenceMap
-import Mathlib.Data.Rat.Floor
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadPrimeArithmetic
+public import Agafonov.MultiheadSequenceMap
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-! Theorem 5.1 and Lemma 5.5 of *Multi-Head Finite-State Dimension*
 (Huang, Li, Lutz, Lutz, arXiv:2509.22912v2): finite eligible counts
 and separated positive pivot indices from p-adic decompositions. -/

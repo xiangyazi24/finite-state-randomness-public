@@ -1,6 +1,8 @@
-import Agafonov.PositiveGambler
-import Agafonov.StreamBlockCounts
-import Mathlib.Data.Fintype.Pi
+module
+public import Agafonov.PositiveGambler
+public import Agafonov.StreamBlockCounts
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 namespace Agafonov
 open scoped BigOperators

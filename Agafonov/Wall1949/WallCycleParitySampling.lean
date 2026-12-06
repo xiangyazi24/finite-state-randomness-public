@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallGreedyOrbit
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallGreedyOrbit
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Parity and nonoverlapping windows in Wall's greedy cycle

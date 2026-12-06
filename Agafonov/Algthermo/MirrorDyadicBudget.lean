@@ -1,6 +1,8 @@
 
-import Agafonov.Algthermo.MirrorMacroWeights
-import Mathlib.Algebra.Order.Ring.Pow
+module
+public import Agafonov.Algthermo.MirrorMacroWeights
+public import Mathlib.Algebra.Order.Ring.Pow
+@[expose] public section
 
 namespace Agafonov.Algthermo.Storage
 open scoped BigOperators Classical
@@ -23,7 +25,7 @@ theorem macroPositionWeight_full_ge {k : ℕ} (hk : 0<k) (ε : ℚ)
     have hcard : (S.erase j).card = k-1 := by simp [S]
     have hprod : (1/2 : ℚ)^(k-1) ≤ ∏ i ∈ S.erase j, W i := by
       rw [← hcard, ← Finset.prod_const]
-      exact Finset.prod_le_prod (fun _ _ => by norm_num) hg
+      exact Finset.prod_le_prod₀ (fun _ _ => by norm_num) hg
     change _ ≤ ∏ i ∈ S, W i
     rw [← Finset.mul_prod_erase S W hjS]
     exact mul_le_mul (macroPositionWeight_ge_eps ε he v a j) hprod
@@ -32,7 +34,7 @@ theorem macroPositionWeight_full_ge {k : ℕ} (hk : 0<k) (ε : ℚ)
     have ht : (1/2 : ℚ)^k ≤ ∏ i : Fin k, W i := by
       calc
         (1/2 : ℚ)^k = ∏ _ : Fin k, (1/2 : ℚ) := by simp
-        _ ≤ ∏ i : Fin k, W i := Finset.prod_le_prod (fun _ _ => by norm_num) (fun i _ => hg i)
+        _ ≤ ∏ i : Fin k, W i := Finset.prod_le_prod₀ (fun _ _ => by norm_num) (fun i _ => hg i)
     have hh : k-1+1=k := by omega
     calc
       ε*(1/2 : ℚ)^(k-1) ≤ (1/2 : ℚ)*(1/2 : ℚ)^(k-1) :=

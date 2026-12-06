@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FairCountAtoms
-import Mathlib.MeasureTheory.Measure.Prod
+module
+public import Agafonov.Closing.Heads.FairCountAtoms
+public import Mathlib.MeasureTheory.Measure.Prod
+@[expose] public section
 
 /-!
 # Atom bounds across revealed choices

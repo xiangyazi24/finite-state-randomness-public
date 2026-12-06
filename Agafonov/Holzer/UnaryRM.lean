@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UnaryDigits
-import Mathlib.Data.Nat.Nth
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Data.Nat.PrimeFin
+module
+public import Agafonov.Holzer.UnaryDigits
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.NumberTheory.PrimeCounting
+public import Mathlib.Data.Nat.PrimeFin
+@[expose] public section
 
 /-!
 # A register/slot machine compiled to counter head programs
@@ -193,7 +195,7 @@ noncomputable def primeLayout (S R : ℕ) : RegLayout (S + 2) R where
   hne := aIdx_ne_s S
   p := fun i => Nat.nth Nat.Prime i.val
   hp := fun i => Nat.prime_nth_prime i.val
-  hinj := fun _ _ h => Fin.ext (Nat.nth_injective Nat.infinite_setOf_prime h)
+  hinj := fun _ _ h => Fin.ext (Nat.nth_injective Nat.infinite_setOfPred_prime h)
 
 /-- The counter vector of a state. -/
 noncomputable def rmCnt {R S : ℕ} (st : RMState R S) : Fin (S + 2) → ℕ := fun i =>
@@ -240,7 +242,7 @@ theorem enc_le_pow {S R B W : ℕ}
   unfold RegLayout.enc
   calc ∏ i, (primeLayout S R).p i ^ r i
       ≤ ∏ i, (primeLayout S R).p i ^ W :=
-        Finset.prod_le_prod (fun i _ => Nat.zero_le _)
+        Finset.prod_le_prod
           (fun i _ => Nat.pow_le_pow_right ((primeLayout S R).hp i).pos (hr i))
     _ = (∏ i, (primeLayout S R).p i) ^ W := Finset.prod_pow _ _ _
     _ ≤ B ^ W := Nat.pow_le_pow_left hBp W

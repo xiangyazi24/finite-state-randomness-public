@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.LetterMeasureFacts
-import Mathlib.Probability.ProductMeasure
+module
+public import Agafonov.Kamae1973.LetterMeasureFacts
+public import Mathlib.Probability.ProductMeasure
+@[expose] public section
 
 /-!
 # Coordinates of the random fill
@@ -24,7 +26,7 @@ theorem randomFill_at_selected
   classical
   have hj : τ j ∈ Set.range τ := ⟨j, rfl⟩
   unfold randomFill
-  rw [dif_pos hj]
+  rw [dite_eq_left hj]
   have hindex : Classical.choose hj = j := by
     apply hτ.injective
     exact Classical.choose_spec hj
@@ -39,7 +41,7 @@ theorem randomFill_at_unselected
     randomFill τ y z k = z k := by
   classical
   unfold randomFill
-  rw [dif_neg hk]
+  rw [dite_eq_right hk]
 
 /-- Composing the random fill with a strictly increasing selector recovers the
 prescribed selected stream exactly.  This is the coordinatewise preservation

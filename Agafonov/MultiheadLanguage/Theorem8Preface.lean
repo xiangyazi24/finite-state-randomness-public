@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.Theorem8Claims
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadLanguage.Theorem8Claims
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The preface of the cell-equation recognizer

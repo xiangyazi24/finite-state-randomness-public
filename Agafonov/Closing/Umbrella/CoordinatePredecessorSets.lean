@@ -1,11 +1,13 @@
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.SupportAutomaton
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.SupportAutomaton
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Coordinate reachability and predecessor sets

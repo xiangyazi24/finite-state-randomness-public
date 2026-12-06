@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallOVProduct
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+public import Agafonov.Wall1949.WallOVProduct
+public import Mathlib.Analysis.Real.Pi.Bounds
+@[expose] public section
 
 /-!
 # Resonant coefficients of the Wall products
@@ -101,16 +103,16 @@ private theorem patternFreq_le (b : ℝ) (hb : 0 ≤ b) (N : ℕ)
     intro i _
     have hi : (i : ℕ) < N + 1 := i.isLt
     have hfi : f (i : ℕ) = digitInt (s i) := by
-      simp only [f, dif_pos hi]
+      simp only [f, dite_eq_left hi]
     rw [hfi]
   rw [he]
   apply prefix_le b hb
   intro i
   by_cases h : i < N + 1
   · have := digitInt_abs_le (s ⟨i,h⟩)
-    simp only [f, dif_pos h]
+    simp only [f, dite_eq_left h]
     exact this
-  · simp only [f, dif_neg h]
+  · simp only [f, dite_eq_right h]
     simp
 
 /-- Each nonzero leading-residual branch costs at most a geometric term.
@@ -297,12 +299,12 @@ private theorem peel (b B : ℝ) (hb : 10 ≤ b) (hB : 0 ≤ B)
       have e₁ : x+((-1 : ℤ) : ℝ)*b^j-b^j = x+((-2 : ℤ) : ℝ)*b^j := by push_cast; ring
       have e₂ : x+((-1 : ℤ) : ℝ)*b^j+b^j = x := by push_cast; ring
       rw [hh,e₁,e₂]
-      simp only [if_neg (by decide : (-1 : ℤ) ≠ 0)]
+      simp only [ite_eq_right (by decide : (-1 : ℤ) ≠ 0)]
       convert hcost _ _ _ (mul_quarter_bound hI) h₁ (mul_quarter_bound h₂) using 1; ring_nf
     · have h₁ := hbound (-1) (by decide)
       have h₂ := hbound 1 (by decide)
       rw [hh]
-      simp only [Int.cast_zero, zero_mul, add_zero, if_true, mul_one]
+      simp only [Int.cast_zero, zero_mul, add_zero, ite_true, mul_one]
       have e₁ : x-b^j = x+((-1 : ℤ) : ℝ)*b^j := by push_cast; ring
       have e₂ : x+b^j = x+((1 : ℤ) : ℝ)*b^j := by push_cast; ring
       rw [e₁,e₂]
@@ -312,7 +314,7 @@ private theorem peel (b B : ℝ) (hb : 10 ≤ b) (hB : 0 ≤ B)
       have e₁ : x+((1 : ℤ) : ℝ)*b^j-b^j = x := by push_cast; ring
       have e₂ : x+((1 : ℤ) : ℝ)*b^j+b^j = x+((2 : ℤ) : ℝ)*b^j := by push_cast; ring
       rw [hh,e₁,e₂]
-      simp only [if_neg (by decide : (1 : ℤ) ≠ 0)]
+      simp only [ite_eq_right (by decide : (1 : ℤ) ≠ 0)]
       convert hcost _ _ _ (mul_quarter_bound hI) h₁ (mul_quarter_bound h₂) using 1; ring_nf
 
 private theorem finite_ratio_error (b B : ℝ) (hb : 10 ≤ b) (hB : 0 ≤ B)

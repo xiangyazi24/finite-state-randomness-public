@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.RankPatchClock
-import Agafonov.Algthermo.NullKernelProgressions
+module
+public import Agafonov.Closing.Order.RankPatchClock
+public import Agafonov.Algthermo.NullKernelProgressions
+@[expose] public section
 
 /-!
 # Reindexing the affine group bias by selected ranks

@@ -1,7 +1,9 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Union
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Logic.Relation
+module
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Logic.Relation
+@[expose] public section
 
 /-!
 # Closed communicating classes of a finite transition graph

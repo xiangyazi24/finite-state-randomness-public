@@ -1,5 +1,7 @@
-import Agafonov.WeightedOccupationTypicality
-import Agafonov.NivenEquivalence
+module
+public import Agafonov.WeightedOccupationTypicality
+public import Agafonov.NivenEquivalence
+@[expose] public section
 
 /-! Transfer uniformly typical finite-word rewards to every weighted-normal input. -/
 namespace Agafonov

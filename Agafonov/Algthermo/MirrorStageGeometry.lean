@@ -1,6 +1,8 @@
 -- Agafonov/Algthermo/MirrorStageGeometry.lean
-import Agafonov.Algthermo.PushdownEntropy
-import Agafonov.NormalityDimension
+module
+public import Agafonov.Algthermo.PushdownEntropy
+public import Agafonov.NormalityDimension
+@[expose] public section
 
 /-!
 # Geometry of the lexicographic and mirrored stages

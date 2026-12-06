@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.FiniteTurnControl
-import Agafonov.Algthermo.PushdownSlices
+module
+public import Agafonov.Algthermo.FiniteTurnControl
+public import Agafonov.Algthermo.PushdownSlices
+@[expose] public section
 
 /-! Silent closures spend a bounded amount of time per exposed cell.
 A stack-height potential pays for the cells exposed by popping. -/
@@ -210,7 +212,7 @@ theorem silentClosure_budget (M : Pushdown) (c f : M.Config) (t : ℕ)
   change t + B * pushdownClockHeight M f ≤ B * pushdownClockHeight M c + E
   generalize h : pushdownClockHeight M c = n
   induction n using Nat.strong_induction_on generalizing c t with
-  | h n ih =>
+  | ind n ih =>
     rcases closure_split M c f t ht hf with ⟨hT,hH⟩ | ⟨d,g,hdt,hdB,hgc,hrem⟩
     · have hm := Nat.mul_le_mul_left B hH
       rw [Nat.mul_add, h] at hm
@@ -262,7 +264,7 @@ private theorem stable_trace_budget (M : Pushdown) (w : Word) {t r : ℕ} {f : M
   let A := clockReadCredit M
   change t + B * pushdownClockHeight M f ≤ B * pushdownClockHeight M M.start + A * (r+1)
   induction t using Nat.strong_induction_on generalizing r f with
-  | h t ih =>
+  | ind t ih =>
     cases r with
     | zero =>
       have h0 : M.control.trace w 0 = some (M.start,0) := rfl

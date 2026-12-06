@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformDescentDefs
-import Agafonov.Holzer.UniformFormulaLabels
+module
+public import Agafonov.Holzer.UniformDescentDefs
+public import Agafonov.Holzer.UniformFormulaLabels
+@[expose] public section
 
 /-!
 # Correctness of the numerical descent
@@ -112,12 +114,12 @@ theorem instrAt_disj_false {n : ℕ} (g k : HolzerFormula n) (h : ℕ) (a : Barr
 theorem negAt_ge {n : ℕ} (b r : ℕ) (P : ℕ → BarringtonInstruction n) (hb : 1 ≤ b) :
     uniformBarringtonNegAt b r P = uniformBarringtonIdentity := by
   unfold uniformBarringtonNegAt
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem negAt_zero {n : ℕ} (r : ℕ) (P : ℕ → BarringtonInstruction n) :
     uniformBarringtonNegAt 0 r P = P r := by
   unfold uniformBarringtonNegAt
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem andAt_ge {n : ℕ} (L b r : ℕ) (P Q : ℕ → BarringtonInstruction n)
     (hb : 4 ≤ b) : uniformBarringtonAndAt L b r P Q = uniformBarringtonIdentity := by
@@ -137,7 +139,7 @@ theorem instrAt_ge {n : ℕ} (h : ℕ) :
   induction h with
   | zero =>
       intro g a e j hj
-      rw [uniformBarringtonInstrAt, if_neg (by simp at hj; omega)]
+      rw [uniformBarringtonInstrAt, ite_eq_right (by simp at hj; omega)]
   | succ h ih =>
       intro g a e j hj
       have hL : 0 < 8 ^ h := Nat.pow_pos (by decide)
@@ -148,9 +150,9 @@ theorem instrAt_ge {n : ℕ} (h : ℕ) :
         omega
       cases g with
       | const c =>
-          rw [instrAt_const, if_neg (by omega)]
+          rw [instrAt_const, ite_eq_right (by omega)]
       | var i =>
-          rw [instrAt_var, if_neg (by omega)]
+          rw [instrAt_var, ite_eq_right (by omega)]
       | neg g1 =>
           rw [instrAt_neg]
           exact negAt_ge _ _ _ (by omega)
@@ -219,7 +221,7 @@ theorem descOr_instr {n : ℕ} (F : HolzerFormula n) (h : ℕ) (σ : DescState)
     rfl | rfl | rfl | rfl | rfl | hge
   · by_cases hr0 : r = 0
     · simp [descOr, descNodeInstr, uniformBarringtonOrAt, hr0]
-    · rw [descOr, if_neg hr0, hz]
+    · rw [descOr, ite_eq_right hr0, hz]
       simp [uniformBarringtonOrAt, hr0, descTwistInstr_identity]
   · simp [descOr, descMove, descNodeInstr, uniformBarringtonOrAt, hr, hk]
   · simp [descOr, descMove, descNodeInstr, uniformBarringtonOrAt, hl, hk]
@@ -240,7 +242,7 @@ theorem descStep_other (lab : ℕ → ℕ) (σ : DescState) (hk : σ.kst = false
     (hbig : ¬ σ.big < 8) (h3 : lab σ.p ≠ 3) (h4 : lab σ.p ≠ 4) (h5 : lab σ.p ≠ 5) :
     descStep lab σ = { σ with big := σ.big / 8 } := by
   unfold descStep
-  rw [if_neg (by simp [hk, hbig])]
+  rw [ite_eq_right (by simp [hk, hbig])]
   dsimp only
   split
   · next heq => exact absurd heq h3
@@ -300,7 +302,7 @@ theorem descStep_instr {n : ℕ} (F : HolzerFormula n) (h : ℕ) (σ : DescState
   by_cases hk : σ.kst = true
   · have hs : descStep (holzerFormulaLabel F) σ = { σ with big := σ.big / 8 } := by
       unfold descStep
-      rw [if_pos (Or.inl hk)]
+      rw [ite_eq_left (Or.inl hk)]
     rw [hs]
     simp [descNodeInstr, hk]
   · have hk' : σ.kst = false := by simpa using hk
@@ -342,9 +344,9 @@ theorem descStep_instr {n : ℕ} (F : HolzerFormula n) (h : ℕ) (σ : DescState
             rw [descStep_neg _ σ hk' hbig hlab, hL,
               descNodeInstr_some F σ (h + 1) _ hk' hp, instrAt_neg]
             by_cases hb0 : σ.j / 8 ^ h = 0
-            · rw [if_pos hb0, hb0, negAt_zero]
+            · rw [ite_eq_left hb0, hb0, negAt_zero]
               simp [descMove, descNodeInstr, hk', hl]
-            · rw [if_neg hb0, negAt_ge _ _ _ (Nat.one_le_iff_ne_zero.mpr hb0)]
+            · rw [ite_eq_right hb0, negAt_ge _ _ _ (Nat.one_le_iff_ne_zero.mpr hb0)]
               have hz := descNodeInstr_zero F { σ with p := 0, big := 8 ^ h } h rfl hk'
               rw [hz]
         | conj g1 g2 =>
@@ -477,7 +479,7 @@ theorem uniformDescentCorrect : UniformDescentCorrectStatement := by
       uniformBarringtonInstrAt (F n) (uniformBarringtonHeight C n) 1 false j := by
     simp [descNodeInstr, descInit, holzerFormulaAt_one]
   rw [hn]
-  simp only [descInit, descTwistInstr, Bool.false_eq_true, if_false]
+  simp only [descInit, descTwistInstr, Bool.false_eq_true, ite_false]
   unfold uniformStreamDescriptor uniformFamilyDescriptor uniformBarringtonFamilyInstrAt
   split_ifs with hj
   · rfl

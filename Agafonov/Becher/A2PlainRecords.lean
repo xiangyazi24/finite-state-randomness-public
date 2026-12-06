@@ -1,5 +1,7 @@
-import Agafonov.Becher.A2Infimum
-import Agafonov.Becher.Bch54RecordInjection
+module
+public import Agafonov.Becher.A2Infimum
+public import Agafonov.Becher.Bch54RecordInjection
+@[expose] public section
 
 /-!
 # Records along unary runs
@@ -212,14 +214,14 @@ private theorem plain_replace_before {a r : ℕ} (x : ℕ → Fin a) (t : ℕ)
   funext i
   have hi := i.isLt
   unfold plainReplace
-  rw [dif_neg (by omega : ¬ (t ≤ i.val ∧ i.val < t+r))]
+  rw [dite_eq_right (by omega : ¬ (t ≤ i.val ∧ i.val < t+r))]
 
 private theorem plain_replace_inside {a r : ℕ} (x : ℕ → Fin a) (t : ℕ)
     (v : Fin r → Fin a) (i : Fin r) :
     plainReplace x t v (t+i.val) = v i := by
   have hi := i.isLt
   unfold plainReplace
-  rw [dif_pos (by omega : t ≤ t+i.val ∧ t+i.val < t+r)]
+  rw [dite_eq_left (by omega : t ≤ t+i.val ∧ t+i.val < t+r)]
   apply congrArg v
   apply Fin.ext
   change t + i.val - t = i.val
@@ -229,7 +231,7 @@ private theorem plain_replace_after {a r : ℕ} (x : ℕ → Fin a) (t : ℕ)
     (v : Fin r → Fin a) (i : ℕ) :
     plainReplace x t v (t+r+i) = x (t+r+i) := by
   unfold plainReplace
-  rw [dif_neg (by omega : ¬ (t ≤ t+r+i ∧ t+r+i < t+r))]
+  rw [dite_eq_right (by omega : ¬ (t ≤ t+r+i ∧ t+r+i < t+r))]
 
 private theorem plain_none_add {a : ℕ} (M : Transducer a 1)
     (x : ℕ → Fin a) (t n : ℕ) (h : M.config (input1 x) t = none) :

@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
-import Agafonov.Algthermo.SelectorLagBands
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+public import Agafonov.Algthermo.SelectorLagBands
+@[expose] public section
 
 /-!
 # Pair contacts in causal read windows

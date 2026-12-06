@@ -1,7 +1,9 @@
-import Agafonov.Holzer.HeadProgramNumbering
-import Agafonov.Holzer.HeadProgramPaths
-import Agafonov.Holzer.UnaryTransport
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.HeadProgramNumbering
+public import Agafonov.Holzer.HeadProgramPaths
+public import Agafonov.Holzer.UnaryTransport
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # Structured head programs as unary machines

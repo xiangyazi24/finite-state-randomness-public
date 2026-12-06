@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.CounterTrace
+module
+public import Agafonov.Closing.StorGibbs.CounterTrace
+@[expose] public section
 
 /-!
 # Counter traces for division and restoration

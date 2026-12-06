@@ -1,9 +1,11 @@
-import Agafonov.Becher.A2PlainRecords
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A2PlainRecords
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Prefix codes from witnessed block records
@@ -160,12 +162,12 @@ private theorem plain_record_code {a b c q r N : ℕ}
     · by_cases hv : seen v
       · have hh : R (pick w hw) = R (pick v hv) := by
           change f w = f v at he
-          simpa only [f,dif_pos hw,dif_pos hv,Sum.inl.injEq] using he
+          simpa only [f,dite_eq_left hw,dite_eq_left hv,Sum.inl.injEq] using he
         exact (hpick w hw).1.symm.trans ((hR _ _ hh).trans (hpick v hv).1)
       · simp [f,hw,hv] at he
     · by_cases hv : seen v
       · simp [f,hw,hv] at he
-      · simpa only [f,dif_neg hw,dif_neg hv,Sum.inr.injEq] using he
+      · simpa only [f,dite_eq_right hw,dite_eq_right hv,Sum.inr.injEq] using he
   have hcard : 2 ≤ Fintype.card I := groupedCard_ge_two a r ha hr
   have hI : 0 < Fintype.card I := by omega
   let mass : PlainRecord b q N ⊕ I → ℝ := plainMass
@@ -190,7 +192,7 @@ private theorem plain_record_code {a b c q r N : ℕ}
   have hmval : mass (f w) = plainRecordMass z/2 := by
     change plainMass (f w) = _
     change plainMass (f w) = plainRecordMass (R (pick w hw))/2
-    simp only [f,dif_pos hw,plainMass]
+    simp only [f,dite_eq_left hw,plainMass]
   have hmin : z.2.2.1.val ≤ (R j).2.2.1.val := by
     change (R (pick w hw)).2.2.1.val ≤ _
     rw [(hpick w hw).2]
@@ -395,7 +397,7 @@ theorem plain_code_approximation {a b c q : ℕ}
   rw [ENNReal.ofReal_add
     (div_nonneg (Nat.cast_nonneg T) (mul_nonneg (Nat.cast_nonneg _) (informationUnit_pos ha hb).le))
     hε.le,plain_cast_ratio ha hc hm,plain_cast_ratio ha hb hm] at hquot
-  rw [SequentialTable.prefixRatio,if_neg hm.ne']
+  rw [SequentialTable.prefixRatio,ite_eq_right hm.ne']
   exact hquot
 
 end

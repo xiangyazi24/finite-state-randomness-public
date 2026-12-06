@@ -1,8 +1,10 @@
-import Agafonov.Holzer.UniformIndexEncoding
-import Agafonov.Holzer.ComplexityStatement
-import Mathlib.Data.Nat.Init
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UniformIndexEncoding
+public import Agafonov.Holzer.ComplexityStatement
+public import Mathlib.Data.Nat.Init
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Heap labels for L-uniform Boolean formulas
@@ -60,7 +62,7 @@ theorem holzerFormulaAt_step {n : ℕ} (F : HolzerFormula n) (p : ℕ)
       (holzerFormulaAt F (p/2)).bind
         (fun G => holzerFormulaChild G (decide (p%2=1))) := by
   rw [holzerFormulaAt]
-  simp only [if_neg (show p≠0 by omega),if_neg (show p≠1 by omega)]
+  simp only [ite_eq_right (show p≠0 by omega),ite_eq_right (show p≠1 by omega)]
 
 /-- Left heap addresses have exactly the ordinary left-child semantics. -/
 theorem holzerFormulaAt_left {n : ℕ} (F : HolzerFormula n) (p : ℕ)

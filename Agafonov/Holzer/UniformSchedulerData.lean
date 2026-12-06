@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformSchedulerTrace
+module
+public import Agafonov.Holzer.UniformSchedulerTrace
+@[expose] public section
 
 /-!
 # The data register along a scheduler trace

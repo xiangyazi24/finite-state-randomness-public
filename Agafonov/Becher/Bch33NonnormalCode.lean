@@ -1,17 +1,19 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch33PrefixCodes
-import Agafonov.Becher.Bch33BlockMachine
-import Agafonov.Becher.Bch33Nonnormal
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch33PrefixCodes
+public import Agafonov.Becher.Bch33BlockMachine
+public import Agafonov.Becher.Bch33Nonnormal
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # One-tape compression of nonnormal streams
@@ -74,7 +76,7 @@ private theorem exists_positive_smoothed_block_law {b k : ℕ}
       (∑ v, q v = 1) ∧
       (∑ v, π v * (-Real.logb b (q v))) < k := by
   classical
-  letI : Nonempty (Fin k → Fin b) := ⟨fun _ => ⟨0, by omega⟩⟩
+  let : Nonempty (Fin k → Fin b) := ⟨fun _ => ⟨0, by omega⟩⟩
   have hcard : (Fintype.card (Fin k → Fin b) : ℝ) = (b : ℝ) ^ k := by
     simp
   have hent := entropy_lt_log_card π hπ hmass hne
@@ -506,7 +508,7 @@ theorem rho_lt_one_of_not_normal {b : ℕ} (hb : 2 ≤ b) (x : ℕ → Fin b)
             (((blockOut (g * k) code (input1 x) (k * m n)).length : ℝ) /
               (k * m n : ℝ)) := by
       simp only [v]
-      rw [if_neg (Nat.ne_of_gt htn)]
+      rw [ite_eq_right (Nat.ne_of_gt htn)]
       exact he.symm
     rw [hv]
     exact ENNReal.ofReal_le_ofReal hreal

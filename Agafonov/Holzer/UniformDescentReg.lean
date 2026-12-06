@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformDescentRegStep
-import Agafonov.Holzer.UniformPack
+module
+public import Agafonov.Holzer.UniformDescentRegStep
+public import Agafonov.Holzer.UniformPack
+@[expose] public section
 
 namespace Agafonov.Holzer
 

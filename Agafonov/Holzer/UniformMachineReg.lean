@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformMachineStep
+module
+public import Agafonov.Holzer.UniformMachineStep
+@[expose] public section
 
 /-!
 # Register computability of the packed machine step

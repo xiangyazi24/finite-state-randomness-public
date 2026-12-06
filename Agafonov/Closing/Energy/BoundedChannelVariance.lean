@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnPlantingLaw
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Closing.Energy.ReturnPlantingLaw
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Bounded channel combinations and variance

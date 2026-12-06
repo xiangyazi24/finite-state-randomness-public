@@ -1,5 +1,7 @@
-import Agafonov.Holzer.LayerGapConfigSlots
-import Agafonov.Holzer.HeadsTrackCore
+module
+public import Agafonov.Holzer.LayerGapConfigSlots
+public import Agafonov.Holzer.HeadsTrackCore
+@[expose] public section
 /-!
 # Configuration paths for layered accessibility
 Holzer (2002), Lemma 7. Read all heads, traverse the finite action
@@ -282,7 +284,7 @@ theorem layerGapMacroLive_iff {k q : ℕ} (M : HolzerMachine Bool k q)
         then layerGapReadDigit x c j else 0) = v := by
       funext j
       have hj : j ∈ List.finRange k := by simp
-      exact if_pos hj
+      exact ite_eq_left hj
     rw [he]
   have hv : layerGapBufferedView c v = HolzerObserve w c :=
     layerGapBufferedView_observe w c
@@ -476,7 +478,7 @@ theorem layerGapConfigIndexStatement (d b z : ℕ)
       rw [Nat.mul_comm (z / layerGapLayerSize b) (layerGapLayerSize b)]
       exact Nat.div_add_mod z (layerGapLayerSize b)
     by_cases he : z % layerGapLayerSize b = 0
-    · simp only [layerGapConfigKind,if_pos h,dif_pos hl,if_pos he,layerGapConfigKindOffset]
+    · simp only [layerGapConfigKind,ite_eq_left h,dite_eq_left hl,ite_eq_left he,layerGapConfigKindOffset]
       omega
     · have ha : z % layerGapLayerSize b-1 < b*(b+1) := by omega
       have hr : (z % layerGapLayerSize b-1)/(b+1)<b :=
@@ -487,20 +489,20 @@ theorem layerGapConfigIndexStatement (d b z : ℕ)
         rw [Nat.mul_comm ((z % layerGapLayerSize b-1)/(b+1)) (b+1)]
         exact Nat.div_add_mod (z % layerGapLayerSize b-1) (b+1)
       by_cases hj : (z % layerGapLayerSize b-1)%(b+1)<b
-      · simp only [layerGapConfigKind,if_pos h,dif_pos hl,if_neg he,dif_pos hr,
-          dif_pos hj,layerGapConfigKindOffset]
+      · simp only [layerGapConfigKind,ite_eq_left h,dite_eq_left hl,ite_eq_right he,dite_eq_left hr,
+          dite_eq_left hj,layerGapConfigKindOffset]
         omega
-      · simp only [layerGapConfigKind,if_pos h,dif_pos hl,if_neg he,dif_pos hr,
-          dif_neg hj,layerGapConfigKindOffset]
+      · simp only [layerGapConfigKind,ite_eq_left h,dite_eq_left hl,ite_eq_right he,dite_eq_left hr,
+          dite_eq_right hj,layerGapConfigKindOffset]
         omega
   · by_cases he : z-d*layerGapLayerSize b=0
-    · simp only [layerGapConfigKind,if_neg h,if_pos he,layerGapConfigKindOffset]
+    · simp only [layerGapConfigKind,ite_eq_right h,ite_eq_left he,layerGapConfigKindOffset]
       omega
     · by_cases hr : z-d*layerGapLayerSize b-1<b
-      · simp only [layerGapConfigKind,if_neg h,if_neg he,dif_pos hr,layerGapConfigKindOffset]
+      · simp only [layerGapConfigKind,ite_eq_right h,ite_eq_right he,dite_eq_left hr,layerGapConfigKindOffset]
         omega
       · have hend : z-d*layerGapLayerSize b=b+1 := by omega
-        simp only [layerGapConfigKind,if_neg h,if_neg he,dif_neg hr,if_pos hend,
+        simp only [layerGapConfigKind,ite_eq_right h,ite_eq_right he,dite_eq_right hr,ite_eq_left hend,
           layerGapConfigKindOffset]
         omega
 private theorem gapRounds_lookup (k q t j : ℕ) (hj : j < t*layerGapMacroLength k q) :

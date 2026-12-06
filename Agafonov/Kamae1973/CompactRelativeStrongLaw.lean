@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.CompactRelativeSquareLaw
-import Agafonov.Kamae1973.SquareTimeInterpolation
-import Mathlib.Order.LiminfLimsup
+module
+public import Agafonov.Kamae1973.CompactRelativeSquareLaw
+public import Agafonov.Kamae1973.SquareTimeInterpolation
+public import Mathlib.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Strong law for centered relative windows

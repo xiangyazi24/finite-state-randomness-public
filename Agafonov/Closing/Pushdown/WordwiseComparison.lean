@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.FiniteWordEntropyAssembly
-import Agafonov.Algthermo.PushdownMassComparison
+module
+public import Agafonov.Algthermo.FiniteWordEntropyAssembly
+public import Agafonov.Algthermo.PushdownMassComparison
+@[expose] public section
 
 /-! Wordwise comparison of pushdown masses with rational finite-state
 masses, Corollary 4.2. Apply the finite-word entropy bound on the longest

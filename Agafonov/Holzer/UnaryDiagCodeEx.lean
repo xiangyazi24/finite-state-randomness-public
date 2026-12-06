@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryDiagCode
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UnaryDiagCode
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Encoding a finite unary transition table
@@ -71,7 +73,7 @@ theorem ones_shifted (q y : ℕ) :
       rw [hform, ones]
       have hmod : (2 * z + 1) % 2 = 1 := by omega
       have hdiv : (2 * z + 1) / 2 = z := by omega
-      rw [dif_pos hmod, hdiv, ih]
+      rw [dite_eq_left hmod, hdiv, ih]
 
 /-- Little-endian packing of n fields, each occupying w binary
 positions. -/
@@ -312,7 +314,7 @@ theorem rowEntry_lt {k : ℕ} (t : Sim.Tab k)
       exact lt_of_lt_of_le hsum (le_trans hmul (le_of_eq hpow))
 
 /-- Choose the unique view vector with a given base-three index. -/
-private noncomputable def viewAt (k j : ℕ) (hj : j < 3 ^ k) :
+noncomputable def viewAt (k j : ℕ) (hj : j < 3 ^ k) :
     Fin k → Fin 3 :=
   Classical.choose (viewIdx_surjective k j hj)
 
@@ -336,7 +338,7 @@ theorem rowAt_lt {k : ℕ} (t : Sim.Tab k)
   have hs : j / 3 ^ k < t.q :=
     (Nat.div_lt_iff_lt_mul hA).2 hj
   unfold rowAt
-  rw [dif_pos hj]
+  rw [dite_eq_left hj]
   exact rowEntry_lt t ht hs _
 
 /-- The row index assigned to (state, view) decodes back to that
@@ -507,7 +509,7 @@ private theorem codeAct_codeNum {k : ℕ} (t : Sim.Tab k) (ht : TabOk t) (s : �
           have h2 := h.2
           rw [hbit] at h2
           omega
-        rw [if_neg hn]
+        rw [ite_eq_right hn]
     | some a =>
         obtain ⟨s', m⟩ := a
         have hs' : s' < t.q := ht.2.1 s v s' m hact
@@ -554,12 +556,12 @@ private theorem codeAct_codeNum {k : ℕ} (t : Sim.Tab k) (ht : TabOk t) (s : �
           rw [e, show (2 : ℕ) ^ 2 = 4 by norm_num, movePack_extract m i]
           exact Nat.mod_eq_of_lt (m i).isLt
         have hcond : s < t.q ∧ bitN (codeNum t) pos = 1 := ⟨hs, hbit⟩
-        rw [if_pos hcond, hdest]
+        rw [ite_eq_left hcond, hdest]
         exact congrArg some (Prod.ext rfl (funext fun i => Fin.ext (hmove i)))
   · have hn : ¬ (s < t.q ∧ bitN (codeNum t) (rowPos k t.q s (viewIdx v)) = 1) :=
       fun h => hs h.1
     simp only [codeAct, codeQ_codeNum]
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
     exact (ht.2.2 s (not_lt.mp hs) v).symm
 
 /-- Number of binary places reserved for the header, final bits and rows. -/

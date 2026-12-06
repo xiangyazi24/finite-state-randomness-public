@@ -1,7 +1,9 @@
-import Agafonov.UniformFrequency
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Topology.Algebra.Order.Floor
-import Mathlib.Data.Set.Countable
+module
+public import Agafonov.UniformFrequency
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Data.Set.Countable
+@[expose] public section
 
 open Filter Topology
 open scoped BigOperators

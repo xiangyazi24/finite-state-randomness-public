@@ -1,17 +1,19 @@
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Rat.BigOperators
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Fintype.Card
+module
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fintype.Card
+@[expose] public section
 
 /-!
 # Universal cylinder likelihood
@@ -147,7 +149,7 @@ theorem empiricalLikelihood_le_universalBlockMass {n : ℕ} (w : Fin n → A) :
   have hd : 0 ≤ (n : ℝ) + Fintype.card A := add_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   refine le_trans (div_le_div_of_nonneg_right ?_ (pow_nonneg (Nat.cast_nonneg _) _))
     (countWager_product_le_universalBlockMass w (observedCount w))
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro i _
     exact div_nonneg (Nat.cast_nonneg _) hd
   · intro i _

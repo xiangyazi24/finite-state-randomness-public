@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SpliceCountEstimate
-import Agafonov.Kamae1973.LimitProfiles
+module
+public import Agafonov.Kamae1973.SpliceCountEstimate
+public import Agafonov.Kamae1973.LimitProfiles
+@[expose] public section
 
 /-!
 # Lemma 2.1: rank splicing preserves stochasticity
@@ -132,7 +134,7 @@ theorem splice_preserves_stochastic
     unfold countBelow exceptionalStarts
     apply Finset.card_le_card
     intro i hi
-    simp only [Finset.mem_filter, Finset.mem_range, Set.mem_setOf_eq] at hi ⊢
+    simp only [Finset.mem_filter, Finset.mem_range, Set.mem_ofPred_eq] at hi ⊢
     obtain ⟨hiN, j, hj, hjt⟩ := hi
     exact ⟨hiN, j, by omega, hjt⟩
   have h3 := hN₃ N hN3

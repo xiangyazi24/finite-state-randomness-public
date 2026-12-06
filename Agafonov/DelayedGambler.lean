@@ -1,5 +1,7 @@
-import Agafonov.PositiveGambler
-import Agafonov.Stream
+module
+public import Agafonov.PositiveGambler
+public import Agafonov.Stream
+@[expose] public section
 
 namespace Agafonov.PositiveGambler
 variable {α : Type u} {Q : Type v} [Fintype α]

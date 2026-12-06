@@ -1,7 +1,9 @@
-import Agafonov.Closing.Holzer2.BussRulerAddress
-import Agafonov.Closing.Holzer2.BussControlResume
-import Agafonov.Closing.Holzer2.BussTapeEmbed
-import Agafonov.Closing.Holzer2.CanonicalAddressBound
+module
+public import Agafonov.Closing.Holzer2.BussRulerAddress
+public import Agafonov.Closing.Holzer2.BussControlResume
+public import Agafonov.Closing.Holzer2.BussTapeEmbed
+public import Agafonov.Closing.Holzer2.CanonicalAddressBound
+@[expose] public section
 
 /-!
 # Compose bounded canonical addressing with symbol evaluation
@@ -35,10 +37,10 @@ theorem bussRulerPolynomialBound (n C p : ℕ) :
         rw [Nat.add_mul, Nat.one_mul, Nat.add_mul, Nat.one_mul, Nat.mul_comm e p]
         omega)
 
-private abbrev bussRulerRoutine (F C : ℕ) : BussRoutine 1 3 (bussRulerAddress F C).control :=
+abbrev bussRulerRoutine (F C : ℕ) : BussRoutine 1 3 (bussRulerAddress F C).control :=
   BussRoutine.ofMachine (bussRulerAddress F C)
 
-private def bussPrefixEmbedding {T : ℕ} (hT : 5 ≤ T + 2) : Fin 5 ↪ Fin (T + 2) :=
+def bussPrefixEmbedding {T : ℕ} (hT : 5 ≤ T + 2) : Fin 5 ↪ Fin (T + 2) :=
   ⟨Fin.castLE hT, fun _ _ he => Fin.ext (congrArg (fun i : Fin (T + 2) => i.val) he)⟩
 
 /-- The addressing prefix uses the first five tapes of the composite. -/
@@ -149,7 +151,10 @@ theorem bussCanonicalReduction_of_suffix (f : List Bool → List Bool) (C p : �
   let z := bussCappedPrefixExit p (C + p) hT candidate address out.1 e mirror
     out.2 (decide (rest ≠ []))
   have hzrun : holzerLogtimeRun F.toMachine w address candidate first = some z := by
-    have hone : bussPrefixEmbedding hT 1 = 1 := Fin.ext (by simp [bussPrefixEmbedding])
+    have hone : bussPrefixEmbedding hT 1 = 1 := by
+      apply Fin.ext
+      change 1 = 1 % (T + 2)
+      exact (Nat.mod_eq_of_lt (by omega)).symm
     have h := bussTapeEmbed_run (bussRulerRoutine p (C + p)) (bussPrefixEmbedding hT)
       rfl hone w address candidate first
     change holzerLogtimeRun F.toMachine w address candidate first =
@@ -186,13 +191,13 @@ theorem bussCanonicalReduction_of_suffix (f : List Bool → List Bool) (C p : �
       change bussBinaryValue out.1 = bussBinaryValue used / 3 at hd
       change out.2.val = bussBinaryValue used % 3 at hm
       rw [hd, hm, Nat.div_add_mod]
-    rw [if_pos hr, hvalue, he]
+    rw [ite_eq_left hr, hvalue, he]
     rfl
   · have hm : budget < address.length := hrest.mp hr
     have hcapacity : (f w).length ≤ 2 ^ budget :=
       (hpoly w).trans (bussRulerPolynomialBound w.length C p)
     have hblank := canonical_lookup_past_cutoff hcanonical (by dsimp [budget]; omega) hcapacity hm
-    rw [if_neg hr, hblank]
+    rw [ite_eq_right hr, hblank]
 
 
 end

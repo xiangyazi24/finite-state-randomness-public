@@ -1,4 +1,6 @@
-import Agafonov.Becher.A3TheoremTwoHolds
+module
+public import Agafonov.Becher.A3TheoremTwoHolds
+@[expose] public section
 
 /-!
 # Independence across alphabets and partial transition tables

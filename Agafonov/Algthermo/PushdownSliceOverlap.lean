@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.PushdownOwnerOrder
-import Agafonov.Algthermo.PushdownLastVisit
+module
+public import Agafonov.Algthermo.PushdownOwnerOrder
+public import Agafonov.Algthermo.PushdownLastVisit
+@[expose] public section
 
 /-! A single residue may supply several later slices. Their physical
 intervals can share a boundary step but cannot share a charged read. -/

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.ToggleNeutrality
+module
+public import Agafonov.Closing.Heads.ToggleNeutrality
+@[expose] public section
 
 /-!
 # Stopped transport and the source corridor
@@ -22,9 +24,9 @@ private theorem togglePosition_span (x : ℕ → Fin 2) (n d : ℕ) :
   | succ d ih =>
     rw [show n+(d+1) = n+d+1 by omega,toggleRun]
     by_cases h : x (n+d) = 1
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       omega
-    · simp only [h,if_false]
+    · simp only [h,ite_false]
       have hb := Bool.toNat_le (!(toggleRun x (n+d)).1)
       omega
 
@@ -63,9 +65,9 @@ theorem blindTransport_first_hit_phase (x : ℕ → Fin 2) (start t level : ℕ)
   rw [hn,toggleRun] at hpos
   by_cases h : x (start+(t-1)) = 1
   · have H := hbefore (t-1) (by omega)
-    simp only [h,if_true] at hpos
+    simp only [h,ite_true] at hpos
     omega
-  · simp only [h,if_false] at hpos ⊢
+  · simp only [h,ite_false] at hpos ⊢
     rw [hpos]
 
 /-- During the target phase, the trailer and both flanks remain
@@ -104,11 +106,11 @@ theorem blindTransport_doubleZeros (x : ℕ → Fin 2) (start m : ℕ) :
       change toggleRun x (s+2) = _ at H
       rw [H]
       change (toggleRun x start).2 + _ ≤ _
-      rw [if_pos h]
+      rw [ite_eq_left h]
       change _ ≤ (toggleRun x s).2 + (!(toggleRun x s).1).toNat + 1
       change _ ≤ (toggleRun x s).2 at ih
       omega
-    · rw [if_neg h,Nat.add_zero]
+    · rw [ite_eq_right h,Nat.add_zero]
       exact ih.trans (togglePosition_span x s 2).1
 
 /-- Conservative source, transport and target speed inequalities

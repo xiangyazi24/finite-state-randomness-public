@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.AffineQueries
-import Agafonov.Closing.Order.PairGeometry
+module
+public import Agafonov.Closing.Order.AffineQueries
+public import Agafonov.Closing.Order.PairGeometry
+@[expose] public section
 
 /-!
 # Transfer of affine orthogonality to pair selection
@@ -74,7 +76,7 @@ theorem pair_preserves_all_of_affineOrthogonal (m : ℕ → Fin 2)
   let F (w : Fin k → Fin b) : ℝ := (if w = v then 1 else 0) - c
   have hF : (∑ w, F w) = 0 := by
     have hb' : (b : ℝ) ≠ 0 := by exact_mod_cast (show b ≠ 0 by omega)
-    simp only [F, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    simp only [F, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
       Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, Nat.cast_pow]
     simp [c, mul_inv_cancel₀ (pow_ne_zero _ hb')]
@@ -129,12 +131,12 @@ theorem pair_preserves_all_of_affineOrthogonal (m : ℕ → Fin 2)
       rfl
     simp_rw [U, G, hmatch]
     rw [Finset.sum_eq_single w]
-    · simp only [if_true, mul_one, htest, F]
+    · simp only [ite_true, mul_one, htest, F]
       have H : ((fun i => x (pairEnumerator m ((f i).cell t))) = v) ↔
           affineCylinder (x ∘ pairEnumerator m) f v t := funext_iff
       by_cases H' : ((fun i => x (pairEnumerator m ((f i).cell t))) = v)
-      · rw [if_pos H', if_pos (H.mp H')]
-      · rw [if_neg H', if_neg (mt H.mpr H')]
+      · rw [ite_eq_left H', ite_eq_left (H.mp H')]
+      · rw [ite_eq_right H', ite_eq_right (mt H.mpr H')]
     · intro u _ hu
       simp [hu]
     · simp

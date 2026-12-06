@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryPassTrans
-import Agafonov.Holzer.UnaryRMAsg
+module
+public import Agafonov.Holzer.UnaryPassTrans
+public import Agafonov.Holzer.UnaryRMAsg
+@[expose] public section
 
 /-!
 # General affine digit passes (Theorem 17, register layer)

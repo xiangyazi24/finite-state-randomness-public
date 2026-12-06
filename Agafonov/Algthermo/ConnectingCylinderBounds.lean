@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.ConnectingPartitionBounds
+module
+public import Agafonov.Algthermo.ConnectingPartitionBounds
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

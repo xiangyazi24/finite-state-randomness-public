@@ -1,6 +1,8 @@
-import Agafonov.Becher.A2Compression
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch54RecordInjection
+module
+public import Agafonov.Becher.A2Compression
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch54RecordInjection
+@[expose] public section
 
 /-!
 # Unary records and accepted streams
@@ -124,7 +126,9 @@ private theorem unary_toA1_from {a q : ℕ} (C : SequentialTable a a 1 q)
   | nil => rfl
   | cons x u ih =>
       have hs : unaryStep C.toA1 p x = some ((C.step p x).1, (C.step p x).2 0) := rfl
-      rw [unaryRunFrom, hs]
+      change (unaryStep C.toA1 p x).bind (fun z =>
+        (unaryRunFrom C.toA1 z.1 u).map (fun r => (r.1, z.2 ++ r.2))) = _
+      rw [hs]
       change (unaryRunFrom C.toA1 (C.step p x).1 u).map
         (fun r => (r.1, (C.step p x).2 0 ++ r.2)) = _
       rw [ih]; rfl
@@ -166,7 +170,10 @@ private def tableConfig {a q : ℕ} (C : SequentialTable a a 1 q)
 private theorem table_config {a q : ℕ} (C : SequentialTable a a 1 q)
     (x : ℕ → Fin a) (t : ℕ) :
     C.toA1.config (input1 x) t = some (tableConfig C x t) := by
-  rw [unary_config_map, unary_toA1_from]; rfl
+  rw [unary_config_map]
+  refine (congrArg (Option.map (unaryConfig C.toA1 t))
+    (unary_toA1_from C C.start (prefixList x t))).trans ?_
+  rfl
 
 private theorem one_output_length {a b q : ℕ} (C : SequentialTable a b 1 q)
     (u : List (Fin a)) : C.totalLength u = (C.output u 0).length := by
@@ -225,13 +232,13 @@ private theorem prepend_prefix {a : ℕ} (u : List (Fin a)) (z : ℕ → Fin a) 
     _ = List.ofFn (fun i : Fin u.length => u.get i) := by
       apply congrArg (fun f : Fin u.length → Fin a => List.ofFn f)
       funext i
-      exact dif_pos i.isLt
+      exact dite_eq_left i.isLt
     _ = u := by simp
 
 private theorem prepend_suffix {a : ℕ} (u : List (Fin a)) (z : ℕ → Fin a) (i : ℕ) :
     prependStream u z (u.length+i) = z i := by
   unfold prependStream
-  rw [dif_neg (by omega : ¬ u.length+i < u.length)]
+  rw [dite_eq_right (by omega : ¬ u.length+i < u.length)]
   rw [Nat.add_sub_cancel_left]
 
 private theorem prepend_prefix_add {a : ℕ} (u : List (Fin a)) (z : ℕ → Fin a)
@@ -287,7 +294,7 @@ private theorem equal_record_streams {a q : ℕ} (C : SequentialTable a a 1 q)
       _ = prefixList y' s'.out.length := hx'.2 _ s' hs'
       _ = _ := congrArg (prefixList y') hlen.symm
     have hh := congrArg (fun w : List (Fin a) => w[i]?) hp
-    simp only [prefixList, List.getElem?_ofFn, dif_pos hil] at hh
+    simp only [prefixList, List.getElem?_ofFn, dite_eq_left hil] at hh
     exact Option.some.inj hh
   have hcomp : C.toA1.Computes (input1 x') y := by
     rw [hy]
@@ -310,14 +317,14 @@ private theorem prepend_all_injective {a : ℕ} (ha : 2 ≤ a) (u v : List (Fin 
     have ht : v.length < u.length := by omega
     have hc := congrFun (h (fun _ => c)) v.length
     have hd := congrFun (h (fun _ => d)) v.length
-    simp only [prependStream, dif_pos ht, dif_neg (Nat.lt_irrefl _)] at hc hd
+    simp only [prependStream, dite_eq_left ht, dite_eq_right (Nat.lt_irrefl _)] at hc hd
     exact hcd (hc.symm.trans hd)
   have hge : v.length ≤ u.length := by
     by_contra hn
     have ht : u.length < v.length := by omega
     have hc := congrFun (h (fun _ => c)) u.length
     have hd := congrFun (h (fun _ => d)) u.length
-    simp only [prependStream, dif_pos ht, dif_neg (Nat.lt_irrefl _)] at hc hd
+    simp only [prependStream, dite_eq_left ht, dite_eq_right (Nat.lt_irrefl _)] at hc hd
     exact hcd (hc.trans hd.symm)
   have hl : u.length = v.length := Nat.le_antisymm hle hge
   calc

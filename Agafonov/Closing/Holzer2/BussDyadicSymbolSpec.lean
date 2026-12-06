@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussTokenDispatch
-import Agafonov.Closing.Holzer2.DyadicReduction
+module
+public import Agafonov.Closing.Holzer2.BussTokenDispatch
+public import Agafonov.Closing.Holzer2.DyadicReduction
+@[expose] public section
 
 /-!
 # Symbol lookup for the dyadic word
@@ -15,10 +17,10 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private def reductionPhases (k q n : ℕ) : List (LayerGapConfigPhase k q) :=
+def reductionPhases (k q n : ℕ) : List (LayerGapConfigPhase k q) :=
   .init :: layerGapRounds k q (dyadicConfigWidth k q n)
 
-private theorem reductionPhases_length (k q n : ℕ) :
+theorem reductionPhases_length (k q n : ℕ) :
     (reductionPhases k q n).length = dyadicConfigWidth k q n * layerGapMacroLength k q + 1 := by
   simp only [reductionPhases, List.length_cons, layerGapRounds_length]
 
@@ -101,7 +103,7 @@ theorem bussDyadicSymbol_lookup {k q : ℕ} (M : HolzerMachine Bool k q) (det : 
   unfold dyadicLayerTokenAt
   by_cases hl : z / dyadicLayerStride B < phases.length
   · have hl' : z / dyadicLayerStride B < B * H + 1 := hlen ▸ hl
-    rw [dif_pos hl, dif_pos hl']
+    rw [dite_eq_left hl, dite_eq_left hl']
     by_cases hr : z % dyadicLayerStride B / dyadicRowStride B < B
     · let j : Fin phases.length := ⟨z / dyadicLayerStride B, hl⟩
       let j' : Fin (B * H + 1) := ⟨z / dyadicLayerStride B, hl'⟩
@@ -112,10 +114,10 @@ theorem bussDyadicSymbol_lookup {k q : ℕ} (M : HolzerMachine Bool k q) (det : 
         (edges ⟨z % dyadicLayerStride B / dyadicRowStride B, hr⟩)
         (z % dyadicLayerStride B / dyadicRowStride B)
         (z % dyadicLayerStride B % dyadicRowStride B))) hedge
-      simpa only [dif_pos hr] using htoken
-    · simp only [dif_neg hr]
+      simpa only [dite_eq_left hr] using htoken
+    · simp only [dite_eq_right hr]
   · have hl' : ¬ z / dyadicLayerStride B < B * H + 1 := hlen ▸ hl
-    rw [dif_neg hl, dif_neg hl', hlen]
+    rw [dite_eq_right hl, dite_eq_right hl', hlen]
 
 
 end

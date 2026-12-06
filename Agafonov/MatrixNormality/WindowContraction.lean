@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.ProjectiveMixing
-import Agafonov.MatrixNormality.HilbertProjectiveMetric
-import Agafonov.MatrixNormality.CaseTwoPackedWindows
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.MatrixNormality.ProjectiveMixing
+public import Agafonov.MatrixNormality.HilbertProjectiveMetric
+public import Agafonov.MatrixNormality.CaseTwoPackedWindows
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Pathwise pseudo-mixing window contractions

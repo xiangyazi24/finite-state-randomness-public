@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegLang
+module
+public import Agafonov.Holzer.UniformRegLang
+@[expose] public section
 
 /-!
 # Relabelling and sequencing in the register language
@@ -155,7 +157,7 @@ theorem RRun.capBound {C : ℕ} {m : ℕ} {c : RCmd m} {a b : Fin m → ℕ}
       intro j
       unfold uniformRegWrite
       by_cases hj : j = i
-      · simp only [hj, if_true]
+      · simp only [hj, ite_true]
         exact lt_of_le_of_lt (Nat.zero_le _) (ha i)
       · simpa [hj] using ha j
   | inc i a hlt =>
@@ -168,7 +170,7 @@ theorem RRun.capBound {C : ℕ} {m : ℕ} {c : RCmd m} {a b : Fin m → ℕ}
       intro j
       unfold uniformRegWrite
       by_cases hj : j = i
-      · simp only [hj, if_true]
+      · simp only [hj, ite_true]
         exact lt_of_le_of_lt (Nat.sub_le _ _) (ha i)
       · simpa [hj] using ha j
   | copy i j a hij =>
@@ -187,7 +189,7 @@ theorem RRun.capBound {C : ℕ} {m : ℕ} {c : RCmd m} {a b : Fin m → ℕ}
       intro l
       unfold uniformRegWrite
       by_cases hl : l = i
-      · simp only [hl, if_true]
+      · simp only [hl, ite_true]
         exact lt_of_le_of_lt (Nat.sub_le _ _) (ha i)
       · simpa [hl] using ha l
   | iteT _ _ ih => exact ih ha

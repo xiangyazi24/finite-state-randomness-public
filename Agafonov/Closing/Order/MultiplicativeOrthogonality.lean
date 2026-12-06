@@ -1,7 +1,9 @@
-import Agafonov.Closing.Order.StretchDivisorRatio
-import Agafonov.Closing.Order.StretchPhaseRootEntropy
-import Agafonov.Closing.Order.StretchWeightedInformation
-import Agafonov.Closing.Order.StretchWindowSums
+module
+public import Agafonov.Closing.Order.StretchDivisorRatio
+public import Agafonov.Closing.Order.StretchPhaseRootEntropy
+public import Agafonov.Closing.Order.StretchWeightedInformation
+public import Agafonov.Closing.Order.StretchWindowSums
+@[expose] public section
 
 /-!
 # Affine orthogonality of multiplicative signs
@@ -44,7 +46,7 @@ private theorem stretch_correlation_limit_bound {b r s L : ℕ} (hb : 2 ≤ b) (
     |(L.divisors.card : ℝ)*δ| ≤ ε*(L.divisors.card : ℝ) +
       (2*(r : ℝ)/ε^2) * ((stretchRootBudget g : ℝ)*Real.log 2) *
         ∑ d ∈ L.divisors, (d.totient : ℝ)/d := by
-  letI : Nonempty (Fin b) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0, by omega⟩⟩
   let D := L.divisors
   let hD (a : ℕ) (ha : a ∈ D) := Nat.pos_of_mem_divisors ha
   let W : Type := ↥(stretchWindows D hD)
@@ -71,7 +73,7 @@ private theorem stretch_correlation_limit_bound {b r s L : ℕ} (hb : 2 ≤ b) (
   have hzero (a : P) (w : W) (z : Y) (hw : w ∉ active a) : H a w z = 0 := by
     have h : aAt w ∉ a.val := by simpa only [active, activeStretchWindows, Finset.mem_filter,
       Finset.mem_univ, true_and] using hw
-    simp only [H, if_neg h]
+    simp only [H, ite_eq_right h]
   obtain ⟨φ, hφ, p, hp, _, hpLim⟩ := stretch_empiricalLaw_subsequence y n hnpos
   let N := n ∘ φ
   have hN : Tendsto N atTop atTop := (hn.comp hφ).tendsto_atTop
@@ -131,9 +133,9 @@ private theorem stretch_correlation_limit_bound {b r s L : ℕ} (hb : 2 ≤ b) (
         funext i
         exact hM t ht w i _ h
       change F (source t ∘ embed w) * H (stretchPhaseAt D N t) w (tape N t) = _
-      simp only [H, if_pos h, u, hs, hg]
+      simp only [H, ite_eq_left h, u, hs, hg]
     · change F (source t ∘ embed w) * H (stretchPhaseAt D N t) w (tape N t) = _
-      simp only [H, if_neg h, mul_zero]
+      simp only [H, ite_eq_right h, mul_zero]
   have hbound (N t : ℕ) : |score (y N t)-actual N t| ≤ 2*(Fintype.card W : ℝ) := by
     change |(∑ w : W, F (source t ∘ embed w) * H (stretchPhaseAt D N t) w (tape N t)) -
       (∑ w : W, if aAt w ∈ (stretchPhaseAt D N t).val then u (aAt w*t+w.val.2) else 0)| ≤ _

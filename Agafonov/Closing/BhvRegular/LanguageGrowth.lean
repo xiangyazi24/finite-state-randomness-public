@@ -1,6 +1,8 @@
-import Agafonov.FSD.StatementsBHV
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+public import Agafonov.FSD.StatementsBHV
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 
 /-!
 # Exponential growth of binary languages
@@ -19,7 +21,7 @@ noncomputable section
 /-- The length-`n` layer of a binary language is a finite type (BHV §2.2). -/
 def WordLayer (A : Set Word) (n : ℕ) := {w : A // w.val.length = n}
 
-private def layerEquiv (A : Set Word) (n : ℕ) :
+def layerEquiv (A : Set Word) (n : ℕ) :
     ↥(Finset.univ.filter (fun f : Fin n → Bool => List.ofFn f ∈ A)) ≃ WordLayer A n :=
   Equiv.ofBijective
     (fun f => ⟨⟨List.ofFn f.val, (Finset.mem_filter.mp f.property).2⟩, List.length_ofFn⟩)

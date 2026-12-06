@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.RandomFillStatement
-import Mathlib.MeasureTheory.Measure.FiniteMeasure
+module
+public import Agafonov.Kamae1973.RandomFillStatement
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+@[expose] public section
 
 /-!
 # Letter measures and Bernoulli product cylinders

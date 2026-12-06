@@ -1,9 +1,11 @@
-import Agafonov.DivergenceCharacterization
-import Agafonov.OrdinaryDimensionBound
-import Agafonov.BlockGamblerRealization
-import Agafonov.LowerDivergenceScoreCover
-import Agafonov.ResetMixtureRealization
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+public import Agafonov.DivergenceCharacterization
+public import Agafonov.OrdinaryDimensionBound
+public import Agafonov.BlockGamblerRealization
+public import Agafonov.LowerDivergenceScoreCover
+public import Agafonov.ResetMixtureRealization
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 /-!
 # Source-exponent divergence winners

@@ -1,14 +1,16 @@
-import Agafonov.MatrixNormality.ComponentStableRestriction
-import Agafonov.MatrixNormality.WordProbBasics
-import Agafonov.MatrixNormality.UniformWordConcentration
-import Agafonov.MatrixNormality.CaseOneEndpoint
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.MatrixNormality.ComponentStableRestriction
+public import Agafonov.MatrixNormality.WordProbBasics
+public import Agafonov.MatrixNormality.UniformWordConcentration
+public import Agafonov.MatrixNormality.CaseOneEndpoint
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Two-block concentration and transfer through a source component
@@ -445,7 +447,7 @@ private theorem coordEvent_restrict_extend {m : ℕ}
   funext i
   change coordExtendRow S u (coordIndex S i) = u i
   have hi : coordIndex S i ∈ S := (S.orderIsoOfFin rfl i).2
-  simp only [coordExtendRow, dif_pos hi]
+  simp only [coordExtendRow, dite_eq_left hi]
   change u ((S.orderIsoOfFin rfl).symm
     ((S.orderIsoOfFin rfl) i)) = u i
   rw [OrderIso.symm_apply_apply]
@@ -459,7 +461,7 @@ private theorem coordEvent_cross_restrict {m : ℕ}
   have hi : coordIndex S i ∉ coordComplement S := by
     have hiS : coordIndex S i ∈ S := (S.orderIsoOfFin rfl i).2
     simp [coordComplement, hiS]
-  simp only [coordExtendRow, dif_neg hi]
+  simp only [coordExtendRow, dite_eq_right hi]
 
 private theorem coordEvent_other_restrict {m : ℕ}
     (S : Finset (Fin m)) (u : Fin S.card → ℝ) :
@@ -469,7 +471,7 @@ private theorem coordEvent_other_restrict {m : ℕ}
   have hi : coordIndex (coordComplement S) i ∉ S :=
     (Finset.mem_sdiff.mp
       ((coordComplement S).orderIsoOfFin rfl i).2).2
-  simp only [coordExtendRow, dif_neg hi]
+  simp only [coordExtendRow, dite_eq_right hi]
 
 private theorem coordEvent_extend_mass {m : ℕ}
     (S : Finset (Fin m)) (u : Fin S.card → ℝ) :

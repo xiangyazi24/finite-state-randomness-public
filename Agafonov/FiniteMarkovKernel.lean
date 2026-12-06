@@ -1,7 +1,10 @@
-import Agafonov.FiniteStationary
-import Mathlib.Probability.Kernel.IonescuTulcea.Traj
-import Mathlib.MeasureTheory.Measure.Dirac
-import Mathlib.Data.ENNReal.BigOperators
+module
+public import Agafonov.FiniteStationary
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+public import Mathlib.MeasureTheory.Measure.Dirac.Def
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+public import Mathlib.Basic.ENNReal.BigOperators
+@[expose] public section
 
 /-!
 # Finite-state Markov transition kernels and path measures
@@ -35,8 +38,8 @@ theorem finiteWeightedDiracMeasure_singleton (w : S → ℝ)
     (_hw : ∀ s, 0 ≤ w s) (t : S) :
     finiteWeightedDiracMeasure w {t} = ENNReal.ofReal (w t) := by
   classical
-  simp only [finiteWeightedDiracMeasure, Measure.coe_finsetSum, Finset.sum_apply,
-    Measure.smul_apply, smul_eq_mul,
+  simp only [finiteWeightedDiracMeasure, FunLike.coe_sum, Finset.sum_apply,
+    smul_apply, smul_eq_mul,
     Measure.dirac_apply' _ (MeasurableSet.singleton t)]
   simp [Set.indicator_apply, eq_comm]
 
@@ -48,8 +51,8 @@ theorem finiteWeightedDiracMeasure_univ (w : S → ℝ)
     finiteWeightedDiracMeasure w Set.univ =
       ENNReal.ofReal (∑ s : S, w s) := by
   classical
-  simp only [finiteWeightedDiracMeasure, Measure.coe_finsetSum, Finset.sum_apply,
-    Measure.smul_apply, smul_eq_mul, measure_univ, mul_one]
+  simp only [finiteWeightedDiracMeasure, FunLike.coe_sum, Finset.sum_apply,
+    smul_apply, smul_eq_mul, measure_univ, mul_one]
   rw [← ENNReal.ofReal_sum_of_nonneg (s := Finset.univ) (f := w)
     (fun s _ => hw s)]
 
@@ -71,7 +74,7 @@ noncomputable def markovInitialMeasure (μ : S → ℝ) : Measure S :=
 omit [DecidableEq S] [MeasurableSingletonClass S] in
 /-- A probability vector gives a probability initial measure. -/
 theorem markovInitialMeasure_isProbabilityMeasure (μ : S → ℝ)
-    (hμ : μ ∈ stdSimplex ℝ S) :
+    (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
     IsProbabilityMeasure (markovInitialMeasure μ) :=
   finiteWeightedDiracMeasure_isProbabilityMeasure μ hμ.1 hμ.2
 
@@ -151,7 +154,7 @@ the history kernels induced by P. The construction is exactly
 Mathlib's Ionescu--Tulcea trajectory measure at time zero. -/
 noncomputable def markovPathMeasure (P : Matrix S S ℝ)
     (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) : Measure (ℕ → S) :=
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) : Measure (ℕ → S) :=
   letI : IsProbabilityMeasure (markovInitialMeasure μ) :=
     markovInitialMeasure_isProbabilityMeasure μ hμ
   Kernel.trajMeasure (markovInitialMeasure μ)
@@ -161,10 +164,10 @@ noncomputable def markovPathMeasure (P : Matrix S S ℝ)
 vector is a probability measure. -/
 theorem markovPathMeasure_isProbabilityMeasure (P : Matrix S S ℝ)
     (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
     IsProbabilityMeasure (markovPathMeasure P hP μ hμ) := by
   dsimp [markovPathMeasure]
-  letI : IsProbabilityMeasure (markovInitialMeasure μ) :=
+  let : IsProbabilityMeasure (markovInitialMeasure μ) :=
     markovInitialMeasure_isProbabilityMeasure μ hμ
   infer_instance
 

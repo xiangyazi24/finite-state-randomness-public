@@ -1,5 +1,7 @@
-import Agafonov.Closing.BhvRegular.FactorDimension
-import Agafonov.Closing.BhvRegular.MorphicFactors
+module
+public import Agafonov.Closing.BhvRegular.FactorDimension
+public import Agafonov.Closing.BhvRegular.MorphicFactors
+@[expose] public section
 
 /-!
 # Dimension of morphic sequences

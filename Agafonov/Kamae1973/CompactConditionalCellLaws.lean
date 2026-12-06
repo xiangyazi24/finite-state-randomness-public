@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CompactNormalityReconstruction
-import Mathlib.Probability.ProductMeasure
+module
+public import Agafonov.Kamae1973.CompactNormalityReconstruction
+public import Mathlib.Probability.ProductMeasure
+@[expose] public section
 
 /-!
 # Conditional laws on finite quantization cells
@@ -98,13 +100,13 @@ theorem conditionalCellMeasure_probability
     IsProbabilityMeasure (conditionalCellMeasure P q a) := by
   classical
   by_cases hzero : P (quantizationCell q a) = 0
-  · rw [conditionalCellMeasure, if_pos hzero]
+  · rw [conditionalCellMeasure, ite_eq_left hzero]
     infer_instance
   · have hfinite : P (quantizationCell q a) ≠ ∞ :=
       measure_ne_top P (quantizationCell q a)
     refine ⟨?_⟩
-    rw [conditionalCellMeasure, if_neg hzero]
-    simp only [Measure.coe_smul, Pi.smul_apply, MeasurableSet.univ,
+    rw [conditionalCellMeasure, ite_eq_right hzero]
+    simp only [FunLike.coe_smul, Pi.smul_apply, MeasurableSet.univ,
       Measure.restrict_apply, Set.univ_inter, smul_eq_mul]
     exact ENNReal.inv_mul_cancel hzero hfinite
 
@@ -126,11 +128,11 @@ theorem conditionalCellMeasure_support
     change q.code (quantizationFiberPoint q a) = a
     exact quantizationFiberPoint_code q a
   by_cases hzero : P (quantizationCell q a) = 0
-  · rw [conditionalCellMeasure, if_pos hzero]
+  · rw [conditionalCellMeasure, ite_eq_left hzero]
     rw [Measure.dirac_apply' _ hcompl]
     simp [hpoint]
-  · rw [conditionalCellMeasure, if_neg hzero]
-    simp only [Measure.coe_smul, Pi.smul_apply]
+  · rw [conditionalCellMeasure, ite_eq_right hzero]
+    simp only [FunLike.coe_smul, Pi.smul_apply]
     rw [Measure.restrict_apply hcompl]
     simp
 
@@ -155,7 +157,7 @@ private theorem conditionalCellMeasure_weighted_eq_restrict
           P (quantizationCell q a) •
             ((P (quantizationCell q a))⁻¹ •
               P.restrict (quantizationCell q a)) := by
-        rw [conditionalCellMeasure, if_neg hzero]
+        rw [conditionalCellMeasure, ite_eq_right hzero]
       _ = (P (quantizationCell q a) *
             (P (quantizationCell q a))⁻¹) •
               P.restrict (quantizationCell q a) := by

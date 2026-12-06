@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AffineProbeProfiles
-import Agafonov.Algthermo.AffineCycleBoundedness
-import Agafonov.Algthermo.UniformProjection
-import Agafonov.Algthermo.SortedSlopeGroups
+module
+public import Agafonov.Algthermo.AffineProbeProfiles
+public import Agafonov.Algthermo.AffineCycleBoundedness
+public import Agafonov.Algthermo.UniformProjection
+public import Agafonov.Algthermo.SortedSlopeGroups
+@[expose] public section
 
 /-!
 # Affine tests and oblivious multi-head gambling
@@ -81,7 +83,7 @@ theorem affineSeparated_origins {r : ℕ} (a : Fin r → ℕ) (c : Fin r → ℤ
     c z.2 - c z.1 - (d : ℤ)
   have hpositive (z : Fin r × Fin r) : 0 < slope z := by
     by_cases hz : z.1 < z.2
-    · simp only [slope, if_pos hz]
+    · simp only [slope, ite_eq_left hz]
       exact Nat.sub_pos_of_lt (hm hz)
     · simp [slope,hz]
   obtain ⟨B, hB⟩ := eventually_atTop.mp
@@ -106,7 +108,7 @@ theorem affineSeparated_origins {r : ℕ} (a : Fin r → ℕ) (c : Fin r → ℤ
   · intro i j hij
     have H := hD T (le_max_right B D) (i,j)
     change 0 ≤ (slope (i,j) : ℤ) * (T : ℤ) + offset (i,j) at H
-    simp only [slope,offset,if_pos hij] at H
+    simp only [slope,offset,ite_eq_left hij] at H
     rw [Nat.cast_sub (hm hij).le, sub_mul] at H
     have he : (C i : ℤ) + (d : ℤ) ≤ (C j : ℤ) := by
       rw [hcast i,hcast j]
@@ -124,7 +126,7 @@ theorem affineBlockSample_projected_limit {b r d : ℕ} (hb : 0 < b)
       prefixList (fun j => x (c i + t*a i + j)) (w i).length = w i))
       atTop (𝓝 (((b : ℝ) ^ (∑ i, (w i).length))⁻¹)) := by
   classical
-  letI : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
   let I := Σ i : Fin r, Fin (w i).length
   let J := Fin r × Fin d
   let slot : I → J := fun v => (v.1, ⟨v.2.val,v.2.isLt.trans_le (hw v.1)⟩)

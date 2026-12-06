@@ -1,8 +1,10 @@
-import Agafonov.Holzer.BranchingProgramProof
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.BranchingProgramProof
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Branching programs from timed machine configurations
@@ -243,15 +245,15 @@ private theorem read_layer_step {k q n : ℕ} (x : Fin n → Bool)
   · let j : Fin n := ⟨(s.2 i).val-1,by omega⟩
     have hb : bitAtSlot x s i = x j := by
       unfold bitAtSlot
-      rw [dif_pos h]
+      rw [dite_eq_left h]
     rw [hb]
     have he : readLayer i (reading s v) =
         LayerNode.query j (reading s (putBit v i false)) (reading s (putBit v i true)) := by
-      simp only [reading,readLayer,dif_pos h]
+      simp only [reading,readLayer,dite_eq_left h]
       rfl
     rw [he]
     cases hx : x j <;> simp [layerStep,hx]
-  · simp only [reading,readLayer,bitAtSlot,dif_neg h,layerStep]
+  · simp only [reading,readLayer,bitAtSlot,dite_eq_right h,layerStep]
 
 private def readMany {k q n : ℕ} (x : Fin n → Bool) (s : ProgramSlot k q n) :
     List (Fin k) → SlotBits k → SlotBits k
@@ -297,7 +299,7 @@ private theorem read_layers_path {k q n : ℕ} (x : Fin n → Bool)
     funext j
     rw [read_many_value]
     have hj : j ∈ headList k := List.mem_ofFn.mpr ⟨j,rfl⟩
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
   unfold readLayers
   rw [read_many_path,he]
 
@@ -352,7 +354,7 @@ private theorem choose_slot_iff {S : Type} (P : S → Prop)
   classical
   unfold chooseSlot
   by_cases h : ∃ r, P r
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     constructor
     · intro he
       have hs : Classical.choose h = r := Option.some.inj he
@@ -360,7 +362,7 @@ private theorem choose_slot_iff {S : Type} (P : S → Prop)
       exact Classical.choose_spec h
     · intro hr
       exact congrArg some (hu _ _ (Classical.choose_spec h) hr)
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro he
       cases he
@@ -667,8 +669,8 @@ private theorem read_layer_det {k q n : ℕ} (i : Fin k) (z : WorkSlot k q n) :
       | inl p =>
           obtain ⟨s,v⟩ := p
           by_cases h : 0 < (s.2 i).val ∧ (s.2 i).val < n+1
-          · simp only [readLayer,dif_pos h,layerDet]
-          · simp only [readLayer,dif_neg h,layerDet]
+          · simp only [readLayer,dite_eq_left h,layerDet]
+          · simp only [readLayer,dite_eq_right h,layerDet]
 
 private theorem det_layer_det {k q n : ℕ} (δ : HolzerInstruction Bool k q)
     (z : WorkSlot k q n) : layerDet (detLayer δ z) := by

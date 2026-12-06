@@ -1,9 +1,11 @@
-import Agafonov.Kamae1973.SectionFiveAffineMechanical
-import Mathlib.Data.Set.Card
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.SectionFiveAffineMechanical
+public import Mathlib.Data.Set.Card
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Finite languages of mechanical words
@@ -205,7 +207,7 @@ private theorem mechanicalLanguageCode_injOn
       mechanicalPhaseCode a n t = mechanicalPhaseCode a n s := by
     have h := hcode
     unfold mechanicalLanguageCode at h
-    rw [dif_pos hw, dif_pos hv] at h
+    rw [dite_eq_left hw, dite_eq_left hv] at h
     exact h
   have hsum :
       mechanicalPrefixSum a t n = mechanicalPrefixSum a s n := by

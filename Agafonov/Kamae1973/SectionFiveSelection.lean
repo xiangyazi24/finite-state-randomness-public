@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.SectionFiveAndClosure
-import Agafonov.Kamae1973.SectionFiveComposition
-import Agafonov.Kamae1973.SectionFiveDensityGrowth
-import Agafonov.Kamae1973.SectionFiveSelectionIdentity
+module
+public import Agafonov.Kamae1973.SectionFiveAndClosure
+public import Agafonov.Kamae1973.SectionFiveComposition
+public import Agafonov.Kamae1973.SectionFiveDensityGrowth
+public import Agafonov.Kamae1973.SectionFiveSelectionIdentity
+@[expose] public section
 
 /-!
 # Complete determinism under selection

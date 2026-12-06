@@ -1,9 +1,11 @@
-import Agafonov.Wall1949.WallFourierConverse
-import Agafonov.Wall1949.WallVanDerCorput
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallFourierConverse
+public import Agafonov.Wall1949.WallVanDerCorput
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Wall's difference criterion

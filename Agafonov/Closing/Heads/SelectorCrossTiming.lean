@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorCycles
+module
+public import Agafonov.Algthermo.SelectorCycles
+@[expose] public section
 
 /-!
 # Duration variation in at least one parity stream
@@ -71,7 +73,7 @@ theorem selectorParitySplit_lengths {A : Type*} (w : List A) :
   | nil => simp [selectorParitySplit]
   | cons a w ih =>
       constructor <;> simp only [selectorParitySplit,List.length_cons,ih.1,ih.2]
-      all_goals omega
+      omega
 
 private theorem selectorParity_cross {A : Type*} (u v : List A) (h : u.length = v.length) :
     (∃ p, p.length = u.length ∧ selectorParitySplit p = ((selectorParitySplit u).1,(selectorParitySplit v).2)) ∧

@@ -1,9 +1,11 @@
-import Agafonov.Holzer.HeadLogspaceHeads
-import Agafonov.Holzer.HeadSpaceRound
-import Agafonov.Holzer.HeadStackPrograms
-import Agafonov.Holzer.HeadDigitPrograms
-import Agafonov.Holzer.HeadTapeActions
-import Agafonov.Holzer.HeadProgramNumbering
+module
+public import Agafonov.Holzer.HeadLogspaceHeads
+public import Agafonov.Holzer.HeadSpaceRound
+public import Agafonov.Holzer.HeadStackPrograms
+public import Agafonov.Holzer.HeadDigitPrograms
+public import Agafonov.Holzer.HeadTapeActions
+public import Agafonov.Holzer.HeadProgramNumbering
+@[expose] public section
 
 /-!
 # Hartmanis' theorem, both halves
@@ -60,13 +62,13 @@ theorem headStackAction_holds : HeadStackActionStatement := by
       by_cases hp : z.workHead = 0
       · have hs : a.workMove = .stay ∨ (a.workMove = .left ∧ z.workHead = 0) :=
           Or.inr ⟨hm, hp⟩
-        rw [if_pos hp]
+        rw [ite_eq_left hp]
         exact ⟨(headTapeMoveStay C w s z a hs).1, (headTapeMoveStay C w s z a hs).2,
           headTapeStaySymbol w z a hs⟩
       · have hh : (M.execute w z a).workHead = z.workHead - 1 := by
           change a.workMove.apply z.workHead = z.workHead - 1
           simp [hm, Logspace.Move.apply]
-        rw [if_neg hp]
+        rw [ite_eq_right hp]
         obtain ⟨h1, h2, h3⟩ := headTapeMoveLeft C w s z a hm (by omega) hz
         refine ⟨h1, h2, ?_⟩
         change (C.encode ((M.execute w z a).tape (M.execute w z a).workHead)).val = _

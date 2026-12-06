@@ -1,7 +1,9 @@
-import Agafonov.ADSDSameIndexBlockLaw
-import Agafonov.BlockCapitalScore
-import Agafonov.BlockLawGamblerPrefactor
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.ADSDSameIndexBlockLaw
+public import Agafonov.BlockCapitalScore
+public import Agafonov.BlockLawGamblerPrefactor
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Same-index block-gale estimates

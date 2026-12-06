@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.AbramovAgeEntropy
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+module
+public import Agafonov.Kamae1973.AbramovAgeEntropy
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+@[expose] public section
 
 /-!
 # Tail entropy of the all-zero age atom
@@ -52,7 +54,7 @@ theorem returnTailEntropy_nonneg
         returnZerosThenOneMass μ A / returnAllZeroMass μ A ≤ 1 :=
       (div_le_one hapos).2
         (returnZerosThenOneMass_le_allZeroMass μ A)
-    rw [returnTailEntropy, if_neg ha, returnBinaryEntropy_eq_binEntropy]
+    rw [returnTailEntropy, ite_eq_right ha, returnBinaryEntropy_eq_binEntropy]
     exact mul_nonneg hapos.le
       (Real.binEntropy_nonneg hratio_nonneg hratio_le_one)
 
@@ -63,7 +65,7 @@ theorem returnTailEntropy_le_star
     returnTailEntropy μ A ≤ returnAllZeroMass μ A * Real.log 2 := by
   by_cases ha : returnAllZeroMass μ A = 0
   · simp [returnTailEntropy, ha]
-  · rw [returnTailEntropy, if_neg ha, returnBinaryEntropy_eq_binEntropy]
+  · rw [returnTailEntropy, ite_eq_right ha, returnBinaryEntropy_eq_binEntropy]
     exact mul_le_mul_of_nonneg_left
       Real.binEntropy_le_log_two
       (returnAllZeroMass_nonneg μ A)
@@ -136,7 +138,7 @@ theorem returnTailEntropy_tendsto_zero
               returnBinaryEntropy
                 (returnZerosThenOneMass μ A / returnAllZeroMass μ A)) := by
       filter_upwards [hapos] with A hA
-      simp only [returnTailEntropy, if_neg (ne_of_gt hA)]
+      simp only [returnTailEntropy, ite_eq_right (ne_of_gt hA)]
     exact hprod.congr' heq.symm
 
 end Agafonov.Kamae1973

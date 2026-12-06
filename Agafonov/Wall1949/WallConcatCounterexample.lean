@@ -1,7 +1,9 @@
-import Agafonov.Wall1949.WallDeBruijnGNormal
-import Agafonov.Wall1949.WallGreedyOrbit
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Wall1949.WallDeBruijnGNormal
+public import Agafonov.Wall1949.WallGreedyOrbit
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # A rapid-growth counterexample to unrestricted concatenation

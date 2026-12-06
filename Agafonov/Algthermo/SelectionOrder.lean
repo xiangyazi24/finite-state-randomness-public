@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AffineSelection
+module
+public import Agafonov.Algthermo.AffineSelection
+@[expose] public section
 
 /-!
 # Selection between affine orders

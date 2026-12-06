@@ -1,6 +1,15 @@
-import Agafonov.Closing.Heads.SelectorCorridor
-import Agafonov.Closing.Heads.BlockReplay
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+module
+public import Agafonov.Closing.Heads.SelectorCorridor
+public import Agafonov.Closing.Heads.BlockReplay
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Measure.CompleteLattice
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Filter
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Module
+public import Mathlib.MeasureTheory.Measure.OuterMeasure
+public import Mathlib.MeasureTheory.Measure.Sum
+@[expose] public section
 
 /-!
 # Finite union across prescribed selector worlds

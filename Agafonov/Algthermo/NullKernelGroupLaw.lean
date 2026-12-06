@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectionOrder
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Algthermo.SelectionOrder
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Binary parity perturbations of uniform group laws
@@ -119,14 +121,14 @@ private theorem kernelCylinder_eq_product {r : ℕ} (S : Finset (Fin r))
       ∏ i, kernelCoordinateMask S v i (w i) := by
   classical
   by_cases H : ∀ i ∈ S, w i = v i
-  · rw [if_pos H]
+  · rw [ite_eq_left H]
     symm
     apply Finset.prod_eq_one
     intro i _
     by_cases hi : i ∈ S
-    · simp only [kernelCoordinateMask, if_pos hi, if_pos (H i hi)]
-    · simp only [kernelCoordinateMask, if_neg hi]
-  · rw [if_neg H]
+    · simp only [kernelCoordinateMask, ite_eq_left hi, ite_eq_left (H i hi)]
+    · simp only [kernelCoordinateMask, ite_eq_right hi]
+  · rw [ite_eq_right H]
     obtain ⟨i, hi⟩ := not_forall.mp H
     have hmem : i ∈ S := by
       by_cases h : i ∈ S
@@ -135,7 +137,7 @@ private theorem kernelCylinder_eq_product {r : ℕ} (S : Finset (Fin r))
     have hne : w i ≠ v i := fun h => hi (fun _ => h)
     symm
     apply Finset.prod_eq_zero (Finset.mem_univ i)
-    simp only [kernelCoordinateMask, if_pos hmem, if_neg hne]
+    simp only [kernelCoordinateMask, ite_eq_left hmem, ite_eq_right hne]
 
 private theorem kernelParity_cylinder_sum {r : ℕ} (S : Finset (Fin r))
     (j : Fin r) (hj : j ∉ S) (v : Fin r → Fin 2) :
@@ -154,7 +156,7 @@ private theorem kernelParity_cylinder_sum {r : ℕ} (S : Finset (Fin r))
         kernelLetterSign a * kernelCoordinateMask S v i a)).symm
     _ = 0 := by
       apply Finset.prod_eq_zero (Finset.mem_univ j)
-      simp only [kernelCoordinateMask, if_neg hj, mul_one, kernelLetterSign_sum]
+      simp only [kernelCoordinateMask, ite_eq_right hj, mul_one, kernelLetterSign_sum]
 
 /-- Every marginal omitting a coordinate equals the corresponding
 uniform marginal. This includes the empty restriction. -/

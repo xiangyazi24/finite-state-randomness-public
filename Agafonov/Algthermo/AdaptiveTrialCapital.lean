@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.AdaptiveTrialSchedule
-import Agafonov.Algthermo.AdaptiveTrailerLookahead
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Sum
+module
+public import Agafonov.Algthermo.AdaptiveTrialSchedule
+public import Agafonov.Algthermo.AdaptiveTrailerLookahead
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Sum
+@[expose] public section
 
 /-!
 # Trial potentials and capital
@@ -146,7 +148,7 @@ theorem trialPotential_step {b q M : ℕ} (hb : 2 ≤ b) (hM : 0 < M)
       have hn : ¬ trialFinishes (none : TrialMemory q M) := by
         rintro ⟨r,hr,_⟩
         cases hr
-      have hreward : trialReward W none a = 1 := if_neg hn
+      have hreward : trialReward W none a = 1 := ite_eq_right hn
       change 1*((b : ℚ)*(b : ℚ)⁻¹) = trialReward W none a*1
       simp only [hreward,mul_inv_cancel₀ hbne,one_mul]
   | some r =>
@@ -168,17 +170,17 @@ theorem trialPotential_step {b q M : ℕ} (hb : 2 ≤ b) (hM : 0 < M)
           exact hne hend
         have hadv : trialAdvanceMemory W (some r) a =
             some (r.1,⟨r.2.1.val+1,h⟩,trialMatch W r a) := by
-          simp only [trialAdvanceMemory,dif_pos h]
-        have hreward : trialReward W (some r) a=1 := if_neg hfinish
+          simp only [trialAdvanceMemory,dite_eq_left h]
+        have hreward : trialReward W (some r) a=1 := ite_eq_right hfinish
         simp only [hreward,hadv,one_mul,trialPotential]
       · have he : r.2.1.val+1=M := by omega
         have hfinish : trialFinishes (some r) := ⟨r,rfl,he⟩
         have hadv : trialAdvanceMemory W (some r) a=none := by
-          simp only [trialAdvanceMemory,dif_neg h]
+          simp only [trialAdvanceMemory,dite_eq_right h]
         have hreward : trialReward W (some r) a =
             trialBalance b M M (trialMatch W r a) := by
           unfold trialReward
-          rw [if_pos hfinish]
+          rw [ite_eq_left hfinish]
           cases hf : trialMatch W r a with
           | false =>
               have hbad : ¬ trialFails W (some r) a := by
@@ -187,9 +189,9 @@ theorem trialPotential_step {b q M : ℕ} (hb : 2 ≤ b) (hM : 0 < M)
                 subst z
                 rw [hf] at hflag
                 cases hflag
-              exact if_neg hbad
+              exact ite_eq_right hbad
           | true =>
-              exact if_pos (show trialFails W (some r) a from ⟨r,rfl,he,hf⟩)
+              exact ite_eq_left (show trialFails W (some r) a from ⟨r,rfl,he,hf⟩)
         rw [hreward,hadv]
         change trialBalance b M (r.2.1.val+1) (trialMatch W r a) =
           trialBalance b M M (trialMatch W r a)*1
@@ -243,19 +245,19 @@ theorem trialLog_step {b q M : ℕ} (hb : 2 ≤ b) (hM : 0 < M)
     · have H : trialReward W p a = trialBalance b M M true := by
         simp [trialReward,hf,hbad]
       rw [H] at hl
-      rw [if_pos hf,if_pos hbad]
+      rw [ite_eq_left hf,ite_eq_left hbad]
       calc
         _ = _ := hl
         _ = _ := by ring
     · have H : trialReward W p a = trialBalance b M M false := by
         simp [trialReward,hf,hbad]
       rw [H] at hl
-      rw [if_pos hf,if_neg hbad,add_zero]
+      rw [ite_eq_left hf,ite_eq_right hbad,add_zero]
       exact hl
   · have hbad : ¬ trialFails W p a := fun h => hf (hfail h)
     have H : trialReward W p a = 1 := by simp [trialReward,hf]
     rw [H,Rat.cast_one,Real.log_one,zero_add] at hl
-    rw [if_neg hf,if_neg hbad,zero_add,zero_add]
+    rw [ite_eq_right hf,ite_eq_right hbad,zero_add,zero_add]
     exact hl
 
 /-- Every finite history has positive capital when all rational

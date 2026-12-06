@@ -1,4 +1,6 @@
-import Agafonov.Becher.A3Defect
+module
+public import Agafonov.Becher.A3Defect
+@[expose] public section
 
 /-!
 # Local defects and tape orientation

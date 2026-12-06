@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownConditionalEntropy
+module
+public import Agafonov.Algthermo.PushdownConditionalEntropy
+@[expose] public section
 
 /-! Finite sample entropy, empirical conditioning, and weighted descriptions. -/
 

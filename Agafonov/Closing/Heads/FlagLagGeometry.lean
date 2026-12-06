@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BackwardFlagLag
-import Agafonov.Closing.Heads.FlaggedNoncontact
+module
+public import Agafonov.Closing.Heads.BackwardFlagLag
+public import Agafonov.Closing.Heads.FlaggedNoncontact
+@[expose] public section
 
 /-!
 # Physical delay of the copied source ranks
@@ -31,9 +33,9 @@ private theorem flag_rank_attained (f : ℕ → Fin 2) (N rank : ℕ)
       exact ⟨i,hi.trans (Nat.lt_succ_self N),hf,he⟩
     · rw [retained_succ] at hr
       by_cases hf : f N = 1
-      · rw [if_pos hf] at hr
+      · rw [ite_eq_left hf] at hr
         exact ⟨N,Nat.lt_succ_self _,hf,by omega⟩
-      · rw [if_neg hf,Nat.add_zero] at hr
+      · rw [ite_eq_right hf,Nat.add_zero] at hr
         exact (h hr).elim
 
 private theorem flag_reverse_count (f : ℕ → Fin 2) (N n : ℕ) (hn : n ≤ N) :
@@ -52,16 +54,16 @@ private theorem flag_reverse_count (f : ℕ → Fin 2) (N n : ℕ) (hn : n ≤ N
       rw [hindex,retained_succ]
       unfold b R
       by_cases hf : f (N-(n+1)) = 1
-      · rw [if_pos hf,if_pos hf]
-      · rw [if_neg hf,if_neg hf]
+      · rw [ite_eq_left hf,ite_eq_left hf]
+      · rw [ite_eq_right hf,ite_eq_right hf]
     have hV : V (n+1) = V n+b := by
       change retained (fun i => reversedFlags f N i = 1) (n+1) = _
       rw [retained_succ]
       have he : reversedFlags f N n = f (N-(n+1)) := by rw [reversedFlags,haddress]
       unfold b
       by_cases hf : f (N-(n+1)) = 1
-      · rw [if_pos (he.trans hf),if_pos hf]
-      · rw [if_neg (fun h => hf (he.symm.trans h)),if_neg hf]
+      · rw [ite_eq_left (he.trans hf),ite_eq_left hf]
+      · rw [ite_eq_right (fun h => hf (he.symm.trans h)),ite_eq_right hf]
     change R (N-(n+1))+V (n+1) = R N
     calc
       _ = R (N-(n+1))+(V n+b) := by rw [hV]
@@ -128,7 +130,7 @@ theorem flagged_lag_of_trailing_contact {k : ℕ} (g : ℕ → ℕ) (f : ℕ →
     by_contra! hsmall
     have hmono := flag_rank_mono f (show u+1 ≤ N-H by omega)
     have hu' := retained_succ (fun j => f j = 1) u
-    rw [if_pos hfu] at hu'
+    rw [ite_eq_left hfu] at hu'
     change R (u+1) = R u+1 at hu'
     change R (u+1) ≤ R (N-H) at hmono
     omega
@@ -138,7 +140,7 @@ theorem flagged_lag_of_trailing_contact {k : ℕ} (g : ℕ → ℕ) (f : ℕ →
   have haddr : N-1-t = u := by dsimp [t]; omega
   have hnext : N-t = u+1 := by dsimp [t]; omega
   have hrev := flag_reverse_count f N t (by omega)
-  rw [hnext,retained_succ,if_pos hfu] at hrev
+  rw [hnext,retained_succ,ite_eq_left hfu] at hrev
   change R u+1 + retained (fun i => reversedFlags f N i = 1) t = R N at hrev
   refine ⟨d,by dsimp [d]; omega,fun z w hz hw => ⟨t,ht,hz,hw,?_ ,?_⟩,?_⟩
   · simpa only [reversedFlags,haddr] using hfu
@@ -154,7 +156,7 @@ theorem flagged_lag_of_trailing_contact {k : ℕ} (g : ℕ → ℕ) (f : ℕ →
       by_contra! hlt
       have hm := flag_rank_mono f (show v+1 ≤ u by omega)
       have hv' := retained_succ (fun j => f j = 1) v
-      rw [if_pos hfv] at hv'
+      rw [ite_eq_left hfv] at hv'
       change R (v+1) = R v+1 at hv'
       change R (v+1) ≤ R u at hm
       omega

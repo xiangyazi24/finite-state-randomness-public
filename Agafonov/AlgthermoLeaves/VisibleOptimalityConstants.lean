@@ -1,4 +1,6 @@
-import Agafonov.AlgthermoLeaves.VisibleOptimalityDimensions
+module
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityDimensions
+@[expose] public section
 
 /-!
 # Sharp constants for visible stack actions

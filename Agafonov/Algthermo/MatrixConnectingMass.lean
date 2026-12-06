@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.MatrixRunEnergy
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Algthermo.MatrixRunEnergy
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Endpoint-resolved matrix word masses

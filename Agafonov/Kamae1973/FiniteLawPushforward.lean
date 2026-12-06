@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+@[expose] public section
 
 /-!
 # Finite pushforwards of finite laws

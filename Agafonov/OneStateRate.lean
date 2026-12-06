@@ -1,5 +1,7 @@
-import Agafonov.PositiveGambler
-import Agafonov.WindowAverages
+module
+public import Agafonov.PositiveGambler
+public import Agafonov.WindowAverages
+@[expose] public section
 
 namespace Agafonov.PositiveGambler
 open Filter Topology

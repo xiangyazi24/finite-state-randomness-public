@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootCylinderProduct
+module
+public import Agafonov.Closing.Heads.FairRootCylinderProduct
+@[expose] public section
 
 /-!
 # Finite prescriptions on independent blocks of primitive roots
@@ -49,7 +51,7 @@ theorem rootPrescription_map_mass {I J : Type*} [DecidableEq I] [DecidableEq J]
       {x : J → Fin 2 | ∀ i : Fin l.length, x (f l[i.val].1) = l[i.val].2} := by
     rw [rootPrescription_eq_queries]
     ext x
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · intro h i
       simpa only [List.getElem_map] using h ⟨i.val,by simpa only [List.length_map] using i.isLt⟩
@@ -90,7 +92,7 @@ theorem rootPrescription_block_mass {I : Type*} [DecidableEq I]
         (∀ j : Fin b.length, x (g b[j.val].1) = b[j.val].2)} := by
     ext x
     change (∀ z : (ℕ × I) × Fin 2, z ∈ _ → x z.1 = z.2) ↔ _
-    simp only [List.mem_append,List.mem_map,Set.mem_setOf_eq]
+    simp only [List.mem_append,List.mem_map,Set.mem_ofPred_eq]
     constructor
     · intro h
       constructor

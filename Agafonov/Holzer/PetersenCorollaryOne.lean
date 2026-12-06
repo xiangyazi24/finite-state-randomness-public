@@ -1,5 +1,7 @@
-import Agafonov.Holzer.AdviceTheoremTwentySix
-import Agafonov.Holzer.AdviceTheoremTwentyFour
+module
+public import Agafonov.Holzer.AdviceTheoremTwentySix
+public import Agafonov.Holzer.AdviceTheoremTwentyFour
+@[expose] public section
 
 /-!
 # Petersen, Theorem 1 (collapse form) and Corollary 1

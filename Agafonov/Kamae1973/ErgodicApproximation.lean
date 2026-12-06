@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.PaintedWordCount
-import Agafonov.Kamae1973.PaintedDisagreement
-import Mathlib.Order.LiminfLimsup
+module
+public import Agafonov.Kamae1973.PaintedWordCount
+public import Agafonov.Kamae1973.PaintedDisagreement
+public import Mathlib.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Fixed-accuracy ergodic approximation
@@ -288,7 +290,7 @@ theorem exists_fixed_accuracy_approximation
     have h4 : e * N ≤ ε * N := mul_le_mul_of_nonneg_right heε hNpos.le
     have h5 : 0 < e * N := mul_pos he hNpos
     linarith only [hb, h1, h2, h3, h4, h5]
-  · haveI : (atTop ⊓ 𝓟 S).NeBot := Filter.frequently_iff_neBot.1
+  · have : (atTop ⊓ 𝓟 S).NeBot := Filter.frequently_iff_neBot.1
       ((Nat.frequently_atTop_iff_infinite (p := fun n => n ∈ S)).2 hprofile.1)
     obtain ⟨m, hm_def⟩ : ∃ m : ℝ, m = ∑ v ∈ Gᶜ, μ.law L v := ⟨_, rfl⟩
     have hm : m < η := by

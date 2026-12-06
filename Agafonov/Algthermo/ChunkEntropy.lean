@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.ChunkPartition
-import Agafonov.Algthermo.PooledEntropy
-import Agafonov.Algthermo.UniversalBlock
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.Algthermo.ChunkPartition
+public import Agafonov.Algthermo.PooledEntropy
+public import Agafonov.Algthermo.UniversalBlock
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Pooling all covered phases of a long sample

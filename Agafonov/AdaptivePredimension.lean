@@ -1,4 +1,6 @@
-import Agafonov.AdaptiveMultihead
+module
+public import Agafonov.AdaptiveMultihead
+@[expose] public section
 
 /-!
 # Predimensions for adaptive multi-head gamblers

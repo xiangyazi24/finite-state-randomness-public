@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.ReturnPastScanner
-import Agafonov.Kamae1973.ReturnGapHistorySums
-import Agafonov.Kamae1973.BlockWindowMarginal
+module
+public import Agafonov.Kamae1973.ReturnPastScanner
+public import Agafonov.Kamae1973.ReturnGapHistorySums
+public import Agafonov.Kamae1973.BlockWindowMarginal
+@[expose] public section
 
 /-!
 # Finite masses of past-return scanner events
@@ -162,13 +164,13 @@ theorem returnPastWindow_suffix_sum (μ : BlockFamily Bool) {T k : ℕ} (hk : k 
             (fun i : Fin k =>
               x ⟨T - k + i.val, by omega⟩) = w ∧ c = b
         · have heq := hsnoc.mpr htarget
-          simp only [f, if_pos heq, if_pos htarget]
+          simp only [f, ite_eq_left heq, ite_eq_left htarget]
         · have hne :
               Fin.snoc (α := fun _ => Bool)
                 (fun i : Fin k => x ⟨T - k + i.val, by omega⟩) c ≠
                   Fin.snoc (α := fun _ => Bool) w b :=
             fun h => htarget (hsnoc.mp h)
-          simp only [f, if_neg hne, if_neg htarget]
+          simp only [f, ite_eq_right hne, ite_eq_right htarget]
       _ = ∑ x : Fin T → Bool,
             if (fun i : Fin k =>
                 x ⟨T - k + i.val, by omega⟩) = w
@@ -191,11 +193,11 @@ theorem returnPastWindow_suffix_sum (μ : BlockFamily Bool) {T k : ℕ} (hk : k 
         · have hlist :
               (List.ofFn x).drop (T - k) = List.ofFn w :=
             hiff.mpr hpast
-          simp only [if_pos hpast, if_pos hlist]
+          simp only [ite_eq_left hpast, ite_eq_left hlist]
         · have hlist :
               (List.ofFn x).drop (T - k) ≠ List.ofFn w :=
             fun h => hpast (hiff.mp h)
-          simp only [if_neg hpast, if_neg hlist]
+          simp only [ite_eq_right hpast, ite_eq_right hlist]
   exact hchange.symm.trans hwindow
 
 /-- All specified predecessor returns precede the selected age
@@ -348,7 +350,7 @@ theorem returnFiniteHistory_found_mass (μ : BlockFamily Bool)
         returnFiniteHistoryPartition T p K A x = some (a, v) ∧
         (returnPastAgeChain T x (a.val + 1) p).isSome
     · obtain ⟨d, hd, hcap, hhit⟩ := (hevent x).mp hf
-      rw [if_pos hf]
+      rw [ite_eq_left hf]
       symm
       calc
         (∑ e ∈ S,
@@ -358,17 +360,17 @@ theorem returnFiniteHistory_found_mass (μ : BlockFamily Bool)
             μ.law (T + 1) (Fin.snoc x b) else 0) := by
           apply Finset.sum_eq_single d
           · intro e he hed
-            apply if_neg
+            apply ite_eq_right
             rintro ⟨_, hehit⟩
             exact hed (huniq x e d he hd hehit hhit)
           · intro hnot
             exact (hnot hd).elim
-        _ = μ.law (T + 1) (Fin.snoc x b) := if_pos ⟨hcap, hhit⟩
-    · rw [if_neg hf]
+        _ = μ.law (T + 1) (Fin.snoc x b) := ite_eq_left ⟨hcap, hhit⟩
+    · rw [ite_eq_right hf]
       symm
       apply Finset.sum_eq_zero
       intro d hd
-      apply if_neg
+      apply ite_eq_right
       rintro ⟨hcap, hhit⟩
       exact hf ((hevent x).mpr ⟨d, hd, hcap, hhit⟩)
   calc
@@ -411,7 +413,7 @@ theorem returnFiniteHistory_found_mass (μ : BlockFamily Bool)
             _ = (if returnGapCapTuple K d = v then
                   μ.law (returnGapWordLength d + a.val + 1)
                     (Fin.snoc (returnGapRightTailWord d a.val) b)
-                else 0) := (if_pos hcap).symm
+                else 0) := (ite_eq_left hcap).symm
         · simp [hcap]
     _ = ∑ d ∈ returnGapSpanSet p (T - (a.val + 1)),
         if returnGapCapTuple K d = v then
@@ -541,7 +543,7 @@ private theorem returnFoundMass_zeroCap
         by_cases h :
             returnPastLatestAge T A x = some a ∧
               (returnPastAgeChain T x (a.val + 1) p).isSome
-        · simp only [if_pos h]
+        · simp only [ite_eq_left h]
           exact (μ.prefix_consistent T x).symm
         · simp [h]
     _ = ∑ b : Bool, ∑ x : Fin T → Bool,
@@ -563,12 +565,12 @@ private theorem returnFoundMass_zeroCap
             returnPastLatestAge T A x = some a ∧
               (returnPastAgeChain T x (a.val + 1) p).isSome
         · have hp := hiff.mpr h
-          simp only [if_pos h, if_pos hp]
+          simp only [ite_eq_left h, ite_eq_left hp]
         · have hp : ¬
             (returnFiniteHistoryPartition T p 0 A x = some (a, v) ∧
               (returnPastAgeChain T x (a.val + 1) p).isSome) :=
             fun hp => h (hiff.mp hp)
-          simp only [if_neg h, if_neg hp]
+          simp only [ite_eq_right h, ite_eq_right hp]
     _ = ∑ b : Bool,
         ∑ d ∈ returnGapSpanSet p (T - (a.val + 1)),
           if returnGapCapTuple 0 d = v then
@@ -622,7 +624,7 @@ private theorem returnLatestMass
     ext d
     simp only [mem_returnGapSpanSet, Finset.mem_univ, iff_true]
     simp
-  letI : Fintype (ReturnGapTuple 0) :=
+  let : Fintype (ReturnGapTuple 0) :=
     Fintype.ofSubsingleton (fun i : Fin 0 => i.elim0)
   calc
     (∑ x : Fin T → Bool,

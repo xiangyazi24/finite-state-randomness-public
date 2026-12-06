@@ -1,6 +1,8 @@
-import Agafonov.YaoRivest.ConsequenceUpper
-import Agafonov.YaoRivest.ClosureRegular
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.YaoRivest.ConsequenceUpper
+public import Agafonov.YaoRivest.ClosureRegular
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # The three-head mismatch language
@@ -61,9 +63,9 @@ private theorem mm_bit_iff (fs : MMFields) (hc : yrClean fs)
     have he : d = MMLen fs i := by omega
     rw [he, mm_end_read fs i hi] at h
     by_cases hn : i+1 < fs.length
-    · rw [if_pos hn] at h
+    · rw [ite_eq_left hn] at h
       exact h.2 rfl
-    · rw [if_neg hn] at h
+    · rw [ite_eq_right hn] at h
       exact h.1 rfl
   · exact mm_bit_at fs hc i hi d
 
@@ -79,10 +81,10 @@ private theorem mm_sep_iff (fs : MMFields) (hc : yrClean fs)
     rw [he, mm_end_read fs i hi] at hs
     refine ⟨he, ?_⟩
     by_contra hn
-    rw [if_neg hn] at hs
+    rw [ite_eq_right hn] at hs
     cases hs
   · rintro ⟨rfl, hn⟩
-    rw [mm_end_read fs i hi, if_pos hn]
+    rw [mm_end_read fs i hi, ite_eq_left hn]
 
 private theorem mm_none_iff (fs : MMFields) (hc : yrClean fs)
     (i : ℕ) (hi : i < fs.length) (d : ℕ) (hd : d ≤ MMLen fs i) :
@@ -97,10 +99,10 @@ private theorem mm_none_iff (fs : MMFields) (hc : yrClean fs)
     refine ⟨he, ?_⟩
     by_contra hn
     have hn' : i+1 < fs.length := by omega
-    rw [if_pos hn'] at hs
+    rw [ite_eq_left hn'] at hs
     cases hs
   · rintro ⟨rfl, hn⟩
-    rw [mm_end_read fs i hi, if_neg (by omega : ¬ i+1 < fs.length)]
+    rw [mm_end_read fs i hi, ite_eq_right (by omega : ¬ i+1 < fs.length)]
 
 private theorem mm_norm_read (fs : MMFields) (hc : yrClean fs)
     (i : ℕ) (hi : i < fs.length) (d : ℕ) (hd : d ≤ MMLen fs i) :
@@ -108,7 +110,7 @@ private theorem mm_norm_read (fs : MMFields) (hc : yrClean fs)
   by_cases hlt : d < MMLen fs i
   · have hn := (mm_bit_at fs hc i hi d hlt).2
     unfold mmNorm
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
     exact (yr_field_cells fs i hi).1 d hlt
   · have he : d = MMLen fs i := by omega
     subst d
@@ -125,7 +127,7 @@ private theorem mm_bound (fs : MMFields) (hc : yrClean fs)
     | succ i =>
       have hi' : i < fs.length := by omega
       have he : (yrTape fs)[mmAddr fs i (MMLen fs i)]? = some sep :=
-        (mm_end_read fs i hi').trans (if_pos hi)
+        (mm_end_read fs i hi').trans (ite_eq_left hi)
       have hb := (List.getElem?_eq_some_iff.mp he).choose
       rw [← mm_next fs i hi']
       omega
@@ -341,7 +343,7 @@ private theorem mm_sound (fs : MMFields) (hc : yrClean fs) (hf : 0 < fs.length)
   have he : s = 5 := by
     by_contra hn
     change (if s = 5 then some true else none) = some true at hh
-    rw [if_neg hn] at hh
+    rw [ite_eq_right hn] at hh
     cases hh
   subst s
   exact hi
@@ -358,7 +360,7 @@ private theorem mm_emit {w : List Sigma3} {s t : Fin 6} {a b c : ℕ}
       (mmCfg t (a + (m 0).toNat) (b + (m 1).toNat) (c + (m 2).toNat)) := by
   refine ⟨?_,m,ha,?_,?_⟩
   · change (if s = 5 then some true else none) = none
-    exact if_neg hs
+    exact ite_eq_right hs
   · intro i
     fin_cases i <;> rfl
   · intro i
@@ -400,7 +402,7 @@ private theorem mm_guess_next (fs : MMFields) (hc : yrClean fs)
       (mmCfg 1 (mmAddr fs i (MMLen fs i)) (mmAddr fs i (MMLen fs i)) (mmAddr fs 0 0))
       (mmCfg 0 (mmAddr fs i (MMLen fs i)+1) (mmAddr fs i (MMLen fs i)+1) (mmAddr fs 0 0)) :=
     mm_emit (m := mmTriple true true false) (by decide)
-      (MMAction.seekSep ((mm_end_read fs i hi).trans (if_pos hn))) ⟨hnext',hnext',hz⟩
+      (MMAction.seekSep ((mm_end_read fs i hi).trans (ite_eq_left hn))) ⟨hnext',hnext',hz⟩
   rw [mm_next fs i hi] at ht
   exact (hw.head hs).tail ht
 
@@ -447,7 +449,7 @@ private theorem mm_relay_advance (fs : MMFields) (hc : yrClean fs)
       (mmCfg 2 (mmAddr fs (i+j) (MMLen fs (i+j))) (mmAddr fs i 0) (mmAddr fs j 0))
       (mmCfg 3 (mmAddr fs (i+j) (MMLen fs (i+j))+1) (mmAddr fs i 0) (mmAddr fs j 0)) :=
     mm_emit (m := mmTriple true false false) (by decide)
-      (MMAction.scanSep ((mm_end_read fs (i+j) hij).trans (if_pos hn))) ⟨ha',hb,hz⟩
+      (MMAction.scanSep ((mm_end_read fs (i+j) hij).trans (ite_eq_left hn))) ⟨ha',hb,hz⟩
   rw [mm_next fs (i+j) hij] at hs
   have hw := mm_walk fs
     (fun d => mmCfg 3 (mmAddr fs (i+j+1) 0) (mmAddr fs i 0) (mmAddr fs j d))
@@ -463,7 +465,7 @@ private theorem mm_relay_advance (fs : MMFields) (hc : yrClean fs)
       (mmCfg 3 (mmAddr fs (i+j+1) 0) (mmAddr fs i 0) (mmAddr fs j (MMLen fs j)))
       (mmCfg 2 (mmAddr fs (i+j+1) 0) (mmAddr fs i 0) (mmAddr fs j (MMLen fs j)+1)) :=
     mm_emit (m := mmTriple false false true) (by decide)
-      (MMAction.relaySep ((mm_end_read fs j hj).trans (if_pos hj'))) ⟨ha,hb,hz''⟩
+      (MMAction.relaySep ((mm_end_read fs j hj).trans (ite_eq_left hj'))) ⟨ha,hb,hz''⟩
   rw [mm_next fs j hj] at ht
   exact (((mm_scan_field fs hc i j hij).tail hs).trans hw).tail ht
 
@@ -547,7 +549,7 @@ private theorem mm_complete (fs : MMFields) (hc : yrClean fs)
       (mmCfg 2 a (mmAddr fs i 0) (mmAddr fs j 0))
       (mmCfg 4 a (mmAddr fs i 0) (mmAddr fs j 0)) :=
     mm_emit (m := mmTriple false false false) (by decide)
-      (MMAction.scanEnd ((mm_end_read fs (i+j) hij).trans (if_neg (by omega))))
+      (MMAction.scanEnd ((mm_end_read fs (i+j) hij).trans (ite_eq_right (by omega))))
       ⟨ha,hb,mm_bound fs hc j hj 0 (Nat.zero_le _)⟩
   obtain ⟨p,hp⟩ := mm_compare_accept fs hc i j a hi hj ha hne
   have hr := (((mm_guess_reaches fs hc i hi).tail hs).trans
@@ -595,7 +597,7 @@ private theorem mm_mirror_on_fields (w : List Sigma3) (b : ℕ) (hb : 1 ≤ b)
       have hr := ht r
       change ProgAccepts (if l+1 = 0 then mmCountProgram (2*b-1)
         else mmPairProgram (l+1-1) (2*b-1-(l+1-1))) w at hr
-      rw [if_neg (by omega : l+1 ≠ 0), Nat.add_sub_cancel] at hr
+      rw [ite_eq_right (by omega : l+1 ≠ 0), Nat.add_sub_cancel] at hr
       have hs : ProgAccepts (mmPairProgram l (2*b-1-l)) w ↔
           l < (w.splitOn sep).length ∧ 2*b-1-l < (w.splitOn sep).length ∧
           yrField (w.splitOn sep) l = yrField (w.splitOn sep) (2*b-1-l) :=
@@ -614,11 +616,11 @@ private theorem mm_mirror_on_fields (w : List Sigma3) (b : ℕ) (hb : 1 ≤ b)
     apply htests.mp
     intro r
     by_cases hr : r.val = 0
-    · rw [mmTestProgram, if_pos hr]
+    · rw [mmTestProgram, ite_eq_left hr]
       have hs : ProgAccepts (mmCountProgram (2*b-1)) w ↔
           (w.splitOn sep).length = (2*b-1)+1 := yr_count_program_spec w (2*b-1)
       exact hs.mpr (by omega)
-    · rw [mmTestProgram, if_neg hr]
+    · rw [mmTestProgram, ite_eq_right hr]
       have hrv := r.isLt
       let i := r.val-1
       let j := 2*b-1-i
@@ -650,24 +652,24 @@ private def mmParityDFA : DFA Sigma3 Bool where
 private theorem mm_split_cons (a : Sigma3) (w : List Sigma3) :
     ((a :: w).splitOn sep).length =
       (w.splitOn sep).length + (if a = sep then 1 else 0) := by
-  rw [List.splitOn_cons_eq_if_modifyHead]
+  rw [List.splitOn_cons_eq_ite_modifyHead]
   by_cases ha : a = sep
   · simp [ha]
   · obtain ⟨v,vs,hv⟩ := List.exists_cons_of_ne_nil (List.splitOn_ne_nil sep w)
     have hb : ¬ ((a == sep) = true) := fun h => ha (beq_iff_eq.mp h)
-    rw [if_neg hb, if_neg ha, hv]
+    rw [ite_eq_right hb, ite_eq_right ha, hv]
     simp [List.modifyHead]
 
 private theorem mm_parity_eval (w : List Sigma3) (s : Bool) :
     mmParityDFA.evalFrom s w = true ↔
       (w.splitOn sep).length % 2 = (if s then 1 else 0) := by
   induction w generalizing s with
-  | nil => cases s <;> decide
+  | nil => cases s <;> simp [DFA.evalFrom_nil, List.splitOn_nil]
   | cons a w ih =>
     rw [DFA.evalFrom_cons, mm_split_cons]
     change mmParityDFA.evalFrom (if a = sep then !s else s) w = true ↔ _
     by_cases ha : a = sep
-    · simp only [if_pos ha, ih]
+    · simp only [ite_eq_left ha, ih]
       cases s <;> simp <;> omega
     · simp [ha, ih]
 

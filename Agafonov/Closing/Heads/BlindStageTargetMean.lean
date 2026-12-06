@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindPhysicalWriter
-import Agafonov.Closing.Heads.BlindStageGain
+module
+public import Agafonov.Closing.Heads.BlindPhysicalWriter
+public import Agafonov.Closing.Heads.BlindStageGain
+@[expose] public section
 
 /-!
 # Physical conditional mean of the guarded target writer
@@ -65,10 +67,10 @@ theorem blindStageTarget_choice_eq {m H L : ℕ} (k : Fin m → ℕ) (F : ∀ j,
       exact hp
     obtain ⟨ha,_,_⟩ := blindVirtualPhysical_slot x N L start slots hstart hL i
     by_cases h : start+t ∈ blindStageCopyTimes k F x start R slots
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have htrue := hp'.2 h
       unfold blindFiniteTargetPermit at htrue
-      rw [if_pos hw.symm] at htrue
+      rw [ite_eq_left hw.symm] at htrue
       cases haddr : blindFiniteTargetAddress L slots w with
       | none => simp [haddr] at htrue
       | some c =>
@@ -80,29 +82,29 @@ theorem blindStageTarget_choice_eq {m H L : ℕ} (k : Fin m → ℕ) (F : ∀ j,
           obtain ⟨j,_,hj,_,H⟩ := blindTargetSourceAt_some _ slots t c.val hrequest
           rwa [show j = i.val by omega] at H
         unfold blindFiniteTargetChoice
-        rw [haddr,Option.bind_some,if_pos htrue,← hsrc c,hcid]
+        rw [haddr,Option.bind_some,ite_eq_left htrue,← hsrc c,hcid]
         change some (x (N+blindVirtualCenter (fun j => x (start+j)) i.val)) =
           some (x (toggleRun x (start+t)).2)
         rw [ht,← ha]
         rfl
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       have hfalse : ¬ blindFiniteTargetPermit src slots (blindPrescribedTargetPermit k F e R N) w t = true :=
         fun hp₀ => h (hp'.1 hp₀)
       unfold blindFiniteTargetPermit at hfalse
-      rw [if_pos hw.symm] at hfalse
+      rw [ite_eq_left hw.symm] at hfalse
       cases haddr : blindFiniteTargetAddress L slots w with
       | none => exact hpermNone haddr
       | some c =>
         simp only [haddr,Option.any_some,decide_eq_true_eq] at hfalse
-        simp only [blindFiniteTargetChoice,haddr,Option.bind_some,if_neg hfalse]
+        simp only [blindFiniteTargetChoice,haddr,Option.bind_some,ite_eq_right hfalse]
   · have hm : start+t ∉ blindStageCopyTimes k F x start R slots := by
       rw [hc]
       rintro ⟨j,hj,he,_,_⟩
       exact hs ⟨by omega,by omega⟩
-    rw [if_neg hm]
+    rw [ite_eq_right hm]
     apply hpermNone
     unfold blindFiniteTargetAddress blindTargetSourceAt
-    rw [hw,if_neg (fun h => hs ⟨h.1,h.2.1⟩)]
+    rw [hw,ite_eq_right (fun h => hs ⟨h.1,h.2.1⟩)]
     rfl
 
 end

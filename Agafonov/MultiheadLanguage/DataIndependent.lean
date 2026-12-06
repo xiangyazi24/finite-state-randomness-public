@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Model
+module
+public import Agafonov.MultiheadLanguage.Model
+@[expose] public section
 
 /-!
 # Data-independent one-way multi-head automata
@@ -109,7 +111,7 @@ theorem oneWayPrefixIndependent_monotone {α : Type} {k q : ℕ} {sense : Bool}
   let f (n t : ℕ) (i : Fin k) := if realized n t then g n t i else n
   refine ⟨f, ?_, ?_⟩
   · intro w t c hc i
-    exact (hg w t c hc i).trans (if_pos ⟨w, c, rfl, hc⟩).symm
+    exact (hg w t c hc i).trans (ite_eq_left ⟨w, c, rfl, hc⟩).symm
   · intro n i t s hts
     by_cases hs : realized n s
     · obtain ⟨w, c, hw, hc⟩ := hs
@@ -117,7 +119,7 @@ theorem oneWayPrefixIndependent_monotone {α : Type} {k q : ℕ} {sense : Bool}
       have ht : realized n t := ⟨w, d, hw, hd⟩
       have hs' : realized n s := ⟨w, c, hw, hc⟩
       change (if realized n t then g n t i else n) ≤ (if realized n s then g n s i else n)
-      rw [if_pos ht, if_pos hs', ← hw, ← hg w t d hd i, ← hg w s c hc i]
+      rw [ite_eq_left ht, ite_eq_left hs', ← hw, ← hg w t d hd i, ← hg w s c hc i]
       exact hdc i
     · by_cases ht : realized n t
       · obtain ⟨w, d, hw, hd⟩ := ht
@@ -132,9 +134,9 @@ theorem oneWayPrefixIndependent_monotone {α : Type} {k q : ℕ} {sense : Bool}
             exact hbound i
         have ht' : realized n t := ⟨w, d, hw, hd⟩
         change (if realized n t then g n t i else n) ≤ (if realized n s then g n s i else n)
-        rw [if_pos ht', if_neg hs, ← hw, ← hg w t d hd i]
+        rw [ite_eq_left ht', ite_eq_right hs, ← hw, ← hg w t d hd i]
         exact hb
-      · simp only [f, if_neg ht, if_neg hs, le_rfl]
+      · simp only [f, ite_eq_right ht, ite_eq_right hs, le_rfl]
 
 
 end Agafonov.MultiheadLanguage

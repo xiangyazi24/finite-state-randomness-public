@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.WallRetainedPhaseCounts
+module
+public import Agafonov.Closing.Umbrella.WallRetainedPhaseCounts
+@[expose] public section
 
 /-!
 # Wall 1949, Section 3: retained blocks, the extension of Theorem 7

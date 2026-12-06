@@ -1,9 +1,12 @@
-import Agafonov.Kamae1973.AbramovFiniteEntropyTools
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.AbramovFiniteEntropyTools
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite empirical conditioning and deterministic factors
@@ -209,7 +212,7 @@ private theorem sampleJoint_coarsen {D C B : Type*}
     apply Finset.sum_congr rfl
     intro d _
     by_cases hd : f d = a
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       change
         ((Finset.Icc 1 N).filter (fun t => (c t, z t) = (d, b))).card =
           (S.filter (fun t => c t = d)).card
@@ -228,7 +231,7 @@ private theorem sampleJoint_coarsen {D C B : Type*}
         rcases Finset.mem_filter.mp htS with ⟨htI, hpair⟩
         apply Finset.mem_filter.mpr
         exact ⟨htI, Prod.ext hcd hpair.2⟩
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
       have hempty : S.filter (fun t => c t = d) = ∅ := by
         ext t
         constructor
@@ -266,8 +269,8 @@ private theorem sampleJoint_coarsen {D C B : Type*}
         apply Finset.sum_congr rfl
         intro d _
         by_cases hd : f d = a
-        · simp only [if_pos hd]
-        · simp only [if_neg hd, Nat.cast_zero]
+        · simp only [ite_eq_left hd]
+        · simp only [ite_eq_right hd, Nat.cast_zero]
       rw [hcast, hcounts]
     _ = _ := by
       simp only [sampleMass, sampleCount]
@@ -467,9 +470,9 @@ theorem empiricalBits_factor {A C D : Type*}
     let Fine := I.image c
     let Coarse := I.image (fun t => f (c t))
     let Letters := I.image z
-    letI : Fintype Fine := inferInstance
-    letI : Fintype Coarse := inferInstance
-    letI : Fintype Letters := inferInstance
+    let : Fintype Fine := inferInstance
+    let : Fintype Coarse := inferInstance
+    let : Fintype Letters := inferInstance
     let initialLetter : Letters :=
       ⟨z 1, Finset.mem_image.mpr ⟨1, hone, rfl⟩⟩
     let observed : ℕ → Letters := fun t =>

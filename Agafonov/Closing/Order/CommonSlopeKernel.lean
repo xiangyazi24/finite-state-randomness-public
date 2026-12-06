@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.NullKernelBlockTests
-import Agafonov.Algthermo.PairProfileObservations
-import Agafonov.Kamae1973.CorrelatedJoining
-import Agafonov.Kamae1973.PairGenericPainting
-import Agafonov.Kamae1973.EntropyIncrements
+module
+public import Agafonov.Algthermo.NullKernelBlockTests
+public import Agafonov.Algthermo.PairProfileObservations
+public import Agafonov.Kamae1973.CorrelatedJoining
+public import Agafonov.Kamae1973.PairGenericPainting
+public import Agafonov.Kamae1973.EntropyIncrements
+@[expose] public section
 
 /-!
 # Common-slope kernels from a positive-entropy mask
@@ -38,7 +40,7 @@ theorem commonSlopeKernel_of_normal (x : ℕ → Fin 2) (hx : IsNormal x) (a : F
   classical
   refine ⟨⟨1, fun t => centeredBit_bound a _⟩, ?_⟩
   intro r hr f hf hs
-  letI : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
+  let : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
   let y (t : ℕ) (j : Fin r) := x ((f j).cell t)
   have hcount : (Finset.univ.image fun j => (f j).slope).card ≤ 1 :=
     hs 1 (by simp)

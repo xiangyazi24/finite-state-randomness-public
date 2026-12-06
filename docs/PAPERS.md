@@ -201,7 +201,7 @@ Donald Dines Wall, *Normal Numbers*, Ph.D. thesis, University of California, Ber
 
 Laurent Bienvenu, Santiago Cifuentes, and Hugo Gimbert, *Characterizing Normality via Automata and Random Matrix Products*, arXiv:2604.12457v1 (2026). [Preprint](https://arxiv.org/abs/2604.12457v1).
 
-Theorems 7 and 8 give exponential convergence of matrix mass and expected capital along normal inputs. Corollary 9 characterizes normality by bounded expected capital for every probabilistic betting automaton. Theorem 36 classifies strongly connected superfair matrix families from exact algebraic input. [Errata](ERRATA.md#bienvenu-cifuentes-and-gimbert-2026) · [Proof deviations](DEVIATIONS.md#random-matrix-products)
+Theorems 7 and 8 give exponential convergence of matrix mass and expected capital along normal inputs. Corollary 9 characterizes normality by bounded expected capital for every probabilistic betting automaton. Theorem 36 classifies strongly connected superfair matrix families from exact algebraic input by a deterministic exponential-space machine. [Errata](ERRATA.md#bienvenu-cifuentes-and-gimbert-2026) · [Proof deviations](DEVIATIONS.md#random-matrix-products)
 
 | Result | Lean declaration and module |
 |---|---|
@@ -249,6 +249,7 @@ Theorems 7 and 8 give exponential convergence of matrix mass and expected capita
 | Theorem 15 | `wordSupermartingale_azuma` in [UniformWordConcentration](../Agafonov/MatrixNormality/UniformWordConcentration.lean) |
 | Theorem 36, exact classification for algebraic inputs | `t36ExactFlags_correct` in [T36StationaryExact](../Agafonov/MatrixNormality/T36StationaryExact.lean) |
 | Theorem 36, bounded reduction | `t36BoundedReduction` in [BoundedReduction.lean](../Agafonov/Closing/Bcg/BoundedReduction.lean); `t36EncodedReduction` in [StationaryEncoding.lean](../Agafonov/Closing/Bcg2/StationaryEncoding.lean); `classifierQuerySize` in [ClassifierQuerySize.lean](../Agafonov/Closing/Bcg2/ClassifierQuerySize.lean). A binary existential-real query and a Boolean support scan determine all case flags. The query payload has polynomial length in the certified input length, and the two support layers have exponential total length. |
+| Theorem 36, deterministic exponential-space machine | `Agafonov.Closing.Bcg2.T36MachineEXPSPACE_holds` in [MachineClassifier](../Agafonov/Closing/Migrate/MachineClassifier.lean). One fixed deterministic bit machine halts on every bit string of length $n$ and uses at most $2^{p(n)}$ work cells for a fixed polynomial $p$. Its terminal state gives all three flags on certified algebraic-input encodings. |
 | Figure 2 examples | `t36CaseZeroExample_caseZero` in [T36Examples](../Agafonov/MatrixNormality/T36Examples.lean), `t36Example_simultaneousCases` in [T36Examples](../Agafonov/MatrixNormality/T36Examples.lean) |
 
 ## Multi-head finite-state dimension

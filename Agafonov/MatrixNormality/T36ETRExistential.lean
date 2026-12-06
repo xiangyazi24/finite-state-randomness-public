@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.T36Poly
-import Agafonov.MatrixNormality.T36ETRSyntax
-import Agafonov.MatrixNormality.T36ETRFold
+module
+public import Agafonov.MatrixNormality.T36Poly
+public import Agafonov.MatrixNormality.T36ETRSyntax
+public import Agafonov.MatrixNormality.T36ETRFold
+@[expose] public section
 
 /-!
 # The existential fragment of the real formula language

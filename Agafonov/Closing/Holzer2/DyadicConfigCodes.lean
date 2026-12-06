@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussLengthRuler
-import Agafonov.Holzer.LayerGapConfigSlots
+module
+public import Agafonov.Closing.Holzer2.BussLengthRuler
+public import Agafonov.Holzer.LayerGapConfigSlots
+@[expose] public section
 
 /-!
 # Fixed-width fields for configuration codes
@@ -49,16 +51,16 @@ theorem dyadicPositionCap_le (n : ℕ) : dyadicPositionCap n ≤ 8 * (n + 1) := 
 /-- The state field depends only on the source table. -/
 def dyadicStateCap (q : ℕ) : ℕ := 2 ^ (Nat.log 2 (q + 1) + 1)
 
-private theorem dyadicStateCap_ge (q : ℕ) : q ≤ dyadicStateCap q := by
+theorem dyadicStateCap_ge (q : ℕ) : q ≤ dyadicStateCap q := by
   have h := Nat.lt_pow_succ_log_self (by decide : 1 < (2 : ℕ)) (q + 1)
   unfold dyadicStateCap
   omega
 
-private abbrev wideSlot (k q n : ℕ) :=
+abbrev wideSlot (k q n : ℕ) :=
   Fin 1 ⊕ ((Fin (dyadicStateCap q) × (Fin k → Fin (dyadicPositionCap n))) ×
     (Fin k → Fin 2) × Fin 2)
 
-private def wideLiveCount (k q n : ℕ) : ℕ :=
+def wideLiveCount (k q n : ℕ) : ℕ :=
   (dyadicStateCap q * dyadicPositionCap n ^ k) * (2 ^ k * 2)
 
 /-- Reserve half the row codes, leaving room for initialization and
@@ -73,7 +75,7 @@ theorem dyadicConfigWidth_pow (k q n : ℕ) :
   simp only [pow_add, pow_mul, pow_one]
   ac_rfl
 
-private def widenSlot (k q n : ℕ) : LayerGapConfigSlot k q n ↪ wideSlot k q n where
+def widenSlot (k q n : ℕ) : LayerGapConfigSlot k q n ↪ wideSlot k q n where
   toFun
     | .inl z => .inl z
     | .inr (c, v, phase) => .inr
@@ -96,7 +98,7 @@ private def widenSlot (k q n : ℕ) : LayerGapConfigSlot k q n ↪ wideSlot k q 
       have hc : c = d := by cases c; cases d; simp_all
       rw [hc, hbuf.1, hbuf.2]
 
-private def wideSlotNumber (k q n : ℕ) : wideSlot k q n ≃ Fin (1 + wideLiveCount k q n) :=
+def wideSlotNumber (k q n : ℕ) : wideSlot k q n ≃ Fin (1 + wideLiveCount k q n) :=
   let e := (Equiv.prodCongr (Equiv.refl (Fin (dyadicStateCap q)))
     (layerGapDigitsEquiv (dyadicPositionCap n) k (Nat.two_pow_pos _))).trans finProdFinEquiv
   let buffers := ((Equiv.prodCongr (layerGapDigitsEquiv 2 k (by decide))
@@ -104,7 +106,7 @@ private def wideSlotNumber (k q n : ℕ) : wideSlot k q n ≃ Fin (1 + wideLiveC
   (Equiv.sumCongr (Equiv.refl (Fin 1))
     ((Equiv.prodCongr e buffers).trans finProdFinEquiv)).trans finSumFinEquiv
 
-private theorem wideLiveCount_pos (k q n : ℕ) : 0 < wideLiveCount k q n := by
+theorem wideLiveCount_pos (k q n : ℕ) : 0 < wideLiveCount k q n := by
   unfold wideLiveCount dyadicStateCap dyadicPositionCap
   positivity
 

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.Statements
-import Agafonov.Kamae1973.EmpiricalLaw
+module
+public import Agafonov.Kamae1973.Statements
+public import Agafonov.Kamae1973.EmpiricalLaw
+@[expose] public section
 
 /-!
 # The trivial implications 3 ⇒ 2 ⇒ 1 of Kamae (1973), Theorem 4

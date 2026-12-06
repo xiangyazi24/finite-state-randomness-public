@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.PushdownCompression
-import Agafonov.Algthermo.PushdownSliceOrder
-import Agafonov.Algthermo.PushdownSilentClock
-import Mathlib.Data.List.Sort
+module
+public import Agafonov.Algthermo.PushdownCompression
+public import Agafonov.Algthermo.PushdownSliceOrder
+public import Agafonov.Algthermo.PushdownSilentClock
+public import Mathlib.Data.List.Sort
+@[expose] public section
 
 /-! Bottom-based slice geometry, preservation of stack cells, and
 disjointness of the interiors of slice time intervals. -/
@@ -282,9 +284,9 @@ theorem compressor_owner_cells (G : PushdownGambler) (w : Word)
     · have hji : j ≤ i := by omega
       have hp : p < minHeight G w k i := by
         by_contra! hh
-        rw [owner,if_neg (Nat.not_lt.mpr hh)] at ho
+        rw [owner,ite_eq_right (Nat.not_lt.mpr hh)] at ho
         exact hj' ho.symm
-      rw [owner,if_pos hp] at ho
+      rw [owner,ite_eq_left hp] at ho
       have hki : i*k ≤ (i+1)*k := Nat.mul_le_mul_right k (Nat.le_succ i)
       have H := ih j (hki.trans hb) hji ho
       have hclock := geometry_clock_block G w k i hd hb

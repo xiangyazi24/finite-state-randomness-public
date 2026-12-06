@@ -1,9 +1,11 @@
-import Agafonov.FiniteMarkovPath
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-import Mathlib.Probability.Kernel.Integral
-import Mathlib.Probability.Process.Filtration
+module
+public import Agafonov.FiniteMarkovPath
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+public import Mathlib.Probability.Kernel.Integral
+public import Mathlib.Probability.Process.Filtration
+@[expose] public section
 
 /-!
 # Conditional expectation for a finite Markov path
@@ -41,7 +43,7 @@ private theorem markovStepKernel_integral
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
     (s : S) (g : S → ℝ) :
     ∫ t, g t ∂markovStepKernel P hP s = (P *ᵥ g) s := by
-  letI : IsProbabilityMeasure (markovStepKernel P hP s) := by
+  let : IsProbabilityMeasure (markovStepKernel P hP s) := by
     change IsProbabilityMeasure (markovRowMeasure P s)
     exact markovRowMeasure_isProbabilityMeasure P hP s
   have hgi : Integrable g (markovStepKernel P hP s) := by
@@ -64,7 +66,7 @@ private theorem markovHistoryKernel_integral
     (n : ℕ) (x : Finset.Iic n → S) (g : S → ℝ) :
     ∫ t, g t ∂markovHistoryKernel P hP n x =
       (P *ᵥ g) (x ⟨n, Finset.mem_Iic.mpr le_rfl⟩) := by
-  letI : IsMarkovKernel (markovHistoryKernel P hP n) :=
+  let : IsMarkovKernel (markovHistoryKernel P hP n) :=
     markovHistoryKernel_isMarkovKernel P hP n
   have hgi : Integrable g (markovHistoryKernel P hP n x) := by
     refine Integrable.of_bound
@@ -84,7 +86,7 @@ private theorem markovHistoryKernel_integral
 is the same as integrating the one-step matrix average over that event. -/
 theorem markovPathMeasure_setIntegral_next
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (n : ℕ) (g : S → ℝ)
     (A : Set (Finset.Iic n → S)) (hA : MeasurableSet A) :
     ∫ w in (Preorder.frestrictLe n) ⁻¹' A, g (w (n + 1))
@@ -101,14 +103,13 @@ theorem markovPathMeasure_setIntegral_next
     ⟨n, Finset.mem_Iic.mpr le_rfl⟩
   let fHist : (Finset.Iic n → S) → ℝ :=
     fun x => (P *ᵥ g) (x iLast)
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
-  letI : IsMarkovKernel κ :=
+  let : IsMarkovKernel κ :=
     markovHistoryKernel_isMarkovKernel P hP n
-  letI : IsProbabilityMeasure ρ :=
-    MeasureTheory.Measure.isProbabilityMeasure_map
-      (Preorder.measurable_frestrictLe n).aemeasurable
-  letI : IsProbabilityMeasure (ρ ⊗ₘ κ) := by infer_instance
+  let : IsProbabilityMeasure ρ :=
+    by dsimp [ρ]; infer_instance
+  let : IsProbabilityMeasure (ρ ⊗ₘ κ) := by infer_instance
   have hψ : Measurable ψ := by
     dsimp [ψ]
     fun_prop
@@ -171,7 +172,7 @@ theorem markovPathMeasure_setIntegral_next
 filtration through time n, is the one-step matrix average at the current state. -/
 theorem markovPathMeasure_condExp_next
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ stdSimplex ℝ S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
     (n : ℕ) (g : S → ℝ) :
     MeasureTheory.condExp
       (markovPathFiltration (S := S) n)
@@ -183,7 +184,7 @@ theorem markovPathMeasure_condExp_next
     ⟨n, Finset.mem_Iic.mpr le_rfl⟩
   let fHist : (Finset.Iic n → S) → ℝ :=
     fun x => (P *ᵥ g) (x iLast)
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     markovPathMeasure_isProbabilityMeasure P hP μ hμ
   have hnextInt :
       Integrable (fun w : ℕ → S => g (w (n + 1))) ν := by

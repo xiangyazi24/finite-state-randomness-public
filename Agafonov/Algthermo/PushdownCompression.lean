@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.FiniteTurnControl
-import Agafonov.Algthermo.AlignedEntropyDimension
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Algthermo.FiniteTurnControl
+public import Agafonov.Algthermo.AlignedEntropyDimension
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Causal output and local decoding for pushdown compressors

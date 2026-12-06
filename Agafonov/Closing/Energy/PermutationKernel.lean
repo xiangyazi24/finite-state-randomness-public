@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ChannelMixing
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+public import Agafonov.Closing.Energy.ChannelMixing
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 
 /-!
 # Random permutations as transition kernels
@@ -34,7 +36,7 @@ theorem permutationKernel_row_sum {I Ω : Type*} [Fintype I]
   unfold permutationKernel
   rw [← Summable.tsum_finsetSum
     (fun j _ => permutationFiber_summable q hq hs.summable σ i j)]
-  simpa only [Finset.sum_ite_eq, Finset.mem_univ, if_true] using hs.tsum_eq
+  simpa only [Finset.sum_ite_eq, Finset.mem_univ, ite_true] using hs.tsum_eq
 
 /-- Each column of a probabilistic mixture of permutations has mass one. -/
 theorem permutationKernel_column_sum {I Ω : Type*} [Fintype I]
@@ -59,7 +61,7 @@ theorem permutationKernel_pos_of_action {I Ω : Type*}
   have hnonneg (y : Ω) : 0 ≤ (if σ y i = j then q y else 0) := by
     split_ifs <;> first | exact hq y | exact le_rfl
   have h := (permutationFiber_summable q hq hs σ i j).sum_le_tsum {x} (fun y _ => hnonneg y)
-  rw [Finset.sum_singleton, if_pos hact] at h
+  rw [Finset.sum_singleton, ite_eq_left hact] at h
   exact hx.trans_le h
 
 end Agafonov.Closing.Energy

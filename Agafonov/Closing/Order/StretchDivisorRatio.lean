@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.CoprimeDensity
-import Mathlib.NumberTheory.Divisors
+module
+public import Agafonov.Closing.Order.CoprimeDensity
+public import Mathlib.NumberTheory.Divisors
+@[expose] public section
 
 /-!
 # Average totient ratio over multiplicative stretches
@@ -105,7 +107,7 @@ theorem exists_small_stretchTotientAverage {ε : ℝ} (hε : 0 < ε) :
   rw [stretchTotientAverage_prod P hp]
   calc
     _ ≤ ∏ p ∈ P, Real.exp (-(1 : ℝ)/(2*p)) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro p hp'
         have hpR : (1 : ℝ) ≤ p := by exact_mod_cast (hp p hp').one_lt.le
         have hpp : (1 : ℝ) ≤ 2*p := by linarith

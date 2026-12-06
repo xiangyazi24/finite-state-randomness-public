@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorParityClass
-import Agafonov.Closing.Heads.MarkedClassRigidity
+module
+public import Agafonov.Closing.Heads.SelectorParityClass
+public import Agafonov.Closing.Heads.MarkedClassRigidity
+@[expose] public section
 
 /-!
 # A variable-duration retained parity in the lifted selector
@@ -83,7 +85,7 @@ theorem selectorMarkedParity_variable {A Q : Type} {B : Type*} (S : Selector A Q
     apply hL t ht a b
     rw [selectorMarkedParity_tags,selectorMarkedParity_tags,htz]
     have hpar : ¬ t.2 = !t.2 := by cases t.2 <;> decide
-    simpa only [if_neg hpar] using htag
+    simpa only [ite_eq_right hpar] using htag
   rcases selectorClass_parity_duration_variation S f C hC z hz hk u v hu hv hneq with hbad|hbad
   · exact hbad ⟨K,heven⟩
   · exact hbad ⟨L,hodd⟩

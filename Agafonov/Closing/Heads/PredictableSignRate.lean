@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindStageSpeedLaw
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.BlindStageSpeedLaw
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Almost sure rates for bounded causal signed tests
@@ -74,7 +76,7 @@ private theorem predictableSignReward_ae_bound (c : List (Fin 2) → ℝ)
     simpa only [neg_div] using neg_lt_zero.mpr H
   have hs := (summable_geometric_of_norm_lt_one hr).mul_left 2
   have hsum : (∑' n, μ (E n)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum ht)
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum ht)
   filter_upwards [ae_eventually_notMem (μ := μ) hsum] with x hx
   exact hx.mono (fun n h => le_of_not_gt h)
 

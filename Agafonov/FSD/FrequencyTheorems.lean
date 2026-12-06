@@ -1,6 +1,8 @@
-import Agafonov.FSD.FrequencyLower
-import Agafonov.FSD.FrequencyUpper
-import Agafonov.FSD.PeriodDimension
+module
+public import Agafonov.FSD.FrequencyLower
+public import Agafonov.FSD.FrequencyUpper
+public import Agafonov.FSD.PeriodDimension
+@[expose] public section
 
 /-!
 # Dimensions of binary frequency classes

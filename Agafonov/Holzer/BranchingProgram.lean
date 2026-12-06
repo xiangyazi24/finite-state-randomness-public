@@ -1,4 +1,6 @@
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # Fixed-width layered branching programs

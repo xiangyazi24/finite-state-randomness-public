@@ -133,9 +133,9 @@ theorem nullMeasurableSet_selectedPreimage (μ : Measure α) [IsProbabilityMeasu
     (M : Selector α Q) {s : Set (ℕ → α)} (hs : NullMeasurableSet s (bernoulli μ)) :
     NullMeasurableSet (selectedPreimage M s) (bernoulli μ) := by
   obtain ⟨a⟩ := nonempty_of_isProbabilityMeasure μ
-  have hf : Measure.QuasiMeasurePreserving (totalOutput M a)
+  have hf : QuasiMeasurePreserving (totalOutput M a)
       ((bernoulli μ).restrict {x | M.InfiniteOutput x}) (bernoulli μ) :=
-    ⟨measurable_totalOutput M a, (partialLaw_le μ M a).absolutelyContinuous⟩
+    ⟨(measurable_totalOutput M a).aemeasurable, (partialLaw_le μ M a).absolutelyContinuous⟩
   rw [selectedPreimage_eq M a]
   exact (nullMeasurableSet_restrict (measurableSet_infiniteOutput M).nullMeasurableSet).mp
     (hs.preimage hf)
@@ -174,7 +174,7 @@ theorem partialLaw_none [Fintype α] [DecidableEq α]
     [MeasurableSpace α] [MeasurableSingletonClass α] (μ : Measure α) (a : α) :
     partialLaw μ (Selector.none α) a = 0 := by
   have he : {x : ℕ → α | (Selector.none α).InfiniteOutput x} = ∅ := by
-    ext x; simp only [mem_setOf_eq, mem_empty_iff_false, iff_false]
+    ext x; simp only [Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
     exact Selector.none_not_infiniteOutput x
   simp [partialLaw, he]
 

@@ -1,6 +1,8 @@
 -- Agafonov/Algthermo/FiniteTurnControl.lean
-import Agafonov.Algthermo.FiniteTurnSnapshots
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Algthermo.FiniteTurnSnapshots
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Finite control on a nondecreasing stack tail
@@ -39,7 +41,7 @@ theorem trace_adjacent_cases (M : Control C) (w : Word)
           have E : (z,r) = (d,u) := by
             simpa [Control.trace,hc,hs,ha] using hd
           refine Or.inl ⟨?_,?_,(congrArg Prod.snd E).symm⟩
-          · first | exact hs | rfl
+          · rfl
           · exact congrArg some (congrArg Prod.fst E)
   | false =>
       cases hb : w[r]? with
@@ -51,8 +53,8 @@ theorem trace_adjacent_cases (M : Control C) (w : Word)
               have E : (z,r+1) = (d,u) := by
                 simpa [Control.trace,hc,hs,hb,ha] using hd
               refine Or.inr ⟨?_,a,?_,?_,(congrArg Prod.snd E).symm⟩
-              · first | exact hs | rfl
-              · first | exact hb | rfl
+              · rfl
+              · rfl
               · exact ha.trans (congrArg some (congrArg Prod.fst E))
 
 /-- Read ranks are ordered by the times of defined traces. -/
@@ -276,7 +278,7 @@ theorem finiteTurns_topControlRead
           have hread : w[n]? = some (x n) := by
             change (List.ofFn (fun i : Fin (n+1) => x i.val))[n]? =
               some (x n)
-            rw [List.getElem?_ofFn, dif_pos (Nat.lt_succ_self n)]
+            rw [List.getElem?_ofFn, dite_eq_left (Nat.lt_succ_self n)]
           have heq : x n = a := Option.some.inj (hread.symm.trans ha')
           subst a
           have hsil : P.silent (topControlState M z) = false :=

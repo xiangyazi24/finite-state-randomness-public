@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussFieldFlags
+module
+public import Agafonov.Closing.Holzer2.BussFieldFlags
+@[expose] public section
 
 /-!
 # Normalize the target of a dispatched Buss edge

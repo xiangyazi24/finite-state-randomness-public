@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.SelectorCounting
+module
+public import Agafonov.Kamae1973.SelectorCounting
+@[expose] public section
 
 /-!
 # Selector-count extensions
@@ -49,7 +51,7 @@ theorem rangeOneCount_succ_at_image
     (rangeIndicator_eq_true_iff τ (τ j)).2 ⟨j, rfl⟩
   calc
     rangeOneCount τ (τ j + 1) = rangeOneCount τ (τ j) + 1 := by
-      rw [rangeOneCount_succ_eq τ (τ j), if_pos hhit]
+      rw [rangeOneCount_succ_eq τ (τ j), ite_eq_left hhit]
     _ = j + 1 := by
       rw [rangeIndicator_count_below hτ j]
 

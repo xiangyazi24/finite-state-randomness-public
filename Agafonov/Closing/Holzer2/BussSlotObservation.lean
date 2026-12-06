@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussFiniteEdge
+module
+public import Agafonov.Closing.Holzer2.BussFiniteEdge
+@[expose] public section
 
 /-!
 # Recover slots from finite control observations
@@ -14,7 +16,7 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private def bufferedObservation (bit : Fin 2) (symbol : HolzerTapeSym Bool) : HolzerTapeSym Bool :=
+def bufferedObservation (bit : Fin 2) (symbol : HolzerTapeSym Bool) : HolzerTapeSym Bool :=
   match symbol with
   | .left => .left
   | .right => .right
@@ -83,7 +85,7 @@ theorem bussSlotObservation_numbered (k q : ℕ) (w : List Bool)
       · let c : HolzerConfig k q w.length := ⟨⟨s, hs⟩, fun i => ⟨p i, hp i⟩⟩
         have hdecodes : dyadicConfigDecode k q w.length j = some (.inr (c, b, m)) := by
           unfold dyadicConfigDecode
-          rw [if_neg hj, dif_pos (And.intro hs hp)]
+          rw [ite_eq_right hj, dite_eq_left (And.intro hs hp)]
         have hon : (∀ i, decide (p i = 1) = true) ↔ ∀ i, (c.pos i).val = 1 := by
           simp only [c, decide_eq_true_iff]
         have hview : (fun i => ((Agafonov.Closing.Holzer.markedQuery w (p i)).map
@@ -95,7 +97,7 @@ theorem bussSlotObservation_numbered (k q : ℕ) (w : List Bool)
         have hj' : decide (j.val = 0) = false := by simp [hj]
         rw [hdecodes]
         simp only [bussSlotObservation, hj', Bool.false_eq_true,
-          if_false, dif_pos hs, if_pos (hv.mpr hp), hon, hview]
+          ite_false, dite_eq_left hs, ite_eq_left (hv.mpr hp), hon, hview]
         rfl
       · simp [bussSlotObservation, dyadicConfigDecode, hj, hs, hv, hp, bussSlotDescription, s, p, v]
     · simp [bussSlotObservation, dyadicConfigDecode, hj, hs, bussSlotDescription, s, v]

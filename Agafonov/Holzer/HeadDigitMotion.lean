@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HeadRadix
-import Agafonov.Holzer.HeadExecShape
-import Agafonov.Holzer.LemmaTwelveRouting
+module
+public import Agafonov.Holzer.HeadRadix
+public import Agafonov.Holzer.HeadExecShape
+public import Agafonov.Holzer.LemmaTwelveRouting
+@[expose] public section
 
 /-!
 # Single-head motions and marker sweeps
@@ -117,7 +119,7 @@ theorem headExec_moveAt_iff {k : ℕ} (w : List Bool) (i : Fin k)
     · intro j hj
       have hne : j ≠ i := by simpa only [Set.mem_singleton_iff] using hj
       have hd := hm.2 j
-      simp only [headMoveAt,if_neg hne,HolzerOffset,Int.ofNat_eq_natCast] at hd
+      simp only [headMoveAt,ite_eq_right hne,HolzerOffset,Int.ofNat_eq_natCast] at hd
       apply Fin.ext
       omega
     · have hd := hm.2 i

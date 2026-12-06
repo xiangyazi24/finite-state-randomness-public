@@ -1,4 +1,6 @@
-import Agafonov.Holzer.LayerGapSelection
+module
+public import Agafonov.Holzer.LayerGapSelection
+@[expose] public section
 
 /-!
 # Semantic bridge for the layered accessibility walk

@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.MirrorSelectionMachine
+module
+public import Agafonov.Algthermo.MirrorSelectionMachine
+@[expose] public section
 
 /-! A real-time pushdown can observe the current top by final-state acceptance:
 each cell records the symbol immediately below it, so even a pop updates the
@@ -202,16 +204,14 @@ theorem cachedMachine_advance (P : Agafonov.Algthermo.Storage.Pushdown) (c : P.C
         congrArg (fun s : Option (Fin P.symbols) =>
           cacheStateCode P (q, s.getD P.start.top)) hhead
       have hl : l' ++ (cachedConfig P c).tail = D.top :: D.tail := by
-        calc
-          _ = annotateCells (cacheCellCode P) (l ++ c.tail) none :=
-            cachedStack_append P c l
-          _ = annotateCells (cacheCellCode P) (a :: u) none :=
-            congrArg (fun s => annotateCells (cacheCellCode P) s none) hs
-          _ = _ := by
-            change cacheCellCode P (a,u.head?.or none) ::
-              annotateCells (cacheCellCode P) u none =
-              cacheCellCode P (a,u.head?) :: annotateCells (cacheCellCode P) u none
-            cases u <;> rfl
+        have htail : annotateCells (cacheCellCode P) (a :: u) none =
+            D.top :: D.tail := by
+          change cacheCellCode P (a,u.head?.or none) ::
+            annotateCells (cacheCellCode P) u none =
+            cacheCellCode P (a,u.head?) :: annotateCells (cacheCellCode P) u none
+          cases u <;> rfl
+        exact (cachedStack_append P c l).trans
+          ((congrArg (fun s => annotateCells (cacheCellCode P) s none) hs).trans htail)
       have hx := cachedAdvance_of_cons (cachedMachine P) (cachedConfig P c)
         b q' l' D.top D.tail ht hl
       have hy : P.control.advance c (some b) = some d :=

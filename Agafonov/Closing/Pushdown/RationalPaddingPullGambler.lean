@@ -1,6 +1,8 @@
-import Agafonov.RationalWeightedGambler
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.RationalWeightedGambler
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite-state wagers under periodic padding

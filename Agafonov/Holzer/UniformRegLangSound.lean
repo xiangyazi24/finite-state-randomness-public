@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegLang
+module
+public import Agafonov.Holzer.UniformRegLang
+@[expose] public section
 
 /-!
 # Soundness of the register-language compiler
@@ -73,7 +75,7 @@ theorem rInv_write (L : UniformRegLayout k d (m + 2)) {a : Fin m → ℕ}
   by_cases hg : g = i
   · subst hg
     simpa [uniformRegWrite] using hi
-  · simp only [uniformRegWrite, if_neg hg]
+  · simp only [uniformRegWrite, ite_eq_right hg]
     rw [ho g hg]
     exact hp.1 g
 

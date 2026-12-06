@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallOVMetricStatements
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Wall1949.WallOVMetricStatements
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Relative separation in Wall's 1949 A2 estimate
@@ -131,7 +133,7 @@ theorem relativeSeparation_of_finitePositiveTopGap
         min δ (8 / 9) ≤ |(h : ℝ) + signedValue β (n : ℤ) τ| := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro τ hτ
       by_cases hnzero : n = 0
       · subst n

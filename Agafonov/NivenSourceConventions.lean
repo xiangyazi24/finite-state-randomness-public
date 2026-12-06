@@ -1,4 +1,6 @@
-import Agafonov.NivenEquivalence
+module
+public import Agafonov.NivenEquivalence
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

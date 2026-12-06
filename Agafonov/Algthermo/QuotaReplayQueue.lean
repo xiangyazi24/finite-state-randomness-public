@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.QuotaTiming
-import Mathlib.Data.Fintype.Pi
+module
+public import Agafonov.Algthermo.QuotaTiming
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -116,9 +118,9 @@ theorem replayConsumption_adaptive {b q h : ℕ}
       G.position (output x P) (retained P (n + 1)) i -
         G.position (output x P) (retained P n) i ≤ (if P n then 1 else 0)
     by_cases hp : P n
-    · simp only [retained_succ, if_pos hp]
+    · simp only [retained_succ, ite_eq_left hp]
       exact replayPosition_step G (output x P) i (retained P n)
-    · rw [retained_succ, if_neg hp, Nat.add_zero]
+    · rw [retained_succ, ite_eq_right hp, Nat.add_zero]
       exact ⟨le_rfl, by omega⟩
 
 /-- A replay leader scans while its FIFO is not full. The raw cursor is
@@ -161,12 +163,12 @@ private theorem quotaReplayCursor_history (P : ℕ → Prop) (D : ℕ → ℕ)
       by_cases hs : retained P (quotaReplayCursor P D C n) < D n + C
       · have he : quotaReplayCursor P D C (n + 1) =
             quotaReplayCursor P D C n + 1 := by
-          rw [quotaReplayCursor, if_pos hs]
+          rw [quotaReplayCursor, ite_eq_left hs]
         rcases ih with h | ⟨u, hu, hf, hp⟩
         · exact Or.inl (by rw [he, h])
         · exact Or.inr ⟨u, by omega, hf, by omega⟩
       · refine Or.inr ⟨n, by omega, by omega, ?_⟩
-        rw [quotaReplayCursor, if_neg hs]
+        rw [quotaReplayCursor, ite_eq_right hs]
         simp
 
 /-- The demand rank never exceeds the produced rank. If the replay
@@ -212,10 +214,10 @@ theorem quotaReplayCursor_capacity (P : ℕ → Prop) (D : ℕ → ℕ)
   | succ n ih =>
       have hmono := (hD.2 n).1
       by_cases hs : retained P (quotaReplayCursor P D C n) < D n + C
-      · rw [quotaReplayCursor, if_pos hs]
+      · rw [quotaReplayCursor, ite_eq_left hs]
         have hinc := (retainedIntervalBound P (quotaReplayCursor P D C n) 1).2
         omega
-      · rw [quotaReplayCursor, if_neg hs]
+      · rw [quotaReplayCursor, ite_eq_right hs]
         omega
 
 /-- The exact quota supplies a uniform finite capacity, including the
@@ -328,9 +330,9 @@ theorem quotaReplayContents_step {b : ℕ} (x : ℕ → Fin b) (P : ℕ → Prop
       selectedWord x P (quotaReplayCursor P D C n) ++
         quotaReplayArrival x P D C n := by
     by_cases h : retained P (quotaReplayCursor P D C n) < D n + C
-    · rw [quotaReplayCursor, if_pos h, quotaReplayArrival, if_pos h]
+    · rw [quotaReplayCursor, ite_eq_left h, quotaReplayArrival, ite_eq_left h]
       exact selectedWord_succ x P _
-    · rw [quotaReplayCursor, if_neg h, quotaReplayArrival, if_neg h, List.append_nil]
+    · rw [quotaReplayCursor, ite_eq_right h, quotaReplayArrival, ite_eq_right h, List.append_nil]
   unfold quotaReplayContents
   rw [hs]
   have hd : D n ≤ (selectedWord x P (quotaReplayCursor P D C n)).length := by

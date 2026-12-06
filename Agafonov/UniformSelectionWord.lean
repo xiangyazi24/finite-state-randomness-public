@@ -1,4 +1,6 @@
-import Agafonov.RecurrentComponent
+module
+public import Agafonov.RecurrentComponent
+@[expose] public section
 
 namespace Agafonov.Selector
 variable {α : Type u} {Q : Type v}

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindReadFootprint
-import Agafonov.Closing.Heads.BlindSlots
+module
+public import Agafonov.Closing.Heads.BlindReadFootprint
+public import Agafonov.Closing.Heads.BlindSlots
+@[expose] public section
 
 /-!
 # Radius permission and the loss of source centers

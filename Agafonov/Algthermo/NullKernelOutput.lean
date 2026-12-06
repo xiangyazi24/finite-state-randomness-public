@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.NullKernelBlockTests
+module
+public import Agafonov.Algthermo.NullKernelBlockTests
+@[expose] public section
 
 /-!
 # Ordinary normal output without biased kernels
@@ -91,14 +93,14 @@ theorem selectedWindowTerm_of_noKernelBias {e : ℕ → ℕ} {h : Option ℕ}
       by_cases hn : n % L = s
       · have hindex : n / L * L + s = n := by
           rw [Nat.mul_comm (n / L) L, ← hn, Nat.div_add_mod]
-        simp only [V, progressionKernel, if_pos hn, spacedBlockStatistic, hindex]
-      · simp only [V, progressionKernel, if_neg hn]
+        simp only [V, progressionKernel, ite_eq_left hn, spacedBlockStatistic, hindex]
+      · simp only [V, progressionKernel, ite_eq_right hn]
     have hsum (n : ℕ) : (∑ s ∈ Finset.range L, V s n) =
         centeredSourceWord w (fun i => x (n+(d i).val)) := by
       rw [Finset.sum_eq_single (n % L)]
-      · rw [hvalue, if_pos rfl]
+      · rw [hvalue, ite_eq_left rfl]
       · intro s _ hs
-        rw [hvalue, if_neg (Ne.symm hs)]
+        rw [hvalue, ite_eq_right (Ne.symm hs)]
       · intro hbad
         exact (hbad (Finset.mem_range.mpr (Nat.mod_lt _ hL))).elim
     have hterm (n : ℕ) :
@@ -108,8 +110,8 @@ theorem selectedWindowTerm_of_noKernelBias {e : ℕ → ℕ} {h : Option ℕ}
       rw [← Finset.sum_mul, hsum]
       by_cases hm : shortOffsetMatch d
           (fun i => Kamae1973.rangeIndicator e (n+i.val))
-      · simp only [G, selectedWindowTerm, if_pos hm, mul_one]
-      · simp only [G, selectedWindowTerm, if_neg hm, mul_zero]
+      · simp only [G, selectedWindowTerm, ite_eq_left hm, mul_one]
+      · simp only [G, selectedWindowTerm, ite_eq_right hm, mul_zero]
     have hmean (N : ℕ) :
         (∑ s ∈ Finset.range L, scalarCesaro (fun t => V s t *
           G (fun i => Kamae1973.rangeIndicator e (t+i.val))) N) =
@@ -124,7 +126,7 @@ theorem selectedWindowTerm_of_noKernelBias {e : ℕ → ℕ} {h : Option ℕ}
         fun _ => 0 := by
       funext N
       have hzero (t : ℕ) : selectedWindowTerm (Kamae1973.rangeIndicator e) x w d t = 0 :=
-        if_neg (fun hm => hd hm.1)
+        ite_eq_right (fun hm => hd hm.1)
       simp only [scalarCesaro, hzero, Finset.sum_const_zero, zero_div]
     rw [heq]
     exact tendsto_const_nhds

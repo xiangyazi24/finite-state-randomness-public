@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.PackedSimulation
-import Agafonov.Closing.Holzer2.PaddingStart
+module
+public import Agafonov.Closing.Holzer2.PackedSimulation
+public import Agafonov.Closing.Holzer2.PaddingStart
+@[expose] public section
 
 /-!
 # Exact-head compression for unary padding
@@ -42,7 +44,7 @@ private theorem ct_installPackedSeed {j b r : ℕ} {w : List Bool}
       ∀ i : Fin j, c i.castSucc = if i.val < m then 1 else 0
   have hinit : I 0 () v := by
     refine ⟨by simpa [hval] using hvp, fun i => ?_⟩
-    simp only [Nat.not_lt_zero, if_false]
+    simp only [Nat.not_lt_zero, ite_false]
     by_cases hi : i.castSucc = s
     · rw [hi, hvs]
     · exact hvf _ (low_ne_packed i) hi

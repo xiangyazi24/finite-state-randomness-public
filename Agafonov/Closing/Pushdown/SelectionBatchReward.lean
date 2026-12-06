@@ -1,7 +1,9 @@
-import Mathlib.Algebra.Order.BigOperators.Group.List
-import Mathlib.Algebra.BigOperators.Ring.List
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Algebra.BigOperators.Ring.List
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! Complete finite batches and exact bounds on the sum of path rewards
 over all words in a batch.

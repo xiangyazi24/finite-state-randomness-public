@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.WeightedExpectation
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Closing.Energy.WeightedExpectation
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Tuple sums for the planting law
@@ -39,10 +41,10 @@ theorem plantingWeightedExpect_iid_hasSum {Ω : Type*} {ℓ : Ω → ℝ}
   classical
   induction n generalizing F with
   | zero =>
-      letI : Unique (Fin 0 → Ω) :=
+      let : Unique (Fin 0 → Ω) :=
         { default := fun i => i.elim0
           uniq := fun x => funext fun i => i.elim0 }
-      letI : Fintype (Fin 0 → Ω) := Fintype.ofFinite _
+      let : Fintype (Fin 0 → Ω) := Fintype.ofFinite _
       refine ⟨Summable.of_finite, ?_⟩
       have hs : Summable (fun x : Fin 0 → Ω => plantingTupleWeight p x * F (List.ofFn x)) :=
         Summable.of_finite

@@ -1,6 +1,8 @@
-import Agafonov.Becher.A2SelectionProof
-import Agafonov.Becher.A2Compilers
-import Agafonov.Becher.A2Infimum
+module
+public import Agafonov.Becher.A2SelectionProof
+public import Agafonov.Becher.A2Compilers
+public import Agafonov.Becher.A2Infimum
+@[expose] public section
 
 /-!
 # Selected compressibility without hypotheses

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnOrbitAction
-import Agafonov.Closing.Energy.PermutationKernelPower
+module
+public import Agafonov.Closing.Energy.ReturnOrbitAction
+public import Agafonov.Closing.Energy.PermutationKernelPower
+@[expose] public section
 
 /-!
 # Ordered return actions and the positive macro kernel
@@ -25,7 +27,7 @@ abbrev ReturnLetter {b : ℕ} (v : List (Fin b)) := {y : List (Fin b) // FirstRe
 def returnMarkerLetter {b : ℕ} (v : List (Fin b)) : ReturnLetter v :=
   ⟨v, firstReturnWord_marker v⟩
 
-private theorem returnLetter_map_spec {b : ℕ} {v : List (Fin b)} (W : List (ReturnLetter v)) :
+theorem returnLetter_map_spec {b : ℕ} {v : List (Fin b)} (W : List (ReturnLetter v)) :
     ∀ y ∈ W.map Subtype.val, FirstReturnWord v y := by
   intro y hy
   obtain ⟨x, _, rfl⟩ := List.mem_map.mp hy
@@ -225,7 +227,7 @@ theorem exists_returnMacroKernel_uniformFloor {p : ℕ} (hp : 0 < p)
     (hfull : ∀ x, 0 < μ.mass x) :
     ∃ n : ℕ, 0 < n ∧ ∃ δ : ℝ, 0 < δ ∧
       ∀ D E, δ ≤ permutationIIDKernel μ hℓ (returnMacroAction M hJ hv C) n D E := by
-  letI : Nonempty ↥(M.returnOrbit J v C.val) := ⟨⟨C.val, returnOrbit_self_mem M hJ hv C⟩⟩
+  let : Nonempty ↥(M.returnOrbit J v C.val) := ⟨⟨C.val, returnOrbit_self_mem M hJ hv C⟩⟩
   let x₀ : Fin p → ReturnLetter v := fun _ => returnMarkerLetter v
   refine exists_permutationIIDKernel_uniformFloor μ hℓ (returnMacroAction M hJ hv C)
     x₀ (hfull x₀) (returnMacroAction_marker M hJ hv C) ?_

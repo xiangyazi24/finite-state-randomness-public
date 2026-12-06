@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.StorageAlternatives
+module
+public import Agafonov.Algthermo.StorageAlternatives
+@[expose] public section
 
 /-!
 # Fair visible gamblers
@@ -278,7 +280,7 @@ theorem fairVisibleGambler_visible (action : Bit → StackAction) :
           fairVisibleStackShape_bottom hshape
         by_cases htail : c.tail = []
         · have htop : c.top = 0 := hbottom.mpr htail
-          rw [if_pos htop] at htable'
+          rw [ite_eq_left htop] at htable'
           have hpair := Option.some.inj htable'
           have hv : v = [(0 : Fin 2)] :=
             (congrArg Prod.snd hpair).symm
@@ -286,7 +288,7 @@ theorem fairVisibleGambler_visible (action : Bit → StackAction) :
         · have htop : c.top ≠ 0 := by
             intro htop
             exact htail (hbottom.mp htop)
-          rw [if_neg htop] at htable'
+          rw [ite_eq_right htop] at htable'
           have hpair := Option.some.inj htable'
           have hv : v = [] := (congrArg Prod.snd hpair).symm
           cases htail' : c.tail with
@@ -321,7 +323,7 @@ theorem fairVisibleGambler_wordMass (action : Bit → StackAction)
     mass G.toPushdown.control .early (fun _ => fairVisibleWager) w =
       (1 / 2 : ℝ) ^ w.length
   unfold mass
-  rw [if_pos hdef]
+  rw [ite_eq_left hdef]
   calc
     (∏ r : Fin w.length,
         ((G.toPushdown.control.snapshot .early w r.val).map

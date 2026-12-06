@@ -1,4 +1,6 @@
-import Agafonov.Becher.Bch41JoinNormal
+module
+public import Agafonov.Becher.Bch41JoinNormal
+@[expose] public section
 
 /-!
 # Proposition 4.2 of Becher, Carton and Heiber

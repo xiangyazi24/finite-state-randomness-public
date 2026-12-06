@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.QuotaTiming
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+public import Agafonov.Algthermo.QuotaTiming
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

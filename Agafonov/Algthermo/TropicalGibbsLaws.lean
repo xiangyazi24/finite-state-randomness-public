@@ -1,9 +1,11 @@
 -- Agafonov/Algthermo/TropicalGibbsLaws.lean
 -- Agafonov/Algthermo/TropicalGibbsLaws.lean
-import Agafonov.Algthermo.TropicalCylinderBounds
-import Agafonov.Algthermo.CyclicWordLaws
-import Agafonov.Kamae1973.LimitProfiles
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Algthermo.TropicalCylinderBounds
+public import Agafonov.Algthermo.CyclicWordLaws
+public import Agafonov.Kamae1973.LimitProfiles
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -17,13 +19,13 @@ def tropicalMassWordLaw {b : ℕ} (ψ : List (Fin b) → ℝ) (N : ℕ)
     (w : Fin N → Fin b) : ℝ :=
   ψ (List.ofFn w)/connectingPartition ψ N
 
-private theorem tropicalMassWordLaw_nonneg {b : ℕ} (ψ : List (Fin b) → ℝ)
+theorem tropicalMassWordLaw_nonneg {b : ℕ} (ψ : List (Fin b) → ℝ)
     (hψ : ∀ w,0≤ψ w) (hZ : ∀ n,0<connectingPartition ψ n)
     (N : ℕ) (w : Fin N → Fin b) :
     0≤tropicalMassWordLaw ψ N w :=
   div_nonneg (hψ _) (hZ N).le
 
-private theorem tropicalMassWordLaw_sum {b : ℕ} (ψ : List (Fin b) → ℝ)
+theorem tropicalMassWordLaw_sum {b : ℕ} (ψ : List (Fin b) → ℝ)
     (hZ : ∀ n,0<connectingPartition ψ n) (N : ℕ) :
     ∑ w, tropicalMassWordLaw ψ N w=1 := by
   unfold tropicalMassWordLaw
@@ -157,10 +159,10 @@ theorem tropicalMassPhaseLaw_eq_cylinder {b : ℕ} (ψ : List (Fin b) → ℝ)
             connectingPartition ψ (k+n+r) else 0) := by
           apply Finset.sum_eq_single v
           · intro z _ hz
-            exact if_neg hz
+            exact ite_eq_right hz
           · intro hv
             exact (hv (Finset.mem_univ _)).elim
-        _ = _ := if_pos rfl
+        _ = _ := ite_eq_left rfl
     _ = _ := by
       unfold tropicalMassCylinderSum
       rw [Finset.sum_div]
@@ -414,7 +416,7 @@ theorem tropicalUniformPartition_exists_gibbsLaw {b : ℕ} (ψ : List (Fin b) �
   constructor
   · apply le_of_tendsto_of_tendsto tendsto_const_nhds (hlim n v)
     filter_upwards [hφ'.eventually (eventually_ge_atTop (2*(n+2*L)))] with j hj
-    letI : NeZero (φ j+1) := ⟨Nat.succ_ne_zero (φ j)⟩
+    let : NeZero (φ j+1) := ⟨Nat.succ_ne_zero (φ j)⟩
     exact tropicalMassCyclicFamily_lower_uniform ψ hψ K C E hK hC hE hZ L hconn hext
       (φ j+1) n hj v
   · have hinv := tendsto_inv_atTop_zero.comp
@@ -426,7 +428,7 @@ theorem tropicalUniformPartition_exists_gibbsLaw {b : ℕ} (ψ : List (Fin b) �
       simpa only [add_zero] using (tendsto_const_nhds (x:=B*ψ (List.ofFn v))).add herr
     apply le_of_tendsto_of_tendsto (hlim n v) hu
     filter_upwards [hφ'.eventually (eventually_ge_atTop n)] with j hj
-    letI : NeZero (φ j+1) := ⟨Nat.succ_ne_zero (φ j)⟩
+    let : NeZero (φ j+1) := ⟨Nat.succ_ne_zero (φ j)⟩
     exact tropicalMassCyclicFamily_upper_uniform ψ hψ hsub K hK hZ (φ j+1) n hj v
 
 end

@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryRMAsg
-import Agafonov.Holzer.UnaryAffSigned
-import Agafonov.Holzer.UnaryPass
+module
+public import Agafonov.Holzer.UnaryRMAsg
+public import Agafonov.Holzer.UnaryAffSigned
+public import Agafonov.Holzer.UnaryPass
+@[expose] public section
 
 /-!
 # Signed affine pass (Theorem 17, register layer)

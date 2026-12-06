@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.MultiplicativeBoxes
+module
+public import Agafonov.Closing.Affine.MultiplicativeBoxes
+@[expose] public section
 
 /-!
 # Dilation interiors for rational slope families
@@ -68,7 +70,7 @@ theorem exists_dilation_interior {J : Type*} [Fintype J] (M : ℕ) (hM : 0 < M)
         (∏ i : J, v i ^ (e (.inr (false, i))).val) =
           ∏ i ∈ Finset.univ.erase j, v i := by
       rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
-      simp only [e, if_pos rfl, Fin.val_zero, pow_zero, mul_one]
+      simp only [e, ite_eq_left rfl, Fin.val_zero, pow_zero, mul_one]
       exact Finset.prod_congr rfl fun i hi => by
         simp [(Finset.mem_erase.mp hi).1]
     have hnum : (∏ i : J, u i ^ (e (.inr (true, i))).val) = u j := by

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HolzerGenRouting
-import Agafonov.Holzer.LemmaTwelveSchedule
+module
+public import Agafonov.Holzer.HolzerGenRouting
+public import Agafonov.Holzer.LemmaTwelveSchedule
+@[expose] public section
 
 /-!
 Holzer (2002), Lemma 12, alphabet-general scheduled execution.

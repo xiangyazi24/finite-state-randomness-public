@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.RestrictedSubsequences
-import Agafonov.Kamae1973.SelectorCounts
+module
+public import Agafonov.Kamae1973.RestrictedSubsequences
+public import Agafonov.Kamae1973.SelectorCounts
+@[expose] public section
 
 /-!
 # Limit profiles along selector images

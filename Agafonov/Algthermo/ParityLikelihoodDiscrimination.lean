@@ -1,11 +1,13 @@
-import Agafonov.Algthermo.ParityLikelihoodContraction
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.List.OfFn
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Algthermo.ParityLikelihoodContraction
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Separation of initial parity phases
@@ -95,14 +97,14 @@ theorem parityLikelihood_affinity_cons
           ((1-p)*(1-q)) * (parityWeight p q 0 w * parityWeight p q 1 w) := by
       simp [parityWeight,ha]
       ring
-    rw [if_pos ha,he,Real.sqrt_mul
+    rw [ite_eq_left ha,he,Real.sqrt_mul
       (mul_nonneg (sub_nonneg.mpr hp.2.le) (sub_nonneg.mpr hq.2.le))]
   · have he :
         parityWeight p q 0 (a::w) * parityWeight p q 1 (a::w) =
           (p*q) * (parityWeight p q 0 w * parityWeight p q 1 w) := by
       simp [parityWeight,ha]
       ring
-    rw [if_neg ha,he,Real.sqrt_mul (mul_nonneg hp.1.le hq.1.le)]
+    rw [ite_eq_right ha,he,Real.sqrt_mul (mul_nonneg hp.1.le hq.1.le)]
 
 theorem parityLikelihood_affinity_sum
     (p q : ℝ) (hp : p ∈ Set.Ioo 0 1) (hq : q ∈ Set.Ioo 0 1)
@@ -269,8 +271,8 @@ theorem parityLikelihood_odds_zero_ae
     have hsum :
         (∑' n : ℕ, ν {x | ε ≤ parityLikelihoodOdds p q (prefixList x n)}) ≠ ∞ :=
       ne_top_of_le_ne_top hs.tsum_ofReal_ne_top
-        (ENNReal.tsum_le_tsum (fun n => parityLikelihood_odds_tail p q hp hq ν hν n ε hε))
-    simpa only [Set.mem_setOf_eq,not_le] using ae_eventually_notMem hsum
+        (tsum_le_tsum (fun n => parityLikelihood_odds_tail p q hp hq ν hν n ε hε))
+    simpa only [Set.mem_ofPred_eq,not_le] using ae_eventually_notMem hsum
   let e (j : ℕ) : ℝ := 1/((j : ℝ)+1)
   have he : Tendsto e atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have hep (j : ℕ) : 0 < e j := by

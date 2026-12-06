@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.PackedSimulation
+module
+public import Agafonov.Closing.StorGibbs.PackedSimulation
+@[expose] public section
 
 /-!
 # Read transitions of a two-counter predictor

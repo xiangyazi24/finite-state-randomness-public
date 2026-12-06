@@ -1,7 +1,9 @@
-import Agafonov.DimensionBaseline
-import Agafonov.FSD.BHVLogLoss
-import Agafonov.FSD.FrequencyDimension
-import Agafonov.FSD.UniformGambler
+module
+public import Agafonov.DimensionBaseline
+public import Agafonov.FSD.BHVLogLoss
+public import Agafonov.FSD.FrequencyDimension
+public import Agafonov.FSD.UniformGambler
+@[expose] public section
 
 /-!
 # Log-loss dimensions and finite-state gales
@@ -42,7 +44,7 @@ private theorem word_loss_rate_of_pos (P : Predictor) (w : Word) (h : 0 < w.leng
     (hp : P.wordProbability w ≠ 0) :
     P.logLoss w / (w.length : ℝ≥0∞) =
       ENNReal.ofReal (-Real.logb 2 (P.wordProbability w) / (w.length : ℝ)) := by
-  rw [Predictor.logLoss_eq_wordProbability, if_neg hp,
+  rw [Predictor.logLoss_eq_wordProbability, ite_eq_right hp,
     ENNReal.ofReal_div_of_pos (Nat.cast_pos.mpr h), ENNReal.ofReal_natCast]
 
 private theorem short_loss_large_gale (P : Predictor) (w : Word) (hw : 0 < w.length)
@@ -51,7 +53,7 @@ private theorem short_loss_large_gale (P : Predictor) (w : Word) (hw : 0 < w.len
   let p := P.wordProbability w
   have hp : p ≠ 0 := by
     intro hz
-    rw [P.logLoss_eq_wordProbability, if_pos hz,
+    rw [P.logLoss_eq_wordProbability, ite_eq_left hz,
       ENNReal.top_div_of_ne_top (ENNReal.natCast_ne_top w.length)] at h
     exact (not_lt_of_ge le_top) h
   have hp' : 0 < p := lt_of_le_of_ne (P.wordProbability_mem w).1 (Ne.symm hp)
@@ -304,7 +306,7 @@ theorem uniformStrongDimension_holds : uniformStrongDimensionStatement := by
   have hT : T.Nonempty := finiteStateStrongSuccessExponents_nonempty (by decide) binaryLaw hfull (encodeBit ∘ S)
   have hD (s : ℝ) (hs : s ∈ T) : D ≤ ENNReal.ofReal s := by
     obtain ⟨hs0, Q, hQ, F, hF, h⟩ := hs
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     exact (iInf_le _ (FinitePredictor.ofWeightedGambler F hF)).trans
       ((ofWeightedGambler_loss_le F hF S hs0).2 h)
   have dtop : D ≠ ∞ := by

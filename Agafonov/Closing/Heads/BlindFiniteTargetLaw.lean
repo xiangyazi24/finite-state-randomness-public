@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindNoisyProjection
-import Agafonov.Closing.Heads.BlindTargetLaw
-import Agafonov.MatrixNormality.UniformWordConcentration
+module
+public import Agafonov.Closing.Heads.BlindNoisyProjection
+public import Agafonov.Closing.Heads.BlindTargetLaw
+public import Agafonov.MatrixNormality.UniformWordConcentration
+@[expose] public section
 
 /-!
 # Exact projection for guarded writes in a finite source corridor
@@ -145,7 +147,7 @@ theorem blindFiniteTarget_wordProb {L : ℕ} (hL : 0 < L) (m n : ℕ) (η : ℝ)
     norm_num
   have he (w : Fin n → Fin 2) : (∑ _x : Fin L → Fin 2, B (List.ofFn w)) = if T (List.ofFn w) then 1 else 0 := by
     by_cases h : T (List.ofFn w)
-    · simpa only [B,if_pos h,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] using hnormal
+    · simpa only [B,ite_eq_left h,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] using hnormal
     · simp [B,h]
   simp_rw [he]
   unfold Agafonov.wordProb

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.DilationChartGeometry
-import Agafonov.Closing.Order.AffineGroupGeometry
-import Agafonov.Closing.Order.RankPatchClock
+module
+public import Agafonov.Closing.Order.DilationChartGeometry
+public import Agafonov.Closing.Order.AffineGroupGeometry
+public import Agafonov.Closing.Order.RankPatchClock
+@[expose] public section
 
 /-!
 # Refining a recurrent chart by parameter phases

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CappedGapDecoderEntropy
-import Agafonov.Kamae1973.SelectedStartEntropy
+module
+public import Agafonov.Kamae1973.CappedGapDecoderEntropy
+public import Agafonov.Kamae1973.SelectedStartEntropy
+@[expose] public section
 
 /-!
 # Finite capped-gap entropy transfer

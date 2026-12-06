@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformInputRead
-import Agafonov.Holzer.UniformIndexEncoding
+module
+public import Agafonov.Holzer.UniformInputRead
+public import Agafonov.Holzer.UniformIndexEncoding
+@[expose] public section
 
 /-!
 # One-pass unary tuple parsing
@@ -80,11 +82,11 @@ private theorem uniformUnaryRun_det {k d : ℕ} (R : HeadReg k d)
   apply HeadDet.bind (HeadDet.read i)
   intro a
   by_cases h : a = .bit true
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact headSeq_det (uniformShift_det true R)
       (headSeq_det (headInputMove_holds k i .right).1
         (HeadDet.ret (Sum.inl ())))
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact HeadDet.ret (Sum.inr ())
 
 /-- A field is successful precisely when its run of ones is followed by
@@ -105,9 +107,9 @@ theorem uniformUnaryField_det {k d : ℕ} (R : HeadReg k d)
   exact headSeq_det (uniformUnaryRun_det R i)
     (HeadDet.bind (HeadDet.read i) (fun a => by
       by_cases h : a = .bit false
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         exact headSeq_det (headInputMove_holds k i .right).1 (HeadDet.ret true)
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         exact HeadDet.ret false))
 
 /-- Parse the remaining fixed list of fields, stopping at the first
@@ -132,9 +134,9 @@ theorem uniformParseFields_det {k d : ℕ} :
         (uniformUnaryField_det (L.registers.reg (0 : Fin (r+1))) L.readHead)
         (fun ok => by
           by_cases h : ok = true
-          · rw [if_pos h]
+          · rw [ite_eq_left h]
             exact uniformParseFields_det L.tail
-          · rw [if_neg h]
+          · rw [ite_eq_right h]
             exact HeadDet.ret false)
 
 /-- Parse the actual input as exactly a tuple of the fixed arity. The

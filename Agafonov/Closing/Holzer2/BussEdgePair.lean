@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussEdgeProgram
+module
+public import Agafonov.Closing.Holzer2.BussEdgeProgram
+@[expose] public section
 
 /-!
 # Observe and compare one Buss coordinate pair

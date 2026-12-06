@@ -1,5 +1,7 @@
-import Agafonov.Closing.Affine.WindowEntropy
-import Agafonov.Algthermo.NormalOutput
+module
+public import Agafonov.Closing.Affine.WindowEntropy
+public import Agafonov.Algthermo.NormalOutput
+@[expose] public section
 
 /-!
 # Finite affine-window traces

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformCursorNum
+module
+public import Agafonov.Holzer.UniformCursorNum
+@[expose] public section
 
 /-!
 # The heap-address decoder as an arithmetic iteration
@@ -31,7 +33,7 @@ theorem doubleStep_iter {p : ℕ} (hp : 1 ≤ p) (i : ℕ) :
         have h1 : 2 * 2 ^ min i (Nat.log 2 p) ≤ p := by
           rw [hm, ← pow_succ']
           exact (Nat.le_log_iff_pow_le (by norm_num) (by omega)).mp hi
-        rw [if_pos h1, show min (i + 1) (Nat.log 2 p) = min i (Nat.log 2 p) + 1 by omega,
+        rw [ite_eq_left h1, show min (i + 1) (Nat.log 2 p) = min i (Nat.log 2 p) + 1 by omega,
           pow_succ']
       · have hm : min i (Nat.log 2 p) = Nat.log 2 p := Nat.min_eq_right (by omega)
         have h1 : ¬ 2 * 2 ^ min i (Nat.log 2 p) ≤ p := by
@@ -39,7 +41,7 @@ theorem doubleStep_iter {p : ℕ} (hp : 1 ≤ p) (i : ℕ) :
           intro h
           have := (Nat.le_log_iff_pow_le (by norm_num) (by omega)).mpr h
           omega
-        rw [if_neg h1, show min (i + 1) (Nat.log 2 p) = min i (Nat.log 2 p) by omega]
+        rw [ite_eq_right h1, show min (i + 1) (Nat.log 2 p) = min i (Nat.log 2 p) by omega]
 
 theorem pow2floor_eq {p : ℕ} (hp : 1 ≤ p) : pow2floor p = 2 ^ Nat.log 2 p := by
   unfold pow2floor
@@ -103,7 +105,7 @@ theorem pathRun_inv (S : CWStreamSpec) (n : ℕ) (E : CurEnv) (hE : CurEnvOk S n
           (childN E (pathRun E p i).1 (p / 2 ^ m % 2), 2 ^ m) := by
         rw [hrun]
         unfold pathStep
-        rw [if_pos h2, hP, hdiv]
+        rw [ite_eq_left h2, hP, hdiv]
       rw [hrun2, hm']
       refine ⟨rfl, ?_⟩
       have hge : 2 ≤ p / 2 ^ m := by
@@ -135,7 +137,7 @@ theorem pathRun_stable (E : CurEnv) (p : ℕ) (hp : 1 ≤ p) (S : CWStreamSpec) 
       have h1 := (pathRun_inv S n E hE p hp (Nat.log 2 p) le_rfl).1
       rw [Nat.sub_self, pow_zero] at h1
       unfold pathStep
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
 
 theorem cursorAt_iter (S : CWStreamSpec) (n : ℕ) (E : CurEnv) (hE : CurEnvOk S n E)
     (p : ℕ) (hp : 1 ≤ p) :
@@ -154,7 +156,7 @@ theorem formulaLabel_numeric (S : CWStreamSpec) (n : ℕ) (E : CurEnv) (hE : Cur
   by_cases hz : p = 0
   · subst hz
     simp [cwStreamFormulaLabel, cwCursorAt]
-  · rw [if_neg hz]
+  · rw [ite_eq_right hz]
     have h := cursorAt_iter S n E hE p (by omega)
     unfold cwStreamFormulaLabel
     cases hc : cwCursorAt S n p with

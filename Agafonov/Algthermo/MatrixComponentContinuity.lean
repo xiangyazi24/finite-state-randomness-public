@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.MatrixComponentGibbs
-import Mathlib.Topology.MetricSpace.Basic
+module
+public import Agafonov.Algthermo.MatrixComponentGibbs
+public import Mathlib.Topology.MetricSpace.Basic
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -41,7 +43,7 @@ theorem matrixMass_pos_legal {b d : ℕ} (M : WeightedEdges b d)
       rw [matrixMass_eq_tupleSum]
       apply Finset.sum_eq_zero
       intro q _
-      rw [matrixTupleMass_eq,if_neg (fun hq => he ⟨q,hq⟩)]
+      rw [matrixTupleMass_eq,ite_eq_right (fun hq => he ⟨q,hq⟩)]
     exact h.ne' hz
 
 /-- The logarithmic growth bound on supported words of a component
@@ -71,7 +73,7 @@ theorem matrixComponentMass_logBound {b d : ℕ} (M : WeightedEdges b d)
       rw [matrixMass_eq_tupleSum]
       calc
         _ ≤ matrixTupleMass M w q := by
-          rw [matrixTupleMass_eq,if_pos hq]
+          rw [matrixTupleMass_eq,ite_eq_left hq]
           apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
           change -matrixEdgeBound M*(w.length : ℝ)≤_
           simpa only [neg_mul] using (abs_le.mp (matrixTupleWeight_abs_le M w q)).1

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussFieldFlags
-import Agafonov.Closing.Holzer2.BussComposition
+module
+public import Agafonov.Closing.Holzer2.BussFieldFlags
+public import Agafonov.Closing.Holzer2.BussComposition
+@[expose] public section
 
 /-!
 # Choose a structural symbol or a numbered edge
@@ -17,7 +19,7 @@ noncomputable section
 
 variable {t d k q : ℕ}
 
-private def symbolTailCode (d : ℕ) : Bool ⊕ Fin d ≃ Fin (Fintype.card (Bool ⊕ Fin d)) :=
+def symbolTailCode (d : ℕ) : Bool ⊕ Fin d ≃ Fin (Fintype.card (Bool ⊕ Fin d)) :=
   Fintype.equivFin _
 
 /-- Lift an edge predicate to a control that can also be stopped

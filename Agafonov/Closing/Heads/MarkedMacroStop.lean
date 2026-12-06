@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.MarkedClassPaths
-import Agafonov.Closing.Heads.CausalPairCylinders
+module
+public import Agafonov.Closing.Heads.MarkedClassPaths
+public import Agafonov.Closing.Heads.CausalPairCylinders
+@[expose] public section
 
 /-!
 # Pre-read stopping cylinders of a designated retained clock
@@ -32,7 +34,7 @@ theorem markedClockStop_prefix_free {A Q B : Type*} (step : Q → A → Q) (mark
   | nil => simp
   | cons a w =>
       have h := hv.2
-      rw [markedTagWord_append,List.length_append,hu.2,markedTagWord,if_pos hu.1,List.length_cons] at h
+      rw [markedTagWord_append,List.length_append,hu.2,markedTagWord,ite_eq_left hu.1,List.length_cons] at h
       omega
 
 /-- Every tag already consumed by a physical word has a pre-read
@@ -46,21 +48,21 @@ theorem markedClockStop_take_exists {A Q B : Type*} (step : Q → A → Q) (mark
   | cons a w ih =>
       cases hm : mark s
       · have h : k < (markedTagWord step mark tag (step s a) w).length := by
-          simpa only [markedTagWord,hm,Bool.false_eq_true,if_false] using hk
+          simpa only [markedTagWord,hm,Bool.false_eq_true,ite_false] using hk
         obtain ⟨i,hi,hstop⟩ := ih (step s a) k h
         refine ⟨i+1,by simp only [List.length_cons]; omega,?_⟩
         simpa only [markedClockStop,List.take_succ_cons,List.foldl_cons,markedTagWord,hm,
-          Bool.false_eq_true,if_false] using hstop
+          Bool.false_eq_true,ite_false] using hstop
       · cases k with
         | zero => exact ⟨0,by simp,⟨hm,rfl⟩⟩
         | succ k =>
             have h : k < (markedTagWord step mark tag (step s a) w).length := by
-              simp only [markedTagWord,hm,if_true,List.length_cons] at hk
+              simp only [markedTagWord,hm,ite_true,List.length_cons] at hk
               omega
             obtain ⟨i,hi,hstop⟩ := ih (step s a) k h
             refine ⟨i+1,by simp only [List.length_cons]; omega,?_⟩
             refine ⟨hstop.1,?_⟩
-            simp only [List.take_succ_cons,markedTagWord,hm,if_true,List.length_cons,hstop.2]
+            simp only [List.take_succ_cons,markedTagWord,hm,ite_true,List.length_cons,hstop.2]
 
 /-- A common-rank prefix cut subtracts its consumed tag count
 from the remaining physical path's designated boundary. -/

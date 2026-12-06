@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgDfsMoves
-import Agafonov.Holzer.UnaryAlgTotalCode
+module
+public import Agafonov.Holzer.UnaryAlgDfsMoves
+public import Agafonov.Holzer.UnaryAlgTotalCode
+@[expose] public section
 
 /-!
 # Register queries of the drained source table
@@ -138,11 +140,11 @@ theorem tryDrain_spec {W Z e s : ℕ} (ρ : Fin (Rn n) → ℕ)
         (RowCalc.eval Z (.ifZ (test n) (emitRow (.reg (rQ n)) (constMoves 1)) absentRow) ρ₃) := by
     simp only [RowCalc.Safe, RowCalc.eval, htest]
     by_cases hb0 : b = 0
-    · simp only [if_pos hb0]
+    · simp only [ite_eq_left hb0]
       exact emitConst_spec ρ₃ (.reg (rQ n)) (codeQ e) 1 hW
         (regsOk_reg _ (plain_lt (by omega))) (by change 1 ≤ 12; omega)
         (reg_eq_ok hq₄ (by omega)) hq₄
-    · simp only [if_neg hb0]
+    · simp only [ite_eq_right hb0]
       exact absentRow_spec ρ₃
   have hpEval : RowCalc.eval Z
       (.set (rPos n) (.add (.add (.reg (rQ n)) (.const 2)) (.reg (rS n)))) ρ = ρ₁ := by
@@ -337,7 +339,10 @@ theorem drainedRow_spec {W Z e s : ℕ} (ρ : Fin (Rn n) → ℕ) (v : Fin (n + 
       (.seq (checkMoves (rV n) ordinaryMoves) (.ifZ (illegal n) .skip tryDrain))
     have hact : D.act s v =
         (legalAct (codeTab (n + 1) e) s v).or (enterDrain (flipFin (codeTab (n + 1) e)) s) := by
-      simp only [D, tbar, flipFin, codeTab, if_pos hsmall, legalAct]
+      change (if s < codeQ e then
+        (legalAct (codeTab (n + 1) e) s v).or (enterDrain (flipFin (codeTab (n + 1) e)) s)
+        else if s = codeQ e then sweepAct (codeQ e) v else none) = _
+      exact ite_eq_left hsmall
     have hrest : RowCalc.Safe W Z rest ρL ∧
         RowResult n (D.act s v) (RowCalc.eval Z rest ρL) := by
       have hr := sourceLookup_row (a := (ρb, Z)) heB hqB hsB hvB hqpos
@@ -348,7 +353,7 @@ theorem drainedRow_spec {W Z e s : ℕ} (ρ : Fin (Rn n) → ℕ) (v : Fin (n + 
           change ρL (rDef n) = 0 at hr
           have hnone : legalAct (codeTab (n + 1) e) s v = none := by
             simp only [legalAct, codeTab, hraw]
-          simpa only [rest, RowCalc.Safe, RowCalc.eval, if_pos hr, hnone, Option.or] using
+          simpa only [rest, RowCalc.Safe, RowCalc.eval, ite_eq_left hr, hnone, Option.or] using
             (tryDrain_spec (Z := Z) ρL hlE hlQ hlS hW2 heW hpos)
       | some a =>
           rcases a with ⟨d, m⟩
@@ -363,22 +368,22 @@ theorem drainedRow_spec {W Z e s : ℕ} (ρ : Fin (Rn n) → ℕ) (v : Fin (n + 
             (ordinaryMoves_ok m hW2 hr.2.2)
           let ρc := RowCalc.eval Z (checkMoves (rV n) ordinaryMoves) ρL
           have hd : ρL (rDef n) ≠ 0 := by omega
-          simp only [rest, RowCalc.Safe, RowCalc.eval, if_neg hd, hlegal]
+          simp only [rest, RowCalc.Safe, RowCalc.eval, ite_eq_right hd, hlegal]
           by_cases hleg : viewLegal v m
           · have h0 : ρc (illegal n) = 0 := hchk.2 hleg
-            simp only [if_pos hleg, Option.or]
+            simp only [ite_eq_left hleg, Option.or]
             refine ⟨⟨hcheck, ?_⟩, ?_⟩
             · change (if ρc (illegal n) = 0 then True else RowCalc.Safe W Z tryDrain ρc)
-              simp only [if_pos h0]
+              simp only [ite_eq_left h0]
             · change RowResult n (some (d, m))
                 (if ρc (illegal n) = 0 then ρc else RowCalc.eval Z tryDrain ρc)
-              rw [if_pos h0]
+              rw [ite_eq_left h0]
               refine ⟨?_, ?_, fun h => ?_⟩
               · exact (checkMoves_frame Z ρL _ _ (rg_ne (by omega) (by omega) (by omega))).trans hr.1
               · exact (checkMoves_frame Z ρL _ _ (rg_ne (by omega) (by omega) (by omega))).trans hr.2.1
               · exact (checkMoves_frame Z ρL _ _ (outputMove_ne h.isLt (by omega))).trans (hr.2.2 h)
           · have h0 : ρc (illegal n) ≠ 0 := fun h => hleg (hchk.1 h)
-            simp only [if_neg hleg, Option.or]
+            simp only [ite_eq_right hleg, Option.or]
             have hce : ρc (rE0 n) = e :=
               (checkMoves_frame Z ρL _ _ (rg_ne (by omega) (by omega) (by omega))).trans hlE
             have hcq : ρc (rQ n) = codeQ e :=
@@ -388,10 +393,10 @@ theorem drainedRow_spec {W Z e s : ℕ} (ρ : Fin (Rn n) → ℕ) (v : Fin (n + 
             obtain ⟨hsafe, hval⟩ := tryDrain_spec (Z := Z) ρc hce hcq hcs hW2 heW hpos
             refine ⟨⟨hcheck, ?_⟩, ?_⟩
             · change (if ρc (illegal n) = 0 then True else RowCalc.Safe W Z tryDrain ρc)
-              rw [if_neg h0]
+              rw [ite_eq_right h0]
               exact hsafe
             · change RowResult n _ (if ρc (illegal n) = 0 then ρc else RowCalc.eval Z tryDrain ρc)
-              rw [if_neg h0]
+              rw [ite_eq_right h0]
               exact hval
     refine ⟨branchLt_safe_true hh ht ?_, ?_⟩
     · change RowCalc.Safe W Z (.seq .lookup rest) (upd ρ (test n) (ρ (rQ n) - ρ (rS n)))
@@ -415,7 +420,7 @@ theorem drainedRow_spec {W Z e s : ℕ} (ρ : Fin (Rn n) → ℕ) (v : Fin (n + 
           (RowCalc.eval Z (.ifZ (rV n) absentRow (emitRow (.reg (rQ n)) sweepMoves)) ρb) := by
       rw [hact]
       by_cases hz : ρb (rV n) = 0
-      · simp only [RowCalc.Safe, RowCalc.eval, if_pos hz, sweepAct, if_pos
+      · simp only [RowCalc.Safe, RowCalc.eval, ite_eq_left hz, sweepAct, ite_eq_left
           ((viewIdx_zero_iff v).1 (hvB.symm.trans hz))]
         exact absentRow_spec ρb
       · have hz' : ¬ ∀ i, v i = 0 := fun h => hz (hvB.trans ((viewIdx_zero_iff v).2 h))
@@ -424,7 +429,7 @@ theorem drainedRow_spec {W Z e s : ℕ} (ρ : Fin (Rn n) → ℕ) (v : Fin (n + 
         have hkv : emittedRegs ρb (codeQ e) (rV n) = viewIdx v := by
           simpa (disch := omega) [emittedRegs, Function.update_apply, rg_eq_iff] using hvB
         obtain ⟨hm, hrs⟩ := sweepMoves_run (Z := Z) _ v hkv haW
-        simp only [RowCalc.Safe, RowCalc.eval, if_neg hz, sweepAct, if_neg hz']
+        simp only [RowCalc.Safe, RowCalc.eval, ite_eq_right hz, sweepAct, ite_eq_right hz']
         exact emit_spec ρb (.reg (rQ n)) _ _ sweepMoves (by omega)
           (regsOk_reg _ (plain_lt (by omega))) (by change 1 ≤ 12; omega) (reg_eq_ok hkq hqW) hkq
           (setMoves_not_writes (by omega)) (setMoves_not_writes (by omega)) hm hrs

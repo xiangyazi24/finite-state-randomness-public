@@ -1,6 +1,8 @@
-import Agafonov.WeightedGamblerRate
-import Agafonov.WeightedGamblingConverse
-import Agafonov.RationalWeightedGambler
+module
+public import Agafonov.WeightedGamblerRate
+public import Agafonov.WeightedGamblingConverse
+public import Agafonov.RationalWeightedGambler
+@[expose] public section
 
 /-! Full-support weighted Schnorr--Stimm: arbitrary nonnegative real multipliers on
 normal inputs, and strictly positive rational wagers witnessing nonnormality. -/

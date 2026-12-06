@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.EquilibriumJumpAssembly
-import Agafonov.Algthermo.MatrixComponentCover
-import Agafonov.Algthermo.TropicalPressureEnvelope
+module
+public import Agafonov.Algthermo.EquilibriumJumpAssembly
+public import Agafonov.Algthermo.MatrixComponentCover
+public import Agafonov.Algthermo.TropicalPressureEnvelope
+@[expose] public section
 
 /-!
 # Dimension jumps for complete weighted automata
@@ -222,7 +224,7 @@ theorem matrixPressure_componentCover {b d : ℕ} (hb : 2 ≤ b)
       matrixComponentPressure (M.tropicalClassAutomaton i.val) β =
         wordPressure (M.energy .matrixProduct) β := by
   let I := ↥M.tropicalCyclicStates
-  letI : Nonempty I := by
+  let : Nonempty I := by
     obtain ⟨i, _⟩ := M.tropicalPressure_componentCover hb hM 1 zero_lt_one
     exact ⟨i⟩
   let e (i : I) := M.tropicalClassSize i.val

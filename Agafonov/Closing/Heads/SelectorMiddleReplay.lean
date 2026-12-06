@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorCopyZones
-import Agafonov.Closing.Heads.SelectorCausalFootprint
+module
+public import Agafonov.Closing.Heads.SelectorCopyZones
+public import Agafonov.Closing.Heads.SelectorCausalFootprint
+@[expose] public section
 
 /-!
 # Replay of the middle zone without the observed source roots
@@ -61,7 +63,7 @@ theorem selectorMiddleWord_agrees {q : ℕ} (S : Selector (Fin 2) (Fin q))
     have hp : i/2 < g a-L := by omega
     by_cases h : i%2 = 0
     · have he : rankCopyRoot g (2*start+i) = .inl (start+i/2) := by
-        rw [rankCopyRoot,if_pos (by omega : (2*start+i)%2 = 0)]
+        rw [rankCopyRoot,ite_eq_left (by omega : (2*start+i)%2 = 0)]
         congr 1
         omega
       rw [he]

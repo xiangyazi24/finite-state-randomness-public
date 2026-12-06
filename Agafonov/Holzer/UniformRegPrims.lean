@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegSearch
+module
+public import Agafonov.Holzer.UniformRegSearch
+@[expose] public section
 
 /-!
 # Primitive register programs

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FlagPhaseBudget
-import Agafonov.Closing.Heads.PhaseLengthSums
+module
+public import Agafonov.Closing.Heads.FlagPhaseBudget
+public import Agafonov.Closing.Heads.PhaseLengthSums
+@[expose] public section
 
 /-!
 # Almost-sure adaptive normality of the flagged source

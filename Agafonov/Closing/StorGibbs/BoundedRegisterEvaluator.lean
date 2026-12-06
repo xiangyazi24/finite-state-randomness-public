@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.RegisterRecursion
-import Agafonov.Algthermo.StorageAlternatives
-import Mathlib.Computability.PartrecCode
+module
+public import Agafonov.Closing.StorGibbs.RegisterRecursion
+public import Agafonov.Algthermo.StorageAlternatives
+public import Mathlib.Computability.PartrecCode
+@[expose] public section
 
 /-!
 # Bounded code evaluation in registers

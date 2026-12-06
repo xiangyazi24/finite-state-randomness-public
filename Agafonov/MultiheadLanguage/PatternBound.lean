@@ -1,7 +1,9 @@
-import Agafonov.MultiheadLanguage.Pattern
-import Mathlib.Data.List.Chain
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.MultiheadLanguage.Pattern
+public import Mathlib.Data.List.Chain
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-!
 # Structural bounds for untimed patterns
@@ -70,9 +72,9 @@ private theorem pb_aux_sublist (ty : ℕ → ℕ) (c : Config k q)
   | nil => exact List.Sublist.slnil
   | cons d l ih =>
     by_cases he : typeVec ty d = typeVec ty c
-    · rw [patternAux, if_pos he]
+    · rw [patternAux, ite_eq_left he]
       exact (ih c).cons d
-    · rw [patternAux, if_neg he]
+    · rw [patternAux, ite_eq_right he]
       exact (ih d).cons_cons d
 
 /-- The pattern is a sublist of the run, in the same order. -/
@@ -111,9 +113,9 @@ private theorem pb_aux_chain (ty : ℕ → ℕ) (c : Config k q)
   | nil => exact List.isChain_singleton c
   | cons d l ih =>
     by_cases he : typeVec ty d = typeVec ty c
-    · rw [patternAux, if_pos he]
+    · rw [patternAux, ite_eq_left he]
       exact ih c
-    · rw [patternAux, if_neg he]
+    · rw [patternAux, ite_eq_right he]
       exact List.isChain_cons_cons.mpr ⟨Ne.symm he, ih d⟩
 
 /-- Consecutive entries of a pattern have different type vectors. -/
@@ -249,12 +251,12 @@ private theorem pb_aux_cover (ty : ℕ → ℕ) (c : Config k q)
     · subst e
       exact ⟨c, List.mem_cons_self, rfl⟩
     · by_cases hs : typeVec ty d = typeVec ty c
-      · rw [patternAux, if_pos hs]
+      · rw [patternAux, ite_eq_left hs]
         rcases List.mem_cons.mp het with hed | hel
         · subst e
           exact ⟨c, List.mem_cons_self, hs.symm⟩
         · exact ih c (List.mem_cons_of_mem c hel)
-      · rw [patternAux, if_neg hs]
+      · rw [patternAux, ite_eq_right hs]
         obtain ⟨z, hz, htype⟩ := ih d het
         exact ⟨z, List.mem_cons_of_mem c hz, htype⟩
 

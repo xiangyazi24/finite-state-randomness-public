@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPhysicalClockTransfer
-import Agafonov.Closing.Heads.SelectorPairedClockRange
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalClockTransfer
+public import Agafonov.Closing.Heads.SelectorPairedClockRange
+@[expose] public section
 
 /-!
 # Range tails for the actual matched copy-phase displacement

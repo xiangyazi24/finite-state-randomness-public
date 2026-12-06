@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallGreedyRotatedWindows
-import Agafonov.Wall1949.WallGreedyBitWitness
-import Agafonov.Wall1949.WallCyclicWindowLex
+module
+public import Agafonov.Wall1949.WallGreedyRotatedWindows
+public import Agafonov.Wall1949.WallGreedyBitWitness
+public import Agafonov.Wall1949.WallCyclicWindowLex
+@[expose] public section
 
 /-!
 # First-difference reduction for Wall's rotated greedy cycle

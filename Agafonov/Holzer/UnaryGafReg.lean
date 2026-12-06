@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryGafExec
+module
+public import Agafonov.Holzer.UnaryGafExec
+@[expose] public section
 
 /-!
 # General affine passes with register coefficients (Theorem 17, register layer)

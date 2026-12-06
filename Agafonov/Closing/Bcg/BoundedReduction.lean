@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg.StationaryQuerySize
-import Agafonov.Closing.Bcg.SupportLayers
-import Agafonov.MatrixNormality.T36StationaryExact
+module
+public import Agafonov.Closing.Bcg.StationaryQuerySize
+public import Agafonov.Closing.Bcg.SupportLayers
+public import Agafonov.MatrixNormality.T36StationaryExact
+@[expose] public section
 
 /-!
 # Bounded reduction for the exact case classifier

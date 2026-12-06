@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.ChunkRun
+module
+public import Agafonov.Algthermo.ChunkRun
+@[expose] public section
 
 /-! # Pooled block code gain 
 This construction supports the Lutz–Nandakumar–Pulari entropy formulas

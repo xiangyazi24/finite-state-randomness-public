@@ -1,7 +1,9 @@
-import Agafonov.Closing.Holzer.PaddedPositions
-import Agafonov.Closing.Holzer2.PackedMovement
-import Agafonov.Closing.Holzer2.HeadTuple
-import Agafonov.Closing.Holzer2.UnarySimulation
+module
+public import Agafonov.Closing.Holzer.PaddedPositions
+public import Agafonov.Closing.Holzer2.PackedMovement
+public import Agafonov.Closing.Holzer2.HeadTuple
+public import Agafonov.Closing.Holzer2.UnarySimulation
+@[expose] public section
 
 /-!
 # Simulation using interleaved high coordinates
@@ -60,7 +62,7 @@ def PackedCoordinates {j b : ℕ} (hb : j < b) (r N : ℕ)
       p i = c i.castSucc + high * N ∧
       ((f i).1 = true ↔ high = 0) ∧ ((f i).2 = true ↔ high + 1 = 2 ^ r)
 
-private def packedDir {j b : ℕ} (hb : j < b) (dir : HolzerDir) (i : Fin j)
+def packedDir {j b : ℕ} (hb : j < b) (dir : HolzerDir) (i : Fin j)
     (f : PackedFlags j) : HeadProg (j + 1) (PackedFlags j) :=
   match dir with
   | .stay => .ret f
@@ -137,7 +139,7 @@ private theorem ct_packedDir {j b : ℕ} (hb : j < b) {w : List Bool}
     intro bits z _ hz
     exact ct_ret (packedCoordinates_after hb i hr hpos hz)
 
-private def packedObserveOne {j : ℕ} (f : PackedFlags j) (i : Fin j) :
+def packedObserveOne {j : ℕ} (f : PackedFlags j) (i : Fin j) :
     HeadProg (j + 1) (HolzerTapeSym (Fin 1)) :=
   headBind (.read i.castSucc) fun a =>
     .ret (if a = .leftEnd ∧ (f i).1 = true then .left
@@ -171,7 +173,7 @@ private theorem ct_packedObserveOne {j b : ℕ} (hb : j < b)
   · simp [h0, hl]
   · by_cases h1 : (p.pos i).val = x.length + 1
     · simp [h1, hl, ho]
-    · simp only [hl, ho, h0, h1, if_false]
+    · simp only [hl, ho, h0, h1, ite_false]
       congr 1
       exact Subsingleton.elim _ _
 
@@ -231,7 +233,7 @@ theorem packedSimulationMacros {j q b r : ℕ} (hb : j < b)
     have hzero : hybridPositions p p' 0 = HolzerPositions p := by
       funext i
       change (if i.val < 0 then (p'.pos i).val else (p.pos i).val) = (p.pos i).val
-      rw [if_neg (Nat.not_lt_zero _)]
+      rw [ite_eq_right (Nat.not_lt_zero _)]
     have hinit : I 0 f.2 (cvOf c) := by
       change PackedCoordinates hb r w.length (hybridPositions p p' 0) f.2 (cvOf c)
       rw [hzero]

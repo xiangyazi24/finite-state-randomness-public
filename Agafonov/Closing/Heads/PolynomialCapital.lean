@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-!
 # Strong success from a positive polynomial capital exponent

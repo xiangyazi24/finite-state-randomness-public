@@ -1,6 +1,8 @@
-import Agafonov.Closing.Affine.IdentityWindowUpperBound
-import Agafonov.Closing.Affine.DilationInteriors
-import Mathlib.Data.Rat.Defs
+module
+public import Agafonov.Closing.Affine.IdentityWindowUpperBound
+public import Agafonov.Closing.Affine.DilationInteriors
+public import Mathlib.Data.Rat.Defs
+@[expose] public section
 
 /-!
 # Identity window limits

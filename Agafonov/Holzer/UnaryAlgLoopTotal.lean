@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgRound
-import Agafonov.Holzer.UnaryDiagCodeEx
-import Agafonov.Holzer.UnaryDiagTotal
+module
+public import Agafonov.Holzer.UnaryAlgRound
+public import Agafonov.Holzer.UnaryDiagCodeEx
+public import Agafonov.Holzer.UnaryDiagTotal
+@[expose] public section
 
 /-!
 # Totalization for nonfinal-state blocking
@@ -83,7 +85,7 @@ theorem codeTab_ok_of_pos (k e : ℕ) (hq : 0 < codeQ e) : TabOk (codeTab k e) :
     change codeQ e ≤ s at hs
     change codeAct k e s v = none
     unfold codeAct
-    rw [if_neg (fun h => (not_lt_of_ge hs) h.1)]
+    rw [ite_eq_right (fun h => (not_lt_of_ge hs) h.1)]
 
 /-- Table admissibility provides the validity premise of the simulation in
 Holzer's Theorem 17. -/

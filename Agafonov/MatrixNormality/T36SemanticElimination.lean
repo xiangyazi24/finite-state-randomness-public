@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36SelectedRootZero
-import Agafonov.MatrixNormality.T36RationalPolynomialSpec
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36SelectedRootZero
+public import Agafonov.MatrixNormality.T36RationalPolynomialSpec
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Semantic, division-free elimination for Theorem 36
@@ -104,19 +106,19 @@ private def solves (x : ℝ) {n : ℕ}
 
 /-- Return the first semantically nonzero pivot and the remaining
 rows, retaining every occurrence except that particular one. -/
-private def findPivot {q m n : ℕ} (P : CommonRootPacket q m) :
+def semanticPivot {q m n : ℕ} (P : CommonRootPacket q m) :
     List (RPRow (n + 1)) →
       Option (RPRow (n + 1) × List (RPRow (n + 1)))
   | [] => none
   | e :: es =>
       if selectedRootZero P (e.1 0) then
-        (findPivot P es).map (fun z => (z.1, e :: z.2))
+        (semanticPivot P es).map (fun z => (z.1, e :: z.2))
       else some (e, es)
 
 private theorem findPivot_none {q m n : ℕ}
     (P : CommonRootPacket q m) :
     ∀ (rows : List (RPRow (n + 1))),
-      findPivot P rows = none →
+      semanticPivot P rows = none →
         ∀ e ∈ rows, selectedRootZero P (e.1 0) = true := by
   intro rows
   induction rows with
@@ -127,12 +129,12 @@ private theorem findPivot_none {q m n : ℕ}
       intro h f hf
       cases hz : selectedRootZero P (e.1 0) with
       | false =>
-          simp [findPivot, hz] at h
+          simp [semanticPivot, hz] at h
       | true =>
-          have hrest : findPivot P es = none := by
-            cases hh : findPivot P es with
+          have hrest : semanticPivot P es = none := by
+            cases hh : semanticPivot P es with
             | none => rfl
-            | some z => simp [findPivot, hz, hh] at h
+            | some z => simp [semanticPivot, hz, hh] at h
           rcases List.mem_cons.mp hf with rfl | hf
           · exact hz
           · exact ih hrest f hf
@@ -145,7 +147,7 @@ private theorem findPivot_some {q m n : ℕ}
     (P : CommonRootPacket q m) :
     ∀ (rows : List (RPRow (n + 1))) (pivot : RPRow (n + 1))
       (rest : List (RPRow (n + 1))),
-      findPivot P rows = some (pivot, rest) →
+      semanticPivot P rows = some (pivot, rest) →
         selectedRootZero P (pivot.1 0) = false ∧
         (∀ e, e ∈ rows ↔ e = pivot ∨ e ∈ rest) := by
   intro rows
@@ -158,7 +160,7 @@ private theorem findPivot_some {q m n : ℕ}
       cases hz : selectedRootZero P (e.1 0) with
       | false =>
           have heq : (e, es) = (pivot, rest) :=
-            Option.some.inj (by simpa [findPivot, hz] using h)
+            Option.some.inj (by simpa [semanticPivot, hz] using h)
           have hp : e = pivot := congrArg Prod.fst heq
           have hr : es = rest := congrArg Prod.snd heq
           subst pivot
@@ -167,13 +169,13 @@ private theorem findPivot_some {q m n : ℕ}
           intro f
           simp [List.mem_cons]
       | true =>
-          cases hh : findPivot P es with
+          cases hh : semanticPivot P es with
           | none =>
-              simp [findPivot, hz, hh] at h
+              simp [semanticPivot, hz, hh] at h
           | some z =>
               rcases z with ⟨p, remain⟩
               have heq : (p, e :: remain) = (pivot, rest) :=
-                Option.some.inj (by simpa [findPivot, hz, hh] using h)
+                Option.some.inj (by simpa [semanticPivot, hz, hh] using h)
               have hp : p = pivot := congrArg Prod.fst heq
               have hr : e :: remain = rest := congrArg Prod.snd heq
               subst pivot
@@ -268,22 +270,22 @@ private theorem exists_elim_iff (x : ℝ) {n : ℕ}
       exact (mul_eq_zero.mp hmul).resolve_left hp
 
 /-- Exact RHS test at the zero-variable base case. -/
-private def allZeroRhs {q m : ℕ} (P : CommonRootPacket q m) :
+def semanticRhsZero {q m : ℕ} (P : CommonRootPacket q m) :
     List (RPRow 0) → Bool
   | [] => true
-  | e :: es => selectedRootZero P e.2 && allZeroRhs P es
+  | e :: es => selectedRootZero P e.2 && semanticRhsZero P es
 
 private theorem allZeroRhs_iff {q m : ℕ} {I : T36InputCode q m}
     (V : ValidPacket I) :
     ∀ rows : List (RPRow 0),
-      allZeroRhs V.val rows = true ↔
+      semanticRhsZero V.val rows = true ↔
         ∀ e ∈ rows, evalReal e.2 (packetTheta V) = 0 := by
   intro rows
   induction rows with
   | nil =>
-      simp [allZeroRhs]
+      simp [semanticRhsZero]
   | cons e es ih =>
-      simp only [allZeroRhs, Bool.and_eq_true]
+      simp only [semanticRhsZero, Bool.and_eq_true]
       rw [selectedRootZero_correct V e.2, ih]
       constructor
       · rintro ⟨he, hes⟩ f hf
@@ -297,7 +299,7 @@ private theorem allZeroRhs_iff {q m : ℕ} {I : T36InputCode q m}
 
 private theorem allZeroRhs_correct {q m : ℕ} {I : T36InputCode q m}
     (V : ValidPacket I) (rows : List (RPRow 0)) :
-    allZeroRhs V.val rows = true ↔
+    semanticRhsZero V.val rows = true ↔
       ∃ z : Fin 0 → ℝ, solves (packetTheta V) rows z := by
   rw [allZeroRhs_iff V rows]
   constructor
@@ -310,11 +312,11 @@ private theorem allZeroRhs_correct {q m : ℕ} {I : T36InputCode q m}
 
 /-- Structurally recursive, oracle-free apart from the executable
 Boolean selected-root zero test; no polynomial pivot inversion. -/
-private def solveColumns {q m : ℕ} (P : CommonRootPacket q m) :
+def solveColumns {q m : ℕ} (P : CommonRootPacket q m) :
     (n : ℕ) → List (RPRow n) → Bool
-  | 0, rows => allZeroRhs P rows
+  | 0, rows => semanticRhsZero P rows
   | n + 1, rows =>
-      match findPivot P rows with
+      match semanticPivot P rows with
       | none => solveColumns P n (rows.map RPRow.tail)
       | some (pivot, rest) =>
           solveColumns P n (rest.map (RPRow.elimTail pivot))
@@ -343,7 +345,7 @@ theorem solveRowsBool_correct {q m n : ℕ} {I : T36InputCode q m}
         exact allZeroRhs_correct V es
     | succ j ih =>
         intro es
-        cases hp : findPivot V.val es with
+        cases hp : semanticPivot V.val es with
         | none =>
             have hz (e : RPRow (j + 1)) (he : e ∈ es) :
                 evalReal (e.1 0) (packetTheta V) = 0 :=

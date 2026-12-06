@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SharpnessOutput
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.IdentDistrib
+module
+public import Agafonov.Closing.Heads.SharpnessOutput
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.IdentDistrib
+@[expose] public section
 
 /-!
 # Independent output profiles for the sharpness example
@@ -71,7 +73,7 @@ def sharpnessProfileMeasure {k r : ℕ} (hd : 0 < r*(k+1)) :
 
 /-- A profile is a finite tuple of coordinate projections. -/
 theorem sharpnessProfile_measurable (k r m : ℕ) : Measurable (sharpnessProfile k r m) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact measurable_pi_apply (sharpnessProfileKeys k r m i)
 

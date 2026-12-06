@@ -1,5 +1,7 @@
-import Agafonov.FSD.SpectrumStages
-import Mathlib.Data.Nat.Bitwise
+module
+public import Agafonov.FSD.SpectrumStages
+public import Mathlib.Data.Nat.Bitwise
+@[expose] public section
 
 /-!
 # Depth-two circuits for the rational dimension spectrum
@@ -101,7 +103,7 @@ private theorem wire_top_iff (r : ℚ) (n g : ℕ) :
   · intro h
     exact Or.inr ⟨h.1, h.2, rfl⟩
 
-private theorem wire_level (r : ℚ) (n g h : ℕ)
+theorem wire_level (r : ℚ) (n g h : ℕ)
     (hw : spectrumWire r n g h = true) :
     spectrumLevel n g < spectrumLevel n h := by
   unfold spectrumWire at hw
@@ -115,7 +117,7 @@ private theorem wire_level (r : ℚ) (n g h : ℕ)
       omega
     simp [spectrumLevel, hn, ht, htop]
 
-private theorem wire_no_literal (r : ℚ) (n g h : ℕ)
+theorem wire_no_literal (r : ℚ) (n g h : ℕ)
     (a : Fin n) (b : Bool) (hg : spectrumGate r n h = .literal a b) :
     spectrumWire r n g h = false := by
   cases hw : spectrumWire r n g h with
@@ -130,7 +132,7 @@ private theorem wire_no_literal (r : ℚ) (n g h : ℕ)
           unfold spectrumTop
           omega
       unfold spectrumGate at hg
-      rw [dif_neg hn] at hg
+      rw [dite_eq_right hn] at hg
       split at hg <;> cases hg
 
 /-- The explicit depth-two circuit for the rational spectrum sequence
@@ -194,7 +196,7 @@ private theorem wordValue_bit :
         cases x 0 <;> simp
       rw [hword, Nat.testBit_two_pow_mul_add _ htail p]
       by_cases hpn : p < n
-      · rw [if_pos hpn]
+      · rw [ite_eq_left hpn]
         calc
           (binaryWordValue (List.ofFn y)).testBit p =
               y ⟨n - 1 - p, by omega⟩ := ih y p hpn
@@ -205,7 +207,7 @@ private theorem wordValue_bit :
             omega
       · have he : p = n := by omega
         subst p
-        rw [if_neg (Nat.lt_irrefl n), Nat.sub_self, Nat.testBit_bool_toNat]
+        rw [ite_eq_right (Nat.lt_irrefl n), Nat.sub_self, Nat.testBit_bool_toNat]
         have hi : (⟨n + 1 - 1 - n, by omega⟩ : Fin (n + 1)) = 0 :=
           Fin.ext (by change n + 1 - 1 - n = 0; omega)
         rw [hi]
@@ -281,7 +283,7 @@ private def circuitValue (r : ℚ) (n J g : ℕ) : Bool :=
 private theorem circuitValue_literal (r : ℚ) (n J g : ℕ) (hg : g < 2 * n) :
     circuitValue r n J g = literalValue J g := by
   unfold circuitValue
-  rw [if_pos hg]
+  rw [ite_eq_left hg]
 
 private theorem circuitValue_term (r : ℚ) (n J i : ℕ)
     (hi : i < spectrumWidth n) :
@@ -292,7 +294,7 @@ private theorem circuitValue_term (r : ℚ) (n J i : ℕ)
     omega
   have hs : 2 * n + i - 2 * n = i := by omega
   unfold circuitValue
-  rw [if_neg hg, if_pos ht, hs]
+  rw [ite_eq_right hg, ite_eq_left ht, hs]
 
 private theorem circuitValue_top (r : ℚ) (n J : ℕ) :
     circuitValue r n J (spectrumTop n) =
@@ -301,7 +303,7 @@ private theorem circuitValue_top (r : ℚ) (n J : ℕ) :
     unfold spectrumTop
     omega
   unfold circuitValue
-  rw [if_neg hg, if_neg (Nat.lt_irrefl _)]
+  rw [ite_eq_right hg, ite_eq_right (Nat.lt_irrefl _)]
 
 private theorem term_gate_semantics (r : ℚ) (n J i : ℕ)
     (hi : i < spectrumWidth n) (ha : spectrumActive r n i) :
@@ -390,7 +392,7 @@ private theorem spectrumEvaluation (r : ℚ) (n : ℕ) (x : Fin n → Bool) :
         ∃ h : Fin (spectrumTop n + 1),
           spectrumWire r n h.val g.val = true ∧ circuitValue r n J h.val = true)
   by_cases hg : g.val < 2 * n
-  · rw [spectrumGate, dif_pos hg]
+  · rw [spectrumGate, dite_eq_left hg]
     change circuitValue r n J g.val =
       (if decide (g.val % 2 = 1) then !(x ⟨n - 1 - g.val / 2, by omega⟩)
         else x ⟨n - 1 - g.val / 2, by omega⟩)
@@ -410,11 +412,11 @@ private theorem spectrumEvaluation (r : ℚ) (n : ℕ) (x : Fin n → Bool) :
       have hs : 2 * n + i - 2 * n = i := by omega
       have hn : ¬ 2 * n + i < 2 * n := by omega
       have htop : 2 * n + i < spectrumTop n := by omega
-      rw [he, spectrumGate, dif_neg hn, hs]
+      rw [he, spectrumGate, dite_eq_right hn, hs]
       by_cases ha : spectrumActive r n i
-      · rw [if_pos (And.intro htop ha)]
+      · rw [ite_eq_left (And.intro htop ha)]
         exact term_gate_semantics r n J i hi ha
-      · rw [if_neg (show ¬ (2 * n + i < spectrumTop n ∧ spectrumActive r n i) from
+      · rw [ite_eq_right (show ¬ (2 * n + i < spectrumTop n ∧ spectrumActive r n i) from
             fun h => ha h.2)]
         exact inactive_gate_semantics r n J i hi ha
     · have hb : g.val < spectrumTop n + 1 := g.isLt
@@ -422,8 +424,8 @@ private theorem spectrumEvaluation (r : ℚ) (n : ℕ) (x : Fin n → Bool) :
       have hn : ¬ spectrumTop n < 2 * n := by
         unfold spectrumTop
         omega
-      rw [he, spectrumGate, dif_neg hn,
-        if_neg (show ¬ (spectrumTop n < spectrumTop n ∧
+      rw [he, spectrumGate, dite_eq_right hn,
+        ite_eq_right (show ¬ (spectrumTop n < spectrumTop n ∧
           spectrumActive r n (spectrumTop n - 2 * n)) from
             fun h => (Nat.lt_irrefl _) h.1)]
       exact top_gate_semantics r n J

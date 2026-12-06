@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.LanguageSelection
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.Algthermo.LanguageSelection
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Bounded observation windows
@@ -62,7 +64,7 @@ private theorem advanceObservationWindow_append {b k m : ℕ} (hm : 0 < m)
     change (if h : (z.val ++ [v]).length < m then
         (⟨z.val ++ [v], h⟩ : ObservationWindow b k m)
       else emptyObservationWindow hm) = ⟨z.val ++ [v], hz⟩
-    exact dif_pos hz
+    exact dite_eq_left hz
   exact congrArg (fun t : ObservationWindow b k m => t.val) he
 
 private theorem advanceObservationWindow_reset {b k m : ℕ} (hm : 0 < m)
@@ -72,7 +74,7 @@ private theorem advanceObservationWindow_reset {b k m : ℕ} (hm : 0 < m)
   change (if h : (z.val ++ [v]).length < m then
       (⟨z.val ++ [v], h⟩ : ObservationWindow b k m)
     else emptyObservationWindow hm) = emptyObservationWindow hm
-  exact dif_neg hz
+  exact dite_eq_right hz
 
 /-- Before the end of a window its register stores precisely all
 the observations that have been read in that window. -/
@@ -255,7 +257,7 @@ theorem windowBets_dominates (R : ObservationBets b k Q)
         R.virtualCapital q w ≤ A ^ (j + 1) * S.virtualCapital S.start w := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro w q hn
         by_cases hshort : w.length < m
         · refine ⟨0, by simp, ?_⟩

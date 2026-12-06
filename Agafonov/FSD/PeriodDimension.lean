@@ -1,4 +1,6 @@
-import Agafonov.FSD.SetDimension
+module
+public import Agafonov.FSD.SetDimension
+@[expose] public section
 
 /-!
 # Dimension of classes of eventually periodic streams
@@ -32,7 +34,7 @@ private theorem finite_union_dim_zero {α : Type*} (f : α → Set Sequence)
     have he : {S | ∃ i ∈ insert j J, S ∈ f i} =
         f j ∪ {S | ∃ i ∈ J, S ∈ f i} := by
       ext S
-      simp only [Set.mem_setOf_eq, Finset.mem_insert, Set.mem_union]
+      simp only [Set.mem_ofPred_eq, Finset.mem_insert, Set.mem_union]
       constructor
       · rintro ⟨i, rfl | hi, hS⟩
         · exact Or.inl hS
@@ -106,7 +108,7 @@ private theorem clock_returns_pos {n : ℕ} (hn : 0 < n) (f : Fin n → Bool)
   | nil => exact zero_lt_one
   | cons b w ih =>
     have h : 0 < (if b then (if f q then p else 1-p) else 1-(if f q then p else 1-p)) := by
-      cases f q <;> cases b <;> simp only [Bool.false_eq_true, if_true, if_false] <;> linarith
+      cases f q <;> cases b <;> simp only [Bool.false_eq_true, ite_true, ite_false] <;> linarith
     exact mul_pos (mul_pos (by norm_num) h) (ih _)
 
 private theorem clock_capital_pos {n : ℕ} (hn : 0 < n) (f : Fin n → Bool)
@@ -128,12 +130,15 @@ private theorem clock_correct_step {n : ℕ} (hn : 0 < n) (f : Fin n → Bool)
   have hrun : G.runFrom G.start (pref S t) = phase hn t := clock_position hn f p hp hp' S t
   have hc : G.capital (pref S (t+1)) = G.capital (pref S t) * (2*p) := by
     rw [hword, G.capital_single rfl, Gambler.multiplier_append, hrun, G.capital_single rfl]
-    rw [Gambler.multiplier, Gambler.multiplier, mul_one, ← mul_assoc]
-    congr 2
-    change (if S t then (if f (phase hn t) then p else 1-p)
-      else 1-(if f (phase hn t) then p else 1-p)) = p
-    rw [ht]
-    cases f (phase hn t) <;> simp only [Bool.false_eq_true, if_false, if_true, sub_sub_cancel]
+    have hbit : G.multiplier (G.sole rfl) (phase hn t) [S t] = 2*p := by
+      change 2 * (if S t then (if f (phase hn t) then p else 1-p)
+        else 1-(if f (phase hn t) then p else 1-p)) * 1 = 2*p
+      rw [mul_one]
+      congr 1
+      rw [ht]
+      cases f (phase hn t) <;> simp only [Bool.false_eq_true, ite_false, ite_true, sub_sub_cancel]
+    erw [hbit]
+    ring
   change G.gale s (pref S (t+1)) = _
   have hpos : (0 : ℝ) < 2 := by norm_num
   have he : (2 : ℝ) ^ (s - 1) * 2 = (2 : ℝ)^s := by
@@ -212,7 +217,7 @@ theorem boundedPeriodDimension_holds : boundedPeriodDimensionStatement := by
   refine ⟨relative_of_rational (by rintro S ⟨k, _, hk⟩; exact ⟨k,hk⟩), ?_⟩
   have he : BoundedPeriods n = {S | ∃ k ∈ Finset.range (n+1), S ∈ PeriodicTail k} := by
     ext S
-    simp only [BoundedPeriods, Set.mem_setOf_eq, Finset.mem_range, Nat.lt_succ_iff]
+    simp only [BoundedPeriods, Set.mem_ofPred_eq, Finset.mem_range, Nat.lt_succ_iff]
   rw [he]
   apply finite_union_dim_zero
   intro k _

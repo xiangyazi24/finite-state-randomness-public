@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.NullKernelGroupLaw
-import Mathlib.Probability.ProductMeasure
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
+module
+public import Agafonov.Algthermo.NullKernelGroupLaw
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+@[expose] public section
 
 /-!
 # Independent laws for grouped tape coordinates
@@ -84,13 +86,13 @@ theorem parityGroupTape_group_apply {r : ℕ} (hr : 0 < r) {embed : ℕ × Fin r
   have H : embed (n,i) ∈ Set.range embed := ⟨(n,i), rfl⟩
   have Hchoose : Classical.choose H = (n,i) := he (Classical.choose_spec H)
   simp only [parityGroupTape, groupedTape, parityTapeLabel, parityTapeSlot,
-    dif_pos H, Hchoose]
+    dite_eq_left H, Hchoose]
 
 /-- A filler cell uses a distinct label's first slot. -/
 theorem parityGroupTape_filler_apply {r : ℕ} (hr : 0 < r) {embed : ℕ × Fin r → ℕ}
     (labels : Sum ℕ ℕ → Fin r → Fin 2) {t : ℕ} (ht : t ∉ Set.range embed) :
     parityGroupTape hr embed labels t = labels (Sum.inr t) ⟨0,hr⟩ := by
-  simp only [parityGroupTape, groupedTape, parityTapeLabel, parityTapeSlot, dif_neg ht]
+  simp only [parityGroupTape, groupedTape, parityTapeLabel, parityTapeSlot, dite_eq_right ht]
 
 /-- The label probabilities assign a biased law to a full group and the
 uniform word law to a filler label. Only one slot of a filler is used. -/

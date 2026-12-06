@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.CompressorEntropyGeometry
-import Agafonov.Algthermo.PushdownCompression
-import Agafonov.Algthermo.PushdownSliceOrder
-import Agafonov.Algthermo.PushdownSilentClock
-import Mathlib.Data.List.Sort
+module
+public import Agafonov.Algthermo.CompressorEntropyGeometry
+public import Agafonov.Algthermo.PushdownCompression
+public import Agafonov.Algthermo.PushdownSliceOrder
+public import Agafonov.Algthermo.PushdownSilentClock
+public import Mathlib.Data.List.Sort
+@[expose] public section
 
 /-!
 # Slice time and height bounds for compressor entropy

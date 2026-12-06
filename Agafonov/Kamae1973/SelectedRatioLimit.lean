@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SelectedPrefixCounts
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Agafonov.Kamae1973.SelectedPrefixCounts
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # Selected-frequency ratio limits

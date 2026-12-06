@@ -1,4 +1,6 @@
-import Agafonov.NormalOccupationTransfer
+module
+public import Agafonov.NormalOccupationTransfer
+@[expose] public section
 
 /-! Schnorr--Stimm Lemma 4.5 in its weighted, pre-read-state convention. -/
 namespace Agafonov

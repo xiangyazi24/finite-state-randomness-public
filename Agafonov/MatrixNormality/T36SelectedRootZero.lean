@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.T36CommonRootPacket
-import Agafonov.MatrixNormality.T36RationalPolynomialGcdSpec
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+public import Agafonov.MatrixNormality.T36CommonRootPacket
+public import Agafonov.MatrixNormality.T36RationalPolynomialGcdSpec
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+@[expose] public section
 
 /-!
 # Selected-root zero testing for Theorem 36

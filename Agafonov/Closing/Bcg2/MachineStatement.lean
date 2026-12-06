@@ -1,7 +1,9 @@
-import Agafonov.Closing.Bcg2.InputEncoding
-import Agafonov.Holzer.LogSpaceDefinitions
-import Agafonov.MatrixNormality.T36StationaryExact
-import Mathlib.Algebra.Polynomial.Eval.Defs
+module
+public import Agafonov.Closing.Bcg2.InputEncoding
+public import Agafonov.Holzer.LogSpaceDefinitions
+public import Agafonov.MatrixNormality.T36StationaryExact
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+@[expose] public section
 
 /-!
 # Bit-machine contract for the algebraic classifier

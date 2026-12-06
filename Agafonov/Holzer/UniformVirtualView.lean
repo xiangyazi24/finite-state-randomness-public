@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformVirtualRound
+module
+public import Agafonov.Holzer.UniformVirtualRound
+@[expose] public section
 
 /-!
 # Disjoint layouts for virtual input readers

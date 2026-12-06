@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.StorageRun
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Algthermo.StorageRun
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Pushdown control for periodic padding

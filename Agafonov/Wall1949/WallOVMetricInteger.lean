@@ -1,7 +1,9 @@
-import Agafonov.Wall1949.WallOVFiniteSigned
-import Agafonov.Wall1949.WallOVTransversality
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Probability.BorelCantelli
+module
+public import Agafonov.Wall1949.WallOVFiniteSigned
+public import Agafonov.Wall1949.WallOVTransversality
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Probability.BorelCantelli
+@[expose] public section
 
 /-!
 # Metric integer-difference separation
@@ -95,7 +97,7 @@ theorem exists_integerPattern_of_top (J : ℕ) (σ : ℕ → ℤ)
       if σ (J - 1 - j.val) = 0 then 1 else 2
   have hdecode (j : ℕ) (hj : j < J) :
       integerPatternDigits p j = σ (J - 1 - j) := by
-    simp only [integerPatternDigits, dif_pos hj]
+    simp only [integerPatternDigits, dite_eq_left hj]
     dsimp [p]
     rcases hσ (J - 1 - j) with h | h | h <;> simp [h]
   refine ⟨p, ?_, ?_⟩
@@ -135,10 +137,10 @@ theorem finiteSignedPolynomial_zero_or_pattern (L : ℕ) (σ : ℕ → ℤ)
         (by omega) hσ (by simpa only [Nat.add_sub_cancel] using ht)
       exact Or.inr ⟨L + 1, p, by omega, hp, heq⟩
 
-private abbrev integerPatternIndex (J : ℕ) :=
+abbrev integerPatternIndex (J : ℕ) :=
   Fin (4 * J + 4) × Fin (4 * J + 4) × (Fin J → Fin 3)
 
-private def integerPatternEvent (b h J : ℕ) (i : integerPatternIndex J) : Set ℝ :=
+def integerPatternEvent (b h J : ℕ) (i : integerPatternIndex J) : Set ℝ :=
   {x | x ∈ G ∧ 1 ≤ J ∧ integerPatternDigits i.2.2 0 ≠ 0 ∧
     |signedTruncationFunction (h * (b ^ i.1.val - b ^ i.2.1.val))
       J (J - 1) (integerPatternDigits i.2.2) x| ≤ 2 * (2 : ℝ) ^ J}
@@ -225,7 +227,7 @@ theorem ae_eventually_integerLeadingBad (b h : ℕ) :
       (hgeo.mul_left 1280)
   apply ae_eventually_notMem
   apply ne_top_of_le_ne_top hs.tsum_ofReal_ne_top
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   exact integerLeadingBad_measure b h
 
 private theorem quarterPower_le_half {B : ℝ} (hB : 4 ≤ B) :
@@ -353,7 +355,7 @@ theorem metric_integer_separation : MetricIntegerSeparation := by
     apply Set.mem_iUnion.mpr
     refine ⟨i, ?_⟩
     refine ⟨hxG, hJ, hp, ?_⟩
-    have hpow : b ^ m ≤ b ^ n := by gcongr; omega
+    have hpow : b ^ m ≤ b ^ n := by gcongr
     have hcast : ((h * (b ^ n - b ^ m) : ℕ) : ℝ) = B := by
       simp only [Nat.cast_mul, Nat.cast_sub hpow, Nat.cast_pow, B]
     have hevent : signedTruncationFunction (h * (b ^ n - b ^ m))

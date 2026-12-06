@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindRadiusPermission
-import Agafonov.Closing.Heads.BlindStageDisparity
+module
+public import Agafonov.Closing.Heads.BlindRadiusPermission
+public import Agafonov.Closing.Heads.BlindStageDisparity
+@[expose] public section
 
 /-!
 # Endpoint correlation from permitted blind copies
@@ -71,7 +73,7 @@ theorem blindStage_correlation_gain {m : ℕ} (k : Fin m → ℕ) (F : ∀ h, Fe
       @Finset.filter ℕ (fun i => i ∈ C) d (Finset.Ico N E) = C := by
     ext i
     simp only [Finset.mem_filter]
-    exact and_iff_right_of_imp (hC (a := i))
+    exact and_iff_right_of_imp (hC (x := i))
   have hscore := blindToggle_interval_split x N E (hN.trans (by omega)) η (fun a => a ∈ C) hguard
   dsimp only at hscore
   rw [hfilter] at hscore

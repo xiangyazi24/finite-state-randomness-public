@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.BackwardReturnAges
+module
+public import Agafonov.Closing.Umbrella.BackwardReturnAges
+@[expose] public section
 
 /-!
 # Finite past scanners and return-word normal form
@@ -141,7 +143,7 @@ private theorem returnPastBit_suffix {T W : ℕ}
       x ⟨T - W + (W - b), by omega⟩ := by
   have hbT : b ≤ T := hbW.trans hW
   unfold returnPastBit
-  rw [dif_pos ⟨hb, hbT⟩]
+  rw [dite_eq_left ⟨hb, hbT⟩]
   apply congrArg x
   apply Fin.ext
   dsimp

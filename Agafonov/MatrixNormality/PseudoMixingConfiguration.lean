@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.CaseTwoLiveDecay
-import Agafonov.MatrixNormality.StronglyConnectedCapital
-import Mathlib.Data.Fintype.Powerset
+module
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.CaseTwoLiveDecay
+public import Agafonov.MatrixNormality.StronglyConnectedCapital
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 /-!
 # Finite configurations for pseudo-mixing words

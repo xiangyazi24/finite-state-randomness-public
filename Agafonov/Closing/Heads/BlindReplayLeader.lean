@@ -1,4 +1,6 @@
-import Mathlib.Order.Monotone.Basic
+module
+public import Mathlib.Order.Monotone.Basic
+@[expose] public section
 
 /-!
 # Target-prefix replay before releasing a source sign

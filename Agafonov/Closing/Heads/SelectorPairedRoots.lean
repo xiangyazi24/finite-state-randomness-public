@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorFreeStreamLaw
-import Agafonov.Closing.Heads.FairRootQueryComparison
+module
+public import Agafonov.Closing.Heads.SelectorFreeStreamLaw
+public import Agafonov.Closing.Heads.FairRootQueryComparison
+@[expose] public section
 
 /-!
 # The two prescribed selector streams and their shared retained letters
@@ -39,9 +41,9 @@ theorem selectorPairedRoot_injective (side : Bool) : Function.Injective (selecto
       change selectorPairedLocalRoot side (if p = side.toNat then .inl i else .inr (side,.inl (.inl (p,i)))) = .inl (.inl (p,i))
       by_cases h : p = side.toNat
       · subst p
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         rfl
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         rfl
     · rfl
   · rfl

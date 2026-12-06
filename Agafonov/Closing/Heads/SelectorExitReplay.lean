@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorExitWordTail
-import Agafonov.Closing.Heads.SelectorReplayHole
+module
+public import Agafonov.Closing.Heads.SelectorExitWordTail
+public import Agafonov.Closing.Heads.SelectorReplayHole
+@[expose] public section
 
 /-!
 # The actual noncontact replay at fixed selector boundaries

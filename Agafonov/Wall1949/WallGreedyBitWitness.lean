@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallGreedyOrbit
-import Agafonov.Wall1949.WallGreedyCycle
-import Agafonov.Wall1949.WallGreedyExtremal
+module
+public import Agafonov.Wall1949.WallGreedyOrbit
+public import Agafonov.Wall1949.WallGreedyCycle
+public import Agafonov.Wall1949.WallGreedyExtremal
+@[expose] public section
 
 /-!
 # Appended bits in Wall's greedy cycle
@@ -116,14 +118,14 @@ private theorem wallGreedyBitWitness_odd_val_mod
     2 * (if p.val < H then p.val else p.val - H) + 1 =
       (2 * p.val + 1) % (2 * H)
   by_cases hp : p.val < H
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     have hlt : 2 * p.val + 1 < 2 * H := by omega
     rw [Nat.mod_eq_of_lt hlt]
   · have hge : H ≤ p.val := by omega
     have hlt : 2 * (p.val - H) + 1 < 2 * H := by omega
     have hdecomp :
         2 * p.val + 1 = 2 * H + (2 * (p.val - H) + 1) := by omega
-    rw [if_neg hp, hdecomp, Nat.add_mod]
+    rw [ite_eq_right hp, hdecomp, Nat.add_mod]
     simp [Nat.mod_eq_of_lt hlt]
 
 /-- The rotated cycle bit at j is the low bit of the greedy state
@@ -180,7 +182,7 @@ theorem wallGreedy_odd_visited_of_bit_zero
       wallOdd H (wallGreedy n j) ∈ wallGreedyVisited n j := by
     by_contra hnot
     have hstep := wallGreedy_step_mod n j
-    rw [if_neg hnot] at hstep
+    rw [ite_eq_right hnot] at hstep
     have hparity :
         ((2 * (wallGreedy n j).val + 1) % (2 * 2 ^ (n - 1))) % 2 = 1 := by
       rw [Nat.mod_mod_of_dvd _

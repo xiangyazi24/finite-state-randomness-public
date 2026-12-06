@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.SelectorCausalWords
-import Agafonov.Algthermo.UniformProjection
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fin.Tuple.Basic
+module
+public import Agafonov.Algthermo.SelectorCausalWords
+public import Agafonov.Algthermo.UniformProjection
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -106,7 +108,7 @@ theorem freshQueryTuple_uniform {I : Type*} [Fintype I]
   let x : ℕ → Fin 2 := fun j => if hj : j < n then a ⟨j, hj⟩ else 0
   have ha : (fun j : Fin n => x j.val) = a := by
     funext j
-    exact dif_pos j.isLt
+    exact dite_eq_left j.isLt
   have hw : prefixList x n = List.ofFn a := congrArg List.ofFn ha
   have he (ω : I → Fin 2) :
       freshQueryTuple read ω n = a ↔
@@ -144,9 +146,9 @@ theorem freshQueryTuple_mean {I : Type*} [Fintype I]
       calc
         _ = (if T ω = T ω then c else 0) * F (T ω) :=
           Finset.sum_eq_single (T ω)
-            (fun a _ ha => by rw [if_neg (fun he => ha he.symm), zero_mul])
+            (fun a _ ha => by rw [ite_eq_right (fun he => ha he.symm), zero_mul])
             (fun h => (h (Finset.mem_univ _)).elim)
-        _ = _ := by rw [if_pos rfl]
+        _ = _ := by rw [ite_eq_left rfl]
     _ = ∑ a : Fin n → Fin 2, (∑ ω : I → Fin 2,
           if T ω = a then c else 0) * F a := by
       rw [Finset.sum_comm]
@@ -232,9 +234,9 @@ theorem selectorQueryIndex_injective {q : ℕ} {I : Type*}
     have hi' : i.val-k i.val < n := (Nat.sub_le _ _).trans_lt i.isLt
     have hj' : j.val-k j.val < n := (Nat.sub_le _ _).trans_lt j.isLt
     by_cases hki : keep i.val = true
-    · rw [if_pos hki]
+    · rw [ite_eq_left hki]
       by_cases hkj : keep j.val = true
-      · rw [if_pos hkj]
+      · rw [ite_eq_left hkj]
         intro H
         have he := ha _ _ hi hj H
         have hs := hstep i.val
@@ -242,13 +244,13 @@ theorem selectorQueryIndex_injective {q : ℕ} {I : Type*}
         change k (i.val+1) = k i.val+1 at hs
         have hm := hmono (show i.val+1 ≤ j.val by omega)
         omega
-      · rw [if_neg hkj]
+      · rw [ite_eq_right hkj]
         exact hab _ _ hi hj'
-    · rw [if_neg hki]
+    · rw [ite_eq_right hki]
       by_cases hkj : keep j.val = true
-      · rw [if_pos hkj]
+      · rw [ite_eq_left hkj]
         exact fun H => hab _ _ hj hi' H.symm
-      · rw [if_neg hkj]
+      · rw [ite_eq_right hkj]
         intro H
         have he := hb _ _ hi' hj' H
         have hs := hstep i.val

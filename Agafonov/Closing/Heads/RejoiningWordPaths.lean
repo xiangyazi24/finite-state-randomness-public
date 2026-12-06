@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.RejoiningWordMix
+module
+public import Agafonov.Closing.Heads.RejoiningWordMix
+@[expose] public section
 
 /-!
 # State paths and displacement under rejoining resampling
@@ -57,7 +59,7 @@ theorem rejoiningEmitted_displacement {W Q : Type*} [DecidableEq W]
   intro i _
   rw [rejoiningEmitted_state_eq step u v hjoin s w coin i]
   by_cases h : active i
-  · simp only [base,if_pos h]
+  · simp only [base,ite_eq_left h]
     change wt (state i) (rejoiningWordSwitch (u (state i)) (v (state i)) (w i,coin i)).1 = _
     rw [rejoiningWord_weight (wt (state i)) h (coin i),hδ]
   · have hu : w i ≠ u (state i) := fun he => h (Or.inl he)

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgPackHeader
-import Agafonov.Holzer.UnaryAlgPaddedGate
+module
+public import Agafonov.Holzer.UnaryAlgPackHeader
+public import Agafonov.Holzer.UnaryAlgPaddedGate
+@[expose] public section
 
 /-!
 # Preparing the registers for search-table encoding
@@ -23,10 +25,10 @@ structure PackEnv (n W e : ℕ) (s : RMState (Rn n) n) : Prop where
   unit : s.reg (packUnit n) = 2 ^ (transformTable (n + 1) e).q
   base : s.reg (packBase n) = 2 ^ rowW (n + 1) (transformTable (n + 1) e).q
 
-private def rowBaseE (n : ℕ) : Ex (Rn n) :=
+def rowBaseE (n : ℕ) : Ex (Rn n) :=
   .mul (.reg (packUnit n)) (.const (2 ^ (1 + 2 * (n + 1))))
 
-private def rowsCountE (n : ℕ) : Ex (Rn n) :=
+def rowsCountE (n : ℕ) : Ex (Rn n) :=
   .mul (.reg (packStates n)) (.const (3 ^ (n + 1)))
 
 /-- Initialize the field width, row count, and power used for the final bits. -/
@@ -40,7 +42,7 @@ theorem encoder_capacity {n B e W : ℕ} (hq : 0 < codeQ e) (hg : paddedCutoff n
     2 ^ codeBits (n + 1) (transformTable (n + 1) e).q ≤ W := by
   rw [transformTable_count]
   unfold paddedCutoff at hg
-  rw [if_neg (Nat.ne_of_gt hq), max_le_iff] at hg
+  rw [ite_eq_right (Nat.ne_of_gt hq), max_le_iff] at hg
   let x := 2 ^ codeBits (n + 1) (totalStateCount (n + 1) (codeQ e))
   have hS : 0 < initScale n B := Nat.succ_pos _
   exact (Nat.le_self_pow (by decide : 12 ≠ 0) x).trans

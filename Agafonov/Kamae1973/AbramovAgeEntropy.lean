@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.PalmAgeHistoryLaw
+module
+public import Agafonov.Closing.Umbrella.PalmAgeHistoryLaw
+@[expose] public section
 
 /-!
 # The finite age/history entropy identity
@@ -71,7 +73,7 @@ private theorem returnTailEntropy_eq_star_row
     have hf0 : returnAllZeroMass μ (A + 1) = 0 := by linarith
     simp [returnTailEntropy, hzero, hz0, hf0]
   · unfold returnTailEntropy
-    rw [if_neg hzero]
+    rw [ite_eq_right hzero]
     have hsplit := returnBinaryEntropy_split
       (returnAllZeroMass μ A) (returnZerosThenOneMass μ A)
       hs htrue hzle

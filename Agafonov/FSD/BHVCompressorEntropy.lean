@@ -1,9 +1,11 @@
-import Agafonov.FSD.BHVCompressorBasics
-import Agafonov.Algthermo.FiniteKernelEntropy
-import Agafonov.Becher.Bch33PrefixCodes
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.FSD.BHVCompressorBasics
+public import Agafonov.Algthermo.FiniteKernelEntropy
+public import Agafonov.Becher.Bch33PrefixCodes
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Entropy bounds for information-lossless compressors
@@ -33,7 +35,7 @@ def bitEquiv : Bool ≃ Fin 2 where
 def observedBlock (S : Sequence) (l j : ℕ) : Fin l → Fin 2 :=
   fun i => encodeBit (S (j * l + i))
 
-private def binaryWord {l : ℕ} (u : Fin l → Fin 2) : Word :=
+def binaryWord {l : ℕ} (u : Fin l → Fin 2) : Word :=
   List.ofFn (fun i => bitEquiv.symm (u i))
 
 private theorem binaryWord_injective (l : ℕ) :
@@ -89,7 +91,7 @@ theorem entropy_eq_kernel (S : Sequence) (l n : ℕ) :
 private def Reachable (C : Compressor) :=
   { q : Fin C.states // ∃ v, C.endState v = q }
 
-private def outputLength (C : Compressor) (q : Fin C.states) {l : ℕ}
+def outputLength (C : Compressor) (q : Fin C.states) {l : ℕ}
     (u : Fin l → Fin 2) : ℕ :=
   (C.outputFrom q (binaryWord u)).length
 
@@ -169,7 +171,7 @@ theorem aligned_entropy_le_length_charge (C : Compressor) (hC : C.IL)
         Real.logb 2 (L (outputLength C (C.endState (pref S (j * l)))
           (observedBlock S l j)))) / (n + 1) := by
   classical
-  letI : Fintype (Reachable C) := by unfold Reachable; infer_instance
+  let : Fintype (Reachable C) := by unfold Reachable; infer_instance
   let state (j : ℕ) : Reachable C :=
     ⟨C.endState (pref S (j * l)), ⟨_, rfl⟩⟩
   let K (q : Reachable C) (u : Fin l → Fin 2) :=
@@ -393,8 +395,9 @@ private theorem copyWithStates_run (k : ℕ) (q : Fin (k + 1)) (w : Word) :
 
 private theorem copyWithStates_IL (k : ℕ) : (copyWithStates k).IL := by
   intro u v he
-  simp only [copyWithStates_run] at he
-  exact congrArg Prod.fst he
+  have hu := congrArg Prod.fst (copyWithStates_run k (copyWithStates k).start u)
+  have hv := congrArg Prod.fst (copyWithStates_run k (copyWithStates k).start v)
+  exact hu.symm.trans ((congrArg Prod.fst he).trans hv)
 
 /-- An exact-size machine attains the pointwise minimum in Theorem 5.3.
 The minimum output is at most the input length by a copying machine. -/
@@ -406,7 +409,7 @@ theorem exists_horizon_minimizer (S : Sequence) (k n : ℕ) :
   classical
   let T := {C : Compressor // C.IL ∧ C.states = k + 1}
   let cp : T := ⟨copyWithStates k, copyWithStates_IL k, rfl⟩
-  letI : Nonempty T := ⟨cp⟩
+  let : Nonempty T := ⟨cp⟩
   let out (C : T) := (C.val.encode (pref S (n + 1))).length
   have h : ∃ j, ∃ C : T, out C = j := ⟨out cp, cp, rfl⟩
   obtain ⟨C, hC⟩ := Nat.find_spec h
@@ -414,8 +417,12 @@ theorem exists_horizon_minimizer (S : Sequence) (k n : ℕ) :
     rw [hC]
     exact Nat.find_min' h ⟨D, rfl⟩
   have hcopy : out cp = n + 1 := by
-    change ((copyWithStates k).runFrom _ (pref S (n + 1))).1.length = _
-    simp only [copyWithStates_run, pref, List.length_ofFn]
+    change ((copyWithStates k).runFrom (copyWithStates k).start (pref S (n + 1))).1.length = _
+    calc
+      _ = (pref S (n + 1)).length :=
+        congrArg (fun r : Word × Fin (k + 1) => r.1.length)
+          (copyWithStates_run k (copyWithStates k).start (pref S (n + 1)))
+      _ = _ := by simp [pref]
   refine ⟨C, (hmin cp).trans_eq hcopy, ?_⟩
   have hbelow : BddBelow (Set.range (fun D : T => prefixRatio D.val S n)) :=
     ⟨0, Set.forall_mem_range.mpr (fun D => (compressor_prefixRatio_bounds D.val S _).1)⟩

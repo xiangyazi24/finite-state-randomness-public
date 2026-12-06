@@ -1,4 +1,6 @@
-import Agafonov.FiniteStateDimension
+module
+public import Agafonov.FiniteStateDimension
+@[expose] public section
 
 /-!
 # Capped finite-state dimensions and the baseline chain
@@ -82,8 +84,9 @@ theorem finiteStateCappedDimension_eq_of_exists_le_one {b : ℕ}
     finiteStateCappedDimension α x = finiteStateDimension α x := by
   obtain ⟨s, hs, hs1⟩ := h
   unfold finiteStateCappedDimension finiteStateDimension
-  rw [csInf_insert ⟨0, fun _ ht => ht.1⟩ ⟨s, hs⟩]
-  exact inf_eq_right.mpr ((csInf_le ⟨0, fun _ ht => ht.1⟩ hs).trans hs1)
+  have hB : BddBelow (finiteStateSuccessExponents α x) := ⟨0, fun _ ht => ht.1⟩
+  rw [csInf_insert hB ⟨s, hs⟩]
+  exact inf_eq_right.mpr ((csInf_le hB hs).trans hs1)
 
 /-- When some strong success exponent is at most `1`, the capped strong
 dimension is the raw infimum `finiteStateStrongDimension`. -/
@@ -94,8 +97,9 @@ theorem finiteStateCappedStrongDimension_eq_of_exists_le_one {b : ℕ}
       finiteStateStrongDimension α x := by
   obtain ⟨s, hs, hs1⟩ := h
   unfold finiteStateCappedStrongDimension finiteStateStrongDimension
-  rw [csInf_insert ⟨0, fun _ ht => ht.1⟩ ⟨s, hs⟩]
-  exact inf_eq_right.mpr ((csInf_le ⟨0, fun _ ht => ht.1⟩ hs).trans hs1)
+  have hB : BddBelow (finiteStateStrongSuccessExponents α x) := ⟨0, fun _ ht => ht.1⟩
+  rw [csInf_insert hB ⟨s, hs⟩]
+  exact inf_eq_right.mpr ((csInf_le hB hs).trans hs1)
 
 
 end Agafonov

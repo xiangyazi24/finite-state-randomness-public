@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.ReadScores
-import Mathlib.Tactic.DeriveFintype
+module
+public import Agafonov.Closing.StorGibbs.ReadScores
+public import Mathlib.Tactic.DeriveFintype
+@[expose] public section
 
 /-!
 # Queue capture and rotations
@@ -18,7 +20,11 @@ noncomputable section
 /-- Tags are attached to the two terminal positions of every pass. -/
 inductive PassTag
   | body | penultimate | last
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype PassTag where
+  elems := {.body, .penultimate, .last}
+  complete x := by cases x <;> simp
 
 /-- A queue cell stores a bit, its position tag, and the replay flag. -/
 abbrev QueueCell := Bit × PassTag × Bool
@@ -27,10 +33,14 @@ abbrev QueueCell := Bit × PassTag × Bool
 mark replaces the input clock by twice as many capture cells. -/
 inductive QueueMode
   | capture | seek | rotate | markLast | doubleClock
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
 
-private def queueStateCode : QueueMode ≃ Fin (Fintype.card QueueMode) := Fintype.equivFin _
-private def queueCellCode : QueueCell ≃ Fin (Fintype.card QueueCell) := Fintype.equivFin _
+instance : Fintype QueueMode where
+  elems := {.capture, .seek, .rotate, .markLast, .doubleClock}
+  complete x := by cases x <;> simp
+
+def queueStateCode : QueueMode ≃ Fin (Fintype.card QueueMode) := Fintype.equivFin _
+def queueCellCode : QueueCell ≃ Fin (Fintype.card QueueCell) := Fintype.equivFin _
 
 /-- A fresh dummy carries only its positional tag. -/
 def queueClockCell (tag : PassTag) : QueueCell := (0, tag, false)

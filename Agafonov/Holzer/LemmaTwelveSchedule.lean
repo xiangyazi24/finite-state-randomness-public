@@ -1,4 +1,6 @@
-import Agafonov.Holzer.LemmaTwelveRouting
+module
+public import Agafonov.Holzer.LemmaTwelveRouting
+@[expose] public section
 
 /-!
 # Scheduled walks and nonuniform execution

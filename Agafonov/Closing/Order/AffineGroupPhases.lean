@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.AffineGroupTape
+module
+public import Agafonov.Closing.Order.AffineGroupTape
+@[expose] public section
 
 /-!
 # Group addresses in a fixed query phase

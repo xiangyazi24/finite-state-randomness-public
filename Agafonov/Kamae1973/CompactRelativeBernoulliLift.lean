@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CompactCountableWindowTests
-import Agafonov.Kamae1973.CompactNormalityReconstruction
+module
+public import Agafonov.Kamae1973.CompactCountableWindowTests
+public import Agafonov.Kamae1973.CompactNormalityReconstruction
+@[expose] public section
 
 /-!
 # Relative Bernoulli lifting to compact normality
@@ -189,7 +191,7 @@ theorem relativeBernoulli_ae_compactNormal
       IsCompactNormal P ω := by
   classical
   let μ : Measure (ℕ → X) := relativeBernoulliMeasure P q y
-  haveI : IsProbabilityMeasure μ := by
+  have : IsProbabilityMeasure μ := by
     dsimp [μ]
     exact relativeBernoulli_probability P q y
   let family :
@@ -221,7 +223,7 @@ theorem relativeBernoulli_ae_compactNormal
             atTop
             (𝓝 (∫ w : Fin r → X, G.1 w ∂
               (Measure.pi (fun _ : Fin r => P)))) := by
-    letI : Countable {G : (Fin r → X) → ℝ // G ∈ D r} :=
+    let : Countable {G : (Fin r → X) → ℝ // G ∈ D r} :=
       (hD_count r).to_subtype
     apply ae_all_iff.2
     intro G
@@ -276,7 +278,7 @@ theorem relativeBernoulli_ae_compactNormal
       (Measure.pi (fun _ : Fin r => P))))
   let μr : Measure (Fin r → X) :=
     Measure.pi (fun _ : Fin r => P)
-  haveI : IsProbabilityMeasure μr := by
+  have : IsProbabilityMeasure μr := by
     dsimp [μr]
     infer_instance
   rw [Metric.tendsto_nhds]
@@ -397,7 +399,7 @@ theorem exists_compactNormal_lift_of_quantization
       IsCompactNormal P ξ ∧ quantizeSequence q ξ = y := by
   classical
   let μ : Measure (ℕ → X) := relativeBernoulliMeasure P q y
-  haveI : IsProbabilityMeasure μ := by
+  have : IsProbabilityMeasure μ := by
     dsimp [μ]
     exact relativeBernoulli_probability P q y
   have hnormal := relativeBernoulli_ae_compactNormal P q y hy

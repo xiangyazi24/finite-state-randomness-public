@@ -1,5 +1,7 @@
-import Agafonov.Holzer.GenPackCompile
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.GenPackCompile
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Packing: the backward language-class inclusion

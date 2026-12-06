@@ -1,5 +1,7 @@
-import Agafonov.Holzer.LemmaTwelve
-import Agafonov.Holzer.LemmaTwelveConverse
+module
+public import Agafonov.Holzer.LemmaTwelve
+public import Agafonov.Holzer.LemmaTwelveConverse
+@[expose] public section
 
 /-!
 # Holzer's nonuniform branching-program characterization

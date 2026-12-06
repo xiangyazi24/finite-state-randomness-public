@@ -1,4 +1,6 @@
-import Agafonov.WeightedTransition
+module
+public import Agafonov.WeightedTransition
+@[expose] public section
 
 /-! A least abnormal word has a normal, positive-mass shorter context and recurrent excess. -/
 namespace Agafonov

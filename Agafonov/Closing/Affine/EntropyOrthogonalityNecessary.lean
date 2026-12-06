@@ -1,6 +1,8 @@
-import Agafonov.Closing.Affine.AffineResidual
-import Agafonov.Closing.Affine.IndicatorVariance
-import Agafonov.Closing.Affine.BiasedAffineSource
+module
+public import Agafonov.Closing.Affine.AffineResidual
+public import Agafonov.Closing.Affine.IndicatorVariance
+public import Agafonov.Closing.Affine.BiasedAffineSource
+@[expose] public section
 
 /-!
 # Orthogonality forces zero affine-past entropy

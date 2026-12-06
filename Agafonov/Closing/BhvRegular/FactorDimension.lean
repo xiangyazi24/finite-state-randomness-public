@@ -1,5 +1,7 @@
-import Agafonov.Closing.BhvRegular.CoverDimension
-import Agafonov.Closing.BhvRegular.FactorEntropy
+module
+public import Agafonov.Closing.BhvRegular.CoverDimension
+public import Agafonov.Closing.BhvRegular.FactorEntropy
+@[expose] public section
 
 /-!
 # Dimension of sequences with subexponential factor growth

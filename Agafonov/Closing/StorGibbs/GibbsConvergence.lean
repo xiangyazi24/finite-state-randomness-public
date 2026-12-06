@@ -1,8 +1,10 @@
-import Agafonov.Closing.StorGibbs.ClassEntranceLimits
-import Agafonov.Closing.StorGibbs.GibbsReverseLaw
-import Agafonov.Closing.StorGibbs.NonmatchingClass
-import Agafonov.Closing.StorGibbs.RareLikelihood
-import Agafonov.Closing.StorGibbs.TerminalTransient
+module
+public import Agafonov.Closing.StorGibbs.ClassEntranceLimits
+public import Agafonov.Closing.StorGibbs.GibbsReverseLaw
+public import Agafonov.Closing.StorGibbs.NonmatchingClass
+public import Agafonov.Closing.StorGibbs.RareLikelihood
+public import Agafonov.Closing.StorGibbs.TerminalTransient
+@[expose] public section
 
 /-!
 # Convergence of Gibbs-generic hidden Markov likelihoods

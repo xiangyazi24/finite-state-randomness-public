@@ -1,8 +1,10 @@
-import Agafonov.Holzer.UnaryAlgTotalCode
-import Agafonov.Holzer.UnaryAlgPaddedGate
-import Agafonov.Holzer.UnaryAlgLoopEntry
-import Agafonov.Holzer.UnaryAlgFinAudit
-import Agafonov.Holzer.UnaryAlgLoopRun
+module
+public import Agafonov.Holzer.UnaryAlgTotalCode
+public import Agafonov.Holzer.UnaryAlgPaddedGate
+public import Agafonov.Holzer.UnaryAlgLoopEntry
+public import Agafonov.Holzer.UnaryAlgFinAudit
+public import Agafonov.Holzer.UnaryAlgLoopRun
+@[expose] public section
 
 /-!
 # The outer simulation on a padded source code
@@ -55,9 +57,9 @@ theorem mainLoop_of_encoder_round {n B : ℕ} (hB : 2 ≤ B)
         exact ⟨t, ⟨hout.1, hout.2.trans htotal.2⟩, RMExec.ifZ_nz (hqreg ▸ hq) (RMExec.seq hr hx)⟩)
   refine ⟨t, ?_, hex⟩
   by_cases hpad : paddedCutoff n B e ≤ W
-  · rw [if_pos hpad] at ht
+  · rw [ite_eq_left hpad] at ht
     exact ⟨ht.1, ht.2.trans (and_iff_right hpad).symm⟩
-  · rw [if_neg hpad] at ht
+  · rw [ite_eq_right hpad] at ht
     subst t
     have hbit : (startRM n W e).reg (rAccept n) = 0 :=
       startScalar_zero W e 31 (by omega) (by omega) (by omega) (by omega) (by omega)

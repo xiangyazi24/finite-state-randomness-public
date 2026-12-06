@@ -1,7 +1,9 @@
-import Agafonov.Holzer.AdviceLayerReplayCorrect
-import Agafonov.Holzer.UniformStatement
-import Agafonov.Holzer.ComplexityTheorems
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.AdviceLayerReplayCorrect
+public import Agafonov.Holzer.UniformStatement
+public import Agafonov.Holzer.ComplexityTheorems
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The lower inclusion with polynomial advice

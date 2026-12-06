@@ -1,7 +1,10 @@
-import Mathlib.NumberTheory.SmoothNumbers
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.Complex.Exponential
-import Agafonov.Closing.Order.PrimeSigns
+module
+public import Mathlib.NumberTheory.SmoothNumbers
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.Complex.Exponential
+public import Agafonov.Closing.Order.PrimeSigns
+@[expose] public section
 
 /-!
 # Counting integers with a small-prime squarefree part
@@ -21,7 +24,7 @@ noncomputable section
 private theorem exists_square_part_with_small_primes {n K : ℕ} (hn : 0 < n)
     (h : ∀ p, p.Prime → Odd (n.factorization p) → p < K) :
     ∃ s ⊆ K.primesBelow, ∃ m, 0 < m ∧ n = m^2 * ∏ p ∈ s, p := by
-  obtain ⟨a, m, he, ha⟩ := Nat.sq_mul_squarefree n
+  obtain ⟨m, a, he, ha⟩ := exists_sq_mul_squarefree n
   have ha0 : a ≠ 0 := by
     intro h0
     simp [h0] at he
@@ -94,7 +97,7 @@ private theorem small_prime_product_bound (K : ℕ) :
       Real.exp (2 * Real.sqrt (K : ℝ)) := by
   calc
     _ ≤ ∏ p ∈ K.primesBelow, Real.exp ((Real.sqrt (p : ℝ))⁻¹) := by
-      apply Finset.prod_le_prod (fun p _ => by positivity)
+      apply Finset.prod_le_prod₀ (fun p _ => by positivity)
       intro p _
       simpa only [add_comm] using Real.add_one_le_exp ((Real.sqrt (p : ℝ))⁻¹)
     _ ≤ _ := by

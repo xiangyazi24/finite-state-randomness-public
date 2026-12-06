@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingLagBands
-import Agafonov.Closing.Heads.PairingLocalAtoms
-import Agafonov.Closing.Heads.WeightedHitMoments
+module
+public import Agafonov.Closing.Heads.PairingLagBands
+public import Agafonov.Closing.Heads.PairingLocalAtoms
+public import Agafonov.Closing.Heads.WeightedHitMoments
+@[expose] public section
 
 /-!
 # Conditional lag-band counts for the pairing walk
@@ -49,8 +51,11 @@ theorem pairingStride_band_le (d z w : ℕ) (hw : 0 < w) (s : ℤ) :
     pairingDisplacement_word_atom d (x-s)
   calc
     _ ≤ ∑' v : Fin d → PairingExcursion, ∑ x ∈ D, atom x v := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro v
+      change (if z ≤ Int.natAbs (4*(s+pairingStrideDisplacement v)+1) ∧
+          Int.natAbs (4*(s+pairingStrideDisplacement v)+1) < z+4*w
+        then pairingStrideWeight v else 0) ≤ ∑ x ∈ D, atom x v
       split
       · rename_i h
         have hm : s+pairingStrideDisplacement v ∈ D := pairingLag_mem_candidates h.1 h.2
@@ -67,7 +72,7 @@ theorem pairingStride_band_le (d z w : ℕ) (hw : 0 < w) (s : ℤ) :
         induction S using Finset.induction_on with
         | empty => simp
         | @insert x S hx ih =>
-          simp only [Finset.sum_insert hx,ENNReal.tsum_add,ih]
+          simp only [Finset.sum_insert hx,tsum_add,ih]
       exact hf D
     _ ≤ ∑ _x ∈ D, pairingStrideAtomBound d := Finset.sum_le_sum (fun x _ => hA x)
     _ ≤ _ := by

@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.ApproximantKernel
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Fintype.Pi
+module
+public import Agafonov.Kamae1973.ApproximantKernel
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 /-!
 # Finite path weights for the coupled Markov chain
@@ -14,7 +16,7 @@ namespace Agafonov.Kamae1973
 open scoped BigOperators
 noncomputable section
 
-private noncomputable def transitionWeight (μ : BlockFamily Bool) (m : ℕ)
+noncomputable def transitionWeight (μ : BlockFamily Bool) (m : ℕ)
     (v : Fin m → Bool) (y : Bool) : ℝ :=
   if y then predictor μ m v else 1 - predictor μ m v
 
@@ -112,7 +114,7 @@ private theorem stateAfter_cons {m n : ℕ} (v : Fin m → Bool)
           apply Fin.ext
           simp only [Fin.val_succ, Fin.val_castSucc]
           omega
-        simp only [stateAfter, hdeep, houter, dif_pos, shiftState]
+        simp only [stateAfter, hdeep, houter, dite_eq_left, shiftState]
         change v ⟨i.1 + (n + 1), hdeep⟩ =
           (Fin.snoc v y : Fin (k + 2) → Bool)
             (⟨i.1 + n, houter⟩ : Fin (k + 1)).succ
@@ -129,8 +131,8 @@ private theorem stateAfter_cons {m n : ℕ} (v : Fin m → Bool)
             apply Fin.ext
             change i.1 + n + 1 = k + 1
             omega
-          simp only [stateAfter, hdeep, houter, dif_pos, shiftState]
-          simp only [dif_neg not_false]
+          simp only [stateAfter, hdeep, houter, dite_eq_left, shiftState]
+          simp only [dite_eq_right not_false]
           rw [hleftIndex, Fin.cons_zero]
           change y = (Fin.snoc v y : Fin (k + 2) → Bool)
             (⟨i.1 + n, houter⟩ : Fin (k + 1)).succ
@@ -145,7 +147,7 @@ private theorem stateAfter_cons {m n : ℕ} (v : Fin m → Bool)
               (i.1 + n - (k + 1)) + 1
             omega
           simp only [stateAfter, hleft, houter]
-          simp only [dif_neg not_false]
+          simp only [dite_eq_right not_false]
           rw [hindex, Fin.cons_succ]
 
 private theorem stateAfter_succ {m n : ℕ} (v : Fin m → Bool)

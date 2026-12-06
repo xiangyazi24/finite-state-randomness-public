@@ -1,4 +1,6 @@
-import Agafonov.NormalGambler
+module
+public import Agafonov.NormalGambler
+@[expose] public section
 
 namespace Agafonov.PositiveGambler
 open scoped BigOperators

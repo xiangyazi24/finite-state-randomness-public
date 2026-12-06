@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindSlots
-import Agafonov.Closing.Heads.FairWindowIndependence
+module
+public import Agafonov.Closing.Heads.BlindSlots
+public import Agafonov.Closing.Heads.FairWindowIndependence
+@[expose] public section
 
 /-!
 # Independence of four-flank qualifications
@@ -17,9 +19,9 @@ open scoped BigOperators ENNReal Classical
 
 noncomputable section
 
-private def flankOffset : Fin 4 → ℕ := ![0,1,3,4]
+def flankOffset : Fin 4 → ℕ := ![0,1,3,4]
 
-private def flankWord : Fin 4 → Fin 2 := ![0,1,1,0]
+def flankWord : Fin 4 → Fin 2 := ![0,1,1,0]
 
 private theorem flankOffset_injective : Function.Injective flankOffset := by
   decide
@@ -27,7 +29,7 @@ private theorem flankOffset_injective : Function.Injective flankOffset := by
 private theorem flankOffset_le (i : Fin 4) : flankOffset i ≤ 4 := by
   fin_cases i <;> decide
 
-private def flankAddress (c : ℕ) (i : Fin 4) : ℕ := c-2+flankOffset i
+def flankAddress (c : ℕ) (i : Fin 4) : ℕ := c-2+flankOffset i
 
 private theorem flankAddress_injective {n : ℕ} (c : Fin n → ℕ)
     (hmin : ∀ i, 2 ≤ c i) (hspace : ∀ i j, i ≠ j → c i+5 ≤ c j ∨ c j+5 ≤ c i) :
@@ -120,7 +122,7 @@ theorem blindFlank_product {n : ℕ} (c : Fin n → ℕ)
   · have he : {x : Fin 4 → Fin 2 | test i x = false} = {x | x = flankWord}ᶜ := by
       ext x
       simp [test]
-    rw [if_neg Bool.false_ne_true,he]
+    rw [ite_eq_right Bool.false_ne_true,he]
     change fairRootLaw (Fin 4) ({flankWord}ᶜ) = _
     have hm : fairRootLaw (Fin 4) {flankWord} = (1/16 : ℝ≥0∞) := flankWord_mass
     rw [measure_compl (measurableSet_singleton _) (measure_ne_top _ _),measure_univ,hm]
@@ -129,7 +131,7 @@ theorem blindFlank_product {n : ℕ} (c : Fin n → ℕ)
     rw [h₁,← ENNReal.ofReal_one,← ENNReal.ofReal_sub,
       show (1 : ℝ)-1/16 = 15/16 by norm_num,
       ENNReal.ofReal_div_of_pos (by norm_num),ENNReal.ofReal_ofNat,ENNReal.ofReal_ofNat]; norm_num
-  · simpa only [h,test,if_true,decide_eq_true_eq] using flankWord_mass
+  · simpa only [h,test,ite_true,decide_eq_true_eq] using flankWord_mass
 
 end
 end Agafonov.Closing.Heads

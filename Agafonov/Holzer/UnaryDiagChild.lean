@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryDiagGraph
-import Agafonov.Holzer.UnaryDiagCodeEx
+module
+public import Agafonov.Holzer.UnaryDiagGraph
+public import Agafonov.Holzer.UnaryDiagCodeEx
+@[expose] public section
 
 /-!
 # Explicit description of the children in the configuration graph
@@ -21,7 +23,7 @@ noncomputable def viewOfIdx (k j : ℕ) : Fin k → Fin 3 :=
 
 theorem viewIdx_viewOfIdx {j : ℕ} (hj : j < 3 ^ k) : viewIdx (viewOfIdx k j) = j := by
   unfold viewOfIdx
-  rw [dif_pos hj]
+  rw [dite_eq_left hj]
   exact Classical.choose_spec (viewIdx_surjective k j hj)
 
 theorem viewOfIdx_viewIdx (v : Fin k → Fin 3) : viewOfIdx k (viewIdx v) = v :=

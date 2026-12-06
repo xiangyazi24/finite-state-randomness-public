@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgDfsDrain
+module
+public import Agafonov.Holzer.UnaryAlgDfsDrain
+@[expose] public section
 
 /-!
 # Arithmetic bounds and decoding for numbered reverse-search rows

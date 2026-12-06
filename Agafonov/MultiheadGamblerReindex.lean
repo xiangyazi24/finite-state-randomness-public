@@ -1,6 +1,8 @@
-import Agafonov.MultiheadUnionMachine
-import Agafonov.MultiheadPredimension
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.MultiheadUnionMachine
+public import Agafonov.MultiheadPredimension
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Finite-state reindexing for Theorem 7.1
@@ -173,8 +175,8 @@ theorem exists_finControls
       ∃ H : MultiheadGambler α (Fin t) (Fin q) k,
         ∀ (c s : ℝ) (w : List α), H.gale c s w = G.gale c s w := by
   classical
-  haveI : Nonempty T := ⟨G.startPosition⟩
-  haveI : Nonempty Q := ⟨G.startBet⟩
+  have : Nonempty T := ⟨G.startPosition⟩
+  have : Nonempty Q := ⟨G.startBet⟩
   refine ⟨Fintype.card T, Fintype.card Q,
     Fintype.card_pos, Fintype.card_pos,
     G.reindexControls (Fintype.equivFin T) (Fintype.equivFin Q), ?_⟩

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.StorageAlternatives
-import Agafonov.Algthermo.CounterSaturation
-import Agafonov.Algthermo.CounterFiniteState
+module
+public import Agafonov.Algthermo.StorageAlternatives
+public import Agafonov.Algthermo.CounterSaturation
+public import Agafonov.Algthermo.CounterFiniteState
+@[expose] public section
 
 /-!
 # Bounded counter clipping

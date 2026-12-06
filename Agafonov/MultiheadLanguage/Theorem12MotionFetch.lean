@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.Theorem12MotionCountdown
-import Agafonov.MultiheadLanguage.Theorem12MotionEvents
-import Agafonov.MultiheadLanguage.Theorem12EmitterCounter
+module
+public import Agafonov.MultiheadLanguage.Theorem12MotionCountdown
+public import Agafonov.MultiheadLanguage.Theorem12MotionEvents
+public import Agafonov.MultiheadLanguage.Theorem12EmitterCounter
+@[expose] public section
 
 /-!
 # Physical symbol fetch at a certified phase address
@@ -116,7 +118,11 @@ private inductive FetchSlot
   | origin
   | read
   | done
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+private instance : Fintype FetchSlot where
+  elems := {.copy, .replay, .origin, .read, .done}
+  complete x := by cases x <;> simp
 
 private def fetchSizes (B q s : ℕ) : FetchSlot → ℕ
   | .copy => Fintype.card TwelveCopyMode

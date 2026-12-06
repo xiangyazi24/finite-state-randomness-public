@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadSpaceProgram
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Holzer.HeadSpaceProgram
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Acceptance of the logarithmic-space head program
@@ -83,7 +85,7 @@ private theorem headSpace_init_motion (k : ℕ) (w : List Bool) :
         change (1 : ℕ) ≠ 0
         decide
       unfold HolzerRead at h
-      rw [dif_neg hn] at h
+      rw [dite_eq_right hn] at h
       split at h <;> cases h
     · intro _
       decide

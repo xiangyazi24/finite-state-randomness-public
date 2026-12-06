@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindErasedWalk
-import Agafonov.Closing.Heads.BlindRadiusPermission
-import Agafonov.Algthermo.QuotaReplayQueue
+module
+public import Agafonov.Closing.Heads.BlindErasedWalk
+public import Agafonov.Closing.Heads.BlindRadiusPermission
+public import Agafonov.Algthermo.QuotaReplayQueue
+@[expose] public section
 
 /-!
 # Behavioral entrance and radius replay for the blind stage

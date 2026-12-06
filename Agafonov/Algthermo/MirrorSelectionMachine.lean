@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.MirrorSelectionCounts
-import Agafonov.Algthermo.PushdownSelection
-import Agafonov.Algthermo.PushdownDimension
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Algthermo.MirrorSelectionCounts
+public import Agafonov.Algthermo.PushdownSelection
+public import Agafonov.Algthermo.PushdownDimension
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-! The length-three selector reuses the reversal-macro machine.
 The first read of a macro sees the old stack, and a complete macro
@@ -41,7 +43,7 @@ private theorem trace_realtime {C : Type} (M : Control C)
     cases readWord M M.initial (List.take n w) with
     | none => rfl
     | some c =>
-      simp only [Option.bind_some, hs, Bool.false_eq_true, if_false, readWord]
+      simp only [Option.bind_some, hs, Bool.false_eq_true, ite_false, readWord]
       change (do
         let b ← w[n]?
         let d ← M.advance c (some b)
@@ -77,10 +79,9 @@ def stateCode3 : MirrorMacroState 3 ≃ Fin (Fintype.card (MirrorMacroState 3)) 
 def symbolCode3 : MirrorMacroSymbol 3 ≃ Fin (Fintype.card (MirrorMacroSymbol 3)) :=
   Fintype.equivFin _
 
-private def G : PushdownGambler :=
-  mirrorMacroGambler 3 (by decide) 0 (1/4 : ℚ) (by norm_num) (by norm_num) .early
-
 def macroSelector : PushdownSelector :=
+  let G : PushdownGambler :=
+    mirrorMacroGambler 3 (by decide) 0 (1/4 : ℚ) (by norm_num) (by norm_num) .early
   { toPushdown := G.toPushdown
     timing := .early
     start_late := by intro h; cases h
@@ -163,7 +164,7 @@ theorem advance_pack_continue (i : Fin 3) (v : Macro) (s : List Macro) (b : Bit)
     macroSelector.toPushdown.control.advance (packConfig (i,v) s) (some b) =
       some (packConfig (⟨i.val + 1,h⟩,Function.update v i b) s) := by
   rw [advance_pack, codeRun]
-  simp only [mirrorMacroTransition, dif_pos h]
+  simp only [mirrorMacroTransition, dite_eq_left h]
   cases s <;> rfl
 
 theorem advance_pack_finish (i : Fin 3) (v : Macro) (s : List Macro) (b : Bit)
@@ -171,18 +172,18 @@ theorem advance_pack_finish (i : Fin 3) (v : Macro) (s : List Macro) (b : Bit)
     macroSelector.toPushdown.control.advance (packConfig (i,v) s) (some b) =
       some (boundaryConfig (mirrorMacroStep macroWordReverse (Function.update v i b) s).1) := by
   rw [advance_pack, codeRun]
-  simp only [mirrorMacroTransition, dif_neg h]
+  simp only [mirrorMacroTransition, dite_eq_right h]
   cases s with
   | nil => rfl
   | cons a s =>
     by_cases H : a = macroWordReverse (Function.update v i b)
     · have E : packedTop (a :: s) = some (macroWordReverse (Function.update v i b)) := by
         simpa [packedTop] using H
-      rw [if_pos E, mirrorMacroStep, if_pos (show (a::s).head? = _ from E)]
+      rw [ite_eq_left E, mirrorMacroStep, ite_eq_left (show (a::s).head? = _ from E)]
       cases s <;> rfl
     · have E : packedTop (a :: s) ≠ some (macroWordReverse (Function.update v i b)) := by
         simpa [packedTop] using H
-      rw [if_neg E, mirrorMacroStep, if_neg (show ¬(a::s).head? = _ from E)]
+      rw [ite_eq_right E, mirrorMacroStep, ite_eq_right (show ¬(a::s).head? = _ from E)]
       rfl
 
 theorem updated_macro (a : Macro) :

@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.DefinitionFive
-import Mathlib.Data.Fintype.Option
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.MultiheadLanguage.DefinitionFive
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # The deterministic two-head separator recognizer
@@ -14,21 +16,21 @@ trailing padding.
 
 namespace Agafonov.MultiheadLanguage
 
-private abbrev SepLetter := Fin 3
+abbrev SepLetter := Fin 3
 private abbrev SepWord := List SepLetter
 
-private def sepMoves (m n : Bool) : Fin 2 → Bool :=
+def sepMoves (m n : Bool) : Fin 2 → Bool :=
   fun i => if i = 0 then m else n
 
-private def sepAction (s : Fin 7) (m n : Bool) : Action 7 2 :=
+def sepAction (s : Fin 7) (m n : Bool) : Action 7 2 :=
   (s, sepMoves m n)
 
-private def sepReject : Action 7 2 := sepAction 6 false false
+def sepReject : Action 7 2 := sepAction 6 false false
 
 /-- The first five states scan leading blanks, the first run, the
 separator, the matched runs and the trailing blanks, respectively.
 States 5 and 6 accept and reject. -/
-private def sepNext (s : ℕ) (a b : Option SepLetter) : Action 7 2 :=
+def sepNext (s : ℕ) (a b : Option SepLetter) : Action 7 2 :=
   match s with
   | 0 =>
     match a with
@@ -62,7 +64,7 @@ private def sepNext (s : ℕ) (a b : Option SepLetter) : Action 7 2 :=
       if x = 2 then sepAction 4 false true else sepReject
   | _ => sepReject
 
-private def sepHalt (s : Fin 7) : Option Bool :=
+def sepHalt (s : Fin 7) : Option Bool :=
   if s.val < 5 then none else some (decide (s.val = 5))
 
 /-- The seven-state two-head recognizer of the witness of Theorem 17.

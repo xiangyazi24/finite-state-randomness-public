@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.AlgebraicRealEncoding
-import Agafonov.MatrixNormality.T36Poly
+module
+public import Agafonov.MatrixNormality.AlgebraicRealEncoding
+public import Agafonov.MatrixNormality.T36Poly
+@[expose] public section
 
 /-!
 # Computable existential-real syntax for Theorem 36

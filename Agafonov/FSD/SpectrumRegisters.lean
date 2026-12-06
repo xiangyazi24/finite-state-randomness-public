@@ -1,6 +1,8 @@
-import Agafonov.FSD.SpectrumStages
-import Agafonov.Holzer.UniformHeightReg
-import Agafonov.Holzer.UniformDescentRegStep
+module
+public import Agafonov.FSD.SpectrumStages
+public import Agafonov.Holzer.UniformHeightReg
+public import Agafonov.Holzer.UniformDescentRegStep
+@[expose] public section
 
 /-!
 # Register arithmetic for the spectrum circuit queries
@@ -32,7 +34,7 @@ private theorem cappedDouble_iter (c i : ℕ) (hc : 1 ≤ c) :
       · rw [min_eq_left (by omega : c ≤ 2 ^ i)]
         have h₁ : ¬ 2 * c ≤ c := by omega
         have h₂ : c ≤ 2 ^ i * 2 := by omega
-        simp only [cappedDouble, if_neg h₁, min_eq_left h₂]
+        simp only [cappedDouble, ite_eq_right h₁, min_eq_left h₂]
 
 private theorem halving_iter (x i : ℕ) :
     (fun x : ℕ => x / 2)^[i] x = x / 2 ^ i := by

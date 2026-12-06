@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.CopyDiscrepancy
-import Agafonov.Algthermo.MirrorStageGeometry
-import Agafonov.Algthermo.StorageAlternatives
+module
+public import Agafonov.Closing.StorGibbs.CopyDiscrepancy
+public import Agafonov.Algthermo.MirrorStageGeometry
+public import Agafonov.Algthermo.StorageAlternatives
+@[expose] public section
 
 /-!
 # Normality of repeated-prefix stage tapes
@@ -48,7 +50,7 @@ private theorem chunkDiscrepancy (x : Tape) (w : Word) (L : ℕ) (ε : ℝ)
       have hsplit := agreesWord_append hx
       simp only [List.flatten_cons, List.length_append, hv] at hn ⊢
       by_cases hs : n < L
-      · rw [if_pos (by omega)]
+      · rw [ite_eq_left (by omega)]
         have hb := copyDiscrepancy_le_length x w a n
         have hle : (n : ℝ) ≤ L := by exact_mod_cast hs.le
         have hmul := mul_le_mul_of_nonneg_left hle
@@ -123,7 +125,7 @@ theorem repeatedPrefix_isNormal (y : Tape) (hy : IsNormal y) (chunks : ℕ → L
           (le_add_of_nonneg_right (mul_nonneg hε.le (Nat.cast_nonneg _)))
     | succ j hj ih =>
         have hp := hPiece j hj (stage (j+1)).length le_rfl
-        rw [if_neg (lt_irrefl _), add_zero] at hp
+        rw [ite_eq_right (lt_irrefl _), add_zero] at hp
         rw [hHstep, Nat.cast_add]
         have h := copyDiscrepancy_add_le x w 0 (H j) (stage (j+1)).length
         simp only [zero_add] at h
@@ -164,7 +166,7 @@ theorem repeatedPrefix_isNormal (y : Tape) (hy : IsNormal y) (chunks : ℕ → L
   have ht : H j+t = n := Nat.add_sub_of_le hbeg
   have ht' : t < (stage (j+1)).length := by rw [hHstep] at hend; dsimp [t]; omega
   have hp := hPiece j hJj t ht'.le
-  rw [if_pos ht'] at hp
+  rw [ite_eq_left ht'] at hp
   have ha := copyDiscrepancy_add_le x w 0 (H j) t
   rw [ht, zero_add] at ha
   have htR : (H j : ℝ)+(t : ℝ) = n := by exact_mod_cast ht

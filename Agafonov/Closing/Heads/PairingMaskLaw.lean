@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.FairPrefixFrequency
-import Agafonov.Closing.Heads.PairingFlagRuns
-import Agafonov.Closing.Heads.PairingMaskTimes
-import Agafonov.Closing.Heads.PredictableBits
+module
+public import Agafonov.Closing.Heads.FairPrefixFrequency
+public import Agafonov.Closing.Heads.PairingFlagRuns
+public import Agafonov.Closing.Heads.PairingMaskTimes
+public import Agafonov.Closing.Heads.PredictableBits
+@[expose] public section
 
 /-!
 # Fair sampled masks on the pairing tape
@@ -22,8 +24,8 @@ noncomputable section
 /-- Root labels for the two flag streams of the pairing construction. -/
 abbrev PairingFlagRoots := Fin 2 × ℕ
 
-private def firstFlag (z : PairingFlagRoots → Fin 2) (n : ℕ) : Fin 2 := z (0,n)
-private def secondFlag (z : PairingFlagRoots → Fin 2) (n : ℕ) : Fin 2 := z (1,n)
+def firstFlag (z : PairingFlagRoots → Fin 2) (n : ℕ) : Fin 2 := z (0,n)
+def secondFlag (z : PairingFlagRoots → Fin 2) (n : ℕ) : Fin 2 := z (1,n)
 
 /-- A dyadic lower clock bound gives unbounded pair count. -/
 theorem pairingCount_unbounded_of_dyadic (A B : ℕ → Fin 2)
@@ -59,7 +61,7 @@ theorem pairingCount_unbounded_of_dyadic (A B : ℕ → Fin 2)
 private def maskRootPast (n : ℕ) : Finset PairingFlagRoots :=
   ((Finset.range n).image (fun t => (0,t))) ∪ ((Finset.range n).image (fun t => (1,t)))
 
-private def maskSample (z : PairingFlagRoots → Fin 2) (j : ℕ) : Fin 2 :=
+def maskSample (z : PairingFlagRoots → Fin 2) (j : ℕ) : Fin 2 :=
   firstFlag z (Nat.nth (pairingMaskTime (firstFlag z) (secondFlag z)) j)
 
 private theorem pairingMask_infinite_ae :
@@ -78,10 +80,10 @@ private theorem pairingMask_uniform (n : ℕ) (w : Fin n → Fin 2) :
     ext z
     constructor
     · intro h t ht
-      simpa only [v,dif_pos ht] using congrFun h ⟨t,ht⟩
+      simpa only [v,dite_eq_left ht] using congrFun h ⟨t,ht⟩
     · intro h
       funext i
-      exact (h i.val i.isLt).trans (dif_pos i.isLt)
+      exact (h i.val i.isLt).trans (dite_eq_left i.isLt)
   have hmono : Monotone maskRootPast := by
     intro m n hmn
     exact Finset.union_subset_union (Finset.image_subset_image (Finset.range_mono hmn))

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CompactSurjectivityTransfer
-import Agafonov.Kamae1973.CompactCollectiveTransfer
+module
+public import Agafonov.Kamae1973.CompactSurjectivityTransfer
+public import Agafonov.Kamae1973.CompactCollectiveTransfer
+@[expose] public section
 
 /-!
 # Kamae's Theorem 4 for a compact metric alphabet

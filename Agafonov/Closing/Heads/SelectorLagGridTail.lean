@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorLagRows
-import Agafonov.Closing.Heads.StrideRowOccupancy
+module
+public import Agafonov.Closing.Heads.SelectorLagRows
+public import Agafonov.Closing.Heads.StrideRowOccupancy
+@[expose] public section
 
 /-!
 # Summing separated rows on the selector lag grid
@@ -135,7 +137,7 @@ theorem selectorLagGrid_ae_uniform {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s :
   have hm (j : ℕ) := selectorLagGrid_uniform_tail S s g (A j) (active j) (lag j) (d j)
     (B j) (Z j) (w j) (hLag j) (hd j) (κ j) (t j) (hκ j) (ht j) (horder j) (hbound j)
   have hn : (∑' j, fairRootLaw SelectorCopyRoots (Bad j)) ≠ ∞ :=
-    ne_top_of_le_ne_top hsum (ENNReal.tsum_le_tsum hm)
+    ne_top_of_le_ne_top hsum (tsum_le_tsum hm)
   filter_upwards [ae_eventually_notMem (μ := fairRootLaw SelectorCopyRoots) hn] with x hx
   filter_upwards [hx] with j hj
   intro a L b hB hZ

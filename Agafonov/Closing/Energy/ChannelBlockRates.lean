@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.ChannelIncrementVariance
-import Agafonov.Closing.Energy.ChannelChebyshev
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Closing.Energy.ChannelIncrementVariance
+public import Agafonov.Closing.Energy.ChannelChebyshev
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Concentration from one-block channel means
@@ -78,7 +80,7 @@ theorem channelBlockRate_deviation {I Ω : Type*} {ℓ : Ω → ℝ}
         rcases hy with hy | hy
         · exact (show ε * (n : ℝ) ≤ -Z y by linarith only [hs.1, hy]).trans (neg_le_abs _)
         · exact (show ε * (n : ℝ) ≤ Z y by linarith only [hs.2, hy]).trans (le_abs_self _)
-      exact le_of_eq (if_pos hlarge).symm
+      exact le_of_eq (ite_eq_left hlarge).symm
     · unfold h
       split_ifs <;> first | exact hq y | exact le_rfl
   have hsum : Summable h := (plantingIIDTupleLaw p hℓ n).total.summable.of_nonneg_of_le

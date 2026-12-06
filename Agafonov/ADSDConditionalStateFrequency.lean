@@ -1,5 +1,7 @@
-import Agafonov.WeightedOccupationAlmostSure
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Agafonov.WeightedOccupationAlmostSure
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # Conditional state-letter frequencies

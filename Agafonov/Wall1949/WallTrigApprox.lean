@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Topology.Instances.AddCircle.Real
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Topology.ContinuousMap.Compact
+module
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Topology.ContinuousMap.Compact
+@[expose] public section
 
 /-!
 # Trigonometric approximation of periodic functions
@@ -38,7 +40,7 @@ theorem wall_periodic_trig_approx (g : ℝ → ℂ) (hg : Continuous g)
       ‖g u - ∑ h ∈ s, a h *
         Complex.exp (2 * Real.pi * Complex.I * (h : ℂ) * (u : ℂ))‖ ≤ ε := by
   classical
-  letI : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+  let : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
   let G : C(AddCircle (1 : ℝ), ℂ) :=
     ⟨hper.lift, wall_periodic_lift_continuous g hg hper⟩
   have hspan :

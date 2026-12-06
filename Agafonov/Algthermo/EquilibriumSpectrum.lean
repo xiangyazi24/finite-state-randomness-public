@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AutomatonEnergy
+module
+public import Agafonov.Algthermo.AutomatonEnergy
+@[expose] public section
 
 /-!
 # Dimension jump at a finite positive endpoint

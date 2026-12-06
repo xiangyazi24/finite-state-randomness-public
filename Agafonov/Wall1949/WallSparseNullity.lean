@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallSparseLiouville
-import Agafonov.Wall1949.WallSparseNonnormal
-import Mathlib.NumberTheory.Transcendental.Liouville.Measure
+module
+public import Agafonov.Wall1949.WallSparseLiouville
+public import Agafonov.Wall1949.WallSparseNonnormal
+public import Mathlib.NumberTheory.Transcendental.Liouville.Measure
+@[expose] public section
 
 /-!
 # The sparse exceptional family: Liouville, nonnormal, uncountable and null
@@ -32,7 +34,7 @@ Wall (1949), remark after Theorem 3. -/
 theorem wallSparse_family_null (r : ℕ) (hr : 2 ≤ r) :
     volume {x : ℝ | ∃ a : ℕ → Bool, WallSparseAdmissible a ∧ x = wallSparseValue r a} = 0 :=
   measure_mono_null (fun _ hx => (wallSparse_family_liouville_nonnormal r hr hx).1)
-    volume_setOf_liouville
+    volume_setOfPred_liouville
 
 /-- Wall's remark after Theorem 3: in every radix `r ≥ 2` there is an
 uncountable Lebesgue-null set of Liouville numbers none of which is in

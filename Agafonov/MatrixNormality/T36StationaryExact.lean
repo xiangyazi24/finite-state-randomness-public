@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.T36SymbolicRows
-import Agafonov.MatrixNormality.T36SemanticElimination
-import Agafonov.MatrixNormality.T36CommonRootProducer
-import Agafonov.MatrixNormality.T36StationaryETRCorrect
-import Agafonov.MatrixNormality.T36ETRDecisionInterface
-import Agafonov.MatrixNormality.T36CaseClassification
+module
+public import Agafonov.MatrixNormality.T36SymbolicRows
+public import Agafonov.MatrixNormality.T36SemanticElimination
+public import Agafonov.MatrixNormality.T36CommonRootProducer
+public import Agafonov.MatrixNormality.T36StationaryETRCorrect
+public import Agafonov.MatrixNormality.T36ETRDecisionInterface
+public import Agafonov.MatrixNormality.T36CaseClassification
+@[expose] public section
 
 /-!
 # The exact, oracle-free classification of Theorem 36
@@ -99,7 +101,7 @@ theorem t36ExactFlags_correct {q m : ℕ} (I : T36InputCode q m) :
       t36_caseZero_caseTwo_disjoint I ⟨hZ, h⟩
     have hf : t36ExactFlags I = ⟨true, false, false⟩ := by
       unfold t36ExactFlags
-      rw [if_pos hb]
+      rw [ite_eq_left hb]
     rw [hf]
     refine ⟨?_, ?_, ?_⟩
     · exact ⟨fun _ => hZ, fun _ => rfl⟩
@@ -109,7 +111,7 @@ theorem t36ExactFlags_correct {q m : ℕ} (I : T36InputCode q m) :
     have hf : t36ExactFlags I =
         ⟨false, !t36StationaryExact I, t36StationaryExact I⟩ := by
       unfold t36ExactFlags
-      rw [if_neg hb]
+      rw [ite_eq_right hb]
     rw [hf]
     refine ⟨⟨fun h => Bool.noConfusion h, fun h => (hnZ h).elim⟩, ?_, h2⟩
     constructor

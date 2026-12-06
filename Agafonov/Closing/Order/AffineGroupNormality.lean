@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.AffineQueries
-import Agafonov.Closing.Order.GroupQueries
-import Agafonov.Algthermo.KernelGroupProcess
+module
+public import Agafonov.Closing.Order.AffineQueries
+public import Agafonov.Closing.Order.GroupQueries
+public import Agafonov.Algthermo.KernelGroupProcess
+@[expose] public section
 
 /-!
 # Affine normality from cylinder means
@@ -37,7 +39,7 @@ theorem ae_groupedTape_atOrder {I A : Type*} [DecidableEq I]
           ∂Measure.infinitePi p)) atTop (𝓝 (((b : ℝ)^k)⁻¹))) :
     ∀ᵐ z ∂Measure.infinitePi p, AtOrder h (groupedTape label read z) := by
   classical
-  letI := affineForm_countable
+  let := affineForm_countable
   let μ := Measure.infinitePi p
   have Hall : ∀ᵐ z ∂μ, ∀ k (f : Fin k → AffineForm) (w : Fin k → Fin b),
       0 < k → Function.Injective f →

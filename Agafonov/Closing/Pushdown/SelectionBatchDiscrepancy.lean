@@ -1,6 +1,8 @@
-import Agafonov.Closing.Pushdown.SelectionBatchCounts
-import Agafonov.Closing.Pushdown.SelectionBatchSchedule
-import Agafonov.Algthermo.CutMirrorNormality
+module
+public import Agafonov.Closing.Pushdown.SelectionBatchCounts
+public import Agafonov.Closing.Pushdown.SelectionBatchSchedule
+public import Agafonov.Algthermo.CutMirrorNormality
+@[expose] public section
 
 /-! At most one short boundary portion of each half-word is not determined
 by its within-word counts. Thus the complete-batch discrepancy is uniformly

@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.ErgodicPaintedSequence
+module
+public import Agafonov.Kamae1973.ErgodicPaintedSequence
+@[expose] public section
 
 /-!
 # Disagreement counts for painted sequences

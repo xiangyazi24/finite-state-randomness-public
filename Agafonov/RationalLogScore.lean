@@ -1,4 +1,6 @@
-import Agafonov.RationalGridLaw
+module
+public import Agafonov.RationalGridLaw
+@[expose] public section
 
 namespace Agafonov.LetterDistribution
 open Filter Topology

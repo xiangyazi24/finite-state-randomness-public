@@ -1,4 +1,6 @@
-import Agafonov.Holzer.SubsetKernel
+module
+public import Agafonov.Holzer.SubsetKernel
+@[expose] public section
 
 /-!
 # Deterministic simulation of length-indexed instruction lists

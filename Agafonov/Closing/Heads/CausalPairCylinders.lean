@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootCylinders
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+@[expose] public section
 
 /-!
 # Prescribed cylinders for two predictable reads per round
@@ -94,7 +96,7 @@ theorem causalPairWord_uniform {I : Type*} [DecidableEq I] (leader : List (Fin 2
   let v := Sum.elim (fun i : Fin w.length => w[i.val].1) (fun i : Fin w.length => w[i.val].2)
   have he : {x | causalPairWord leader trailer x w.length = w} = {x | ∀ i, x (A i) = v i} := by
     ext x
-    rw [Set.mem_setOf_eq,causalPairWord_iff]
+    rw [Set.mem_ofPred_eq,causalPairWord_iff]
     constructor
     · intro H i
       cases i with

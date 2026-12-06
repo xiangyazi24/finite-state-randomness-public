@@ -1,12 +1,14 @@
-import Agafonov.MatrixNormality.ExtendedWordConcentration
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.BigOperators.WithTop
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.MatrixNormality.ExtendedWordConcentration
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Algebra.BigOperators.WithTop
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Logarithmic capital and compensated risk for matrix-word products
@@ -390,7 +392,7 @@ theorem wordRisk_nonneg {q m : ℕ}
   have hgap : 0 ≤ Real.log (RowMass u) -
       (q : ℝ)⁻¹ * ∑ a, Real.log (RowMass (Matrix.vecMul u (M a))) := by
     linarith
-  simp only [wordRisk, if_neg huZero, if_neg hdead]
+  simp only [wordRisk, ite_eq_right huZero, ite_eq_right hdead]
   exact le_min (by norm_num) hgap
 
 /-- The clipped Jensen risk never exceeds one, including at
@@ -424,7 +426,7 @@ theorem wordRisk_smul {q m : ℕ}
   have hqne : (q : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hq.ne'
   by_cases hu0 : RowMass u = 0
   · have hc0 : RowMass (c • u) = 0 := by rw [hparent, hu0, mul_zero]
-    simp only [wordRisk, if_pos hu0, if_pos hc0]
+    simp only [wordRisk, ite_eq_left hu0, ite_eq_left hc0]
   have hu0' : RowMass (c • u) ≠ 0 := by
     rw [hparent]
     exact mul_ne_zero hc.ne' hu0
@@ -433,7 +435,7 @@ theorem wordRisk_smul {q m : ℕ}
         ∃ a : Fin q, RowMass (Matrix.vecMul (c • u) (M a)) = 0 := by
       obtain ⟨a, ha⟩ := hz
       exact ⟨a, by rw [hchild, ha, mul_zero]⟩
-    simp only [wordRisk, if_neg hu0', if_pos hz', if_neg hu0, if_pos hz]
+    simp only [wordRisk, ite_eq_right hu0', ite_eq_left hz', ite_eq_right hu0, ite_eq_left hz]
   have hz' :
       ¬ ∃ a : Fin q, RowMass (Matrix.vecMul (c • u) (M a)) = 0 := by
     rintro ⟨a, ha⟩
@@ -459,7 +461,7 @@ theorem wordRisk_smul {q m : ℕ}
       intro a _
       rw [hchild a, Real.log_mul hc.ne' (hchildren a)]
     rw [hsum, Finset.sum_add_distrib, sum_constant_real]
-  simp only [wordRisk, if_neg hu0', if_neg hz', if_neg hu0, if_neg hz]
+  simp only [wordRisk, ite_eq_right hu0', ite_eq_right hz', ite_eq_right hu0, ite_eq_right hz]
   rw [hlogParent, hlogChildren]
   congr 1
   rw [mul_add, ← mul_assoc, inv_mul_cancel₀ hqne, one_mul]
@@ -513,7 +515,7 @@ private theorem log_sum_with_risk {q m : ℕ}
       wordRisk M u =
         min 1 (Real.log (RowMass u) -
           (q : ℝ)⁻¹ * ∑ a, Real.log (RowMass (Matrix.vecMul u (M a)))) := by
-    simp only [wordRisk, if_neg huNe, if_neg hz]
+    simp only [wordRisk, ite_eq_right huNe, ite_eq_right hz]
   have hqR : (0 : ℝ) < q := Nat.cast_pos.mpr hq
   have hgap :
       wordRisk M u ≤ Real.log (RowMass u) -

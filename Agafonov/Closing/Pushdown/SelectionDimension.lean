@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.CounterSelection
-import Agafonov.Algthermo.MirrorDimensionAssembly
+module
+public import Agafonov.Algthermo.CounterSelection
+public import Agafonov.Algthermo.MirrorDimensionAssembly
+@[expose] public section
 
 /-! Positive lower density transfers finite-state success of the selected
 tape to physical pushdown input ranks. The only construction-specific
@@ -207,7 +209,7 @@ theorem pushdownSelection_of_productMass (hproduct : SelectionProductMass) :
       (by decide : 2≤2) fairLaw pushdownSelectionFair_full z)
     intro s hs
     obtain ⟨hs,Q,hQ,F,hF,hwin⟩ := hs
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     apply (div_le_iff₀ hpos).mpr
     by_cases h : s≤1
     · have H := pushdownSelection_success_bound hproduct P F x z hd hsel hpos

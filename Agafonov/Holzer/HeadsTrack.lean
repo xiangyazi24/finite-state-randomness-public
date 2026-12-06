@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadsTrackRuns
+module
+public import Agafonov.Holzer.HeadsTrackRuns
+@[expose] public section
 
 /-!
 # Heads to logspace: the simulation from the compiler hypothesis

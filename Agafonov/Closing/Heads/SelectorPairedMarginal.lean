@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorFreeStreamLaw
+module
+public import Agafonov.Closing.Heads.SelectorFreeStreamLaw
+@[expose] public section
 
 /-!
 # Fair complete-step tests on adaptive corridor worlds
@@ -37,7 +39,7 @@ private theorem pairedLabels_cylinder (n : ℕ) (w : Fin n → Fin 2 × Fin 2) :
       omega
   have he : {z | prefixList (pairedLabels z) n = List.ofFn w} = {z | ∀ i, z (a i) = v i} := by
     ext z
-    simp only [Set.mem_setOf_eq,prefixList,List.ofFn_inj,funext_iff]
+    simp only [Set.mem_ofPred_eq,prefixList,List.ofFn_inj,funext_iff]
     constructor
     · intro h i
       cases i with
@@ -84,7 +86,7 @@ theorem selectorFreeWord_test_le {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (s : 
     exact h (List.ofFn_injective (hz.symm.trans hz'))
   have hm (w : Fin n → Fin 2 × Fin 2) : MeasurableSet (H w) := by
     have h : Measurable (fun z : ℕ → Fin 2 => fun i : Fin n => pairedLabels z i.val) :=
-      measurable_pi_lambda _ (fun i => (measurable_pi_apply (2*i.val)).prodMk (measurable_pi_apply (2*i.val+1)))
+      Measurable.of_eval (fun i => (measurable_pi_apply (2*i.val)).prodMk (measurable_pi_apply (2*i.val+1)))
     have he : H w = (fun z : ℕ → Fin 2 => fun i : Fin n => pairedLabels z i.val) ⁻¹' {w} := by
       ext z
       change List.ofFn (fun i : Fin n => pairedLabels z i.val) = List.ofFn w ↔ _

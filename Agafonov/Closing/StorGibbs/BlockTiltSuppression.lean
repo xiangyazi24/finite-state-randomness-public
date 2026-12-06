@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.AlignedTilt
-import Agafonov.Closing.StorGibbs.LinearTilt
-import Agafonov.Closing.StorGibbs.SubstochasticCesaro
+module
+public import Agafonov.Closing.StorGibbs.AlignedTilt
+public import Agafonov.Closing.StorGibbs.LinearTilt
+public import Agafonov.Closing.StorGibbs.SubstochasticCesaro
+@[expose] public section
 
 /-!
 # Generic suppression from a separating block statistic

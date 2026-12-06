@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorStageEnvelopes
-import Agafonov.Closing.Heads.SelectorStageBlockBudget
+module
+public import Agafonov.Closing.Heads.SelectorStageEnvelopes
+public import Agafonov.Closing.Heads.SelectorStageBlockBudget
+@[expose] public section
 
 /-!
 # Almost-sure uniform physical stage tests

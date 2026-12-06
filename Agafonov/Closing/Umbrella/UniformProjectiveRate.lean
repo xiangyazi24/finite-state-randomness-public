@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.CaseTwoClaimFiveProbability
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.CaseTwoClaimFiveProbability
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # A uniform rate of almost-sure projective contraction
@@ -84,7 +86,7 @@ theorem bottomVisitDensity_uniform_ae {q m : ℕ}
     have hbound : ρ₀ ≤ π e F / (q : ℝ) ^ w.length := by
       have hm := hmin e
       have hh : A.ClosedState e ∧ A.Reaches e F := ⟨heClosed, heF⟩
-      simpa only [ρ₀, B, dif_pos hh] using hm
+      simpa only [ρ₀, B, dite_eq_left hh] using hm
     refine ⟨π e F / (q : ℝ) ^ w.length,
       div_pos hπpos hden, hbound, ?_⟩
     exact hxRestart ({i} : Finset (Fin m)) t ht F heF

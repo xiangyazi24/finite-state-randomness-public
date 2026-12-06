@@ -1,9 +1,11 @@
-import Agafonov.MultiheadLanguage.ObliviousProof
-import Agafonov.MultiheadLanguage.DefinitionFive
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.MultiheadLanguage.ObliviousProof
+public import Agafonov.MultiheadLanguage.DefinitionFive
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # The two-head data-independent recognizer of the equal-block language
@@ -27,23 +29,23 @@ noncomputable section
 -- The three controls are even, odd, and finished. The data bits are
 -- whether b has occurred, whether the shape is valid, and whether
 -- the last letter left by the slow head was a.
-private abbrev ABState := Fin 3 × Bool × Bool × Bool
-private abbrev ABQ : ℕ := Fintype.card ABState
-private def abCode : ABState ≃ Fin ABQ := Fintype.equivFin _
+abbrev ABState := Fin 3 × Bool × Bool × Bool
+abbrev ABQ : ℕ := Fintype.card ABState
+def abCode : ABState ≃ Fin ABQ := Fintype.equivFin _
 
-private def abHalt (s : ABState) : Option Bool :=
+def abHalt (s : ABState) : Option Bool :=
   if s.1 = 2 then some s.2.2.1 else none
 
-private def abNxt (c : Fin 3) (e : Fin 2 → Bool) : Fin 3 :=
+def abNxt (c : Fin 3) (e : Fin 2 → Bool) : Fin 3 :=
   if e 0 then 2 else if c = 0 then 1 else 0
 
-private def abMove (c : Fin 3) (e : Fin 2 → Bool) (i : Fin 2) : Bool :=
+def abMove (c : Fin 3) (e : Fin 2 → Bool) (i : Fin 2) : Bool :=
   !e 0 && !e i && (decide (i = 0) || decide (c = 1))
 
-private def abFinish (s : ABState) (v : View (Fin 2) 2) : Bool :=
+def abFinish (s : ABState) (v : View (Fin 2) 2) : Bool :=
   decide (s.1 = 0) && s.2.2.1 && s.2.2.2 && decide (v.letters 1 = some 1)
 
-private def abUpdate (s : ABState) (v : View (Fin 2) 2) : ABState :=
+def abUpdate (s : ABState) (v : View (Fin 2) 2) : ABState :=
   if endPattern v 0 then (2, false, abFinish s v, false)
   else
     (abNxt s.1 (endPattern v),
@@ -52,7 +54,7 @@ private def abUpdate (s : ABState) (v : View (Fin 2) 2) : ABState :=
       if abMove s.1 (endPattern v) 1 then decide (v.letters 1 = some 0)
       else s.2.2.2)
 
-private def abAction (s : ABState) (v : View (Fin 2) 2) : Action ABQ 2 :=
+def abAction (s : ABState) (v : View (Fin 2) 2) : Action ABQ 2 :=
   (abCode (abUpdate s v), abMove s.1 (endPattern v))
 
 /-- The finite control for the h = 1 case of Theorem 7. The table is
@@ -289,7 +291,7 @@ private theorem ab_live_halt (w : List (Fin 2)) (t : ℕ) :
   change abHalt (abCode.symm (abCode (abLiveState w t))) = none
   rw [Equiv.symm_apply_apply]
   unfold abHalt
-  exact if_neg (ab_parity_live t)
+  exact ite_eq_right (ab_parity_live t)
 
 private theorem ab_terminal_halt (w : List (Fin 2)) :
     anbnMachine.halt (abTerminal w).state = some (abAnswer w) := by
@@ -504,8 +506,8 @@ private theorem ab_answer_iff (w : List (Fin 2)) :
   change (decide (abParity w.length = 0) && abGoodFlag w w.length &&
     abLast w w.length && decide ((observe false w (abLive w w.length)).letters 1 = some 1)) =
       true ↔ _
-  simp only [Bool.and_eq_true, decide_eq_true_eq, ab_parity_zero_iff, ab_good_true,
-    ab_last_true, ab_live_slow, and_assoc]
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  simp only [ab_parity_zero_iff, ab_good_true, ab_last_true, ab_live_slow, and_assoc]
 
 private theorem ab_letter_cases (w : List (Fin 2)) (i : ℕ) (hi : i < w.length) :
     w[i]? = some 0 ∨ w[i]? = some 1 := by
@@ -564,13 +566,13 @@ private theorem ab_answer_sound (w : List (Fin 2)) (h : abAnswer w = true) :
   intro i
   rw [ab_pair_word_cells]
   by_cases hi : i < n
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     exact ab_left_letter w n hn hlen hg hl i hi
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     by_cases hj : i < w.length
-    · rw [if_pos (show i < 2 * n by omega)]
+    · rw [ite_eq_left (show i < 2 * n by omega)]
       exact ab_right_letter w n hlen hg hr i (by omega) hj
-    · rw [if_neg (show ¬ i < 2 * n by omega), getElem?_neg w i hj]
+    · rw [ite_eq_right (show ¬ i < 2 * n by omega), getElem?_neg w i hj]
 
 /-- Every nonempty equal-block word has the correct shape and the two
 required midpoint observations. -/
@@ -591,18 +593,18 @@ private theorem ab_answer_complete (w : List (Fin 2)) (h : w ∈ langAnBn) :
     change (List.replicate n (0 : Fin 2) ++ List.replicate n 1)[j]? ≠ some 0
     rw [ab_pair_word_cells] at hi ⊢
     by_cases hit : i < n
-    · rw [if_pos hit] at hi
+    · rw [ite_eq_left hit] at hi
       cases hi
     · have hjn : ¬ j < n := by omega
-      rw [if_neg hjn, if_pos (show j < 2 * n by omega)]
+      rw [ite_eq_right hjn, ite_eq_left (show j < 2 * n by omega)]
       decide
   · rw [hhalf]
     change (List.replicate n (0 : Fin 2) ++ List.replicate n 1)[n - 1]? = some 0
-    rw [ab_pair_word_cells, if_pos (show n - 1 < n by omega)]
+    rw [ab_pair_word_cells, ite_eq_left (show n - 1 < n by omega)]
   · rw [hhalf]
     change (List.replicate n (0 : Fin 2) ++ List.replicate n 1)[n]? = some 1
-    rw [ab_pair_word_cells, if_neg (lt_irrefl n),
-      if_pos (show n < 2 * n by omega)]
+    rw [ab_pair_word_cells, ite_eq_right (lt_irrefl n),
+      ite_eq_left (show n < 2 * n by omega)]
 
 /-- The deterministic machine recognizes precisely a^n b^n for positive n. -/
 theorem anbnMachine_language : language false anbnMachine = langAnBn := by

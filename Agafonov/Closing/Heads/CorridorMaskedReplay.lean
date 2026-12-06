@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorCorridor
+module
+public import Agafonov.Closing.Heads.SelectorCorridor
+@[expose] public section
 
 /-!
 # Reconstructing the exterior of a hidden source interval
@@ -53,7 +55,7 @@ theorem corridorLetter_masked_eq {Q : Type} (R : SelectionRule 2 1 Q)
   unfold corridorLetter
   rw [h.state,h.selected.1]
   by_cases hc : R.accepts y.state = true
-  · rw [if_pos hc,if_pos hc]
+  · rw [ite_eq_left hc,ite_eq_left hc]
     cases he : source y.selected.length with
     | none => rfl
     | some j =>
@@ -61,7 +63,7 @@ theorem corridorLetter_masked_eq {Q : Type} (R : SelectionRule 2 1 Q)
         have hj := hsource haccept j (h.selected.1.symm ▸ he)
         change x.selected[j]?.getD fresh = y.selected[j]?.getD fresh
         rw [h.selected.2 j hj]
-  · rw [if_neg hc,if_neg hc]
+  · rw [ite_eq_right hc,ite_eq_right hc]
 
 /-- Replaying a common fresh letter from matched full exits
 preserves all exterior physical and retained coordinates. -/
@@ -90,9 +92,9 @@ theorem corridorStep_masked_agrees {Q : Type} (R : SelectionRule 2 1 Q)
       (if R.accepts y.state then y.selected++[c] else y.selected)
     rw [h.state,hc]
     by_cases ha : R.accepts y.state = true
-    · rw [if_pos ha,if_pos ha]
+    · rw [ite_eq_left ha,ite_eq_left ha]
       exact maskedWordAgreement_append r s h.selected [c]
-    · rw [if_neg ha,if_neg ha]
+    · rw [ite_eq_right ha,ite_eq_right ha]
       exact h.selected
 
 /-- Any common continuation using only exterior copy references

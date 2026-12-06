@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.JoiningLiftPairCount
-import Agafonov.Kamae1973.JoiningLiftAverage
+module
+public import Agafonov.Kamae1973.JoiningLiftPairCount
+public import Agafonov.Kamae1973.JoiningLiftAverage
+@[expose] public section
 
 /-!
 # The fixed-accuracy joining lift

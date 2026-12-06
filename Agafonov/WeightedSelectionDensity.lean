@@ -1,4 +1,6 @@
-import Agafonov.WeightedRecurrent
+module
+public import Agafonov.WeightedRecurrent
+@[expose] public section
 
 /-! Positive selection density and letter frequencies from the proved weighted occupation theorem. -/
 namespace Agafonov

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.CopyLagSchedule
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+public import Agafonov.Closing.Heads.CopyLagSchedule
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-!
 # The logarithmic-square block grid

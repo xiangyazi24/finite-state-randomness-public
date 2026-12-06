@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.CaseTwoClaimFiveRate
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.CaseTwoClaimFiveRate
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 open Filter Topology MeasureTheory
 open scoped BigOperators Classical ENNReal
@@ -242,8 +244,8 @@ private theorem caseOne_window_risk_sum
   have hterms (t : ℕ) :
       (if good t then δ else 0) ≤ risk (t + ell) := by
     by_cases ht : good t
-    · simpa only [if_pos ht] using hgood t ht
-    · simpa only [if_neg ht] using hnonneg (t + ell)
+    · simpa only [ite_eq_left ht] using hgood t ht
+    · simpa only [ite_eq_right ht] using hnonneg (t + ell)
   calc
     δ * (∑ t ∈ Finset.range K,
       if good t then (1 : ℝ) else 0) =
@@ -500,7 +502,7 @@ private theorem caseOne_prefix_measurable {q N : ℕ}
   have hprefix :
       Measurable
         (fun x : ℕ → Fin q => fun k : Fin N => x k) :=
-    measurable_pi_lambda _ (fun k => measurable_pi_apply (k : ℕ))
+    Measurable.of_eval (fun k => measurable_pi_apply (k : ℕ))
   have hP : MeasurableSet {z : Fin N → Fin q | P z} :=
     (Set.toFinite _).measurableSet
   exact hprefix hP

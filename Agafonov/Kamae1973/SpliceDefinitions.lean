@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.LimitProfiles
-import Mathlib.Data.Finset.Card
+module
+public import Agafonov.Kamae1973.LimitProfiles
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 /-!
 # Finite counts and rank splicing
@@ -85,7 +87,7 @@ theorem spliceRank_mem_D (D : Set ℕ) {i : ℕ} (hi : i ∈ D) :
     spliceRank D i < countBelow D (i + 1) := by
   have hcount : countBelow D (i + 1) = countBelow D i + 1 := by
     unfold countBelow
-    rw [Finset.range_add_one, Finset.filter_insert, if_pos hi]
+    rw [Finset.range_add_one, Finset.filter_insert, ite_eq_left hi]
     exact Finset.card_insert_of_notMem (by simp)
   unfold spliceRank
   rw [hcount]

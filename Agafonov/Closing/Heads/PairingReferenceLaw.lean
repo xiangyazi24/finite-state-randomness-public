@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingPrefixComparison
-import Mathlib.MeasureTheory.Measure.Prod
+module
+public import Agafonov.Closing.Heads.PairingPrefixComparison
+public import Mathlib.MeasureTheory.Measure.Prod
+@[expose] public section
 
 /-!
 # Measurable reference tape for the paired flags
@@ -85,7 +87,7 @@ private theorem referenceAddress_preimage (j : ℕ) (r : Sum ℕ ℕ) :
     have he : P r = Sync r ∩ {f | (run (r+1) f).2.1 = j} ∩
         ⋃ e : ℕ, {f | (run (r+1) f).2.2 = 2^e} := by
       ext f
-      simp only [P,Sync,Set.mem_setOf_eq,Set.mem_inter_iff,Set.mem_iUnion,and_assoc]
+      simp only [P,Sync,Set.mem_ofPred_eq,Set.mem_inter_iff,Set.mem_iUnion,and_assoc]
     rw [he]
     exact ((hsync r).inter ((hrun (r+1)).snd.fst (measurableSet_singleton j))).inter
       (MeasurableSet.iUnion (fun e => (hrun (r+1)).snd.snd (measurableSet_singleton (2^e))))
@@ -94,14 +96,14 @@ private theorem referenceAddress_preimage (j : ℕ) (r : Sum ℕ ℕ) :
     have he : address ⁻¹' {Sum.inl i} = (⋃ r, E i r) \ (⋃ r, P r) := by
       ext f
       simp only [address,Set.mem_preimage,Set.mem_singleton_iff,pairingReferenceAddress_link,
-        Set.mem_diff,Set.mem_iUnion,E,P,Set.mem_setOf_eq,pairingLink,pairingPowerCopy,run]
+        Set.mem_sdiff,Set.mem_iUnion,E,P,Set.mem_ofPred_eq,pairingLink,pairingPowerCopy,run]
     rw [he]
     exact (MeasurableSet.iUnion (hE i)).diff (MeasurableSet.iUnion hP)
   have hother (i : ℕ) : MeasurableSet (address ⁻¹' {Sum.inr i}) := by
     have he : address ⁻¹' {Sum.inr i} =
         {f | j = i} ∩ (⋃ t : ℕ, address ⁻¹' {Sum.inl t})ᶜ := by
       ext f
-      simp only [Set.mem_preimage,Set.mem_singleton_iff,Set.mem_inter_iff,Set.mem_setOf_eq,
+      simp only [Set.mem_preimage,Set.mem_singleton_iff,Set.mem_inter_iff,Set.mem_ofPred_eq,
         Set.mem_compl_iff,Set.mem_iUnion]
       constructor
       · intro h
@@ -124,7 +126,7 @@ private theorem referenceAddress_preimage (j : ℕ) (r : Sum ℕ ℕ) :
 /-- The reference tape is measurable as a map on the two
 independent root streams. -/
 theorem pairingReferenceTape_measurable : Measurable pairingReferenceTape := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro n
   have hn := Nat.mod_lt n (show 0 < 4 by decide)
   generalize h : n%4 = j at hn

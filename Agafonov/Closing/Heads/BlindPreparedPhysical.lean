@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindStageBudget
-import Agafonov.Closing.Heads.BlindPhysicalExperiment
-import Agafonov.Closing.Heads.BlindStageRecordBudget
+module
+public import Agafonov.Closing.Heads.BlindStageBudget
+public import Agafonov.Closing.Heads.BlindPhysicalExperiment
+public import Agafonov.Closing.Heads.BlindStageRecordBudget
+@[expose] public section
 
 /-!
 # Existence of a prepared stage with the full finite packet
@@ -75,8 +77,8 @@ theorem blindPreparedPhysical_exists {m : ℕ} (k l : Fin m → ℕ) (F : ∀ j,
   have hrawEq : (fun i => (input i).2) = (blindFiniteStageStreams b z).1.1 := by
     funext i
     by_cases h : i < N/2-5
-    · simp only [input,blindFiniteStageStreams,finiteEmissionDraws,dif_pos h]
-    · simp only [input,blindFiniteStageStreams,finiteEmissionDraws,dif_neg h]
+    · simp only [input,blindFiniteStageStreams,finiteEmissionDraws,dite_eq_left h]
+    · simp only [input,blindFiniteStageStreams,finiteEmissionDraws,dite_eq_right h]
       rfl
   have hraw' : blindStageSupplyGood (toggleRun old N) N (((fun i => (input i).2),src),transport) := by
     rw [hrawEq]
@@ -88,7 +90,7 @@ theorem blindPreparedPhysical_exists {m : ℕ} (k l : Fin m → ℕ) (F : ∀ j,
     have H' := Nat.pow_le_pow_left hK₂ 16
     norm_num at H'
     exact (by omega : 32 ≤ 65536).trans (H'.trans hscale)
-  have hxy (i : ℕ) (hi : i < start+L) : x i = y i := by simp only [y,if_neg (ne_of_lt hi)]
+  have hxy (i : ℕ) (hi : i < start+L) : x i = y i := by simp only [y,ite_eq_right (ne_of_lt hi)]
   have hstart : toggleRun x start = (false,N+2) := by
     rw [blindStage_toggle_eq x y start (fun i hi => hxy i (by omega))]
     exact hentrance

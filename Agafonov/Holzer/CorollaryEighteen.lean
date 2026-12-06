@@ -1,5 +1,7 @@
-import Agafonov.Holzer.Trajectory
-import Agafonov.Holzer.LemmaTwo
+module
+public import Agafonov.Holzer.Trajectory
+public import Agafonov.Holzer.LemmaTwo
+@[expose] public section
 
 /-!
 # Unary witnesses and strict data-independent hierarchies
@@ -58,7 +60,7 @@ private theorem read_map {α β : Type} (f : α → β) (w : List α)
     · have hpr : p.val = (w.map f).length+1 :=
         (he.trans hr).trans hend.symm
       unfold HolzerRead
-      rw [dif_neg hp, dif_pos hpr, dif_neg hl, dif_pos hr]
+      rw [dite_eq_right hp, dite_eq_left hpr, dite_eq_right hl, dite_eq_left hr]
       rfl
     · have hpr : p.val ≠ (w.map f).length+1 := by
         intro hz
@@ -69,7 +71,7 @@ private theorem read_map {α β : Type} (f : α → β) (w : List α)
       have hget : w[p.val - 1]'hpi = w[r.val - 1]'hri :=
         indexed_letter_eq w hpi hri (congrArg (fun n : ℕ => n - 1) he)
       unfold HolzerRead
-      rw [dif_neg hp, dif_neg hpr, dif_neg hl, dif_neg hr, List.getElem_map]
+      rw [dite_eq_right hp, dite_eq_right hpr, dite_eq_right hl, dite_eq_right hr, List.getElem_map]
       exact congrArg (fun a : α => HolzerTapeSym.letter (f a)) hget
 
 private def extendAction {k l q : ℕ} (_h : k ≤ l)
@@ -79,12 +81,12 @@ private def extendAction {k l q : ℕ} (_h : k ≤ l)
 private theorem extendAction_in {k l q : ℕ} (h : k ≤ l)
     (a : HolzerAction k q) (i : Fin k) :
     (extendAction h a).2 (headIn h i) = a.2 i := by
-  simp only [extendAction,headIn,dif_pos i.isLt]
+  simp only [extendAction,headIn,dite_eq_left i.isLt]
 
 private theorem extendAction_out {k l q : ℕ} (h : k ≤ l)
     (a : HolzerAction k q) (j : Fin l) (hj : ¬ j.val < k) :
     (extendAction h a).2 j = .stay := by
-  simp only [extendAction,dif_neg hj]
+  simp only [extendAction,dite_eq_right hj]
 
 private def restrictView {α β : Type} {k l : ℕ}
     (f : α → β) (h : k ≤ l) (v : HolzerView α l) : HolzerView β k :=
@@ -176,13 +178,13 @@ private theorem extendConfig_in {α β : Type} {k l q : ℕ}
     (f : α → β) (h : k ≤ l) (w : List α)
     (c : HolzerConfig k q (w.map f).length) (i : Fin k) :
     ((extendConfig f h w c).pos (headIn h i)).val = (c.pos i).val := by
-  simp only [extendConfig,headIn,dif_pos i.isLt]
+  simp only [extendConfig,headIn,dite_eq_left i.isLt]
 
 private theorem extendConfig_out {α β : Type} {k l q : ℕ}
     (f : α → β) (h : k ≤ l) (w : List α)
     (c : HolzerConfig k q (w.map f).length) (j : Fin l) (hj : ¬ j.val < k) :
     ((extendConfig f h w c).pos j).val = 1 := by
-  simp only [extendConfig,dif_neg hj]
+  simp only [extendConfig,dite_eq_right hj]
 
 private theorem extendConfig_initial {α β : Type} {k l q : ℕ}
     (f : α → β) (h : k ≤ l) (w : List α) (s : Fin q) :
@@ -556,8 +558,8 @@ two-way deterministic data-independent hierarchies for P and F,
 on every finite nonempty alphabet. -/
 theorem HolzerCorollaryEighteenStatement_holds : HolzerCorollaryEighteenStatement := by
   intro H α hfin hne k hk
-  letI : Fintype α := hfin
-  letI : Nonempty α := hne
+  let : Fintype α := hfin
+  let : Nonempty α := hne
   obtain ⟨U,hU,hnot⟩ := H k hk
   have lift (mode : HolzerTrajectory) (hm : mode = .definedTime ∨ mode = .full) :
       HolzerProperInclusion (HolzerUniformDiClass α k true false mode)

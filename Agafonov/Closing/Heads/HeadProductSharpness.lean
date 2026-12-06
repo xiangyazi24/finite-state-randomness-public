@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SharpnessBias
-import Agafonov.Closing.Heads.SharpnessInput
-import Agafonov.Algthermo.SelectedHeadCount
+module
+public import Agafonov.Closing.Heads.SharpnessBias
+public import Agafonov.Closing.Heads.SharpnessInput
+public import Agafonov.Algthermo.SelectedHeadCount
+@[expose] public section
 
 /-!
 # Optimality of the product head count for selection

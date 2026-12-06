@@ -1,7 +1,9 @@
-import Agafonov.Becher.A3LineFair
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+module
+public import Agafonov.Becher.A3LineFair
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+@[expose] public section
 
 /-!
 # Full-buffer schedules
@@ -227,7 +229,7 @@ theorem pathBuffer_nil {α : Type} {k : ℕ} (u : Fin k → α) :
   funext i
   have h := pathBuffer_spec [] u i
   change (List.ofFn u)[i.val]? = some (pathBuffer [] u i) at h
-  rw [List.getElem?_ofFn,dif_pos i.isLt] at h
+  rw [List.getElem?_ofFn,dite_eq_left i.isLt] at h
   exact (Option.some.inj h).symm
 
 private theorem pathBuffer_prefix {α : Type} {k : ℕ}
@@ -239,7 +241,7 @@ private theorem pathBuffer_prefix {α : Type} {k : ℕ}
   have hi : i.val < (List.ofFn w).length := by
     rw [List.length_ofFn]
     exact i.isLt
-  rw [List.getElem?_append_left hi,List.getElem?_ofFn,dif_pos i.isLt] at h
+  rw [List.getElem?_append_left hi,List.getElem?_ofFn,dite_eq_left i.isLt] at h
   exact (Option.some.inj h).symm
 
 /-- A nonempty consumed word supplies the initial buffered letter. -/
@@ -254,13 +256,13 @@ theorem pathBuffer_refill {α : Type} {k : ℕ} (hk : 0 < k)
       pathBuffer w u := by
   funext i
   by_cases h : i.val + 1 < k
-  · simp only [refill,dif_pos h]
+  · simp only [refill,dite_eq_left h]
     have hh := pathBuffer_spec (c::w) u ⟨i.val+1,h⟩
     change (c :: (w ++ List.ofFn u))[i.val+1]? =
       some (pathBuffer (c::w) u ⟨i.val+1,h⟩) at hh
     rw [List.getElem?_cons_succ,pathBuffer_spec w u i] at hh
     exact (Option.some.inj hh).symm
-  · simp only [refill,dif_neg h]
+  · simp only [refill,dite_eq_right h]
     have hi := i.isLt
     have he : (⟨k-1,by omega⟩ : Fin k) = i := by
       apply Fin.ext

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.NullKernelProgressions
-import Agafonov.Algthermo.NullKernelGroupLaw
-import Agafonov.UniformFrequency
+module
+public import Agafonov.Algthermo.NullKernelProgressions
+public import Agafonov.Algthermo.NullKernelGroupLaw
+public import Agafonov.UniformFrequency
+@[expose] public section
 
 /-!
 # Binary normality from shifted sign moments
@@ -75,8 +77,8 @@ theorem normal_of_binary_sign_moments (x : ℕ → Fin 2)
         exact h (funext h')
       obtain ⟨i, hi⟩ := H
       dsimp only [W]
-      rw [if_neg h, mul_zero]
-      exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+      rw [ite_eq_right h, mul_zero]
+      exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
   have hexpand (n : ℕ) : 1 + ∑ S ∈ U, V S n = (2 : ℝ)^k * W n := by
     rw [← hprod, Finset.prod_one_add]
     rw [show (Finset.univ : Finset (Fin k)).powerset = insert ∅ U by
@@ -85,7 +87,7 @@ theorem normal_of_binary_sign_moments (x : ℕ → Fin 2)
   have hcount (N : ℕ) :
       (∑ n ∈ Finset.range N, W n) = (blockCount x (List.ofFn w) N : ℝ) := by
     simpa only [W, prefixList, List.ofFn_inj, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true] using
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true] using
       windowSum_eq_blockCounts x k N (fun l => if l = List.ofFn w then (1 : ℝ) else 0)
   have hsum (N : ℕ) :
       (∑ n ∈ Finset.range N, (1 + ∑ S ∈ U, V S n)) =

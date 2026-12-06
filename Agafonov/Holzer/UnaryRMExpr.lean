@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryRMRegLib
+module
+public import Agafonov.Holzer.UnaryRMRegLib
+@[expose] public section
 
 /-!
 # Arithmetic expressions over registers (Theorem 17, register layer)

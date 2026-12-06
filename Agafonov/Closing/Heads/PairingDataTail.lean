@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingAddressEvents
-import Agafonov.Closing.Heads.PairingPrefixDominance
-import Agafonov.Closing.Heads.RootReplayCapital
+module
+public import Agafonov.Closing.Heads.PairingAddressEvents
+public import Agafonov.Closing.Heads.PairingPrefixDominance
+public import Agafonov.Closing.Heads.RootReplayCapital
+@[expose] public section
 
 /-!
 # Finite data-block tails for the paired tape
@@ -35,29 +37,29 @@ private theorem pairedProductTape_addressed (f : Fin 2 × ℕ → Fin 2) (z : Su
   | none =>
     have h₂ : n%4 ≠ 2 := by
       intro h
-      simp only [pairingCellAddress,if_pos h] at ha
+      simp only [pairingCellAddress,ite_eq_left h] at ha
       contradiction
     have h₃ : n%4 ≠ 3 := by
       intro h
-      simp only [pairingCellAddress,if_neg h₂,if_pos h] at ha
+      simp only [pairingCellAddress,ite_eq_right h₂,ite_eq_left h] at ha
       contradiction
     rcases (by omega : n%4 = 0 ∨ n%4 = 1) with h₀ | h₁
     · have hn : 4*(n/4)=n := by omega
-      simpa only [addressedCell,ha,Option.elim_none,pairingOffset,if_pos h₀] using
+      simpa only [addressedCell,ha,Option.elim_none,pairingOffset,ite_eq_left h₀] using
         (congrArg (pairingTape A B U V) hn.symm).trans ((pairingTape_roles A B U V _).1)
     · have hn : 4*(n/4)+1=n := by omega
-      simpa only [addressedCell,ha,Option.elim_none,pairingOffset,if_neg (by omega : n%4 ≠ 0),if_pos h₁] using
+      simpa only [addressedCell,ha,Option.elim_none,pairingOffset,ite_eq_right (by omega : n%4 ≠ 0),ite_eq_left h₁] using
         (congrArg (pairingTape A B U V) hn.symm).trans ((pairingTape_roles A B U V _).2.1)
   | some r =>
     have h₂₃ : n%4 = 2 ∨ n%4 = 3 := by
       by_contra! h
-      simp only [pairingCellAddress,if_neg h.1,if_neg h.2] at ha
+      simp only [pairingCellAddress,ite_eq_right h.1,ite_eq_right h.2] at ha
       contradiction
     have h₀ : n%4 ≠ 0 := by omega
     have h₁ : n%4 ≠ 1 := by omega
     have H := pairingTape_data_cell A B U V ha
     have hz : Sum.elim U V r = z r := by cases r <;> rfl
-    simpa only [addressedCell,ha,Option.elim_some,pairingOffset,if_neg h₀,if_neg h₁,hz] using H
+    simpa only [addressedCell,ha,Option.elim_some,pairingOffset,ite_eq_right h₀,ite_eq_right h₁,hz] using H
 
 /-- Data-only block multiplier retaining fresh-root factors. -/
 def pairingFreshDataCapital {q k : ℕ} (G : AdaptiveMultiheadGambler (Fin 2) (Fin q) k)
@@ -74,10 +76,10 @@ private theorem pairingFreshDataCapital_measurable {q k : ℕ} (G : AdaptiveMult
   let M (x : PairingReferenceSpace) (i : Fin L) :=
     decide (freshReplayCell (pairingCellAddress (fun j => x.1 (0,j)) (fun j => x.1 (1,j)))
       (oldReadWindow N L p) N i.val)
-  have hV : Measurable V := measurable_pi_lambda _ (fun i =>
+  have hV : Measurable V := Measurable.of_eval (fun i =>
     (measurable_pi_apply i.val).comp pairedProductTape_measurable)
   have hM : Measurable M := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     apply measurable_to_countable'
     intro b
@@ -106,7 +108,7 @@ private theorem pairingFreshDataCapital_measurable {q k : ℕ} (G : AdaptiveMult
     simp only [Function.comp_apply,F,pairingFreshDataCapital,V,prefixList,Fin.val_castAdd,Fin.val_natAdd]
     apply causalWordMultiplier_congr_upto _ _ L
     · intro u b h
-      simp only [rootReplayFactor,List.length_ofFn,dif_pos h,M,decide_eq_true_eq]
+      simp only [rootReplayFactor,List.length_ofFn,dite_eq_left h,M,decide_eq_true_eq]
     · simp
   rw [he]
   exact (measurable_of_finite F).comp (hV.prodMk hM)
@@ -131,7 +133,7 @@ theorem pairingFreshDataCapital_tail {q k : ℕ} (G : AdaptiveMultiheadGambler (
             [] (prefixList (fun i => addressedCell (pairingCellAddress (fun j => f (0,j)) (fun j => f (1,j)))
               (pairingOffset (fun j => f (0,j)) (fun j => f (1,j))) z (N+i)) L)} := by
       ext z
-      simp only [Set.mem_preimage,Set.mem_setOf_eq,E,pairingFreshDataCapital,pairedProductTape_addressed]
+      simp only [Set.mem_preimage,Set.mem_ofPred_eq,E,pairingFreshDataCapital,pairedProductTape_addressed]
     rw [he]
     exact rootReplayCapital_tail _ _ G s p N L T hT
   exact (lintegral_mono hrow).trans_eq (by rw [lintegral_const,measure_univ,mul_one])

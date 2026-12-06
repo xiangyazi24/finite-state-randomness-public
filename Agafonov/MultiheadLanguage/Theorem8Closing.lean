@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Theorem8Claims
+module
+public import Agafonov.MultiheadLanguage.Theorem8Claims
+@[expose] public section
 
 /-!
 # The final comparison stage of the cell-equation recognizer
@@ -54,8 +56,8 @@ private theorem theorem8_closing_control_start (K n : ℕ) (hK : 3 ≤ K) :
       have hnotThree : K - 5 ≠ K - 3 := by omega
       have hnotBefore : ¬ K - 3 ≤ K - 5 + 1 := by omega
       have hafter : K - 3 = K - 5 + 2 := by omega
-      simp only [theorem8PhaseStart, if_neg hnotOne, if_neg hnotTwo,
-        if_neg hnotThree, if_neg hnotBefore, if_pos hafter]
+      simp only [theorem8PhaseStart, ite_eq_right hnotOne, ite_eq_right hnotTwo,
+        ite_eq_right hnotThree, ite_eq_right hnotBefore, ite_eq_left hafter]
 
 /-- At the closing stage the last candidate is at the left endpoint
 of the final unscaled block. -/
@@ -80,8 +82,8 @@ private theorem theorem8_closing_candidate_start (K n : ℕ) (hK : 3 ≤ K) :
       theorem8PhaseStart K n hK (K - 3) ⟨K - 4, by omega⟩ =
           theorem8Block n *
             (1 + theorem8Triangular (K - 3) + (K - 3)) := by
-        simp only [theorem8PhaseStart, if_neg hnotOne, if_neg hnotTwo,
-          if_neg hnotThree, if_pos hbefore]
+        simp only [theorem8PhaseStart, ite_eq_right hnotOne, ite_eq_right hnotTwo,
+          ite_eq_right hnotThree, ite_eq_left hbefore]
         rw [hplus]
       _ = theorem8Block n * midCount K := by
         rw [theorem8_closing_offset K hK]

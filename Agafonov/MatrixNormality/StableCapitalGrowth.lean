@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 open scoped BigOperators
 

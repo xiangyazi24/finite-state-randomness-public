@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.T36CaseZeroTable
-import Agafonov.MatrixNormality.PseudoMixingLengthBound
-import Mathlib.Data.List.Sublists
+module
+public import Agafonov.MatrixNormality.T36CaseZeroTable
+public import Agafonov.MatrixNormality.PseudoMixingLengthBound
+public import Mathlib.Data.List.Sublists
+@[expose] public section
 
 /-!
 # Executable bottom-component certificates for Theorem 36

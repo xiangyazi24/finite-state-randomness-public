@@ -1,11 +1,13 @@
-import Agafonov.Wall1949.WallGreedyOrbit
-import Agafonov.Wall1949.WallGreedyExtremal
-import Mathlib.Analysis.Real.OfDigits
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallGreedyOrbit
+public import Agafonov.Wall1949.WallGreedyExtremal
+public import Mathlib.Analysis.Real.OfDigits
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The real value of Wall's greedy cycle

@@ -1,7 +1,9 @@
-import Agafonov.FiniteKLSupport
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Order.Filter.Finite
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+public import Agafonov.FiniteKLSupport
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+@[expose] public section
 
 /-!
 # KL continuity on faces of a finite probability simplex
@@ -80,7 +82,7 @@ private theorem ADSD_klBits_eventually_formula {b : ℕ}
           ((p n).prob a * Real.log ((p n).prob a / (r n).prob a))) /
             Real.log 2)) := by
   filter_upwards [hsupport] with n hn
-  rw [LetterDistribution.klBits, if_neg]
+  rw [LetterDistribution.klBits, ite_eq_right]
   rintro ⟨a, ha, hz⟩
   exact (ne_of_gt (hn a ha)) hz
 

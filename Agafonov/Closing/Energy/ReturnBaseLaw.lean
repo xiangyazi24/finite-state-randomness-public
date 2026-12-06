@@ -1,8 +1,10 @@
-import Agafonov.Closing.Energy.ReturnFullRates
-import Agafonov.Closing.Energy.ReturnLengthMoments
-import Agafonov.Closing.Energy.ReturnPlantingLaw
-import Agafonov.Closing.Energy.UniformMeanFromReturnRate
-import Agafonov.Closing.Energy.ReturnExpectedRates
+module
+public import Agafonov.Closing.Energy.ReturnFullRates
+public import Agafonov.Closing.Energy.ReturnLengthMoments
+public import Agafonov.Closing.Energy.ReturnPlantingLaw
+public import Agafonov.Closing.Energy.UniformMeanFromReturnRate
+public import Agafonov.Closing.Energy.ReturnExpectedRates
+@[expose] public section
 
 /-!
 # The maximal orbit rate under uniform input

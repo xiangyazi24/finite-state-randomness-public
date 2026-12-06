@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.CappedGapFiniteTransfer
-import Agafonov.Kamae1973.BadSpanBounds
-import Agafonov.Kamae1973.FiniteLimitUtilities
-import Agafonov.Kamae1973.TransferSubsequence
+module
+public import Agafonov.Kamae1973.CappedGapFiniteTransfer
+public import Agafonov.Kamae1973.BadSpanBounds
+public import Agafonov.Kamae1973.FiniteLimitUtilities
+public import Agafonov.Kamae1973.TransferSubsequence
+@[expose] public section
 
 /-!
 # Entropy transfer from capped selector gaps
@@ -125,7 +127,7 @@ private theorem entropy_transfer_above_badSpan_limsup
       ∀ᶠ N : ℕ in Filter.atTop ⊓ Filter.principal S,
         badSpanFraction τ N m (D * m) ≤ y :=
     Filter.Eventually.filter_mono inf_le_left hbadAtTop
-  letI : NeBot (Filter.atTop ⊓ Filter.principal S) :=
+  let : NeBot (Filter.atTop ⊓ Filter.principal S) :=
     restrictedAtTop_neBot hlamProfile.1
   have hgapEntropy :
       Filter.Tendsto

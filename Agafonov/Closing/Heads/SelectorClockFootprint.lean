@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorPhysicalMarkers
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalMarkers
+@[expose] public section
 
 /-!
 # Finite primitive support of capped paired clock blocks

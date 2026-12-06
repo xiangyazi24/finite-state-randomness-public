@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorCycles
+module
+public import Agafonov.Algthermo.SelectorCycles
+@[expose] public section
 
 /-!
 # Two-head selector runs inside a fresh corridor

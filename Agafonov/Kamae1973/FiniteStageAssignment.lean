@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.TypicalMassTransfer
-import Agafonov.Kamae1973.OffsetBlockConcentration
-import Agafonov.Kamae1973.ConditionalBlockRounding
-import Agafonov.Kamae1973.BlockLabelRealization
-import Agafonov.Kamae1973.PaintingParameters
+module
+public import Agafonov.Kamae1973.TypicalMassTransfer
+public import Agafonov.Kamae1973.OffsetBlockConcentration
+public import Agafonov.Kamae1973.ConditionalBlockRounding
+public import Agafonov.Kamae1973.BlockLabelRealization
+public import Agafonov.Kamae1973.PaintingParameters
+@[expose] public section
 
 /-!
 # Selected-block assignment data
@@ -654,7 +656,7 @@ theorem exists_stageAssignmentData {b : ℕ}
     by_contra hnotGood
     have hzero : count (label j) (observed j) = 0 :=
       hcountSupport (observed j) (label j) hnotGood
-    letI : Nonempty {i : SelectedBlock H Q //
+    let : Nonempty {i : SelectedBlock H Q //
         label i = label j ∧ observed i = observed j} :=
       ⟨⟨j, ⟨rfl, rfl⟩⟩⟩
     have hcard :

@@ -1,4 +1,6 @@
-import Agafonov.FSD.StatementsDLLM
+module
+public import Agafonov.FSD.StatementsDLLM
+@[expose] public section
 
 /-!
 # Data and padding slots of rational dilution

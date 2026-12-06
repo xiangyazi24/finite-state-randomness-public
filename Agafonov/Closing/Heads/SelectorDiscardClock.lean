@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorGapTails
+module
+public import Agafonov.Closing.Heads.SelectorGapTails
+@[expose] public section
 
 /-!
 # The discarded clock of a causal selector
@@ -67,9 +69,9 @@ theorem selectorDiscardCount_find {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s : 
     change selectorDiscardCount S s y z T = d
     rw [h,selectorDiscardCount_succ]
     by_cases hb : S.keep (S.run s (selectorCausalWord S s y z t)) = true
-    · rw [if_pos hb] at hT ⊢
+    · rw [ite_eq_left hb] at hT ⊢
       omega
-    · rw [if_neg hb] at hT ⊢
+    · rw [ite_eq_right hb] at hT ⊢
       omega
 
 /-- A physical span whose read states all discard is the word

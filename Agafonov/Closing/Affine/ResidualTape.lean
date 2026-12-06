@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.StageTestSums
+module
+public import Agafonov.Closing.Affine.StageTestSums
+@[expose] public section
 
 /-!
 # The tape of affine residual stages
@@ -217,7 +219,7 @@ noncomputable section
 variable {B : Type*} {z : ℕ → B} {P : B → Prop} {κ : ℝ}
 variable (hκ : 0 < κ) (h : PastVarianceLowerBound z P κ)
 
-private abbrev stage (i : ℕ) := (residualSchedule hκ h i).2
+abbrev stage (i : ℕ) := (residualSchedule hκ h i).2
 
 /-- The physical sampling horizon at each selected stage. -/
 def residualHorizon (i : ℕ) : ℕ := (stage hκ h i).horizon
@@ -308,7 +310,7 @@ theorem residualTape_eq_local {i t : ℕ} (hprev : residualPreceding hκ h i < t
   by_cases hi : residualBlock hκ h i t
   · have hex : ∃ j, residualBlock hκ h j t := ⟨i, hi⟩
     have he := residualBlock_unique hκ h (Classical.choose_spec hex) hi
-    simp only [residualTape, dif_pos hex, he]
+    simp only [residualTape, dite_eq_left hex, he]
   · have hn : ¬ ∃ j, residualBlock hκ h j t := by
       rintro ⟨j, hj⟩
       rcases lt_trichotomy j i with hji | rfl | hij
@@ -316,8 +318,8 @@ theorem residualTape_eq_local {i t : ℕ} (hprev : residualPreceding hκ h i < t
       · exact hi hj
       · exact (residualPreceding_lt_of_block hκ h hj).not_ge
           (ht.trans (horizon_le_preceding hκ h hij))
-    simp only [residualTape, dif_neg hn, localResidual, stageResidual]
-    rw [if_neg]
+    simp only [residualTape, dite_eq_right hn, localResidual, stageResidual]
+    rw [ite_eq_right]
     exact hi
 
 end

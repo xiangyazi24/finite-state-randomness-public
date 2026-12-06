@@ -1,5 +1,14 @@
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.Order.Interval.Finset.Nat
+module
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Measure.CompleteLattice
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Filter
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Module
+public import Mathlib.MeasureTheory.Measure.OuterMeasure
+public import Mathlib.MeasureTheory.Measure.Sum
+public import Mathlib.Order.Interval.Finset.Nat
+@[expose] public section
 
 /-!
 # Lag bands of a signed pairing walk
@@ -66,7 +75,7 @@ theorem pairingLagBand_mass {Ω : Type*} [MeasurableSpace Ω]
   have hsub : {ω | z ≤ Int.natAbs (4*D ω+1) ∧ Int.natAbs (4*D ω+1) < z+4*w} ⊆
       ⋃ d ∈ I, {ω | D ω = d} := by
     intro ω hω
-    simp only [Set.mem_iUnion,Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion,Set.mem_ofPred_eq]
     exact ⟨D ω,pairingLag_mem_candidates hω.1 hω.2,rfl⟩
   calc
     _ ≤ μ (⋃ d ∈ I, {ω | D ω = d}) := measure_mono hsub

@@ -1,12 +1,14 @@
-import Agafonov.Becher.Transducer
-import Agafonov.NivenEquivalence
-import Agafonov.UniformFrequency
-import Agafonov.RealNormality
-import Agafonov.WeightedNormality
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.NivenEquivalence
+public import Agafonov.UniformFrequency
+public import Agafonov.RealNormality
+public import Agafonov.WeightedNormality
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Aligned blocks of a join
@@ -214,12 +216,12 @@ private theorem concatenatedWord_eq_iff {b : ℕ} (r : ℕ)
     constructor
     · funext j
       have hj := congrFun h (⟨j.val, by have hj := j.isLt; omega⟩ : Fin (2 * r))
-      simpa only [concatenatedWord, dif_pos j.isLt] using hj
+      simpa only [concatenatedWord, dite_eq_left j.isLt] using hj
     · funext j
       have hge : ¬ r + j.val < r := by omega
       have hs : r + j.val - r = j.val := by omega
       have hj := congrFun h (⟨r + j.val, by have hj := j.isLt; omega⟩ : Fin (2 * r))
-      simpa only [concatenatedWord, dif_neg hge, hs] using hj
+      simpa only [concatenatedWord, dite_eq_right hge, hs] using hj
   · rintro ⟨rfl, rfl⟩
     rfl
 
@@ -229,10 +231,10 @@ private theorem alignedBlock_halves {b : ℕ}
       concatenatedWord r (alignedBlock r z (i * 2)) (alignedBlock r z (i * 2 + 1)) := by
   funext j
   by_cases h : j.val < r
-  · simp only [alignedBlock, concatenatedWord, dif_pos h]
+  · simp only [alignedBlock, concatenatedWord, dite_eq_left h]
     apply congrArg z
     ring
-  · simp only [alignedBlock, concatenatedWord, dif_neg h]
+  · simp only [alignedBlock, concatenatedWord, dite_eq_right h]
     apply congrArg z
     have hs : r + (j.val - r) = j.val := by omega
     calc
@@ -307,7 +309,7 @@ private theorem evenPart_woven {b : ℕ} (r : ℕ) (c d : Fin r → Fin b) :
   funext j
   have hm : (2 * j.val) % 2 = 0 := by omega
   have hv : (2 * j.val) / 2 = j.val := by omega
-  simp only [evenPart, wovenWord, if_pos hm]
+  simp only [evenPart, wovenWord, ite_eq_left hm]
   exact congrArg c (Fin.ext hv)
 
 private theorem oddPart_woven {b : ℕ} (r : ℕ) (c d : Fin r → Fin b) :
@@ -315,16 +317,16 @@ private theorem oddPart_woven {b : ℕ} (r : ℕ) (c d : Fin r → Fin b) :
   funext j
   have hm : ¬ (2 * j.val + 1) % 2 = 0 := by omega
   have hv : (2 * j.val + 1) / 2 = j.val := by omega
-  simp only [oddPart, wovenWord, if_neg hm]
+  simp only [oddPart, wovenWord, ite_eq_right hm]
   exact congrArg d (Fin.ext hv)
 
 private theorem wovenWord_parts {b : ℕ} (r : ℕ) (w : Fin (2 * r) → Fin b) :
     wovenWord r (evenPart r w) (oddPart r w) = w := by
   funext j
   by_cases h : j.val % 2 = 0
-  · simp only [wovenWord, if_pos h, evenPart]
+  · simp only [wovenWord, ite_eq_left h, evenPart]
     exact congrArg w (Fin.ext (by show 2 * (j.val / 2) = j.val; omega))
-  · simp only [wovenWord, if_neg h, oddPart]
+  · simp only [wovenWord, ite_eq_right h, oddPart]
     exact congrArg w (Fin.ext (by show 2 * (j.val / 2) + 1 = j.val; omega))
 
 /-- Interleaving is a bijective description of the two coordinate words. -/
@@ -341,13 +343,13 @@ private theorem wovenWord_eq_iff {b : ℕ} (r : ℕ) (c d c' d' : Fin r → Fin 
 private theorem join_at_even {b : ℕ} (x y : ℕ → Fin b) (n : ℕ) :
     join x y (2 * n) = x n := by
   unfold join
-  rw [if_pos (show (2 * n) % 2 = 0 by omega),
+  rw [ite_eq_left (show (2 * n) % 2 = 0 by omega),
     show (2 * n) / 2 = n by omega]
 
 private theorem join_at_odd {b : ℕ} (x y : ℕ → Fin b) (n : ℕ) :
     join x y (2 * n + 1) = y n := by
   unfold join
-  rw [if_neg (show ¬ (2 * n + 1) % 2 = 0 by omega),
+  rw [ite_eq_right (show ¬ (2 * n + 1) % 2 = 0 by omega),
     show (2 * n + 1) / 2 = n by omega]
 
 /-- The double-length aligned block of the join is the interleaving of the
@@ -360,12 +362,12 @@ private theorem alignedBlock_join {b : ℕ} (x y : ℕ → Fin b) (r i : ℕ) :
   · have he : i * (2 * r) + j.val = 2 * (i * r + j.val / 2) := by
       rw [show i * (2 * r) = 2 * (i * r) by ring]
       omega
-    simp only [alignedBlock, wovenWord, if_pos h]
+    simp only [alignedBlock, wovenWord, ite_eq_left h]
     rw [he, join_at_even]
   · have he : i * (2 * r) + j.val = 2 * (i * r + j.val / 2) + 1 := by
       rw [show i * (2 * r) = 2 * (i * r) by ring]
       omega
-    simp only [alignedBlock, wovenWord, if_neg h]
+    simp only [alignedBlock, wovenWord, ite_eq_right h]
     rw [he, join_at_odd]
 
 /-- Each joint occurrence is exactly one occurrence of the woven word. -/

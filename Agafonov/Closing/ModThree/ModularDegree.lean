@@ -3,9 +3,11 @@ Adapted from formalcs/circuit-complexity by Saint Wesonga and contributors
 under the Apache License 2.0. This copy changes namespaces and proof code.
 See the third-party notice (docs/THIRD-PARTY.md in the public library) for the license.
 -/
-import Agafonov.Closing.ModThree.BooleanDegree
-import Agafonov.Closing.ModThree.MultilinearMonomialCount
-import Mathlib.Analysis.Real.Sqrt
+module
+public import Agafonov.Closing.ModThree.BooleanDegree
+public import Agafonov.Closing.ModThree.MultilinearMonomialCount
+public import Mathlib.Analysis.Real.Sqrt
+@[expose] public section
 
 namespace Agafonov.Closing.ModThree
 

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussCanonicalSuffix
-import Agafonov.Closing.Holzer2.BussDyadicSuffix
+module
+public import Agafonov.Closing.Holzer2.BussCanonicalSuffix
+public import Agafonov.Closing.Holzer2.BussDyadicSuffix
+@[expose] public section
 
 /-!
 # Canonical-address logarithmic-time reductions

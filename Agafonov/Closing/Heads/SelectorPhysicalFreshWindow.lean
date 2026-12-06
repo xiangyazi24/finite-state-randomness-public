@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorPhysicalTrailerRoots
-import Agafonov.Closing.Heads.SelectorPairedClockRange
-import Agafonov.Closing.Heads.CausalPairCylinderTransfer
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalTrailerRoots
+public import Agafonov.Closing.Heads.SelectorPairedClockRange
+public import Agafonov.Closing.Heads.CausalPairCylinderTransfer
+@[expose] public section
 
 /-!
 # Complete free-label law of a matched fresh physical window

@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.ParityLikelihoodGeneric
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Algthermo.ParityLikelihoodGeneric
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Genericity of concatenated template segments
@@ -108,11 +110,11 @@ theorem parityLikelihood_nested_tape
       rcases le_total (i+1) j with hj | hj
       · exact (hagree (i+1) j i hj hi').symm
       · exact hagree j (i+1) i hj hi
-    rw [prefixList, List.getElem?_ofFn, dif_pos hi]
+    rw [prefixList, List.getElem?_ofFn, dite_eq_left hi]
     change some ((U (i+1))[i]?.getD 0) = (U j)[i]?
     rw [he, List.getElem?_eq_getElem hi]
     rfl
-  · rw [prefixList, List.getElem?_ofFn, dif_neg hi]
+  · rw [prefixList, List.getElem?_ofFn, dite_eq_right hi]
     exact (List.getElem?_eq_none (Nat.le_of_not_gt hi)).symm
 
 private theorem splice_prefix_congr
@@ -131,7 +133,7 @@ private theorem splice_prefix_coords
   intro i hi
   have he := congrArg (fun v : ParityLikelihoodWord => v[i]?) h
   have hs : some (x i) = some (y i) := by
-    simpa only [prefixList, List.getElem?_ofFn, dif_pos hi] using he
+    simpa only [prefixList, List.getElem?_ofFn, dite_eq_left hi] using he
   exact Option.some.inj hs
 
 private theorem splice_count_eq

@@ -1,14 +1,16 @@
-import Agafonov.Algthermo.AffineProbeScores
-import Agafonov.Algthermo.AffineSelection
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.Algthermo.VectorInformation
-import Agafonov.Closing.Affine.IntervalAverages
-import Agafonov.Closing.Affine.WindowPhases
-import Agafonov.Kamae1973.AbramovFiniteEntropyTools
-import Mathlib.Logic.Encodable.Pi
-import Mathlib.Topology.MetricSpace.PiNat
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UnitInterval
+module
+public import Agafonov.Algthermo.AffineProbeScores
+public import Agafonov.Algthermo.AffineSelection
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.Algthermo.VectorInformation
+public import Agafonov.Closing.Affine.IntervalAverages
+public import Agafonov.Closing.Affine.WindowPhases
+public import Agafonov.Kamae1973.AbramovFiniteEntropyTools
+public import Mathlib.Logic.Encodable.Pi
+public import Mathlib.Topology.MetricSpace.PiNat
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UnitInterval
+@[expose] public section
 
 /-!
 # Empirical window laws and activity phases
@@ -80,7 +82,7 @@ theorem windowSampleLaw_map {A B : Type*} [Fintype A] [Fintype B]
   have h₁ := windowSample_mean x (fun a => if f a = b then (1 : ℝ) else 0) N
   have h₂ := windowSample_mean (f ∘ x) (fun a => if a = b then (1 : ℝ) else 0) N
   simp only [Function.comp_apply, mul_ite, mul_zero, mul_one] at h₁ h₂
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true] at h₂
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h₂
   exact h₂.symm.trans h₁
 
 /-- The first marginal of the joint sample law is the sample law of the first coordinate. -/
@@ -93,7 +95,7 @@ theorem windowSampleLaw_fst {A B : Type*} [Fintype A] [Fintype B]
   rw [show Prod.fst ∘ (fun t => (x t, y t)) = x from rfl] at H
   rw [Fintype.sum_prod_type, Finset.sum_comm] at H
   simpa only [finiteFstMarginal, Prod.fst,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true] using H.symm
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true] using H.symm
 
 private theorem sampleLaw_log_mean {A : Type*} [Fintype A] (x : ℕ → A) (N : ℕ) :
     (∑ t ∈ Finset.Icc 1 N, -Real.log (windowSampleLaw x N (x t))) / (N : ℝ) =
@@ -150,11 +152,11 @@ theorem exists_windowSample_limit {A : Type*} [Fintype A] (obs : ℕ → ℕ →
       (∑ a, p a) = 1 ∧ ∀ a, Tendsto
         (fun n => windowSampleLaw (obs (cut (φ n))) (cut (φ n)) a) atTop (𝓝 (p a)) := by
   classical
-  letI : Encodable A := Fintype.toEncodable A
+  let : Encodable A := Fintype.toEncodable A
   let u : ℕ → (A → unitInterval) := fun n a =>
     ⟨windowSampleLaw (obs (cut n)) (cut n) a, frequency_mem_unitInterval _ _⟩
   have hc : IsCompact (Set.univ : Set (A → unitInterval)) := isCompact_univ
-  letI : MetricSpace (A → unitInterval) := PiCountable.metricSpace
+  let : MetricSpace (A → unitInterval) := PiCountable.metricSpace
   obtain ⟨v, _, φ, hφ, hv⟩ :=
     hc.tendsto_subseq (x := u) (fun n => Set.mem_univ (u n))
   let p (a : A) := (v a : ℝ)
@@ -192,8 +194,8 @@ theorem windowSample_projection_limit {A B : Type*} [Fintype A] [Fintype B]
   apply tendsto_finsetSum
   intro a _
   by_cases h : f a = b
-  · simpa only [h, if_true] using hlim a
-  · simpa only [h, if_false] using (tendsto_const_nhds (x := (0 : ℝ)))
+  · simpa only [h, ite_true] using hlim a
+  · simpa only [h, ite_false] using (tendsto_const_nhds (x := (0 : ℝ)))
 
 end
 

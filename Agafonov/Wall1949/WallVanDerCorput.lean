@@ -1,14 +1,16 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Van der Corput's inequality
@@ -43,14 +45,14 @@ private theorem wallPadded_shift (z : ℕ → ℂ) (N H : ℕ)
 private theorem wallPadded_low (z : ℕ → ℂ) (N H : ℕ) {k : ℕ}
     (hk : k < H - 1) : wallPadded z N H k = 0 := by
   unfold wallPadded
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨ha, -⟩
   omega
 
 private theorem wallPadded_high (z : ℕ → ℂ) (N H : ℕ) {k : ℕ}
     (hk : N + H - 1 ≤ k) : wallPadded z N H k = 0 := by
   unfold wallPadded
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨-, hb⟩
   omega
 

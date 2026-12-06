@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FiniteClassPhysicalAtoms
+module
+public import Agafonov.Closing.Heads.FiniteClassPhysicalAtoms
+@[expose] public section
 
 /-!
 # Physical-time atoms for a selector with two fresh inputs
@@ -134,7 +136,7 @@ theorem pairedClassPhysical_atom {Q : Type} (step : Q → (Fin 2 × Fin 2) → Q
       {z | rejoiningPathWeight (finiteClassStep (pairedClassStep step) hD)
         (fun q : D => pairedClassWeight wt q.val) (fun _ => 0) s₀ (prefixList z (2*m)) = y} := by
     ext z
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [← pairedClass_encode_prefix z m]
     have H := pairedClass_weight_of_encode step wt C hC s hs
       (prefixList (fun i => (z (2*i),z (2*i+1))) m)

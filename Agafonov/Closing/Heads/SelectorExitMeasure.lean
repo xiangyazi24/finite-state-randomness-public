@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorExitReplay
-import Agafonov.Closing.Heads.SelectorRankTimes
+module
+public import Agafonov.Closing.Heads.SelectorExitReplay
+public import Agafonov.Closing.Heads.SelectorRankTimes
+@[expose] public section
 
 /-!
 # Capital tails through a fixed selector exit pair
@@ -207,7 +209,7 @@ theorem selectorExitCapital_tail_atRank {q r k : ℕ} (S : Selector (Fin 2) (Fin
     have H := Set.disjoint_left.mp (selectorRankStop_cylinders_disjoint S s _ u.val v.val
       u.property v.property (fun e => h (Subtype.ext e)))
     exact H ((freshQueryTape_word _ _ _).trans hu) ((freshQueryTape_word _ _ _).trans hv)
-  letI : IsProbabilityMeasure μ := by dsimp [μ]; infer_instance
+  let : IsProbabilityMeasure μ := by dsimp [μ]; infer_instance
   have hsum : (∑' v, μ (C v)) ≤ 1 := by
     rw [← measure_iUnion hd (fun v => measurableSet_of_finite_root_read
       (selectorCopyQueries S s g v.val) (C v) (selectorCopyCylinder_finite S s g v.val))]
@@ -217,7 +219,7 @@ theorem selectorExitCapital_tail_atRank {q r k : ℕ} (S : Selector (Fin 2) (Fin
   calc
     _ ≤ μ (⋃ v, A v) := measure_mono hsub
     _ ≤ ∑' v, μ (A v) := measure_iUnion_le _
-    _ ≤ ∑' v, μ (C v)*ENNReal.ofReal (1/T) := ENNReal.tsum_le_tsum hA
+    _ ≤ ∑' v, μ (C v)*ENNReal.ofReal (1/T) := tsum_le_tsum hA
     _ ≤ _ := by
       rw [ENNReal.tsum_mul_right]
       simpa only [one_mul] using mul_le_mul_left hsum (ENNReal.ofReal (1/T))

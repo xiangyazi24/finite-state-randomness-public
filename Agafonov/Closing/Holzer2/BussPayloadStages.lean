@@ -1,7 +1,9 @@
-import Agafonov.Closing.Holzer2.BussBitScan
-import Agafonov.Closing.Holzer2.BussCountedBitScan
-import Agafonov.Closing.Holzer2.BussFiniteTests
-import Agafonov.Closing.Holzer2.BussRulerCopySeries
+module
+public import Agafonov.Closing.Holzer2.BussBitScan
+public import Agafonov.Closing.Holzer2.BussCountedBitScan
+public import Agafonov.Closing.Holzer2.BussFiniteTests
+public import Agafonov.Closing.Holzer2.BussRulerCopySeries
+@[expose] public section
 
 /-!
 # Read the fields of one live-slot payload
@@ -22,34 +24,34 @@ noncomputable section
 `q`. The cap itself signals an invalid state number. -/
 abbrev BussPayloadData (k q : ℕ) := Fin (2 ^ (k + 1)) × Fin (q + 1)
 
-private abbrev PrefixFold (k : ℕ) := Fin (2 ^ (k + 1)) × Fin (2 ^ (k + 1))
-private abbrev StateFold (q : ℕ) := Fin (q + 1) × Fin (q + 1)
+abbrev PrefixFold (k : ℕ) := Fin (2 ^ (k + 1)) × Fin (2 ^ (k + 1))
+abbrev StateFold (q : ℕ) := Fin (q + 1) × Fin (q + 1)
 
-private def payloadPrefixInitial (k : ℕ) (_ : Option Bool) : PrefixFold k :=
+def payloadPrefixInitial (k : ℕ) (_ : Option Bool) : PrefixFold k :=
   let h := Nat.two_pow_pos (k + 1)
   (⟨0, h⟩, ⟨1 % 2 ^ (k + 1), Nat.mod_lt _ h⟩)
 
-private abbrev payloadPrefixStep (k : ℕ) :=
+abbrev payloadPrefixStep (k : ℕ) :=
   bussFiniteResidueStep (2 ^ (k + 1)) (Nat.two_pow_pos (k + 1))
 
-private abbrev payloadPrefixRoutine {t : ℕ} (k : ℕ) (src : Fin (t + 2)) :
+abbrev payloadPrefixRoutine {t : ℕ} (k : ℕ) (src : Fin (t + 2)) :
     BussRoutine 1 t (Fintype.card (Fin (k + 2) × PrefixFold k)) :=
   bussCountedBitScan (k + 1) src (payloadPrefixInitial k) (payloadPrefixStep k)
 
-private def payloadPrefixStage {t : ℕ} (k q : ℕ) (src : Fin (t + 2)) : BussStage (BussPayloadData k q) 1 t where
+def payloadPrefixStage {t : ℕ} (k q : ℕ) (src : Fin (t + 2)) : BussStage (BussPayloadData k q) 1 t where
   control := _
   routine := payloadPrefixRoutine k src
   enter := fun b _ => (payloadPrefixRoutine k src).start b
   finish := fun data s => ((bussCountedBitScanRead (σ := PrefixFold k) (k + 1) s).2.1, data.2)
 
-private def payloadStateInitial (q : ℕ) (_ : Option Bool) : StateFold q :=
+def payloadStateInitial (q : ℕ) (_ : Option Bool) : StateFold q :=
   (0, ⟨min q 1, Nat.lt_succ_of_le (min_le_left _ _)⟩)
 
-private abbrev payloadStateRoutine {t : ℕ} (q : ℕ) (src : Fin (t + 2)) :
+abbrev payloadStateRoutine {t : ℕ} (q : ℕ) (src : Fin (t + 2)) :
     BussRoutine 1 t (Fintype.card (Bool × StateFold q)) :=
   bussBitScan src (payloadStateInitial q) (bussFiniteCutoffStep q) (fun _ => false)
 
-private def payloadStateStage {t : ℕ} (k q : ℕ) (src : Fin (t + 2)) : BussStage (BussPayloadData k q) 1 t where
+def payloadStateStage {t : ℕ} (k q : ℕ) (src : Fin (t + 2)) : BussStage (BussPayloadData k q) 1 t where
   control := _
   routine := payloadStateRoutine q src
   enter := fun b _ => (payloadStateRoutine q src).start b

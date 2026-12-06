@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgHens
+module
+public import Agafonov.Holzer.UnaryAlgHens
+@[expose] public section
 
 /-!
 # Arithmetic of the rotate-and-divide pass (Theorem 17, upper bound)

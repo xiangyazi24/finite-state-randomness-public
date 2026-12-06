@@ -1,7 +1,9 @@
-import Agafonov.Becher.A3Statements
-import Mathlib.Computability.Partrec
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+public import Agafonov.Becher.A3Statements
+public import Mathlib.Computability.Partrec
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Order.Floor.Semiring
+@[expose] public section
 
 /-!
 # Rational cylinder construction and effective statement contracts
@@ -275,12 +277,23 @@ theorem prefixes_lengths (a : ℕ) (ha : 0 < a) (j : ℕ) :
           (j+1+1)/2 ∧
         (child j (prefixes a ha j) (bestLetter a ha j (prefixes a ha j))).2.length =
           (j+1)/2
-      unfold child
+      let p := prefixes a ha j
+      let c := bestLetter a ha j p
+      change (child j p c).1.length = (j+1+1)/2 ∧
+        (child j p c).2.length = (j+1)/2
+      change p.1.length = (j+1)/2 at hx
+      change p.2.length = j/2 at hy
       by_cases h : j % 2 = 0
-      · simp only [if_pos h, List.length_append, List.length_singleton]
-        constructor <;> omega
-      · simp only [if_neg h, List.length_append, List.length_singleton]
-        constructor <;> omega
+      · have he : child j p c = (p.1 ++ [c], p.2) := ite_eq_left h
+        rw [he]
+        change (p.1 ++ [c]).length = (j+1+1)/2 ∧ p.2.length = (j+1)/2
+        simp only [List.length_append, List.length_singleton, hx, hy]
+        omega
+      · have he : child j p c = (p.1, p.2 ++ [c]) := ite_eq_right h
+        rw [he]
+        change p.1.length = (j+1+1)/2 ∧ (p.2 ++ [c]).length = (j+1)/2
+        simp only [List.length_append, List.length_singleton, hx, hy]
+        omega
 
 /-- No default/padding is used: 2i+2 stages have produced at least i+1
 letters on each coordinate. -/

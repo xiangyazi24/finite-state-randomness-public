@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.EntropyIncrements
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.EntropyIncrements
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # One-site masses of positive-entropy binary block families

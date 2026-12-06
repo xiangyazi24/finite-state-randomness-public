@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.BlindFeedback
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Agafonov.Algthermo.BlindFeedback
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # Prefix discrepancies and endpoint correlation across stages

@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.FiniteLawCalculus
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Kamae1973.FiniteLawCalculus
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Stationary internal-window averaging
@@ -351,7 +353,7 @@ private theorem prefix_mass_succ_step {C : Type*}
       apply Finset.sum_congr rfl
       intro v _
       by_cases h : windowFrom 0 hzero v = w
-      · simp only [h, if_pos]
+      · simp only [h, ite_eq_left]
         exact μ.prefix_consistent n v
       · simp [h]
     _ = μ.law r w := by
@@ -421,7 +423,7 @@ private theorem window_mass {C : Type*}
               apply Finset.sum_congr rfl
               intro v _
               by_cases h : windowFrom a har' v = w
-              · simp only [h, if_pos]
+              · simp only [h, ite_eq_left]
                 exact μ.shift_invariant n v
               · simp [h]
             _ = μ.law r w := ih har'

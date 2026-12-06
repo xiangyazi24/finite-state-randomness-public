@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UnaryAlgFinSpec
-import Agafonov.Holzer.UnaryDiagCode
-import Agafonov.Holzer.UnaryDiagCodeEx
-import Agafonov.Holzer.UnaryDiagTotal
+module
+public import Agafonov.Holzer.UnaryAlgFinSpec
+public import Agafonov.Holzer.UnaryDiagCode
+public import Agafonov.Holzer.UnaryDiagCodeEx
+public import Agafonov.Holzer.UnaryDiagTotal
+@[expose] public section
 
 /-!
 # Capacity of the totalized table code (Holzer, Theorem 17)

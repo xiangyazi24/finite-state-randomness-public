@@ -1,6 +1,8 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+module
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Real.Basic
+@[expose] public section
 
 /-!
 # Finite word mass for a causal emission rule
@@ -86,13 +88,13 @@ theorem causalEmitWord_mass {A B : Type*} [Fintype A] [Inhabited A] (p : A → �
   have he : causalEmitWord emit (finiteEmissionDraws v) w.length = w ↔ ∀ i : Fin w.length,
       emit (w.take i.val) (v i) = w[i.val] := by
     rw [causalEmitWord_eq_iff]
-    simp only [finiteEmissionDraws,dif_pos (Fin.isLt _),Fin.eta]
+    simp only [finiteEmissionDraws,dite_eq_left (Fin.isLt _),Fin.eta]
   by_cases hv : causalEmitWord emit (finiteEmissionDraws v) w.length = w
-  · rw [if_pos hv,mul_one]
-    exact Finset.prod_congr rfl (fun i _ => (if_pos (he.mp hv i)).symm)
-  · rw [if_neg hv,mul_zero]
+  · rw [ite_eq_left hv,mul_one]
+    exact Finset.prod_congr rfl (fun i _ => (ite_eq_left (he.mp hv i)).symm)
+  · rw [ite_eq_right hv,mul_zero]
     obtain ⟨i,hi⟩ := not_forall.mp (fun h => hv (he.mpr h))
-    exact (Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)).symm
+    exact (Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)).symm
 
 end
 end Agafonov.Closing.Heads

@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.CaseTwoLiveDecay
-import Agafonov.MatrixNormality.NormalMatrixConvergence
-import Agafonov.MatrixNormality.SupportAutomaton
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.Normality
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.CaseTwoLiveDecay
+public import Agafonov.MatrixNormality.NormalMatrixConvergence
+public import Agafonov.MatrixNormality.SupportAutomaton
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.Normality
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Positive limiting mass in the zero-risk case

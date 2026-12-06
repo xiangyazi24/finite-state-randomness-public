@@ -3,9 +3,11 @@ Copyright (c) 2026 lean-canny contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import Agafonov.Closing.Bcg2.Canny.Syntax
-import Agafonov.Closing.Bcg2.Canny.Data
-import Agafonov.Closing.Bcg2.Canny.BinaryNatCode
+module
+public import Agafonov.Closing.Bcg2.Canny.Syntax
+public import Agafonov.Closing.Bcg2.Canny.Data
+public import Agafonov.Closing.Bcg2.Canny.BinaryNatCode
+@[expose] public section
 
 /-!
 Source: lean-canny, commit 970f28a5ecefc1327402ade16c068aa4b1b2c183,

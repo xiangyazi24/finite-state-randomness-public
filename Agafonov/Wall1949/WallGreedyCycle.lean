@@ -1,9 +1,11 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Nat.Find
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Wall1949
 
@@ -28,10 +30,10 @@ open scoped BigOperators
 
 /-- The lower representative in a pair of states separated by half
 the modulus. -/
-private def wallLow (H : ℕ) (p : Fin (2 * H)) : ℕ :=
+def wallLow (H : ℕ) (p : Fin (2 * H)) : ℕ :=
   if p.val < H then p.val else p.val - H
 
-private theorem wallLow_lt (H : ℕ) (p : Fin (2 * H)) :
+theorem wallLow_lt (H : ℕ) (p : Fin (2 * H)) :
     wallLow H p < H := by
   unfold wallLow
   split_ifs with hp
@@ -88,14 +90,14 @@ private theorem wallLow_parentLow (H : ℕ) (p : Fin (2 * H)) :
     wallLow H (wallParentLow H p) = wallLow H p := by
   change (if wallLow H p < H then wallLow H p
     else wallLow H p - H) = wallLow H p
-  rw [if_pos (wallLow_lt H p)]
+  rw [ite_eq_left (wallLow_lt H p)]
 
 private theorem wallLow_parentHigh (H : ℕ) (p : Fin (2 * H)) :
     wallLow H (wallParentHigh H p) = wallLow H p := by
   have hnot : ¬ wallLow H p + H < H := by omega
   change (if wallLow H p + H < H then wallLow H p + H
     else wallLow H p + H - H) = wallLow H p
-  rw [if_neg hnot]
+  rw [ite_eq_right hnot]
   omega
 
 /-- Every doubled state has precisely its lower and upper
@@ -173,7 +175,7 @@ private theorem wallEven_fiber_exhaust (H : ℕ)
 the current state. Its successor chooses the odd branch exactly
 when that candidate is absent from the recorded past.
 Wall (1949), Section 4, Theorem 9. -/
-private def wallGreedyRecord (H : ℕ) (hH : 0 < H) :
+def wallGreedyRecord (H : ℕ) (hH : 0 < H) :
     ℕ → Fin (2 * H) × Finset (Fin (2 * H))
   | 0 =>
       let z : Fin (2 * H) := ⟨0, by omega⟩
@@ -266,7 +268,7 @@ private theorem wallGreedy_one (n : ℕ) :
     rw [wallGreedyVisited_zero]
     simpa only [Finset.mem_singleton] using hodd
   change (wallGreedy n (0 + 1)).val = 1
-  rw [wallGreedy_step, if_neg hnot, wallOdd_val]
+  rw [wallGreedy_step, ite_eq_right hnot, wallOdd_val]
   simp [wallGreedy_zero, wallLow]
 
 /-- Before the first repetition, every visited nonzero even
@@ -294,7 +296,7 @@ theorem wallGreedy_two_parents (n b j : ℕ)
         wallGreedyVisited n (j - 1)
   · have hyEven :
         wallGreedy n j = wallEven H (wallGreedy n (j - 1)) := by
-      simpa only [H, if_pos hchoose] using hstep
+      simpa only [H, ite_eq_left hchoose] using hstep
     obtain ⟨t, htLe, htOdd⟩ :=
       (wallGreedyVisited_iff n (j - 1)
         (wallOdd H (wallGreedy n (j - 1)))).mp hchoose
@@ -321,12 +323,12 @@ theorem wallGreedy_two_parents (n b j : ℕ)
       intro hmem
       have hEvenAt :
           wallGreedy n t = wallEven H (wallGreedy n (t - 1)) := by
-        simpa only [H, if_pos hmem] using htStep
+        simpa only [H, ite_eq_left hmem] using htStep
       exact (wallOdd_ne_even H (wallGreedy n (j - 1))
         (wallGreedy n (t - 1))) (htOdd.symm.trans hEvenAt)
     have hOddAt :
         wallGreedy n t = wallOdd H (wallGreedy n (t - 1)) := by
-      simpa only [H, if_neg htNot] using htStep
+      simpa only [H, ite_eq_right htNot] using htStep
     have hEqualEven :
         wallEven H (wallGreedy n (j - 1)) =
           wallEven H (wallGreedy n (t - 1)) :=
@@ -340,7 +342,7 @@ theorem wallGreedy_two_parents (n b j : ℕ)
       hEqualEven.symm.trans hyEven.symm, hDistinct⟩
   · have hyOdd :
         wallGreedy n j = wallOdd H (wallGreedy n (j - 1)) := by
-      simpa only [H, if_neg hchoose] using hstep
+      simpa only [H, ite_eq_right hchoose] using hstep
     obtain ⟨p, hp⟩ := heven
     exact ((wallOdd_ne_even H (wallGreedy n (j - 1)) p)
       (hyOdd.symm.trans hp.symm)).elim
@@ -359,11 +361,11 @@ private theorem wallGreedy_repeat_even (n b a : ℕ)
         wallGreedyVisited n (b - 1)
   · have h : wallGreedy n b =
         wallEven H (wallGreedy n (b - 1)) := by
-      simpa only [H, if_pos hOld] using hs
+      simpa only [H, ite_eq_left hOld] using hs
     exact h.symm
   · have hOdd : wallGreedy n b =
         wallOdd H (wallGreedy n (b - 1)) := by
-      simpa only [H, if_neg hOld] using hs
+      simpa only [H, ite_eq_right hOld] using hs
     have hmem :
         wallOdd H (wallGreedy n (b - 1)) ∈
           wallGreedyVisited n (b - 1) :=
@@ -493,9 +495,9 @@ theorem wallGreedy_step_mod (n j : ℕ) :
   rw [wallGreedy_step]
   by_cases h : wallOdd (2 ^ (n - 1)) (wallGreedy n j) ∈
       wallGreedyVisited n j
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     exact wallEven_val_mod (2 ^ (n - 1)) hH (wallGreedy n j)
-  · rw [if_neg h, if_neg h]
+  · rw [ite_eq_right h, ite_eq_right h]
     exact wallOdd_val_mod (2 ^ (n - 1)) hH (wallGreedy n j)
 
 /-- Repeatedly append a zero bit to a residue by doubling
@@ -527,7 +529,7 @@ private theorem wallEvenIter_val (H : ℕ) (hH : 0 < H)
           congr 1
           ring
 
-private theorem wallModulus_eq_pow (n : ℕ) (hn : 1 ≤ n) :
+theorem wallModulus_eq_pow (n : ℕ) (hn : 1 ≤ n) :
     2 * 2 ^ (n - 1) = 2 ^ n := by
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k + 1 := by
     cases n with

@@ -1,5 +1,7 @@
-import Agafonov.FSD.GaleCounting
-import Agafonov.FSD.AccountCapital
+module
+public import Agafonov.FSD.GaleCounting
+public import Agafonov.FSD.AccountCapital
+@[expose] public section
 
 /-!
 # Dimension of sets of binary streams

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlockReplay
-import Agafonov.Closing.Heads.ParityShielding
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+public import Agafonov.Closing.Heads.BlockReplay
+public import Agafonov.Closing.Heads.ParityShielding
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-!
 # Multiplier tails from a fair leader window
@@ -29,7 +31,7 @@ private theorem measure_finite_profile_bad {Ω A B : Type*}
   have he : {ω | Y ω ∈ bad (X ω)} =
       ⋃ x : A, ⋃ y ∈ bad x, {ω | X ω = x ∧ Y ω = y} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · intro h
       exact ⟨X ω,Y ω,h,rfl,rfl⟩
@@ -128,11 +130,11 @@ theorem blockTrace_tail_of_uniform_window {Ω : Type*} [MeasurableSpace Ω]
   let pad (v : A) (t : ℕ) : Fin 2 := if ht : t ∈ oldReadWindow N L p then v ⟨t,ht⟩ else 0
   let bad (v : A) := (Finset.univ : Finset (Fin L → Fin 2)).filter (fun w =>
     T ≤ (blockTrace G (prefixList (pad v) N) s p (List.ofFn w)).factors.prod)
-  have hX : Measurable X := measurable_pi_lambda _ (fun i => hx i.val)
+  have hX : Measurable X := Measurable.of_eval (fun i => hx i.val)
   have he : {ω | T ≤ (blockTrace G (prefixList (x ω) N) s p
       (prefixList (fun i => x ω (N + i)) L)).factors.prod} = {ω | Y ω ∈ bad (X ω)} := by
     ext ω
-    simp only [Set.mem_setOf_eq, bad, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [Set.mem_ofPred_eq, bad, Finset.mem_filter, Finset.mem_univ, true_and]
     change T ≤ (blockTrace G (prefixList (x ω) N) s p (List.ofFn (Y ω))).factors.prod ↔ _
     have H := blockTrace_local G (prefixList (x ω) N) (prefixList (pad (X ω)) N)
       (by simp) s p (List.ofFn (Y ω)) (by
@@ -173,7 +175,7 @@ theorem parityTape_blockTrace_tail {d q k : ℕ} (hd : 0 < d) (a : ℕ → ℝ)
   intro v w
   let word (t : ℕ) : Fin 2 := if ht : t ∈ old then v ⟨t,ht⟩ else
     if ht : t-N < L then w ⟨t-N,ht⟩ else 0
-  have hold (t : ℕ) (ht : t ∈ old) : word t = v ⟨t,ht⟩ := dif_pos ht
+  have hold (t : ℕ) (ht : t ∈ old) : word t = v ⟨t,ht⟩ := dite_eq_left ht
   have hleader (t : ℕ) (ht : t ∈ leader) : word t = w ⟨t-N, by
       have h := Finset.mem_Ico.mp ht
       omega⟩ := by

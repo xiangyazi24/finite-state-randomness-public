@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36PolynomialConditions
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Small witnesses for the finite cases

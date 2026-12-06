@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AdaptiveTrialCapital
-import Agafonov.Algthermo.AdaptiveTrailerCandidates
-import Agafonov.AdaptiveEmbedding
+module
+public import Agafonov.Algthermo.AdaptiveTrialCapital
+public import Agafonov.Algthermo.AdaptiveTrailerCandidates
+public import Agafonov.AdaptiveEmbedding
+@[expose] public section
 
 /-!
 # Trial betting with one physical trailer

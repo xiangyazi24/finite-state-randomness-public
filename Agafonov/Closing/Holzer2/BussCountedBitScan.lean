@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussComposition
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+@[expose] public section
 
 /-!
 # Fixed-width Buss scans
@@ -15,7 +17,7 @@ noncomputable section
 
 variable {g T : ℕ} {σ : Type} [Fintype σ]
 
-private def fixedScanCode (K : ℕ) (σ : Type) [Fintype σ] :
+def fixedScanCode (K : ℕ) (σ : Type) [Fintype σ] :
     Fin (K + 1) × σ ≃ Fin (Fintype.card (Fin (K + 1) × σ)) :=
   Fintype.equivFin _
 
@@ -24,14 +26,14 @@ def bussCountedBitScanRead (K : ℕ) (s : Fin (Fintype.card (Fin (K + 1) × σ))
     Fin (K + 1) × σ :=
   (fixedScanCode K σ).symm s
 
-private def fixedScanPrevious {K : ℕ} (remaining : Fin (K + 1)) : Fin (K + 1) :=
+def fixedScanPrevious {K : ℕ} (remaining : Fin (K + 1)) : Fin (K + 1) :=
   ⟨remaining.val - 1, (Nat.sub_le _ _).trans_lt remaining.isLt⟩
 
-private def fixedScanMoves (tape : Fin (T + 2)) (seen : Fin (T + 2) → Option (Bool ⊕ Fin g)) :
+def fixedScanMoves (tape : Fin (T + 2)) (seen : Fin (T + 2) → Option (Bool ⊕ Fin g)) :
     Fin (T + 2) → Option (Bool ⊕ Fin g) × Move :=
   fun i => (seen i, if i = tape then .right else .stay)
 
-private def fixedScanTable (K : ℕ) (tape : Fin (T + 2)) (step : σ → Bool → σ)
+def fixedScanTable (K : ℕ) (tape : Fin (T + 2)) (step : σ → Bool → σ)
     (control : Fin (K + 1) × σ) (seen : Fin (T + 2) → Option (Bool ⊕ Fin g)) :
     Option (Fin (Fintype.card (Fin (K + 1) × σ)) ×
       (Fin (T + 2) → Option (Bool ⊕ Fin g) × Move)) :=
@@ -99,7 +101,7 @@ private theorem fixedScanStep (K : ℕ) (tape : Fin (T + 2)) (initial : Option B
       some (bussCountedBitScanConfig K tape initial step heads cells (pos + 1)
         (fixedScanPrevious remaining) (step state b)) := by
   rw [bussStep, fixedScanAction]
-  simp only [fixedScanTable, if_neg hremaining, Function.update_self, hb, Option.map_some]
+  simp only [fixedScanTable, ite_eq_right hremaining, Function.update_self, hb, Option.map_some]
   apply congrArg some
   refine fixedConfig_eq ?_ ?_ ?_
   · rfl
@@ -108,8 +110,8 @@ private theorem fixedScanStep (K : ℕ) (tape : Fin (T + 2)) (initial : Option B
       Function.update heads tape (pos + 1) i
     by_cases hi : i = tape
     · subst i
-      simp only [if_true, Function.update_self, Move.apply]
-    · simp only [if_neg hi, Function.update_of_ne hi, Move.apply]
+      simp only [ite_true, Function.update_self, Move.apply]
+    · simp only [ite_eq_right hi, Function.update_of_ne hi, Move.apply]
   · funext i
     exact Function.update_eq_self _ _
 

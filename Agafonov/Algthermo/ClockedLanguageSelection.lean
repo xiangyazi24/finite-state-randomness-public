@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.ObservationSelection
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.ObservationSelection
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite accepted classes and autonomous-clock wagers
@@ -64,12 +66,11 @@ theorem acceptedQuotientFinset_mem {α : Type*}
     (u : List α) :
     residual L u ∈ acceptedQuotientFinset L hL ↔ u ∈ L := by
   classical
-  change residual L u ∈ hL.toFinset ↔ u ∈ L
-  rw [Set.Finite.mem_toFinset]
-  exact accepted_quotient_iff L u
+  have hFinite : (residual L '' L).Finite := hL
+  exact hFinite.mem_toFinset.trans (accepted_quotient_iff L u)
 
 /-- One observation step from each state in a finite bank. -/
-private def advanceStates {Q A : Type*} [Fintype A]
+def advanceStates {Q A : Type*} [Fintype A]
     [DecidableEq Q] (step : Q → A → Q)
     (S : Finset Q) : Finset Q :=
   S.biUnion (fun q => (Finset.univ : Finset A).image (step q))
@@ -83,7 +84,7 @@ private theorem advanceStates_mem {Q A : Type*} [Fintype A]
   exact ⟨q, hq, Finset.mem_image.mpr ⟨a, Finset.mem_univ _, rfl⟩⟩
 
 /-- States reached after exactly the prescribed number of observations. -/
-private def statesAfter {Q A : Type*} [Fintype A]
+def statesAfter {Q A : Type*} [Fintype A]
     [DecidableEq Q] (step : Q → A → Q)
     (S : Finset Q) : ℕ → Finset Q
   | 0 => S
@@ -108,7 +109,7 @@ theorem statesAfter_contains {Q A : Type*} [Fintype A]
       simpa [List.foldl_append] using hnext
 
 /-- A fixed observation window has finitely many possible virtual states. -/
-private def statesWithin {Q A : Type*} [Fintype A]
+def statesWithin {Q A : Type*} [Fintype A]
     [DecidableEq Q] (step : Q → A → Q)
     (S : Finset Q) (k : ℕ) : Finset Q :=
   (Finset.range (k + 1)).biUnion (statesAfter step S)

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SquareBlockRates
-import Mathlib.Data.Countable.Basic
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+module
+public import Agafonov.Closing.Heads.SquareBlockRates
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+@[expose] public section
 
 /-!
 # Countable intersection over finite adaptive machines
@@ -45,7 +47,7 @@ theorem ae_dimensionNormal_of_square_log_gains {Ω : Type*} [MeasurableSpace Ω]
             (1 / ((m : ℝ) + 1)) * (2*(k : ℝ)+1) := by
     apply ae_all_iff.mpr
     intro q
-    letI := adaptiveGambler_countable q (h-1)
+    let := adaptiveGambler_countable q (h-1)
     apply ae_all_iff.mpr
     intro G
     by_cases hp : ∀ s b, 0 < G.bet s b

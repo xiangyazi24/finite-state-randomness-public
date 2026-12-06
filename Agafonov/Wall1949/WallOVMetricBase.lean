@@ -1,12 +1,14 @@
-import Agafonov.Wall1949.WallOVMetricStatements
-import Agafonov.Wall1949.WallOVMetricBasePhase
-import Agafonov.Wall1949.WallOVSquare
-import Agafonov.Wall1949.WallFourierConverse
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallOVMetricStatements
+public import Agafonov.Wall1949.WallOVMetricBasePhase
+public import Agafonov.Wall1949.WallOVSquare
+public import Agafonov.Wall1949.WallFourierConverse
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Metric distribution of powers in Wall's interval
@@ -280,7 +282,7 @@ theorem metric_base_powers : MetricBasePowers := by
   have hμ : IsProbabilityMeasure μ := by
     dsimp [μ]
     exact metricBase_isProbability
-  letI : IsProbabilityMeasure μ := hμ
+  let : IsProbabilityMeasure μ := hμ
   have hEach (h : ℤ) :
       ∀ᵐ β ∂μ, h ≠ 0 →
         Tendsto

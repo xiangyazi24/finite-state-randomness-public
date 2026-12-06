@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AffineGambling
+module
+public import Agafonov.Algthermo.AffineGambling
+@[expose] public section
 
 /-!
 # Exact affine coordinates of a periodic positional clock

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.PackedSimulation
-import Agafonov.Closing.Holzer2.PaddingStart
+module
+public import Agafonov.Closing.Holzer2.PackedSimulation
+public import Agafonov.Closing.Holzer2.PaddingStart
+@[expose] public section
 
 /-!
 # Two-head simulation on an exponentially padded unary word
@@ -19,7 +21,7 @@ noncomputable section
 private abbrev PaddedMark := HolzerTapeSym (Fin 1)
 private abbrev PaddedState (k q : ℕ) := Fin q × HolzerView (Fin 1) k
 
-local instance twoHeadPaddingSymbolFintype : Fintype PaddedMark := holzerPackTapeFintype (Fin 1)
+local instance twoHeadPaddingSymbolFintype : Fintype (HolzerTapeSym (Fin 1)) := holzerPackTapeFintype (Fin 1)
 
 private def paddedWord (r : ℕ) : List (Fin 1) := List.replicate (2 ^ r) 0
 
@@ -36,16 +38,16 @@ private theorem paddedCoord_read {x : List (Fin 1)} {p : Fin (x.length + 2)}
     {m : PaddedMark} {v : ℕ} (hv : v < x.length)
     (h : paddedCoord x.length m p.val v) : m = HolzerRead x p := by
   cases m with
-  | left => rw [HolzerRead, dif_pos h.1]
+  | left => rw [HolzerRead, dite_eq_left h.1]
   | right =>
     have he := h.1
     have hleft : p.val ≠ 0 := by omega
-    rw [HolzerRead, dif_neg hleft, dif_pos he]
+    rw [HolzerRead, dite_eq_right hleft, dite_eq_left he]
   | letter a =>
     have he : p.val = v + 1 := h
     have hleft : p.val ≠ 0 := by omega
     have hright : p.val ≠ x.length + 1 := by omega
-    rw [HolzerRead, dif_neg hleft, dif_neg hright]
+    rw [HolzerRead, dite_eq_right hleft, dite_eq_right hright]
     exact congrArg HolzerTapeSym.letter (Subsingleton.elim _ _)
 
 private def paddedRightMark (m : PaddedMark) (f : Bool) : PaddedMark :=
@@ -74,7 +76,7 @@ private theorem paddedCoord_right {U p p' x y : ℕ} {m : PaddedMark} {f : Bool}
     have ha : HolzerTapeSym.letter a ≠ .left := by
       intro he
       cases he
-    rw [paddedRightMark, if_neg ha]
+    rw [paddedRightMark, ite_eq_right ha]
     have hpos : p = x + 1 := h
     cases f
     · change y + 0 = x + 1 at hbal
@@ -103,7 +105,7 @@ private theorem paddedCoord_left {U p p' x y : ℕ} {m : PaddedMark} {f : Bool}
     have ha : HolzerTapeSym.letter a ≠ .right := by
       intro he
       cases he
-    rw [paddedLeftMark, if_neg ha]
+    rw [paddedLeftMark, ite_eq_right ha]
     have hpos : p = x + 1 := h
     cases f
     · change y + 1 = x + 0 at hbal
@@ -276,14 +278,14 @@ private theorem ct_twoHeadPaddedAction {k q b r : ℕ} (hb : k < b) {w : List Bo
   have hinit : I 0 s.2 c := by
     obtain ⟨ds, hs, hcoord⟩ := hc
     refine ⟨ds, hs, fun i => ?_⟩
-    simpa only [Nat.not_lt_zero, if_false] using hcoord i
+    simpa only [Nat.not_lt_zero, ite_false] using hcoord i
   have hstep (i : Fin k) (view : HolzerView (Fin 1) k) (z : Fin 2 → ℕ)
       (hi : I i.val view z) :
       CTr w (paddedMoveStep hb a.2 i view) z (I (i.val + 1)) := by
     obtain ⟨ds, hs, hcoords⟩ := hi
     have hcurrent : paddedCoord (2 ^ r) (view i) (p.pos i).val
         (groupTrack (packedTrack hb i) ds) := by
-      simpa only [lt_irrefl, if_false] using hcoords i
+      simpa only [lt_irrefl, ite_false] using hcoords i
     have hview := paddedRead_mark hb i (view i) (p.pos i) ds hs.1 hcurrent
     have hlegal := hmove.1.2 i
     unfold paddedMoveStep
@@ -294,7 +296,7 @@ private theorem ct_twoHeadPaddedAction {k q b r : ℕ} (hb : k < b) {w : List Bo
     refine ct_ret ⟨es, hv, fun j => ?_⟩
     by_cases he : j = i
     · subst j
-      simpa only [Function.update_self, Nat.lt_succ_self, if_true] using hcoord
+      simpa only [Function.update_self, Nat.lt_succ_self, ite_true] using hcoord
     · have hne : j.val ≠ i.val := fun h => he (Fin.ext h)
       have hlt : j.val < i.val + 1 ↔ j.val < i.val := by omega
       simpa only [Function.update_of_ne he, hlt, hframe j he] using hcoords j
@@ -304,7 +306,7 @@ private theorem ct_twoHeadPaddedAction {k q b r : ℕ} (hb : k < b) {w : List Bo
   rintro view z _ ⟨ds, hz, hcoords⟩
   refine ct_ret ⟨hmove.2.1.symm, ds, hz, fun i => ?_⟩
   have hi := hcoords i
-  rwa [if_pos i.isLt] at hi
+  rwa [ite_eq_left i.isLt] at hi
 
 private theorem twoHeadPaddedMacros {k q b : ℕ} (hb : k < b) (r : ℕ) (w : List Bool)
     (M : HolzerMachine (Fin 1) k q) :

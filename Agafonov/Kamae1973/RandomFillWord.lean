@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.RandomFillAllTimes
-import Agafonov.Kamae1973.ExpectedFillFrequency
+module
+public import Agafonov.Kamae1973.RandomFillAllTimes
+public import Agafonov.Kamae1973.ExpectedFillFrequency
+@[expose] public section
 
 /-!
 # One-word frequencies for the random fill

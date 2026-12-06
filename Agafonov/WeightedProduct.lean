@@ -1,5 +1,7 @@
-import Agafonov.NivenCounts
-import Agafonov.FiniteVariance
+module
+public import Agafonov.NivenCounts
+public import Agafonov.FiniteVariance
+@[expose] public section
 
 /-! Finite product probabilities and concentration, without full support. -/
 namespace Agafonov

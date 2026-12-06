@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36SymbolicMatrix
-import Agafonov.MatrixNormality.T36SemanticElimination
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Matrix.Mul
+module
+public import Agafonov.MatrixNormality.T36SymbolicMatrix
+public import Agafonov.MatrixNormality.T36SemanticElimination
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Matrix.Mul
+@[expose] public section
 
 /-!
 # Symbolic stationary rows for Theorem 36

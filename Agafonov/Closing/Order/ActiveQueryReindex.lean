@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.ActiveQueryMoments
+module
+public import Agafonov.Closing.Order.ActiveQueryMoments
+@[expose] public section
 
 /-!
 # Reindexing the moments of disjoint group queries
@@ -51,7 +53,7 @@ private theorem queriedWord_reindex {J I H K A : Type*} [Fintype J] [DecidableEq
     rwa [queryFiber_reindex L φ hφ hi]
   · have Hk' : k ∉ queriedSlots (φ ∘ L) slot (φ i) := by
       rwa [queriedSlots_reindex L slot φ hφ hi]
-    rw [queriedWord, dif_neg Hk', queriedWord, dif_neg Hk]
+    rw [queriedWord, dite_eq_right Hk', queriedWord, dite_eq_right Hk]
 
 /-- The cylinder moment can be written on a symbolic label set whenever
 its evaluation is injective on the queried labels. -/

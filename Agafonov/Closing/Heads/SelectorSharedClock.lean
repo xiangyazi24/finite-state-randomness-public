@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorPairedRoots
-import Agafonov.Closing.Heads.SelectorMarkedParity
-import Agafonov.Closing.Heads.MarkedMacroStop
+module
+public import Agafonov.Closing.Heads.SelectorPairedRoots
+public import Agafonov.Closing.Heads.SelectorMarkedParity
+public import Agafonov.Closing.Heads.MarkedMacroStop
+@[expose] public section
 
 /-!
 # Shared indices and marked physical words of the free selector
@@ -35,7 +37,7 @@ theorem selectorSharedWord_length {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (s :
     (selectorSharedWord R s p w).length = (selectorFreeCount R s w+1)/2 := by
   unfold selectorSharedWord
   rw [selectorMarkedParity_tags]
-  simp only [if_true,selectorParitySplit_lengths,List.length_map]
+  simp only [ite_true,selectorParitySplit_lengths,List.length_map]
   rfl
 
 /-- A leader query is a common root exactly when it is retained at
@@ -53,17 +55,17 @@ theorem selectorPairedLeader_shared_iff {q : ℕ} (R : SelectionRule 2 1 (Fin q)
     else .inr z.discarded)) = .inl i ↔ R.accepts z.vertex.1 = true ∧
       z.kept%2 = p.toNat ∧ (selectorSharedWord R s p w).length = i
   by_cases h : R.accepts z.vertex.1 = true
-  · rw [if_pos h,selectorPairedRoot]
+  · rw [ite_eq_left h,selectorPairedRoot]
     by_cases hp : z.kept%2 = p.toNat
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       have hi : z.kept/2 = (selectorSharedWord R s p w).length := by
         rw [selectorSharedWord_length,hcount]
         rw [hcount] at hp
         cases hpar : p <;> simp only [hpar,Bool.toNat_false,Bool.toNat_true] at hp ⊢ <;> omega
       simp only [Sum.inl.injEq,h,hp,true_and,hi]
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       simp only [Sum.inr_ne_inl,h,hp,true_and,false_and]
-  · rw [if_neg h,selectorPairedRoot]
+  · rw [ite_eq_right h,selectorPairedRoot]
     simp [h]
 
 /-- A prescribed pre-read designated-rank boundary has consumed an
@@ -103,12 +105,12 @@ theorem selectorSharedStop_iff {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (s : Fi
   have hcount : z.kept = p.toNat+selectorFreeCount R s w := hp.2
   rw [h₁,h₂,hcount]
   by_cases hc : selectorFreeCount R s w%2 = 0
-  · simp only [hc,if_true,beq_self_eq_true,Bool.and_true]
+  · simp only [hc,ite_true,beq_self_eq_true,Bool.and_true]
     apply and_congr_right
     intro _
     omega
   · have hn : ((!p) == p) = false := by cases p <;> rfl
-    rw [if_neg hc,hn]
+    rw [ite_eq_right hc,hn]
     simp only [Bool.and_false,Bool.false_eq_true,false_and]
     constructor
     · simp
@@ -146,7 +148,7 @@ theorem selectorSharedStop_exit {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (s : F
     change ((selectorParityLift (selectorFreeControl R)).run (s,p) w).2 = p
     rw [selectorParityLift_run_snd]
     change (if selectorFreeCount R s w%2 = 0 then p else !p) = p
-    rw [if_pos hpar]
+    rw [ite_eq_left hpar]
 
 /-- A shared query in the physical history prescribes exactly the
 corresponding letter of its common tag word. -/
@@ -175,7 +177,7 @@ theorem selectorSharedQuery_value {q : ℕ} (R : SelectionRule 2 1 (Fin q))
       markedTagWord M.step M.keep Prod.fst (s,p) u ++
         (w[i.val].1 :: markedTagWord M.step M.keep Prod.fst
           (M.step (u.foldl M.step (s,p)) w[i.val]) trail) := by
-    conv_lhs => rw [hw,markedTagWord_append,markedTagWord,if_pos hmark]
+    conv_lhs => rw [hw,markedTagWord_append,markedTagWord,ite_eq_left hmark]
   change (markedTagWord M.step M.keep Prod.fst (s,p) w)[j]? = _
   change (markedTagWord M.step M.keep Prod.fst (s,p) u).length = j at hlen
   rw [htag,List.getElem?_append_right hlen.le,hlen,Nat.sub_self]

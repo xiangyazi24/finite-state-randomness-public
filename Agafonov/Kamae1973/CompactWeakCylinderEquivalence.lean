@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.CompactProductMarginal
-import Agafonov.Kamae1973.CompactPrefixApproximation
-import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.CompactProductMarginal
+public import Agafonov.Kamae1973.CompactPrefixApproximation
+public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Equivalence of finite-window and weak-orbit normality
@@ -138,7 +140,7 @@ private theorem compactWeakNormal_of_normal
     exact hG.comp hprefix
   let μ : Measure (ℕ → X) :=
     Measure.infinitePi (fun _ : ℕ => P)
-  letI : IsProbabilityMeasure μ := by
+  let : IsProbabilityMeasure μ := by
     dsimp [μ]
     infer_instance
   let L : ℝ := ∫ ω : ℕ → X, F ω ∂μ

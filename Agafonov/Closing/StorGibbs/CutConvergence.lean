@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.MatchingObservations
-import Agafonov.Closing.StorGibbs.SmallWordMass
+module
+public import Agafonov.Closing.StorGibbs.MatchingObservations
+public import Agafonov.Closing.StorGibbs.SmallWordMass
+@[expose] public section
 
 /-!
 # Fixed-cut convergence for matching hidden Markov laws

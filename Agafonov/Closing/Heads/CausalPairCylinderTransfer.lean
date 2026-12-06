@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.CausalPairCylinders
-import Agafonov.Closing.Heads.FairRootQueryComparison
+module
+public import Agafonov.Closing.Heads.CausalPairCylinders
+public import Agafonov.Closing.Heads.FairRootQueryComparison
+@[expose] public section
 
 /-!
 # Physical cylinder comparison for a pair of stopped readers
@@ -23,7 +25,7 @@ theorem causalPairWord_measurable {I : Type*} (L : List (Fin 2 × Fin 2) → I)
       ⋂ i : Fin w.length ⊕ Fin w.length,
         (fun z : I → Fin 2 => z (causalPairQueries L T w i)) ⁻¹' {causalPairQueryValues w i} := by
     ext z
-    simp only [Set.mem_setOf_eq,Set.mem_iInter,Set.mem_preimage,Set.mem_singleton_iff]
+    simp only [Set.mem_ofPred_eq,Set.mem_iInter,Set.mem_preimage,Set.mem_singleton_iff]
     exact causalPairWord_eq_queries L T w z
   rw [h]
   exact MeasurableSet.iInter (fun i => (measurable_pi_apply (causalPairQueries L T w i)) (measurableSet_singleton _))
@@ -49,7 +51,7 @@ theorem causalPairJoint_cylinder_le {I J : Type*} [DecidableEq I] [DecidableEq J
       {z | causalPairWord L₀ T₀ z w₀.length = w₀ ∧
         causalPairWord L₁ T₁ z w₁.length = w₁} := by
     ext z
-    simp only [Set.mem_setOf_eq,causalPairWord_eq_queries]
+    simp only [Set.mem_ofPred_eq,causalPairWord_eq_queries]
     constructor
     · exact fun h => ⟨fun i => h (.inl i),fun i => h (.inr i)⟩
     · rintro ⟨h₀,h₁⟩ (i|i)

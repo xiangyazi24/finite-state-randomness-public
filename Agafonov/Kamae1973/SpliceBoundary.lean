@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SpliceDefinitions
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Agafonov.Kamae1973.SpliceDefinitions
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # Transition boundaries of a splicing set
@@ -26,13 +28,13 @@ private def enteringBoundary (D : Set ℕ) : Set ℕ :=
 private theorem countBelow_succ_of_mem {E : Set ℕ} {N : ℕ} (h : N ∈ E) :
     countBelow E (N + 1) = countBelow E N + 1 := by
   unfold countBelow
-  rw [Finset.range_add_one, Finset.filter_insert, if_pos h,
+  rw [Finset.range_add_one, Finset.filter_insert, ite_eq_left h,
     Finset.card_insert_of_notMem (by simp)]
 
 private theorem countBelow_succ_of_not_mem {E : Set ℕ} {N : ℕ} (h : N ∉ E) :
     countBelow E (N + 1) = countBelow E N := by
   unfold countBelow
-  rw [Finset.range_add_one, Finset.filter_insert, if_neg h]
+  rw [Finset.range_add_one, Finset.filter_insert, ite_eq_right h]
 
 private theorem countBelow_succ_le (E : Set ℕ) (N : ℕ) :
     countBelow E (N + 1) ≤ countBelow E N + 1 := by

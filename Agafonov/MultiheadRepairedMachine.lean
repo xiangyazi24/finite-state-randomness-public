@@ -1,5 +1,7 @@
-import Agafonov.MultiheadGambler
-import Mathlib.Data.ZMod.Basic
+module
+public import Agafonov.MultiheadGambler
+public import Mathlib.Data.ZMod.Basic
+@[expose] public section
 
 /-!
 # A repaired Appendix A construction (arXiv:2509.22912v2)
@@ -262,7 +264,7 @@ theorem neutral_factor (Y : ℕ → ZMod 2) (k r : ℕ)
       (Y (k * A.period + r)) = (1 / 2 : ℚ) := by
     change (if (A.machine.betState Y (k * A.period + r)).1.val = A.period then _
       else (1 / 2 : ℚ)) = _
-    rw [hq, if_neg (Nat.ne_of_lt hrp)]
+    rw [hq, ite_eq_right (Nat.ne_of_lt hrp)]
   simp [MultiheadGambler.factor, hbet, ZMod.card]
 
 theorem certain_factor (S : ℕ → ZMod 2) (k : ℕ) :
@@ -278,7 +280,7 @@ theorem certain_factor (S : ℕ → ZMod 2) (k : ℕ) :
       (if A.transform S ((k + 1) * A.period) =
         (A.machine.betState (A.transform S) ((k + 1) * A.period)).2 then 1 else 0)
       else (1 / 2 : ℚ)) = 1
-    rw [hq, if_pos rfl, A.correct_prediction S k, if_pos rfl]
+    rw [hq, ite_eq_left rfl, A.correct_prediction S k, ite_eq_left rfl]
   simp [MultiheadGambler.factor, hbet, ZMod.card]
 
 theorem capital_one (Y : ℕ → ZMod 2) : A.machine.normalizedCapital Y 1 = 1 := by

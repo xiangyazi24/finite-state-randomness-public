@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.FiniteWordEntropyAssembly
-import Agafonov.Algthermo.PushdownHalfBarrierReduction
+module
+public import Agafonov.Algthermo.FiniteWordEntropyAssembly
+public import Agafonov.Algthermo.PushdownHalfBarrierReduction
+@[expose] public section
 
 /-! The half-barrier inequality for arbitrary pushdown mass classes and the
 named timed pushdown classes. -/

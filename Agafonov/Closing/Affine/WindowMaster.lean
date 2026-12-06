@@ -1,6 +1,8 @@
-import Agafonov.Closing.Affine.AffineWindowPacking
-import Agafonov.Closing.Affine.WindowVectors
-import Agafonov.Algthermo.AffineTupleUniform
+module
+public import Agafonov.Closing.Affine.AffineWindowPacking
+public import Agafonov.Closing.Affine.WindowVectors
+public import Agafonov.Algthermo.AffineTupleUniform
+@[expose] public section
 
 /-!
 # A common source alphabet for affine windows
@@ -104,7 +106,7 @@ theorem windowMaster_uniform {r b : ℕ} {x : ℕ → Fin b} (hx : JointAll x)
   classical
   let m := (windowMasterForms f D R hD).card
   let A (i : Fin m) : AffineForm := ((windowMasterEquiv f D R hD) i).val
-  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   have hi : Function.Injective (fun i : Fin m => ((A i).slope, (A i).offset)) :=
     affineForm_pair_injective.comp (Subtype.val_injective.comp (windowMasterEquiv f D R hD).injective)
   have hs : ((Finset.univ : Finset (Fin m)).image (fun i => (A i).slope)).card ≤ m :=

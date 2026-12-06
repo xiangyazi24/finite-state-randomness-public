@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FlagDensity
+module
+public import Agafonov.Closing.Heads.FlagDensity
+@[expose] public section
 
 /-!
 # The flag-and-copy tape at its two clocks
@@ -25,7 +27,7 @@ theorem flaggedCopyTape_even (flags y filler : ℕ → Fin 2) (n : ℕ) :
     flaggedCopyTape flags y filler (2*n) = flags n := by
   have he : (2*n)%2 = 0 := by omega
   have hd : (2*n)/2 = n := by omega
-  rw [flaggedCopyTape, if_pos he, hd]
+  rw [flaggedCopyTape, ite_eq_left he, hd]
 
 /-- In a pair whose flag is one, the odd cell equals the prescribed
 letter at the rank counted before that pair. -/
@@ -33,7 +35,7 @@ theorem flaggedCopyTape_odd_of_one (flags y filler : ℕ → Fin 2) (n : ℕ) (h
     flaggedCopyTape flags y filler (2*n+1) = y (retained (fun j => flags j = 1) n) := by
   have he : (2*n+1)%2 ≠ 0 := by omega
   have hd : (2*n+1)/2 = n := by omega
-  rw [flaggedCopyTape, if_neg he, hd, if_pos h]
+  rw [flaggedCopyTape, ite_eq_right he, hd, ite_eq_left h]
 
 private theorem flaggedCopy_keep_pair (flags y filler : ℕ → Fin 2) (n : ℕ) :
     flaggedData (flaggedCopyTape flags y filler) (2*n+1) ↔ flags n = 1 := by
@@ -52,7 +54,7 @@ theorem flaggedCopyTape_count (flags y filler : ℕ → Fin 2) (n : ℕ) :
     have hno : ¬ flaggedData (flaggedCopyTape flags y filler) (2*n) := by
       unfold flaggedData
       omega
-    rw [show 2*(n+1) = (2*n+1)+1 by omega, retained_succ, retained_succ, ih, if_neg hno,
+    rw [show 2*(n+1) = (2*n+1)+1 by omega, retained_succ, retained_succ, ih, ite_eq_right hno,
       Nat.add_zero, if_congr (flaggedCopy_keep_pair flags y filler n) rfl rfl,
       retained_succ]
     by_cases h : flags n = 1 <;> simp only [h, ↓reduceIte]
@@ -79,7 +81,7 @@ theorem flaggedCopyTape_output (flags y filler : ℕ → Fin 2)
   change flaggedCopyTape flags y filler (2*n+1) = _
   rw [flaggedCopyTape_odd_of_one flags y filler n hflag]
   have hno : ¬ P (2*n) := by dsimp [P, flaggedData]; omega
-  rw [retained_succ, if_neg hno, Nat.add_zero]
+  rw [retained_succ, ite_eq_right hno, Nat.add_zero]
   exact congrArg y (flaggedCopyTape_count flags y filler n).symm
 
 end Agafonov.Closing.Heads

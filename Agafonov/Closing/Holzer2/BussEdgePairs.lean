@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussEdgePair
+module
+public import Agafonov.Closing.Holzer2.BussEdgePair
+@[expose] public section
 
 /-!
 # Scan the Buss coordinate pairs
@@ -227,8 +229,8 @@ private theorem pairUpdate_read {β : Type} {k : ℕ} (old : Fin 2 → Fin k →
   rw [hside]
   by_cases h : j = i
   · subst j
-    rw [Function.update_self, if_pos rfl]
-  · rw [Function.update_of_ne (Ne.symm h), if_neg h]
+    rw [Function.update_self, ite_eq_left rfl]
+  · rw [Function.update_of_ne (Ne.symm h), ite_eq_right h]
 
 private theorem pairFold_one {k q : ℕ} (indices : List (Fin k)) (w : List Bool)
     (bits : Fin 2 → Fin k → List Bool) (before : BussEdgeMemory k q) (side : Fin 2) (i : Fin k) :
@@ -245,7 +247,7 @@ private theorem pairFold_one {k q : ℕ} (indices : List (Fin k)) (w : List Bool
   by_cases h : j = i
   · subst j
     rfl
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
 
 private theorem pairFold_probe {k q : ℕ} (indices : List (Fin k)) (w : List Bool)
     (bits : Fin 2 → Fin k → List Bool) (before : BussEdgeMemory k q) (side : Fin 2) (i : Fin k) :
@@ -264,7 +266,7 @@ private theorem pairFold_probe {k q : ℕ} (indices : List (Fin k)) (w : List Bo
   by_cases h : j = i
   · subst j
     rfl
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
 
 private theorem pairFold_comparison {k q : ℕ} (indices : List (Fin k)) (w : List Bool)
     (bits : Fin 2 → Fin k → List Bool) (before : BussEdgeMemory k q) (i : Fin k) :
@@ -278,8 +280,8 @@ private theorem pairFold_comparison {k q : ℕ} (indices : List (Fin k)) (w : Li
     (((bits 0 j).zip (bits 1 j)).foldl bussComparisonStep bussComparisonStart) i = _
   by_cases h : j = i
   · subst j
-    rw [Function.update_self, if_pos rfl]
-  · rw [Function.update_of_ne (Ne.symm h), if_neg h]
+    rw [Function.update_self, ite_eq_left rfl]
+  · rw [Function.update_of_ne (Ne.symm h), ite_eq_right h]
 
 /-- The indexed fold records the three observations at every scanned index
 and preserves both slot payloads and the surrounding control data. -/
@@ -310,7 +312,7 @@ theorem bussEdgePairFold_finRange {k q : ℕ} (w : List Bool)
       (∀ side i, after.2.probes side i = Agafonov.Closing.Holzer.markedQuery w (bussLowValue (bits side i))) ∧
       ∀ i, after.2.comparisons i =
         ((bits 0 i).zip (bits 1 i)).foldl bussComparisonStep bussComparisonStart := by
-  simpa only [List.mem_finRange, if_true] using bussEdgePairFold_spec (List.finRange k) w bits before
+  simpa only [List.mem_finRange, ite_true] using bussEdgePairFold_spec (List.finRange k) w bits before
 
 
 end

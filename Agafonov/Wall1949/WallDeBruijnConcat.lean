@@ -1,14 +1,16 @@
-import Agafonov.Wall1949.WallClassTwo
-import Agafonov.Wall1949.WallDigitExtraction
-import Agafonov.UniformFrequency
-import Agafonov.NivenBoundary
-import Agafonov.WeightedNormality
-import Agafonov.Normality
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallClassTwo
+public import Agafonov.Wall1949.WallDigitExtraction
+public import Agafonov.UniformFrequency
+public import Agafonov.NivenBoundary
+public import Agafonov.WeightedNormality
+public import Agafonov.Normality
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Cyclic de Bruijn words and their prefix counts (Wall 1949, Section 5)

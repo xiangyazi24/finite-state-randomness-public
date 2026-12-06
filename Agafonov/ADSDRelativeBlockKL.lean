@@ -1,4 +1,6 @@
-import Agafonov.BlockDivergence
+module
+public import Agafonov.BlockDivergence
+@[expose] public section
 
 /-!
 # Paired empirical block divergence (ADSD Section II, relative form)

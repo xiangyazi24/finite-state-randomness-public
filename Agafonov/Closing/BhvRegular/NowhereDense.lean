@@ -1,4 +1,6 @@
-import Agafonov.Closing.BhvRegular.BlockCovers
+module
+public import Agafonov.Closing.BhvRegular.BlockCovers
+@[expose] public section
 
 /-!
 # Regular entropy and finite-state nowhere density
@@ -67,7 +69,7 @@ theorem nowhereDense_of_regular_everywhere {A : Set Word} {X : Set Sequence}
   let q := w.foldl M.step M.start
   have hq : ∃ v : Word, v.foldl M.step M.start = q := ⟨w, rfl⟩
   have hno : M.label ((out q).foldl M.step q) ≠ true := by
-    simpa only [out, dif_pos hq] using (he q hq).choose_spec
+    simpa only [out, dite_eq_left hq] using (he q hq).choose_spec
   have hmem : w ++ P.eval w ∈ A := heq ▸ hX hS _
   apply hno
   simpa only [Readout.eval, List.foldl_append, P, q] using (hM _).mp hmem
@@ -115,7 +117,7 @@ private theorem count_excluding_word (u : Word) {k : ℕ} (hu : u.length = k) :
       apply Finset.ext
       intro x
       simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, true_and, and_true,
-        Set.mem_setOf_eq]
+        Set.mem_ofPred_eq]
       constructor
       · intro h hx
         exact h (congrArg List.ofFn hx |>.trans hf)

@@ -1,6 +1,8 @@
-import Agafonov.Relabel
-import Agafonov.StateVisits
-import Agafonov.FiniteOutput
+module
+public import Agafonov.Relabel
+public import Agafonov.StateVisits
+public import Agafonov.FiniteOutput
+@[expose] public section
 
 namespace Agafonov
 open scoped BigOperators Classical
@@ -74,13 +76,13 @@ theorem selected_factor_pos_of_capital_pos (G : NonnegativeGambler α Q) (t p : 
       · exact False.elim ((not_lt_of_ge (G.factor_nonneg p z)) hn.1)
     rw [PositiveGambler.visitSelector_select_cons]
     by_cases hp : p = t
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       intro a ha
       rcases List.mem_cons.mp ha with ha | ha
       · subst a
         simpa only [hp] using hboth.1
       · exact ih (G.step p z) hboth.2 a ha
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       exact ih (G.step p z) hboth.2
 
 /-- On a normal input with capital never zero, every infinitely visited state has positive weights. -/

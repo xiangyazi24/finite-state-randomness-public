@@ -1,8 +1,10 @@
-import Agafonov.Holzer.UniformCursorIter
-import Agafonov.Holzer.UniformNCForward
-import Agafonov.Holzer.UniformStreamTheorem
-import Agafonov.Holzer.UniformRefStream
-import Agafonov.Holzer.AdviceHeadCharacterization
+module
+public import Agafonov.Holzer.UniformCursorIter
+public import Agafonov.Holzer.UniformNCForward
+public import Agafonov.Holzer.UniformStreamTheorem
+public import Agafonov.Holzer.UniformRefStream
+public import Agafonov.Holzer.AdviceHeadCharacterization
+@[expose] public section
 
 /-!
 # Holzer, Theorem 8 and Corollary 9, unconditionally

@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineSelection
-import Agafonov.Closing.Order.PrimeSlopeBudget
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Agafonov.Closing.Order.PrimeSlopeBudget
+@[expose] public section
 
 /-!
 # Slope budgets for two complete affine groups

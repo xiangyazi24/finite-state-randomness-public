@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SharpnessProfiles
-import Agafonov.Closing.Heads.ParityDimension
-import Mathlib.Probability.StrongLaw
+module
+public import Agafonov.Closing.Heads.SharpnessProfiles
+public import Agafonov.Closing.Heads.ParityDimension
+public import Mathlib.Probability.StrongLaw
+@[expose] public section
 
 /-!
 # Positive parity in the selected output
@@ -18,7 +20,7 @@ open scoped BigOperators ENNReal Classical
 
 noncomputable section
 
-private def profileScore {k r : ℕ} (hd : 0 < r*(k+1))
+def profileScore {k r : ℕ} (hd : 0 < r*(k+1))
     (w : Fin (r+1) → (Fin (r*(k+1)) → Fin 2)) : ℝ :=
   kernelGroupParity (sharpnessSample (k := k) (w 0) (fun i => w i.succ ⟨0,hd⟩))
 
@@ -66,15 +68,15 @@ private theorem profile_filler_average {k r : ℕ} (hd : 0 < r*(k+1))
       kernelGroupParity, e, Finset.prod_mul_distrib]
   rw [hsum]
   by_cases h : ∀ j, sharpnessFlagsZero v j
-  · rw [if_pos h, ← zero_flags_parity v h]
+  · rw [ite_eq_left h, ← zero_flags_parity v h]
     apply Finset.prod_congr rfl
     intro j _
-    simp only [e, if_pos (h j), ← Finset.sum_mul, biasedParityGroupMass_sum hd, one_mul]
-  · rw [if_neg h]
+    simp only [e, ite_eq_left (h j), ← Finset.sum_mul, biasedParityGroupMass_sum hd, one_mul]
+  · rw [ite_eq_right h]
     push Not at h
     obtain ⟨j,hj⟩ := h
     have he : (∑ b : Fin (r*(k+1)) → Fin 2, e j b) = 0 := by
-      simpa only [e, if_neg hj] using unbiased_mass_sign_sum hd
+      simpa only [e, ite_eq_right hj] using unbiased_mass_sign_sum hd
     exact Finset.prod_eq_zero (Finset.mem_univ j) he
 
 private theorem full_bias_mass_times_parity {d : ℕ} (v : Fin d → Fin 2) :
@@ -124,7 +126,7 @@ theorem sharpnessProfile_mean_pos {k r : ℕ} (hd : 0 < r*(k+1)) :
     have hf : ∀ j : Fin r, sharpnessFlagsZero z j := fun _ _ => rfl
     have hp : kernelGroupParity z = 1 := by simp [kernelGroupParity,kernelLetterSign,z]
     change 0 < (if (∀ j : Fin r, sharpnessFlagsZero z j) then biasedParityGroupMass 1 z else 0)
-    rw [if_pos hf,biasedParityGroupMass,hp]
+    rw [ite_eq_left hf,biasedParityGroupMass,hp]
     positivity
   apply hz.trans_le
   apply Finset.single_le_sum _ (Finset.mem_univ z)

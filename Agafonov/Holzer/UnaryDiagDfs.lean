@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryDiagChild
-import Agafonov.Holzer.UnaryDiagCtl
-import Mathlib.Tactic.DeriveFintype
+module
+public import Agafonov.Holzer.UnaryDiagChild
+public import Agafonov.Holzer.UnaryDiagCtl
+public import Mathlib.Tactic.DeriveFintype
+@[expose] public section
 
 /-!
 # The search machine (Holzer 2002, Theorem 17, totalization)
@@ -138,7 +140,7 @@ theorem stepC_some {C : Type} [Fintype C] {N : ℕ} {D : Ctl k C} {c c' : C}
   dsimp only
   rw [hact]
   dsimp only
-  rw [if_pos hL]
+  rw [ite_eq_left hL]
 
 theorem reachC_of_act {C : Type} [Fintype C] {N : ℕ} {D : Ctl k C} {c c' : C}
     {p : Fin k → ℕ} {m : Fin k → Fin 3}

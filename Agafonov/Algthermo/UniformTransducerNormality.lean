@@ -1,7 +1,9 @@
 -- Agafonov/Algthermo/UniformTransducerNormality.lean
-import Agafonov.Algthermo.AffineCapitalDimension
-import Agafonov.ExponentialWinner
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Algthermo.AffineCapitalDimension
+public import Agafonov.ExponentialWinner
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Normality under uniform finite transduction
@@ -38,7 +40,7 @@ theorem uniformTransducer_normal {A B : ℕ} (hA : 2 ≤ A) (hB : 2 ≤ B)
   · exfalso
     obtain ⟨T, hT, G, c, hc, hgain⟩ :=
       exists_positive_exponential_winner hB y hy
-    letI : Fintype T := hT
+    let : Fintype T := hT
     have hBn : (B : ℝ) ≠ 0 := by
       exact_mod_cast (show B ≠ 0 by omega)
     let H : NonnegativeGambler (Fin A) (Q × T) :=

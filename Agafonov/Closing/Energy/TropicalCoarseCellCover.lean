@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.CoarseCellCover
-import Agafonov.Closing.Energy.TropicalChannelCut
+module
+public import Agafonov.Closing.Energy.CoarseCellCover
+public import Agafonov.Closing.Energy.TropicalChannelCut
+@[expose] public section
 
 /-!
 # Coarse-cell cover of the max-product mass
@@ -166,7 +168,7 @@ theorem tropicalWordMass_le_coarseCellCover_of_forbiddenFactor (hM : M.Complete)
   refine ⟨s, hs, ?_⟩
   rw [M.tropicalWordMass_eq_energy hM, ← hw]
   apply hbound.trans (hqbound.trans ?_)
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro k _
     exact (hqpos k).le
   · intro k _

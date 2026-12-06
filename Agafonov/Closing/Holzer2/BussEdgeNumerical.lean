@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussEdgePairs
-import Agafonov.Closing.Holzer2.BussEdgePayload
+module
+public import Agafonov.Closing.Holzer2.BussEdgePairs
+public import Agafonov.Closing.Holzer2.BussEdgePayload
+@[expose] public section
 
 /-!
 # Interpret the bits scanned by the local edge evaluator
@@ -40,16 +42,16 @@ private theorem decoded_position {k q n : ℕ} (j : Fin (dyadicConfigWidth k q n
     dyadicPayloadPosition k n (j.val - 1) i = (c.pos i).val := by
   unfold dyadicConfigDecode at h
   by_cases hj : j.val = 0
-  · rw [if_pos hj] at h
+  · rw [ite_eq_left hj] at h
     cases h
-  rw [if_neg hj] at h
+  rw [ite_eq_right hj] at h
   dsimp only at h
   by_cases hp : dyadicPayloadState k n (j.val - 1) < q ∧
       ∀ i, dyadicPayloadPosition k n (j.val - 1) i < n + 2
-  · rw [dif_pos hp] at h
+  · rw [dite_eq_left hp] at h
     exact congrArg (fun x : HolzerConfig k q n × (Fin k → Fin 2) × Fin 2 => (x.1.pos i).val)
       (Sum.inr.inj (Option.some.inj h))
-  · rw [dif_neg hp] at h
+  · rw [dite_eq_right hp] at h
     cases h
 
 /-- The live coordinate words, their marked probes, and the paired

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootCylinders
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+@[expose] public section
 
 /-!
 # Comparing physical and prescribed root cylinders
@@ -71,7 +73,7 @@ theorem fairRoot_replay_union_le {I J K : Type*} [Countable K]
   calc
     _ ≤ fairRootLaw I (⋃ k, physical k) := measure_mono hcover
     _ ≤ ∑' k, fairRootLaw I (physical k) := measure_iUnion_le _
-    _ ≤ ∑' k, fairRootLaw J (prescribed k) := ENNReal.tsum_le_tsum hbound
+    _ ≤ ∑' k, fairRootLaw J (prescribed k) := tsum_le_tsum hbound
     _ = fairRootLaw J (⋃ k, prescribed k) := (measure_iUnion hdisjoint hmeasurable).symm
     _ ≤ _ := measure_mono (Set.iUnion_subset htest)
 

@@ -1,8 +1,10 @@
-import Agafonov.Closing.Heads.SelectorCorridorGate
-import Agafonov.Closing.Heads.SelectorSparseGambler
-import Agafonov.Closing.Heads.StoppedSelectionWitness
-import Agafonov.Algthermo.SelectorMotionCases
-import Agafonov.Algthermo.NullKernelGroupLaw
+module
+public import Agafonov.Closing.Heads.SelectorCorridorGate
+public import Agafonov.Closing.Heads.SelectorSparseGambler
+public import Agafonov.Closing.Heads.StoppedSelectionWitness
+public import Agafonov.Algthermo.SelectorMotionCases
+public import Agafonov.Algthermo.NullKernelGroupLaw
+@[expose] public section
 
 /-!
 # The causal rank-copy tape with geometric corridor gates
@@ -34,7 +36,7 @@ theorem selectedWord_congr_physical_prefix {q : ℕ} (R : SelectionRule 2 1 (Fin
       have hk : adaptiveFlag R y n ↔ adaptiveFlag R x n := by unfold adaptiveFlag; rw [hr]
       simp only [selectedWord_succ,he,hk,h n (Nat.lt_succ_self n)]
 
-private def corridorCopyStage (K n : ℕ) : Prop :=
+def corridorCopyStage (K n : ℕ) : Prop :=
   ∃ j, corridorStageStart K j+corridorStageWidth K j/2 ≤ n ∧
     n < corridorStageStart K j+corridorStageWidth K j
 
@@ -44,7 +46,7 @@ def corridorPhysicalPrefix (w : List (Fin 2)) (i : ℕ) : Fin 2 := w[i]?.getD 0
 /-- Extending a finite prefix preserves every letter inside it. -/
 theorem corridorPhysicalPrefix_get (x : ℕ → Fin 2) {n i : ℕ} (hi : i < n) :
     corridorPhysicalPrefix (prefixList x n) i = x i := by
-  simp only [corridorPhysicalPrefix,prefixList,List.getElem?_ofFn,dif_pos hi,Option.getD_some]
+  simp only [corridorPhysicalPrefix,prefixList,List.getElem?_ofFn,dite_eq_left hi,Option.getD_some]
 
 private theorem corridorActive_unique (K : ℕ) (hK : 2 ≤ K) {j l n : ℕ}
     (h : corridorStageStart K j ≤ n ∧ n < corridorStageStart K j+corridorStageWidth K j)
@@ -113,11 +115,11 @@ theorem selectorGatedCopy_at_stage {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K 
   have hj : Nat.find hh = j := corridorActive_unique K hK
     ⟨(Nat.le_add_right _ _).trans hf.1,hf.2⟩ ⟨(Nat.le_add_right _ _).trans ht,he⟩
   unfold selectorGatedCopy
-  rw [dif_pos hh,hj]
+  rw [dite_eq_left hh,hj]
   change (if corridorStageGate K M j ((R.run x a).2 0) ∧ adaptiveFlag R x w.length ∧ r%2 = 1 ∧
     retained (adaptiveFlag R x) a ≤ 2*c ∧ 2*c < retained (adaptiveFlag R x) (a+corridorStageWidth K j/2)
     then v[2*c]? else none) = _
-  rw [if_pos ⟨hgate,hk,hr,hnew,hmid⟩]
+  rw [ite_eq_left ⟨hgate,hk,hr,hnew,hmid⟩]
   have hle : c ≤ r/2 := Nat.sub_le _ _
   have hi : 2*c < v.length := by change 2*c < r; omega
   simp only [corridorPhysicalPrefix,List.getElem?_eq_getElem hi,Option.getD_some]
@@ -130,7 +132,7 @@ theorem selectorGatedCopy_eq_none {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K M
   have H : ¬ corridorCopyStage K w.length := by
     rintro ⟨j,ha,hb⟩
     exact (h j).elim (fun he => (not_lt_of_ge ha) he) (fun he => (not_lt_of_ge he) hb)
-  rw [selectorGatedCopy,dif_neg H]
+  rw [selectorGatedCopy,dite_eq_right H]
 
 /-- Whenever a selected-rank test and a gated copy occur at
 the same physical step, their chosen source letters agree. -/
@@ -202,12 +204,12 @@ theorem selectorGatedTape_prefix {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K M 
       rw [Nat.add_zero,selectorGatedWord]
       apply List.ext_getElem (prefix_length _ _)
       intro i _ hi
-      simp only [prefixList,List.getElem_ofFn,selectorGatedTape,if_pos hi,corridorPhysicalPrefix,
+      simp only [prefixList,List.getElem_ofFn,selectorGatedTape,ite_eq_left hi,corridorPhysicalPrefix,
         List.getElem?_eq_getElem hi,Option.getD_some]
   | succ n ih =>
       rw [Nat.add_succ,AdaptiveMultiheadGambler.prefixList_snoc',ih,selectorGatedWord]
       have hlt : ¬ u.length+n < u.length := not_lt_of_ge (Nat.le_add_right _ _)
-      simp only [selectorGatedTape,if_neg hlt,Nat.add_sub_cancel_left]
+      simp only [selectorGatedTape,ite_eq_right hlt,Nat.add_sub_cancel_left]
 
 /-- Gated prefix replay only consults raw coordinates after the
 prescribed access word. -/
@@ -231,7 +233,7 @@ theorem selectorGatedTape_next {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K M P 
   have hw := selectorGatedTape_prefix R K M P u fresh (i-u.length)
   rw [Nat.add_sub_of_le hi] at hw
   change (if i < u.length then _ else _) = _
-  rw [if_neg (not_lt_of_ge hi),hw]
+  rw [ite_eq_right (not_lt_of_ge hi),hw]
 
 /-- Every continuation cell outside a candidate active
 second half is its raw fresh letter. -/
@@ -240,7 +242,7 @@ theorem selectorGatedTape_eq_fresh {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (K 
     (h : ∀ j, i < corridorStageStart K j+corridorStageWidth K j/2 ∨
       corridorStageStart K j+corridorStageWidth K j ≤ i) :
     selectorGatedTape R K M P u fresh i = fresh i := by
-  rw [selectorGatedTape,if_neg (not_lt_of_ge hi)]
+  rw [selectorGatedTape,ite_eq_right (not_lt_of_ge hi)]
   obtain ⟨w,hw,hlen⟩ := selectorGatedWord_extends R K M P u fresh (i-u.length)
   have H : (u++w).length = i := by rw [List.length_append,hlen,Nat.add_sub_of_le hi]
   rw [hw,selectorGatedCopy_eq_none R K M P (u++w) (by rwa [H])]
@@ -335,7 +337,7 @@ theorem selectorGatedTape_selected_copy {q : ℕ} (R : SelectionRule 2 1 (Fin q)
   refine ⟨hpred,?_⟩
   rw [show y r = x i from output_at_selected x (adaptiveFlag R x) i hflag]
   change (if i < u.length then _ else _) = _
-  simp only [if_neg (not_lt_of_ge hu),hword,hpred,Option.getD_some]
+  simp only [ite_eq_right (not_lt_of_ge hu),hword,hpred,Option.getD_some]
 
 /-- In the second half of a fixed stage the actual tape writes the
 copy exactly under its rank and gate conditions, and otherwise writes
@@ -386,7 +388,7 @@ theorem selectorGatedTape_stage_formula {q : ℕ} (R : SelectionRule 2 1 (Fin q)
   change x i = (selectorGatedCopy R K M P w).getD (raw i) at hnext
   rw [hnext]
   unfold selectorGatedCopy
-  rw [dif_pos hex,hfind]
+  rw [dite_eq_left hex,hfind]
   change (if corridorStageGate K M j ((R.run z a).2 0) ∧ adaptiveFlag R z w.length ∧
     (selectedWord z (adaptiveFlag R z) w.length).length%2 = 1 ∧
     retained (adaptiveFlag R z) a ≤ 2*sparseSelectorSource P
@@ -411,7 +413,7 @@ theorem selectorGatedTape_stage_formula {q : ℕ} (R : SelectionRule 2 1 (Fin q)
       have H := h.2.2.1
       unfold sparseSelectorSource
       omega
-    simp only [prefixList,List.getElem?_ofFn,dif_pos hc,Option.getD_some]
+    simp only [prefixList,List.getElem?_ofFn,dite_eq_left hc,Option.getD_some]
   next _ => rfl
 
 /-- The finite pre-read prediction implements the signed
@@ -444,9 +446,9 @@ theorem selectorSparseNext_reward {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (P :
     then (selectedWord z (adaptiveFlag R z) w.length)[_]? else none).map _).getD _ = _
   rw [hw,← show v = selectedWord z (adaptiveFlag R z) i from rfl,hlen,hsource]
   by_cases hflag : adaptiveFlag R x i
-  · rw [if_pos hflag]
+  · rw [ite_eq_left hflag]
     by_cases htest : r%2 = 1 ∧ (r/2)%P = 0
-    · rw [if_pos ⟨hf.mpr hflag,htest⟩,sparseSelectorReward,if_pos htest]
+    · rw [ite_eq_left ⟨hf.mpr hflag,htest⟩,sparseSelectorReward,ite_eq_left htest]
       have hi : 2*sparseSelectorSource P y (r/2) < v.length := by
         rw [hlen]
         unfold sparseSelectorSource
@@ -463,9 +465,9 @@ theorem selectorSparseNext_reward {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (P :
       generalize y (2*sparseSelectorSource P y (r/2)) = b
       fin_cases a <;> fin_cases b <;> norm_num [kernelLetterSign]
     · have hn : ¬(adaptiveFlag R z i ∧ r%2 = 1 ∧ (r/2)%P = 0) := fun h => htest h.2
-      simp only [if_neg hn,Option.map_none,Option.getD_none,sparseSelectorReward,if_neg htest]
+      simp only [ite_eq_right hn,Option.map_none,Option.getD_none,sparseSelectorReward,ite_eq_right htest]
   · have hn : ¬(adaptiveFlag R z i ∧ r%2 = 1 ∧ (r/2)%P = 0) := fun h => hflag (hf.mp h.1)
-    simp only [if_neg hflag,if_neg hn,Option.map_none,Option.getD_none]
+    simp only [ite_eq_right hflag,ite_eq_right hn,Option.map_none,Option.getD_none]
 
 /-- The full selected score is the sum of the corresponding
 physically timed causal tests. -/
@@ -479,8 +481,8 @@ theorem selectorSparseNext_sum {q : ℕ} (R : SelectionRule 2 1 (Fin q)) (P : �
   | succ n ih =>
     rw [Finset.sum_range_succ,ih,selectorSparseNext_reward,retained_succ]
     by_cases h : adaptiveFlag R x n
-    · rw [if_pos h,if_pos h,Finset.sum_range_succ]
-    · rw [if_neg h,if_neg h,add_zero,add_zero]
+    · rw [ite_eq_left h,ite_eq_left h,Finset.sum_range_succ]
+    · rw [ite_eq_right h,ite_eq_right h,add_zero,add_zero]
 
 end
 end Agafonov.Closing.Heads

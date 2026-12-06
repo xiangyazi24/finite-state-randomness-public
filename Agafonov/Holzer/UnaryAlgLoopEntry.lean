@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgFinSpec
-import Agafonov.Holzer.UnaryAlgOrd
-import Agafonov.Holzer.UnaryDiagCode
+module
+public import Agafonov.Holzer.UnaryAlgFinSpec
+public import Agafonov.Holzer.UnaryAlgOrd
+public import Agafonov.Holzer.UnaryDiagCode
+@[expose] public section
 
 /-!
 # The initial representation for the unary simulation
@@ -30,7 +32,7 @@ private theorem startRM_good {n W Z e : ℕ} (hZ : 4 ≤ Z) (hW : Z ^ 6 ≤ W)
   have hg : Good n W Z (headerRegs n W e (codeQ e) 0 0) := by
     refine ⟨headerRegs_clean .., hZ, hW, ?_, ?_⟩
     · intro r hr
-      simp only [headerRegs, if_neg hr.1]
+      simp only [headerRegs, ite_eq_right hr.1]
       split_ifs <;> omega
     · simp (disch := omega) [headerRegs, rg_eq_iff]
   change Good n W Z

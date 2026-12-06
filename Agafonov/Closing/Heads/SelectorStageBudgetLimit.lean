@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorStageEnvelopes
+module
+public import Agafonov.Closing.Heads.SelectorStageEnvelopes
+@[expose] public section
 
 /-!
 # The normalized physical-stage capital budget

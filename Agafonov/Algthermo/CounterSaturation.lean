@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.StorageAlternatives
+module
+public import Agafonov.Algthermo.StorageAlternatives
+@[expose] public section
 
 /-!
 # Truncated nonnegative counters

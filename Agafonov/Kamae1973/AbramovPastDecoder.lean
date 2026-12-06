@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.CappedReturnDecoder
+module
+public import Agafonov.Closing.Umbrella.CappedReturnDecoder
+@[expose] public section
 
 /-!
 # Decoding the finite binary past from capped returns
@@ -96,7 +98,7 @@ private theorem returnBinaryPastSuffix_law
               apply Finset.sum_congr rfl
               intro u _
               by_cases hu : returnBinaryPastSuffix T n h u = v
-              · simp only [if_pos hu]
+              · simp only [ite_eq_left hu]
                 exact μ.shift_invariant (T + 1) (Fin.snoc u b)
               · simp [hu]
       exact hrewrite.trans ih
@@ -216,9 +218,9 @@ theorem returnAgeHistoryJoint_decodes_past
       (ReturnAgeAtom n (n + 1) n))
     intro q _
     by_cases hq : returnDecodedBinaryPast n q = x
-    · simp only [if_pos hq]
+    · simp only [ite_eq_left hq]
       exact returnFiniteHistoryJoint_tendsto μ n (n + 1) n (q, b)
-    · simp only [if_neg hq]
+    · simp only [ite_eq_right hq]
       exact tendsto_const_nhds
   have hconst : ∀ᶠ T : ℕ in Filter.atTop,
       (∑ q : ReturnAgeAtom n (n + 1) n,

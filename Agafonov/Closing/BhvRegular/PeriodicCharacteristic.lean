@@ -1,5 +1,7 @@
-import Agafonov.FSD.BHVApplications
-import Agafonov.FSD.SetDimension
+module
+public import Agafonov.FSD.BHVApplications
+public import Agafonov.FSD.SetDimension
+@[expose] public section
 
 /-!
 # Ultimately periodic characteristic sequences
@@ -19,7 +21,7 @@ private theorem binaryWordValue_snoc (w : Word) (b : Bool) :
   | nil => cases b <;> rfl
   | cons a w ih =>
     cases a <;>
-      simp only [List.cons_append, binaryWordValue, Bool.false_eq_true, if_false, if_true,
+      simp only [List.cons_append, binaryWordValue, Bool.false_eq_true, ite_false, ite_true,
         List.length_append, List.length_cons, List.length_nil, pow_succ, ih] <;> omega
 
 /-- A new bit updates the zero-based shortlex index by doubling and adding its digit plus
@@ -46,20 +48,20 @@ private theorem periodIndex_lt (m p n : ℕ) (hp : 0 < p) :
 private theorem periodIndex_add_periods (m p n t : ℕ) (hn : m ≤ n) :
     periodIndex m p (n + p * t) = periodIndex m p n := by
   unfold periodIndex
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   rw [show n + p * t - m = (n - m) + p * t by omega, Nat.add_mul_mod_self_left]
 
 private theorem periodIndex_decompose (m p n : ℕ) (hn : m ≤ n) :
     periodIndex m p n + p * ((n - m) / p) = n := by
   unfold periodIndex
-  rw [if_neg (by omega), Nat.add_assoc, Nat.mod_add_div]
+  rw [ite_eq_right (by omega), Nat.add_assoc, Nat.mod_add_div]
   omega
 
 private theorem periodIndex_step (m p n : ℕ) (b : Bool) :
     periodIndex m p (2 * periodIndex m p n + 1 + b.toNat) =
       periodIndex m p (2 * n + 1 + b.toNat) := by
   by_cases hn : n < m
-  · rw [show periodIndex m p n = n from if_pos hn]
+  · rw [show periodIndex m p n = n from ite_eq_left hn]
   · have hmn : m ≤ n := by omega
     have hq : m ≤ periodIndex m p n := by simp [periodIndex, hn]
     have hd := periodIndex_decompose m p n hmn
@@ -74,7 +76,7 @@ private theorem bit_at_periodIndex {S : Sequence} {m p : ℕ}
     (hS : ∀ n, m ≤ n → S (n + p) = S n) (n : ℕ) :
     S (periodIndex m p n) = S n := by
   by_cases hn : n < m
-  · rw [show periodIndex m p n = n from if_pos hn]
+  · rw [show periodIndex m p n = n from ite_eq_left hn]
   · have hmn : m ≤ n := by omega
     have hq : m ≤ periodIndex m p n := by simp [periodIndex, hn]
     have h (t : ℕ) : S (periodIndex m p n + p * t) = S (periodIndex m p n) := by

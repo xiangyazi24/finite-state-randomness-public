@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HeadSpaceProgram
-import Agafonov.Holzer.HeadExecShape
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Holzer.HeadSpaceProgram
+public import Agafonov.Holzer.HeadExecShape
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Register composition for a simulation round

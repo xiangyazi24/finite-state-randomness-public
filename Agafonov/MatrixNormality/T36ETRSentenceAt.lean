@@ -1,11 +1,13 @@
-import Agafonov.MatrixNormality.T36ETRSyntax
-import Agafonov.MatrixNormality.T36ETRFold
-import Agafonov.MatrixNormality.T36ETRPolynomials
-import Agafonov.MatrixNormality.T36ETREigenrow
-import Agafonov.MatrixNormality.T36ETRWordPoly
-import Agafonov.MatrixNormality.T36ETRDefectPoly
-import Agafonov.MatrixNormality.T36ETRDefectFormulas
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+module
+public import Agafonov.MatrixNormality.T36ETRSyntax
+public import Agafonov.MatrixNormality.T36ETRFold
+public import Agafonov.MatrixNormality.T36ETRPolynomials
+public import Agafonov.MatrixNormality.T36ETREigenrow
+public import Agafonov.MatrixNormality.T36ETRWordPoly
+public import Agafonov.MatrixNormality.T36ETRDefectPoly
+public import Agafonov.MatrixNormality.T36ETRDefectFormulas
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+@[expose] public section
 
 /-!
 # Closed existential-real sentences at a fixed support
@@ -94,7 +96,7 @@ theorem t36CloseFormula_satisfiable_iff {n : ℕ}
 /-- Embed a letter, row, and column into the full ETR variable index.
 This uses the committed row-major encoding for Theorem 36 of
 Bienvenu, Cifuentes, and Gimbert, arXiv:2604.12457v1. -/
-private def t36EntryKey {q m : ℕ}
+def t36EntryKey {q m : ℕ}
     (t : T36EntryTriple q m) :
     Fin (T36MatrixEntryVars q m) :=
   t36EntryVar (t36EntryIndex t.1 t.2.1 t.2.2)
@@ -142,7 +144,7 @@ theorem t36WitnessValuation_entries {q m : ℕ}
   have hchosen : Classical.choose hk = (a, (i, j)) := by
     apply t36EntryKey_injective
     exact Classical.choose_spec hk
-  simp only [t36WitnessValuation, dif_pos hk, hchosen]
+  simp only [t36WitnessValuation, dite_eq_left hk, hchosen]
 
 /-- The row-variable block of the witness valuation is precisely the
 chosen eigenrow in Theorem 36 of Bienvenu, Cifuentes, and Gimbert,
@@ -169,8 +171,8 @@ theorem t36WitnessValuation_eigenrow {q m : ℕ}
     change q * m * m + (Classical.choose hrow).val =
       q * m * m + i.val at hv
     exact Fin.ext (Nat.add_left_cancel hv)
-  simp only [t36WitnessValuation, dif_neg hnotEntry,
-    dif_pos hrow, hchosen]
+  simp only [t36WitnessValuation, dite_eq_right hnotEntry,
+    dite_eq_left hrow, hchosen]
 
 /-- The final variable of the witness valuation is the chosen
 eigenvalue in Theorem 36 of Bienvenu, Cifuentes, and Gimbert,
@@ -196,14 +198,14 @@ theorem t36WitnessValuation_eigenvalue {q m : ℕ}
     have hv := congrArg Fin.val hi
     change q * m * m + i.val = q * m * m + m at hv
     omega
-  simp only [t36WitnessValuation, dif_neg hnotEntry,
-    dif_neg hnotRow]
+  simp only [t36WitnessValuation, dite_eq_right hnotEntry,
+    dite_eq_right hnotRow]
 
 /-- The common open sentence for a supplied support, word, and defect
 condition. Its five conjuncts encode the fixed-witness system of
 Theorem 36 of Bienvenu, Cifuentes, and Gimbert,
 arXiv:2604.12457v1. -/
-private def t36AtOpenETR {q m : ℕ}
+def t36AtOpenETR {q m : ℕ}
     (I : T36InputCode q m) (F : Finset (Fin m))
     (w : List (Fin q))
     (D : T36ETRFormula (T36MatrixEntryVars q m)) :

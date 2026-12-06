@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.StorageRun
+module
+public import Agafonov.Algthermo.StorageRun
+@[expose] public section
 
 /-!
 # Aligned bounds for the Laplace predictor

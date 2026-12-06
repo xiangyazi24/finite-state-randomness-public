@@ -1,5 +1,7 @@
-import Agafonov.Closing.Affine.PhaseBoundaries
-import Agafonov.Algthermo.AffineMomentEstimates
+module
+public import Agafonov.Closing.Affine.PhaseBoundaries
+public import Agafonov.Algthermo.AffineMomentEstimates
+@[expose] public section
 
 /-!
 # Empirical conditioning across phase partitions
@@ -110,7 +112,7 @@ theorem empiricalError_le_of_determines_off {C D : Type*} (I E : Finset ℕ)
   have good (t : ℕ) (ht : t ∈ I) (he : t ∉ E) : pred (c t) = m (d t) := by
     have hx : ∃ s, s ∈ I ∧ s ∉ E ∧ c s = c t := ⟨t, ht, he, rfl⟩
     obtain ⟨hs, hsE, hst⟩ := Classical.choose_spec hx
-    simpa only [pred, dif_pos hx] using
+    simpa only [pred, dite_eq_left hx] using
       congrArg m (h _ hs hsE _ ht he hst)
   have unit (x : C) : 0 ≤ pred x ∧ pred x ≤ 1 := by
     unfold pred
@@ -137,9 +139,9 @@ theorem empiricalError_le_of_determines_off {C D : Type*} (I E : Finset ℕ)
         have hsq : (z t - pred (c t)) ^ 2 ≤ 1 := by
           simpa only [sq_abs, one_pow] using
             (sq_le_sq₀ (abs_nonneg (z t - pred (c t))) zero_le_one).mpr habs
-        rw [if_pos hE]
+        rw [ite_eq_left hE]
         linarith [sq_nonneg (z t - m (d t))]
-      · rw [good t ht hE, if_neg hE, add_zero]
+      · rw [good t ht hE, ite_eq_right hE, add_zero]
     _ ≤ _ := by
       rw [Finset.sum_add_distrib]
       exact add_le_add le_rfl count

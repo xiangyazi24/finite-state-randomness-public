@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.ChecksK
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadLanguage.ChecksK
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The length-controlled schedule for the cell equations

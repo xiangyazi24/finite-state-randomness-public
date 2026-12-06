@@ -1,7 +1,9 @@
-import Agafonov.Wall1949.WallGreedyFirstDifference
-import Agafonov.Wall1949.WallGreedyWrapBlocker
-import Agafonov.Wall1949.WallCyclicForcedPath
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Wall1949.WallGreedyFirstDifference
+public import Agafonov.Wall1949.WallGreedyWrapBlocker
+public import Agafonov.Wall1949.WallCyclicForcedPath
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Lexicographic extremality of Wall's greedy de Bruijn cycle

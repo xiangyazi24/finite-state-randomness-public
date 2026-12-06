@@ -1,8 +1,10 @@
-import Agafonov.Stream
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+module
+public import Agafonov.Stream
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+@[expose] public section
 
 /-!
 # Probabilistic betting automata

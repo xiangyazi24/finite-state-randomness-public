@@ -1,5 +1,7 @@
-import Agafonov.Holzer.MarkerSquareRoot
-import Mathlib.Tactic.DeriveFintype
+module
+public import Agafonov.Holzer.MarkerSquareRoot
+public import Mathlib.Tactic.DeriveFintype
+@[expose] public section
 
 /-! # A length-only square scanner
 Holzer (2002), Theorem 26. The square-root phase is embedded verbatim.
@@ -152,7 +154,7 @@ theorem scan_read_step {h n m x a j : ℕ}
   · have hr : markerStatusAt n a ≠ .right :=
       fun he => (Nat.ne_of_gt ha) ((marker_status_right n a).mp he)
     change (if hi : j<h then (if markerStatusAt n a=.right then _ else _) else _) = _
-    rw [dif_pos hj,if_neg hr]
+    rw [dite_eq_left hj,ite_eq_right hr]
     simp [adviceScanRead]
   · exact ⟨by omega,by simp [HolzerOffset]⟩
   · exact ⟨by omega,by simp [HolzerOffset]⟩
@@ -185,7 +187,7 @@ theorem scan_execute_step (h : ℕ) {n m x a : ℕ}
       (adviceScanState .advance m 0 x a n) := by
   apply marker_counter_stay
   · change (if hi : h<h then _ else _) = _
-    rw [dif_neg (Nat.lt_irrefl h)]
+    rw [dite_eq_right (Nat.lt_irrefl h)]
   · omega
   · omega
   · omega
@@ -241,7 +243,7 @@ theorem scan_check_nowrap (h : ℕ) {n m x a : ℕ}
       (adviceScanState (adviceScanRead h 0 (Nat.zero_le h)) m 0 x a n) := by
   apply marker_counter_stay
   · change (if markerStatusAt n x=.right then _ else _) = _
-    rw [if_neg (fun he => (Nat.ne_of_gt hp) ((marker_status_right n x).mp he))]
+    rw [ite_eq_right (fun he => (Nat.ne_of_gt hp) ((marker_status_right n x).mp he))]
   · omega
   · omega
   · omega
@@ -264,14 +266,14 @@ theorem adviceScan_command_tail (h : ℕ) {n m x a : ℕ}
   · subst x
     have hc := scan_check_wrap h hm ha
     have hcopy := adviceScan_copy_path h hm (by omega : a≤n+1)
-    rw [if_pos rfl,adviceScanNext,if_pos rfl]
+    rw [ite_eq_left rfl,adviceScanNext,ite_eq_left rfl]
     have hp3 : MarkerTimed (MarkerStep n (adviceScanPlan h))
         (adviceScanState (adviceScanRead h h le_rfl) m 0 1 a n) 3
         (adviceScanState .copyConsume m 0 0 a n) := by
       simpa using marker_timed_append hp (marker_timed_single hc)
     exact marker_timed_append hp3 hcopy
   · have hc := scan_check_nowrap h hm (by omega : x-1≤n) (by omega : 0<x-1) ha
-    rw [if_neg hwrap,adviceScanNext,if_neg hwrap]
+    rw [ite_eq_right hwrap,adviceScanNext,ite_eq_right hwrap]
     have hp3 : MarkerTimed (MarkerStep n (adviceScanPlan h))
         (adviceScanState (adviceScanRead h h le_rfl) m 0 x a n) 3
         (adviceScanState (adviceScanRead h 0 (Nat.zero_le h)) m 0 (x-1) a n) := by
@@ -353,7 +355,7 @@ theorem scan_stop_step {h n m x j : ℕ}
       (adviceScanState .done m 0 x 0 n) := by
   apply marker_counter_stay
   · change (if hi : j<h then (if markerStatusAt n 0=.right then _ else _) else _) = _
-    rw [dif_pos hj,if_pos ((marker_status_right n 0).mpr rfl)]
+    rw [dite_eq_left hj,ite_eq_left ((marker_status_right n 0).mpr rfl)]
   · omega
   · omega
   · omega

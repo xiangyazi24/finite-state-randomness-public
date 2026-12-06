@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.DyadicLayerWord
+module
+public import Agafonov.Closing.Holzer2.DyadicLayerWord
+@[expose] public section
 
 /-!
 # Configuration paths in dyadic LayerGap words
@@ -35,7 +37,7 @@ theorem dyadicConfigSuccessors_image (E : LayerGapConfigSlot k q n ↪ Fin B)
   classical
   have h : ∃ u, E u = E s := ⟨s, rfl⟩
   have he : Classical.choose h = s := E.injective (Classical.choose_spec h)
-  rw [dyadicConfigSuccessors, dif_pos h, he]
+  rw [dyadicConfigSuccessors, dite_eq_left h, he]
 
 /-- A padding vertex has no successors. -/
 theorem dyadicConfigSuccessors_dummy (E : LayerGapConfigSlot k q n ↪ Fin B)
@@ -43,7 +45,7 @@ theorem dyadicConfigSuccessors_dummy (E : LayerGapConfigSlot k q n ↪ Fin B)
     (phase : LayerGapConfigPhase k q) (i : Fin B) (hi : ∀ s, E s ≠ i) :
     dyadicConfigSuccessors E M det x phase i = [] := by
   classical
-  rw [dyadicConfigSuccessors, dif_neg (fun ⟨s, hs⟩ => hi s hs)]
+  rw [dyadicConfigSuccessors, dite_eq_right (fun ⟨s, hs⟩ => hi s hs)]
 
 private theorem dyadicConfigSuccessors_bound (E : LayerGapConfigSlot k q n ↪ Fin B)
     (M : HolzerMachine Bool k q) (det : Bool) (x : Fin n → Bool)
@@ -54,7 +56,7 @@ private theorem dyadicConfigSuccessors_bound (E : LayerGapConfigSlot k q n ↪ F
   · obtain ⟨s, rfl⟩ := hi
     rw [dyadicConfigSuccessors_image, List.length_map]
     exact layerGapSuccessors_bound M det phase s _
-  · rw [dyadicConfigSuccessors, dif_neg hi]
+  · rw [dyadicConfigSuccessors, dite_eq_right hi]
     exact Nat.zero_le _
 
 /-- The serialized indicator for a numbered source and target. -/

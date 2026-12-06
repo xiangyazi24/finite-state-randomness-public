@@ -1,4 +1,6 @@
-import Agafonov.UniformSelectionWord
+module
+public import Agafonov.UniformSelectionWord
+@[expose] public section
 
 namespace Agafonov
 variable {α : Type u} [BEq α]
@@ -59,7 +61,7 @@ theorem wordOccurrences_le_length_mul_select (M : Selector α Q) (root : Q)
         · have hwn : w.length < n := by simp only [List.length_cons] at hw; omega
           have hiw := ih w.length hwn w rfl (M.step p a)
             (hp.trans ⟨[a], rfl⟩)
-          rw [wordOccurrences, if_neg hpre, Nat.zero_add]
+          rw [wordOccurrences, ite_eq_right hpre, Nat.zero_add]
           have hlen : (M.select (M.step p a) w).length ≤ (M.select p (a :: w)).length := by
             cases hkeep : M.keep p <;> simp [select, hkeep]
           exact Nat.le_trans hiw (Nat.mul_le_mul_left u.length hlen)

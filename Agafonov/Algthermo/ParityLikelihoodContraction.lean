@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.ParityLikelihoodMixing
+module
+public import Agafonov.Algthermo.ParityLikelihoodMixing
+@[expose] public section
 
 /-!
 # Contraction and joint cylinder error for the phase mixture
@@ -344,8 +346,8 @@ private theorem mix_measure_abs_diff (μ : Measure ParityLikelihoodTape)
     [IsProbabilityMeasure μ] (E A : Set ParityLikelihoodTape)
     (hE : MeasurableSet E) (hA : MeasurableSet A) :
     |μ.real E-μ.real A| ≤ μ.real (E ∆ A) := by
-  have h₁ := measureReal_inter_add_diff (μ := μ) (s := E) hA
-  have h₂ := measureReal_inter_add_diff (μ := μ) (s := A) hE
+  have h₁ := measureReal_inter_add_sdiff (μ := μ) (s := E) hA
+  have h₂ := measureReal_inter_add_sdiff (μ := μ) (s := A) hE
   rw [Set.inter_comm A E] at h₂
   have h₃ : 0 ≤ μ.real (E \ A) := measureReal_nonneg
   have h₄ : 0 ≤ μ.real (A \ E) := measureReal_nonneg

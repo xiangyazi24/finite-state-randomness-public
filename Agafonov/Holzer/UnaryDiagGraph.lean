@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UnaryDiagTbarRun
-import Agafonov.Holzer.UnaryMachineRunEncoding
-import Agafonov.Holzer.UnaryDiagCode
-import Agafonov.Holzer.TotalizePortDFS
+module
+public import Agafonov.Holzer.UnaryDiagTbarRun
+public import Agafonov.Holzer.UnaryMachineRunEncoding
+public import Agafonov.Holzer.UnaryDiagCode
+public import Agafonov.Holzer.TotalizePortDFS
+@[expose] public section
 
 /-!
 # The configuration graph of a table as a port graph (Holzer 2002, Theorem 17)
@@ -74,7 +76,7 @@ theorem succV_eq_some {T : Tab k} {N : ℕ} {c d : Vtx k T N} :
     succV N c = some d ↔ stepS N T (cfgV c) = some (cfgV d) := by
   unfold succV
   by_cases h : ∃ d : Vtx k T N, stepS N T (cfgV c) = some (cfgV d)
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     have hs := Classical.choose_spec h
     constructor
     · intro e
@@ -84,7 +86,7 @@ theorem succV_eq_some {T : Tab k} {N : ℕ} {c d : Vtx k T N} :
     · intro e
       rw [hs] at e
       exact congrArg some (cfgV_inj (Option.some.inj e))
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro e
       cases e
@@ -104,7 +106,7 @@ theorem succV_eq_none {T : Tab k} (hT : TabOk T) {N : ℕ} {c : Vtx k T N} :
         cases this
   · intro h
     unfold succV
-    rw [dif_neg]
+    rw [dite_eq_right]
     rintro ⟨d, hd⟩
     rw [h] at hd
     cases hd
@@ -181,7 +183,7 @@ noncomputable def cfgGraph (T : Tab k) (N : ℕ) : PortDFS.PortGraph (Vtx k T N)
     rw [hup]
     unfold childV
     by_cases h : ∃ y : Vtx k T N, succV N y = some x ∧ portOf y = i
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       have hs := Classical.choose_spec h
       constructor
       · intro e
@@ -190,7 +192,7 @@ noncomputable def cfgGraph (T : Tab k) (N : ℕ) : PortDFS.PortGraph (Vtx k T N)
         exact hs
       · intro e
         exact congrArg some (pred_unique hs.1 e.1 (hs.2.trans e.2.symm))
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
       constructor
       · intro e
         cases e
@@ -262,7 +264,7 @@ theorem cfgV_start (t : Tab k) {N : ℕ} (hN : 1 ≤ N) :
 
 theorem root_blocked {t : Tab k} (ht : TabOk t) (N : ℕ) :
     (cfgGraph (tbar t) N).succ (rootV t N) = none := by
-  rw [cfgGraph_succ, succV_eq_none (tbar_ok ht), cfgV_root, stepS_tbar_drain, if_pos]
+  rw [cfgGraph_succ, succV_eq_none (tbar_ok ht), cfgV_root, stepS_tbar_drain, ite_eq_left]
   exact fun _ => rfl
 
 /-- Acceptance of a table is reachability of the root of its drained configuration graph. -/

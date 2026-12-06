@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgOrbAsg
-import Agafonov.Holzer.UnaryDiagCode
+module
+public import Agafonov.Holzer.UnaryAlgOrbAsg
+public import Agafonov.Holzer.UnaryDiagCode
+@[expose] public section
 
 /-!
 # The all-letter orbit register loop (Holzer, Theorem 17)
@@ -21,9 +23,9 @@ structure OrbitInput (n : ℕ) where
   e : ℕ
   Z : ℕ
 
-private abbrev OrbitInput.tab (a : OrbitInput n) : Tab (n + 1) := codeTab (n + 1) a.e
+abbrev OrbitInput.tab (a : OrbitInput n) : Tab (n + 1) := codeTab (n + 1) a.e
 
-private abbrev OrbitInput.start (a : OrbitInput n) : ℕ := a.entry.reg (rS n)
+abbrev OrbitInput.start (a : OrbitInput n) : ℕ := a.entry.reg (rS n)
 
 /-- The lookup bounds and the all-letter history needed by the orbit pass. -/
 structure OrbitPre (a : OrbitInput n) : Prop where

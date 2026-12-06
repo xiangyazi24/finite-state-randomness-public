@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.ConnectingCylinderBounds
-import Agafonov.Algthermo.CyclicWordLaws
-import Agafonov.Kamae1973.LimitProfiles
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Algthermo.ConnectingCylinderBounds
+public import Agafonov.Algthermo.CyclicWordLaws
+public import Agafonov.Kamae1973.LimitProfiles
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -15,13 +17,13 @@ def massWordLaw {b : ℕ} (ψ : List (Fin b) → ℝ) (N : ℕ)
     (w : Fin N → Fin b) : ℝ :=
   ψ (List.ofFn w)/connectingPartition ψ N
 
-private theorem massWordLaw_nonneg {b : ℕ} (ψ : List (Fin b) → ℝ)
+theorem massWordLaw_nonneg {b : ℕ} (ψ : List (Fin b) → ℝ)
     (hψ : ∀ w,0≤ψ w) (hZ : ∀ n,0<connectingPartition ψ n)
     (N : ℕ) (w : Fin N → Fin b) :
     0≤massWordLaw ψ N w :=
   div_nonneg (hψ _) (hZ N).le
 
-private theorem massWordLaw_sum {b : ℕ} (ψ : List (Fin b) → ℝ)
+theorem massWordLaw_sum {b : ℕ} (ψ : List (Fin b) → ℝ)
     (hZ : ∀ n,0<connectingPartition ψ n) (N : ℕ) :
     ∑ w, massWordLaw ψ N w=1 := by
   unfold massWordLaw
@@ -111,8 +113,8 @@ theorem massPhaseLaw_eq_cylinder {b : ℕ} (ψ : List (Fin b) → ℝ)
       apply Finset.sum_congr rfl
       intro w _
       by_cases hw : cyclicWordView w (k : Fin (k+n+r)) n = v
-      · simp only [f,if_pos hw]
-      · simp only [f,if_neg hw]
+      · simp only [f,ite_eq_left hw]
+      · simp only [f,ite_eq_right hw]
     _ = ∑ z : Fin (k+n) → Fin b,∑ y : Fin r → Fin b,
         f (Fin.append z y) := massTupleSum_split (k+n) r f
     _ = ∑ x : Fin k → Fin b,∑ z : Fin n → Fin b,∑ y : Fin r → Fin b,
@@ -129,8 +131,8 @@ theorem massPhaseLaw_eq_cylinder {b : ℕ} (ψ : List (Fin b) → ℝ)
       intro y _
       have hv := cyclicWordView_middle hk x z y
       by_cases hz : z = v
-      · simp only [f,hv,if_pos hz,massWordLaw,List.ofFn_fin_append]
-      · simp only [f,hv,if_neg hz]
+      · simp only [f,hv,ite_eq_left hz,massWordLaw,List.ofFn_fin_append]
+      · simp only [f,hv,ite_eq_right hz]
     _ = ∑ x : Fin k → Fin b,∑ y : Fin r → Fin b,
         ψ (List.ofFn x++List.ofFn v++List.ofFn y)/
           connectingPartition ψ (k+n+r) := by
@@ -144,10 +146,10 @@ theorem massPhaseLaw_eq_cylinder {b : ℕ} (ψ : List (Fin b) → ℝ)
             connectingPartition ψ (k+n+r) else 0) := by
           apply Finset.sum_eq_single v
           · intro z _ hz
-            exact if_neg hz
+            exact ite_eq_right hz
           · intro hv
             exact (hv (Finset.mem_univ _)).elim
-        _ = _ := if_pos rfl
+        _ = _ := ite_eq_left rfl
     _ = _ := by
       unfold massCylinderSum
       rw [Finset.sum_div]
@@ -406,7 +408,7 @@ theorem uniformPartition_exists_gibbsLaw {b : ℕ} (ψ : List (Fin b) → ℝ)
   constructor
   · apply ge_of_tendsto (hlim n v)
     filter_upwards [hφ'.eventually (eventually_ge_atTop (2*(n+2*L)))] with j hj
-    letI : NeZero (φ j+1) := ⟨Nat.succ_ne_zero (φ j)⟩
+    let : NeZero (φ j+1) := ⟨Nat.succ_ne_zero (φ j)⟩
     exact massCyclicFamily_lower_uniform ψ hψ K C E hK hC hE hZ L hconn hext
       (φ j+1) n hj v
   · have hinv := tendsto_inv_atTop_zero.comp
@@ -418,7 +420,7 @@ theorem uniformPartition_exists_gibbsLaw {b : ℕ} (ψ : List (Fin b) → ℝ)
       simpa only [add_zero] using (tendsto_const_nhds (x:=B*ψ (List.ofFn v))).add herr
     apply le_of_tendsto_of_tendsto (hlim n v) hu
     filter_upwards [hφ'.eventually (eventually_ge_atTop n)] with j hj
-    letI : NeZero (φ j+1) := ⟨Nat.succ_ne_zero (φ j)⟩
+    let : NeZero (φ j+1) := ⟨Nat.succ_ne_zero (φ j)⟩
     exact massCyclicFamily_upper_uniform ψ hψ hsub K hK hZ (φ j+1) n hj v
 
 end

@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorRankCopies
+module
+public import Agafonov.Algthermo.SelectorRankCopies
+@[expose] public section
 
 /-!
 # Capital of the biased rank-copy predictor
@@ -38,8 +40,8 @@ private def copyPredictor (p : ℚ) (hp : 0 ≤ p) (hp' : p ≤ 1) :
     rcases s with c | c
     · norm_num [predictionWager]
     · by_cases h : a=c
-      · simpa only [predictionWager, if_pos h] using hp
-      · simpa only [predictionWager, if_neg h] using sub_nonneg.mpr hp'
+      · simpa only [predictionWager, ite_eq_left h] using hp
+      · simpa only [predictionWager, ite_eq_right h] using sub_nonneg.mpr hp'
   bet_sum s := by
     rcases s with c | c
     · norm_num [predictionWager, Fin.sum_univ_two]
@@ -121,12 +123,12 @@ private theorem predictor_odd (p : ℚ) (hp : 0 ≤ p) (hp' : p ≤ 1)
         simpa [predictionStep, h] using h₁
       have hnext := predictor_run_succ p hp hp' x (t+1) (j+1) (Sum.inl none) h₂
       have hcap₂ := predictor_cap_succ p hp hp' x (t+1) (j+1) (Sum.inl none) h₂
-      rw [predictor_factor_even, mul_one, hcap₁, if_pos h] at hcap₂
+      rw [predictor_factor_even, mul_one, hcap₁, ite_eq_left h] at hcap₂
       have hmiss : rankCopyMisses x 0 (i+1) = m := by
         rw [rankCopyMisses]
         simp only [Nat.zero_add]
         change (if x t = c then m else m+1) = m
-        exact if_pos h
+        exact ite_eq_left h
       have he : i+1-m = (i-m)+1 := by omega
       have hj : 2*(i+1-m) = j+1 := by dsimp only [j]; omega
       rw [hmiss]
@@ -138,12 +140,12 @@ private theorem predictor_odd (p : ℚ) (hp : 0 ≤ p) (hp' : p ≤ 1)
         simpa [predictionStep, h] using h₁
       have hnext := predictor_run_succ p hp hp' x (t+1) j (Sum.inl (some c)) h₂
       have hcap₂ := predictor_cap_succ p hp hp' x (t+1) j (Sum.inl (some c)) h₂
-      rw [predictor_factor_even, mul_one, hcap₁, if_neg h] at hcap₂
+      rw [predictor_factor_even, mul_one, hcap₁, ite_eq_right h] at hcap₂
       have hmiss : rankCopyMisses x 0 (i+1) = m+1 := by
         rw [rankCopyMisses]
         simp only [Nat.zero_add]
         change (if x t = c then m else m+1) = m+1
-        exact if_neg h
+        exact ite_eq_right h
       have he : i+1-(m+1) = i-m := by omega
       rw [hmiss, he]
       exact ⟨by simpa [predictionStep, j, c] using hnext, by rw [pow_succ]; exact hcap₂.trans (by ring)⟩

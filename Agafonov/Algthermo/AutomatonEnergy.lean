@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.EnergyPressure
+module
+public import Agafonov.Algthermo.EnergyPressure
+@[expose] public section
 
 /-!
 # Complete weighted automata and finite-temperature transitions

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.Machine
+module
+public import Agafonov.Holzer.Machine
+@[expose] public section
 
 /-!
 # Virtual positions in a compressed unary tape

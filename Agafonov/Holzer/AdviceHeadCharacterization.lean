@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UniformClosure
-import Agafonov.Holzer.AdviceTheoremTwentySix
-import Agafonov.Holzer.AdviceTheoremTwentyFour
-import Agafonov.Holzer.HeadsToLogspace
+module
+public import Agafonov.Holzer.UniformClosure
+public import Agafonov.Holzer.AdviceTheoremTwentySix
+public import Agafonov.Holzer.AdviceTheoremTwentyFour
+public import Agafonov.Holzer.HeadsToLogspace
+@[expose] public section
 
 /-!
 # Unconditional uniform corollaries

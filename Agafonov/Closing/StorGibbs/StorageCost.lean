@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.CutMirrorSuccess
-import Agafonov.Algthermo.MirrorStageGeometry
+module
+public import Agafonov.Algthermo.CutMirrorSuccess
+public import Agafonov.Algthermo.MirrorStageGeometry
+@[expose] public section
 
 /-!
 # Dimension bounds from storage predictions

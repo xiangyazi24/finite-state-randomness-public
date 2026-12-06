@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.FiniteEmpiricalIntervals
-import Agafonov.Kamae1973.EmpiricalLaw
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.FiniteEmpiricalIntervals
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Weighted normality from stage-prefix bounds

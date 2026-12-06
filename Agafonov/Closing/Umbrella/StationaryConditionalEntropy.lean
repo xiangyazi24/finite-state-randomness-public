@@ -1,12 +1,14 @@
-import Agafonov.Kamae1973.EmpiricalLaw
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.Kamae1973.Statements
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Conditional entropy inequalities for stationary block laws

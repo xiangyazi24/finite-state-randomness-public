@@ -1,8 +1,10 @@
-import Agafonov.Becher.A3Statements
-import Agafonov.NivenSourceConventions
-import Agafonov.FiniteStationary
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+public import Agafonov.Becher.A3Statements
+public import Agafonov.NivenSourceConventions
+public import Agafonov.FiniteStationary
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+@[expose] public section
 
 /-!
 # Aligned counts and componentwise stationary weights
@@ -33,7 +35,7 @@ theorem alignedCount_prefix_blocks {a : ℕ} (x : ℕ → Fin a)
     intro h
     rw [h] at hw
     exact (Nat.lt_irrefl 0) hw
-  rw [alignedCount, if_neg hn, finiteResidueCount_prefix_eq x w hw]
+  rw [alignedCount, ite_eq_right hn, finiteResidueCount_prefix_eq x w hw]
   unfold containedResidueCount
   rw [Nat.mul_comm w.length n]
   calc
@@ -54,7 +56,7 @@ theorem alignedCount_prefix_blocks {a : ℕ} (x : ℕ → Fin a)
         have he := Nat.mod_add_div i w.length
         rw [hz, Nat.zero_add, Nat.mul_comm w.length (i / w.length)] at he
         omega
-      exact if_neg hmod
+      exact ite_eq_right hmod
     _ = _ := residueBlockCount_mul x w hw n
 
 /-- The aligned normality convention of Definition 3 agrees with the
@@ -122,11 +124,11 @@ theorem kernel_pos_iff_adj (M : CompleteDriver a b Q)
     · rintro ⟨c, hc⟩
       by_cases h : M.target p c = some q
       · exact ⟨c, h⟩
-      · rw [if_neg h] at hc
+      · rw [ite_eq_right h] at hc
         exact (lt_irrefl _ hc).elim
     · rintro ⟨c, hc⟩
       refine ⟨c, ?_⟩
-      rw [if_pos hc]
+      rw [ite_eq_left hc]
       exact inv_pos.mpr (by exact_mod_cast M.degree_pos ha hb p)
   · intro c _
     split <;> positivity
@@ -235,10 +237,10 @@ private def extendClass (C : Set Q) (v : C → ℝ) (p : Q) : ℝ :=
 private theorem extendClass_inside (C : Set Q) (v : C → ℝ) (p : C) :
     extendClass C v p.val = v p := by
   rcases p with ⟨p, hp⟩
-  exact dif_pos hp
+  exact dite_eq_left hp
 
 private theorem extendClass_outside (C : Set Q) (v : C → ℝ)
-    (p : Q) (hp : p ∉ C) : extendClass C v p = 0 := dif_neg hp
+    (p : Q) (hp : p ∉ C) : extendClass C v p = 0 := dite_eq_right hp
 
 /-- A nonempty closed class has a normalized stationary probability
 positive at every one of its vertices and zero elsewhere. -/
@@ -246,8 +248,8 @@ theorem exists_componentLaw [Fintype Q] (M : CompleteDriver a b Q)
     (ha : 0 < a) (hb : 0 < b) (C : Set Q) (hC : M.ClosedClass C) :
     ∃ π : Q → ℝ, M.ComponentLaw C π := by
   classical
-  letI : Fintype C := Fintype.ofFinite _
-  letI : Nonempty C := by
+  let : Fintype C := Fintype.ofFinite _
+  let : Nonempty C := by
     obtain ⟨p, hp⟩ := hC.1
     exact ⟨⟨p, hp⟩⟩
   let P : Matrix C C ℝ := fun p q => M.kernel p.val q.val
@@ -264,7 +266,7 @@ theorem exists_componentLaw [Fintype Q] (M : CompleteDriver a b Q)
   have hv (p : Q) : 0 ≤ v p := by
     by_cases hp : p ∈ C
     · change 0 ≤ extendClass C σ p
-      rw [show extendClass C σ p = σ ⟨p, hp⟩ from dif_pos hp]
+      rw [show extendClass C σ p = σ ⟨p, hp⟩ from dite_eq_left hp]
       exact hσ.1.1 _
     · change 0 ≤ extendClass C σ p
       rw [extendClass_outside C σ p hp]
@@ -285,7 +287,7 @@ theorem exists_componentLaw [Fintype Q] (M : CompleteDriver a b Q)
       change (∑ p : C, extendClass C σ p.val * M.kernel p.val q) =
         extendClass C σ q
       simp_rw [extendClass_inside]
-      rw [show extendClass C σ q = σ ⟨q, hq⟩ from dif_pos hq]
+      rw [show extendClass C σ q = σ ⟨q, hq⟩ from dite_eq_left hq]
       exact h
     · rw [hout q hq]
       apply Finset.sum_eq_zero
@@ -309,7 +311,7 @@ theorem componentLaw_unique [Fintype Q] (M : CompleteDriver a b Q)
     (π ρ : Q → ℝ) (hπ : M.ComponentLaw C π) (hρ : M.ComponentLaw C ρ) :
     π = ρ := by
   classical
-  letI : Fintype C := Fintype.ofFinite _
+  let : Fintype C := Fintype.ofFinite _
   have hne : (Finset.univ : Finset C).Nonempty := by
     obtain ⟨p, hp⟩ := hC.1
     exact ⟨⟨p, hp⟩, Finset.mem_univ _⟩
@@ -359,7 +361,7 @@ theorem exists_componentWeight [Fintype Q] (M : CompleteDriver a b Q)
   have hlaw (C : Set Q) (hC : M.ClosedClass C) : M.ComponentLaw C (law C) := by
     change M.ComponentLaw C (if h : M.ClosedClass C then
       Classical.choose (M.exists_componentLaw ha hb C h) else fun _ => 0)
-    rw [dif_pos hC]
+    rw [dite_eq_left hC]
     exact Classical.choose_spec (M.exists_componentLaw ha hb C hC)
   let π : Q → ℝ := fun p =>
     if h : ∃ C, M.ClosedClass C ∧ p ∈ C then law (Classical.choose h) p else 0
@@ -368,20 +370,20 @@ theorem exists_componentWeight [Fintype Q] (M : CompleteDriver a b Q)
     have he : (fun p => if p ∈ C then π p else 0) = law C := by
       funext p
       by_cases hp : p ∈ C
-      · rw [if_pos hp]
+      · rw [ite_eq_left hp]
         have hex : ∃ D, M.ClosedClass D ∧ p ∈ D := ⟨C, hC, hp⟩
         change (if h : ∃ D, M.ClosedClass D ∧ p ∈ D then
           law (Classical.choose h) p else 0) = law C p
-        rw [dif_pos hex]
+        rw [dite_eq_left hex]
         have hD := Classical.choose_spec hex
         rw [M.closedClass_eq_of_mem hD.1 hC hD.2 hp]
-      · rw [if_neg hp, (hlaw C hC).2.2 p hp]
+      · rw [ite_eq_right hp, (hlaw C hC).2.2 p hp]
     rw [he]
     exact hlaw C hC
   · intro p hp
     change (if h : ∃ C, M.ClosedClass C ∧ p ∈ C then
       law (Classical.choose h) p else 0) = 0
-    exact dif_neg hp
+    exact dite_eq_right hp
 
 end CompleteDriver
 

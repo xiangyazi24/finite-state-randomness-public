@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Theorem12Simulator
+module
+public import Agafonov.MultiheadLanguage.Theorem12Simulator
+@[expose] public section
 
 /-!
 # Event-preserving physical calls
@@ -124,11 +126,11 @@ theorem twelveMotion_call_terminal
       | none => ∅
       | some z => {(Fintype.equivFin (TwelveCallLabel sz) z,fun _ => .stay)}) at ha
   by_cases hn : ((P s).legalActions c.state (twoWayObserve false w c)).Nonempty
-  · rw [if_pos hn] at ha
+  · rw [ite_eq_left hn] at ha
     obtain ⟨b,hb',rfl⟩ := Finset.mem_image.mp ha
     exact ht ⟨b.1,e.pos⟩ ((twoWayStep_iff_legal false (P s) w c _).mpr
       ⟨hb,b,hb',rfl,hm,hd⟩)
-  · rw [if_neg hn,hc] at ha
+  · rw [ite_eq_right hn,hc] at ha
     exact (Finset.notMem_empty _ ha).elim
 
 

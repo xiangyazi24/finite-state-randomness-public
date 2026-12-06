@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineSelection
-import Mathlib.Data.Int.Interval
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Mathlib.Data.Int.Interval
+@[expose] public section
 
 /-!
 # Finite descriptions of bounded-increment clock windows

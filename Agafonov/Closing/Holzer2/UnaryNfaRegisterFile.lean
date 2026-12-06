@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.RegisterPredicateCall
-import Agafonov.Closing.Holzer2.UnaryNfaCountProgram
+module
+public import Agafonov.Closing.Holzer2.RegisterPredicateCall
+public import Agafonov.Closing.Holzer2.UnaryNfaCountProgram
+@[expose] public section
 
 /-!
 # The register file for unary nonreachability
@@ -20,7 +22,7 @@ abbrev unaryCountSize (W : ℕ) := 13 + W + 1
 /-- The number of physical heads allotted to the register file. -/
 abbrev unaryCountHeads (W d : ℕ) := (unaryCountSize W + 2) * d + 1
 
-private theorem unaryCountSize_ge (W : ℕ) : 13 ≤ unaryCountSize W := by
+theorem unaryCountSize_ge (W : ℕ) : 13 ≤ unaryCountSize W := by
   unfold unaryCountSize
   omega
 
@@ -34,11 +36,11 @@ def unaryCountLayout (W d : ℕ) :
     UniformRegLayout (unaryCountHeads W d) d (13 + 2) :=
   visibleRegisterLayout (unaryCountFull W d) (registerPrefix (unaryCountSize_ge W))
 
-private def unaryCountVisible (W : ℕ) : Fin 13 ↪ Fin (unaryCountSize W) :=
+def unaryCountVisible (W : ℕ) : Fin 13 ↪ Fin (unaryCountSize W) :=
   ⟨Fin.castLE (unaryCountSize_ge W),
     fun _ _ h => Fin.ext (congrArg (fun i : Fin (unaryCountSize W) => i.val) h)⟩
 
-private def unaryCountWorkspace {m W : ℕ} (h : m ≤ W) : Fin m ↪ Fin (unaryCountSize W) where
+def unaryCountWorkspace {m W : ℕ} (h : m ≤ W) : Fin m ↪ Fin (unaryCountSize W) where
   toFun i := ⟨13 + i.val, by have := i.isLt; unfold unaryCountSize; omega⟩
   inj' := by
     intro i j he
@@ -100,10 +102,10 @@ theorem unaryCountPredicate_returns {W d r : ℕ} {g : (Fin r → ℕ) → ℕ}
     have := j.isLt
     omega
 
-private def unaryCountLengthLayout (W d : ℕ) : UniformInputLayout (unaryCountHeads W d) d 1 :=
+def unaryCountLengthLayout (W d : ℕ) : UniformInputLayout (unaryCountHeads W d) d 1 :=
   concreteInput (fun _ => rI (unaryCountVisible W 8)) (fun _ _ _ => Subsingleton.elim _ _)
 
-private def unaryCountAllHeads (K : ℕ) : HeadReg K K := Function.Embedding.refl (Fin K)
+def unaryCountAllHeads (K : ℕ) : HeadReg K K := Function.Embedding.refl (Fin K)
 
 /-- Initialize the length register by a sweep with the dedicated input head. -/
 def unaryCountLength (W d : ℕ) : HeadProg (unaryCountHeads W d) Unit :=

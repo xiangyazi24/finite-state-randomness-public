@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.AffineWindows
-import Agafonov.Closing.Heads.ParityMarginals
+module
+public import Agafonov.Closing.Heads.AffineWindows
+public import Agafonov.Closing.Heads.ParityMarginals
+@[expose] public section
 
 /-!
 # Disjoint parity groups for head-product sharpness

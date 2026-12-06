@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgInitState
-import Agafonov.Holzer.UnaryAlgLoopTotal
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UnaryAlgInitState
+public import Agafonov.Holzer.UnaryAlgLoopTotal
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # A cutoff for storing a totalized diagonal table
@@ -170,7 +172,7 @@ theorem paddedCutoff_le_iff {n B e W : ℕ} (hq : 0 < codeQ e) :
   change (if codeQ e = 0 then initCutoff n B e else
       max (initCutoff n B e) (initCutoff n B (2 ^ L))) ≤ W ↔
     initCutoff n B e ≤ W ∧ initScale n B ^ 12 ≤ W / 2 ^ (12 * L)
-  rw [if_neg (Nat.ne_of_gt hq), max_le_iff, Nat.le_div_iff_mul_le (Nat.two_pow_pos _)]
+  rw [ite_eq_right (Nat.ne_of_gt hq), max_le_iff, Nat.le_div_iff_mul_le (Nat.two_pow_pos _)]
   simp only [initCutoff, hPower]
 
 /-- For each positive-state input code, a single odd total code preserves the
@@ -191,7 +193,7 @@ theorem exists_total_code_at_paddedCutoff (n B e : ℕ) (hq : 0 < codeQ e) :
       initCutoff n B (2 ^ codeBits (n + 1) (totalStateCount (n + 1) (codeQ e))) :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hBound.le _)
   unfold paddedCutoff
-  rw [if_neg (Nat.ne_of_gt hq)]
+  rw [ite_eq_right (Nat.ne_of_gt hq)]
   exact hCut.trans (le_max_right _ _)
 
 

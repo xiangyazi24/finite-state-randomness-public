@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallOVMetricStatements
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+public import Agafonov.Wall1949.WallOVMetricStatements
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+@[expose] public section
 
 /-!
 # Transversality of signed Laurent polynomials

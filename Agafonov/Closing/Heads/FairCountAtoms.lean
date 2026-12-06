@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FairBinomialAtoms
-import Agafonov.Closing.Heads.FairRootCylinders
-import Mathlib.Data.Finset.Powerset
+module
+public import Agafonov.Closing.Heads.FairBinomialAtoms
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Mathlib.Data.Finset.Powerset
+@[expose] public section
 
 /-!
 # Local mass of a sum of fair two-point choices
@@ -58,7 +60,7 @@ theorem fairRoot_count_atom_le {I : Type*} [DecidableEq I] {n : ℕ}
   have he : {z : I → Fin 2 | finiteOneCount (fun i => z (a i)) = k} =
       ⋃ w ∈ B, {z : I → Fin 2 | (fun i => z (a i)) = w} := by
     ext z
-    simp only [Set.mem_iUnion,Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion,Set.mem_ofPred_eq]
     constructor
     · intro h
       exact ⟨_,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,rfl⟩

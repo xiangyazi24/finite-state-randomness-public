@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineNormality
-import Agafonov.Algthermo.AffineTestGambling
+module
+public import Agafonov.Algthermo.AffineNormality
+public import Agafonov.Algthermo.AffineTestGambling
+@[expose] public section
 
 /-!
 # All-head gambling and joint affine normality

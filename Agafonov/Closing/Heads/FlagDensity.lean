@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.QuotaTiming
-import Agafonov.Algthermo.SelectedHeadCount
-import Agafonov.Algthermo.SelectorNormalRuns
-import Agafonov.Algthermo.SelectorNormalSymbols
-import Agafonov.Relabel
+module
+public import Agafonov.Algthermo.QuotaTiming
+public import Agafonov.Algthermo.SelectedHeadCount
+public import Agafonov.Algthermo.SelectorNormalRuns
+public import Agafonov.Algthermo.SelectorNormalSymbols
+public import Agafonov.Relabel
+@[expose] public section
 
 /-!
 # Ordinary normality of the flag-selected output

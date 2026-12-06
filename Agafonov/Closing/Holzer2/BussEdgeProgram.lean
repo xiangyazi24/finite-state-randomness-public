@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussEdgeSetupStages
+module
+public import Agafonov.Closing.Holzer2.BussEdgeSetupStages
+@[expose] public section
 
 /-!
 # Execute the dyadic graph edge program
@@ -16,7 +18,7 @@ noncomputable section
 
 variable {k q t : ℕ}
 
-private def edgeOneInitial (_ : Option Bool) : Fin 3 × Fin 3 := (0, 1)
+def edgeOneInitial (_ : Option Bool) : Fin 3 × Fin 3 := (0, 1)
 
 /-- Store whether one coordinate equals the initial position. -/
 def bussEdgeSetOne (data : BussEdgeMemory k q) (side : Fin 2) (i : Fin k) (one : Bool) :
@@ -24,7 +26,7 @@ def bussEdgeSetOne (data : BussEdgeMemory k q) (side : Fin 2) (i : Fin k) (one :
   let newSide := Function.update (data.2.atOne side) i one
   (data.1, { data.2 with atOne := Function.update data.2.atOne side newSide })
 
-private def edgeOneStage (T : BussEdgePlacement k t) (side : Fin 2) (i : Fin k) :
+def edgeOneStage (T : BussEdgePlacement k t) (side : Fin 2) (i : Fin k) :
     BussStage (BussEdgeMemory k q) 1 t :=
   let F := bussBitScan (T.position side i) edgeOneInitial (bussFiniteCutoffStep 2) (fun _ => false)
   ⟨F.toMachine.control, F, fun b _ => F.start b, fun data s =>
@@ -84,7 +86,7 @@ def bussEdgeSetProbe (data : BussEdgeMemory k q) (side : Fin 2) (i : Fin k)
   let newSide := Function.update (data.2.probes side) i probe
   (data.1, { data.2 with probes := Function.update data.2.probes side newSide })
 
-private def edgeProbeStage (T : BussEdgePlacement k t) (side : Fin 2) (i : Fin k) :
+def edgeProbeStage (T : BussEdgePlacement k t) (side : Fin 2) (i : Fin k) :
     BussStage (BussEdgeMemory k q) 1 t :=
   let E := T.probeMap side i
   let F := BussRoutine.ofMachine (bussMountedMarked E)

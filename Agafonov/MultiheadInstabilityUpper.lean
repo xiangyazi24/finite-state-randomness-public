@@ -1,5 +1,7 @@
-import Agafonov.MultiheadHierarchyUpper
-import Agafonov.MultiheadInstabilityStatement
+module
+public import Agafonov.MultiheadHierarchyUpper
+public import Agafonov.MultiheadInstabilityStatement
+@[expose] public section
 
 /-!
 # Restricted phase/parity machines
@@ -27,11 +29,12 @@ private theorem transformSubset_map {h k : ℕ} (A : Schedule h) (e : Fin k ↪ 
     transformSubset A (Finset.univ.map e) S n = (restrictSchedule A e).transform S n := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-    rw [transformSubset, Schedule.transform]
     by_cases hn : n = 0
-    · simp [hn]
+    · rw [transformSubset, Schedule.transform]
+      simp [hn]
     · by_cases hm : n % A.period = 0
-      · simp only [restrictSchedule, hn, hm, dif_neg, dif_pos, not_false_eq_true]
+      · rw [transformSubset, Schedule.transform]
+        simp only [restrictSchedule, hn, hm, dite_eq_right, dite_eq_left, not_false_eq_true]
         calc
           (∑ j : Finset.univ.map e,
             transformSubset A (Finset.univ.map e) S (n / A.period * A.rate j.val)) =
@@ -44,8 +47,20 @@ private theorem transformSubset_map {h k : ℕ} (A : Schedule h) (e : Fin k ↪ 
               (n / A.period * A.rate (e i)) := by rw [Finset.sum_map]
           _ = _ := Finset.sum_congr rfl fun i _ =>
             ih _ (A.copy_lt (Nat.pos_of_ne_zero hn) hm (e i))
-      · simp only [restrictSchedule, hn, hm, dif_neg, not_false_eq_true]
-        rfl
+      · have hr : 0 < n % A.period := Nat.pos_of_ne_zero hm
+        have hrlt : n % A.period < A.period := Nat.mod_lt _ A.period_pos
+        have hdecomp : n / A.period * A.period + n % A.period = n :=
+          Nat.div_add_mod' n A.period
+        have hl := transformSubset_free A (Finset.univ.map e) S
+          (n / A.period) (n % A.period) hr hrlt
+        rw [hdecomp] at hl
+        have hright := (restrictSchedule A e).transform_free S
+          (n / A.period) (n % A.period) hr hrlt
+        change (restrictSchedule A e).transform S
+          (n / A.period * A.period + n % A.period) =
+            S (n / A.period * (A.period - 1) + n % A.period) at hright
+        rw [hdecomp] at hright
+        exact hl.trans hright.symm
 
 private def directionEmbedding {h : ℕ} (lane : Bool) : Fin (h - 1) ↪ Fin h where
   toFun i := ⟨i.val + lane.toNat, by

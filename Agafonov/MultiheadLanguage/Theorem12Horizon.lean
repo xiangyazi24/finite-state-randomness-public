@@ -1,8 +1,10 @@
-import Agafonov.MultiheadLanguage.Theorem12Plan
-import Mathlib.Data.Nat.Find
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Order.Monotone.Basic
+module
+public import Agafonov.MultiheadLanguage.Theorem12Plan
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Order.Monotone.Basic
+@[expose] public section
 
 /-!
 # Padded computation horizons and marker phases
@@ -28,7 +30,7 @@ variable {α : Type} {h q : ℕ}
 
 /-- Choose an enabled successor, or keep the configuration when
 there is no legal successor. -/
-private noncomputable def twelvePaddedNext (A : Machine α h q)
+noncomputable def twelvePaddedNext (A : Machine α h q)
     (w : List α) (c : Config h q) : Config h q := by
   classical
   exact if he : ∃ d, Step false A w c d then Classical.choose he else c
@@ -40,10 +42,10 @@ private theorem twelve_next_spec (A : Machine α h q) (w : List α)
   classical
   by_cases he : ∃ d, Step false A w c d
   · left
-    rw [twelvePaddedNext, dif_pos he]
+    rw [twelvePaddedNext, dite_eq_left he]
     exact Classical.choose_spec he
   · right
-    rw [twelvePaddedNext, dif_neg he]
+    rw [twelvePaddedNext, dite_eq_right he]
     exact ⟨rfl, fun e hs => he ⟨e, hs⟩⟩
 
 private theorem twelve_config_ext {c d : Config h q}

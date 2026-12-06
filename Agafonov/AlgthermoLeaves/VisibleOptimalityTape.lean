@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.StorageAlternatives
-import Agafonov.Algthermo.MirrorStageGeometry
-import Lean.Elab.Tactic.Omega
+module
+public import Agafonov.Algthermo.StorageAlternatives
+public import Agafonov.Algthermo.MirrorStageGeometry
+public import Lean.Elab.Tactic.Omega
+@[expose] public section
 
 /-!
 # Three-bit visible macro coding

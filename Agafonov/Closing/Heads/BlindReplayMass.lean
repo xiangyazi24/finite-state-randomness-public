@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.SelectorExitBounds
-import Agafonov.Algthermo.NullKernelGroupLaw
+module
+public import Agafonov.Algthermo.SelectorExitBounds
+public import Agafonov.Algthermo.NullKernelGroupLaw
+@[expose] public section
 
 /-!
 # Fair target-word mass under blind replay

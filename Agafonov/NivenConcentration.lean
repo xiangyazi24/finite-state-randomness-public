@@ -1,5 +1,7 @@
-import Agafonov.NivenSliding
-import Agafonov.WeightedProduct
+module
+public import Agafonov.NivenSliding
+public import Agafonov.WeightedProduct
+@[expose] public section
 
 /-! Finite Bernoulli concentration supplies the lower observable in Niven's argument. -/
 namespace Agafonov

@@ -1,13 +1,15 @@
 -- Agafonov/MultiheadLanguage/SparseLower.lean
-import Agafonov.MultiheadLanguage.SparseFamily
-import Agafonov.MultiheadLanguage.Splice
-import Agafonov.MultiheadLanguage.PatternBound
-import Agafonov.YaoRivest.NestedPairs
-import Agafonov.YaoRivest.PatternCounting
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Set.Card
-import Mathlib.Order.Interval.Finset.Fin
+module
+public import Agafonov.MultiheadLanguage.SparseFamily
+public import Agafonov.MultiheadLanguage.Splice
+public import Agafonov.MultiheadLanguage.PatternBound
+public import Agafonov.YaoRivest.NestedPairs
+public import Agafonov.YaoRivest.PatternCounting
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Set.Card
+public import Mathlib.Order.Interval.Finset.Fin
+@[expose] public section
 
 /-!
 # Lower bounds from nested sparse intervals
@@ -657,7 +659,7 @@ theorem sparse_lower_bound : sparseLowerBoundStatement := by
     {l | l.length ≤ T ∧ l.head? = some startCode}
   have hC : 2 ≤ Fintype.card (SparseCode h q N) := sparseCode_card_two A
   obtain ⟨hfinite, hcard⟩ := card_patterns_lt startCode hC T hT
-  letI : Fintype S := hfinite.fintype
+  let : Fintype S := hfinite.fintype
   have hcount : Fintype.card S < Fintype.card (Fin d → Bool) := by
     calc
       Fintype.card S = Nat.card S := (Nat.card_eq_fintype_card).symm

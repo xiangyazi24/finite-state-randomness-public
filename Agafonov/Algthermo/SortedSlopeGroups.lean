@@ -1,12 +1,14 @@
-import Agafonov.Algthermo.AffineNormality
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Filter.AtTopBot.Finite
+module
+public import Agafonov.Algthermo.AffineNormality
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Order.Filter.AtTopBot.Finite
+@[expose] public section
 
 /-!
 # Contiguous slope groups

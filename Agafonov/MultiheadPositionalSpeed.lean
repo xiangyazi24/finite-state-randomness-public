@@ -1,10 +1,12 @@
-import Agafonov.MultiheadGambler
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.Rat.Cast.CharZero
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadGambler
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Positional speed of trailing heads
@@ -48,7 +50,7 @@ private theorem position_add (G : MultiheadGambler α T Q k)
       rw [Nat.add_succ, position, ih, Finset.sum_range_succ]
       simp only [positionMove]
       omega
-private theorem positionMoves_le_length (G : MultiheadGambler α T Q k)
+theorem positionMoves_le_length (G : MultiheadGambler α T Q k)
     (i : Fin k) (start length : ℕ) :
     G.positionMoves i start length ≤ length := by
   unfold positionMoves
@@ -58,7 +60,7 @@ private theorem positionMoves_le_length (G : MultiheadGambler α T Q k)
       Finset.sum_le_sum (fun t _ht => positionMove_le_one G i (start + t))
     _ = length := by simp
 /-- A finite positional orbit repeats among its first |T|+1 terms. -/
-private theorem positionState_cycle (G : MultiheadGambler α T Q k) :
+theorem positionState_cycle (G : MultiheadGambler α T Q k) :
     ∃ mu period : ℕ, 0 < period ∧ mu + period ≤ Fintype.card T ∧
       G.positionState (mu + period) = G.positionState mu := by
   let f : Fin (Fintype.card T + 1) → T := fun j => G.positionState j.val
@@ -84,7 +86,7 @@ private theorem positionState_cycle (G : MultiheadGambler α T Q k) :
       omega
     · rw [hsum]
       exact hstates
-private theorem positionState_periodic (G : MultiheadGambler α T Q k)
+theorem positionState_periodic (G : MultiheadGambler α T Q k)
     (mu period : ℕ)
     (hcycle : G.positionState (mu + period) = G.positionState mu) :
     ∀ t, G.positionState (mu + t + period) = G.positionState (mu + t) := by
@@ -165,7 +167,7 @@ private theorem abs_sub_le_of_bounds {x y B : ℝ}
     |x - y| ≤ B := by
   rw [abs_le]
   constructor <;> linarith
-private theorem position_bound_of_periodic (G : MultiheadGambler α T Q k)
+theorem position_bound_of_periodic (G : MultiheadGambler α T Q k)
     (mu period : ℕ) (hperiod_pos : 0 < period)
     (hbound : mu + period ≤ Fintype.card T)
     (hperiod : ∀ t, G.positionState (mu + t + period) =

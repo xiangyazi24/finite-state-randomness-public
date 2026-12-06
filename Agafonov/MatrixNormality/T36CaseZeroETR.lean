@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.T36ETRSyntax
-import Agafonov.MatrixNormality.T36ETRFold
-import Agafonov.MatrixNormality.T36CaseZeroTable
+module
+public import Agafonov.MatrixNormality.T36ETRSyntax
+public import Agafonov.MatrixNormality.T36ETRFold
+public import Agafonov.MatrixNormality.T36CaseZeroTable
+@[expose] public section
 
 /-!
 # Computable constant formula for Case 0 of Theorem 36
@@ -38,13 +40,13 @@ theorem t36_caseZero_etr_correct {q m : ℕ}
   by_cases h :
       t36CaseZeroBoolOfTable
         (t36PositiveTable I.entries.entries) = true
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     constructor
     · intro _hEval
       exact (t36CaseZeroBoolOfTable_sentence_correct I).mp h
     · intro _hCase
       exact t36ConstTrue_eval Fin.elim0
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     constructor
     · intro hEval
       exact False.elim ((t36ConstFalse_eval Fin.elim0) hEval)

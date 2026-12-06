@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.PairingMaskTimes
-import Agafonov.NivenBlocking
-import Agafonov.NivenBlocking
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.Closing.Heads.PairingMaskTimes
+public import Agafonov.NivenBlocking
+public import Agafonov.NivenBlocking
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 /-!
 # Counting alarm opportunities by synchronized rank
@@ -25,7 +27,7 @@ private theorem powerRank_count (n : ℕ) :
   by_cases hn : n = 0
   · subst n
     simp
-  rw [if_neg hn]
+  rw [ite_eq_right hn]
   let S := (Finset.range n).filter powerRank
   change S.card = _
   let g (e : ℕ) := 2^e-1
@@ -81,7 +83,7 @@ theorem pairingMask_count_rounds (A B : ℕ → Fin 2) (n : ℕ) :
       rintro ⟨j,hj,_,_⟩
       omega
     change retained (pairingMaskTime A B) (1+1) = retained powerRank 0
-    rw [retained_succ,retained_succ,if_neg h₁,if_neg h₀]
+    rw [retained_succ,retained_succ,ite_eq_right h₁,ite_eq_right h₀]
     simp [retained]
   | succ n ih =>
     change retained (pairingMaskTime A B) (n+2+1) =
@@ -90,11 +92,11 @@ theorem pairingMask_count_rounds (A B : ℕ → Fin 2) (n : ℕ) :
       retained powerRank (pairingRun A B n).2.2 at ih
     rw [retained_succ, ih]
     by_cases hs : pairingSync A B n
-    · rw [pairingMaskTime_add_two, pairingCount_succ, if_pos hs, retained_succ]
+    · rw [pairingMaskTime_add_two, pairingCount_succ, ite_eq_left hs, retained_succ]
       simp only [powerRank, hs, true_and]
       rfl
-    · rw [pairingMaskTime_add_two, pairingCount_succ, if_neg hs, Nat.add_zero]
-      simp only [hs, false_and, if_false, Nat.add_zero]
+    · rw [pairingMaskTime_add_two, pairingCount_succ, ite_eq_right hs, Nat.add_zero]
+      simp only [hs, false_and, ite_false, Nat.add_zero]
 
 private theorem one_count_sample (A : ℕ → Fin 2) (P : ℕ → Prop) (n : ℕ) :
     retained (fun i => P i ∧ A i = 1) n =
@@ -104,7 +106,7 @@ private theorem one_count_sample (A : ℕ → Fin 2) (P : ℕ → Prop) (n : ℕ
   | succ n ih =>
     rw [retained_succ, retained_succ, ih]
     by_cases h : P n
-    · rw [if_pos h, stepBlockCount_succ]
+    · rw [ite_eq_left h, stepBlockCount_succ]
       have he : Nat.nth P (retained P n) = n := by rw [retained_eq_natCount, Nat.nth_count h]
       simp [he,h,blockIndicator,prefixList]
     · simp [h]
@@ -122,7 +124,7 @@ private theorem physical_alarm_count (A B : ℕ → Fin 2) (n : ℕ) :
     have h₃ : (4*n+1+1+1)%4 ≠ 0 := by omega
     have h₀ : (4*n)%4 = 0 := by omega
     have hdiv : (4*n)/4 = n := by omega
-    simp only [pairingAlarmAt,h₀,h₁,h₂,h₃,hdiv,true_and,false_and,if_false,Nat.add_zero]
+    simp only [pairingAlarmAt,h₀,h₁,h₂,h₃,hdiv,true_and,false_and,ite_false,Nat.add_zero]
     by_cases h : pairingMaskTime A B n ∧ A n = 1 <;> simp [h]
 
 /-- Winning alarms at physical cutoff `4*n` are counted by the one

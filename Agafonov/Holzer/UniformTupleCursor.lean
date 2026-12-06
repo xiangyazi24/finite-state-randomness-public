@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformIndexEncoding
-import Agafonov.Holzer.Machine
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Holzer.UniformIndexEncoding
+public import Agafonov.Holzer.Machine
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 open scoped BigOperators
 namespace Agafonov.Holzer
 /-- The finite control slot of a cursor on a unary tuple word (Holzer, Lemma 7). -/
@@ -59,7 +61,7 @@ private theorem uniformTupleBefore_castSucc {r : ℕ} (b : Fin (r + 1) → ℕ)
   have hir : i < r := (Finset.mem_range.mp hi).trans_le hj
   have hir' : i < r + 1 := by omega
   have hfin : (⟨i, hir'⟩ : Fin (r + 1)) = (⟨i, hir⟩ : Fin r).castSucc := Fin.ext rfl
-  simp only [dif_pos hir', dif_pos hir, hfin]
+  simp only [dite_eq_left hir', dite_eq_left hir, hfin]
 private theorem holzerTuple_snoc {r : ℕ} (b : Fin (r + 1) → ℕ) :
     holzerTuple b =
       holzerTuple (fun i : Fin r => b i.castSucc) ++ holzerUnaryCode (b (Fin.last r)) := by
@@ -268,7 +270,7 @@ private theorem stepRight_valid {r : ℕ} (b : Fin r → ℕ)
             constructor
             · simp [Valid]
             · simp [pos, holzerTuple_length]
-          · simp only [stepRight, dif_neg hr]
+          · simp only [stepRight, dite_eq_right hr]
             constructor
             · change 0 ≤ b ⟨0, Nat.pos_of_ne_zero hr⟩
               exact Nat.zero_le _
@@ -277,7 +279,7 @@ private theorem stepRight_valid {r : ℕ} (b : Fin r → ℕ)
       | field j =>
           have hoff : off ≤ b j := by simpa [Valid] using hc
           by_cases hlt : off < b j
-          · simp only [stepRight, if_pos hlt]
+          · simp only [stepRight, ite_eq_left hlt]
             constructor
             · change off + 1 ≤ b j
               omega
@@ -287,7 +289,7 @@ private theorem stepRight_valid {r : ℕ} (b : Fin r → ℕ)
           · have heq : off = b j := by omega
             subst off
             by_cases hnext : j.val + 1 < r
-            · simp only [stepRight, if_neg (Nat.lt_irrefl _), dif_pos hnext]
+            · simp only [stepRight, ite_eq_right (Nat.lt_irrefl _), dite_eq_left hnext]
               constructor
               · change 0 ≤ b ⟨j.val + 1, hnext⟩
                 exact Nat.zero_le _
@@ -301,7 +303,7 @@ private theorem stepRight_valid {r : ℕ} (b : Fin r → ℕ)
                 have h := uniformTupleBefore_afterField b j
                 rw [hlast] at h
                 exact h
-              simp only [stepRight, if_neg (Nat.lt_irrefl _), dif_neg hnext]
+              simp only [stepRight, ite_eq_right (Nat.lt_irrefl _), dite_eq_right hnext]
               constructor
               · simp [Valid]
               · change (holzerTuple b).length + 1 =
@@ -332,7 +334,7 @@ private theorem stepLeft_valid {r : ℕ} (b : Fin r → ℕ)
               have h := uniformTupleBefore_afterField b j
               rw [hj] at h
               exact h
-            simp only [stepLeft, dif_neg hr]
+            simp only [stepLeft, dite_eq_right hr]
             constructor
             · change b j ≤ b j
               exact le_rfl
@@ -343,7 +345,7 @@ private theorem stepLeft_valid {r : ℕ} (b : Fin r → ℕ)
       | field j =>
           have hoff : off ≤ b j := by simpa [Valid] using hc
           by_cases hpos : 0 < off
-          · simp only [stepLeft, dif_pos hpos]
+          · simp only [stepLeft, dite_eq_left hpos]
             constructor
             · change off - 1 ≤ b j
               omega
@@ -358,7 +360,7 @@ private theorem stepLeft_valid {r : ℕ} (b : Fin r → ℕ)
               have hprefix : uniformTupleBefore b j.val =
                   uniformTupleBefore b i.val + (b i + 1) := by
                 rw [← hi, uniformTupleBefore_afterField b i]
-              simp only [stepLeft, dif_neg (by omega : ¬ 0 < 0), dif_pos hj]
+              simp only [stepLeft, dite_eq_right (by omega : ¬ 0 < 0), dite_eq_left hj]
               constructor
               · change b i ≤ b i
                 exact le_rfl
@@ -367,7 +369,7 @@ private theorem stepLeft_valid {r : ℕ} (b : Fin r → ℕ)
                 rw [hprefix]
                 omega
             · have hj0 : j.val = 0 := by omega
-              simp only [stepLeft, dif_neg (by omega : ¬ 0 < 0), dif_neg hj]
+              simp only [stepLeft, dite_eq_right (by omega : ¬ 0 < 0), dite_eq_right hj]
               constructor
               · simp [Valid]
               · change 0 + 1 = 1 + uniformTupleBefore b j.val + 0
@@ -408,11 +410,11 @@ theorem Valid.read {r : ℕ} {b : Fin r → ℕ} {c : UniformTupleCursor r}
       cases slot with
       | left =>
           have hp0 : p.val = 0 := by simpa [pos] using hp
-          simp only [HolzerRead, dif_pos hp0, sym]
+          simp only [HolzerRead, dite_eq_left hp0, sym]
       | right =>
           have hpr : p.val = (holzerTuple b).length + 1 := by simpa [pos] using hp
           have hp0 : p.val ≠ 0 := by omega
-          simp only [HolzerRead, dif_neg hp0, dif_pos hpr, sym]
+          simp only [HolzerRead, dite_eq_right hp0, dite_eq_left hpr, sym]
       | field j =>
           have hoff : off ≤ b j := by simpa [Valid] using hc
           have hpos : p.val = 1 + uniformTupleBefore b j.val + off := by
@@ -422,7 +424,7 @@ theorem Valid.read {r : ℕ} {b : Fin r → ℕ} {c : UniformTupleCursor r}
           have hpr : p.val ≠ (holzerTuple b).length + 1 := by omega
           have hsub : p.val - 1 = uniformTupleBefore b j.val + off := by omega
           have hget := holzerTuple_field_get b j off hoff
-          simp only [HolzerRead, dif_neg hp0, dif_neg hpr, hsub, hget, sym]
+          simp only [HolzerRead, dite_eq_right hp0, dite_eq_right hpr, hsub, hget, sym]
 /-- Distinct valid cursors have distinct absolute tape positions. -/
 theorem pos_injective {r : ℕ} {b : Fin r → ℕ} {c c' : UniformTupleCursor r}
     (hc : Valid b c) (hc' : Valid b c') (hpos : c.pos b = c'.pos b) : c = c' := by

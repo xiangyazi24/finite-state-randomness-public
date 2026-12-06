@@ -1,9 +1,11 @@
-import Agafonov.Closing.Order.ClockWindows
-import Agafonov.Closing.Order.SampleEntropy
-import Agafonov.Kamae1973.SectionFiveEmpiricalMultiples
-import Agafonov.Kamae1973.CompleteDeterminism
-import Agafonov.Kamae1973.BlockEntropyRatios
-import Agafonov.Kamae1973.EntropyIncrements
+module
+public import Agafonov.Closing.Order.ClockWindows
+public import Agafonov.Closing.Order.SampleEntropy
+public import Agafonov.Kamae1973.SectionFiveEmpiricalMultiples
+public import Agafonov.Kamae1973.CompleteDeterminism
+public import Agafonov.Kamae1973.BlockEntropyRatios
+public import Agafonov.Kamae1973.EntropyIncrements
+@[expose] public section
 
 /-!
 # Entropy of finite clock extensions
@@ -205,7 +207,7 @@ theorem VanishingBlockEntropy.profile_zero {A : Type*} [Fintype A] [DecidableEq 
   have hp : 0 < ν.entropyRate := lt_of_le_of_ne (entropyRate_nonneg ν) (Ne.symm H)
   obtain ⟨L, hL, hsmall⟩ := hx (ν.entropyRate / 2) (by linarith)
   let l : Filter ℕ := atTop ⊓ principal S
-  letI : NeBot l := by
+  let : NeBot l := by
     dsimp [l]
     rw [← Nat.cofinite_eq_atTop]
     exact hν.1.cofinite_inf_principal_neBot

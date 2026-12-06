@@ -1,5 +1,7 @@
-import Agafonov.WeightedTransition
-import Agafonov.FiniteStationary
+module
+public import Agafonov.WeightedTransition
+public import Agafonov.FiniteStationary
+@[expose] public section
 
 /-! The unique stationary law for a strongly connected weighted automaton. -/
 namespace Agafonov
@@ -21,7 +23,7 @@ theorem exists_stationary_cesaro (M : Selector (Fin b) Q) (α : LetterDistributi
       (∀ q r, Tendsto
         (fun n : ℕ => (∑ k ∈ Finset.range n, (M.transitionMatrix α ^ (k + 1)) q r) / n)
         atTop (𝓝 (π r))) := by
-  letI : Nonempty Q := ⟨M.start⟩
+  let : Nonempty Q := ⟨M.start⟩
   have hs := M.transitionMatrix_mem_rowStochastic α
   have hi := (M.transitionMatrix_isIrreducible_iff α hα).mpr hM
   obtain ⟨π, hπ⟩ := FiniteMarkov.exists_stationary hs
@@ -60,7 +62,7 @@ theorem stateLetterMatrix_pow_succ (M : Selector (Fin b) Q) (α : LetterDistribu
     simp_rw [ih]
     simp only [stateLetterMatrix, ite_mul, zero_mul]
     rw [Finset.sum_comm]
-    simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true, ← mul_assoc]
+    simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true, ← mul_assoc]
     rw [← Finset.sum_mul, pow_succ', M.transitionMatrix_mul]
 
 /-- Full support and strong connectivity also make the joint chain irreducible. -/

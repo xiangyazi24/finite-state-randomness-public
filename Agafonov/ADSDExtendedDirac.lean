@@ -1,4 +1,6 @@
-import Agafonov.ADSDExtendedExponentSets
+module
+public import Agafonov.ADSDExtendedExponentSets
+@[expose] public section
 
 /-!
 # The constant stream of a point-mass law

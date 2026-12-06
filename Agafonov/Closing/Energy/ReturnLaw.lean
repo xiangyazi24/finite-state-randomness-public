@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnCode
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+public import Agafonov.Closing.Energy.ReturnCode
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 
 /-!
 # Mass and tails of the first-return law
@@ -20,7 +22,7 @@ open scoped BigOperators
 noncomputable section
 
 /-- All length-`n` words on the alphabet of size `b`. -/
-private def returnLengthLayer (b n : ℕ) : Finset (List (Fin b)) :=
+def returnLengthLayer (b n : ℕ) : Finset (List (Fin b)) :=
   (Finset.univ : Finset (Fin n → Fin b)).image List.ofFn
 
 private theorem mem_returnLengthLayer {b n : ℕ} {w : List (Fin b)} :
@@ -318,8 +320,8 @@ theorem firstReturnWeight_tsum_tail_le {b : ℕ} (hb : 2 ≤ b) {v : List (Fin b
       · exact firstReturnWeight_nonneg y
       · exact le_rfl)
   have hcut : (∑' y, inside y) = ∑ y ∈ S, q y := by
-    rw [tsum_eq_sum (s := S) (fun y hy => by simp only [inside, if_neg hy])]
-    exact Finset.sum_congr rfl fun y hy => if_pos hy
+    rw [tsum_eq_sum (s := S) (fun y hy => by simp only [inside, ite_eq_right hy])]
+    exact Finset.sum_congr rfl fun y hy => ite_eq_left hy
   have htotal : (∑ y ∈ S, q y) + (∑' y, outside y) = 1 := by
     rw [← hcut, ← hin.tsum_add hout, ← hq.tsum_eq]
     exact tsum_congr fun y => by by_cases hy : y ∈ S <;> simp [inside, outside, hy, q]
@@ -328,9 +330,9 @@ theorem firstReturnWeight_tsum_tail_le {b : ℕ} (hb : 2 ≤ b) {v : List (Fin b
     funext y
     by_cases hy : k * v.length < y.val.length
     · have hn : y ∉ S := fun h => (not_le_of_gt hy) (mem_firstReturnsUpTo.mp h)
-      simp only [hy, outside, hn, if_true, if_false]
+      simp only [hy, outside, hn, ite_true, ite_false]
     · have hm : y ∈ S := mem_firstReturnsUpTo.mpr (Nat.le_of_not_gt hy)
-      simp only [hy, outside, hm, if_false, if_true]
+      simp only [hy, outside, hm, ite_false, ite_true]
   change (∑' y, if k * v.length < y.val.length then q y else 0) ≤ _
   rw [heq]
   have htail := firstReturn_cutoff_tail_le (show 0 < b by omega) v k

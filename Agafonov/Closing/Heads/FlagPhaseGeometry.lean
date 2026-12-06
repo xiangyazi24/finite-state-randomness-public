@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.CopyLagSchedule
-import Agafonov.Closing.Heads.FlagLagGeometry
-import Agafonov.Closing.Heads.FlagBlockGrid
+module
+public import Agafonov.Closing.Heads.CopyLagSchedule
+public import Agafonov.Closing.Heads.FlagLagGeometry
+public import Agafonov.Closing.Heads.FlagBlockGrid
+@[expose] public section
 
 /-!
 # Physical extent of a copied-rank phase

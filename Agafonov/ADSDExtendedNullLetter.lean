@@ -1,4 +1,6 @@
-import Agafonov.ADSDExtendedExponentSets
+module
+public import Agafonov.ADSDExtendedExponentSets
+@[expose] public section
 
 /-!
 # Positive finite-state betting at a null letter
@@ -44,7 +46,7 @@ theorem exists_rational_positive_factor_gambler {b : ℕ}
     if ha : 0 < α.prob a then Classical.choose (exists_rat_btwn ha) else 0
   have hrpos (a : Fin b) (ha : 0 < α.prob a) :
       0 < (r a : ℝ) := by
-    simp only [r, dif_pos ha]
+    simp only [r, dite_eq_left ha]
     exact (Classical.choose_spec (exists_rat_btwn ha)).1
   have hrzero (a : Fin b) (hz : α.prob a = 0) : r a = 0 := by
     have hnot : ¬ 0 < α.prob a := by simp [hz]
@@ -66,13 +68,13 @@ theorem exists_rational_positive_factor_gambler {b : ℕ}
     if ha : 0 < α.prob a then ((r a : ℝ) / R) / α.prob a else 1
   have hpaypos (a : Fin b) : 0 < pay a := by
     by_cases ha : 0 < α.prob a
-    · simp only [pay, dif_pos ha]
+    · simp only [pay, dite_eq_left ha]
       exact div_pos (div_pos (hrpos a ha) hRpos) ha
     · simp [pay, ha]
   have hpay (a : Fin b) :
       α.prob a * pay a = (r a : ℝ) / R := by
     by_cases ha : 0 < α.prob a
-    · simp only [pay, dif_pos ha]
+    · simp only [pay, dite_eq_left ha]
       field_simp [ne_of_gt ha, ne_of_gt hRpos]
     · have hz : α.prob a = 0 :=
         le_antisymm (le_of_not_gt ha) (α.nonneg a)

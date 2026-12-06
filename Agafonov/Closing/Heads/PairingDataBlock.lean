@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingDataTail
-import Agafonov.Closing.Heads.PairingFlagCapital
-import Agafonov.Closing.Heads.RootReplayCharge
+module
+public import Agafonov.Closing.Heads.PairingDataTail
+public import Agafonov.Closing.Heads.PairingFlagCapital
+public import Agafonov.Closing.Heads.RootReplayCharge
+@[expose] public section
 
 /-!
 # Data capital and skipped-root charges in pairing blocks
@@ -89,10 +91,10 @@ theorem pairingDataCapital_block_le {q k : ℕ} (G : AdaptiveMultiheadGambler (F
     have hs := pairingCellAddress_isSome A B (v.length+u.length)
     by_cases h : 2 ≤ (v.length+u.length)%4
     · have ht : (address (v.length+u.length)).isSome = true := hs.mpr h
-      simp only [if_pos h,if_pos ht]
+      simp only [ite_eq_left h,ite_eq_left ht]
     · have ht : ¬ (address (v.length+u.length)).isSome = true :=
         fun ht => h (hs.mp ht)
-      simp only [if_neg h,if_neg ht]
+      simp only [ite_eq_right h,ite_eq_right ht]
   have hmul (u l : List (Fin 2)) :
       causalWordMultiplier f (v++u) l = causalWordMultiplier g u l := by
     induction l generalizing u with

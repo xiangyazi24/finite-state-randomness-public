@@ -1,4 +1,6 @@
-import Agafonov.OrdinaryDimensionUpperBound
+module
+public import Agafonov.OrdinaryDimensionUpperBound
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

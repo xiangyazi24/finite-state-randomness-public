@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformRegToIndexed
-import Agafonov.Holzer.UniformDescentRegStep
+module
+public import Agafonov.Holzer.UniformRegToIndexed
+public import Agafonov.Holzer.UniformDescentRegStep
+@[expose] public section
 
 /-!
 # Logspace decoding of circuit queries
@@ -112,7 +114,7 @@ private theorem tupleTest_returns {r M : ℕ} {T : (Fin r → ℕ) → Prop} [De
   rintro b v ⟨_, hparse, hval⟩
   cases b with
   | false =>
-      rw [if_neg Bool.false_ne_true]
+      rw [ite_eq_right Bool.false_ne_true]
       refine transfer_returns_ret ?_
       constructor
       · exact fun h => False.elim (Bool.false_ne_true h)
@@ -122,7 +124,7 @@ private theorem tupleTest_returns {r M : ℕ} {T : (Fin r → ℕ) → Prop} [De
           ← ha] at hh
         exact hparse.mpr (by rw [hh]; rfl)
   | true =>
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       obtain ⟨l, hl⟩ := Option.isSome_iff_exists.mp (hparse.mp rfl)
       obtain ⟨hw, hlen⟩ := tupleParse_sound _ _ _ hl
       let a : Fin r → ℕ := fun i => l.getD i 0
@@ -159,10 +161,10 @@ private theorem orTest_returns {k : ℕ} {P Q : HeadProg k Bool} (w : List Bool)
   refine transfer_returns_bind hp (fun b v hb => ?_)
   cases b with
   | true =>
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact transfer_returns_ret ⟨fun _ => Or.inl (hb.mp rfl), fun _ => rfl⟩
   | false =>
-      rw [if_neg Bool.false_ne_true]
+      rw [ite_eq_right Bool.false_ne_true]
       have hn : ¬ A := fun ha => Bool.false_ne_true (hb.mpr ha)
       exact transfer_returns_weaken (hq v) (fun b _ hh => hh.trans (by simp [hn]))
 

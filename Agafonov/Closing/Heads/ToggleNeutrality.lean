@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.BlindFeedback
+module
+public import Agafonov.Algthermo.BlindFeedback
+@[expose] public section
 
 /-!
 # Neutral centers in the blind separator
@@ -87,7 +89,7 @@ theorem toggle_guard_address_separation (x : ℕ → Fin 2) (n : ℕ)
     (hz : ∀ j ≤ 5, x (n+j) = 0) (h1 : x (n+6) = 1) :
     (toggleRun x n).2 + 5 ≤ (toggleRun x (n+7)).2 := by
   rw [show n+7 = n+6+1 by omega, toggleRun, toggle_zeros_position x n 5 hz]
-  simp only [h1, if_true, Bool.not_false]
+  simp only [h1, ite_true, Bool.not_false]
   omega
 
 end Agafonov.Closing.Heads

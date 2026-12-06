@@ -1,6 +1,8 @@
-import Agafonov.FairPresentationNormalization
-import Agafonov.SchnorrStimm
-import Agafonov.WeightedSchnorrStimm
+module
+public import Agafonov.FairPresentationNormalization
+public import Agafonov.SchnorrStimm
+public import Agafonov.WeightedSchnorrStimm
+@[expose] public section
 
 /-! Thin transfers of already checked dichotomies. Slurm 6276 checked this module and its endpoints. -/
 namespace Agafonov.MultiplierPresentation

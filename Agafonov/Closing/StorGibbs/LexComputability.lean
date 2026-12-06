@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NormalMirror
-import Mathlib.Computability.Partrec
+module
+public import Agafonov.Algthermo.NormalMirror
+public import Mathlib.Computability.Partrec
+@[expose] public section
 
 /-!
 # Computability of the lexicographic normal tape

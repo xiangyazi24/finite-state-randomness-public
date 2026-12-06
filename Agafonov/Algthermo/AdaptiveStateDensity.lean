@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AdaptiveTrialGambler
-import Agafonov.Algthermo.AdaptiveTrailerSteering
-import Agafonov.Algthermo.AdaptiveLagRecurrence
+module
+public import Agafonov.Algthermo.AdaptiveTrialGambler
+public import Agafonov.Algthermo.AdaptiveTrailerSteering
+public import Agafonov.Algthermo.AdaptiveLagRecurrence
+@[expose] public section
 
 /-!
 # Positive density of recurrent adaptive states

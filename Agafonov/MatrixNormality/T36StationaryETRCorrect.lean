@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36StationaryETR
-import Agafonov.MatrixNormality.T36InvariantSubspaceCertificate
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36StationaryETR
+public import Agafonov.MatrixNormality.T36InvariantSubspaceCertificate
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Semantic correctness of the stationary ETR sentence for Theorem 36
@@ -70,13 +72,12 @@ private theorem t36StationaryInvariant_eval {q m : ℕ}
           t36ReadB v * t36ReadC v a := by
   simp [t36StationaryInvariantEquations, t36StationaryAndFin_eval,
     t36StationaryInvariantPoly, T36ETREval, T36Poly.eval_sumFin,
-    Matrix.ext_iff, sub_eq_zero]
+    sub_eq_zero]
   constructor
   · intro h a
     ext i j
-    exact congrFun (congrFun (h a) i) j
-  · intro h a
-    funext i j
+    exact h a i j
+  · intro h a i j
     exact congrFun (congrFun (h a) i) j
 
 /-- The one-letter mass defects are in the range of B. -/
@@ -286,10 +287,9 @@ private theorem t36Witness_entries {q m : ℕ}
     (a : Fin q) (i j : Fin m) :
     t36StationaryWitness I pi B C d (t36StationaryEntryVar a i j) =
       (I.entries.entries a i j).decode := by
-  simpa only [t36StationaryWitness, t36StationaryEntryVar,
-    Fin.append_left] using
-      (t36WitnessValuation_entries I.entries.entries
-        (fun _ => 0) 0 a i j)
+  unfold t36StationaryWitness t36StationaryEntryVar
+  erw [Fin.append_left]
+  exact t36WitnessValuation_entries I.entries.entries (fun _ => 0) 0 a i j
 
 private theorem t36Witness_pi {q m : ℕ}
     (I : T36InputCode q m)
@@ -298,8 +298,9 @@ private theorem t36Witness_pi {q m : ℕ}
     (d : Fin q → Fin m → ℝ) (i : Fin m) :
     t36StationaryWitness I pi B C d (t36StationaryPiVar i) =
       pi i := by
-  simp only [t36StationaryWitness, t36StationaryPiVar,
-    Fin.append_right, Fin.append_left]
+  unfold t36StationaryWitness t36StationaryPiVar
+  erw [Fin.append_right]
+  erw [Fin.append_left]
 
 private theorem t36Witness_B {q m : ℕ}
     (I : T36InputCode q m)

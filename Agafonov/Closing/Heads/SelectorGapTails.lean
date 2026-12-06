@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorCausalShift
-import Agafonov.Closing.Heads.FairWindowIndependence
-import Agafonov.Algthermo.SelectorNormalRuns
+module
+public import Agafonov.Closing.Heads.SelectorCausalShift
+public import Agafonov.Closing.Heads.FairWindowIndependence
+public import Agafonov.Algthermo.SelectorNormalRuns
+@[expose] public section
 
 /-!
 # Geometric waiting bounds for retained positions

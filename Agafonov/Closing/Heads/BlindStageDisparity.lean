@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindTestRates
+module
+public import Agafonov.Closing.Heads.BlindTestRates
+@[expose] public section
 
 /-!
 # Separating centered fluctuation from source visibility
@@ -31,7 +33,7 @@ theorem blindSignedSum_split (T : Finset ℕ) (η : ℝ) (x : ℕ → Fin 2)
   rw [Finset.mul_sum,Finset.sum_filter,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i _
-  by_cases hi : copy i <;> simp only [blindSignedMean,hi,if_true,if_false,sub_zero,add_zero]; ring
+  by_cases hi : copy i <;> simp only [blindSignedMean,hi,ite_true,ite_false,sub_zero,add_zero]; ring
 
 private theorem blindToggle_sign_square (a : Fin 2) : bitSign a*bitSign a = 1 := by
   fin_cases a <;> norm_num [bitSign]
@@ -61,7 +63,7 @@ theorem blindToggle_interval_split (x : ℕ → Fin 2) (a b : ℕ) (hab : a ≤ 
         apply Finset.sum_congr rfl
         intro i hi
         obtain ⟨hI,hc⟩ := Finset.mem_filter.mp hi
-        simp only [φ,if_pos (hguard i hI hc),blindToggle_sign_square]
+        simp only [φ,ite_eq_left (hguard i hI hc),blindToggle_sign_square]
       _ = _ := by simp
   rw [hcount]
 

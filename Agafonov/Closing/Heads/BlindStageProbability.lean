@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.BlindStageUniformOccupation
-import Agafonov.Closing.Heads.BlindStageUniformVisibility
-import Agafonov.Closing.Heads.BlindStageUniformCentered
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Closing.Heads.BlindStageUniformOccupation
+public import Agafonov.Closing.Heads.BlindStageUniformVisibility
+public import Agafonov.Closing.Heads.BlindStageUniformCentered
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # The joint stage failure probability tends to zero

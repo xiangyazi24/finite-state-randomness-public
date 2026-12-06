@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.ObservationSelection
+module
+public import Agafonov.Algthermo.ObservationSelection
+@[expose] public section
 
 /-!
 # Fixed selection quotas and normalized decisions

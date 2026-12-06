@@ -1,22 +1,25 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Finite Riesz products for Wall's Class V counterexample
 
@@ -69,7 +72,7 @@ theorem integrable_char (ν : PMeasure) (t : ℝ) :
   simp [probChar, char_zero]
 def baseProb : PMeasure :=
   ⟨(2 : ℝ≥0∞) • volume.restrict K, ⟨by
-      rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply MeasurableSet.univ,
+      rw [smul_apply, smul_eq_mul, Measure.restrict_apply MeasurableSet.univ,
         Set.univ_inter, Real.volume_Icc]
       rw [show (2 : ℝ≥0∞) = ENNReal.ofReal (2 : ℝ) by norm_num,
         ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
@@ -77,7 +80,7 @@ def baseProb : PMeasure :=
   ⟩⟩
 theorem baseProb_supported : (baseProb : Measure ℝ) K = 1 := by
   change ((2 : ℝ≥0∞) • volume.restrict K) K = 1
-  rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply measurableSet_Icc,
+  rw [smul_apply, smul_eq_mul, Measure.restrict_apply measurableSet_Icc,
     Set.inter_self, Real.volume_Icc]
   rw [show (2 : ℝ≥0∞) = ENNReal.ofReal (2 : ℝ) by norm_num,
     ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
@@ -165,7 +168,7 @@ theorem productFactor_bounds (β : ℝ) (J0 j : ℕ) (y : ℝ) :
   · norm_num [productFactor, h]
   · have h₁ := Real.neg_one_le_cos (2 * Real.pi * β^j * y)
     have h₂ := Real.cos_le_one (2 * Real.pi * β^j * y)
-    simp only [productFactor, if_neg h]
+    simp only [productFactor, ite_eq_right h]
     constructor <;> linarith
 def productDensity (β : ℝ) (J0 N : ℕ) (y : ℝ) : ℝ :=
   ∏ j : Fin (N+1), productFactor β J0 j.val y
@@ -178,9 +181,9 @@ theorem continuous_productDensity (β : ℝ) (J0 N : ℕ) :
     if j.val < J0 then 1 else
       1 + (1/2) * Real.cos (2 * Real.pi * β^j.val * y))
   by_cases h : j.val < J0
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     exact continuous_const
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     fun_prop
 theorem productDensity_bounds (β : ℝ) (J0 N : ℕ) (y : ℝ) :
     (1/2 : ℝ)^(N+1) ≤ productDensity β J0 N y ∧
@@ -189,11 +192,11 @@ theorem productDensity_bounds (β : ℝ) (J0 N : ℕ) (y : ℝ) :
   constructor
   · calc
       _ = ∏ _j : Fin (N+1), (1/2 : ℝ) := by simp
-      _ ≤ _ := Finset.prod_le_prod (fun _ _ => by norm_num)
+      _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => by norm_num)
         (fun j _ => (productFactor_bounds β J0 j.val y).1)
   · calc
       _ ≤ ∏ _j : Fin (N+1), (3/2 : ℝ) :=
-        Finset.prod_le_prod (fun j _ => le_trans (by norm_num)
+        Finset.prod_le_prod₀ (fun j _ => le_trans (by norm_num)
           (productFactor_bounds β J0 j.val y).1)
           (fun j _ => (productFactor_bounds β J0 j.val y).2)
       _ = (3 : ℝ) ^ (N+1) / 2 ^ (N+1) := by
@@ -227,7 +230,7 @@ private theorem factor_eq_digit_sum (β y : ℝ) {N : ℕ} (J0 : ℕ) (j : Fin (
   by_cases h : j.val < J0
   · simp [productFactor, allowedDigits, h, digitCoeff, digitInt, char_zero]
   · rw [active_factor β y J0 j.val (Nat.le_of_not_gt h)]
-    simp only [allowedDigits, if_neg h, Fin.sum_univ_three]
+    simp only [allowedDigits, ite_eq_right h, Fin.sum_univ_three]
     have hneq : (2 : Digit) ≠ 1 := by decide
     simp [digitCoeff, digitInt, char_zero, hneq]
     exact add_comm _ _
@@ -377,13 +380,13 @@ theorem productMass_ne_top (β : ℝ) (J0 N : ℕ) : productMass β J0 N ≠ ∞
 def productProb (β : ℝ) (J0 N : ℕ) : PMeasure :=
   ⟨(productMass β J0 N)⁻¹ • productMeasure β J0 N,
     ⟨by
-      rw [Measure.smul_apply, smul_eq_mul]
+      rw [smul_apply, smul_eq_mul]
       exact ENNReal.inv_mul_cancel (productMass_ne_zero β J0 N) (productMass_ne_top β J0 N)
     ⟩⟩
 theorem productProb_supported (β : ℝ) (J0 N : ℕ) :
     (productProb β J0 N : Measure ℝ) K = 1 := by
   change ((productMass β J0 N)⁻¹ • productMeasure β J0 N) K = _
-  rw [Measure.smul_apply, smul_eq_mul, productMeasure_supported]
+  rw [smul_apply, smul_eq_mul, productMeasure_supported]
   exact ENNReal.inv_mul_cancel (productMass_ne_zero β J0 N) (productMass_ne_top β J0 N)
 theorem integral_productMeasure_char (β t : ℝ) (J0 N : ℕ) :
     (∫ y, char t y ∂(productMeasure β J0 N)) = rawChar β J0 N t := by

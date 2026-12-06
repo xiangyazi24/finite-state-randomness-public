@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.ClassEmissions
-import Agafonov.Closing.StorGibbs.TransientMass
+module
+public import Agafonov.Closing.StorGibbs.ClassEmissions
+public import Agafonov.Closing.StorGibbs.TransientMass
+@[expose] public section
 
 /-!
 # Projections onto closed classes
@@ -30,17 +32,17 @@ theorem sum_closedClass_projections :
   · subst j
     simp only [Matrix.sum_apply, stateProjection, Matrix.diagonal_apply_eq]
     by_cases hm : i ∈ C.biUnion id
-    · rw [if_pos hm]
+    · rw [ite_eq_left hm]
       obtain ⟨J,hJ,hi⟩ := Finset.mem_biUnion.mp hm
       rw [Finset.sum_eq_single J]
-      · exact if_pos hi
+      · exact ite_eq_left hi
       · intro K hK hne
-        apply if_neg
+        apply ite_eq_right
         intro hiK
         exact hne (((mem_closedClasses E).mp hK).eq_of_mem E ((mem_closedClasses E).mp hJ) hiK hi)
       · exact fun hn => (hn hJ).elim
-    · rw [if_neg hm]
-      exact Finset.sum_eq_zero fun J hJ => if_neg fun hi => hm (Finset.mem_biUnion.mpr ⟨J,hJ,hi⟩)
+    · rw [ite_eq_right hm]
+      exact Finset.sum_eq_zero fun J hJ => ite_eq_right fun hi => hm (Finset.mem_biUnion.mpr ⟨J,hJ,hi⟩)
   · simp [Matrix.sum_apply, stateProjection, Matrix.diagonal_apply_ne _ h]
 
 /-- Delete all rows and columns outside the retained set of hidden states. -/

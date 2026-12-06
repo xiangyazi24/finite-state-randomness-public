@@ -1,6 +1,8 @@
-import Agafonov.WeightedGamblerRate
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+public import Agafonov.WeightedGamblerRate
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 /-!
 # Uniform exponential loss from every initial state
@@ -231,7 +233,7 @@ theorem uniform_prefix_loss_of_nonneutral
   · refine ⟨1, by norm_num, 0, ?_⟩
     intro q
     exact (hQ.false q).elim
-  · letI : Nonempty Q := hQ
+  · let : Nonempty Q := hQ
     choose cq hcq Nq hNq using
       fun q : Q => WeightedGambler.prefix_loss_from_state G hα hnn U hU q
     let c : ℝ := Finset.univ.inf' Finset.univ_nonempty cq

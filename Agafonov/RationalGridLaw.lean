@@ -1,5 +1,7 @@
-import Agafonov.FiniteKLSupport
-import Mathlib.Algebra.Order.Floor.Ring
+module
+public import Agafonov.FiniteKLSupport
+public import Mathlib.Algebra.Order.Floor.Ring
+@[expose] public section
 
 namespace Agafonov.LetterDistribution
 open scoped BigOperators

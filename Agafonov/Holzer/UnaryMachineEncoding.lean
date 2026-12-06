@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryDiag
-import Agafonov.Holzer.Machine
-import Mathlib.Logic.Equiv.Defs
+module
+public import Agafonov.Holzer.UnaryDiag
+public import Agafonov.Holzer.Machine
+public import Mathlib.Logic.Equiv.Defs
+@[expose] public section
 
 namespace Agafonov.Holzer.Diag
 
@@ -63,14 +65,14 @@ theorem enabledAction_some_iff {k q : ℕ}
   classical
   unfold enabledAction
   by_cases h : ∃ b, HolzerEnabled M.instruction s v b
-  · simp only [dif_pos h, Option.some.injEq]
+  · simp only [dite_eq_left h, Option.some.injEq]
     constructor
     · intro heq
       subst a
       exact Classical.choose_spec h
     · intro ha
       exact hd s v (Classical.choose h) a (Classical.choose_spec h) ha
-  · simp only [dif_neg h]
+  · simp only [dite_eq_right h]
     constructor
     · intro heq
       cases heq
@@ -107,7 +109,7 @@ theorem tabOf_ok {k q : ℕ}
     exact lt_of_le_of_lt (Nat.zero_le _) M.start.isLt
   · intro s v s' m hact
     by_cases hs : s < q
-    · simp only [tabOf, dif_pos hs] at hact
+    · simp only [tabOf, dite_eq_left hs] at hact
       cases he : enabledAction M hd
           ((stateRelabel M).symm ⟨s, hs⟩) (decodeView v) with
       | none =>

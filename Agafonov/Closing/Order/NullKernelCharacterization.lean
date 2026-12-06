@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.PeriodicNormality
-import Agafonov.Closing.Order.SelectedGroupMoments
-import Agafonov.Algthermo.NullKernelOutput
+module
+public import Agafonov.Closing.Order.PeriodicNormality
+public import Agafonov.Closing.Order.SelectedGroupMoments
+public import Agafonov.Algthermo.NullKernelOutput
+@[expose] public section
 
 /-!
 # The null-kernel characterization of ordinary normal output
@@ -21,7 +23,7 @@ private theorem normal_contrast_mean {b r : ℕ} (hb : 2 ≤ b) (hr : 0 < r)
     (x : ℕ → Fin b) (hx : IsNormal x) (o : ℕ) (d : Fin b → ℝ) (hd : ∑ a, d a = 0) :
     Tendsto (scalarCesaro (fun t => ∏ i : Fin r, d (x (o + t + i.val)))) atTop (𝓝 0) := by
   classical
-  letI : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
+  let : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
   let y (t : ℕ) (i : Fin r) := x (o + t + i.val)
   have huf (w : Fin r → Fin b) :
       Tendsto (frequency fun t => y t = w) atTop (𝓝 (((b : ℝ)^r)⁻¹)) := by
@@ -91,7 +93,7 @@ theorem exists_nonnormal_output_of_biasedKernel {e : ℕ → ℕ} (he : StrictMo
   have hr : 0 < r := Finset.card_pos.mpr hS
   let l₀ : Fin b := ⟨0, by omega⟩
   let l₁ : Fin b := ⟨1, by omega⟩
-  letI : Nonempty (Fin b) := ⟨l₀⟩
+  let : Nonempty (Fin b) := ⟨l₀⟩
   let d := letterContrast l₀ l₁
   have hd : ∑ x, d x = 0 := sum_letterContrast _ _
   have hd' : ∀ x, |d x| ≤ 1 := abs_letterContrast_le _ _
@@ -100,7 +102,7 @@ theorem exists_nonnormal_output_of_biasedKernel {e : ℕ → ℕ} (he : StrictMo
       have := congrArg Fin.val H'
       simp [l₀, l₁] at this)
   let p (m : ℕ) := (activeGroupPMF S hS d hd hd' (v m) (hV m)).toMeasure
-  letI : ∀ m : ℕ, IsProbabilityMeasure (p m) := fun m => PMF.toMeasure.isProbabilityMeasure _
+  let : ∀ m : ℕ, IsProbabilityMeasure (p m) := fun m => PMF.toMeasure.isProbabilityMeasure _
   let μ := Measure.infinitePi p
   let n₀ := rangeOneCount e o
   let q (t : ℕ) (i : Fin r) := e (n₀ + t + i.val)
@@ -117,7 +119,7 @@ theorem exists_nonnormal_output_of_biasedKernel {e : ℕ → ℕ} (he : StrictMo
     omega
   have hprod (w : Fin r → Fin b) : |∏ i, d (w i)| ≤ 1 := by
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun _ _ => hd' _)
+    exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun _ _ => hd' _)
   have hconcentration : ∀ᵐ z ∂μ,
       Tendsto (scalarCesaro (fun t => Z z t - E t)) atTop (𝓝 0) :=
     ae_centered_tape_query_average p (periodicLabel P o)

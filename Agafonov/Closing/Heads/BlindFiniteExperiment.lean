@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.RejoiningAtomMeasure
-import Agafonov.Closing.Heads.BlindUniformDraws
-import Agafonov.MatrixNormality.UniformWordConcentration
-import Mathlib.Probability.Independence.InfinitePi
+module
+public import Agafonov.Closing.Heads.RejoiningAtomMeasure
+public import Agafonov.Closing.Heads.BlindUniformDraws
+public import Agafonov.MatrixNormality.UniformWordConcentration
+public import Mathlib.Probability.Independence.InfinitePi
+@[expose] public section
 
 /-!
 # Finite uniform experiments for the blind writer
@@ -22,8 +24,7 @@ noncomputable section
 private theorem finiteUniform_singleton {A : Type*} [Fintype A] [Nonempty A]
     [MeasurableSpace A] [MeasurableSingletonClass A] (a : A) :
     finiteUniformLaw A {a} = (Fintype.card A : ℝ≥0∞)⁻¹ := by
-  unfold finiteUniformLaw
-  rw [PMF.toMeasure_apply_singleton _ a (measurableSet_singleton a), PMF.uniformOfFintype_apply]
+  simp [finiteUniformLaw]
 
 /-- Uniform probability on a finite product is the product
 of the two finite uniform probabilities. -/
@@ -42,11 +43,11 @@ theorem finiteUniform_equiv_preserving {A B : Type*} [Fintype A] [Fintype B] [No
     (e : A ≃ B) : MeasurePreserving e (finiteUniformLaw A) (finiteUniformLaw B) := by
   have hm : Measurable e := measurable_of_countable _
   refine ⟨hm,?_⟩
-  letI : IsProbabilityMeasure ((finiteUniformLaw A).map e) := Measure.isProbabilityMeasure_map hm.aemeasurable
+  let : IsProbabilityMeasure ((finiteUniformLaw A).map e) := inferInstance
   apply finiteUniform_eq_of_singletons
   intro b
   rw [Measure.map_apply hm (measurableSet_singleton _)]
-  have he : e ⁻¹' {b} = {e.symm b} := by ext a; simp [Equiv.apply_eq_iff_eq_symm_apply]
+  have he : e ⁻¹' {b} = {e.symm b} := by ext a; simp [Equiv.eq_symm_apply]
   rw [he,finiteUniform_singleton]
   simp [Fintype.card_congr e]
 
@@ -64,7 +65,7 @@ theorem uniformProduct_projection {Ω Ξ A B : Type*}
   let h (p : Ω × Ξ) := (f p.1,g p.2)
   have hm : Measurable h := (hf.measurable.comp measurable_fst).prodMk (hg.measurable.comp measurable_snd)
   refine ⟨hm,?_⟩
-  letI : IsProbabilityMeasure ((μ.prod ν).map h) := Measure.isProbabilityMeasure_map hm.aemeasurable
+  let : IsProbabilityMeasure ((μ.prod ν).map h) := inferInstance
   apply finiteUniform_eq_of_singletons
   intro z
   have he : h ⁻¹' {z} = (f ⁻¹' {z.1}) ×ˢ (g ⁻¹' {z.2}) := by
@@ -91,7 +92,7 @@ uniform vector. -/
 theorem fairRoot_finiteVector_event (n : ℕ) (P : (Fin n → Fin 2) → Prop) :
     fairRootLaw ℕ {x | P (fun i => x i.val)} = finiteUniformLaw (Fin n → Fin 2) {v | P v} := by
   let f (x : ℕ → Fin 2) (i : Fin n) := x i.val
-  have hm : Measurable f := measurable_pi_lambda _ (fun i => measurable_pi_apply i.val)
+  have hm : Measurable f := Measurable.of_eval (fun i => measurable_pi_apply i.val)
   change fairRootLaw ℕ (f ⁻¹' {v | P v}) = _
   rw [← Measure.map_apply hm (Set.toFinite _).measurableSet,fairRoot_map_initialVector]
 
@@ -110,7 +111,7 @@ probability used in finite-word concentration. -/
 theorem finiteUniform_wordProb {q : ℕ} (hq : 0 < q) (n : ℕ) (P : (Fin n → Fin q) → Prop) :
     letI : Nonempty (Fin q) := ⟨⟨0,hq⟩⟩
     finiteUniformLaw (Fin n → Fin q) {v | P v} = ENNReal.ofReal (Agafonov.wordProb n P) := by
-  letI : Nonempty (Fin q) := ⟨⟨0,hq⟩⟩
+  let : Nonempty (Fin q) := ⟨⟨0,hq⟩⟩
   rw [finiteUniform_event,Agafonov.wordProb,Fintype.card_fun,Fintype.card_fin,Nat.cast_pow,
     ENNReal.ofReal_div_of_pos (by positivity),ENNReal.ofReal_natCast,ENNReal.ofReal_pow (by positivity),
     ENNReal.ofReal_natCast,div_eq_mul_inv,Fintype.card_fin]
@@ -134,7 +135,7 @@ theorem finiteUniform_vector_projection {A : Type*} [Fintype A] [Nonempty A]
     rw [he,Measure.infinitePi_pi _ (fun i _ => measurableSet_singleton _)]
     have hmass (a : A) : μ {a} = (Fintype.card A : ℝ≥0∞)⁻¹ := finiteUniform_singleton a
     simp only [hmass,Finset.prod_const,Finset.card_univ,Fintype.card_fin,Fintype.card_fun,Nat.cast_pow,ENNReal.inv_pow]
-  refine ⟨measurable_pi_lambda _ (fun i => measurable_pi_apply (addr i)),?_⟩
+  refine ⟨Measurable.of_eval (fun i => measurable_pi_apply (addr i)),?_⟩
   rw [← hproduct m,← hproduct n]
   exact Measure.map_infinitePi_infinitePi_of_inj ha
 
@@ -145,8 +146,8 @@ theorem blindUniformDraw_raw_preserving (d b n : ℕ) (hd : 0 < d) :
     letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
     MeasurePreserving (fun (v : Fin n → Fin (2*d)) i => (blindUniformDraw b (v i)).2)
       (finiteUniformLaw (Fin n → Fin (2*d))) (finiteUniformLaw (Fin n → Fin 2)) := by
-  letI : Nonempty (Fin d) := ⟨⟨0,hd⟩⟩
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin d) := ⟨⟨0,hd⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let e : (Fin n → Fin (2*d)) ≃ (Fin n → Fin 2) × (Fin n → Fin d) :=
     { toFun := fun v => (fun i => ((finProdFinEquiv : Fin 2 × Fin d ≃ Fin (2*d)).symm (v i)).1,
         fun i => ((finProdFinEquiv : Fin 2 × Fin d ≃ Fin (2*d)).symm (v i)).2)

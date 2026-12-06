@@ -1,5 +1,7 @@
-import Agafonov.AdaptivePredimension
-import Agafonov.MultiheadPredimension
+module
+public import Agafonov.AdaptivePredimension
+public import Agafonov.MultiheadPredimension
+@[expose] public section
 
 /-!
 # Oblivious gamblers are adaptive gamblers

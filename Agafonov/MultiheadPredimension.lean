@@ -1,13 +1,15 @@
-import Agafonov.MultiheadGales
-import Agafonov.FiniteStateDimension
-import Agafonov.RationalWeightedGambler
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Rat.Cast.CharZero
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadGales
+public import Agafonov.FiniteStateDimension
+public import Agafonov.RationalWeightedGambler
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Multi-Head Finite-State Predimensions (Huang et al., arXiv:2509.22912v2).
 -/
@@ -523,7 +525,7 @@ private theorem existsOneHead_fromFiniteState {b : ℕ} (hb : 2 ≤ b)
         ∀ s x n, G.gale 1 s (prefixList x n) =
           H.galeValue s H.start (prefixList x n) := by
   let A : LetterDistribution b := LetterDistribution.uniform b (by omega)
-  haveI : Nonempty Q := ⟨H.start⟩
+  have : Nonempty Q := ⟨H.start⟩
   have hq : 0 < Fintype.card Q := Fintype.card_pos
   obtain ⟨G, hG⟩ := existsOneHead_fromWeighted hb
     (uniformWeightedFin A H) (uniformWeightedFin_rational A H hRat)
@@ -559,7 +561,7 @@ theorem oneHead_parameters_iff_finiteState {b : ℕ} (hb : 2 ≤ b)
     rw [← heq]
     linarith
   · rintro ⟨hs, Q, hQ, H, hRat, hSucc⟩
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     obtain ⟨q, hq, G, hEq⟩ := existsOneHead_fromFiniteState hb H hRat
     refine ⟨by omega, hs, 1, q, by decide, hq, G, 1, zero_le_one, ?_⟩
     intro y hy
@@ -603,7 +605,7 @@ theorem oneHead_strongParameters_iff_finiteState {b : ℕ} (hb : 2 ≤ b)
     rw [heq]
     exact hxUnit
   · rintro ⟨hs, Q, hQ, H, hRat, hSucc⟩
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     obtain ⟨q, hq, G, hEq⟩ := existsOneHead_fromFiniteState hb H hRat
     refine ⟨by omega, hs, 1, q, by decide, hq, G, 1, zero_le_one, ?_⟩
     intro y hy

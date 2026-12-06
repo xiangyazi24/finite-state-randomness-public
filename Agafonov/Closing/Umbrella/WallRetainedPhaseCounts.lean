@@ -1,13 +1,15 @@
-import Agafonov.Wall1949.WallTheoremSeven
-import Agafonov.NivenEquivalence
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallTheoremSeven
+public import Agafonov.NivenEquivalence
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Phase counts for retained subblocks
@@ -20,7 +22,7 @@ open scoped BigOperators
 namespace Agafonov.Wall1949
 noncomputable section
 
-private def wallRetainedIndex (k m j : ℕ) : ℕ :=
+def wallRetainedIndex (k m j : ℕ) : ℕ :=
   k * (j / m) + j % m
 
 /-- The digit at a position of the stream of retained subblocks.
@@ -63,7 +65,7 @@ private theorem wallRetainedIndex_injective (k m : ℕ)
     _ = j % m + m * (j / m) := by rw [hr, hq]
     _ = j := Nat.mod_add_div j m
 
-private def wallRetainedPlace
+def wallRetainedPlace
     (k m L : ℕ) (hm : 0 < m) (hmk : m ≤ k)
     (t : ℕ) (i : Fin L) : Fin (k * L) := by
   have hi : i.val < L := i.isLt
@@ -276,7 +278,7 @@ private theorem wallRetainedFillers_card
           exact hi
         change v j ∈ allowed j
         dsimp [allowed]
-        simpa only [dif_pos hj, Finset.mem_singleton] using hmatch
+        simpa only [dite_eq_left hj, Finset.mem_singleton] using hmatch
       · dsimp [allowed]
         simp [hj]
     · intro hv i
@@ -285,7 +287,7 @@ private theorem wallRetainedFillers_card
       have hmember := hv (retain i)
       change v (retain i) ∈ allowed (retain i) at hmember
       dsimp [allowed] at hmember
-      simp only [dif_pos hj, Finset.mem_singleton] at hmember
+      simp only [dite_eq_left hj, Finset.mem_singleton] at hmember
       have hi : pre (retain i) hj = i :=
         hInjective (hpre (retain i) hj)
       simpa only [hi] using hmember

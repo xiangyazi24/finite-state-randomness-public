@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindFlankLaw
-import Agafonov.Closing.Heads.BernoulliLowerTail
+module
+public import Agafonov.Closing.Heads.BlindFlankLaw
+public import Agafonov.Closing.Heads.BernoulliLowerTail
+@[expose] public section
 
 /-!
 # Supply of guarded source centers in the virtual target
@@ -25,13 +27,13 @@ private theorem blindGuardWord_iff (v : ℕ → Fin 2) (j : ℕ) :
   · intro h
     refine ⟨fun i hi => ?_,?_⟩
     · have H := congrFun h (⟨i,by omega⟩ : Fin 7)
-      simpa only [Nat.zero_add,blindGuardWord,if_neg (by omega : i ≠ 6)] using H
+      simpa only [Nat.zero_add,blindGuardWord,ite_eq_right (by omega : i ≠ 6)] using H
     · simpa [blindGuardWord] using congrFun h (6 : Fin 7)
   · rintro ⟨h₀,h₁⟩
     funext i
     by_cases hi : i.val = 6
-    · simpa only [blindGuardWord,hi,if_true,Nat.zero_add] using h₁
-    · simpa only [blindGuardWord,if_neg hi,Nat.zero_add] using h₀ i.val (by have := i.isLt; omega)
+    · simpa only [blindGuardWord,hi,ite_true,Nat.zero_add] using h₁
+    · simpa only [blindGuardWord,ite_eq_right hi,Nat.zero_add] using h₀ i.val (by have := i.isLt; omega)
 
 private theorem blindGuardWord_mass :
     fairRootLaw (Fin 7) {v | v = blindGuardWord} = (1/128 : ℝ≥0∞) := by
@@ -70,7 +72,7 @@ theorem blindVirtualGuard_product (m : ℕ) (w : Fin m → Bool) :
   · have he : {v : Fin 7 → Fin 2 | test j v = false} = {v | v = blindGuardWord}ᶜ := by
       ext v
       simp [test]
-    rw [if_neg Bool.false_ne_true,he]
+    rw [ite_eq_right Bool.false_ne_true,he]
     change fairRootLaw (Fin 7) ({blindGuardWord}ᶜ) = _
     have hm : fairRootLaw (Fin 7) {blindGuardWord} = (1/128 : ℝ≥0∞) := blindGuardWord_mass
     rw [measure_compl (measurableSet_singleton _) (measure_ne_top _ _),measure_univ,hm]
@@ -79,7 +81,7 @@ theorem blindVirtualGuard_product (m : ℕ) (w : Fin m → Bool) :
     rw [h₁,← ENNReal.ofReal_one,← ENNReal.ofReal_sub,
       show (1 : ℝ)-1/128 = 127/128 by norm_num,
       ENNReal.ofReal_div_of_pos (by norm_num),ENNReal.ofReal_ofNat,ENNReal.ofReal_ofNat]; norm_num
-  · simpa only [hj,test,if_true,decide_eq_true_eq] using blindGuardWord_mass
+  · simpa only [hj,test,ite_true,decide_eq_true_eq] using blindGuardWord_mass
 
 /-- Number of guarded slots of the virtual continuation. -/
 def blindVirtualGuards (v : ℕ → Fin 2) (m : ℕ) : Finset (Fin m) :=

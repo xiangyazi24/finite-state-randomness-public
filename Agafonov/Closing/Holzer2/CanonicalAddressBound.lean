@@ -1,5 +1,7 @@
-import Agafonov.Holzer.LogtimeAccessibility
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.Holzer.LogtimeAccessibility
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 /-!
 # The length cutoff for canonical output addresses

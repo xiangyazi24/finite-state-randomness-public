@@ -1,9 +1,11 @@
-import Agafonov.ADSDRelativeBlockKL
-import Agafonov.ADSDRelativePinsker
-import Agafonov.ADSDKLFaceContinuity
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.ADSDRelativeBlockKL
+public import Agafonov.ADSDRelativePinsker
+public import Agafonov.ADSDKLFaceContinuity
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Fixed-length support-aware divergence criterion

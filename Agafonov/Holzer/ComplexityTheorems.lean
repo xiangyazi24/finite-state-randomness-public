@@ -1,12 +1,14 @@
-import Agafonov.Holzer.ComplexityStatement
-import Agafonov.Holzer.BarringtonForward
-import Agafonov.Holzer.BarringtonBackward
-import Agafonov.Holzer.LayeredToDag
-import Agafonov.Holzer.DagToLayered
-import Agafonov.Holzer.GapProgramFamily
-import Agafonov.Holzer.GapReduction
-import Agafonov.Holzer.LemmaTwelveEquality
-import Agafonov.Holzer.CollapseConverse
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Agafonov.Holzer.BarringtonForward
+public import Agafonov.Holzer.BarringtonBackward
+public import Agafonov.Holzer.LayeredToDag
+public import Agafonov.Holzer.DagToLayered
+public import Agafonov.Holzer.GapProgramFamily
+public import Agafonov.Holzer.GapReduction
+public import Agafonov.Holzer.LemmaTwelveEquality
+public import Agafonov.Holzer.CollapseConverse
+@[expose] public section
 
 /-!
 # Nonuniform NC¹, L/poly and NL/poly in the Holzer comparison

@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.RegisterComposition
+module
+public import Agafonov.Closing.StorGibbs.RegisterComposition
+@[expose] public section
 
 /-!
 # Primitive recursion in register programs

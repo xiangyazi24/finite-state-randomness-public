@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.EmissionMass
+module
+public import Agafonov.Closing.StorGibbs.EmissionMass
+@[expose] public section
 
 /-!
 # Finite hidden Markov marginals

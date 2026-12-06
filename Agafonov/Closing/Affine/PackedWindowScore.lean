@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NullKernelProgressions
-import Agafonov.Closing.Affine.WindowVectors
+module
+public import Agafonov.Algthermo.NullKernelProgressions
+public import Agafonov.Closing.Affine.WindowVectors
+@[expose] public section
 
 /-!
 # Scores of all active affine windows

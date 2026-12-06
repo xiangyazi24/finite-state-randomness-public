@@ -1,4 +1,6 @@
-import Agafonov.UniformFrequency
+module
+public import Agafonov.UniformFrequency
+@[expose] public section
 
 /-!
 # Bernoulli normality without a full-support hypothesis

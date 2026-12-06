@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.FiniteLawCalculus
-import Agafonov.WeightedNormality
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.FiniteLawCalculus
+public import Agafonov.WeightedNormality
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Typical Bernoulli words and their first moments

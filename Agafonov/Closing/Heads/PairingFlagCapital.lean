@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.PairingPhysicalPrefix
-import Agafonov.Algthermo.SelectorExitBounds
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Agafonov.Closing.Heads.WeightedReplayTree
+module
+public import Agafonov.Closing.Heads.PairingPhysicalPrefix
+public import Agafonov.Algthermo.SelectorExitBounds
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Agafonov.Closing.Heads.WeightedReplayTree
+@[expose] public section
 
 /-!
 # Capital factors at the flag positions
@@ -20,7 +22,7 @@ open scoped BigOperators ENNReal Classical
 
 noncomputable section
 
-private def flagFactor {q k : ℕ} (G : AdaptiveMultiheadGambler (Fin 2) (Fin q) k)
+def flagFactor {q k : ℕ} (G : AdaptiveMultiheadGambler (Fin 2) (Fin q) k)
     (w : List (Fin 2)) (b : Fin 2) : ℝ :=
   if w.length%4 < 2 then G.factor (G.finiteBetState w) b else 1
 
@@ -73,12 +75,12 @@ theorem pairingCapital_factorization {q k : ℕ} (G : AdaptiveMultiheadGambler (
   | append_singleton w a ih =>
     rw [G.finiteNormalizedCapital_snoc,ih,pairingFlagCapital_snoc,pairingDataCapital_snoc]
     by_cases h : w.length%4 < 2
-    · simp only [flagFactor,if_pos h,pairingDataFactor,if_neg (not_le.mpr h),mul_one]
+    · simp only [flagFactor,ite_eq_left h,pairingDataFactor,ite_eq_right (not_le.mpr h),mul_one]
       ring
-    · simp only [flagFactor,if_neg h,pairingDataFactor,if_pos (le_of_not_gt h),mul_one]
+    · simp only [flagFactor,ite_eq_right h,pairingDataFactor,ite_eq_left (le_of_not_gt h),mul_one]
       ring
 
-private def wordCylinder (x : PairingReferenceSpace → ℕ → Fin 2) {n : ℕ}
+def wordCylinder (x : PairingReferenceSpace → ℕ → Fin 2) {n : ℕ}
     (w : Fin n → Fin 2) : Set PairingReferenceSpace :=
   {z | ∀ i : Fin n, x z i.val = w i}
 
@@ -96,8 +98,8 @@ private theorem wordCylinder_snoc (x : PairingReferenceSpace → ℕ → Fin 2)
       simpa only [Fin.val_last,Fin.snoc_last] using H
   · rintro ⟨h,hb⟩ i
     refine Fin.lastCases ?_ (fun a => ?_) i
-    · simpa only [Fin.val_last,Fin.snoc_last,Set.mem_setOf_eq] using hb
-    · simpa only [Fin.val_castSucc,Fin.snoc_castSucc,Set.mem_setOf_eq] using h a
+    · simpa only [Fin.val_last,Fin.snoc_last,Set.mem_ofPred_eq] using hb
+    · simpa only [Fin.val_castSucc,Fin.snoc_castSucc,Set.mem_ofPred_eq] using h a
 
 private theorem wordCylinder_refExtension {n : ℕ} (w : Fin n → Fin 2) (b : Fin 2)
     (h : n%4 < 2) :
@@ -110,9 +112,9 @@ private theorem wordCylinder_refExtension {n : ℕ} (w : Fin n → Fin 2) (b : F
     ext z
     constructor
     · intro h i
-      simpa only [f,dif_pos i.isLt] using h i.val i.isLt
+      simpa only [f,dite_eq_left i.isLt] using h i.val i.isLt
     · intro h i hi
-      simpa only [f,dif_pos hi] using h ⟨i,hi⟩
+      simpa only [f,dite_eq_left hi] using h ⟨i,hi⟩
   have H := pairingReference_nextFlag n h f b
   change pairingReferenceLaw
       ({z | ∀ t < n, pairingReferenceTape z t = f t} ∩
@@ -127,7 +129,7 @@ private theorem wordCylinder_extensionSum {n : ℕ} (w : Fin n → Fin 2) :
   have he : (⋃ b : Fin 2, wordCylinder pairingReferenceTape (Fin.snoc w b)) =
       wordCylinder pairingReferenceTape w := by
     ext z
-    simp only [wordCylinder_snoc,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_setOf_eq]
+    simp only [wordCylinder_snoc,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_ofPred_eq]
     exact ⟨fun ⟨_,h,_⟩ => h,fun h => ⟨_,h,rfl⟩⟩
   have hd : Pairwise (Disjoint on fun b : Fin 2 => wordCylinder pairingReferenceTape (Fin.snoc w b)) := by
     intro a b h
@@ -140,7 +142,7 @@ private theorem wordCylinder_extensionSum {n : ℕ} (w : Fin n → Fin 2) :
     have hv : wordCylinder pairingReferenceTape v =
         ⋂ i : Fin (n+1), {z | pairingReferenceTape z i.val = v i} := by
       ext z
-      simp only [wordCylinder,Set.mem_setOf_eq,Set.mem_iInter]
+      simp only [wordCylinder,Set.mem_ofPred_eq,Set.mem_iInter]
     change MeasurableSet (wordCylinder pairingReferenceTape v)
     rw [hv]
     exact MeasurableSet.iInter (fun i =>
@@ -166,7 +168,7 @@ private theorem reference_flag_row {q k n : ℕ} (G : AdaptiveMultiheadGambler (
       ← ENNReal.ofReal_sum_of_nonneg (fun b _ => G.factor_nonneg _ b)]
     simp only [G.sum_factor,Fintype.card_fin,Nat.cast_ofNat,ENNReal.ofReal_ofNat]
     rw [ENNReal.inv_mul_cancel (by norm_num) (by norm_num),mul_one]
-  · simp_rw [flagFactor,List.length_ofFn,if_neg h,ENNReal.ofReal_one,mul_one]
+  · simp_rw [flagFactor,List.length_ofFn,ite_eq_right h,ENNReal.ofReal_one,mul_one]
     exact wordCylinder_extensionSum w
 
 /-- Reference expected normalized flag-only capital at each cutoff. -/
@@ -192,9 +194,9 @@ private theorem actual_word_comparison {n : ℕ} (w : Fin n → Fin 2) :
     ext z
     constructor
     · intro h i
-      simpa only [v,dif_pos i.isLt] using h i.val i.isLt
+      simpa only [v,dite_eq_left i.isLt] using h i.val i.isLt
     · intro h t ht
-      simpa only [v,dif_pos ht] using h ⟨t,ht⟩
+      simpa only [v,dite_eq_left ht] using h ⟨t,ht⟩
   simpa only [hp] using pairedProduct_cylinder_le n v
 
 /-- Exponential flag-only capital gains have summable probabilities
@@ -259,7 +261,7 @@ theorem pairingFlagCapital_ae_subexponential {q k : ℕ} (G : AdaptiveMultiheadG
       dsimp [r]
       ring)
   have he : (∑' n, pairingReferenceLaw (E n)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hbound)
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum hbound)
   filter_upwards [ae_eventually_notMem (μ := pairingReferenceLaw) he] with z hz
   exact hz.mono (fun _ h => lt_of_not_ge h)
 

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.NullKernelSelection
-import Agafonov.Algthermo.NullKernelBlockTests
-import Agafonov.Algthermo.NullKernelGroupLaw
+module
+public import Agafonov.Algthermo.NullKernelSelection
+public import Agafonov.Algthermo.NullKernelBlockTests
+public import Agafonov.Algthermo.NullKernelGroupLaw
+@[expose] public section
 
 /-!
 # Correlation on disjoint affine mask windows
@@ -70,10 +72,10 @@ theorem biasedKernel_exists_mask_word {e : ℕ → ℕ} {h : Option ℕ}
         G w * kernelWordCorrelation e (fun t => a * v t) w t) =
         a * (v t * G (rangeMaskWord e D t)) := by
       rw [Finset.sum_eq_single (rangeMaskWord e D t)]
-      · rw [kernelWordCorrelation, if_pos rfl]
+      · rw [kernelWordCorrelation, ite_eq_left rfl]
         ring
       · intro w _ hne
-        rw [kernelWordCorrelation, if_neg (Ne.symm hne), mul_zero]
+        rw [kernelWordCorrelation, ite_eq_right (Ne.symm hne), mul_zero]
       · intro hn
         exact (hn (Finset.mem_univ _)).elim
     simp only [point] at hsum
@@ -418,7 +420,7 @@ theorem notPreservesOrder_of_selected_parity {e : ℕ → ℕ} {h : Option ℕ}
   classical
   intro H
   have Hjoint : JointNormal 1 (x ∘ e) := H 2 (by decide) x hx
-  letI : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
+  let : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
   let y (t : ℕ) (i : Fin r) : Fin 2 := x (e (t + i.val))
   have htuple (w : Fin r → Fin 2) : Tendsto (frequency fun t => y t = w)
       atTop (𝓝 (((2 : ℝ)^r)⁻¹)) := by

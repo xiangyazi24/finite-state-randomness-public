@@ -1,12 +1,14 @@
-import Agafonov.Kamae1973.ReturnPastScannerError
-import Agafonov.Kamae1973.AbramovAgeEntropy
-import Agafonov.Kamae1973.AbramovReturnShortage
-import Agafonov.Kamae1973.AbramovEntropyRateLimits
-import Agafonov.Kamae1973.AbramovFiniteEntropyTools
-import Agafonov.Kamae1973.BlockWindowMarginal
-import Mathlib.Data.Finset.Interval
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.ReturnPastScannerError
+public import Agafonov.Kamae1973.AbramovAgeEntropy
+public import Agafonov.Kamae1973.AbramovReturnShortage
+public import Agafonov.Kamae1973.AbramovEntropyRateLimits
+public import Agafonov.Kamae1973.AbramovFiniteEntropyTools
+public import Agafonov.Kamae1973.BlockWindowMarginal
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Finite binary-past scanners for return histories
@@ -288,15 +290,15 @@ private theorem returnResolvedHistory_summable
   refine Summable.of_nonneg_of_le ?_ ?_ (returnGapMass_summable μ p)
   · intro d
     by_cases hd : d ∈ returnResolvedHistorySet p R
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact returnGapMass_nonneg μ d
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
       exact le_rfl
   · intro d
     by_cases hd : d ∈ returnResolvedHistorySet p R
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact le_rfl
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
       exact returnGapMass_nonneg μ d
 
 private theorem returnUnresolvedHistory_summable
@@ -308,15 +310,15 @@ private theorem returnUnresolvedHistory_summable
   refine Summable.of_nonneg_of_le ?_ ?_ (returnGapMass_summable μ p)
   · intro d
     by_cases hd : d ∈ returnResolvedHistorySet p R
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact le_rfl
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
       exact returnGapMass_nonneg μ d
   · intro d
     by_cases hd : d ∈ returnResolvedHistorySet p R
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact returnGapMass_nonneg μ d
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
       exact le_rfl
 
 /-- The resolved part of the series is a finite cylinder sum. -/
@@ -336,11 +338,11 @@ private theorem returnResolvedHistory_tsum
     (∑' d : ReturnGapTuple p,
       if d ∈ s then returnGapMass μ d else 0) =
         ∑ d ∈ s, (if d ∈ s then returnGapMass μ d else 0) :=
-      tsum_eq_sum (s := s) (fun d hd => if_neg hd)
+      tsum_eq_sum (s := s) (fun d hd => ite_eq_right hd)
     _ = ∑ d ∈ s, returnGapMass μ d := by
       apply Finset.sum_congr rfl
       intro d hd
-      exact if_pos hd
+      exact ite_eq_left hd
 
 /-- The unresolved exact predecessor tuples have total mass exactly
 equal to the physical shortage B_(p,R); Kamae (1973), (4.14). -/
@@ -407,15 +409,15 @@ theorem returnOmittedHistoryMass_le_shortage
     refine Summable.of_nonneg_of_le ?_ ?_ (returnGapMass_summable μ p)
     · intro d
       by_cases hd : (∑ i : Fin p, (d i + 1)) ≤ R
-      · simp only [if_pos hd]
+      · simp only [ite_eq_left hd]
         exact le_rfl
-      · simp only [if_neg hd]
+      · simp only [ite_eq_right hd]
         exact hf0 d
     · intro d
       by_cases hd : (∑ i : Fin p, (d i + 1)) ≤ R
-      · simp only [if_pos hd]
+      · simp only [ite_eq_left hd]
         exact returnGapMass_nonneg μ d
-      · simp only [if_neg hd]
+      · simp only [ite_eq_right hd]
         exact hfle d
   have hg := returnUnresolvedHistory_summable μ p R
   have hpoint (d : ReturnGapTuple p) :
@@ -425,10 +427,10 @@ theorem returnOmittedHistoryMass_le_shortage
     by_cases hd : (∑ i : Fin p, (d i + 1)) ≤ R
     · have hm : d ∈ returnResolvedHistorySet p R :=
         (returnResolvedHistorySet_mem_iff p R d).2 hd
-      simp only [if_pos hd, if_pos hm, le_refl]
+      simp only [ite_eq_left hd, ite_eq_left hm, le_refl]
     · have hm : d ∉ returnResolvedHistorySet p R :=
         fun h => hd ((returnResolvedHistorySet_mem_iff p R d).1 h)
-      simpa only [if_neg hd, if_neg hm] using hfle d
+      simpa only [ite_eq_right hd, ite_eq_right hm] using hfle d
   calc
     (∑' d : ReturnGapTuple p,
       if (∑ i : Fin p, (d i + 1)) ≤ R then
@@ -496,7 +498,7 @@ theorem returnOmittedCappedHistoryMass_le_shortage
           simpa [hv] using (returnGapRightTail_le μ d (a.val + 1)).1
       | true =>
           simpa [hv] using returnGapMass_nonneg μ (Fin.snoc d a.val)
-    · simp only [if_neg hv]
+    · simp only [ite_eq_right hv]
       exact le_rfl
   · intro d
     by_cases hv : returnGapCapTuple K d = v
@@ -506,7 +508,7 @@ theorem returnOmittedCappedHistoryMass_le_shortage
             returnFinitePastTail_le_parent μ d (a.val + 1)
       | true =>
           simpa [hv] using returnFinitePastHit_le_parent μ d a.val
-    · simp only [if_neg hv]
+    · simp only [ite_eq_right hv]
       exact returnGapMass_nonneg μ d
 
 /-- Every age a+1 at most A admits the common shortage bound

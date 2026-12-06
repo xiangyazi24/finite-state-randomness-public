@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.ParityReverseIntegral
-import Agafonov.FiniteMarkovPath
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Algthermo.ParityReverseIntegral
+public import Agafonov.FiniteMarkovPath
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Parity cylinder measures
@@ -50,7 +52,7 @@ def parityLikelihoodHistory (i : Fin 2) (w : ParityLikelihoodWord) :
 /-- Map the finite Markov trajectory law to its emissions. -/
 def parityLikelihoodOutputMeasure
     (p q : ℝ) (hP : phaseTransition p q ∈ Matrix.rowStochastic ℝ (Fin 2))
-    (α : Fin 2 → ℝ) (hα : α ∈ stdSimplex ℝ (Fin 2)) :
+    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin 2)) :
     Measure ParityLikelihoodTape :=
   Measure.map parityLikelihoodEmission
     (markovPathMeasure (phaseTransition p q) hP α hα)
@@ -82,7 +84,7 @@ theorem parityLikelihood_transition_stochastic
     fin_cases i <;> simp [phaseTransition]
 
 theorem parityLikelihood_initial_simplex (i : Fin 2) :
-    parityLikelihoodInitial i ∈ stdSimplex ℝ (Fin 2) := by
+    parityLikelihoodInitial i ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin 2) := by
   constructor
   · intro j
     unfold parityLikelihoodInitial
@@ -309,19 +311,19 @@ theorem parityLikelihood_history_product
 -- Apply markovPathMeasure_isProbabilityMeasure and measurable mapping.
 theorem parityLikelihood_output_probability
     (p q : ℝ) (hP : phaseTransition p q ∈ Matrix.rowStochastic ℝ (Fin 2))
-    (α : Fin 2 → ℝ) (hα : α ∈ stdSimplex ℝ (Fin 2)) :
+    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin 2)) :
     IsProbabilityMeasure (parityLikelihoodOutputMeasure p q hP α hα) := by
   unfold parityLikelihoodOutputMeasure
-  letI : IsProbabilityMeasure (markovPathMeasure (phaseTransition p q) hP α hα) :=
+  let : IsProbabilityMeasure (markovPathMeasure (phaseTransition p q) hP α hα) :=
     markovPathMeasure_isProbabilityMeasure (phaseTransition p q) hP α hα
-  exact Measure.isProbabilityMeasure_map parityLikelihood_emission_measurable.aemeasurable
+  exact inferInstance
 
 -- Split the preimage by the two initial states, and apply the
 -- existing markovPathMeasure_cylinder to the disjoint histories.
 theorem parityLikelihood_output_cylinder
     (p q : ℝ) (hp : p ∈ Set.Ioo 0 1) (hq : q ∈ Set.Ioo 0 1)
     (hP : phaseTransition p q ∈ Matrix.rowStochastic ℝ (Fin 2))
-    (α : Fin 2 → ℝ) (hα : α ∈ stdSimplex ℝ (Fin 2))
+    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin 2))
     (w : ParityLikelihoodWord) :
     cylinderProbability (parityLikelihoodOutputMeasure p q hP α hα) w =
       ∑ i : Fin 2, α i * parityWeight p q i w := by
@@ -403,7 +405,7 @@ theorem parityLikelihood_mixture_probability
     IsProbabilityMeasure (parityLikelihoodMixture p q νA νB) := by
   have H := parityLikelihood_stationary_weights p q hp hq
   constructor
-  simp only [parityLikelihoodMixture, Measure.add_apply, Measure.smul_apply,
+  simp only [parityLikelihoodMixture, add_apply, smul_apply,
     smul_eq_mul, measure_univ, mul_one]
   rw [← ENNReal.ofReal_add H.1.le H.2.1.le, H.2.2.1, ENNReal.ofReal_one]
 
@@ -422,7 +424,7 @@ theorem parityLikelihood_mixture_cylinders
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top νB _)
   change ((parityLikelihoodMixture p q νA νB) (parityCylinder w)).toReal = _
   rw [parityLikelihood_wordMass_mixture]
-  simp only [parityLikelihoodMixture, Measure.add_apply, Measure.smul_apply, smul_eq_mul]
+  simp only [parityLikelihoodMixture, add_apply, smul_apply, smul_eq_mul]
   rw [ENNReal.toReal_add hAfin hBfin,
     ENNReal.toReal_ofReal_mul _ _ H.1.le,
     ENNReal.toReal_ofReal_mul _ _ H.2.1.le]

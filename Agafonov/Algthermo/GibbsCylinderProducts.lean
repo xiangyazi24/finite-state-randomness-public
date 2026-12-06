@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.GibbsLikelihood
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.GibbsLikelihood
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Products of Gibbs cylinders
@@ -70,7 +72,7 @@ private theorem gibbsWeight_add {b : ℕ} (φ : (ℕ → Fin b) → ℝ)
 private lemma cylinderProbability_nil {b : ℕ}
     (μ : Measure (ℕ → Fin b)) (hμ : IsProbabilityMeasure μ) :
     cylinderProbability μ [] = 1 := by
-  letI : IsProbabilityMeasure μ := hμ
+  let : IsProbabilityMeasure μ := hμ
   simp [cylinderProbability]
 
 /-- The Gibbs estimate also holds at length zero, where its weight and

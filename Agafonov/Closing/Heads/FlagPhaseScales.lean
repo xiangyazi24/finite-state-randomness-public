@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FlagGridUniform
-import Agafonov.Closing.Heads.FlagDensityWindows
-import Agafonov.Closing.Heads.FlagPhaseContacts
+module
+public import Agafonov.Closing.Heads.FlagGridUniform
+public import Agafonov.Closing.Heads.FlagDensityWindows
+public import Agafonov.Closing.Heads.FlagPhaseContacts
+@[expose] public section
 
 /-!
 # Summable simultaneous lag bounds on the flagged source
@@ -111,7 +113,7 @@ private theorem flagScale_summable :
       rw [Nat.cast_add,Nat.cast_one,pow_succ]
       ring)
   apply ne_top_of_le_ne_top hb.tsum_ofReal_ne_top
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   intro j
   have h := ENNReal.ofReal_le_ofReal (probability_polynomial_factor j)
   rwa [ENNReal.ofReal_mul (by positivity),ENNReal.ofReal_mul (by positivity),

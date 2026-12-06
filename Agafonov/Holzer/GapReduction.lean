@@ -1,6 +1,8 @@
-import Agafonov.Holzer.ComplexityStatement
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.ComplexityStatement
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Projection completeness of ordered graph accessibility
@@ -30,7 +32,7 @@ def HolzerGapLiteral.eval {n : ℕ} (x : Fin n → Bool) :
   | .const b => b
   | .literal i positive => if positive then x i else !x i
 
-private def gapNodeProjection {n b : ℕ} (v : HolzerDagNode n b)
+def gapNodeProjection {n b : ℕ} (v : HolzerDagNode n b)
     (j : ℕ) : HolzerGapLiteral n :=
   match v with
   | .query i l r =>
@@ -102,7 +104,7 @@ private theorem gap_node_target_iff {n : ℕ} (B : HolzerDagProgram n)
   | accept => simp [gapNodeTarget, HolzerDagStep, hu]
   | reject => simp [gapNodeTarget, HolzerDagStep, hu]
 
-private def gapRow {n : ℕ} (B : HolzerDagProgram n) :
+def gapRow {n : ℕ} (B : HolzerDagProgram n) :
     ℕ → ℕ → HolzerGapLiteral n
   | 0, j => .const (decide (j = B.start.val + 1))
   | i + 1, j =>
@@ -157,7 +159,7 @@ private theorem gap_row_eval {n : ℕ} (B : HolzerDagProgram n)
         · omega
   | succ i =>
       by_cases hi : i < B.size
-      · simp only [gapRow, dif_pos hi, gap_node_projection_eval,
+      · simp only [gapRow, dite_eq_left hi, gap_node_projection_eval,
           gap_node_target_iff]
         constructor
         · rintro (⟨v,hj,hs⟩ | ⟨hj,ha⟩)
@@ -177,7 +179,7 @@ private theorem gap_row_eval {n : ℕ} (B : HolzerDagProgram n)
               omega
             subst u
             exact Or.inr ⟨hj,ha⟩
-      · simp only [gapRow, dif_neg hi, HolzerGapLiteral.eval]
+      · simp only [gapRow, dite_eq_right hi, HolzerGapLiteral.eval]
         constructor
         · intro h
           cases h
@@ -196,9 +198,9 @@ private theorem gap_step_edge {n : ℕ} (B : HolzerDagProgram n)
       simp only [HolzerDagStep, hn] at h
       simp only [HolzerDagEdge, hn]
       by_cases hx : x i = true
-      · rw [if_pos hx] at h
+      · rw [ite_eq_left hx] at h
         exact Or.inr h
-      · rw [if_neg hx] at h
+      · rw [ite_eq_right hx] at h
         exact Or.inl h
   | split l r =>
       simpa only [HolzerDagStep, HolzerDagEdge, hn] using h
@@ -246,14 +248,14 @@ private theorem gap_arc_unique {n : ℕ} (B : HolzerDagProgram n)
       exact (of_decide_eq_true ej).trans (of_decide_eq_true ek).symm
   | succ i =>
       by_cases hi : i < B.size
-      · simp only [gapRow, dif_pos hi, gap_node_projection_eval] at ej ek
+      · simp only [gapRow, dite_eq_left hi, gap_node_projection_eval] at ej ek
         exact gap_target_unique x (B.nodes ⟨i,hi⟩)
           (by
             have hb := hB ⟨i,hi⟩
             revert hb
             cases B.nodes ⟨i,hi⟩ <;> intro hb <;> exact hb)
           ej ek
-      · simp only [gapRow, dif_neg hi, HolzerGapLiteral.eval] at ej
+      · simp only [gapRow, dite_eq_right hi, HolzerGapLiteral.eval] at ej
         cases ej
 
 private theorem gap_matrix_index_lt (m i j : ℕ)
@@ -273,7 +275,7 @@ private theorem gap_word_get {n : ℕ} (B : HolzerDagProgram n)
   have hm : 0 < m := by dsimp [m]; omega
   have hp : i*m+j < m*m := gap_matrix_index_lt m i j hi hj
   unfold holzerGapWord
-  rw [List.getD_eq_getElem?_getD, List.getElem?_ofFn, dif_pos hp]
+  rw [List.getD_eq_getElem?_getD, List.getElem?_ofFn, dite_eq_left hp]
   change (gapRow B ((i*m+j)/m) ((i*m+j)%m)).eval x = _
   have hdiv : (i*m+j)/m = i := by
     rw [Nat.add_comm (i*m) j, Nat.add_mul_div_right j i hm,
@@ -385,7 +387,7 @@ theorem holzerGap_projection_accepts {n : ℕ} (B : HolzerDagProgram n)
       have he : B.size+2-1 = B.size+1 := by omega
       rw [he]
       exact Relation.ReflTransGen.mono
-        (fun i j hs => (holzerGap_edge_iff B hB x i j).mpr hs) hr
+        (fun i j hs => (holzerGap_edge_iff B hB x i j).mpr hs) 0 (B.size+1) hr
   · rintro ⟨m,hm,hlen,_,hr⟩
     have he : m = B.size+2 := gap_square_injective hm (by omega)
       (hlen.symm.trans (holzerGapWord_length B x))
@@ -394,11 +396,11 @@ theorem holzerGap_projection_accepts {n : ℕ} (B : HolzerDagProgram n)
     rw [hend] at hr
     apply (gap_sink_iff B x).mpr
     exact Relation.ReflTransGen.mono
-      (fun i j hs => (holzerGap_edge_iff B hB x i j).mp hs) hr
+      (fun i j hs => (holzerGap_edge_iff B hB x i j).mp hs) 0 (B.size+1) hr
 
 /-! ### Substitution into adjacent-layer branching programs -/
 
-private def gapSubNode {n N b : ℕ} (P : Fin N → HolzerGapLiteral n) :
+def gapSubNode {n N b : ℕ} (P : Fin N → HolzerGapLiteral n) :
     HolzerBranchNode N b → HolzerBranchNode n b
   | .query i l r =>
       match P i with
@@ -491,9 +493,10 @@ private theorem gap_word_input {n : ℕ} (B : HolzerDagProgram n)
     (x : Fin n → Bool) (i : Fin (holzerGapWord B x).length) :
     HolzerBPInput (holzerGapWord B x) i =
       (holzerGapProjection B (Fin.cast (holzerGapWord_length B x) i)).eval x := by
-  change (List.ofFn (fun p => (holzerGapProjection B p).eval x))[i.val]'i.isLt = _
-  rw [List.getElem_ofFn]
-  rfl
+  change (List.ofFn (fun p => (holzerGapProjection B p).eval x))[i.val]'(by
+    rw [List.length_ofFn]
+    exact (Fin.cast (holzerGapWord_length B x) i).isLt) = _
+  exact List.getElem_ofFn _
 
 private theorem gap_family_accepts {L : Set (List Bool)}
     (G : (n : ℕ) → HolzerLayeredProgram n)

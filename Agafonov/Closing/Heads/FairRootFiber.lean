@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FairRootPredictable
+module
+public import Agafonov.Closing.Heads.FairRootPredictable
+@[expose] public section
 
 /-!
 # Fresh finite words on neutral fibers
@@ -83,7 +85,7 @@ theorem fairRoot_finiteEvent_test {I : Type*} [DecidableEq I] (Q : Finset I)
   let E (v : Fin n → Fin 2) : Set (I → Fin 2) := P ∩ {x | ∀ i, x (a i) = v i}
   have hE : P ∩ {x | test (fun i => x (a i))} = ⋃ v ∈ B, E v := by
     ext x
-    simp only [E,Set.mem_inter_iff,Set.mem_setOf_eq,Set.mem_iUnion,B,Finset.mem_filter,
+    simp only [E,Set.mem_inter_iff,Set.mem_ofPred_eq,Set.mem_iUnion,B,Finset.mem_filter,
       Finset.mem_univ,true_and]
     constructor
     · rintro ⟨hx,ht⟩

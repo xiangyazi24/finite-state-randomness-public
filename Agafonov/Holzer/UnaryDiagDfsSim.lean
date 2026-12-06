@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryDiagDfs
+module
+public import Agafonov.Holzer.UnaryDiagDfs
+@[expose] public section
 
 /-!
 # The search machine simulates the search phases
@@ -94,13 +96,13 @@ theorem dfsAct_testL (s : Fin T.q) (v : Fin k → Fin 3) :
 theorem dfsAct_scanP (s : Fin T.q) (i : Fin (T.q * 3 ^ k)) (v : Fin k → Fin 3) :
     dfsAct T rs (.scan s ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) v = actScan T s i v := by
   show (if h : i.val < T.q * 3 ^ k then actScan T s ⟨i.val, h⟩ v else actEnd T s v) = _
-  rw [dif_pos i.isLt]
+  rw [dite_eq_left i.isLt]
 
 theorem dfsAct_endP (s : Fin T.q) (v : Fin k → Fin 3) :
     dfsAct T rs (.scan s ⟨T.q * 3 ^ k, Nat.lt_succ_self _⟩) v = actEnd T s v := by
   show (if h : T.q * 3 ^ k < T.q * 3 ^ k then actScan T s ⟨T.q * 3 ^ k, h⟩ v
     else actEnd T s v) = _
-  rw [dif_neg (Nat.lt_irrefl _)]
+  rw [dite_eq_right (Nat.lt_irrefl _)]
 
 theorem dfsAct_probe (s : Fin T.q) (i : Fin (T.q * 3 ^ k)) (v : Fin k → Fin 3) :
     dfsAct T rs (.probe s i) v = actProbe T s i v := rfl
@@ -124,7 +126,7 @@ theorem enter_goal (x : Vtx k T N) (hg : goalV T N x) :
   have hc' : x.1.val = 0 ∧ ∀ i, vw N (posV x i) ≠ 0 := ⟨h0, hne⟩
   have s1 := reach_dfs rs (c := .enter x.1) (c' := .testL x.1) (p := posV x)
     (q := fun i => mvp (0 : Fin 3) (posV x i))
-    (by rw [dfsAct_enter, if_pos hc']) hL (fun _ => rfl)
+    (by rw [dfsAct_enter, ite_eq_left hc']) hL (fun _ => rfl)
   have hz : ∀ i, vw N (mvp (0 : Fin 3) (posV x i)) = 0 := fun i =>
     (vw_eq_zero_iff N _).2 (by
       rw [mvp_zero]
@@ -134,7 +136,7 @@ theorem enter_goal (x : Vtx k T N) (hg : goalV T N x) :
   have s2 := reach_dfs rs (c := .testL x.1) (c' := .yes)
     (p := fun i => mvp (0 : Fin 3) (posV x i))
     (q := fun i => mvp (0 : Fin 3) (posV x i))
-    (by rw [dfsAct_testL, if_pos hz]) (legal_stay N _) (fun i => (mvp_stay _).symm)
+    (by rw [dfsAct_testL, ite_eq_left hz]) (legal_stay N _) (fun i => (mvp_stay _).symm)
   exact ⟨_, reachC_trans s1 s2⟩
 
 theorem enter_notgoal (hN : 1 ≤ N) (x : Vtx k T N) (hg : ¬ goalV T N x) :
@@ -144,7 +146,7 @@ theorem enter_notgoal (hN : 1 ≤ N) (x : Vtx k T N) (hg : ¬ goalV T N x) :
     have hc' : x.1.val = 0 ∧ ∀ i, vw N (posV x i) ≠ 0 := hc
     have s1 := reach_dfs rs (c := .enter x.1) (c' := .testL x.1) (p := posV x)
       (q := fun i => mvp (0 : Fin 3) (posV x i))
-      (by rw [dfsAct_enter, if_pos hc']) (legal_left hpos) (fun _ => rfl)
+      (by rw [dfsAct_enter, ite_eq_left hc']) (legal_left hpos) (fun _ => rfl)
     have hnot : ¬ ∀ i, vw N (mvp (0 : Fin 3) (posV x i)) = 0 := by
       intro hall
       apply hg
@@ -166,7 +168,7 @@ theorem enter_notgoal (hN : 1 ≤ N) (x : Vtx k T N) (hg : ¬ goalV T N x) :
       omega
     have s2 := reach_dfs rs (c := .testL x.1) (c' := .scan x.1 0)
       (p := fun i => mvp (0 : Fin 3) (posV x i)) (q := posV x)
-      (by rw [dfsAct_testL, if_neg hnot]) hLr (fun i => by
+      (by rw [dfsAct_testL, ite_eq_right hnot]) hLr (fun i => by
         show (x.2 i).val = mvp (2 : Fin 3) (mvp (0 : Fin 3) (posV x i))
         rw [mvp_zero, mvp_two]
         have h2 : (x.2 i).val ≠ 0 := hpos i
@@ -175,7 +177,7 @@ theorem enter_notgoal (hN : 1 ≤ N) (x : Vtx k T N) (hg : ¬ goalV T N x) :
     exact reachC_trans s1 s2
   · have hc' : ¬ (x.1.val = 0 ∧ ∀ i, vw N (posV x i) ≠ 0) := hc
     exact reach_dfs rs (c := .enter x.1) (c' := .scan x.1 0) (p := posV x) (q := posV x)
-      (by rw [dfsAct_enter, if_neg hc']) (legal_stay N _) (fun i => (mvp_stay _).symm)
+      (by rw [dfsAct_enter, ite_eq_right hc']) (legal_stay N _) (fun i => (mvp_stay _).symm)
 
 theorem scan_probe (hN : 1 ≤ N) (x y : Vtx k T N) (i : Fin (T.q * 3 ^ k)) (m : Fin k → Fin 3)
     (ha : T.act (i.val / 3 ^ k) (viewOfIdx k (i.val % 3 ^ k)) = some (x.1.val, m))
@@ -191,7 +193,7 @@ theorem scan_probe (hN : 1 ≤ N) (x y : Vtx k T N) (i : Fin (T.q * 3 ^ k)) (m :
     rw [dfsAct_scanP]
     unfold actScan
     rw [ha]
-    exact if_pos hcond
+    exact ite_eq_left hcond
   exact reach_dfs rs (p := posV x) (q := posV y) hact
     ((legal_iff_viewLegal hN _ _).2 hleg) (fun j => mvp_negM (m j) (hpos j))
 
@@ -204,7 +206,7 @@ theorem scan_some (hN : 1 ≤ N) (x y : Vtx k T N) (i : Fin (T.q * 3 ^ k))
   have hact : dfsAct T rs (.probe x.1 i) (viewV y) = some (.enter y.1, fun _ => 1) := by
     rw [dfsAct_probe]
     unfold actProbe
-    rw [if_pos hy2]
+    rw [ite_eq_left hy2]
     have e : (⟨i.val / 3 ^ k, portA_lt i⟩ : Fin T.q) = y.1 := Fin.ext hy1.symm
     rw [e]
   exact reachC_trans s1 (reach_dfs rs (p := posV y) (q := posV y) hact (legal_stay N _)
@@ -228,7 +230,7 @@ theorem scan_none (hN : 1 ≤ N) (x : Vtx k T N) (i : Fin (T.q * 3 ^ k))
         some (.scan x.1 ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩, m) := by
       rw [dfsAct_probe]
       unfold actProbe
-      simp only [if_neg hne, ha]
+      simp only [ite_eq_right hne, ha]
     have hL : Legal N m (posV y) := fun j => by
       have h3 : (y.2 j).val + (m j).val = (x.2 j).val + 1 := hy j
       have h4 := (x.2 j).isLt
@@ -252,7 +254,7 @@ theorem scan_none (hN : 1 ≤ N) (x : Vtx k T N) (i : Fin (T.q * 3 ^ k))
       · have hn : ¬ (s' = x.1.val ∧ viewLegal (viewOfIdx k (i.val % 3 ^ k)) m ∧
             viewLegal (viewV x) (negM m)) := fun h =>
           hG ⟨m, by rw [hm, h.1], h.2.1, h.2.2⟩
-        exact if_neg hn
+        exact ite_eq_right hn
     exact reach_dfs rs (p := posV x) (q := posV x) hact (legal_stay N _)
       (fun j => (mvp_stay _).symm)
 
@@ -273,7 +275,7 @@ theorem end_some (hN : 1 ≤ N) (x z : Vtx k T N) (hs : succV N x = some z) :
     rw [dfsAct_endP]
     unfold actEnd
     rw [ha']
-    exact dif_pos hh
+    exact dite_eq_left hh
   have e : (⟨s', hh.1⟩ : Fin T.q) = z.1 := Fin.ext hz1.symm
   rw [e] at hact
   exact reach_dfs rs (p := posV x) (q := posV z) hact hL hz2
@@ -293,7 +295,7 @@ theorem end_none (hT : TabOk T) (hN : 1 ≤ N) (x : Vtx k T N) (hs : succV N x =
           (stepS_eq_some_iff N T _ _).2 ⟨s', m, hm, (legal_iff_viewLegal hN m _).2 hh.2, rfl⟩
         rw [hs'] at hs1
         cases hs1
-      exact dif_neg hneg
+      exact dite_eq_right hneg
   exact ⟨posV x, reach_dfs rs (p := posV x) (q := posV x) hact (legal_stay N _)
     (fun j => (mvp_stay _).symm)⟩
 
@@ -326,12 +328,12 @@ theorem sim_step (hT : TabOk T) (hN : 1 ≤ N) (p : Phase (Vtx k T N) (T.q * 3 ^
     · obtain ⟨q, hq⟩ := enter_goal rs x hg
       refine ⟨(.yes, q), hq, ?_⟩
       have e : Phase.step (cfgGraph T N) (goalV T N) (.enter x) = .found := by
-        simp only [Phase.step, if_pos hg]
+        simp only [Phase.step, ite_eq_left hg]
       rw [e]
       exact rfl
     · refine ⟨_, enter_notgoal rs hN x hg, ?_⟩
       have e : Phase.step (cfgGraph T N) (goalV T N) (.enter x) = .scan x 0 := by
-        simp only [Phase.step, if_neg hg]
+        simp only [Phase.step, ite_eq_right hg]
       rw [e]
       show (DState.scan x.1 0, posV x) = (DState.scan x.1 (clipF _ 0), posV x)
       rw [clipF_zero]

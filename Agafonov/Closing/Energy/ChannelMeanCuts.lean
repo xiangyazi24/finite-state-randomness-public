@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.WeightedExpectation
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Closing.Energy.WeightedExpectation
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Cuts of expected energies at a channel state

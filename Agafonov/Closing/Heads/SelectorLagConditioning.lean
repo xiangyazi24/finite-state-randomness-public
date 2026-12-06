@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorLagAtoms
-import Agafonov.Closing.Heads.FairRootFiber
+module
+public import Agafonov.Closing.Heads.SelectorLagAtoms
+public import Agafonov.Closing.Heads.FairRootFiber
+@[expose] public section
 
 /-!
 # Transferring a lag band bound to earlier observations
@@ -32,7 +34,7 @@ theorem measurableSet_selectorCopyAtRank {q : ℕ} (S : Selector (Fin 2) (Fin q)
     {x | freshQueryWord (selectorCopyRoot S s g) x w.val.length = w.val}
   have hEq : {x | selectorCopyAtRank S s g x r n} = ⋃ w, C w := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion]
     constructor
     · intro hx
       let u := freshQueryWord (selectorCopyRoot S s g) x n
@@ -59,7 +61,7 @@ theorem measurableSet_selectorPairLagBand {q : ℕ} (S : Selector (Fin 2) (Fin q
         {x | selectorCopyAtRank S s g x (2*(a+p)) n} ∩
           {x | selectorCopyAtRank S s g x (2*(a+2*p)) (n+m.val)} := by
     ext x
-    simp only [selectorPairLagBand,selectorPairLag,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_setOf_eq]
+    simp only [selectorPairLagBand,selectorPairLag,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_ofPred_eq]
     constructor
     · rintro ⟨m,hl,hh,n,h₁,h₂⟩
       exact ⟨⟨m,hl,hh⟩,n,h₁,h₂⟩
@@ -142,7 +144,7 @@ theorem selectorPairLagBand_inter_le {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s
   calc
     _ ≤ μ (⋃ u, (P ∩ C u) ∩ B) := measure_mono hcover
     _ ≤ ∑' u, μ ((P ∩ C u) ∩ B) := measure_iUnion_le _
-    _ ≤ ∑' u, μ (P ∩ C u)*κ := ENNReal.tsum_le_tsum hrow
+    _ ≤ ∑' u, μ (P ∩ C u)*κ := tsum_le_tsum hrow
     _ = μ (⋃ u, P ∩ C u)*κ := by
       rw [ENNReal.tsum_mul_right,measure_iUnion
         (fun i j h => (hdis h).mono Set.inter_subset_right Set.inter_subset_right) hm]

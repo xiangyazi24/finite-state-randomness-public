@@ -1,17 +1,19 @@
-import Agafonov.Algthermo.PressureLimits
-import Agafonov.NormalityDimension
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Topology.Order.Monotone
-import Mathlib.Topology.Order.Compact
-import Agafonov.Algthermo.EnergyPressure
-import Agafonov.Kamae1973.ZeroEntropyDisjoint
-import Agafonov.Kamae1973.CompleteDeterminism
-import Mathlib.Analysis.Subadditive
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.Algthermo.PressureLimits
+public import Agafonov.NormalityDimension
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Topology.Order.Compact
+public import Agafonov.Algthermo.EnergyPressure
+public import Agafonov.Kamae1973.ZeroEntropyDisjoint
+public import Agafonov.Kamae1973.CompleteDeterminism
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 /-!
 # Stationary energy and the Gibbs variational inequality
 A stationary cylinder law gives a subadditive expected energy.
@@ -24,7 +26,7 @@ open Filter Topology
 open scoped BigOperators
 noncomputable section
 /-- Expected energy of a stationary law on words of fixed length. -/
-private def stationaryWordEnergy {b : ℕ}
+def stationaryWordEnergy {b : ℕ}
     (A : List (Fin b) → ℝ) (μ : BlockFamily (Fin b)) (n : ℕ) : ℝ :=
   ∑ w : Fin n → Fin b, μ.law n w * A (List.ofFn w)
 /-- The two marginals of the split law evaluate separate word functions. -/
@@ -269,7 +271,7 @@ theorem stationaryFiniteGibbs_bound {b : ℕ} (hb : 2 ≤ b)
       logBits (wordPartition A β n) := by
   classical
   have hb0 : 0 < b := by omega
-  letI : Nonempty (Fin n → Fin b) := ⟨fun _ => ⟨0, hb0⟩⟩
+  let : Nonempty (Fin n → Fin b) := ⟨fun _ => ⟨0, hb0⟩⟩
   let r : (Fin n → Fin b) → ℝ :=
     fun w => (2 : ℝ) ^ (β * A (List.ofFn w))
   have hr (w : Fin n → Fin b) : 0 < r w :=
@@ -538,7 +540,7 @@ private theorem supportingSlopes_compact (P : ℝ → ℝ) (β : ℝ) :
   have hc : IsClosed K := by
     have heq : K = ⋂ t : ℝ, {e : ℝ | P β + (t - β) * e ≤ P t} := by
       ext e
-      simp only [K, Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [K, Set.mem_ofPred_eq, Set.mem_iInter]
     rw [heq]
     apply isClosed_iInter
     intro t
@@ -647,7 +649,7 @@ private theorem normalProfile_uniform {b : ℕ} (hb : 2 ≤ b)
     (hμ : IsLimitProfile x S μ) : IsUniformCylinderLaw μ := by
   have hbpos : 0 < b := by omega
   have hn := (isWeightedNormal_uniform_iff hbpos x).2 hx
-  letI : (atTop ⊓ Filter.principal S).NeBot := by
+  let : (atTop ⊓ Filter.principal S).NeBot := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
   intro n w

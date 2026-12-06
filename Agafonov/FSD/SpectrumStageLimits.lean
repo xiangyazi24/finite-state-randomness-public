@@ -1,5 +1,7 @@
-import Agafonov.FSD.SpectrumStages
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.FSD.SpectrumStages
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Stage growth and rational rounding for the spectrum

@@ -1,4 +1,6 @@
-import Agafonov.AlgthermoLeaves.VisibleOptimalityDecodedEntropy
+module
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityDecodedEntropy
+@[expose] public section
 
 /-!
 # Aligned entropy of the visible witness

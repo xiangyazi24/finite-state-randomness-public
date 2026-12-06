@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3TheoremTwoHolds
-import Agafonov.Holzer.LogSpaceDefinitions
+module
+public import Agafonov.Becher.A3TheoremTwoHolds
+public import Agafonov.Holzer.LogSpaceDefinitions
+@[expose] public section
 
 /-!
 # Shuffler domains and the analytic greedy construction

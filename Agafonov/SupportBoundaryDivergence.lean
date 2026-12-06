@@ -1,5 +1,7 @@
-import Agafonov.BlockDivergence
-import Agafonov.SupportBoundaryExample
+module
+public import Agafonov.BlockDivergence
+public import Agafonov.SupportBoundaryExample
+@[expose] public section
 
 namespace Agafonov.SupportBoundaryExample
 open Filter Topology

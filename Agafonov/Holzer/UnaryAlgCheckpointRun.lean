@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgBlockBit
-import Agafonov.Holzer.UnaryAlgNearMarker
+module
+public import Agafonov.Holzer.UnaryAlgBlockBit
+public import Agafonov.Holzer.UnaryAlgNearMarker
+@[expose] public section
 
 /-!
 # From a far checkpoint to a full simulation round

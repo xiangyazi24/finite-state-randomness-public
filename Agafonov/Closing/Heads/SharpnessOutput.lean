@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SharpnessGroups
-import Agafonov.Closing.Heads.SharpnessSchedule
+module
+public import Agafonov.Closing.Heads.SharpnessGroups
+public import Agafonov.Closing.Heads.SharpnessSchedule
+@[expose] public section
 
 /-!
 # Sampled output of the parity selection source
@@ -77,10 +79,10 @@ theorem sharpnessOutput_sample {k r : ℕ} (hd : 0 < r*(k+1))
     (sharpnessRole_cell m j (Fin.last k)).symm
   unfold sharpnessSample
   by_cases h : sharpnessFlagsZero (labels (Sum.inl m)) j
-  · simp only [if_pos h, if_pos (hflags.mpr h), Nat.add_zero]
+  · simp only [ite_eq_left h, ite_eq_left (hflags.mpr h), Nat.add_zero]
     rw [Nat.mul_comm, hc]
     exact parityGroupTape_group_apply hd (sharpnessGroupCell_injective _) labels m _
-  · simp only [if_neg h, if_neg (hflags.not.mpr h)]
+  · simp only [ite_eq_right h, ite_eq_right (hflags.not.mpr h)]
     rw [Nat.mul_comm n (2^k), hc]
     exact parityGroupTape_filler_apply hd labels
       (sharpnessGroup_succ_not_mem _ _)

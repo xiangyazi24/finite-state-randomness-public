@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPhaseGrid
-import Agafonov.Closing.Heads.SelectorLagGridTail
+module
+public import Agafonov.Closing.Heads.SelectorPhaseGrid
+public import Agafonov.Closing.Heads.SelectorLagGridTail
+@[expose] public section
 
 /-!
 # Simultaneous lag counts in the regular selector phases

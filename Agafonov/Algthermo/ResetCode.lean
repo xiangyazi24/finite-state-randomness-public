@@ -1,10 +1,12 @@
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
+module
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Resetting a finite cylinder code
@@ -96,7 +98,9 @@ theorem resetWagerProduct_eq_div (mass : List A → ℝ) (hp : ∀ w, 0 < mass w
       have hstore : (q.val ++ [a]).length < K := by
         simp only [List.length_append, List.length_cons, List.length_nil] at h ⊢
         omega
-      rw [resetWagerProduct, resetMemoryStep, dif_pos hstore]
+      have hstep : resetMemoryStep hK q a = ⟨q.val ++ [a], hstore⟩ := by
+        exact dite_eq_left hstore
+      rw [resetWagerProduct, hstep]
       rw [ih ⟨q.val ++ [a], hstore⟩ (by
         simp only [List.length_append, List.length_cons, List.length_nil] at h ⊢
         omega)]

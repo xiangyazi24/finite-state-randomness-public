@@ -1,5 +1,7 @@
-import Agafonov.WeightedTransition
-import Agafonov.PositiveGambler
+module
+public import Agafonov.WeightedTransition
+public import Agafonov.PositiveGambler
+@[expose] public section
 
 /-! Fair finite-state capital relative to a fixed Bernoulli letter law.
 The multipliers in this superclass are real; rational wagers are a separate subclass. -/

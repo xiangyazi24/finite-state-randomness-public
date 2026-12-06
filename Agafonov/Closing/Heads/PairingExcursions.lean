@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingClock
+module
+public import Agafonov.Closing.Heads.PairingClock
+@[expose] public section
 
 /-!
 # Excursions of the asynchronous pairing clock

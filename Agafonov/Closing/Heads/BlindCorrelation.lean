@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.ToggleCapital
+module
+public import Agafonov.Closing.Heads.ToggleCapital
+@[expose] public section
 
 /-!
 # Correlation criterion for the restricted blind separator

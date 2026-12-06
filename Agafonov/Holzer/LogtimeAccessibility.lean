@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformIndexedArithmetic
+module
+public import Agafonov.Holzer.UniformIndexedArithmetic
+@[expose] public section
 
 /-!
 # Logarithmic-time reductions to monotone accessibility
@@ -131,8 +133,8 @@ private theorem addressAgree_initial (M : HolzerLogtimeMachine) (p : ℕ)
   by_cases hi : i.val = 1
   · rcases hj with hne | hlt
     · exact (hne hi).elim
-    · rw [if_pos hi, if_pos hi, h j hlt]
-  · rw [if_neg hi, if_neg hi]
+    · rw [ite_eq_left hi, ite_eq_left hi, h j hlt]
+  · rw [ite_eq_right hi, ite_eq_right hi]
 
 private theorem addressAgree_action {M : HolzerLogtimeMachine} {p t : ℕ}
     {c d : HolzerLogtimeConfig M} (h : AddressAgree p c d) (w : List Bool)

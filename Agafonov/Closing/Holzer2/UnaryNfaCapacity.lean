@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.UnaryNfaInitArithmetic
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaInitArithmetic
+@[expose] public section
 
 /-!
 # Register capacity for unary reachability counting

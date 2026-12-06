@@ -1,6 +1,8 @@
-import Agafonov.Holzer.BranchingProgram
-import Agafonov.Holzer.PackingStatement
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.BranchingProgram
+public import Agafonov.Holzer.PackingStatement
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # Layered branching programs over arbitrary finite alphabets

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorStageRawCells
-import Agafonov.Closing.Heads.SelectorFreshInterfaceBounds
-import Agafonov.Closing.Heads.SelectorPhysicalContacts
+module
+public import Agafonov.Closing.Heads.SelectorStageRawCells
+public import Agafonov.Closing.Heads.SelectorFreshInterfaceBounds
+public import Agafonov.Closing.Heads.SelectorPhysicalContacts
+@[expose] public section
 
 /-!
 # Deterministic consequences of the uniform physical stage tests
@@ -98,7 +100,7 @@ theorem selectorStagePairGood_contacts {q r k : ℕ} (R : SelectionRule 2 1 (Fin
     · rw [show b+U = front d from hbEnd]; exact hmono.2 (by omega)
     · rw [ha,hr₀,hstart₀]; omega
     · rw [hb,hr₁,hstart₁]; omega
-  have hbad (h : selectorPairInterfaceBad R D H W stride (4*width) radius minLen κ τ δ (selectorGatedTape R K M P u) θ raw) : False :=
+  have hbad (h : raw ∈ selectorPairInterfaceBad R D H W stride (4*width) radius minLen κ τ δ (selectorGatedTape R K M P u) θ) : False :=
     hgood (Set.mem_iUnion.mpr ⟨θ,h⟩)
   have hRange (i : ℕ) (hi : i < count) : |(front i : ℤ)-source i-((b : ℤ)-a)| ≤ (radius : ℤ) := by
     by_contra! hlarge

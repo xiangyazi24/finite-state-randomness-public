@@ -1,5 +1,7 @@
-import Agafonov.FiniteKLSupport
-import Mathlib.Analysis.Real.Sqrt
+module
+public import Agafonov.FiniteKLSupport
+public import Mathlib.Analysis.Real.Sqrt
+@[expose] public section
 
 namespace Agafonov.LetterDistribution
 open Filter Topology

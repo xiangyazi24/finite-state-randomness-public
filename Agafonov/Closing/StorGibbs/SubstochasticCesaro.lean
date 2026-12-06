@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.TransientMass
+module
+public import Agafonov.Closing.StorGibbs.TransientMass
+@[expose] public section
 
 /-!
 # Cesàro bounds for a substochastic hidden transition
@@ -85,9 +87,9 @@ theorem substochastic_cesaroRow_eventually_lt (f : Fin d → ℝ) (m : ℝ)
       have he := substochastic_pow_entry_le A hA hRow (n+1) q j
       have hn := Matrix.pow_apply_nonneg hA (n+1) q j
       by_cases hq : q = j
-      · rw [Matrix.one_apply, if_pos hq, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr he)]
+      · rw [Matrix.one_apply, ite_eq_left hq, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr he)]
         linarith only [hn]
-      · rw [Matrix.one_apply, if_neg hq, sub_zero, abs_of_nonneg hn]
+      · rw [Matrix.one_apply, ite_eq_right hq, sub_zero, abs_of_nonneg hn]
         exact he
     have he := tendsto_nhds_unique hd (hzero.comp hIndex)
     exact sub_eq_zero.mp he

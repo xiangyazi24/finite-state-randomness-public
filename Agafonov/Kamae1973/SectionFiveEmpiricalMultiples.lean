@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.SectionFiveEmpiricalSubadditivity
+module
+public import Agafonov.Kamae1973.SectionFiveEmpiricalSubadditivity
+@[expose] public section
 
 namespace Agafonov.Kamae1973
 
@@ -20,7 +22,7 @@ private theorem empiricalSampleEntropy_zero_length
     (x : ℕ → C) (N : ℕ) :
     finiteLawEntropy (empiricalLaw x N 0) = 0 := by
   classical
-  letI : Unique (Fin 0 → C) :=
+  let : Unique (Fin 0 → C) :=
     { default := fun j => Fin.elim0 j
       uniq := fun f => funext fun j => Fin.elim0 j }
   by_cases hN : N = 0

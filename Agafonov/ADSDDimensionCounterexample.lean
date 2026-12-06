@@ -1,6 +1,8 @@
-import Agafonov.FiniteStateDimension
-import Agafonov.BlockEntropy
-import Agafonov.ZeroWagerExamples
+module
+public import Agafonov.FiniteStateDimension
+public import Agafonov.BlockEntropy
+public import Agafonov.ZeroWagerExamples
+@[expose] public section
 
 /-! ADSD E06: a source-defined finite-state dimension counterexample to the
 printed unrestricted gamma < 1 range in Theorem V.2, p. 9. -/
@@ -90,7 +92,7 @@ theorem zeroStream_empirical_prob (k n : ℕ) (i : Fin (Fintype.card (Fin k → 
   have he : List.ofFn (blockWordEquiv 2 k i) =
       List.replicate (List.ofFn (blockWordEquiv 2 k i)).length 0 ↔ i = zeroWordIndex k := by
     rw [List.length_ofFn, ← List.ofFn_const (n := k) (0 : Fin 2), List.ofFn_inj]
-    exact (blockWordEquiv 2 k).apply_eq_iff_eq_symm_apply
+    exact (blockWordEquiv 2 k).eq_symm_apply.symm
   simp only [empiricalBlockLaw, zeroStream_stepBlockCount, he]
   split <;> simp_all
   positivity
@@ -119,8 +121,14 @@ theorem zeroStream_blockKL (k n : ℕ) : blockKL zeroStream fairCoin k n = (k : 
   have hs : (∑ i, (empiricalBlockLaw zeroStream k n).prob i *
       Real.log ((empiricalBlockLaw zeroStream k n).prob i / (fairCoin.blockLaw k).prob i)) =
       Real.log ((2 : ℝ) ^ k) := by
-    simp [zeroStream_empirical_prob, LetterDistribution.blockLaw, fairCoin,
-      zeroWordIndex, ite_mul, LetterDistribution.uniform]
+    classical
+    rw [Finset.sum_eq_single (zeroWordIndex k)]
+    · simp [zeroStream_empirical_prob, LetterDistribution.blockLaw, fairCoin,
+        LetterDistribution.uniform]
+    · intro i _ hi
+      simp [zeroStream_empirical_prob, hi]
+    · intro hn
+      exact (hn (Finset.mem_univ _)).elim
   rw [hs, Real.log_pow]
   have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
   rw [mul_div_cancel_right₀ _ hlog]

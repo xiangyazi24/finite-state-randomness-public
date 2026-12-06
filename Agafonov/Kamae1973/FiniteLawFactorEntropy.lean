@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteLawPushforward
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+public import Agafonov.Kamae1973.FiniteLawPushforward
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 
 /-!
 # Entropy under finite deterministic factors

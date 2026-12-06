@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAffPure
+module
+public import Agafonov.Holzer.UnaryAffPure
+@[expose] public section
 
 /-!
 # Signed affine digit streams (pure part)

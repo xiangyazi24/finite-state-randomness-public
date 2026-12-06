@@ -1,10 +1,12 @@
-import Agafonov.Algthermo.PartitionConcatenation
-import Mathlib.Analysis.Subadditive
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+public import Agafonov.Algthermo.PartitionConcatenation
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-!
 # Pressure limits for word energies

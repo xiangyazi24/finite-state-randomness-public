@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformRegIter
-import Agafonov.Holzer.UniformBarringtonWords
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.Holzer.UniformRegIter
+public import Agafonov.Holzer.UniformBarringtonWords
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -86,7 +88,7 @@ private theorem holzerIndexSearch_log (a : Fin 1 → ℕ) :
   have htrue : barringtonLogTest (Fin.snoc a H) ≠ 0 := by
     have hiter : (halveNat^[H]) m = 1 :=
       (iterate_halve_eq_one_iff m H hm).2 rfl
-    rw [barringtonLogTest_snoc, if_pos hiter]
+    rw [barringtonLogTest_snoc, ite_eq_left hiter]
     exact one_ne_zero
   have hex : ∃ j, j ≤ a 0 + 1 ∧ barringtonLogTest (Fin.snoc a j) ≠ 0 := by
     exact ⟨H, by simpa [m] using hbound, htrue⟩
@@ -99,10 +101,10 @@ private theorem holzerIndexSearch_log (a : Fin 1 → ℕ) :
       have hindex := (iterate_halve_eq_one_iff m j hm).mp heq
       omega
     have hzero : barringtonLogTest (Fin.snoc a j) = 0 := by
-      rw [barringtonLogTest_snoc, if_neg hnot]
+      rw [barringtonLogTest_snoc, ite_eq_right hnot]
     exact hpred.2 hzero
   unfold holzerIndexSearch
-  rw [dif_pos hex, hfind]
+  rw [dite_eq_left hex, hfind]
 
 /-- The binary logarithm is obtained by bounded search over iterated halving
 (Holzer, 2002, Theorem 8). -/
@@ -230,7 +232,7 @@ private theorem saturatingIter_eq (cap t : ℕ) (hcap : 8 ^ t ≤ cap) :
           _ = 8 ^ Nat.succ t := rfl
           _ ≤ cap := hcap
       rw [Function.iterate_succ_apply', ih hprev]
-      simp only [saturatingStep, if_pos hnext]
+      simp only [saturatingStep, ite_eq_left hnext]
       rw [pow_succ]
       exact Nat.mul_comm _ _
 

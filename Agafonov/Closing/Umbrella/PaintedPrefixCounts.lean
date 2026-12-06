@@ -1,12 +1,14 @@
-import Agafonov.Kamae1973.StagePaint
-import Agafonov.Kamae1973.TypicalWordExpectation
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.List.TakeDrop
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.StagePaint
+public import Agafonov.Kamae1973.TypicalWordExpectation
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.List.TakeDrop
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Counting internal starts in a painted prefix
@@ -34,7 +36,7 @@ def stageHit {b r : ℕ} (x : ℕ → Fin b) (a : ℕ)
     (w : Fin r → Fin b) (i : ℕ) : Prop :=
   prefixList (fun j => x (a + (i + j))) r = List.ofFn w
 
-private instance stageHitDecidable {b r : ℕ}
+local instance stageHitDecidable {b r : ℕ}
     (x : ℕ → Fin b) (a : ℕ) (w : Fin r → Fin b) :
     DecidablePred (stageHit x a w) := by
   intro i
@@ -113,10 +115,10 @@ Kamae (1973), Theorem 3. -/
 abbrev PrefixBlockIndex (K Q : ℕ) :=
   Fin K × Fin (Q - 1)
 
-private abbrev PrefixInternalIndex (K Q L r : ℕ) :=
+abbrev PrefixInternalIndex (K Q L r : ℕ) :=
   PrefixBlockIndex K Q × Fin (L + 1 - r)
 
-private def prefixMacroLift {K H : ℕ}
+def prefixMacroLift {K H : ℕ}
     (hKH : K ≤ H) (m : Fin K) : Fin H :=
   ⟨m.val, lt_of_lt_of_le m.isLt hKH⟩
 
@@ -126,7 +128,7 @@ def prefixBlockLift {K H Q : ℕ}
     (hKH : K ≤ H) (j : PrefixBlockIndex K Q) : SelectedBlock H Q :=
   ⟨prefixMacroLift hKH j.1, j.2⟩
 
-private def prefixInternalCell {K H Q L r : ℕ}
+def prefixInternalCell {K H Q L r : ℕ}
     (hKH : K ≤ H) (hr : 1 ≤ r)
     (z : PrefixInternalIndex K Q L r) : SelectedCell H Q L :=
   ⟨prefixMacroLift hKH z.1.1, z.1.2,
@@ -143,7 +145,7 @@ private def prefixShiftCell {K H Q L r : ℕ}
       have hk := k.isLt
       omega⟩⟩
 
-private def prefixInternalOffset
+def prefixInternalOffset
     (M L : ℕ) {K H Q r : ℕ}
     (offset : Fin H → Fin L) (hKH : K ≤ H) (hr : 1 ≤ r)
     (z : PrefixInternalIndex K Q L r) : ℕ :=
@@ -458,8 +460,8 @@ private theorem prefixInternalHitSet_cast_card_eq_sum
       intro c _
       unfold prefixInternalHit
       by_cases h : ((List.ofFn (label (prefixBlockLift hKH j))).drop c.val).take r = List.ofFn w
-      · rw [if_pos h, if_pos h]
-      · rw [if_neg h, if_neg h]
+      · rw [ite_eq_left h, ite_eq_left h]
+      · rw [ite_eq_right h, ite_eq_right h]
 
 private theorem card_filter_image_of_injective
     {D E : Type*} [Fintype D] [DecidableEq D] [DecidableEq E]

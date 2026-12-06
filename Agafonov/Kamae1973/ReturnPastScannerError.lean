@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.ReturnPastScannerMass
-import Mathlib.Data.List.OfFn
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.ReturnPastScannerMass
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # The finite-past scanner error
@@ -171,8 +173,8 @@ theorem returnFiniteHistory_none_mass (μ : BlockFamily Bool)
       apply Finset.sum_congr rfl
       intro x _
       by_cases h : returnFiniteHistoryPartition T p K A x = none
-      · rw [if_pos h, if_pos ((hpart x).1 h)]
-      · rw [if_neg h, if_neg (fun h' => h ((hpart x).2 h'))]
+      · rw [ite_eq_left h, ite_eq_left ((hpart x).1 h)]
+      · rw [ite_eq_right h, ite_eq_right (fun h' => h ((hpart x).2 h'))]
     _ = μ.law (A + 1) (Fin.snoc (fun _ : Fin A => false) b) := by
       simpa only [List.ofFn_const] using
         (returnPastWindow_suffix_sum μ hAT
@@ -181,10 +183,10 @@ theorem returnFiniteHistory_none_mass (μ : BlockFamily Bool)
         else returnAllZeroMass μ (A + 1) := by
       cases b with
       | false =>
-          simp only [Bool.false_eq_true, if_false, returnAllZeroMass]
+          simp only [Bool.false_eq_true, ite_false, returnAllZeroMass]
           rw [returnScanner_snoc_zeros]
       | true =>
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           unfold returnZerosThenOneMass
           rw [returnScanner_snoc_final_one]
 
@@ -287,7 +289,7 @@ private theorem returnScannerAtomMass_bounds
       returnScannerAtomMass μ K r v b d ≤ returnGapMass μ d := by
   unfold returnScannerAtomMass
   by_cases hv : returnGapCapTuple K d = v
-  · simp only [if_pos hv]
+  · simp only [ite_eq_left hv]
     cases b with
     | false =>
         exact ⟨(returnGapRightTail_le μ d (r + 1)).1,
@@ -295,7 +297,7 @@ private theorem returnScannerAtomMass_bounds
     | true =>
         exact ⟨returnGapMass_nonneg μ (Fin.snoc d r),
           returnScanner_hit_le_parent μ d r⟩
-  · simp only [if_neg hv]
+  · simp only [ite_eq_right hv]
     exact ⟨le_rfl, returnGapMass_nonneg μ d⟩
 
 /-- Cap-selected stationary-time history masses are summable by
@@ -324,41 +326,41 @@ private theorem returnScanner_tsum_split
     refine Summable.of_nonneg_of_le ?_ ?_ hf
     · intro a
       by_cases ha : a ∈ s
-      · simp only [if_pos ha]
+      · simp only [ite_eq_left ha]
         exact h0 a
-      · simp only [if_neg ha]
+      · simp only [ite_eq_right ha]
         exact le_rfl
     · intro a
       by_cases ha : a ∈ s
-      · simp only [if_pos ha]
+      · simp only [ite_eq_left ha]
         exact le_rfl
-      · simp only [if_neg ha]
+      · simp only [ite_eq_right ha]
         exact h0 a
   have hout :
       Summable (fun a : α => if a ∈ s then (0 : ℝ) else f a) := by
     refine Summable.of_nonneg_of_le ?_ ?_ hf
     · intro a
       by_cases ha : a ∈ s
-      · simp only [if_pos ha]
+      · simp only [ite_eq_left ha]
         exact le_rfl
-      · simp only [if_neg ha]
+      · simp only [ite_eq_right ha]
         exact h0 a
     · intro a
       by_cases ha : a ∈ s
-      · simp only [if_pos ha]
+      · simp only [ite_eq_left ha]
         exact h0 a
-      · simp only [if_neg ha]
+      · simp only [ite_eq_right ha]
         exact le_rfl
   have hfin :
       (∑' a : α, if a ∈ s then f a else 0) =
         ∑ a ∈ s, f a := by
     calc
       _ = ∑ a ∈ s, (if a ∈ s then f a else 0) :=
-        tsum_eq_sum (s := s) (fun a ha => if_neg ha)
+        tsum_eq_sum (s := s) (fun a ha => ite_eq_right ha)
       _ = ∑ a ∈ s, f a := by
         apply Finset.sum_congr rfl
         intro a ha
-        exact if_pos ha
+        exact ite_eq_left ha
   calc
     (∑' a : α, f a) =
         ∑' a : α,
@@ -456,9 +458,9 @@ private theorem returnScanner_omitted_bounds
         0 ≤ (if d ∈ s then (0 : ℝ) else f d) := by
     intro d
     by_cases hd : d ∈ s
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact le_rfl
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
       exact hf0 d
   have hs :
       Summable (fun d : ReturnGapTuple p =>
@@ -467,9 +469,9 @@ private theorem returnScanner_omitted_bounds
       (returnGapMass_summable μ p)
     intro d
     by_cases hd : d ∈ s
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact returnGapMass_nonneg μ d
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
       exact hfle d
   have hp :
       Summable (fun d : ReturnGapTuple p =>
@@ -478,23 +480,23 @@ private theorem returnScanner_omitted_bounds
       (returnGapMass_summable μ p)
     · intro d
       by_cases hd : d ∈ s
-      · simp only [if_pos hd]
+      · simp only [ite_eq_left hd]
         exact le_rfl
-      · simp only [if_neg hd]
+      · simp only [ite_eq_right hd]
         exact returnGapMass_nonneg μ d
     · intro d
       by_cases hd : d ∈ s
-      · simp only [if_pos hd]
+      · simp only [ite_eq_left hd]
         exact returnGapMass_nonneg μ d
-      · simp only [if_neg hd]
+      · simp only [ite_eq_right hd]
         exact le_rfl
   have hpoint (d : ReturnGapTuple p) :
       (if d ∈ s then (0 : ℝ) else f d) ≤
         (if d ∈ s then (0 : ℝ) else returnGapMass μ d) := by
     by_cases hd : d ∈ s
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact le_rfl
-    · simpa only [if_neg hd] using hfle d
+    · simpa only [ite_eq_right hd] using hfle d
   refine ⟨tsum_nonneg hzero, ?_⟩
   calc
     (∑' d : ReturnGapTuple p,
@@ -614,9 +616,9 @@ theorem returnFiniteHistory_some_error_le (μ : BlockFamily Bool)
              else returnGapRightTailMass μ d (a.val + 1))
            else 0)
         by_cases hv : returnGapCapTuple K d = v
-        · simp only [if_pos hv]
+        · simp only [ite_eq_left hv]
           exact returnGapRightTail_snoc_mass μ d a.val b
-        · simp only [if_neg hv]
+        · simp only [ite_eq_right hv]
   have hunfound_nonneg : 0 ≤ unfound := by
     dsimp [unfound]
     apply Finset.sum_nonneg
@@ -642,15 +644,15 @@ theorem returnFiniteHistory_some_error_le (μ : BlockFamily Bool)
             returnPastLatestAge T A x = some a ∧
               (returnPastAgeChain T x (a.val + 1) p).isNone :=
           ⟨returnScanner_some_latest T p K A x a v hx.1, hx.2⟩
-        simp only [if_pos hx, if_pos hright]
+        simp only [ite_eq_left hx, ite_eq_left hright]
         exact returnScanner_snoc_le_prefix μ x b
-      · simp only [if_neg hx]
+      · simp only [ite_eq_right hx]
         by_cases hright :
             returnPastLatestAge T A x = some a ∧
               (returnPastAgeChain T x (a.val + 1) p).isNone
-        · simp only [if_pos hright]
+        · simp only [ite_eq_left hright]
           exact μ.nonneg _ _
-        · simp only [if_neg hright]
+        · simp only [ite_eq_right hright]
           exact le_rfl
     exact hpoint.trans
       (returnFiniteHistory_unfound_mass_le μ T p A hAT a)

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.BasisRiskEstimates
+module
+public import Agafonov.Closing.Umbrella.BasisRiskEstimates
+@[expose] public section
 
 /-!
 # Case One: deterministic endpoint
@@ -210,10 +212,10 @@ private theorem caseOne_aligned_binary_average {q N : ℕ}
         congr 1
         · apply Finset.sum_congr rfl
           intro w hw
-          exact if_pos (Finset.mem_filter.mp hw).2
+          exact ite_eq_left (Finset.mem_filter.mp hw).2
         · apply Finset.sum_congr rfl
           intro w hw
-          exact if_neg (Finset.mem_filter.mp hw).2
+          exact ite_eq_right (Finset.mem_filter.mp hw).2
       _ = ((U.filter Q).card : ℝ) * A +
             ((U.filter (fun w => ¬ Q w)).card : ℝ) * B := by
         simp [nsmul_eq_mul]
@@ -327,10 +329,10 @@ private theorem caseOne_aligned_product {q m N : ℕ}
             else (N : ℝ) * Real.log q) *
             ∑ j : Fin m, u j := by
         by_cases hgood : P (List.ofFn w)
-        · simpa only [if_pos hgood] using hP w hgood u hu
+        · simpa only [ite_eq_left hgood] using hP w hgood u hu
         · have hg := caseOne_fixed_block_growth M hM hsf u hu w
           rw [caseOne_power_exp hq] at hg
-          simpa only [if_neg hgood] using hg
+          simpa only [ite_eq_right hgood] using hg
       have haction :=
         caseOne_aligned_action (N := N) M X v K
       have hsum :

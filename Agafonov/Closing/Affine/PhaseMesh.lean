@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.PhaseBoundaries
+module
+public import Agafonov.Closing.Affine.PhaseBoundaries
+@[expose] public section
 
 /-!
 # Affine residual phase mesh

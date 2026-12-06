@@ -1,7 +1,9 @@
-import Agafonov.Holzer.GenPackLength
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Sum
+module
+public import Agafonov.Holzer.GenPackLength
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Sum
+@[expose] public section
 
 namespace Agafonov.Holzer
 

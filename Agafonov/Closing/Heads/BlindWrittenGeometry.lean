@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindStageExperiment
-import Agafonov.Closing.Heads.BlindTargetWrite
+module
+public import Agafonov.Closing.Heads.BlindStageExperiment
+public import Agafonov.Closing.Heads.BlindTargetWrite
+@[expose] public section
 
 /-!
 # Physical stage geometry after copying

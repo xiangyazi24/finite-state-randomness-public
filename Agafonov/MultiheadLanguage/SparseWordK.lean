@@ -1,10 +1,12 @@
-import Agafonov.MultiheadLanguage.DefinitionFive
-import Agafonov.MultiheadLanguage.SparseFamily
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.MultiheadLanguage.DefinitionFive
+public import Agafonov.MultiheadLanguage.SparseFamily
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Sparse words for the head hierarchy
@@ -192,12 +194,12 @@ theorem xWidth_pos (K j : ℕ) (hK : 3 ≤ K) (hj : j < r K) :
   by_cases hm : j ≤ m K
   · simp [xWidth, hm]
   · have hr := r_eq K hK
-    rw [xWidth, if_neg hm]
+    rw [xWidth, ite_eq_right hm]
     exact coeff_pos K _ hK (by omega)
 
 theorem yWidth_pos (K j : ℕ) : 0 < yWidth K j := by
   by_cases hj : j = 0
-  · rw [yWidth, if_pos hj]
+  · rw [yWidth, ite_eq_left hj]
     exact outer_pos K
   · simp [yWidth, hj]
 
@@ -210,7 +212,7 @@ theorem ordinary_fit (K j : ℕ) (hK : 3 ≤ K) (hj : j ≤ m K) :
     simp [xStart, xWidth]
     omega
   · have hr := rel_room K j hK (Nat.pos_of_ne_zero hz)
-    simp only [xStart, if_neg hz, if_pos hj, xWidth, Nat.mul_add, Nat.mul_one]
+    simp only [xStart, ite_eq_right hz, ite_eq_left hj, xWidth, Nat.mul_add, Nat.mul_one]
     omega
 
 /-- The scaled left slot is contained in the corresponding half-block locus. -/
@@ -224,7 +226,7 @@ theorem scaled_locus (K j : ℕ) (hK : 3 ≤ K) (hj : j < r K)
   have hsmall : coeff K (j - m K) * (h K - (j - m K) + 1) ≤ a K :=
     (Nat.mul_le_mul (coeff_le K _) (show h K - (j - m K) + 1 ≤ h K by omega)).trans
       (scaled_room K hK)
-  simp only [xStart, if_neg (show j ≠ 0 by omega), if_neg (Nat.not_le.mpr hm), xWidth]
+  simp only [xStart, ite_eq_right (show j ≠ 0 by omega), ite_eq_right (Nat.not_le.mpr hm), xWidth]
   have he : coeff K (j - m K) * (h K - (j - m K)) + coeff K (j - m K) =
       coeff K (j - m K) * (h K - (j - m K) + 1) := by
     rw [Nat.mul_add, Nat.mul_one]
@@ -271,7 +273,7 @@ theorem y_start_ge_Y (K j : ℕ) (hK : 3 ≤ K) : Y K ≤ yStart K j := by
   · have hr := right_room K hK
     have ht := total_eq K
     have hb : a K ≤ B K := by unfold B; omega
-    simp only [yStart, if_pos hj]
+    simp only [yStart, ite_eq_left hj]
     omega
   · simp [yStart, hj]
 
@@ -282,11 +284,11 @@ theorem y_end_le_total (K j : ℕ) (hK : 3 ≤ K) :
     have hr := right_room K hK
     have ht := total_eq K
     have hb : a K ≤ B K := by unfold B; omega
-    simp only [yStart, yWidth, if_pos hj] at hs ⊢
+    simp only [yStart, yWidth, ite_eq_left hj] at hs ⊢
     omega
   · have hr := rel_room K j hK (Nat.pos_of_ne_zero hj)
     have ht := total_eq K
-    simp only [yStart, yWidth, if_neg hj]
+    simp only [yStart, yWidth, ite_eq_right hj]
     omega
 
 /-- All right slots appear in reverse rank order. -/
@@ -296,10 +298,10 @@ theorem y_order_units (K i j : ℕ) (hK : 3 ≤ K) (hj : j < r K) (hij : i < j) 
   by_cases hi : i = 0
   · have hr := rel_room K j hK (Nat.pos_of_ne_zero hz)
     have ht := total_eq K
-    simp only [yStart, yWidth, if_neg hz, if_pos hi]
+    simp only [yStart, yWidth, ite_eq_right hz, ite_eq_left hi]
     omega
   · have hr := r_eq K hK
-    simp only [yStart, yWidth, if_neg hi, if_neg hz, rel]
+    simp only [yStart, yWidth, ite_eq_right hi, ite_eq_right hz, rel]
     omega
 
 /-- The chosen scaled slot is exactly the image of its right slot. -/
@@ -309,7 +311,7 @@ theorem x_scaled_formula (K j : ℕ) (hK : 3 ≤ K)
   have hr := r_eq K hK
   have he : m K + h K - j = h K - (j - m K) := by omega
   have ht := coeff_add_tri K (j - m K) hK (by omega)
-  simp only [xStart, if_neg (show j ≠ 0 by omega), if_neg (Nat.not_le.mpr hm),
+  simp only [xStart, ite_eq_right (show j ≠ 0 by omega), ite_eq_right (Nat.not_le.mpr hm),
     origin, central, B, rel, he]
   have ht' := congrArg (fun t : ℕ => a K * t) ht
   nlinarith
@@ -442,7 +444,7 @@ theorem word_length (K d : ℕ) (zx zy : Bits K d) :
 
 theorem word_get (K d : ℕ) (zx zy : Bits K d) (p : ℕ) (hp : p < len K d) :
     (word K d zx zy)[p]? = some (cell K d zx zy p) := by
-  simp only [word, List.getElem?_ofFn, dif_pos hp]
+  simp only [word, List.getElem?_ofFn, dite_eq_left hp]
 
 /-- An active slot supplies the entire letter at that position. -/
 theorem cell_active (K d : ℕ) (hK : 3 ≤ K) (zx zy : Bits K d)
@@ -452,7 +454,7 @@ theorem cell_active (K d : ℕ) (hK : 3 ≤ K) (zx zy : Bits K d)
   classical
   have hex : ∃ t : Tag K, active K d t p := ⟨s, hs⟩
   unfold cell
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have he := active_unique K d hK (Classical.choose hex) s p
     (Classical.choose_spec hex) hs
   rw [he]
@@ -462,7 +464,7 @@ theorem cell_blank (K d : ℕ) (zx zy : Bits K d) (p : ℕ)
     cell K d zx zy p = fun _ => 2 := by
   classical
   unfold cell
-  rw [dif_neg (fun ⟨s, hs⟩ => hno s hs)]
+  rw [dite_eq_right (fun ⟨s, hs⟩ => hno s hs)]
 
 /-- Changing any bits outside the active slot cannot change its letters. -/
 theorem slot_local (K d : ℕ) (hK : 3 ≤ K) (zx zy zx' zy' : Bits K d)
@@ -507,7 +509,7 @@ theorem slot_injective (K d : ℕ) (hK : 3 ≤ K) (zx zy zx' zy' : Bits K d)
     have hb := hs.2
     rw [right_eq] at hb
     exact ⟨hs.1, hb⟩
-  simp only [oneTrack, paint, if_pos hinside, hidx, payload, dif_pos j.isLt] at hh
+  simp only [oneTrack, paint, ite_eq_left hinside, hidx, payload, dite_eq_left j.isLt] at hh
   exact hj (bitLetter_injective hh)
 
 /-- The letter on a slot's own track is its paint value, provided no
@@ -548,7 +550,7 @@ theorem outside_agree (K d : ℕ) (zx zy zx' zy' : Bits K d) (p : ℕ)
   by_cases hp : p < len K d
   · rw [word_get K d zx zy p hp, word_get K d zx' zy' p hp,
       cell_blank K d zx zy p hn, cell_blank K d zx' zy' p hn]
-  · simp only [word, List.getElem?_ofFn, dif_neg hp]
+  · simp only [word, List.getElem?_ofFn, dite_eq_right hp]
 
 end SparseK
 end Agafonov.MultiheadLanguage

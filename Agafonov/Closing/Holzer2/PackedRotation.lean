@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryDigits
+module
+public import Agafonov.Holzer.UnaryDigits
+@[expose] public section
 
 /-!
 # Circular digit shifts on a unary tape
@@ -26,7 +28,7 @@ theorem ct_lengthH {K : ℕ} {w : List Bool} (s : Fin K) (c : Fin K → ℕ) :
   intro _ z ⟨he, hf'⟩
   exact ⟨by omega, fun i hi => (hf' i hi).trans (hf i hi)⟩
 
-private def addHighLoop {K : ℕ} (B : ℕ) (u s : Fin K) (d : ℕ) : HeadProg K Unit :=
+def addHighLoop {K : ℕ} (B : ℕ) (u s : Fin K) (d : ℕ) : HeadProg K Unit :=
   wNZ s (headSeq (moveLeftSteps s B) (incN u d))
 
 private theorem ct_addHighLoop {K : ℕ} {w : List Bool} {B M : ℕ}

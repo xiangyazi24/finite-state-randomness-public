@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SelectedPairMarginals
-import Agafonov.Kamae1973.ZeroEntropyDisjoint
+module
+public import Agafonov.Kamae1973.SelectedPairMarginals
+public import Agafonov.Kamae1973.ZeroEntropyDisjoint
+@[expose] public section
 
 /-!
 # Product structure of selected-letter and capped-gap profiles

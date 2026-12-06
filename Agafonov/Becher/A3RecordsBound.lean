@@ -1,8 +1,10 @@
-import Agafonov.Becher.A3Records
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A3Records
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Uniform finite record charges
@@ -111,7 +113,7 @@ theorem record_average_bound {a d q n B : ℕ}
       codingUnits a d * ((∑ w, W w)/(a : ℝ)^n) +
         recordHeader q n B / Real.log (a : ℝ) := by
   classical
-  letI : Nonempty (Fin n → Fin a) := ⟨fun _ => ⟨0,by omega⟩⟩
+  let : Nonempty (Fin n → Fin a) := ⟨fun _ => ⟨0,by omega⟩⟩
   have hapos : 0 < a := by omega
   have hdpos : 0 < d := by omega
   have hN : 0 < n+1 := by omega

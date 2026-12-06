@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.BlockTiltSuppression
-import Agafonov.Closing.StorGibbs.WindowScores
+module
+public import Agafonov.Closing.StorGibbs.BlockTiltSuppression
+public import Agafonov.Closing.StorGibbs.WindowScores
+@[expose] public section
 
 /-!
 # Suppression from separation of stationary scores

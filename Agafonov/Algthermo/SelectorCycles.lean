@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.ObservationSelection
+module
+public import Agafonov.Algthermo.ObservationSelection
+@[expose] public section
 
 /-!
 # Cycle balance and binary adaptive selection

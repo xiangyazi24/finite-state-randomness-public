@@ -1,6 +1,8 @@
-import Agafonov.Closing.ModThree.LowerBound
-import Agafonov.Closing.ModThree.Projection
-import Agafonov.Closing.ModThree.UniformConstant
+module
+public import Agafonov.Closing.ModThree.LowerBound
+public import Agafonov.Closing.ModThree.Projection
+public import Agafonov.Closing.ModThree.UniformConstant
+@[expose] public section
 
 /-!
 # A counterexample to rational dilution closure in AC⁰

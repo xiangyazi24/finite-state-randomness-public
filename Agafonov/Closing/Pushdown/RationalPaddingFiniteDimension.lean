@@ -1,6 +1,8 @@
-import Agafonov.Closing.Pushdown.RationalPaddingPrefixes
-import Agafonov.Closing.Pushdown.RationalPaddingEndpoints
-import Agafonov.Algthermo.NormalMirror
+module
+public import Agafonov.Closing.Pushdown.RationalPaddingPrefixes
+public import Agafonov.Closing.Pushdown.RationalPaddingEndpoints
+public import Agafonov.Algthermo.NormalMirror
+@[expose] public section
 
 /-! Removing periodic zero wagers preserves rational finite-state
 gambler success at the rescaled exponent. Corollary 4.4. -/
@@ -51,7 +53,7 @@ theorem periodicPad_fsDim_lower (x : Tape) (hx : fsDim false x = 1)
   apply le_csInf (finiteStateSuccessExponents_nonempty (by decide : 2≤2)
     fairLaw padding_fair_full y)
   rintro s ⟨hs,Q,hQ,F,hF,hwin⟩
-  letI : Fintype Q := hQ
+  let : Fintype Q := hQ
   let H := pullPadGambler hp h F
   have hcap : cofinalPrefixCapital (fun n => startedMass F F.start (prefixList y n)) s := by
     intro B N

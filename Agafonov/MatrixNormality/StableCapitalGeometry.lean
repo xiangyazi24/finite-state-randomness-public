@@ -1,8 +1,10 @@
-import Agafonov.MatrixNormality.UniformWordConcentration
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
+module
+public import Agafonov.MatrixNormality.UniformWordConcentration
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Ring.Basic
+public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
+@[expose] public section
 
 open scoped BigOperators
 
@@ -149,7 +151,7 @@ private theorem continuous_rowMass_vecMul {m : ℕ}
 
 private theorem isClosed_nonnegRow {m : ℕ} :
     IsClosed {s : Fin m → ℝ | NonnegRow s} := by
-  simp only [NonnegRow, Set.setOf_forall]
+  simp only [NonnegRow, Set.ofPred_forall]
   exact isClosed_iInter fun i =>
     isClosed_le continuous_const (continuous_apply i)
 
@@ -160,7 +162,7 @@ private theorem isClosed_stableRow {q m : ℕ}
       IsClosed {s : Fin m → ℝ |
         ∀ (N : ℕ) (z : Fin N → Fin q),
           RowMass (Matrix.vecMul s (wordMatrix M z)) = RowMass s} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun N =>
       isClosed_iInter fun z =>
         isClosed_eq (continuous_rowMass_vecMul (wordMatrix M z))
@@ -178,7 +180,7 @@ private theorem isClosed_stableFeasible {q m : ℕ}
     IsClosed {s : Fin m → ℝ | StableRow M s ∧ ∀ i, s i ≤ v i} := by
   have hbound :
       IsClosed {s : Fin m → ℝ | ∀ i, s i ≤ v i} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun i =>
       isClosed_le (continuous_apply i) continuous_const
   change IsClosed

@@ -1,10 +1,12 @@
-import Agafonov.Wall1949.WallDeBruijnStream
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.Wall1949.WallDeBruijnStream
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Growth estimates for concatenated de Bruijn periods
@@ -108,7 +110,7 @@ theorem wallConcatCycleError_ratio_tendsto (k : ℕ) :
         ((m - k : ℕ) : ℝ) / 2)
       else ((2 ^ m : ℕ) : ℝ)) /
       (2 : ℝ) ^ m ≤ _
-  rw [if_pos hm, Nat.cast_pow]
+  rw [ite_eq_left hm, Nat.cast_pow]
   calc
     (((2 : ℝ) ^ m *
         Real.sqrt (((2 * k - 1 : ℕ) : ℝ) /
@@ -431,7 +433,7 @@ private theorem wallGrowth_scaled_cycle_bound
           ((m - k + 1 : ℕ) : ℝ)) +
         ((m - k : ℕ) : ℝ) / 2
     else ((2 ^ m : ℕ) : ℝ)) * Real.sqrt (m : ℝ) ≤ _
-  rw [if_pos hkm, Nat.cast_pow]
+  rw [ite_eq_left hkm, Nat.cast_pow]
   calc
     ((2 : ℝ) ^ m *
       Real.sqrt (((2 * k - 1 : ℕ) : ℝ) /

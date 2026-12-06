@@ -1,9 +1,11 @@
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # An atom bound for fair counting clocks

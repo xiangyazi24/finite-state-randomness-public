@@ -1,10 +1,12 @@
-import Agafonov.WeightedNormality
-import Agafonov.FiniteKLRisk
-import Agafonov.FiniteKLSupport
-import Agafonov.BlockEntropy
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.WeightedNormality
+public import Agafonov.FiniteKLRisk
+public import Agafonov.FiniteKLSupport
+public import Agafonov.BlockEntropy
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Basic.ENNReal.BigOperators
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Entropy as the average point-mass relative divergence
@@ -90,7 +92,7 @@ theorem entropyBits_eq_supported_pointMass_kl {b : ℕ}
        else 0) =
         -(α.prob a * Real.log (α.prob a)) / Real.log 2 := by
     by_cases ha : 0 < α.prob a
-    · rw [if_pos ha, pointMassLaw_kl_toReal α a ha]
+    · rw [ite_eq_left ha, pointMassLaw_kl_toReal α a ha]
       ring
     · have hzero : α.prob a = 0 :=
         le_antisymm (le_of_not_gt ha) (α.nonneg a)

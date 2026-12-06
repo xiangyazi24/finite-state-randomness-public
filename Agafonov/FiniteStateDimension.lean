@@ -1,7 +1,9 @@
-import Agafonov.RationalWeightedGambler
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.RationalWeightedGambler
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-! ADSD Section IV: actual finite-state alpha-gales and their success exponents.
 Finite-state witnesses retain the paper's rational-wager requirement. -/

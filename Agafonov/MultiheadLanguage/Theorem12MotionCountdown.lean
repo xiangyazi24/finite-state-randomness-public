@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.Theorem12Simulator
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.MultiheadLanguage.Theorem12Simulator
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Physical countdown and orbit replay
@@ -21,7 +23,11 @@ inductive TwelveCountdownMode
   | consume
   | borrow
   | done
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype TwelveCountdownMode where
+  elems := {.consume, .borrow, .done}
+  complete x := by cases x <;> simp
 
 abbrev TwelveCountdownState (B q : ℕ) :=
   Fin (B + 1) × Fin q × TwelveCountdownMode
@@ -29,9 +35,9 @@ abbrev TwelveCountdownState (B q : ℕ) :=
 /-- Physical coordinates in time, countdown, probe order. -/
 def twelveMotionCoordinates (x y z : ℕ) : Fin 3 → ℕ := ![x,y,z]
 
-private def countdownMoves (a b c : TwoWayDir) : Fin 3 → TwoWayDir := ![a,b,c]
+def countdownMoves (a b c : TwoWayDir) : Fin 3 → TwoWayDir := ![a,b,c]
 
-private def countdownDirection (b : Bool) : TwoWayDir :=
+def countdownDirection (b : Bool) : TwoWayDir :=
   if b then .right else .stay
 
 private theorem countdownDirection_move (b : Bool) (p : ℕ) :
@@ -60,7 +66,7 @@ def twelveCountdownTick {B h q : ℕ} (F : Fin q → Action q h) (i : Fin h)
       else some (a,countdownMoves .stay .right .stay)
   | .done => none
 
-private def countdownAccept {B q : ℕ} (a : TwelveCountdownState B q) : Bool :=
+def countdownAccept {B q : ℕ} (a : TwelveCountdownState B q) : Bool :=
   match a.2.2 with
   | .done => true
   | _ => false
@@ -149,7 +155,7 @@ private theorem countdown_borrow {B h q : ℕ}
       · change (if twoWayLetter (List.replicate n ()) (n+1) = .right then
             some ((g,a,TwelveCountdownMode.consume),countdownMoves .stay .stay .stay)
           else some ((g,a,TwelveCountdownMode.borrow),countdownMoves .stay .right .stay)) = _
-        rw [if_pos hm]
+        rw [ite_eq_left hm]
       · rfl
       · rfl
       · rfl
@@ -166,7 +172,7 @@ private theorem countdown_borrow {B h q : ℕ}
           change (if twoWayLetter (List.replicate n ()) p = .right then
               some ((g,a,TwelveCountdownMode.consume),countdownMoves .stay .stay .stay)
             else some ((g,a,TwelveCountdownMode.borrow),countdownMoves .stay .right .stay)) = _
-          rw [if_neg hn]) rfl rfl rfl
+          rw [ite_eq_right hn]) rfl rfl rfl
       exact Relation.ReflTransGen.head hs (ih (p+1) (by omega))
 
 /-- Running the autonomous table for a positive number of steps
@@ -234,7 +240,7 @@ private theorem countdown_replay {B h q : ℕ}
             else some ((0,a,TwelveCountdownMode.done),countdownMoves .stay .stay .stay))
           else some ((g,(F a).1,TwelveCountdownMode.consume),
             countdownMoves .stay .left (countdownDirection ((F a).2 i)))) = _
-        rw [if_pos (show twoWayLetter (List.replicate n ()) 0 = .left from rfl),if_neg hg]
+        rw [ite_eq_left (show twoWayLetter (List.replicate n ()) 0 = .left from rfl),ite_eq_right hg]
       · rfl
       · rfl
       · rfl
@@ -280,7 +286,7 @@ private theorem countdown_replay {B h q : ℕ}
                   else some ((0,a,TwelveCountdownMode.done),countdownMoves .stay .stay .stay))
                 else some ((g,(F a).1,TwelveCountdownMode.consume),
                   countdownMoves .stay .left (countdownDirection ((F a).2 i)))) = _
-              rw [if_pos (show twoWayLetter (List.replicate n ()) 0 = .left from rfl),if_pos hg]) rfl rfl (countdownDirection_move _ _)
+              rw [ite_eq_left (show twoWayLetter (List.replicate n ()) 0 = .left from rfl),ite_eq_left hg]) rfl rfl (countdownDirection_move _ _)
           have hb := countdown_borrow F s i n g' (F a).1 x
             (r+((F a).2 i).toNat) hx hnext (n+1) 0 (Nat.zero_add _)
           have htail := ih g' (F a).1 (n+1) (r+((F a).2 i).toNat)
@@ -306,7 +312,7 @@ private theorem countdown_replay {B h q : ℕ}
                   else some ((0,a,TwelveCountdownMode.done),countdownMoves .stay .stay .stay))
                 else some ((g,(F a).1,TwelveCountdownMode.consume),
                   countdownMoves .stay .left (countdownDirection ((F a).2 i)))) = _
-              rw [if_neg hn]) rfl rfl (countdownDirection_move _ _)
+              rw [ite_eq_right hn]) rfl rfl (countdownDirection_move _ _)
           have htail := ih g (F a).1 p (r+((F a).2 i).toNat) hb hremain hr'
           rw [hstate,← hsum]
           exact Relation.ReflTransGen.head hs htail

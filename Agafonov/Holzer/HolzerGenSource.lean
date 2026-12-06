@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HolzerGenSchedule
-import Mathlib.Data.Fintype.Sum
+module
+public import Agafonov.Holzer.HolzerGenSchedule
+public import Mathlib.Data.Fintype.Sum
+@[expose] public section
 
 /-!
 # A source-slot operation over a general alphabet
@@ -204,11 +206,11 @@ theorem holzerGenChoose_functional {k C n b : ℕ} (head : Fin k)
   apply holzerGenStationary_functional
   intro s obs a z ha hz
   by_cases hp : s.1.2 = holzerGenSelected
-  · rw [if_pos hp] at ha hz
+  · rw [ite_eq_left hp] at ha hz
     obtain ⟨x,hx,rfl⟩ := List.mem_map.mp ha
     obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hz
     rw [holzerGenSides_unique v h (obs head) x y hx hy]
-  · rw [if_neg hp] at ha hz
+  · rw [ite_eq_right hp] at ha hz
     exact (List.mem_singleton.mp ha).trans (List.mem_singleton.mp hz).symm
 
 theorem holzerGenChoose_inactive {k C b : ℕ} (w : List α) (head : Fin k)
@@ -216,7 +218,7 @@ theorem holzerGenChoose_inactive {k C b : ℕ} (w : List α) (head : Fin k)
     (c d : BpConfiguration (HolzerGenControl α C k) k w.length)
     (h : c.1.1.2 ≠ holzerGenSelected) :
     HolzerGenExec w [holzerGenChoose head v] c d ↔ d = c := by
-  rw [holzerGenExec_single, holzerGenChoose, holzerGenStationary_step, if_neg h]
+  rw [holzerGenExec_single, holzerGenChoose, holzerGenStationary_step, ite_eq_right h]
   constructor
   · rintro ⟨hs,hp⟩
     exact Prod.ext (List.mem_singleton.mp hs) hp
@@ -299,7 +301,7 @@ theorem holzerGenSource_inactive {k C b : ℕ} (w : List α) (head : Fin k)
   have hsel (r : BpConfiguration (HolzerGenControl α C k) k w.length) :
       HolzerGenExec w (holzerGenSelect (e u) holzerGenSelected) c r ↔ r = c := by
     change HolzerGenExec w (holzerGenSelect (e u) holzerGenSelected) (holzerGenAt e ph s) r ↔ _
-    rw [holzerGenSelect_correct, if_neg hne]
+    rw [holzerGenSelect_correct, ite_eq_right hne]
   have hquery : holzerGenQueryWalk head (e u) v c.1 = none := by
     change holzerGenQueryWalk head (e u) v (holzerGenStatus k (e s).1 ph) = none
     rcases hp with h | h <;> rw [h] <;> rfl

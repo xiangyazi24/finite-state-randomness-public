@@ -1,10 +1,12 @@
-import Agafonov.Closing.Holzer2.BussAddressFields
-import Agafonov.Closing.Holzer2.BussCappedReduction
-import Agafonov.Closing.Holzer2.BussControlResume
-import Agafonov.Closing.Holzer2.BussDyadicFields
-import Agafonov.Closing.Holzer2.BussFieldValue
-import Agafonov.Closing.Holzer2.BussRulerMoves
-import Agafonov.Closing.Holzer2.DyadicConfigCodes
+module
+public import Agafonov.Closing.Holzer2.BussAddressFields
+public import Agafonov.Closing.Holzer2.BussCappedReduction
+public import Agafonov.Closing.Holzer2.BussControlResume
+public import Agafonov.Closing.Holzer2.BussDyadicFields
+public import Agafonov.Closing.Holzer2.BussFieldValue
+public import Agafonov.Closing.Holzer2.BussRulerMoves
+public import Agafonov.Closing.Holzer2.DyadicConfigCodes
+@[expose] public section
 
 /-!
 # Serial preparation of the four dyadic address fields
@@ -27,7 +29,7 @@ structure BussAddressWords where
   /-- The low-to-high bits accumulated for each address field. -/
   fields : Fin 4 → List Bool
 
-private def addressWordsTake (e : ℕ) (s : BussAddressWords) (op : Fin 4 × List ℕ) :
+def addressWordsTake (e : ℕ) (s : BussAddressWords) (op : Fin 4 × List ℕ) :
     BussAddressWords :=
   let width := bussFieldSequenceWidth e op.2
   ⟨s.quotient.take (s.quotient.length - width),
@@ -42,7 +44,7 @@ def bussAddressWordsTake (e : ℕ) (ops : List (Fin 4 × List ℕ)) (s : BussAdd
 def bussAddressPreparationSteps (e : ℕ) (ops : List (Fin 4 × List ℕ)) : ℕ :=
   (ops.map (fun op => bussFieldSequenceSteps e op.2 + 1)).sum
 
-private def addressPreparationDone : BussRoutine 1 7 1 where
+def addressPreparationDone : BussRoutine 1 7 1 where
   start := fun _ => 0
   accept := fun _ => true
   query := fun _ => false
@@ -347,9 +349,9 @@ theorem bussDyadicAddressPasses_lengths (k q e lastCount lastConstant : ℕ)
   have h13 : (1 : Fin 4) ≠ 3 := by decide
   have h23 : (2 : Fin 4) ≠ 3 := by decide
   simp only [fieldWords_length, bussDyadicAddressPasses, fieldWidths, List.length_nil,
-    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, if_true,
-    if_neg h01, if_neg h02, if_neg h03, if_neg h12, if_neg h13, if_neg h23,
-    if_neg h01.symm, if_neg h02.symm, if_neg h03.symm, if_neg h12.symm, if_neg h13.symm, if_neg h23.symm,
+    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, ite_true,
+    ite_eq_right h01, ite_eq_right h02, ite_eq_right h03, ite_eq_right h12, ite_eq_right h13, ite_eq_right h23,
+    ite_eq_right h01.symm, ite_eq_right h02.symm, ite_eq_right h03.symm, ite_eq_right h12.symm, ite_eq_right h13.symm, ite_eq_right h23.symm,
     Nat.zero_add, Nat.add_zero, bussFieldWidthPasses_eq e k _ hk,
     bussFieldWidthPasses_eq e lastCount _ hlast, Nat.add_assoc, and_self]
 
@@ -378,7 +380,7 @@ theorem bussAddressWordsTake_width_le (e : ℕ) (ops : List (Fin 4 × List ℕ))
       have hb := fieldSequenceWidth_le_steps e op.2
       split <;> omega
 
-private def addressRewindDistances (ops : List (Fin 4 × List ℕ)) : List (Fin 9 × ℕ) :=
+def addressRewindDistances (ops : List (Fin 4 × List ℕ)) : List (Fin 9 × ℕ) :=
   ops.flatMap (fun op => op.2.map (fun C => (bussAddressFieldPosition op.1, C)))
 
 /-- Rewind every field destination by the distance emitted during
@@ -426,7 +428,7 @@ private theorem addressRewind_target (ops : List (Fin 4 × List ℕ)) :
   change 5 + op.1.val = 0 at hv
   omega
 
-private abbrev addressRewindRoutine (ops : List (Fin 4 × List ℕ)) :=
+abbrev addressRewindRoutine (ops : List (Fin 4 × List ℕ)) :=
   BussRoutine.ofMachine (bussRulerMoves (bussAddressRewind ops))
 
 /-- Extract the address fields and bring the scan heads back to the

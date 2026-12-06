@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SectionFiveAffineComplexity
-import Agafonov.Kamae1973.SectionFiveComposition
+module
+public import Agafonov.Kamae1973.SectionFiveAffineComplexity
+public import Agafonov.Kamae1973.SectionFiveComposition
+@[expose] public section
 
 /-!
 # Complete determinism for nested affine-floor selectors

@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorCyclePreservation
+module
+public import Agafonov.Algthermo.SelectorCyclePreservation
+@[expose] public section
 
 /-!
 # Equal-count return words

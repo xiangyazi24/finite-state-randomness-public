@@ -1,9 +1,11 @@
-import Agafonov.Holzer.HolzerGenSlots
-import Agafonov.Holzer.LemmaTwelve
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.HolzerGenSlots
+public import Agafonov.Holzer.LemmaTwelve
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # General-alphabet branching programs from timed machines
@@ -241,9 +243,9 @@ private theorem holzerGenRead_layer_step {k q n : ℕ} (x : Fin n → α)
       z = holzerGenReading s (holzerGenPutLetter v i (holzerGenLetterAtSlot x s i)) := by
   by_cases h : 0 < (s.2 i).val ∧ (s.2 i).val < n+1
   · simp only [holzerGenReading,holzerGenReadLayer,holzerGenLetterAtSlot,
-      dif_pos h,holzerGenLayerStep]
+      dite_eq_left h,holzerGenLayerStep]
   · simp only [holzerGenReading,holzerGenReadLayer,holzerGenLetterAtSlot,
-      dif_neg h,holzerGenLayerStep]
+      dite_eq_right h,holzerGenLayerStep]
 
 private def holzerGenReadMany {k q n : ℕ} (x : Fin n → α) (s : ProgramSlot k q n) :
     List (Fin k) → HolzerGenLetters α k → HolzerGenLetters α k
@@ -287,7 +289,7 @@ private theorem holzerGenRead_layers_path {k q n : ℕ} (x : Fin n → α)
     funext j
     rw [holzerGenRead_many_value]
     have hj : j ∈ (List.ofFn (fun i : Fin k => i)) := List.mem_ofFn.mpr ⟨j,rfl⟩
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
   unfold holzerGenReadLayers
   rw [holzerGenRead_many_path,he]
 
@@ -348,7 +350,7 @@ private theorem holzerGenChoose_slot_iff {k q n : ℕ} (δ : HolzerInstruction �
   classical
   unfold holzerGenChooseSlot
   by_cases h : ∃ u, HolzerGenCandidate δ s v u
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     constructor
     · intro he
       have hs : Classical.choose h = r := Option.some.inj he
@@ -356,7 +358,7 @@ private theorem holzerGenChoose_slot_iff {k q n : ℕ} (δ : HolzerInstruction �
       exact Classical.choose_spec h
     · intro hr
       exact congrArg some (hu _ _ (Classical.choose_spec h) hr)
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro he
       cases he
@@ -656,8 +658,8 @@ private theorem holzerGenRead_layer_det {k q n : ℕ} (i : Fin k) (z : HolzerGen
       | inl p =>
           obtain ⟨s,v⟩ := p
           by_cases h : 0 < (s.2 i).val ∧ (s.2 i).val < n+1
-          · simp only [holzerGenReadLayer,dif_pos h,holzerGenLayerDet]
-          · simp only [holzerGenReadLayer,dif_neg h,holzerGenLayerDet]
+          · simp only [holzerGenReadLayer,dite_eq_left h,holzerGenLayerDet]
+          · simp only [holzerGenReadLayer,dite_eq_right h,holzerGenLayerDet]
 
 private theorem holzerGenDet_layer_det {k q n : ℕ} (δ : HolzerInstruction α k q)
     (z : HolzerGenWorkSlot α k q n) : holzerGenLayerDet (holzerGenDetLayer δ z) := by
@@ -764,8 +766,8 @@ theorem holzerNu_subset_genBP (α : Type) (k : ℕ) (det : Bool) :
     HolzerNuClass α k det false ⊆ HolzerGenBPClass α k det := by
   intro L h
   obtain ⟨hfin,hne,hk,q,M,hd,_,hL⟩ := h
-  letI : Finite α := hfin
-  letI : Fintype α := Fintype.ofFinite α
+  let : Finite α := hfin
+  let : Fintype α := Fintype.ofFinite α
   obtain ⟨C,e,hC,hpoly⟩ := M.polynomial
   refine ⟨hfin,hne,hk,holzerGenMachineProgram M det,q*(Fintype.card α+1)^k+q+1,
     C*(k+q*2^k+1),e+k,by omega,mul_pos hC (by omega),?_,?_⟩

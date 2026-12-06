@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Model
+module
+public import Agafonov.MultiheadLanguage.Model
+@[expose] public section
 
 /-!
 # Sparse families of words with nested matched pairs

@@ -1,6 +1,8 @@
-import Agafonov.Closing.BhvRegular.AutomaticFactors
-import Agafonov.Closing.BhvRegular.FactorDimension
-import Agafonov.Closing.BhvRegular.PeriodicCharacteristic
+module
+public import Agafonov.Closing.BhvRegular.AutomaticFactors
+public import Agafonov.Closing.BhvRegular.FactorDimension
+public import Agafonov.Closing.BhvRegular.PeriodicCharacteristic
+@[expose] public section
 
 /-!
 # Factor complexity of regular characteristic sequences
@@ -37,7 +39,7 @@ private theorem shortlexWord_snoc {n : ℕ} (hn : 2 ≤ n) :
 private theorem lengthLexIndex_shortlexWord (n : ℕ) (hn : 0 < n) :
     lengthLexIndex (shortlexWord n) + 1 = n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases h1 : n = 1
     · subst n
       simp [shortlexWord, lengthLexIndex, binaryWordValue]
@@ -63,7 +65,7 @@ private theorem fold_discard_leading (M : Readout Bool Bool) (w : List ℕ) :
 private theorem reverse_digits_head (n : ℕ) (hn : 0 < n) :
     ∃ w : List ℕ, (Nat.digits 2 n).reverse = 1 :: w := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases h1 : n = 1
     · subst n
       exact ⟨[], by rw [Nat.digits_of_lt 2 1 (by decide) (by decide)]; rfl⟩
@@ -99,7 +101,7 @@ theorem regularCharacteristic_exists_automatic_tail {S : Sequence}
     calc
       T (n + 1) = A.eval (1 :: w) := by
         change A.eval (if n + 1 = 0 then [0] else (Nat.digits 2 (n + 1)).reverse) = _
-        rw [if_neg (Nat.succ_ne_zero n), hw]
+        rw [ite_eq_right (Nat.succ_ne_zero n), hw]
       _ = out ((1 :: w).foldl step none) := numberedReadout_eval none step out (1 :: w)
       _ = M.eval (shortlexWord (n + 1)) := by
         rw [hrun, hd]

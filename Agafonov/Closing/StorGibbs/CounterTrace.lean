@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.CounterProgram
+module
+public import Agafonov.Closing.StorGibbs.CounterProgram
+@[expose] public section
 
 /-!
 # Counter traces for packed arithmetic
@@ -70,7 +72,7 @@ theorem packedTrace_silent {w : Word} {t n a s : ℕ} {q : PackedLabel r (packed
   rw [Control.trace, ht]
   change (if Control.silent M (cfg first entry P q a s) = true then
     _ else _) = _
-  rw [if_pos hsilent, hadv]
+  rw [ite_eq_left hsilent, hadv]
   rfl
 
 private theorem toNat_add_nats (a s : ℕ) : ((a : ℤ) + (s : ℤ)).toNat = a+s := by

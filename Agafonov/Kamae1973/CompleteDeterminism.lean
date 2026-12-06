@@ -1,20 +1,22 @@
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.Kamae1973.ZeroEntropyDisjoint
-import Agafonov.Kamae1973.LimitProfiles
-import Agafonov.Kamae1973.Statements
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Order.Filter.AtTopBot.Finite
-import Mathlib.Order.Filter.Cofinite
-import Mathlib.Order.Filter.Finite
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.Kamae1973.ZeroEntropyDisjoint
+public import Agafonov.Kamae1973.LimitProfiles
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Order.Filter.AtTopBot.Finite
+public import Mathlib.Order.Filter.Cofinite
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Complete determinism and finite block entropy
@@ -281,7 +283,7 @@ theorem limsup_empiricalEntropyRatio_eq_max_limitProfile
       (𝓝 (limsup (empiricalEntropyRatio t n) atTop)) :=
     hlimRange.mono_left
       (inf_le_inf le_rfl (Filter.principal_mono.mpr hSsub))
-  letI : NeBot (atTop ⊓ Filter.principal S) :=
+  let : NeBot (atTop ⊓ Filter.principal S) :=
     neBot_atTop_inf_principal hμ.1
   have hprofileLimit := tendsto_empiricalEntropyRatio_of_profile hμ n
   have heqPrivate :
@@ -296,7 +298,7 @@ theorem limsup_empiricalEntropyRatio_eq_max_limitProfile
     exact heqPrivate
   refine ⟨S, μ, hμ, heq, ?_⟩
   intro R ν hν
-  letI : NeBot (atTop ⊓ Filter.principal R) :=
+  let : NeBot (atTop ⊓ Filter.principal R) :=
     neBot_atTop_inf_principal hν.1
   have hνlim := tendsto_empiricalEntropyRatio_of_profile hν n
   have hclusterRestricted :
@@ -377,7 +379,7 @@ private theorem exists_uniform_profile_entropy_small
       ∃ N : ℕ, B ≤ N ∧ N ∈ S k ∧
         ∀ j ∈ Finset.range (k + 1),
           ε / 2 < empiricalEntropyRatio t (factorialLength j) N := by
-    letI : NeBot (atTop ⊓ Filter.principal (S k)) :=
+    let : NeBot (atTop ⊓ Filter.principal (S k)) :=
       neBot_atTop_inf_principal (hprofile k).1
     have hge : ∀ᶠ N in atTop ⊓ Filter.principal (S k), B ≤ N :=
       mem_inf_of_left (eventually_ge_atTop B)
@@ -420,7 +422,7 @@ private theorem exists_uniform_profile_entropy_small
   have hfactorialLower (j : ℕ) :
       ε / 2 ≤ ν.blockEntropy (factorialLength j) /
         (factorialLength j : ℝ) := by
-    letI : NeBot (atTop ⊓ Filter.principal T) :=
+    let : NeBot (atTop ⊓ Filter.principal T) :=
       neBot_atTop_inf_principal hν.1
     have hlim := tendsto_empiricalEntropyRatio_of_profile hν (factorialLength j)
     have heventually :

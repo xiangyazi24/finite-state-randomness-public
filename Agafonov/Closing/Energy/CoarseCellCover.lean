@@ -1,8 +1,10 @@
-import Agafonov.Closing.Energy.ChannelMass
-import Agafonov.Closing.Energy.CompleteComponents
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Powerset
+module
+public import Agafonov.Closing.Energy.ChannelMass
+public import Agafonov.Closing.Energy.CompleteComponents
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 /-!
 # Coarse-cell cover of the matrix-product mass
@@ -147,7 +149,7 @@ private theorem restrictEdges_univ_eq {b d : ℕ} (M : WeightedEdges b d) :
     unfold restrictEdges
     congr
     funext i a j
-    simp only [Finset.mem_univ, and_self, if_true]
+    simp only [Finset.mem_univ, and_self, ite_true]
 
 private theorem matrixEntry_pos_supports_univ {b d : ℕ} (M : WeightedEdges b d)
     (w : List (Fin b)) (p q : Fin d) (h : 0 < matrixEntryMass M p w q) :
@@ -156,7 +158,7 @@ private theorem matrixEntry_pos_supports_univ {b d : ℕ} (M : WeightedEdges b d
   · subst w
     have hpq : p = q := by
       by_contra hn
-      simp only [matrixEntryMass, if_neg hn, lt_irrefl] at h
+      simp only [matrixEntryMass, ite_eq_right hn, lt_irrefl] at h
     exact ⟨fun _ => p, fun i => Fin.elim0 i, fun _ => Finset.mem_univ _, rfl, hpq⟩
   · exact (matrixRestrictedEntry_pos_iff M Finset.univ w hw p q).1
       (by simpa only [restrictEdges_univ_eq] using h)
@@ -211,7 +213,7 @@ theorem matrixEntry_restricted_eq_of_class {b d : ℕ} (M : WeightedEdges b d)
       have he : matrixEdgeMass (restrictEdges M J) p a r = matrixEdgeMass M p a r := by
         unfold matrixEdgeMass
         change (if p ∈ J ∧ r ∈ J then M.weight p a r else none).elim 0 _ = _
-        rw [if_pos ⟨hp, hr⟩]
+        rw [ite_eq_left ⟨hp, hr⟩]
       rw [he, ih r hr]
     · have hz : matrixEdgeMass M p a r * matrixEntryMass M r w q = 0 :=
         le_antisymm (le_of_not_gt hx)
@@ -269,18 +271,18 @@ theorem exists_coarseCellAssignment_of_positiveEntries {b d : ℕ} (M : Weighted
   · intro i J hi
     by_cases he : r i.succ = r i.castSucc
     · have hJ : M.tropicalClassStates (q i.castSucc) = J := by
-        simpa only [s, if_pos he, Option.some.injEq] using hi
+        simpa only [s, ite_eq_left he, Option.some.injEq] using hi
       rw [← hJ]
       by_contra hn
       exact hforbid i (q i.castSucc) hn _ _ (hsame i he)
-    · simp only [s, if_neg he, reduceCtorEq] at hi
+    · simp only [s, ite_eq_right he, reduceCtorEq] at hi
   · have hcount : (∑ i, if s i = none then (1 : ℕ) else 0) =
         ∑ i : Fin cells.length, if r i.succ = r i.castSucc then (0 : ℕ) else 1 := by
         apply Finset.sum_congr rfl
         intro i _
         by_cases he : r i.succ = r i.castSucc
-        · simp only [s, if_pos he, reduceCtorEq, if_false]
-        · simp only [s, if_neg he, if_true]
+        · simp only [s, ite_eq_left he, reduceCtorEq, ite_false]
+        · simp only [s, ite_eq_right he, ite_true]
     rw [hcount]
     have hbound := coarseRankDrops_bound r (fun i => M.tropicalReachRank_le (hreach i))
     have hpos' : 0 < r (Fin.last cells.length) :=
@@ -294,10 +296,10 @@ theorem exists_coarseCellAssignment_of_positiveEntries {b d : ℕ} (M : Weighted
         exact (ne_of_lt (M.tropicalReachRank_lt (hreach i) hn)) he
       have hj : q i.succ ∈ M.tropicalClassStates (q i.castSucc) :=
         (M.mem_tropicalClassStates _ _).2 ⟨hreach i, hback⟩
-      simpa only [s, if_pos he, matrixCoarseCellEntry] using
+      simpa only [s, ite_eq_left he, matrixCoarseCellEntry] using
         matrixEntry_restricted_eq_of_class M (q i.castSucc) (cells.get i) (q i.castSucc)
           (q i.succ) (M.tropicalClassStates_self _) hj
-    · simp only [s, if_neg he, matrixCoarseCellEntry]
+    · simp only [s, ite_eq_right he, matrixCoarseCellEntry]
 
 /-- A finite family of assignments gives a matrix-mass cover whenever it
 preserves each sequence of positive entries across the cell boundaries. -/

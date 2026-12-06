@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NullKernelBlockTests
-import Agafonov.Closing.Affine.ResidualTape
+module
+public import Agafonov.Algthermo.NullKernelBlockTests
+public import Agafonov.Closing.Affine.ResidualTape
+@[expose] public section
 
 /-!
 # The affine residual theorem
@@ -48,7 +50,7 @@ theorem stageTestSum_bound {B : Type*}
     unfold u stageLowerWeight
     split
     · rw [Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun _ _ => stageResidual_abs_le _ _ _ _ _ _)
+      exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun _ _ => stageResidual_abs_le _ _ _ _ _ _)
     · norm_num
   have H := prefix_residual_test_bound (T := T) hm hN v c d u
     (fun s _ t _ he => C.refine_observe_eq L A hA z N s t he) hphase
@@ -60,18 +62,18 @@ theorem stageTestSum_bound {B : Type*}
   apply Finset.sum_congr rfl
   intro t ht
   by_cases hT : t < T
-  · rw [if_pos hT, if_pos hT]
+  · rw [ite_eq_left hT, ite_eq_left hT]
     change w t * u t = (v t - empiricalFiberMean I v c (c t)) * u t
     by_cases hl : κ * (N : ℝ) < (t : ℝ)
     · have hw : w t = v t - empiricalFiberMean I v c (c t) := by
         change (if t ∈ Finset.Icc 1 N ∧ κ * (N : ℝ) < (t : ℝ) then
           v t - empiricalFiberMean I v c (c t) else 0) = _
-        exact if_pos ⟨ht, hl⟩
+        exact ite_eq_left ⟨ht, hl⟩
       exact congrArg (fun s : ℝ => s * u t) hw
     · have htop : ¬ stageTopCell a κ N K t := fun h => hl h.1
-      have hzero : u t = 0 := by simp only [u, stageLowerWeight, dif_neg htop]
+      have hzero : u t = 0 := by simp only [u, stageLowerWeight, dite_eq_right htop]
       simp only [hzero, mul_zero]
-  · simp only [if_neg hT, mul_zero]
+  · simp only [ite_eq_right hT, mul_zero]
 
 private theorem stage_error_rate {d N : ℕ} (hd : 0 < d) (hdN : d ≤ N)
     (D : ℝ) (hD : D ≤ (N : ℝ) / (4 * ((d^2 : ℕ) : ℝ))) :
@@ -144,7 +146,7 @@ theorem residualStageSum_bound (f : OrderedAffineTest) (i M : ℕ)
         exact hn.2.not_ge (hle.trans hstart)
       have ht : a.cell n ≤ N := (Finset.mem_Icc.mp hn.1).2
       change residualBlock hκ h i (f.top.cell n) at hn
-      rw [residualStageTerm, if_pos hn]
+      rw [residualStageTerm, ite_eq_left hn]
       rw [residualTape_eq_local hκ h (residualPreceding_lt_of_block hκ h hn) ht]
       apply congrArg (fun x : ℝ => w (a.cell n) * x)
       apply Finset.prod_congr rfl
@@ -152,10 +154,10 @@ theorem residualStageSum_bound (f : OrderedAffineTest) (i M : ℕ)
       exact residualTape_eq_local hκ h (hlower b hb n hK)
         ((G.lowerLocation b hb n hK).2.2.le.trans ht)
     · change ¬ residualBlock hκ h i (f.top.cell n) at hn
-      rw [residualStageTerm, if_neg hn]
+      rw [residualStageTerm, ite_eq_right hn]
       have hw : w (a.cell n) = 0 := by
         unfold w localResidual stageResidual
-        exact if_neg (show ¬ (a.cell n ∈ Finset.Icc 1 N ∧ κ * (N : ℝ) < (a.cell n : ℝ)) from hn)
+        exact ite_eq_right (show ¬ (a.cell n ∈ Finset.Icc 1 N ∧ κ * (N : ℝ) < (a.cell n : ℝ)) from hn)
       rw [hw, zero_mul]
   simp_rw [hpoint]
   have hreindex := stageTestSum_reindex z P st.coarse κ a f.lower K N M G.unclippedTop hstart
@@ -226,17 +228,17 @@ theorem residualTape_correlation {B : Type*} {z : ℕ → B} {P : B → Prop} {�
       · apply Finset.sum_congr rfl
         intro t ht
         by_cases hU : U i < t
-        · rw [if_pos hU]
+        · rw [ite_eq_left hU]
           have ht' : t ≤ H i := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
           exact congrArg (fun q : ℝ => q * v t) (residualTape_eq_local hκ h hU ht').symm
-        · rw [if_neg hU]
+        · rw [ite_eq_right hU]
           have hsep : (U i : ℝ) < κ * (H i : ℝ) := st.separation
           have hle : (t : ℝ) ≤ U i := by exact_mod_cast le_of_not_gt hU
           have hno : ¬ (t ∈ I ∧ κ * (H i : ℝ) < (t : ℝ)) :=
             fun hlate => (hle.trans_lt hsep).not_ge hlate.2.le
           have hzero : localResidual hκ h i t = 0 := by
             unfold localResidual stageResidual
-            exact if_neg hno
+            exact ite_eq_right hno
           rw [hzero, zero_mul]
     have hsmall : -(↑(U i + 1) : ℝ) ≤
         ∑ t ∈ R.filter (fun t => t ≤ U i), w t * v t := by
@@ -362,7 +364,7 @@ theorem abs_residualStageSum_le_horizon (f : OrderedAffineTest) (i M : ℕ) :
       intro n _
       rw [abs_mul, Finset.abs_prod]
       simpa only [one_mul] using mul_le_mul (residualTape_abs_le hκ h _)
-        (Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun _ _ => residualTape_abs_le hκ h _))
+        (Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun _ _ => residualTape_abs_le hκ h _))
         (Finset.prod_nonneg (fun _ _ => abs_nonneg _)) zero_le_one
     _ ≤ _ := by simp only [Finset.sum_const, nsmul_eq_mul, mul_one]; exact_mod_cast hV
 
@@ -434,13 +436,13 @@ theorem residualMoment_eq_stageSum (f : OrderedAffineTest) (M : ℕ) :
     have hi' : i ∈ residualStagesBelow hκ h (f.top.cell M) :=
       (mem_residualStagesBelow hκ h).mpr (hi.2.trans_le (by exact_mod_cast htn))
     rw [Finset.sum_eq_single_of_mem i hi']
-    · exact (if_pos hi).symm
+    · exact (ite_eq_left hi).symm
     · intro j _ hji
-      exact if_neg (fun hj => hji (residualBlock_unique hκ h hj hi))
-  · have hzero : residualTape hκ h t = 0 := by simp only [residualTape, dif_neg hx]
+      exact ite_eq_right (fun hj => hji (residualBlock_unique hκ h hj hi))
+  · have hzero : residualTape hκ h t = 0 := by simp only [residualTape, dite_eq_right hx]
     rw [show f.top.cell n = t from rfl, hzero, zero_mul]
     symm
-    exact Finset.sum_eq_zero fun i _ => if_neg fun hi => hx ⟨i, hi⟩
+    exact Finset.sum_eq_zero fun i _ => ite_eq_right fun hi => hx ⟨i, hi⟩
 
 end
 
@@ -511,10 +513,10 @@ theorem residualTape_moment_tendsto {B : Type*} {z : ℕ → B} {P : B → Prop}
   have hbound (j : ℕ) :
       |G j| ≤ (if j < J₀ then (H j : ℝ) else 0) + δ * (H j : ℝ) := by
     by_cases hj : j < J₀
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       exact (abs_residualStageSum_le_horizon hκ h f j M).trans
         (le_add_of_nonneg_right (mul_nonneg hδ.le (Nat.cast_nonneg _)))
-    · rw [if_neg hj, zero_add]
+    · rw [ite_eq_right hj, zero_add]
       have hh := hJ₀ j (le_of_not_gt hj)
       have H' := residualStageSum_bound hκ h f j M hh.1
       rw [mul_comm (11 : ℝ), mul_div_assoc] at H'

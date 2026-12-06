@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgDfsRow
-import Agafonov.Holzer.UnaryAlgPackMove
+module
+public import Agafonov.Holzer.UnaryAlgDfsRow
+public import Agafonov.Holzer.UnaryAlgPackMove
+@[expose] public section
 
 /-!
 # Encoding a decoded transition in a row field (Holzer, Theorem 17)
@@ -14,7 +16,7 @@ open Agafonov.Holzer Agafonov.Holzer.Diag Agafonov.Holzer.Sim
 
 variable {n : ℕ}
 
-private def entryE (n : ℕ) : Ex (Rn n) :=
+def entryE (n : ℕ) : Ex (Rn n) :=
   .add (.add (.const 1) (.mul (.const 2) (.reg (rDst n))))
     (.mul (.mul (.const 2) (.reg (rg n 55))) (.reg (packDigit n)))
 

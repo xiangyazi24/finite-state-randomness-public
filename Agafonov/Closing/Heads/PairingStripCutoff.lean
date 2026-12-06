@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingStrideReplay
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.PairingStrideReplay
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Simultaneous counts along pairing stride rows
@@ -53,7 +55,7 @@ theorem pairingStrideBandCount_tail {I : Type*} [DecidableEq I] (a₀ b₀ : ℕ
     intro x hx
     change 2*p*(m : ℝ)+t < _ at hx
     have hK := Nat.ceil_le.mpr hx.le
-    simpa only [Set.mem_setOf_eq,pairingStrideSample_count_eq,pairingStrideBandCount] using hK
+    simpa only [Set.mem_ofPred_eq,pairingStrideSample_count_eq,pairingStrideBandCount] using hK
   refine (measure_mono hsub).trans
     ((pairingStrideSample_tail a₀ b₀ ha hb hab a m d z w hw K).trans ?_)
   rw [hP,← ENNReal.ofReal_one,← ENNReal.ofReal_add (by norm_num) hp,
@@ -130,7 +132,7 @@ theorem pairingStrideBandCount_ae_uniform {I : Type*} [DecidableEq I] (a₀ b₀
   have hs : Summable (fun j : ℕ => (1/4 : ℝ)^j) :=
     summable_geometric_of_norm_lt_one (by norm_num [Real.norm_eq_abs])
   have hsum : (∑' j, fairRootLaw I (⋃ p, E j p)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hdom)
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum hdom)
   filter_upwards [ae_eventually_notMem (μ := fairRootLaw I) hsum] with x hx
   filter_upwards [hx] with j hj a m z ha' hm hz
   apply le_of_not_gt

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FlagCountTail
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+module
+public import Agafonov.Closing.Heads.FlagCountTail
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+@[expose] public section
 
 /-!
 # Upper tails for finite rows with bounded conditional hits
@@ -42,15 +44,15 @@ theorem measurableSet_hitPattern {Ω : Type*} [MeasurableSpace Ω] (E : ℕ → 
     MeasurableSet (hitPattern E w) := by
   have he : hitPattern E w = ⋂ i : Fin n, if w i then E i.val else (E i.val)ᶜ := by
     ext x
-    simp only [hitPattern,Set.mem_setOf_eq,Set.mem_iInter]
+    simp only [hitPattern,Set.mem_ofPred_eq,Set.mem_iInter]
     apply forall_congr'
     intro i
     cases w i <;> simp
   rw [he]
   exact MeasurableSet.iInter (fun i => by
     cases h : w i
-    · simpa only [h,Bool.false_eq_true,if_false] using (hE i.val).compl
-    · simpa only [h,if_true] using hE i.val)
+    · simpa only [h,Bool.false_eq_true,ite_false] using (hE i.val).compl
+    · simpa only [h,ite_true] using hE i.val)
 
 private theorem bandHitCount_snoc {n : ℕ} (w : Fin n → Bool) (b : Bool) :
     bandHitCount (Fin.snoc w b) = bandHitCount w+b.toNat := by
@@ -65,8 +67,9 @@ private theorem bandHitCount_snoc {n : ℕ} (w : Fin n → Bool) (b : Bool) :
 private theorem hitPattern_mass_split {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (E : ℕ → Set Ω) (hE : ∀ i, MeasurableSet (E i)) {n : ℕ} (w : Fin n → Bool) :
     μ (hitPattern E w ∩ (E n)ᶜ)+μ (hitPattern E w ∩ E n) = μ (hitPattern E w) := by
-  rw [← measure_union (Set.disjoint_left.mpr (fun x hx hy => hx.2 hy.2))
-    ((measurableSet_hitPattern E hE w).inter (hE n))]
+  have hdisj : Disjoint (hitPattern E w ∩ (E n)ᶜ) (hitPattern E w ∩ E n) :=
+    Set.disjoint_left.mpr (fun _ hx hy => hx.2 hy.2)
+  rw [← measure_union hdisj ((measurableSet_hitPattern E hE w).inter (hE n))]
   congr 1
   ext x
   simp only [Set.mem_union,Set.mem_inter_iff,Set.mem_compl_iff]
@@ -100,7 +103,7 @@ private theorem conditionalHitCount_moment {Ω : Type*} [MeasurableSpace Ω]
         apply Finset.sum_le_sum
         intro w _
         rw [Fintype.sum_bool]
-        simp only [F,hitPattern_snoc,bandHitCount_snoc,Bool.false_eq_true,if_false,if_true,
+        simp only [F,hitPattern_snoc,bandHitCount_snoc,Bool.false_eq_true,ite_false,ite_true,
           Bool.toNat_false,Bool.toNat_true,Nat.add_zero,pow_succ]
         calc
           _ = (μ (hitPattern E w ∩ (E n)ᶜ)+μ (hitPattern E w ∩ E n)+
@@ -142,7 +145,7 @@ private theorem conditionalHitCount_negativeMoment {Ω : Type*} [MeasurableSpace
         have H' := ENNReal.toReal_mono (measure_ne_top _ _) (hrow n w)
         rw [ENNReal.toReal_mul,ENNReal.toReal_ofReal hp] at H'
         rw [Fintype.sum_bool]
-        simp only [F,hitPattern_snoc,bandHitCount_snoc,Bool.false_eq_true,if_false,if_true,
+        simp only [F,hitPattern_snoc,bandHitCount_snoc,Bool.false_eq_true,ite_false,ite_true,
           Bool.toNat_false,Bool.toNat_true,Nat.add_zero,pow_succ]
         have H'' := mul_le_mul_of_nonneg_right H' (show 0 ≤ (1/2 : ℝ)^bandHitCount w by positivity)
         have He := congrArg (fun a : ℝ => a*(1/2 : ℝ)^bandHitCount w) H
@@ -162,7 +165,7 @@ theorem conditionalHitCount_lower_tail {Ω : Type*} [MeasurableSpace Ω]
   let B := (Finset.univ : Finset (Fin n → Bool)).filter (fun w => bandHitCount w ≤ K)
   have he : {x | bandHitCount (fun i : Fin n => decide (x ∈ E i.val)) ≤ K} = ⋃ w ∈ B, hitPattern E w := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion,hitPattern,B,Finset.mem_filter,Finset.mem_univ,true_and]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion,hitPattern,B,Finset.mem_filter,Finset.mem_univ,true_and]
     constructor
     · exact fun h => ⟨_,h,fun _ => by simp⟩
     · rintro ⟨w,hw,hx⟩
@@ -203,7 +206,7 @@ theorem conditionalHitCount_tail {Ω : Type*} [MeasurableSpace Ω]
   have he : {x | K ≤ bandHitCount (fun i : Fin n => decide (x ∈ E i.val))} =
       ⋃ w ∈ W, hitPattern E w := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion,hitPattern,W,Finset.mem_filter,Finset.mem_univ,true_and]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion,hitPattern,W,Finset.mem_filter,Finset.mem_univ,true_and]
     constructor
     · intro h
       exact ⟨(fun i => decide (x ∈ E i.val)),h,fun i => by simp⟩

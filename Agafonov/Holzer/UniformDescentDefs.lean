@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformCWStream
-import Agafonov.Holzer.UniformBarringtonDescent
+module
+public import Agafonov.Holzer.UniformCWStream
+public import Agafonov.Holzer.UniformBarringtonDescent
+@[expose] public section
 
 /-!
 # Descent states for random access to the padded Barrington word
@@ -26,7 +28,7 @@ theorem uniformPermCode_lt (p : BarringtonPerm) : uniformPermCode p < 5 ^ 5 :=
 theorem cwMapDecodeNat_encode {b : ℕ} (f : Fin b → Fin b) :
     cwMapDecodeNat b (cwMapEncode f).val = f := by
   unfold cwMapDecodeNat
-  rw [dif_pos (cwMapEncode f).isLt]
+  rw [dite_eq_left (cwMapEncode f).isLt]
   exact cwMapDecode_encode f
 
 theorem cwMapDecodeNat_permCode (p : BarringtonPerm) :

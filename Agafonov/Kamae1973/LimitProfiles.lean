@@ -1,10 +1,12 @@
-import Agafonov.Kamae1973.EmpiricalLaw
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Nat.Nth
-import Mathlib.Logic.Encodable.Pi
-import Mathlib.Topology.MetricSpace.PiNat
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UnitInterval
+module
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Logic.Encodable.Pi
+public import Mathlib.Topology.MetricSpace.PiNat
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UnitInterval
+@[expose] public section
 
 /-!
 # Limit profiles of finite block laws
@@ -53,10 +55,10 @@ private theorem exists_coordinatewise_subseq {C : Type*} [Fintype C]
         (∀ n w, q n w ∈ Set.Icc (0 : ℝ) 1) ∧
         ∀ n w, Tendsto (fun k => a (φ k) n w) atTop (nhds (q n w)) := by
   classical
-  letI : Encodable C := Fintype.toEncodable C
+  let : Encodable C := Fintype.toEncodable C
   let u : ℕ → BlockCube C := fun k z => ⟨a k z.1 z.2, ha k z.1 z.2⟩
   have hcompact : IsCompact (Set.univ : Set (BlockCube C)) := isCompact_univ
-  letI : MetricSpace (BlockCube C) := PiCountable.metricSpace
+  let : MetricSpace (BlockCube C) := PiCountable.metricSpace
   obtain ⟨v, _hv_mem, φ, hφ, hv⟩ :=
     hcompact.tendsto_subseq (x := u) (fun k => Set.mem_univ (u k))
   refine ⟨φ, hφ, fun n w => (v ⟨n, w⟩ : ℝ), ?_, ?_⟩

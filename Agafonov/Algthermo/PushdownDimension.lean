@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.StorageMassBounds
-import Agafonov.Algthermo.AlignedEntropyDimension
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Data.ENNReal.Real
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.StorageMassBounds
+public import Agafonov.Algthermo.AlignedEntropyDimension
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Pushdown success exponents and aligned entropy rates
@@ -378,7 +380,7 @@ theorem fairPushdown_mass (τ : Timing) (w : Word) :
     exact congrArg Option.isSome (fairPushdown_snapshot τ w r hr)
   change G.wordMass w = _
   unfold PushdownGambler.wordMass mass
-  rw [if_pos hd]
+  rw [ite_eq_left hd]
   calc
     _ = ∏ _r : Fin w.length, (2 : ℝ)⁻¹ := by
       apply Finset.prod_congr rfl

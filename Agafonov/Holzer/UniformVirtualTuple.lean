@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformVirtualRound
-import Agafonov.Holzer.UniformIndexEncoding
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Holzer.UniformVirtualRound
+public import Agafonov.Holzer.UniformIndexEncoding
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Virtual unary tuple input

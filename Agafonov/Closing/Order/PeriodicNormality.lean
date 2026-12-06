@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.PeriodicGroups
-import Agafonov.Closing.Order.AffineGroupNormality
+module
+public import Agafonov.Closing.Order.PeriodicGroups
+public import Agafonov.Closing.Order.AffineGroupNormality
+@[expose] public section
 
 /-!
 # Joint normality of the periodic group sampler
@@ -26,7 +28,7 @@ theorem ae_periodicTape_atOrder {b P : ℕ} [Nonempty (Fin b)]
   classical
   dsimp only
   let p (m : ℕ) := (activeGroupPMF S hS d hd hb (v m) (hV m)).toMeasure
-  letI : ∀ m : ℕ, IsProbabilityMeasure (p m) := fun m => PMF.toMeasure.isProbabilityMeasure _
+  let : ∀ m : ℕ, IsProbabilityMeasure (p m) := fun m => PMF.toMeasure.isProbabilityMeasure _
   obtain ⟨F, hF, hFcard⟩ := periodicLabel_finite_fibers hP o
   exact ae_groupedTape_atOrder p (periodicLabel P o)
     (fun t a => a (periodicSlot hP o t)) F (P + o) hF hFcard h

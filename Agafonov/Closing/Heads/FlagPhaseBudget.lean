@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FlagPhaseScales
+module
+public import Agafonov.Closing.Heads.FlagPhaseScales
+@[expose] public section
 
 /-!
 # Physical exception budget of one flagged copy phase

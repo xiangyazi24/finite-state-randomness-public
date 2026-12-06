@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BoundedRegisterChoice
-import Agafonov.Closing.Holzer2.ReachabilityCounting
+module
+public import Agafonov.Closing.Holzer2.BoundedRegisterChoice
+public import Agafonov.Closing.Holzer2.ReachabilityCounting
+@[expose] public section
 
 /-!
 # A bounded path witness in head registers
@@ -96,7 +98,7 @@ private theorem unaryNfaPathCandidate_frame {m : ℕ} (R : UnaryNfaPathRegisters
     (a : Fin m → ℕ) (e : ℕ) : UnaryNfaPathFrame R a (uniformRegWrite a R.candidate e) :=
   fun _ _ _ hc => uniformRegWrite_ne _ _ hc
 
-private def unaryNfaPathInitCmd {m : ℕ} (R : UnaryNfaPathRegisters m) : RCmd m :=
+def unaryNfaPathInitCmd {m : ℕ} (R : UnaryNfaPathRegisters m) : RCmd m :=
   .seq (.clear R.elapsed) (.copy R.current R.source)
 
 private def unaryNfaPathInitState {m : ℕ} (R : UnaryNfaPathRegisters m)
@@ -128,7 +130,7 @@ private theorem unaryNfaPathInit_returns {K m d : ℕ} (L : UniformRegLayout K d
   rw [uniformRegWrite_ne _ _ (unaryNfaPathReg_ne R (by decide : (0 : Fin 7) ≠ 4))] at hr
   exact transfer_of_sound L w _ p hp (RRun.sound L w hr)
 
-private def unaryNfaPathAdvanceCmd {m : ℕ} (R : UnaryNfaPathRegisters m) : RCmd m :=
+def unaryNfaPathAdvanceCmd {m : ℕ} (R : UnaryNfaPathRegisters m) : RCmd m :=
   .seq (.copy R.current R.candidate) (.inc R.elapsed)
 
 private def unaryNfaPathAdvanceState {m : ℕ} (R : UnaryNfaPathRegisters m)
@@ -187,7 +189,7 @@ private theorem unaryNfaPathChosen_returns {K m d N : ℕ} (L : UniformRegLayout
   · rwa [uniformRegWrite_ne _ _ (unaryNfaPathReg_ne R (by decide : (5 : Fin 7) ≠ 6))]
   · rw [uniformRegWrite_self]
 
-private def unaryNfaPathBody {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
+def unaryNfaPathBody {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
     (R : UnaryNfaPathRegisters m) (test : HeadProg K Bool) (_ : Unit) :
     HeadProg K (Unit ⊕ Unit) :=
   headBind ((RCond.lt R.elapsed R.length).compile L) fun more =>
@@ -221,11 +223,11 @@ private theorem unaryNfaPathBody_sound {K m d N : ℕ} (L : UniformRegLayout K d
   obtain ⟨rfl, hcmp⟩ := (transfer_cond L w (.lt R.elapsed R.length) hp).2 more u hc
   cases more with
   | false =>
-    simp only [Bool.false_eq_true, if_false] at h
+    simp only [Bool.false_eq_true, ite_false] at h
     obtain ⟨rfl, rfl⟩ := (HeadRoundProof.execRet w _ _ _ _).mp h
     exact ⟨Nat.le_of_not_gt (fun he => Bool.false_ne_true (hcmp.mpr he)), rfl⟩
   | true =>
-    simp only [if_true] at h
+    simp only [ite_true] at h
     have hlt : a R.elapsed < a R.length := hcmp.mp rfl
     obtain ⟨returned, u, hchoice, h⟩ := (headExec_bind_iff w _ _ _ _ _).mp h
     cases returned
@@ -237,10 +239,10 @@ private theorem unaryNfaPathBody_sound {K m d N : ℕ} (L : UniformRegLayout K d
     obtain ⟨hv, hspec⟩ := (unaryNfaPathChosen_returns L R htest x y hu hallowed hlimit hx).2 ok v hedge
     cases ok with
     | false =>
-      simp only [Bool.false_eq_true, if_false] at h
+      simp only [Bool.false_eq_true, ite_false] at h
       exact (headExec_fail_false h).elim
     | true =>
-      simp only [if_true] at h
+      simp only [ite_true] at h
       obtain ⟨z, hadv, hret⟩ := (headExec_seq_iff w _ _ _ _ _).mp h
       obtain ⟨rfl, rfl⟩ := (HeadRoundProof.execRet w _ _ _ _).mp hret
       have hlt' : uniformRegWrite a R.candidate y.val R.elapsed <

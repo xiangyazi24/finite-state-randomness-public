@@ -1,7 +1,9 @@
-import Agafonov.AlgthermoLeaves.VisibleOptimalityEntropy
-import Agafonov.AlgthermoLeaves.VisibleOptimalityMachine
-import Agafonov.AlgthermoLeaves.VisibleOptimalityFairClass
-import Agafonov.Algthermo.PushdownHalfBarrier
+module
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityEntropy
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityMachine
+public import Agafonov.AlgthermoLeaves.VisibleOptimalityFairClass
+public import Agafonov.Algthermo.PushdownHalfBarrier
+@[expose] public section
 
 /-!
 # Visible-class dimensions

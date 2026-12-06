@@ -1,12 +1,14 @@
-import Agafonov.Closing.Holzer2.BussAddressPreparation
-import Agafonov.Closing.Holzer2.BussBitScan
-import Agafonov.Closing.Holzer2.BussEdgeControl
-import Agafonov.Closing.Holzer2.BussFieldPredecessor
-import Agafonov.Closing.Holzer2.BussMountedComparison
-import Agafonov.Closing.Holzer2.BussMountedMarked
-import Agafonov.Closing.Holzer2.BussMountedRulerMove
-import Agafonov.Closing.Holzer2.BussRulerSave
-import Agafonov.Closing.Holzer2.BussSingleAction
+module
+public import Agafonov.Closing.Holzer2.BussAddressPreparation
+public import Agafonov.Closing.Holzer2.BussBitScan
+public import Agafonov.Closing.Holzer2.BussEdgeControl
+public import Agafonov.Closing.Holzer2.BussFieldPredecessor
+public import Agafonov.Closing.Holzer2.BussMountedComparison
+public import Agafonov.Closing.Holzer2.BussMountedMarked
+public import Agafonov.Closing.Holzer2.BussMountedRulerMove
+public import Agafonov.Closing.Holzer2.BussRulerSave
+public import Agafonov.Closing.Holzer2.BussSingleAction
+@[expose] public section
 
 /-!
 # Extract the two numbered dyadic slots
@@ -43,16 +45,16 @@ structure BussEdgePlacement (k t : ℕ) where
 
 variable {k q t : ℕ}
 
-private def edgePositionTape (k : ℕ) (side : Fin 2) (i : Fin k) : Fin ((11 + 2 * k) + 2) :=
+def edgePositionTape (k : ℕ) (side : Fin 2) (i : Fin k) : Fin ((11 + 2 * k) + 2) :=
   ⟨9 + side.val * k + i.val, by
     have hi := i.isLt
     fin_cases side <;> simp <;> omega⟩
 
-private def edgeSavedTape (k : ℕ) : Fin ((11 + 2 * k) + 2) := ⟨9 + 2 * k, by omega⟩
-private def edgeCopyMirrorTape (k : ℕ) : Fin ((11 + 2 * k) + 2) := ⟨10 + 2 * k, by omega⟩
-private def edgeQueryMirrorTape (k : ℕ) : Fin ((11 + 2 * k) + 2) := ⟨11 + 2 * k, by omega⟩
+def edgeSavedTape (k : ℕ) : Fin ((11 + 2 * k) + 2) := ⟨9 + 2 * k, by omega⟩
+def edgeCopyMirrorTape (k : ℕ) : Fin ((11 + 2 * k) + 2) := ⟨10 + 2 * k, by omega⟩
+def edgeQueryMirrorTape (k : ℕ) : Fin ((11 + 2 * k) + 2) := ⟨11 + 2 * k, by omega⟩
 
-private def edgeProbeMap (k : ℕ) (side : Fin 2) (i : Fin k) : Fin 6 ↪ Fin ((11 + 2 * k) + 2) where
+def edgeProbeMap (k : ℕ) (side : Fin 2) (i : Fin k) : Fin 6 ↪ Fin ((11 + 2 * k) + 2) where
   toFun := ![0, 1, 2, edgeCopyMirrorTape k, edgePositionTape k side i, edgeQueryMirrorTape k]
   inj' := by
     intro a b he
@@ -85,7 +87,7 @@ private def edgeProbeMap (k : ℕ) (side : Fin 2) (i : Fin k) : Fin 6 ↪ Fin ((
     apply Fin.ext
     fin_cases a <;> fin_cases b <;> simp [value] at hv ⊢ <;> omega
 
-private def edgeComparisonMap (k : ℕ) (i : Fin k) : Fin 6 ↪ Fin ((11 + 2 * k) + 2) where
+def edgeComparisonMap (k : ℕ) (i : Fin k) : Fin 6 ↪ Fin ((11 + 2 * k) + 2) where
   toFun := ![0, 1, 2, 3, edgePositionTape k 0 i, edgePositionTape k 1 i]
   inj' := by
     intro a b he
@@ -136,7 +138,7 @@ abbrev BussEdgeMemory (k q : ℕ) := Bool × BussEdgeData k q
 def edgeOrdinaryStage {c : ℕ} (F : BussRoutine 1 t c) : BussStage (BussEdgeMemory k q) 1 t :=
   ⟨c, F, fun b _ => F.start b, fun data _ => data⟩
 
-private def edgeRewindSlot (T : BussEdgePlacement k t) (q : ℕ) (i : Fin 2) :
+def edgeRewindSlot (T : BussEdgePlacement k t) (q : ℕ) (i : Fin 2) :
     BussStage (BussEdgeMemory k q) 1 t :=
   let width := bussDyadicWidthConstant k q + (if i = 1 then 1 else 0)
   let moves := (bussFieldWidthPasses k width).map (fun C => (T.slot i, C, Move.left))
@@ -172,7 +174,7 @@ private theorem edgeRewindSlot_run (T : BussEdgePlacement k t) (q e : ℕ) (i : 
     simp only [List.map_map, Function.comp_def]
     by_cases hj : j = T.slot i
     · subst j
-      simp only [if_true, Function.update_self]
+      simp only [ite_true, Function.update_self]
       exact congrArg (fun a => before.heads (T.slot i) - a) (bussFieldWidthPasses_eq e k C hk)
     · simp [hj, Ne.symm hj]
   have hlast : bussStageExit S before.data z =
@@ -189,7 +191,7 @@ private theorem edgeRewindSlot_run (T : BussEdgePlacement k t) (q e : ℕ) (i : 
   change BussStagesRun w candidate [S] time before (bussRulerMovesSteps e ms + 1) after
   exact BussStagesRun.cons (S := S) hz hblock htail
 
-private def edgeBorrowStage (target : Fin (t + 2)) (borrow : BussEdgeMemory k q → Bool) :
+def edgeBorrowStage (target : Fin (t + 2)) (borrow : BussEdgeMemory k q → Bool) :
     BussStage (BussEdgeMemory k q) 1 t :=
   let G := BussRoutine.ofMachine (bussFieldPredecessor target)
   ⟨G.toMachine.control, G, fun _ data => bussFieldPredecessorStart (borrow data), fun data _ => data⟩
@@ -212,13 +214,13 @@ private theorem edgeBorrowStage_run (target : Fin (t + 2)) (borrow : BussEdgeMem
     · funext i
       change before.heads i = if i = target then 0 else before.heads i
       by_cases hi : i = target
-      · simp only [hi, if_true, hh]
-      · rw [if_neg hi]
+      · simp only [hi, ite_true, hh]
+      · rw [ite_eq_right hi]
     · funext i
       change before.cells i = if i = target then (fun p => bits[p]?.map Sum.inl) else before.cells i
       by_cases hi : i = target
-      · simp only [hi, if_true, hc]
-      · rw [if_neg hi]
+      · simp only [hi, ite_true, hc]
+      · rw [ite_eq_right hi]
   have hr : bussContinue S.routine.toMachine w time (some initial) (bits.length + 1) = some z := by
     conv_lhs => rw [hentry]
     exact bussFieldPredecessor_run_borrow target w initial bits time (borrow before.data)
@@ -243,7 +245,7 @@ private theorem edgeBorrowStage_run (target : Fin (t + 2)) (borrow : BussEdgeMem
   change BussStagesRun w candidate [S] time before (bits.length + 2) after
   exact BussStagesRun.cons (S := S) hr hb htail
 
-private def edgeBorrowRewind (T : BussEdgePlacement k t) (q : ℕ) (side : Fin 2)
+def edgeBorrowRewind (T : BussEdgePlacement k t) (q : ℕ) (side : Fin 2)
     (borrow : BussEdgeMemory k q → Bool) : List (BussStage (BussEdgeMemory k q) 1 t) :=
   [edgeBorrowStage (T.slot side) borrow, edgeRewindSlot T q side]
 

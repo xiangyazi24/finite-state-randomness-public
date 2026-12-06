@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FairFlagWindows
-import Agafonov.Closing.Heads.FlagLagGeometry
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.FairFlagWindows
+public import Agafonov.Closing.Heads.FlagLagGeometry
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Uniform lower flag counts in short windows
@@ -100,7 +102,7 @@ theorem fairFlags_ae_short_density {I : Type*} [DecidableEq I]
         ring
   have hsum : (∑' j, fairRootLaw I (E j)) ≠ ∞ :=
     ne_top_of_le_ne_top (dyadic_window_summable C).tsum_ofReal_ne_top
-      (ENNReal.tsum_le_tsum hbound)
+      (tsum_le_tsum hbound)
   filter_upwards [ae_eventually_notMem (μ := fairRootLaw I) hsum] with x hx
   filter_upwards [hx] with j hj
   intro a ha

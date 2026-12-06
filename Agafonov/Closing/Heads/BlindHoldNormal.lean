@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.BlindReadFootprint
-import Agafonov.Closing.Heads.BlindTestRates
-import Agafonov.NivenCounts
-import Agafonov.AdaptiveMultihead
+module
+public import Agafonov.Closing.Heads.BlindReadFootprint
+public import Agafonov.Closing.Heads.BlindTestRates
+public import Agafonov.NivenCounts
+public import Agafonov.AdaptiveMultihead
+@[expose] public section
 
 /-!
 # Ordinary normality from stationary blind record tests

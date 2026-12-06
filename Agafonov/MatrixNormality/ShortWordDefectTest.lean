@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.RiskDefectIdentity
-import Agafonov.MatrixNormality.WordSpanStabilization
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.RiskDefectIdentity
+public import Agafonov.MatrixNormality.WordSpanStabilization
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite short-word tests for vanishing risk

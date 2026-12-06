@@ -1,8 +1,10 @@
 -- Agafonov/Algthermo/CutMirrorSuccess.lean
-import Agafonov.Algthermo.CutMirrorSchedule
-import Agafonov.Algthermo.FiniteTurnSnapshots
-import Mathlib.Data.ENNReal.Real
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.CutMirrorSchedule
+public import Agafonov.Algthermo.FiniteTurnSnapshots
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Interpolation of mirror-stage betting costs
@@ -30,14 +32,14 @@ theorem cutReadProbability_mass (G : PushdownGambler) (x : Tape)
     (n : ℕ) :
     G.wordMass (prefixList x n)=∏ r ∈ Finset.range n,cutReadProbability G x r := by
   unfold PushdownGambler.wordMass mass
-  rw [if_pos (hd n)]
+  rw [ite_eq_left (hd n)]
   calc
     _=∏ i : Fin (prefixList x n).length,cutReadProbability G x i.val := by
       apply Finset.prod_congr rfl
       intro i _
       have hi : i.val≤n :=
         i.isLt.le.trans (le_of_eq (prefix_length x n))
-      have hletter : (prefixList x n).get i=x i.val := by simp [prefixList]
+      have hletter : (prefixList x n).get i=x i.val := by exact List.getElem_ofFn (f := fun j : Fin n => x j) i.isLt
       rw [hletter]
       exact congrArg
         (fun o : Option G.toPushdown.Config =>
@@ -106,7 +108,7 @@ theorem cutReadProbability_mass_extension (G : PushdownGambler) (x : Tape)
   apply mul_le_mul_of_nonneg_left _ (cutReadProbability_mass_pos G x hd β hβ hbet n).le
   calc
     β^k=∏ _r ∈ Finset.range k,β := by simp
-    _≤_ := Finset.prod_le_prod (fun _ _ => hβ.le)
+    _≤_ := Finset.prod_le_prod₀ (fun _ _ => hβ.le)
       (fun r _ => cutReadProbability_lower G x hd β hbet (n+r))
 
 /-- The physical read cost uses the mass of the full word, with no

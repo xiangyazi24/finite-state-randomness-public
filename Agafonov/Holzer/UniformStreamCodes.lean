@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformStreamFragments
-import Agafonov.Holzer.UniformCWStream
-import Agafonov.Holzer.UniformIndexedArithmetic
+module
+public import Agafonov.Holzer.UniformStreamFragments
+public import Agafonov.Holzer.UniformCWStream
+public import Agafonov.Holzer.UniformIndexedArithmetic
+@[expose] public section
 
 /-!
 # Numerical data of a stream
@@ -76,22 +78,22 @@ theorem streamInfo_le (n t : ℕ) : streamInfo S ![n, t] ≤ streamLabelBound S 
   rw [streamInfo_pair]
   by_cases ht : t < S.depth n
   · obtain ⟨hz, ho⟩ := stream_codes_lt S n t ht
-    rw [if_pos ht, one_mul]
+    rw [ite_eq_left ht, one_mul]
     unfold streamLabelBound
     have h1 : S.b ^ S.b * ((S.descriptor n t).2.2.2 + 1) ≤ S.b ^ S.b * S.b ^ S.b :=
       Nat.mul_le_mul_left _ ho
     have h2 : S.b ^ S.b * ((S.descriptor n t).2.2.2 + 1) =
         S.b ^ S.b * (S.descriptor n t).2.2.2 + S.b ^ S.b := by ring
     omega
-  · rw [if_neg ht, zero_mul]
+  · rw [ite_eq_right ht, zero_mul]
     exact Nat.zero_le _
 
 theorem streamInfo_eq_zero_iff (n t : ℕ) : streamInfo S ![n, t] = 0 ↔ ¬ t < S.depth n := by
   rw [streamInfo_pair]
   by_cases ht : t < S.depth n
-  · rw [if_pos ht]
+  · rw [ite_eq_left ht]
     simp [ht]
-  · rw [if_neg ht]
+  · rw [ite_eq_right ht]
     simp [ht]
 
 theorem stream_pack_mod (zc oc : ℕ) (hz : zc < S.b ^ S.b) :
@@ -109,7 +111,7 @@ theorem stream_pack_div (zc oc : ℕ) (hz : zc < S.b ^ S.b) :
 theorem read_letter (w : List Bool) (c : Fin (w.length + 2)) (j : ℕ) (hj : j < w.length)
     (hc : c.val = j + 1) : HolzerRead w c = .letter (w[j]'hj) := by
   unfold HolzerRead
-  rw [dif_neg (by omega), dif_neg (by omega)]
+  rw [dite_eq_right (by omega), dite_eq_right (by omega)]
   have : c.val - 1 = j := by omega
   simp [this]
 
@@ -122,11 +124,11 @@ theorem streamDecode_sem (w : List Bool) (t : ℕ) (ht : t < S.depth w.length)
         (decide (HolzerRead w c = .letter true)) d =
       cwStreamApply (HolzerBPInput w) (cwStreamInstruction S w.length t) d := by
   have hinst : cwStreamInstruction S w.length t = cwStreamDecodeDescriptor S w.length t :=
-    if_pos ht
+    ite_eq_left ht
   have hinfo : streamInfo S ![w.length, t] =
       1 + (S.descriptor w.length t).2.2.1 +
         S.b ^ S.b * (S.descriptor w.length t).2.2.2 := by
-    rw [streamInfo_pair, if_pos ht, one_mul]
+    rw [streamInfo_pair, ite_eq_left ht, one_mul]
   rw [hinst, hinfo]
   obtain ⟨hz, ho⟩ := stream_codes_lt S w.length t ht
   obtain h | h := S.descriptor_valid w.length t ht

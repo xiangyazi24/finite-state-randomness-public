@@ -1,7 +1,9 @@
-import Agafonov.MultiheadLanguage.Theorem12Plan
-import Mathlib.Data.Fintype.Card
-import Mathlib.Logic.Function.Basic
-import Mathlib.Order.Monotone.Basic
+module
+public import Agafonov.MultiheadLanguage.Theorem12Plan
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Order.Monotone.Basic
+@[expose] public section
 
 /-!
 # Autonomous marker-phase orbits
@@ -138,11 +140,11 @@ theorem twelveOrbitStatement_holds : twelveOrbitStatement := by
   by_cases he : ∃ z, TwelveFrozenEnabled A a right s z
   · left
     have hf : F s = Classical.choose he := by
-      simp only [F, dif_pos he]
+      simp only [F, dite_eq_left he]
     rw [hf]
     exact Classical.choose_spec he
   · right
     refine ⟨fun z hz => he ⟨z, hz⟩, ?_⟩
-    simp only [F, dif_neg he]
+    simp only [F, dite_eq_right he]
 
 end Agafonov.MultiheadLanguage

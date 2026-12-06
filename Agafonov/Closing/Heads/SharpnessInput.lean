@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.AdaptiveFamily
-import Agafonov.Closing.Heads.SharpnessWindows
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Closing.Heads.AdaptiveFamily
+public import Agafonov.Closing.Heads.SharpnessWindows
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # Adaptive dimension of the sharpness input
@@ -104,13 +106,13 @@ private theorem sharpnessBlock_ae_eventually {d q k : ℕ} (hd : 0 < d) (hk : k+
     rw [hcast, ENNReal.ofReal_natCast] at H
     exact H
   have hsum : (∑' n, μ (E n)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hdom)
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum hdom)
   have he := ae_eventually_notMem (μ := μ) hsum
   filter_upwards [he] with ω hω
   obtain ⟨J,hJ⟩ := eventually_atTop.mp hω
   filter_upwards [eventually_ge_atTop (J+U)] with n hn
   have hv := hJ (n-U) (by omega)
-  simpa only [E, Set.mem_setOf_eq, Nat.sub_add_cancel (show U ≤ n by omega), not_le] using hv
+  simpa only [E, Set.mem_ofPred_eq, Nat.sub_add_cancel (show U ≤ n by omega), not_le] using hv
 
 /-- Almost every paired input has full adaptive dimension up to one less
 than the number of roles in each parity group. -/

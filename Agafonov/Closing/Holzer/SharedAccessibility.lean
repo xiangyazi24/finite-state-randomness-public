@@ -1,7 +1,9 @@
-import Agafonov.Holzer.GenPackLayers
-import Agafonov.Holzer.HolzerGenLemmaTwelveHolds
-import Agafonov.Holzer.LogtimeAccessibility
-import Agafonov.Holzer.LayerGapLanguageEq
+module
+public import Agafonov.Holzer.GenPackLayers
+public import Agafonov.Holzer.HolzerGenLemmaTwelveHolds
+public import Agafonov.Holzer.LogtimeAccessibility
+public import Agafonov.Holzer.LayerGapLanguageEq
+@[expose] public section
 
 /-!
 # Linear-width programs for serialized accessibility
@@ -19,7 +21,7 @@ noncomputable section
 
 /-! ## The clock of the two-head walk -/
 
-private def afterCheck : LayerGapPhase → ℕ
+def afterCheck : LayerGapPhase → ℕ
   | .terminalTarget _ | .done => 1
   | _ => 0
 
@@ -158,7 +160,7 @@ theorem actions_clock (det : Bool) (q r : LayerGapControl) (o : Option Bool)
       simp [clockShift, he]
     | some i =>
       by_cases hv : v i = .right
-      · simp only [layerGapActions, hc, if_pos hv] at h
+      · simp only [layerGapActions, hc, ite_eq_left hv] at h
         have hp : p = .endCheck i := by
           cases p <;> simp [layerGapCheckHead] at hc ⊢
           exact hc
@@ -194,7 +196,7 @@ theorem actions_consuming (det : Bool) (q r : LayerGapControl) (i : Bool)
     | none => rw [layerGapActions, hc] at h; exact read h
     | some b =>
       by_cases hv : v b = .right
-      · simp only [layerGapActions, hc, if_pos hv] at h
+      · simp only [layerGapActions, hc, ite_eq_left hv] at h
         have he := List.mem_singleton.mp h
         cases (congrArg Prod.snd he)
       · simp [layerGapActions, hc, hv] at h
@@ -235,7 +237,7 @@ abbrev ReadSlot (n : ℕ) := WalkSlot n × Option Bool
 def walkSlot {n : ℕ} (s : LayerGapControl) (p : Fin (n + 1)) : WalkSlot n :=
   if s = .first .done then .inl true else .inr (s, p)
 
-private def nextOffset {n : ℕ} (p : Fin (n + 1)) (o : Option Bool) : Fin (n + 1) :=
+def nextOffset {n : ℕ} (p : Fin (n + 1)) (o : Option Bool) : Fin (n + 1) :=
   if o = some false then ⟨min (p.val + 1) n, Nat.lt_succ_of_le (Nat.min_le_right _ _)⟩ else p
 
 /-- The update of the stored offset for a real controller action
@@ -276,7 +278,7 @@ theorem suffixClock_step (det : Bool) (w : List Bool) {t : ℕ}
   cases o with
   | none =>
     refine ⟨j, hj, ?_, ?_⟩
-    · simp only [nextOffset, reduceCtorEq, if_false, Option.isNone, if_true] at hs ⊢
+    · simp only [nextOffset, reduceCtorEq, ite_false, Option.isNone, ite_true] at hs ⊢
       omega
     · exact hu
   | some b =>
@@ -316,18 +318,18 @@ theorem suffixClock_bound (w : List Bool) {t : ℕ} {s : LayerGapControl}
   have hs := clockShift_le_one s
   omega
 
-private def sample {n : ℕ} (t : ℕ) : HolzerPackLayer Bool n (ReadSlot n)
+def sample {n : ℕ} (t : ℕ) : HolzerPackLayer Bool n (ReadSlot n)
   | (.inl b, _) => .relay (.inl b, none)
   | (.inr (s, p), _) =>
     let k := offsets t s p.val ((observedHead s).getD false)
     if h : k < n then .query ⟨k, h⟩ (fun a => (.inr (s, p), some a))
     else .relay (.inr (s, p), none)
 
-private def readSymbol : Option Bool → HolzerTapeSym Bool
+def readSymbol : Option Bool → HolzerTapeSym Bool
   | none => .right
   | some b => .letter b
 
-private def actionNode {n : ℕ} (det : Bool) (p : Fin (n + 1)) :
+def actionNode {n : ℕ} (det : Bool) (p : Fin (n + 1)) :
     List (LayerGapControl × Option Bool) → HolzerPackLayerNode Bool n (ReadSlot n)
   | [] => .relay (.inl false, none)
   | [z] => .relay (walkAction p z, none)
@@ -335,14 +337,14 @@ private def actionNode {n : ℕ} (det : Bool) (p : Fin (n + 1)) :
     if det then .relay (walkAction p z₁, none)
     else .split (walkAction p z₁, none) (walkAction p z₂, none)
 
-private def execute {n : ℕ} (det : Bool) : HolzerPackLayer Bool n (ReadSlot n)
+def walkExecute {n : ℕ} (det : Bool) : HolzerPackLayer Bool n (ReadSlot n)
   | (.inl b, _) => .relay (.inl b, none)
   | (.inr (s, p), a) => actionNode det p (layerGapActions det s (fun _ => readSymbol a))
 
 /-- One scheduled action consists of reading a bit and dispatching
 the finite transition table (Holzer, Lemma 14). -/
 def walkLayers {n : ℕ} (det : Bool) (t : ℕ) : List (HolzerPackLayer Bool n (ReadSlot n)) :=
-  [sample t, execute det]
+  [sample t, walkExecute det]
 
 /-- The deterministic walk uses only query and relay nodes
 (Holzer, Lemma 14). -/
@@ -432,7 +434,7 @@ private theorem actionNode_step {n : ℕ} (x : Fin n → Bool) (det : Bool)
 private theorem execute_step (w : List Bool) (det : Bool)
     (s : LayerGapControl) (p : Fin (w.length + 1)) (a : Option Bool)
     (r : ReadSlot w.length) :
-    holzerPackLayerStep (HolzerGenBPInput w) (execute det (.inr (s, p), a)) r ↔
+    holzerPackLayerStep (HolzerGenBPInput w) (walkExecute det (.inr (s, p), a)) r ↔
       (layerGapActions det s (fun _ => readSymbol a) = [] ∧ r = (.inl false, none)) ∨
       ∃ z ∈ layerGapActions det s (fun _ => readSymbol a), r = (walkAction p z, none) := by
   apply actionNode_step _ _ _ _ _ (actions_length_le_two det s _)
@@ -449,7 +451,7 @@ theorem walkLayers_step (w : List Bool) (det : Bool) (t : ℕ)
       (layerGapActions det s (layerGapView u) = [] ∧ r = (.inl false, none)) ∨
       ∃ z ∈ layerGapActions det s (layerGapView u), r = (walkAction p z, none) := by
   change (∃ a, holzerPackLayerStep (HolzerGenBPInput w) (sample t (.inr (s, p), none)) a ∧
-    holzerPackPath (HolzerGenBPInput w) [execute det] a r) ↔ _
+    holzerPackPath (HolzerGenBPInput w) [walkExecute det] a r) ↔ _
   simp only [sample_step, holzerPackPath_one, exists_eq_left]
   rw [execute_step, action_table w det t s p u h]
 
@@ -458,8 +460,8 @@ theorem walkLayers_step (w : List Bool) (det : Bool) (t : ℕ)
 theorem walkLayers_absorb {n : ℕ} (x : Fin n → Bool) (det b : Bool) (t : ℕ)
     (r : ReadSlot n) :
     holzerPackPath x (walkLayers det t) (.inl b, none) r ↔ r = (.inl b, none) := by
-  change (∃ a, a = (.inl b, none) ∧ holzerPackPath x [execute det] a r) ↔ _
-  simp [holzerPackPath_one, execute, holzerPackLayerStep]
+  change (∃ a, a = (.inl b, none) ∧ holzerPackPath x [walkExecute det] a r) ↔ _
+  simp [holzerPackPath_one, walkExecute, holzerPackLayerStep]
 
 
 /-! ## The accepting program family -/
@@ -527,7 +529,7 @@ private theorem walk_sound (w : List Bool) (det : Bool) (t : ℕ)
           by_cases hf : s' = .first .done
           · subst s'
             exact ⟨_, hpath⟩
-          · have he : walkAction p (s', op) = .inr (s', nextOffset p op) := if_neg hf
+          · have he : walkAction p (s', op) = .inr (s', nextOffset p op) := ite_eq_right hf
             rw [he]
             exact ⟨_, hnew, hpath⟩
 

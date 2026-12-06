@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgChain
+module
+public import Agafonov.Holzer.UnaryAlgChain
+@[expose] public section
 
 /-!
 # Parallel assignments (Theorem 17, register layer)

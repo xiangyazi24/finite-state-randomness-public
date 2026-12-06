@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.ErgodicPaintedSequence
-import Agafonov.Kamae1973.TypicalWords
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.ErgodicPaintedSequence
+public import Agafonov.Kamae1973.TypicalWords
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Counting short words in a painted superblock
@@ -67,7 +69,7 @@ private theorem paintedBlockValue_eq_g_of_bad_cover
         omega⟩ := by
   classical
   unfold paintedBlockValue
-  rw [dif_pos hcover, dif_neg hbad]
+  rw [dite_eq_left hcover, dite_eq_right hbad]
 
 private theorem painted_index_div
     (q H i : ℕ) (_hH : 0 < H)

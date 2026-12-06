@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-!
 # Return words and finite cylinder masses
@@ -364,7 +366,7 @@ theorem returnGapMass_empty (μ : BlockFamily Bool) :
     have hi : i.val = 0 := by
       have hh := i.isLt
       omega
-    simp [returnGapWord, returnGapPrefix]
+    simp [returnGapWord, returnGapPrefix, hi]
   rw [tsum_eq_single d₀ (fun d hd => absurd (funext fun i => i.elim0) hd)]
   exact hmass
 

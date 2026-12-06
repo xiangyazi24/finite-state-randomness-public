@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.ShiftedNormalProfiles
-import Agafonov.Kamae1973.CappedGapZeroEntropy
+module
+public import Agafonov.Kamae1973.ShiftedNormalProfiles
+public import Agafonov.Kamae1973.CappedGapZeroEntropy
+@[expose] public section
 
 /-!
 # Marginals of selected-letter and capped-gap profiles
@@ -82,7 +84,7 @@ private theorem pairHit_fst_sum
           ∑ _v : Fin n → B, 0 := by
         apply Finset.sum_congr rfl
         intro v _
-        rw [profileHit, if_neg (hpair_ne v)]
+        rw [profileHit, ite_eq_right (hpair_ne v)]
       _ = 0 := by
         simp
       _ = profileHit (fun k => (z k).1) u i := by
@@ -134,7 +136,7 @@ private theorem pairHit_snd_sum
           ∑ _u : Fin n → A, 0 := by
         apply Finset.sum_congr rfl
         intro u _
-        rw [profileHit, if_neg (hpair_ne u)]
+        rw [profileHit, ite_eq_right (hpair_ne u)]
       _ = 0 := by
         simp
       _ = profileHit (fun k => (z k).2) v i := by
@@ -204,7 +206,7 @@ theorem selectedPair_profile_fst
     ∀ n : ℕ, ν.fst n = fun w : Fin n → Fin b =>
       ∏ i : Fin n, P.prob (w i) := by
   classical
-  letI : NeBot (atTop ⊓ Filter.principal S) := by
+  let : NeBot (atTop ⊓ Filter.principal S) := by
     rw [← Nat.cofinite_eq_atTop]
     exact hν.1.cofinite_inf_principal_neBot
   intro n
@@ -255,7 +257,7 @@ theorem selectedPair_profile_snd
   have hν' : IsLimitProfile (selectedPair τ L y) S' ν :=
     isLimitProfile_of_subset (selectedPair τ L y) ν hν hsub hμ.1
   refine ⟨S', hsub, hμ.1, μ, hμ, ?_⟩
-  letI : NeBot (atTop ⊓ Filter.principal S') := by
+  let : NeBot (atTop ⊓ Filter.principal S') := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
   intro n

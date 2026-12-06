@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindCenteredPhysical
+module
+public import Agafonov.Closing.Heads.BlindCenteredPhysical
+@[expose] public section
 
 /-!
 # Simultaneous maximal centered tests for the finite packet
@@ -39,7 +41,7 @@ theorem blindStageCentered_uniform {m H N d : ℕ} (k : Fin m → ℕ) (F : ∀ 
       (Fintype.card I : ℝ≥0∞)*
         ((2*(D+1 : ℕ) : ℝ≥0∞)*ENNReal.ofReal (Real.exp (-V^2/(2*(D : ℝ))))+
           (2*(L+1 : ℕ) : ℝ≥0∞)*ENNReal.ofReal (Real.exp (-V^2/(8*(L : ℝ))))) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   intro D L
   let μ := finiteUniformLaw (BlindFiniteStageSample H N d)
   let A (j : I) : Set (BlindFiniteStageSample H N d) := {z |

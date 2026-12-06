@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SectionFiveEntropyContinuity
-import Agafonov.Kamae1973.EmpiricalLaw
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Kamae1973.SectionFiveEntropyContinuity
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Shifted empirical block laws

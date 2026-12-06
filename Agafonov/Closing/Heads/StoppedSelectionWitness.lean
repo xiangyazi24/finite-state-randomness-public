@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPrefixGuard
-import Agafonov.Algthermo.SelectionFiniteDriver
+module
+public import Agafonov.Closing.Heads.SelectorPrefixGuard
+public import Agafonov.Algthermo.SelectionFiniteDriver
+@[expose] public section
 
 /-!
 # The stationary-tail branch of the selection witness

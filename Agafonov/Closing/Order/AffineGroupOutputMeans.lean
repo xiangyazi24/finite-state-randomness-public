@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.AffineGroupTape
-import Agafonov.Closing.Order.DilationChartGeometry
-import Agafonov.Closing.Order.RankPatchClock
+module
+public import Agafonov.Closing.Order.AffineGroupTape
+public import Agafonov.Closing.Order.DilationChartGeometry
+public import Agafonov.Closing.Order.RankPatchClock
+@[expose] public section
 
 /-!
 # Selected contrast moments of a disjoint affine group
@@ -122,7 +124,7 @@ theorem affineGroup_selected_contrast {b r D : ℕ} [Nonempty (Fin b)]
     | inr m => simp [F, affineGroupBias]
     | inl m =>
       rw [hterm m]
-      apply if_neg
+      apply ite_eq_right
       intro hm
       have Hm : n = m := by
         dsimp only [n]
@@ -133,7 +135,7 @@ theorem affineGroup_selected_contrast {b r D : ℕ} [Nonempty (Fin b)]
   · exact fun a _ ha => hzero a ha
   · intro hn
     rw [hterm n]
-    apply if_neg
+    apply ite_eq_right
     intro hok
     have Hq : x ⟨0, hr⟩ = (g ⟨0, hr⟩).cell n :=
       (affineGroup_fullSlots_iff hr g hg hord x hx n).mp ((hslots n).mpr hok) ⟨0, hr⟩

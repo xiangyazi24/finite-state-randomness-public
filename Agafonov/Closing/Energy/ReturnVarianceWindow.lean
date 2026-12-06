@@ -1,8 +1,10 @@
-import Agafonov.Closing.Energy.ReturnTupleUngrouping
-import Agafonov.Closing.Energy.ReturnWindowCovariance
-import Agafonov.Closing.Energy.ReturnReplacementVariance
-import Agafonov.Closing.Energy.BoundedChannelVariance
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
+module
+public import Agafonov.Closing.Energy.ReturnTupleUngrouping
+public import Agafonov.Closing.Energy.ReturnWindowCovariance
+public import Agafonov.Closing.Energy.ReturnReplacementVariance
+public import Agafonov.Closing.Energy.BoundedChannelVariance
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+@[expose] public section
 
 /-!
 # Variance witnesses from fixed return windows
@@ -94,11 +96,11 @@ theorem returnVarianceGroupEquiv_window {Ω : Type*} {m p r n a d : ℕ}
     ((finCongr hn).symm ((finCongr hd).symm (Fin.castAdd d (Fin.natAdd a i)))) = _
   rw [he, Fin.append_left, returnTupleUngrouping_apply_pair]
 
-private def returnVarianceAppendThreeEquiv {Ω : Type*} (a p r : ℕ) :
+def returnVarianceAppendThreeEquiv {Ω : Type*} (a p r : ℕ) :
     ((Fin a → Ω) × (Fin p → Ω)) × (Fin r → Ω) ≃ (Fin (a + p + r) → Ω) :=
   ((Fin.appendEquiv a p).prodCongr (Equiv.refl _)).trans (Fin.appendEquiv (a + p) r)
 
-private theorem returnVarianceAppendThree_window {Ω : Type*} {a p r : ℕ}
+theorem returnVarianceAppendThree_window {Ω : Type*} {a p r : ℕ}
     (x : Fin a → Ω) (u : Fin p → Ω) (z : Fin r → Ω) :
     returnVarianceWindowAt a p r (returnVarianceAppendThreeEquiv a p r ((x, u), z)) = u := by
   funext i
@@ -156,10 +158,10 @@ theorem returnVariance_pinned_expectation {Ω : Type*} {ℓ : Ω → ℝ}
       intro y
       by_cases hy : y ∈ S
       · rw [Set.indicator_of_mem hy]
-        simp only [returnWindowIndicator, if_pos (show returnVarianceWindowAt a p r y = u from hy),
+        simp only [returnWindowIndicator, ite_eq_left (show returnVarianceWindowAt a p r y = u from hy),
           mul_one, f]
       · rw [Set.indicator_of_notMem hy]
-        simp only [returnWindowIndicator, if_neg (show returnVarianceWindowAt a p r y ≠ u from hy),
+        simp only [returnWindowIndicator, ite_eq_right (show returnVarianceWindowAt a p r y ≠ u from hy),
           mul_zero]
     _ = ∑' y : S, f y.val := by rw [tsum_subtype]
     _ = ∑' z : (Fin a → Ω) × (Fin r → Ω), f (Fin.append (Fin.append z.1 u) z.2) :=
@@ -345,10 +347,10 @@ theorem returnVarianceAt_lower_of_bad_window {Ω : Type*} {ℓ : Ω → ℝ}
       unfold f
       rw [hW, hX]
       by_cases hz : z.1 j = U
-      · simp only [returnWindowIndicator, if_pos ((hWin z).trans hz), if_pos hz]
+      · simp only [returnWindowIndicator, ite_eq_left ((hWin z).trans hz), ite_eq_left hz]
       · have hnot : returnVarianceWindowAt a p d (e' z) ≠ U :=
           fun h => hz ((hWin z).symm.trans h)
-        simp only [returnWindowIndicator, if_neg hnot, if_neg hz]
+        simp only [returnWindowIndicator, ite_eq_right hnot, ite_eq_right hz]
     have he := e'.tsum_eq f
     simp only [hFun] at he
     rw [he]

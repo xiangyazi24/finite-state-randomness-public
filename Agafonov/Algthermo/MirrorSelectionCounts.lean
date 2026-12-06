@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.MirrorMacroGambler
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Algthermo.MirrorMacroGambler
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! The reflected macro stage has a biased selected output. The estimates
 charge reverse-half ones only to forward pops, before any averaging. -/
@@ -153,14 +155,14 @@ private theorem emitted_count_zero_of_push (a : Macro) (s : List Macro)
     (emitted (mirrorMacroStep macroWordReverse a s).1 (macroWordReverse a)).count 0 =
       if a (2 : Fin 3) = 0 then 1 else 0 := by
   have hrev : macroWordReverse a 0 = a (2 : Fin 3) := rfl
-  rw [mirrorMacroStep, if_neg h]
+  rw [mirrorMacroStep, ite_eq_right h]
   by_cases E : a (2 : Fin 3) = 0 <;> simp [emitted, keepStack, hrev, E]
 
 private theorem emitted_count_one_of_push (a : Macro) (s : List Macro)
     (h : ¬ s.head? = some (macroWordReverse a)) :
     (emitted (mirrorMacroStep macroWordReverse a s).1 (macroWordReverse a)).count 1 = 0 := by
   have hrev : macroWordReverse a 0 = a (2 : Fin 3) := rfl
-  rw [mirrorMacroStep, if_neg h]
+  rw [mirrorMacroStep, ite_eq_right h]
   by_cases E : a (2 : Fin 3) = 0 <;> simp [emitted, keepStack, hrev, E]
 
 private theorem emitted_count_le_one (s : List Macro) (a : Macro) (b : Bit) :

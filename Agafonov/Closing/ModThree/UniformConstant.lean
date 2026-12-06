@@ -1,5 +1,7 @@
-import Agafonov.FSD.CircuitQueryMachine
-import Agafonov.FSD.StatementsDLLM
+module
+public import Agafonov.FSD.CircuitQueryMachine
+public import Agafonov.FSD.StatementsDLLM
+@[expose] public section
 
 /-!
 # A logspace-uniform circuit for the all-one sequence

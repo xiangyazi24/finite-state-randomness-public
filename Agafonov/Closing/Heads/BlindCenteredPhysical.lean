@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindTargetCenteredMatch
+module
+public import Agafonov.Closing.Heads.BlindTargetCenteredMatch
+@[expose] public section
 
 /-!
 # From the two maximal tests to the full closed stage
@@ -56,7 +58,7 @@ theorem blindFiniteCentered_physical {m H N d : ℕ} (k : Fin m → ℕ) (F : �
   intro L src transport input pilot start stop x y C η hstart hp ht n hn hn'
   have hstart₀ : N+N/2 ≤ start := by unfold start; omega
   have hstart₁ : start-N ≤ N/2+4*N := by have H' := blindTransportCut_le pilot N; unfold start; omega
-  have hxy (i : ℕ) (hi : i < stop) : x i = y i := by simp only [y,if_neg (ne_of_lt hi)]
+  have hxy (i : ℕ) (hi : i < stop) : x i = y i := by simp only [y,ite_eq_right (ne_of_lt hi)]
   have hcopy : blindStageCopyTimes k F x start R (L/16) = C := by
     by_cases hU : 5 ≤ N/2
     · have hL : 16*(L/16)+5 ≤ N/2 := by
@@ -85,10 +87,10 @@ theorem blindFiniteCentered_physical {m H N d : ℕ} (k : Fin m → ℕ) (F : �
       have hs' := congrArg Prod.snd (blindStage_toggle_eq x y (start+16*j+7)
         (fun l hl => hxy l (hl.trans hi)))
       unfold blindSignedMean
-      rw [if_pos h,if_pos h]
+      rw [ite_eq_left h,ite_eq_left h]
       dsimp only
       rw [← hs',hxy _ (hs.trans hi)]
-    · simp only [blindSignedMean,if_neg h]
+    · simp only [blindSignedMean,ite_eq_right h]
   obtain ⟨hpilot,_,_⟩ := blindPhysicalWritten_parts k F old src transport input N R
   have hpilot' : ∀ i < start, x i = pilot i := hpilot
   have hpre (t : ℕ) (ht₀ : N ≤ t) (ht₁ : t ≤ start) : |∑ i ∈ Finset.Ico N t, g i| ≤ V := by
@@ -103,7 +105,7 @@ theorem blindFiniteCentered_physical {m H N d : ℕ} (k : Fin m → ℕ) (F : �
       have hnot : N+i ∉ C := fun H' =>
         (not_le_of_gt hi') (blindStageCopyTimes_bounds k F y start L R _ H').1
       unfold g blindSignedMean
-      rw [if_neg hnot,sub_zero,hpilot' _ hi',hpref x pilot _ (fun j hj => hpilot' j (hj.trans hi'))]
+      rw [ite_eq_right hnot,sub_zero,hpilot' _ hi',hpref x pilot _ (fun j hj => hpilot' j (hj.trans hi'))]
     rw [hs]
     exact h
   have htar (t : ℕ) (ht₀ : start ≤ t) (ht₁ : t ≤ stop) : |∑ i ∈ Finset.Ico start t, g i| ≤ V := by
@@ -133,7 +135,7 @@ theorem blindFiniteCentered_physical {m H N d : ℕ} (k : Fin m → ℕ) (F : �
     have hnot : stop ∉ C := fun H' => (lt_irrefl stop) (blindStageCopyTimes_bounds k F y start L R stop H').2
     have hs' : |f stop| ≤ 1 := by
       unfold f blindSignedMean
-      rw [if_neg hnot,sub_zero,abs_mul]
+      rw [ite_eq_right hnot,sub_zero,abs_mul]
       have hsign : |bitSign (y stop)| = 1 := by generalize y stop = a; fin_cases a <;> norm_num [bitSign]
       rw [hsign,mul_one]
       exact hcoeff _ _

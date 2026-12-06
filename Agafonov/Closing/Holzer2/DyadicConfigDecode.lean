@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussDyadicFields
-import Agafonov.Closing.Holzer2.DyadicConfigWord
+module
+public import Agafonov.Closing.Holzer2.BussDyadicFields
+public import Agafonov.Closing.Holzer2.DyadicConfigWord
+@[expose] public section
 
 /-!
 # Decode a dyadic configuration row by its fields
@@ -61,7 +63,7 @@ theorem dyadicConfigDecode_embed {k q n : ℕ} (s : LayerGapConfigSlot k q n) :
       subst x
       change dyadicConfigDecode k q n (dyadicConfigEmbedding k q n layerGapAcceptSlot) =
         some layerGapAcceptSlot
-      rw [dyadicConfigDecode, if_pos (dyadicConfigEmbedding_accept k q n)]
+      rw [dyadicConfigDecode, ite_eq_left (dyadicConfigEmbedding_accept k q n)]
   | inr x =>
       obtain ⟨c, buf, m⟩ := x
       let r := dyadicConfigEmbedding k q n (.inr (c, buf, m))
@@ -79,7 +81,7 @@ theorem dyadicConfigDecode_embed {k q n : ℕ} (s : LayerGapConfigSlot k q n) :
         funext fun i => Fin.ext (dyadicConfigEmbedding_buffer_bit c buf m i)
       have hm : dyadicPayloadMode v = m := Fin.ext (dyadicConfigEmbedding_mode_field c buf m)
       change dyadicConfigDecode k q n r = _
-      rw [dyadicConfigDecode, if_neg hz, dif_pos hv, hcfg, hb, hm]
+      rw [dyadicConfigDecode, ite_eq_right hz, dite_eq_left hv, hcfg, hb, hm]
 
 private theorem dyadicReassemble (v off width count : ℕ) :
     headRadixValue (2 ^ width) (fun i : Fin count =>
@@ -165,10 +167,10 @@ theorem dyadicConfigDecode_iff {k q n : ℕ} (r : Fin (dyadicConfigWidth k q n))
   · intro h
     unfold dyadicConfigDecode at h
     by_cases hz : r.val = 0
-    · rw [if_pos hz] at h
+    · rw [ite_eq_left hz] at h
       rw [← Option.some.inj h]
       exact Fin.ext ((dyadicConfigEmbedding_accept k q n).trans hz.symm)
-    · rw [if_neg hz] at h
+    · rw [ite_eq_right hz] at h
       dsimp only at h
       split at h
       · rename_i hv

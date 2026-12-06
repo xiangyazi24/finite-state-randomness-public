@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussStageSequence
+module
+public import Agafonov.Closing.Holzer2.BussStageSequence
+@[expose] public section
 
 /-!
 # A single tape instruction in a Buss stage sequence
@@ -13,7 +15,7 @@ open Agafonov.Holzer Agafonov.Holzer.Logspace
 
 variable {g t : ℕ} {α : Type}
 
-private abbrev TapeAction (g t : ℕ) :=
+abbrev TapeAction (g t : ℕ) :=
   (Fin (t + 2) → Option (Bool ⊕ Fin g)) → (Fin (t + 2) → Option (Bool ⊕ Fin g) × Move)
 
 /-- Execute one tape instruction, then stop while retaining the

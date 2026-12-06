@@ -1,7 +1,9 @@
-import Agafonov.Closing.StorGibbs.ReadScores
-import Agafonov.Closing.StorGibbs.LexComputability
-import Agafonov.Closing.StorGibbs.StorageCost
-import Agafonov.Algthermo.FiniteTurnControl
+module
+public import Agafonov.Closing.StorGibbs.ReadScores
+public import Agafonov.Closing.StorGibbs.LexComputability
+public import Agafonov.Closing.StorGibbs.StorageCost
+public import Agafonov.Algthermo.FiniteTurnControl
+@[expose] public section
 
 /-!
 # Late snapshots of a counter predictor
@@ -55,12 +57,15 @@ theorem mass_eq_one_of_stable_traces {C : Type} {M : Control C}
     ∀ n, mass M .late bet (prefixList x n) = 1 := by
   intro n
   unfold mass
-  rw [if_pos (defined_of_stable_traces cfg hstable htrace _)]
+  rw [ite_eq_left (defined_of_stable_traces cfg hstable htrace _)]
   apply Finset.prod_eq_one
   intro r _
   obtain ⟨t, ht⟩ := htrace (prefixList x n) r.val r.isLt.le
   rw [snapshot_eq_of_stable_trace M _ ht (hstable r.val)]
-  simp [prefixList, hw]
+  have hread : (prefixList x n).get r = x r.val :=
+    List.getElem_ofFn (f := fun i : Fin n => x i) r.isLt
+  simp only [Option.map_some, Option.getD_some, hread]
+  exact_mod_cast hw r.val
 
 /-- If every computable tape has a perfect two-counter predictor, the
 computable lexicographic normal tape witnesses the zero best constant. -/

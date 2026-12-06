@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorRestartFreshness
-import Agafonov.Closing.Heads.SelectorClockFootprint
-import Agafonov.Closing.Heads.StoppedReplayMass
+module
+public import Agafonov.Closing.Heads.SelectorRestartFreshness
+public import Agafonov.Closing.Heads.SelectorClockFootprint
+public import Agafonov.Closing.Heads.StoppedReplayMass
+@[expose] public section
 
 /-!
 # Conditional finite root law at synchronized paired rank boundaries

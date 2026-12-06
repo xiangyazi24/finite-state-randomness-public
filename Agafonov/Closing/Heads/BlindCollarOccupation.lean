@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindOccupation
-import Agafonov.Closing.Heads.BlindTransient
-import Agafonov.Closing.Heads.FairContinuation
+module
+public import Agafonov.Closing.Heads.BlindOccupation
+public import Agafonov.Closing.Heads.BlindTransient
+public import Agafonov.Closing.Heads.FairContinuation
+@[expose] public section
 
 /-!
 # Passing a transient collar before blind occupation tests

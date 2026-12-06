@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.RankSpans
-import Agafonov.Closing.Order.AffineQueries
+module
+public import Agafonov.Closing.Order.RankSpans
+public import Agafonov.Closing.Order.AffineQueries
+@[expose] public section
 
 /-!
 # Clearing denominators in affine rank patches

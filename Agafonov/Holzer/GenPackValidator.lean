@@ -1,6 +1,8 @@
-import Agafonov.Holzer.GenPackLayers
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.GenPackLayers
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -145,11 +147,11 @@ theorem holzerPackTestLayers_ready {α : Type} {N k b : ℕ}
             rcases List.mem_cons.mp hd with rfl | hd
             · exact hc
             · exact h d hd
-        simp only [holzerPackCheckPath, if_pos hc, exists_eq_left, he]
+        simp only [holzerPackCheckPath, ite_eq_left hc, exists_eq_left, he]
         exact ih
       · have ha : ¬ ∀ d ∈ c :: cs, holzerPackCheckPass x d :=
           fun h => hc (h c (List.mem_cons_self ..))
-        simp only [holzerPackCheckPath, if_neg hc, exists_eq_left, if_neg ha]
+        simp only [holzerPackCheckPath, ite_eq_right hc, exists_eq_left, ite_eq_right ha]
         exact holzerPackTestLayers_none x cs r
 
 theorem holzerPackTestLayers_det {α : Type} {N k b : ℕ}

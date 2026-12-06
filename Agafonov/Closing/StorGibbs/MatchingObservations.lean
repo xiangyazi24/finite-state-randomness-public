@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.CenteredStability
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Projection
+module
+public import Agafonov.Closing.StorGibbs.CenteredStability
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Projection
+@[expose] public section
 
 /-!
 # Matching presentations and reachable observations

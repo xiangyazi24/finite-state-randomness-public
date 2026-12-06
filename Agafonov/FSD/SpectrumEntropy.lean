@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.EnergyPressure
-import Agafonov.Kamae1973.CompleteDeterminism
+module
+public import Agafonov.Algthermo.EnergyPressure
+public import Agafonov.Kamae1973.CompleteDeterminism
+@[expose] public section
 
 /-!
 # Entropy of the cylinder law for the rational dimension spectrum
@@ -45,7 +47,7 @@ theorem spectrum_blockEntropy (r : ℝ) (μ : BlockFamily (Fin 2)) (k : ℕ)
     rw [h]
     unfold spectrumMass
     change Real.negMulLog (r * d + if z = z then 1 - r else 0) = _
-    rw [if_pos rfl, add_comm]
+    rw [ite_eq_left rfl, add_comm]
   have hother : ∀ w ∈ (Finset.univ : Finset (Fin k → Fin 2)).erase z,
       g w = Real.negMulLog (r * d) := by
     intro w hw
@@ -53,7 +55,7 @@ theorem spectrum_blockEntropy (r : ℝ) (μ : BlockFamily (Fin 2)) (k : ℕ)
     change Real.negMulLog (μ.law k w) = _
     rw [h]
     simp only [spectrumMass, ← show z = (fun _ : Fin k => (0 : Fin 2)) from rfl,
-      if_neg hwz, add_zero, d]
+      ite_eq_right hwz, add_zero, d]
   have hsum : (∑ w ∈ (Finset.univ : Finset (Fin k → Fin 2)).erase z, g w) =
       (2 ^ k - 1 : ℝ) * Real.negMulLog (r * d) := by
     rw [Finset.sum_congr rfl hother, Finset.sum_const, nsmul_eq_mul,
@@ -113,7 +115,7 @@ theorem dimension_of_spectrumMass (x : ℕ → Fin 2) (r : ℝ)
     {v | ∃ T μ, IsLimitProfile x T μ ∧ v = μ.entropyRate / Real.log 2}
   have hr (T : Set ℕ) (μ : BlockFamily (Fin 2)) (hμ : IsLimitProfile x T μ) :
       μ.entropyRate / Real.log 2 = r := by
-    haveI : NeBot (atTop ⊓ principal T) := Nat.cofinite_eq_atTop ▸ hμ.1.cofinite_inf_principal_neBot
+    have : NeBot (atTop ⊓ principal T) := Nat.cofinite_eq_atTop ▸ hμ.1.cofinite_inf_principal_neBot
     rw [spectrum_entropyRate r μ (fun k w =>
       tendsto_nhds_unique (hμ.2 k w) ((h k w).mono_left inf_le_left))]
     exact mul_div_cancel_right₀ _ (ne_of_gt (Real.log_pos (by norm_num)))

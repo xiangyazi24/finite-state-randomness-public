@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.SelectorRecurrentClass
-import Agafonov.Algthermo.AdaptiveStateDensity
-import Agafonov.AdaptiveEmbedding
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.Algthermo.SelectorRecurrentClass
+public import Agafonov.Algthermo.AdaptiveStateDensity
+public import Agafonov.AdaptiveEmbedding
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Positive lower speed of the gap clock
@@ -85,7 +87,9 @@ theorem trailerGap_eq_holdCount {b q : ℕ}
       calc
         _ = 0 := by
           rw [retained_succ]
-          simp [retained,trailerHoldMarker]
+          rw [retained_eq_natCount]
+          simp [trailerHoldMarker]
+          rfl
         _ = trailerGap G x 0 := rfl
   | succ n ih =>
       rw [retained_succ, ih, trailerGap_hold_step G x n]
@@ -94,8 +98,8 @@ theorem trailerGap_eq_holdCount {b q : ℕ}
         change (!(trailerAdvance G x n)) = true ↔ trailerAdvance G x n = false
         cases trailerAdvance G x n <;> simp
       by_cases h : trailerAdvance G x n = false
-      · rw [if_pos (hm.mpr h), if_pos h]
-      · rw [if_neg (fun hh => h (hm.mp hh)), if_neg h]
+      · rw [ite_eq_left (hm.mpr h), ite_eq_left h]
+      · rw [ite_eq_right (fun hh => h (hm.mp hh)), ite_eq_right h]
 
 /-- An unbounded gap contains hold steps arbitrarily late. -/
 theorem trailerHold_frequent_of_unboundedGap {b q : ℕ}

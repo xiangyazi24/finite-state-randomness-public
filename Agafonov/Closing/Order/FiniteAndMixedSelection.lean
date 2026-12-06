@@ -1,9 +1,11 @@
-import Agafonov.Closing.Order.RecurrentPhaseCover
-import Agafonov.Closing.Order.NonDeterministicPatch
-import Agafonov.Closing.Order.AffineGroupObstruction
-import Agafonov.Closing.Order.FinitePatchPreservation
-import Agafonov.Closing.Order.RankObstruction
-import Mathlib.NumberTheory.PrimeCounting
+module
+public import Agafonov.Closing.Order.RecurrentPhaseCover
+public import Agafonov.Closing.Order.NonDeterministicPatch
+public import Agafonov.Closing.Order.AffineGroupObstruction
+public import Agafonov.Closing.Order.FinitePatchPreservation
+public import Agafonov.Closing.Order.RankObstruction
+public import Mathlib.NumberTheory.PrimeCounting
+@[expose] public section
 
 /-!
 # Selection between positive finite affine orders
@@ -118,12 +120,12 @@ private theorem exists_prime_test (r : ℕ) (hr : 0 < r) :
   have hij' : i.val < j.val := hij
   have hj : j.val ≠ 0 := by omega
   unfold q
-  rw [if_neg hj]
+  rw [ite_eq_right hj]
   by_cases hi : i.val = 0
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     exact (Nat.prime_nth_prime _).one_lt
-  · rw [if_neg hi]
-    exact (Nat.nth_strictMono Nat.infinite_setOf_prime) (by omega)
+  · rw [ite_eq_right hi]
+    exact (Nat.nth_strictMono Nat.infinite_setOfPred_prime) (by omega)
 
 /-- A preserving selector at a positive finite source order and an
 output order at least two must have comparable ranks. -/

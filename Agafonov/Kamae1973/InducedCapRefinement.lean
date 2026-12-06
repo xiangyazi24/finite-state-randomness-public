@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.InducedCappedLaw
+module
+public import Agafonov.Kamae1973.InducedCappedLaw
+@[expose] public section
 
 /-!
 # Finite cap refinement for induced return laws
@@ -89,8 +91,8 @@ private theorem returnCapProbabilityFiber_summable
   intro d
   have hp := returnGapProbability_nonneg μ hρ d
   by_cases hd : returnGapCapTuple D d = w
-  · rw [if_pos hd, Real.norm_eq_abs, abs_of_nonneg hp]
-  · rw [if_neg hd, norm_zero]
+  · rw [ite_eq_left hd, Real.norm_eq_abs, abs_of_nonneg hp]
+  · rw [ite_eq_right hd, norm_zero]
     exact hp
 
 /-- A fixed real scalar can be inserted into a summable cap fiber,
@@ -112,8 +114,8 @@ private theorem returnCapWeightedFiber_summable
   intro d
   have hp := returnGapProbability_nonneg μ hρ d
   by_cases hd : returnGapCapTuple D d = w
-  · rw [if_pos hd, Real.norm_eq_abs, abs_mul, abs_of_nonneg hp]
-  · rw [if_neg hd, norm_zero]
+  · rw [ite_eq_left hd, Real.norm_eq_abs, abs_mul, abs_of_nonneg hp]
+  · rw [ite_eq_right hd, norm_zero]
     exact mul_nonneg (abs_nonneg (f w)) hp
 
 /-- The probability mass of one finite-cap fiber is its entry in

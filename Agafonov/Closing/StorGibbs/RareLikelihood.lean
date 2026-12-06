@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.GibbsSuppression
+module
+public import Agafonov.Closing.StorGibbs.GibbsSuppression
+@[expose] public section
 
 /-!
 # Likelihood convergence for suppressed parts of a presentation

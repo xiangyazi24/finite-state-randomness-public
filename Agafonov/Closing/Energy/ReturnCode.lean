@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.ReturnChannels
+module
+public import Agafonov.Algthermo.ReturnChannels
+@[expose] public section
 
 /-!
 # The first-return code
@@ -112,7 +114,7 @@ theorem firstReturn_greedy_factorization {b : ℕ} {v : List (Fin b)}
       (∀ y ∈ Y, FirstReturnWord v y) ∧
       (¬ ∃ u t, z = u ++ v ++ t) ∧ w = Y.flatten ++ z := by
   induction hn : w.length using Nat.strong_induction_on generalizing w with
-  | h n ih =>
+  | ind n ih =>
     by_cases hf : ∃ u t, w = u ++ v ++ t
     · obtain ⟨y, hy, t, ht⟩ := (marker_factor_iff_firstReturnPrefix v w).mp hf
       have hypos := List.length_pos_iff.mpr (firstReturnWord_ne_nil hv hy)

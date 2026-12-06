@@ -1,9 +1,19 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Measure.CompleteLattice
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Filter
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Module
+public import Mathlib.MeasureTheory.Measure.OuterMeasure
+public import Mathlib.MeasureTheory.Measure.Sum
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # A geometric tail for the occupancy of one lag band
@@ -71,7 +81,7 @@ theorem bandHitCount_mass_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
         exact mul_nonneg (hm w) (by positivity)
       _ = ∏ i, (1+p i) := bandHitCount_moment p
       _ ≤ ∏ i, (2 : ℝ)^(2*q) := by
-        apply Finset.prod_le_prod (fun i _ => by linarith [hp i])
+        apply Finset.prod_le_prod₀ (fun i _ => by linarith [hp i])
         intro i _
         have hln : (1/2 : ℝ) ≤ Real.log 2 := by
           have H := Real.log_le_sub_one_of_pos (by norm_num : 0 < (1/2 : ℝ))
@@ -96,7 +106,7 @@ theorem bandHitCount_mass_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     exact hsum
   have he : {ω | 2*q*n+t ≤ (bandHitCount (Y ω) : ℝ)} = ⋃ w ∈ B, {ω | Y ω = w} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · intro h
       exact ⟨Y ω,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,rfl⟩

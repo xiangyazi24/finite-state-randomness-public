@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FairWindowIndependence
-import Agafonov.Closing.Heads.SelectorDiscardForcing
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Closing.Heads.FairWindowIndependence
+public import Agafonov.Closing.Heads.SelectorDiscardForcing
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # Uniform logarithmic waiting windows
@@ -67,7 +69,7 @@ private theorem fairRoot_wordAvoid_mass {I : Type*} (addr : ℕ → I)
       prefixList (fun j => x (addr (a+i*L+j))) L ≠ W} =
       {x | (fun i => test i (fun j => x (addrBlock i j))) = fun _ => true} := by
     ext x
-    simp only [Set.mem_setOf_eq,funext_iff,test,decide_eq_true_eq,addrBlock,prefixList]
+    simp only [Set.mem_ofPred_eq,funext_iff,test,decide_eq_true_eq,addrBlock,prefixList]
     exact ⟨fun h i => h i.val i.isLt,fun h i hi => h ⟨i,hi⟩⟩
   rw [hE,fairRoot_window_test_product (fun _ => L) addrBlock hinj test]
   have hrow (i : Fin n) : fairRootLaw (Fin L) {u | test i u = true} =
@@ -134,7 +136,7 @@ theorem fairRoot_ae_wordMatch_window {I : Type*} (addr : ℕ → I) (ha : Functi
         exact he
       _ = _ := by ring
   have hnot := ae_eventually_notMem (μ := fairRootLaw I)
-    (ne_top_of_le_ne_top hsum.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hmass))
+    (ne_top_of_le_ne_top hsum.tsum_ofReal_ne_top (tsum_le_tsum hmass))
   filter_upwards [hnot] with x hx
   filter_upwards [hx] with j hj
   intro a ha'

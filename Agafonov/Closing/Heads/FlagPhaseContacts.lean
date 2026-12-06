@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FlagPhaseGeometry
-import Agafonov.Closing.Heads.FlaggedInputRate
-import Agafonov.Algthermo.SelectorLagBands
+module
+public import Agafonov.Closing.Heads.FlagPhaseGeometry
+public import Agafonov.Closing.Heads.FlaggedInputRate
+public import Agafonov.Algthermo.SelectorLagBands
+@[expose] public section
 
 /-!
 # Monotone trailer contacts within a copy phase
@@ -96,7 +98,7 @@ theorem flagPhase_near_count {q k : ℕ} (G : AdaptiveMultiheadGambler (Fin 2) (
         backwardFlagBand (copyFlags x) (N b) (2*(j+1)^6+2) H z w) ∧
       (flaggedExceptional copyLagSchedule G x (s+b) →
         ∃ i : Fin k, delay b ≤ tracker i b+w ∧ tracker i b ≤ delay b+w) := by
-    simpa only [delay,dif_pos hb] using Classical.choose_spec (hgeometry b hb)
+    simpa only [delay,dite_eq_left hb] using Classical.choose_spec (hgeometry b hb)
   have hrows (a T z : ℕ) (hT : a+T ≤ m) :
       (((Finset.Ico a (a+T)).filter
         (fun b => valid b ∧ z ≤ delay b ∧ delay b < z+4*w)).card : ℝ) ≤ r*T+e := by

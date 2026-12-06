@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.Kamae1973.BadSpanBounds
+module
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.Kamae1973.BadSpanBounds
+@[expose] public section
 
 /-!
 # Tightness of fixed rank displacements on affine clocks

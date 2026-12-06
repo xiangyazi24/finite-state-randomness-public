@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgLoopPadding
-import Mathlib.Data.Nat.Prime.Infinite
+module
+public import Agafonov.Holzer.UnaryAlgLoopPadding
+public import Mathlib.Data.Nat.Prime.Infinite
+@[expose] public section
 
 /-!
 # Main-loop contract for the unary hierarchy

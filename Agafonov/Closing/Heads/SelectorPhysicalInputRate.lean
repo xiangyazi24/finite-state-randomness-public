@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.SelectorStageUniformTests
-import Agafonov.Closing.Heads.SelectorStageBudgetLimit
-import Agafonov.Closing.Heads.SelectorStageCapitalRate
-import Agafonov.Closing.Heads.AdaptiveFamily
+module
+public import Agafonov.Closing.Heads.SelectorStageUniformTests
+public import Agafonov.Closing.Heads.SelectorStageBudgetLimit
+public import Agafonov.Closing.Heads.SelectorStageCapitalRate
+public import Agafonov.Closing.Heads.AdaptiveFamily
+@[expose] public section
 
 /-!
 # Full input logarithmic rates from the physical stage tests

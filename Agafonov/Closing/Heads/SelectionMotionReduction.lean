@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.ConstantGapWitness
-import Agafonov.Closing.Heads.SelectionCriterion
-import Agafonov.Algthermo.SelectorMotionCases
-import Agafonov.Algthermo.SemanticSelection
+module
+public import Agafonov.Closing.Heads.ConstantGapWitness
+public import Agafonov.Closing.Heads.SelectionCriterion
+public import Agafonov.Algthermo.SelectorMotionCases
+public import Agafonov.Algthermo.SemanticSelection
+@[expose] public section
 
 /-!
 # Movement cases in the prefix-preserving selection witness

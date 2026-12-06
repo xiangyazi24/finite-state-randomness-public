@@ -1,9 +1,11 @@
-import Agafonov.Wall1949.WallClassThreeDivision
-import Agafonov.Wall1949.WallTranslationMetric
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.Rat.Cast.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallClassThreeDivision
+public import Agafonov.Wall1949.WallTranslationMetric
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.Rat.Cast.Defs
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Rational operations on Wall's Class III

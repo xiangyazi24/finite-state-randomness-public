@@ -1,4 +1,6 @@
-import Agafonov.Becher.A3Records
+module
+public import Agafonov.Becher.A3Records
+@[expose] public section
 
 /-!
 # Finite previews for heterogeneous serial schedules
@@ -148,7 +150,7 @@ private theorem preview_average_congr {a k : ℕ}
     previewAverage F = previewAverage G :=
   congrArg (previewAverage (a := a) (k := k)) (funext h)
 
-private def previewRowScore {a b q : ℕ} (M : CompleteDriver a b (Fin q))
+def previewRowScore {a b q : ℕ} (M : CompleteDriver a b (Fin q))
     (score : Fin q × (Fin a ⊕ Fin b) → ℝ) (p : Fin q) : ℝ :=
   match M.table p with
   | .inl _ => (∑ c : Fin a, score (p,.inl c))/(a : ℝ)

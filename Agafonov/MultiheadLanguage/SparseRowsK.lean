@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.SparseWordK
+module
+public import Agafonov.MultiheadLanguage.SparseWordK
+@[expose] public section
 
 /-!
 # Row readback for the sparse words
@@ -38,10 +40,10 @@ theorem paint_scale {d : ℕ} (l c : ℕ) (hc : 0 < c)
     have he : (p - c * l) / c = (p / c - l) / 1 := by
       rw [Nat.div_one]
       omega
-    simp only [paint, if_pos hp, if_pos hp', he]
+    simp only [paint, ite_eq_left hp, ite_eq_left hp', he]
   · have hp' : ¬ (l ≤ p / c ∧ p / c < l + 1 * d) :=
       fun hh => hp ⟨ha.mpr hh.1, hb.mpr hh.2⟩
-    simp only [paint, if_neg hp, if_neg hp']
+    simp only [paint, ite_eq_right hp, ite_eq_right hp']
 
 def paintedRow {d : ℕ} (n l c : ℕ) (z : Fin d → Bool) : List (Fin 3) :=
   List.ofFn (fun p : Fin n => paint l c z p.val)
@@ -49,7 +51,7 @@ def paintedRow {d : ℕ} (n l c : ℕ) (z : Fin d → Bool) : List (Fin 3) :=
 theorem paintedRow_getD {d : ℕ} (n l c : ℕ) (z : Fin d → Bool)
     (p : ℕ) (hp : p < n) :
     (paintedRow n l c z).getD p 2 = paint l c z p := by
-  simp only [paintedRow, List.getD_eq_getElem?_getD, List.getElem?_ofFn, dif_pos hp,
+  simp only [paintedRow, List.getD_eq_getElem?_getD, List.getElem?_ofFn, dite_eq_left hp,
     Option.getD_some]
 
 theorem scale_paintedRow {d : ℕ} (n l c : ℕ) (hn : 0 < n) (hc : 0 < c)
@@ -76,7 +78,7 @@ theorem paintedRow_injective {d : ℕ} (n l c : ℕ) (hc : 0 < c)
     rw [Nat.add_sub_cancel_left, Nat.mul_div_cancel_left _ hc]
   have hget := congrArg (fun w : List (Fin 3) => w.getD p 2) he
   rw [paintedRow_getD n l c z p hp, paintedRow_getD n l c z' p hp] at hget
-  simp only [paint, if_pos hinside, hidx, payload, dif_pos j.isLt] at hget
+  simp only [paint, ite_eq_left hinside, hidx, payload, dite_eq_left j.isLt] at hget
   exact bitLetter_injective hget
 
 /-! The base, length, and local paint offset of every designated row. -/
@@ -110,7 +112,7 @@ def rows (K d : ℕ) (zx zy : Bits K d) (side : Bool) (j : ℕ) : List (Fin 3) :
 theorem rows_at (K d : ℕ) (zx zy : Bits K d) (side : Bool)
     (j : ℕ) (hj : j < r K) :
     rows K d zx zy side j = row K d zx zy (side, ⟨j, hj⟩) := by
-  simp only [rows, dif_pos hj]
+  simp only [rows, dite_eq_left hj]
 
 theorem row_length (K d : ℕ) (zx zy : Bits K d) (s : Tag K) :
     (row K d zx zy s).length = span K d s := by
@@ -123,16 +125,16 @@ theorem left_eq_base (K d : ℕ) (hK : 3 ≤ K) (s : Tag K) :
   · by_cases hz : i.val = 0
     · simp [left, start, base, offset, xStart, hz]
     · by_cases hm : i.val ≤ m K
-      · simp only [left, start, Bool.false_eq_true, if_false, base, offset, if_neg hz,
-          if_pos hm, xStart]
+      · simp only [left, start, Bool.false_eq_true, ite_false, base, offset, ite_eq_right hz,
+          ite_eq_left hm, xStart]
         ring
       · have hs := x_scaled_formula K i.val hK i.isLt (Nat.lt_of_not_ge hm)
-        simp only [left, start, Bool.false_eq_true, if_false, base, offset, if_neg hz,
-          if_neg hm, hs]
+        simp only [left, start, Bool.false_eq_true, ite_false, base, offset, ite_eq_right hz,
+          ite_eq_right hm, hs]
         ring
   · by_cases hz : i.val = 0
     · simp [left, start, base, offset, yStart, hz]
-    · simp only [left, start, if_true, base, offset, yStart, if_neg hz]
+    · simp only [left, start, ite_true, base, offset, yStart, ite_eq_right hz]
       ring
 
 theorem x_base_span (K d : ℕ) (hK : 3 ≤ K) (i : Fin (r K)) :
@@ -144,7 +146,7 @@ theorem x_base_span (K d : ℕ) (hK : 3 ≤ K) (i : Fin (r K)) :
       rw [Y_eq]
       omega
     have hmul := Nat.mul_le_mul_right d (hle.trans hc)
-    simp only [base, span, Bool.false_eq_true, if_false, if_pos hm]
+    simp only [base, span, Bool.false_eq_true, ite_false, ite_eq_left hm]
     rw [Nat.mul_add, Nat.mul_one, Nat.add_mul] at hmul
     exact hmul
   · have hr := r_eq K hK
@@ -160,7 +162,7 @@ theorem y_base_span (K d : ℕ) (i : Fin (r K)) :
     base K d (true, i) + span K d (true, i) = len K d := by
   by_cases hz : i.val = 0
   · simp [base, span, hz]
-  · simp only [base, span, if_true, if_neg hz, len, total_eq, Nat.add_mul]
+  · simp only [base, span, ite_true, ite_eq_right hz, len, total_eq, Nat.add_mul]
 
 theorem row_end_le (K d : ℕ) (hK : 3 ≤ K) (s : Tag K) :
     base K d s + span K d s ≤ len K d := by
@@ -204,7 +206,7 @@ theorem no_other_track (K d : ℕ) (hK : 3 ≤ K) (s t : Tag K) (p : ℕ)
     · simp [tr, hz] at he
     · have hx := Nat.mul_le_mul_right d (x_end_le_Y K i.val hK i.isLt)
       change xStart K i.val * d ≤ p ∧ p < (xStart K i.val + xWidth K i.val) * d at ht
-      simp only [base, if_true, if_neg hz] at hl
+      simp only [base, ite_true, ite_eq_right hz] at hl
       omega
   · rfl
 
@@ -584,11 +586,11 @@ theorem word_mem_of_pairs (K d : ℕ) (hK : 3 ≤ K) (hd : 0 < d)
     let s : Tag K := (false, ⟨m K + j, hjr⟩)
     have hb : base K d s =
         2 * (a K * d) * (1 + j * (j - 1) / 2) := by
-      simp only [s, base, Bool.false_eq_true, if_false, if_neg hm,
+      simp only [s, base, Bool.false_eq_true, ite_false, ite_eq_right hm,
         Nat.add_sub_cancel_left]
       rw [actualOrigin]
     have htop : base K d s + span K d s = Y K * d := by
-      simp only [s, base, span, Bool.false_eq_true, if_false, if_neg hm,
+      simp only [s, base, span, Bool.false_eq_true, ite_false, ite_eq_right hm,
         Nat.add_sub_cancel_left]
       calc
         origin K j * d + B K * d * coeff K j =

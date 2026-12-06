@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussEdgeNumberStages
+module
+public import Agafonov.Closing.Holzer2.BussEdgeNumberStages
+@[expose] public section
 
 /-!
 # Set up the dyadic edge oracle workspace
@@ -73,11 +75,11 @@ theorem edgeStepLeft_run (dst : Fin (t + 2)) (w : List Bool) (time : ℕ)
     rw [hhead, hcells]
   exact edgeSetup_single S w candidate time 1 before _ z hr hb hlast
 
-private def edgePrepareMirrors (T : BussEdgePlacement k t) : BussStage (BussEdgeMemory k q) 1 t :=
+def edgePrepareMirrors (T : BussEdgePlacement k t) : BussStage (BussEdgeMemory k q) 1 t :=
   bussSingleAction (fun seen i =>
     (if i = T.copyMirror ∨ i = T.queryMirror then some (.inr 0) else seen i, .stay))
 
-private def edgeResetIndex (T : BussEdgePlacement k t) : BussStage (BussEdgeMemory k q) 1 t :=
+def edgeResetIndex (T : BussEdgePlacement k t) : BussStage (BussEdgeMemory k q) 1 t :=
   let E := (Equiv.swap (0 : Fin (t + 2)) T.savedRuler).toEmbedding
   let F := BussRoutine.ofMachine (bussRulerMove 1 T.savedRuler .left)
   edgeOrdinaryStage (F.embedTapes E)
@@ -217,12 +219,12 @@ theorem bussEdgeSetupStages_run (T : BussEdgePlacement k t) (e : ℕ) (w : List 
       change Function.update z.head 0 0 i =
         (if i = 0 then 0 else if i = T.savedRuler then e + 1 else before.heads i)
       by_cases h : i = 0
-      · rw [if_pos h, h, Function.update_self]
-      · rw [Function.update_of_ne h, if_neg h]
+      · rw [ite_eq_left h, h, Function.update_self]
+      · rw [Function.update_of_ne h, ite_eq_right h]
         by_cases hs' : i = T.savedRuler
-        · rw [if_pos hs', hs']
+        · rw [ite_eq_left hs', hs']
           exact hd
-        · rw [if_neg hs']
+        · rw [ite_eq_right hs']
           exact hframe i h hs'
     · funext i
       by_cases h : i = T.savedRuler
@@ -232,17 +234,17 @@ theorem bussEdgeSetupStages_run (T : BussEdgePlacement k t) (e : ℕ) (w : List 
         change Function.update (next.cells T.savedRuler) (next.heads T.savedRuler)
           (if T.savedRuler = T.copyMirror ∨ T.savedRuler = T.queryMirror then some (.inr 0)
             else next.cells T.savedRuler (next.heads T.savedRuler)) = _
-        rw [if_neg hm, Function.update_eq_self, if_pos rfl]
+        rw [ite_eq_right hm, Function.update_eq_self, ite_eq_left rfl]
         exact hds
       · change Function.update (next.cells i) (next.heads i)
           (if i = T.copyMirror ∨ i = T.queryMirror then some (.inr 0)
             else next.cells i (next.heads i)) = _
         by_cases hm : i = T.copyMirror ∨ i = T.queryMirror
         · obtain ⟨hp, hs'⟩ := hmirror i hm
-          simp only [if_pos hm, if_neg h, hp, hs']
+          simp only [ite_eq_left hm, ite_eq_right h, hp, hs']
           funext j
           by_cases hj : j = 0 <;> simp [hj, bussRulerMirrorTape]
-        · simp only [if_neg h, if_neg hm, Function.update_eq_self]
+        · simp only [ite_eq_right h, ite_eq_right hm, Function.update_eq_self]
           exact hcframe i h
   let after : BussStagePlacement (BussEdgeMemory k q) 1 t :=
     ⟨before.data,

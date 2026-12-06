@@ -1,8 +1,10 @@
-import Agafonov.Wall1949.WallOVMetricStatements
-import Agafonov.Wall1949.WallOVResonance
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+public import Agafonov.Wall1949.WallOVMetricStatements
+public import Agafonov.Wall1949.WallOVResonance
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 /-!
 # Nonresonant Fourier estimates for the Wall products
@@ -273,7 +275,7 @@ theorem patternFreq_scaled_signed {β : ℝ} (hβ : β ≠ 0) {J : ℕ}
     apply tsum_eq_sum
     intro j hj
     have hj' : ¬ j < J+1 := fun h => hj (Finset.mem_range.mpr h)
-    simp only [signedTerm, τ, dif_neg hj', Int.cast_zero, zero_mul]
+    simp only [signedTerm, τ, dite_eq_right hj', Int.cast_zero, zero_mul]
   let f : ℕ → ℝ := fun j =>
     if hj : j < J+1 then (digitInt (σ ⟨j,hj⟩) : ℝ)*β^j else 0
   have hf : (∑ j ∈ Finset.range (J+1), f j) = patternFreq β σ := by
@@ -281,7 +283,7 @@ theorem patternFreq_scaled_signed {β : ℝ} (hβ : β ≠ 0) {J : ℕ}
     rw [← Fin.sum_univ_eq_sum_range f]
     apply Finset.sum_congr rfl
     intro j _
-    simp only [f, dif_pos j.isLt]
+    simp only [f, dite_eq_left j.isLt]
   rw [hfin, Finset.sum_mul, ← hf, ← Finset.sum_range_reflect f (J+1), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
@@ -289,7 +291,7 @@ theorem patternFreq_scaled_signed {β : ℝ} (hβ : β ≠ 0) {J : ℕ}
   have hj'' : J-j < J+1 := by omega
   have hcast : (J : ℤ) - (n : ℤ) - (j : ℤ) + (n : ℤ) =
       ((J-j : ℕ) : ℤ) := by omega
-  simp only [signedTerm, τ, dif_pos hj', f, Nat.add_sub_cancel, dif_pos hj'']
+  simp only [signedTerm, τ, dite_eq_left hj', f, Nat.add_sub_cancel, dite_eq_left hj'']
   push_cast
   rw [mul_assoc, ← zpow_natCast β n, ← zpow_add₀ hβ, hcast, zpow_natCast]
   ring
@@ -440,7 +442,7 @@ theorem integer_pattern_separation {β : ℝ} (b : ℕ) (h : ℤ) (n m : ℕ)
   have hσ : IsSigned σ := by
     intro j
     by_cases hj : j < J
-    · simp only [σ,dif_pos hj]
+    · simp only [σ,dite_eq_left hj]
       rcases ha with rfl | rfl <;>
         rcases digit_isSigned (s ⟨j+1,by omega⟩) with he|he|he <;> simp [he]
     · simp [σ,hj]
@@ -459,7 +461,7 @@ theorem integer_pattern_separation {β : ℝ} (b : ℕ) (h : ℤ) (n m : ℕ)
     · rw [← Fin.sum_univ_eq_sum_range (fun j : ℕ => (σ j : ℝ)*β^(j+1))]
       apply Finset.sum_congr rfl
       intro j _
-      simp only [σ, dif_pos j.isLt, Int.cast_mul, Fin.val_succ]
+      simp only [σ, dite_eq_left j.isLt, Int.cast_mul, Fin.val_succ]
       have E : (⟨j.val+1,by omega⟩ : Fin (J+1))=j.succ := Fin.ext rfl
       rw [E]
       ring

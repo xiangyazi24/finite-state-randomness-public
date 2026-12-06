@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NormalOutput
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.Algthermo.NormalOutput
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-!
 # Exact selected-window decomposition
@@ -207,22 +209,22 @@ theorem selectedWindowSum_at_rank {e : ℕ → ℕ} (he : StrictMono e)
       if e (t+k)<e t+L then selectedRankTerm e x w t else 0 := by
   classical
   by_cases hs : e (t+k)<e t+L
-  · rw [if_pos hs,Finset.sum_eq_single (selectedOffsets he t k L hs)]
+  · rw [ite_eq_left hs,Finset.sum_eq_single (selectedOffsets he t k L hs)]
     · unfold selectedWindowTerm
-      rw [if_pos (shortOffsetMatch_canonical he hs)]
+      rw [ite_eq_left (shortOffsetMatch_canonical he hs)]
       unfold selectedRankTerm
       congr 1
       funext i
       exact congrArg x (shortOffsetMatch_rank he _ (shortOffsetMatch_canonical he hs) i)
     · intro d _ hd
       unfold selectedWindowTerm
-      exact if_neg (fun hmatch => hd (shortOffsetMatch_unique he hs d hmatch))
+      exact ite_eq_right (fun hmatch => hd (shortOffsetMatch_unique he hs d hmatch))
     · simp
-  · rw [if_neg hs]
+  · rw [ite_eq_right hs]
     apply Finset.sum_eq_zero
     intro d _
     unfold selectedWindowTerm
-    exact if_neg (fun hmatch => hs (shortOffsetMatch_short he d hmatch))
+    exact ite_eq_right (fun hmatch => hs (shortOffsetMatch_short he d hmatch))
 
 /-- The complete finite tuple sum below a physical cutoff is exactly
 the centered rank sum with long starts discarded. -/
@@ -239,7 +241,7 @@ theorem selectedWindowSum_at_cutoff {e : ℕ → ℕ} (he : StrictMono e)
     apply Finset.sum_eq_zero
     intro d _
     unfold selectedWindowTerm
-    exact if_neg (fun hm => hn (shortOffsetMatch_start d hm))
+    exact ite_eq_right (fun hm => hn (shortOffsetMatch_start d hm))
   calc
     _ = ∑ n ∈ (Finset.range (e M)).filter
         (fun n => Kamae1973.rangeIndicator e n=true), F n := by
@@ -247,8 +249,8 @@ theorem selectedWindowSum_at_cutoff {e : ℕ → ℕ} (he : StrictMono e)
       apply Finset.sum_congr rfl
       intro n _
       by_cases hn : Kamae1973.rangeIndicator e n=true
-      · rw [if_pos hn]
-      · rw [if_neg hn]
+      · rw [ite_eq_left hn]
+      · rw [ite_eq_right hn]
         exact hz n hn
     _ = ∑ t ∈ Finset.range M, F (e t) := by
       rw [selectedRange_filter he M]

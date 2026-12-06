@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.QuotaMacroCompiler
-import Agafonov.Algthermo.AffinePhaseExtraction
-import Agafonov.Algthermo.PairProfileObservations
-import Agafonov.Algthermo.UniformProjection
+module
+public import Agafonov.Algthermo.QuotaMacroCompiler
+public import Agafonov.Algthermo.AffinePhaseExtraction
+public import Agafonov.Algthermo.PairProfileObservations
+public import Agafonov.Algthermo.UniformProjection
+@[expose] public section
 
 /-!
 # Affine rank tests from normal macro streams
@@ -45,8 +47,8 @@ theorem quotaFrequency_removeShift (P Q : ℕ → Prop) (m : ℕ)
       rw [Nat.add_comm m t]
       exact he t
     by_cases hq : Q t
-    · rw [if_pos (ht.mpr hq), if_pos hq]
-    · rw [if_neg (fun hp => hq (ht.mp hp)), if_neg hq]
+    · rw [ite_eq_left (ht.mpr hq), ite_eq_left hq]
+    · rw [ite_eq_right (fun hp => hq (ht.mp hp)), ite_eq_right hq]
   have hsplit' : count P (m+n)=count P n+
       ∑ t ∈ Finset.range m,(if P (n+t) then 1 else 0 : ℕ) := by
     dsimp only [count]
@@ -144,7 +146,7 @@ theorem quotaEncodedWindow_projection {b : ℕ} (hb : 0 < b)
       (fun j : A => C (t+(slot j).1.val) (slot j).2)=a)) atTop
       (𝓝 (((b : ℝ)^Fintype.card A)⁻¹)) := by
   classical
-  letI : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
   let W : ℕ → (Fin m × I) → Fin b := fun t z => C (t+z.1.val) z.2
   have H (w : Fin m × I → Fin b) :
       Tendsto (frequency (fun t => W t=w)) atTop
@@ -163,8 +165,8 @@ theorem quotaEncodedWindow_projection {b : ℕ} (hb : 0 < b)
         apply Finset.sum_congr rfl
         intro w _
         by_cases hw : w ∘ slot=a
-        · simp only [if_pos hw]
-        · simp only [if_neg hw]
+        · simp only [ite_eq_left hw]
+        · simp only [ite_eq_right hw]
       _ = _ := (observed_frequency_eq_pushforward W (fun w => w ∘ slot) a N).symm
   simp only [E,Fintype.card_fin,one_div] at ht
   exact ht

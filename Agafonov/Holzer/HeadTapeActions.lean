@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadTapeEncoding
+module
+public import Agafonov.Holzer.HeadTapeEncoding
+@[expose] public section
 
 /-!
 # Work-tape stack identities for one action

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgStepA
-import Agafonov.Holzer.UnaryAlgIter
+module
+public import Agafonov.Holzer.UnaryAlgStepA
+public import Agafonov.Holzer.UnaryAlgIter
+@[expose] public section
 
 /-!
 # Frame bookkeeping and primitive commands for the slot passes (Theorem 17, register layer)

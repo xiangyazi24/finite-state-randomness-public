@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.SelectorGridCapital
-import Agafonov.Closing.Heads.SelectorGridLagGeometry
-import Agafonov.Closing.Heads.SelectorPhaseOccupancy
-import Agafonov.Algthermo.SelectorLagBands
+module
+public import Agafonov.Closing.Heads.SelectorGridCapital
+public import Agafonov.Closing.Heads.SelectorGridLagGeometry
+public import Agafonov.Closing.Heads.SelectorPhaseOccupancy
+public import Agafonov.Algthermo.SelectorLagBands
+@[expose] public section
 
 /-!
 # Counting near blocks in a selector phase
@@ -117,7 +119,7 @@ theorem selectorPhaseRegular_near_count {q r k : ℕ} (S : Selector (Fin 2) (Fin
   have hhit (b : ℕ) (h : valid b) (z w : ℕ) (hlo : z ≤ delay b) (hhi : delay b < z+w) :
       x ∈ selectorLagRow S s selectorCycleLag (selectorPhaseLagStart j)
         (selectorPhaseRegular j) g z w (a+b) := by
-    rw [selectorLagRow,if_pos h.2]
+    rw [selectorLagRow,ite_eq_left h.2]
     exact ⟨delay b,hlo,hhi,selectorPosition_pairLag S s selectorCycleLag x hP (R b) g (hrank b h)⟩
   have hcontact (b : ℕ) (h : valid b) (hbad : ¬ selectorCycleBlockGood S initial G x (a+b)) :
       ∃ i, delay b ≤ gap i b+W ∧ gap i b ≤ delay b+W := by

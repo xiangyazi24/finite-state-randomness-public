@@ -1,6 +1,8 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Inverting a common retained-count drift

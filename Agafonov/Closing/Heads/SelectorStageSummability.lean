@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorGeometricScales
-import Agafonov.Closing.Heads.FairRootCylinders
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.SelectorGeometricScales
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Summable exceptional events on geometric stages
@@ -24,7 +26,7 @@ private theorem selectorEventually_ae_notMem (E : ℕ → Set (ℕ → Fin 2))
   let F (j : ℕ) := E (j+J)
   have H : Summable (fun j : ℕ => f (j+J)) := (summable_nat_add_iff J).mpr hf
   have hsum : (∑' j, fairRootLaw ℕ (F j)) ≠ ∞ := ne_top_of_le_ne_top H.tsum_ofReal_ne_top
-    (ENNReal.tsum_le_tsum (fun j => hJ (j+J) (Nat.le_add_left _ _)))
+    (tsum_le_tsum (fun j => hJ (j+J) (Nat.le_add_left _ _)))
   filter_upwards [ae_eventually_notMem (μ := fairRootLaw ℕ) hsum] with raw hraw
   obtain ⟨n,hn⟩ := eventually_atTop.mp hraw
   filter_upwards [eventually_ge_atTop (n+J)] with j hj

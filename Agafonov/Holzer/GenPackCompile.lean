@@ -1,9 +1,12 @@
-import Agafonov.Holzer.GenPackVirtual
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Tauto
+module
+public import Agafonov.Holzer.GenPackVirtual
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Virtual tuple-query compilation
@@ -19,7 +22,7 @@ namespace Agafonov.Holzer
 
 noncomputable section
 
-private inductive PackNode (α : Type) (n : ℕ) (S : Type) where
+inductive PackNode (α : Type) (n : ℕ) (S : Type) where
   | query (i : Fin n) (f : α → S)
   | split (l r : S)
   | relay (r : S)
@@ -36,7 +39,7 @@ private def packDet {α : Type} {n : ℕ} {S : Type} (v : PackNode α n S) : Pro
   | .split _ _ => False
   | _ => True
 
-private abbrev PackLayer (α : Type) (n : ℕ) (S : Type) := S → PackNode α n S
+abbrev PackLayer (α : Type) (n : ℕ) (S : Type) := S → PackNode α n S
 
 private def packPath {α : Type} {n : ℕ} {S : Type} (x : Fin n → α) :
     List (PackLayer α n S) → S → S → Prop
@@ -75,7 +78,7 @@ private theorem pack_path_append {α : Type} {n : ℕ} {S : Type} (x : Fin n →
       · rintro ⟨u,⟨v,hv,hu⟩,hg⟩
         exact ⟨v,hv,(ih v).mpr ⟨u,hu,hg⟩⟩
 
-private def packNumberNode {α : Type} {n : ℕ} {S : Type} [Fintype S]
+def packNumberNode {α : Type} {n : ℕ} {S : Type} [Fintype S]
     (v : PackNode α n S) : HolzerGenNode α n (Fintype.card S) :=
   match v with
   | .query i f => .query i (fun a => Fintype.equivFin S (f a))
@@ -91,7 +94,7 @@ private theorem pack_number_step {α : Type} {n : ℕ} {S : Type} [Fintype S]
   | split l u => simp [packNumberNode,HolzerGenBranchStep,packStep]
   | relay u => simp [packNumberNode,HolzerGenBranchStep,packStep]
 
-private def packNumberProgram {α : Type} {n : ℕ} {S : Type} [Fintype S]
+def packNumberProgram {α : Type} {n : ℕ} {S : Type} [Fintype S]
     (fs : List (PackLayer α n S)) (s : S) (F : S → Prop) : HolzerGenProgram α n := by
   classical
   exact ⟨Fintype.card S,fs.length,Fintype.equivFin S s,
@@ -175,23 +178,23 @@ private theorem pack_number_det {α : Type} {n : ℕ} {S : Type} [Fintype S]
   | split l r => exact hv
   | relay r => trivial
 
-private abbrev PackBuffer (α : Type) (k : ℕ) :=
+abbrev PackBuffer (α : Type) (k : ℕ) :=
   Fin k → HolzerVirtualSymbol α
 
-private abbrev PackWork (α : Type) (k b : ℕ) :=
+abbrev PackWork (α : Type) (k b : ℕ) :=
   Fin b × PackBuffer α k
 
-private def packClear (α : Type) (k : ℕ) : PackBuffer α k :=
+def packClear (α : Type) (k : ℕ) : PackBuffer α k :=
   fun _ => none
 
-private def packReady {α : Type} {k b : ℕ} (s : Fin b) : PackWork α k b :=
+def packReady {α : Type} {k b : ℕ} (s : Fin b) : PackWork α k b :=
   (s,packClear α k)
 
-private def packPut {α : Type} {k : ℕ} (v : PackBuffer α k)
+def packPut {α : Type} {k : ℕ} (v : PackBuffer α k)
     (i : Fin k) (a : HolzerVirtualSymbol α) : PackBuffer α k :=
   fun j => if j = i then a else v j
 
-private def packNodeAddress {α : Type} {k n b : ℕ}
+def packNodeAddress {α : Type} {k n b : ℕ}
     (v : HolzerGenNode (HolzerTupleAlphabet α k) ((n+2)^k) b)
     (i : Fin k) : Fin (n+2) :=
   match v with
@@ -203,7 +206,7 @@ private def packObserved {α : Type} {k n b : ℕ} (x : Fin n → α)
     (v : HolzerGenNode (HolzerTupleAlphabet α k) ((n+2)^k) b) : PackBuffer α k :=
   fun i => holzerVirtualRead x (packNodeAddress v i)
 
-private def packReadAt {α : Type} {k n b : ℕ} (p : Fin (n+2))
+def packReadAt {α : Type} {k n b : ℕ} (p : Fin (n+2))
     (i : Fin k) (z : PackWork α k b) : PackNode α n (PackWork α k b) :=
   if h : 0 < p.val ∧ p.val < n+1 then
     .query ⟨p.val-1,by omega⟩ (fun a => (z.1,packPut z.2 i (some (some a))))
@@ -215,13 +218,13 @@ private theorem pack_read_at {α : Type} {k n b : ℕ} (x : Fin n → α)
     packStep x (packReadAt p i (s,v)) z ↔
       z = (s,packPut v i (holzerVirtualRead x p)) := by
   by_cases h : 0 < p.val ∧ p.val < n+1
-  · simp only [packReadAt,holzerVirtualRead,dif_pos h,packStep]
-  · simp only [packReadAt,holzerVirtualRead,dif_neg h,packStep]
+  · simp only [packReadAt,holzerVirtualRead,dite_eq_left h,packStep]
+  · simp only [packReadAt,holzerVirtualRead,dite_eq_right h,packStep]
 
-private abbrev PackSourceLayer (α : Type) (k n b : ℕ) :=
+abbrev PackSourceLayer (α : Type) (k n b : ℕ) :=
   Fin b → HolzerGenNode (HolzerTupleAlphabet α k) ((n+2)^k) b
 
-private def packReadLayer {α : Type} {k n b : ℕ}
+def packReadLayer {α : Type} {k n b : ℕ}
     (f : PackSourceLayer α k n b) (i : Fin k) :
     PackLayer α n (PackWork α k b) :=
   fun z => packReadAt (packNodeAddress (f z.1) i) i z
@@ -262,9 +265,9 @@ private theorem pack_read_value {α : Type} {k : ℕ}
       · simp [hj]
       · by_cases he : j = i <;> simp [packPut,hj,he]
 
-private def packHeadList (k : ℕ) : List (Fin k) := List.ofFn id
+def packHeadList (k : ℕ) : List (Fin k) := List.ofFn id
 
-private def packReads {α : Type} {k n b : ℕ}
+def packReads {α : Type} {k n b : ℕ}
     (f : PackSourceLayer α k n b) : List (PackLayer α n (PackWork α k b)) :=
   (packHeadList k).map (packReadLayer f)
 
@@ -277,11 +280,11 @@ private theorem pack_reads_path {α : Type} {k n b : ℕ} (x : Fin n → α)
     funext j
     rw [pack_read_value]
     have hj : j ∈ packHeadList k := List.mem_ofFn.mpr ⟨j,rfl⟩
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
   unfold packReads
   rw [pack_read_many,he]
 
-private def packCommit {α : Type} {k n b : ℕ}
+def packCommit {α : Type} {k n b : ℕ}
     (f : PackSourceLayer α k n b) : PackLayer α n (PackWork α k b) :=
   fun z => match f z.1 with
     | .query _ g => .relay (packReady (g (fun i => holzerVirtualDecode (z.2 i))))
@@ -322,7 +325,7 @@ private theorem pack_commit_path {α : Type} {k n b : ℕ} (x : Fin n → α)
       · rintro ⟨hv,hr⟩
         exact Prod.ext hr hv
 
-private def packMacro {α : Type} {k n b : ℕ}
+def packMacro {α : Type} {k n b : ℕ}
     (f : PackSourceLayer α k n b) : List (PackLayer α n (PackWork α k b)) :=
   packReads f ++ [packCommit f]
 
@@ -372,7 +375,7 @@ private theorem pack_macro_det {α : Type} {k n b : ℕ}
     | split l r => exact hs
     | relay r => trivial
 
-private def packLayers {α : Type} {k n : ℕ}
+def packLayers {α : Type} {k n : ℕ}
     (B : HolzerGenProgram (HolzerTupleAlphabet α k) ((n+2)^k)) :
     ℕ → List (PackLayer α n (PackWork α k B.width))
   | 0 => []
@@ -395,7 +398,7 @@ private theorem pack_prefix {α : Type} {k n : ℕ} (x : Fin n → α)
         exact Prod.ext hs hv
   | succ t ih =>
       have hlt : t < B.depth := ht
-      rw [packLayers,dif_pos hlt,pack_path_append]
+      rw [packLayers,dite_eq_left hlt,pack_path_append]
       constructor
       · rintro ⟨u,hu,hm⟩
         obtain ⟨_,hr⟩ := (ih (by omega) u).mp hu
@@ -413,7 +416,7 @@ private theorem pack_layers_length {α : Type} {k n : ℕ}
   | zero => simp [packLayers]
   | succ t ih =>
       have hlt : t < B.depth := ht
-      rw [packLayers,dif_pos hlt,List.length_append,ih (by omega),
+      rw [packLayers,dite_eq_left hlt,List.length_append,ih (by omega),
         pack_macro_length,Nat.succ_mul]
 
 private theorem pack_layers_det {α : Type} {k n : ℕ}
@@ -428,7 +431,7 @@ private theorem pack_layers_det {α : Type} {k n : ℕ}
   | succ t ih =>
       have hlt : t < B.depth := ht
       intro f hf
-      rw [packLayers,dif_pos hlt,List.mem_append] at hf
+      rw [packLayers,dite_eq_left hlt,List.mem_append] at hf
       exact hf.elim (ih (by omega) f) (pack_macro_det (B.nodes ⟨t,hlt⟩)
         (fun s => by
           have hs := hB ⟨t,hlt⟩ s

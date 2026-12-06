@@ -1,5 +1,7 @@
-import Agafonov.Holzer.CollapseForward
-import Agafonov.Holzer.LemmaTwelveSchedule
+module
+public import Agafonov.Holzer.CollapseForward
+public import Agafonov.Holzer.LemmaTwelveSchedule
+@[expose] public section
 
 /-!
 # Synchronized nonuniform replay

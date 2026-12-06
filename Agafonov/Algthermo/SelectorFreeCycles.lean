@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectorRecurrentClass
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.SelectorRecurrentClass
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Return ratios in the free graph of a two-head selector
@@ -19,7 +21,7 @@ open scoped BigOperators Classical
 
 noncomputable section
 
-private def freeSelectionMachine {q : ℕ}
+def freeSelectionMachine {q : ℕ}
     (R : SelectionRule 2 1 (Fin q)) :
     Selector (Fin 2 × Fin 2) (Fin q × Fin 2) where
   step := freeSelectorStep R
@@ -86,12 +88,12 @@ theorem selectorFreeCount_actual {q : ℕ} (R : SelectionRule 2 1 (Fin q))
           (selectorFreeLabel R x (N+m))
         by_cases h : adaptiveFlag R x (N+m)
         · have ha : R.accepts (selectorFreeState R x (N+m)).1 = true := h
-          rw [if_pos ha] at H
-          rw [if_pos h]
+          rw [ite_eq_left ha] at H
+          rw [ite_eq_left h]
           exact H
         · have ha : ¬ R.accepts (selectorFreeState R x (N+m)).1 = true := h
-          rw [if_neg ha] at H
-          rw [if_neg h]
+          rw [ite_eq_right ha] at H
+          rw [ite_eq_right h]
           exact H
       rw [Nat.add_succ, retained_succ, ih,
         AdaptiveMultiheadGambler.prefixList_snoc', selectorFreeCount_append,

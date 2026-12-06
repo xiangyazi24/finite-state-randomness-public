@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.SepSplice
-import Agafonov.MultiheadLanguage.SepHybrid
-import Agafonov.MultiheadLanguage.SepUpper
+module
+public import Agafonov.MultiheadLanguage.SepSplice
+public import Agafonov.MultiheadLanguage.SepHybrid
+public import Agafonov.MultiheadLanguage.SepUpper
+@[expose] public section
 
 /-!
 # Theorem 17

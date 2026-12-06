@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegDivision
+module
+public import Agafonov.Holzer.UniformRegDivision
+@[expose] public section
 
 /-!
 # Virtual input and callback contracts

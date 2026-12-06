@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.NullKernelProgressions
+module
+public import Agafonov.Algthermo.NullKernelProgressions
+@[expose] public section
 
 /-!
 # Full-block reindexing of stretched correlations

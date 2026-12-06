@@ -1,5 +1,7 @@
-import Agafonov.Holzer.LogtimeAccessibility
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Holzer.LogtimeAccessibility
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Division by three on the Buss tapes
@@ -27,7 +29,7 @@ theorem bussDivThreeDigit_spec (r : Fin 3) (b : Bool) :
       3 * (bussDivThreeDigit r b).1.toNat + (bussDivThreeDigit r b).2.val := by
   fin_cases r <;> cases b <;> rfl
 
-private def divideThreeAccum (state : List Bool × Fin 3) (b : Bool) :
+def divideThreeAccum (state : List Bool × Fin 3) (b : Bool) :
     List Bool × Fin 3 :=
   let digit := bussDivThreeDigit state.2 b
   (state.1 ++ [digit.1], digit.2)
@@ -86,8 +88,8 @@ theorem bussDivideThreeDigits_spec (address : List Bool) :
   have hr := (bussDivideThreeDigits address).2.isLt
   exact ⟨hlen, by omega, by omega⟩
 
-private abbrev DivideCell := Option (Bool ⊕ Fin 0)
-private abbrev DivideActions := Fin 3 → DivideCell × Move
+abbrev DivideCell := Option (Bool ⊕ Fin 0)
+abbrev DivideActions := Fin 3 → DivideCell × Move
 
 /-- Codes 0 through 2 are the running remainders; codes 3 through 5
 are the same remainders at exit. -/
@@ -96,16 +98,16 @@ def bussDivideThreeState (halted : Bool) (r : Fin 3) : Fin 6 :=
     have hr := r.isLt
     cases halted <;> simp <;> omega⟩
 
-private def divideWrite (seen : Fin 3 → DivideCell) (b : Bool) : DivideActions :=
+def divideWrite (seen : Fin 3 → DivideCell) (b : Bool) : DivideActions :=
   fun i =>
     if i = 2 then (some (.inl b), .right)
     else if i = 1 then (seen i, .right)
     else (seen i, .stay)
 
-private def divideStay (seen : Fin 3 → DivideCell) : DivideActions :=
+def divideStay (seen : Fin 3 → DivideCell) : DivideActions :=
   fun i => (seen i, .stay)
 
-private def divideThreeTable (s : Fin 6) (seen : Fin 3 → DivideCell) :
+def divideThreeTable (s : Fin 6) (seen : Fin 3 → DivideCell) :
     Option (Fin 6 × DivideActions) :=
   if hs : s.val < 3 then
     let r : Fin 3 := ⟨s.val, hs⟩
@@ -236,7 +238,7 @@ private theorem divideAction_digit (w address q : List Bool) (t : ℕ) (r : Fin 
   change divideThreeTable (bussDivideThreeState false r)
     (divideSeen (bussDivideThreeConfig address q r false)) = _
   have hr : (bussDivideThreeState false r).val < 3 := r.isLt
-  simp only [divideThreeTable, dif_pos hr, hseen]
+  simp only [divideThreeTable, dite_eq_left hr, hseen]
   rfl
 
 private theorem divideAction_blank (w address q : List Bool) (t : ℕ) (r : Fin 3)
@@ -251,7 +253,7 @@ private theorem divideAction_blank (w address q : List Bool) (t : ℕ) (r : Fin 
   change divideThreeTable (bussDivideThreeState false r)
     (divideSeen (bussDivideThreeConfig address q r false)) = _
   have hr : (bussDivideThreeState false r).val < 3 := r.isLt
-  simp only [divideThreeTable, dif_pos hr, hseen]
+  simp only [divideThreeTable, dite_eq_left hr, hseen]
   rfl
 
 /-- The halted remainder has no next instruction on any input. -/
@@ -262,7 +264,7 @@ theorem bussDivideThree_exit_blocked (w address q : List Bool) (t : ℕ) (r : Fi
   have hr : ¬ (bussDivideThreeState true r).val < 3 := by
     change ¬ r.val + 3 < 3
     omega
-  rw [divideThreeTable, dif_neg hr]
+  rw [divideThreeTable, dite_eq_right hr]
 
 /-- One instruction per digit reaches the quotient and remainder
 of the consumed prefix, even when an arbitrary suffix remains. -/

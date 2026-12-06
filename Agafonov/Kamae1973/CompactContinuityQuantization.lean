@@ -1,14 +1,16 @@
-import Agafonov.Kamae1973.CompactContinuityBalls
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.MeasureTheory.OuterMeasure.Basic
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.Linarith
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+public import Agafonov.Kamae1973.CompactContinuityBalls
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.MeasureTheory.OuterMeasure.Basic
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic.Linarith
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+@[expose] public section
 
 /-!
 # Finite continuity quantizations of compact metric probability spaces
@@ -113,9 +115,10 @@ private noncomputable def membershipSignature
   exact fun i => if x ∈ A i then true else false
 
 private theorem membershipSignature_measurable
-    {X I : Type*} [MeasurableSpace X] [MeasurableSpace Bool]
+    {X I : Type*} [MeasurableSpace X] {mBool : MeasurableSpace Bool}
     (A : I → Set X) (hA : ∀ i, MeasurableSet (A i)) :
-    Measurable (membershipSignature A) := by
+    @Measurable X (I → Bool) _ (letI := mBool; inferInstance) (membershipSignature A) := by
+  let : MeasurableSpace Bool := mBool
   classical
   rw [measurable_pi_iff]
   intro i
@@ -232,9 +235,9 @@ private theorem exists_quantization_of_finite_continuity_cover
   classical
   let T : Type _ :=
     {u : I → Bool // u ∈ Set.range (membershipSignature A)}
-  letI : Fintype T := Fintype.ofFinite T
+  let : Fintype T := Fintype.ofFinite T
   let base : X := Classical.choice (inferInstance : Nonempty X)
-  letI : Nonempty T :=
+  let : Nonempty T :=
     ⟨⟨membershipSignature A base, ⟨base, rfl⟩⟩⟩
   let e : T ≃ Fin (Fintype.card T) := Fintype.equivFin T
   let code : X → Fin (Fintype.card T) :=
@@ -242,7 +245,7 @@ private theorem exists_quantization_of_finite_continuity_cover
   have hcode_meas : Measurable code := by
     dsimp [code]
     exact (measurable_of_finite e).comp
-      ((membershipSignature_measurable A hAm).subtype_mk)
+      ((membershipSignature_measurable (mBool := inferInstance) A hAm).subtype_mk)
   have hcode_onto : Function.Surjective code := by
     intro a
     rcases (e.symm a).property with ⟨x, hx⟩
@@ -333,7 +336,7 @@ theorem exists_fine_continuity_quantization
     ∃ q : CompactQuantization X P,
       QuantizationMeshLt q ε ∧ NontrivialQuantization q := by
   classical
-  letI : Nonempty X := nonempty_of_isProbabilityMeasure P
+  let : Nonempty X := nonempty_of_isProbabilityMeasure P
   obtain ⟨center, rad, hrad, hnull, hpositive, hproper⟩ :=
     exists_nontrivial_continuity_ball P hP
   let B : Set X := Metric.ball center rad

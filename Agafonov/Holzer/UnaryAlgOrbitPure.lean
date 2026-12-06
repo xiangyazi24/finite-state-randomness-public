@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgJump
+module
+public import Agafonov.Holzer.UnaryAlgJump
+@[expose] public section
 
 /-!
 # Orbit, period and drifts by an accumulating loop (Theorem 17, upper bound)
@@ -43,7 +45,7 @@ theorem perA_spec (t : Tab k) (s0 : ℕ) (r : ℕ) :
       rw [e]
       refine ⟨Or.inr ⟨by omega, le_rfl, hc.2⟩, fun h => by omega, fun _ p hp hpr => ?_⟩
       exact h2 hc.1 p hp (by omega)
-    · have e : perA t s0 (r + 1) = perA t s0 r := by simp only [perA]; rw [if_neg hc]
+    · have e : perA t s0 (r + 1) = perA t s0 r := by simp only [perA]; rw [ite_eq_right hc]
       rw [e]
       refine ⟨?_, fun h0 p hp hpr => ?_, fun hpos p hp hpr => h3 hpos p hp hpr⟩
       · rcases h1 with h | ⟨a, b, c⟩
@@ -62,7 +64,7 @@ theorem perA_eq_jper {t : Tab k} {s0 : ℕ} {q : ℕ}
   have hex : ∃ p, 0 < p ∧ orb t s0 p = s0 := ⟨p0, hp0, hps⟩
   have hj : jper t s0 = Nat.find hex := by
     unfold jper
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
   obtain ⟨hs1, hs2, hs3⟩ := perA_spec t s0 q
   have hpos : 0 < perA t s0 q := by
     by_contra hz
@@ -85,7 +87,7 @@ theorem perA_zero_iff {t : Tab k} {s0 : ℕ} (hjp : 0 < jper t s0)
   have hex : ∃ p, 0 < p ∧ orb t s0 p = s0 := ⟨_, hjp, hjs⟩
   have hj : jper t s0 = Nat.find hex := by
     unfold jper
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
   obtain ⟨hs1, hs2, hs3⟩ := perA_spec t s0 r
   constructor
   · intro h0
@@ -124,8 +126,8 @@ theorem drift_final {t : Tab k} {s0 : ℕ} (hjq : jper t s0 ≤ t.q) (hjp : 0 < 
     intro i hi
     rw [Finset.mem_range] at hi
     by_cases hij : i < jper t s0
-    · rw [if_pos hij, if_pos ((perA_zero_iff hjp hjs i).mpr hij)]
-    · rw [if_neg hij, if_neg (fun h0 => hij ((perA_zero_iff hjp hjs i).mp h0))]
+    · rw [ite_eq_left hij, ite_eq_left ((perA_zero_iff hjp hjs i).mpr hij)]
+    · rw [ite_eq_right hij, ite_eq_right (fun h0 => hij ((perA_zero_iff hjp hjs i).mp h0))]
   rw [Finset.sum_congr rfl this, ← Finset.sum_filter]
   refine Finset.sum_congr ?_ (fun _ _ => rfl)
   ext i

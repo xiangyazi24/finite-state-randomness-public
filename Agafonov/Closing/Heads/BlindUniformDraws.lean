@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindNoisyWordLaw
-import Mathlib.Data.Fin.Tuple.Basic
+module
+public import Agafonov.Closing.Heads.BlindNoisyWordLaw
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 /-!
 # Uniform primitive draws at a rational copy rate
@@ -71,7 +73,7 @@ theorem blindUniformDraw_weightedSum {d k : ℕ} (hd : 0 < d) (hk : k ≤ d) (f 
   apply Finset.sum_congr rfl
   intro b _
   rw [Fintype.sum_bool,Nat.cast_sub hk]
-  simp only [blindNoiseWeight,Bool.false_eq_true,if_false,if_true]
+  simp only [blindNoiseWeight,Bool.false_eq_true,ite_false,ite_true]
   field_simp [(Nat.cast_pos.mpr hd : (0 : ℝ) < d).ne']
 
 /-- The signed mean is zero when no source bit was requested

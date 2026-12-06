@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorCycleLag
-import Agafonov.Closing.Heads.SelectorCopyFootprintRanges
+module
+public import Agafonov.Closing.Heads.SelectorCycleLag
+public import Agafonov.Closing.Heads.SelectorCopyFootprintRanges
+@[expose] public section
 
 /-!
 # Source, middle and target roots in one selector phase

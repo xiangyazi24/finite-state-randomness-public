@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.UnaryNfaEdgeArithmetic
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaEdgeArithmetic
+@[expose] public section
 
 /-!
 # The numerical predecessor query for unary reachability counting
@@ -36,7 +38,7 @@ theorem unaryNfaClassifierIndicator_iff (k n code : ℕ)
   · subst target
     simp
   · have hval : v.val ≠ target.val := fun he => h (Fin.ext he)
-    rw [if_neg hval, decide_eq_false h, Bool.false_or]
+    rw [ite_eq_right hval, decide_eq_false h, Bool.false_or]
     have he := unaryNfaEdgeIndicator_iff k n code v target
     by_cases hedge : unaryNfaEdgeIndicator k ![n, code, v.val, target.val] = 1
     · simp [hedge, he.mp hedge]

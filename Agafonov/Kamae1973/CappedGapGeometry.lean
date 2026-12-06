@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SelectorCounts
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Finset.Interval
+module
+public import Agafonov.Kamae1973.SelectorCounts
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Finset.Interval
+@[expose] public section
 
 /-!
 # Capped-gap geometry

@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.UniversalPhase
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.UniversalPhase
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Exact chunk decomposition of a finite tape word

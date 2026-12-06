@@ -1,4 +1,6 @@
-import Agafonov.Closing.BhvRegular.RegularCovers
+module
+public import Agafonov.Closing.BhvRegular.RegularCovers
+@[expose] public section
 
 /-!
 # Regular covers specified by consecutive blocks
@@ -18,7 +20,7 @@ noncomputable section
 /-- The control after a block decision, with a buffer for the unfinished block (BHV §4). -/
 def BlockState (Q : Type) (k : ℕ) := Option (Q × {w : Word // w.length < k})
 
-private noncomputable instance bufferFintype (k : ℕ) :
+noncomputable local instance bufferFintype (k : ℕ) :
     Fintype {w : Word // w.length < k} := by
   let f (w : {w : Word // w.length < k}) : Σ n : Fin k, Fin n.val → Bool :=
     ⟨⟨w.val.length, w.property⟩, w.val.get⟩
@@ -58,13 +60,18 @@ private theorem fold_blockStep_short {Q : Type} {k : ℕ} (hk : 0 < k)
     (u : {w : Word // w.length < k}) (v : Word) (h : (u.val ++ v).length < k) :
     v.foldl (blockStep hk allowed next) (some (q, u)) = some (q, ⟨u.val ++ v, h⟩) := by
   induction v generalizing u with
-  | nil => simp
+  | nil =>
+    change some (q, u) = some (q, ⟨u.val ++ [], h⟩)
+    simp
   | cons b v ih =>
     have h' : (u.val ++ [b]).length < k := by
       simp only [List.length_append, List.length_cons, List.length_nil] at h ⊢
       omega
-    rw [List.foldl_cons]
-    simp only [blockStep, dif_pos h']
+    change v.foldl (blockStep hk allowed next) (blockStep hk allowed next (some (q, u)) b) = _
+    have hs : blockStep hk allowed next (some (q, u)) b = some (q, ⟨u.val ++ [b], h'⟩) := by
+      unfold blockStep
+      exact dite_eq_left h'
+    rw [hs]
     simpa only [List.append_assoc, List.singleton_append] using
       ih ⟨u.val ++ [b], h'⟩ (by simpa only [List.append_assoc, List.singleton_append] using h)
 
@@ -83,8 +90,9 @@ private theorem fold_blockStep_complete {Q : Type} {k : ℕ} (hk : 0 < k)
     have he := fold_blockStep_short hk allowed next q ⟨[], hk⟩ u
       (by simpa only [List.nil_append] using h)
     rw [show blockStart hk q = some (q, ⟨[], hk⟩) from rfl, he]
-    simp only [List.nil_append, List.foldl_cons, List.foldl_nil, blockStep, hu, lt_irrefl,
-      dite_false]
+    change blockStep hk allowed next (some (q, ⟨u, h⟩)) b = _
+    unfold blockStep
+    exact dite_eq_right (show ¬ (u ++ [b]).length < k by omega)
 
 private theorem fold_blockStep_none {Q : Type} {k : ℕ} (hk : 0 < k)
     (allowed : Q → Set Word) (next : Q → Word → Q) (w : Word) :
@@ -99,7 +107,7 @@ theorem append_mem_blockLanguage {Q : Type} {k : ℕ} (hk : 0 < k)
     (u v : Word) (hu : u.length = k) :
     u ++ v ∈ blockLanguage hk allowed next partialOK q ↔
       u ∈ allowed q ∧ v ∈ blockLanguage hk allowed next partialOK (next q u) := by
-  simp only [blockLanguage, Set.mem_setOf_eq, List.foldl_append,
+  simp only [blockLanguage, Set.mem_ofPred_eq, List.foldl_append,
     fold_blockStep_complete hk allowed next q u hu]
   by_cases h : u ∈ allowed q
   · simp [h]

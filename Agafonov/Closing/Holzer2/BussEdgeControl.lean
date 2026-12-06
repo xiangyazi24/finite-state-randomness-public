@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussPayloadStages
-import Agafonov.Closing.Holzer2.BussSlotObservation
+module
+public import Agafonov.Closing.Holzer2.BussPayloadStages
+public import Agafonov.Closing.Holzer2.BussSlotObservation
+@[expose] public section
 
 /-!
 # Finite control for one numbered edge
@@ -40,7 +42,7 @@ structure BussEdgeData (k q : ℕ) where
   /-- Equality and signed displacement flags for each coordinate pair. -/
   comparisons : Fin k → BussComparison
 
-private abbrev BussEdgeFields (k q : ℕ) :=
+abbrev BussEdgeFields (k q : ℕ) :=
   Option Bool × Fin 3 × LayerGapConfigPhase k q × (Fin 2 → Bool) ×
     (Fin 2 → BussPayloadData k q) × (Fin 2 → Fin k → Option (HolzerTapeSym Bool)) ×
     (Fin 2 → Fin k → Bool) × (Fin k → BussComparison)
@@ -104,7 +106,7 @@ theorem bussEdgeSide_correct {k q : ℕ} (w : List Bool) (data : BussEdgeData k 
   rw [hrelay, hstate, hprobe, hone, hlow, bussSlotObservation_state_cap, hb, hm]
   exact bussSlotObservation_numbered k q w j
 
-private def scanDisplacement (s : BussComparison) : HolzerDir → Bool
+def scanDisplacement (s : BussComparison) : HolzerDir → Bool
   | .left => s.downMatches && !s.downCarry
   | .stay => s.equal
   | .right => s.upMatches && !s.upCarry

@@ -1,8 +1,10 @@
-import Agafonov.Becher.A3TheoremTwo
-import Agafonov.Becher.A3GreedyLoss
-import Agafonov.Becher.A3GreedyTransfer
-import Agafonov.Becher.A3Computable
-import Agafonov.Becher.A3PropositionFourteen
+module
+public import Agafonov.Becher.A3TheoremTwo
+public import Agafonov.Becher.A3GreedyLoss
+public import Agafonov.Becher.A3GreedyTransfer
+public import Agafonov.Becher.A3Computable
+public import Agafonov.Becher.A3PropositionFourteen
+@[expose] public section
 
 /-!
 # Theorem 2 of Alvarez, Becher and Carton

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgDfsPort
+module
+public import Agafonov.Holzer.UnaryAlgDfsPort
+@[expose] public section
 
 /-!
 # A bounded register query for a numbered reverse-search action

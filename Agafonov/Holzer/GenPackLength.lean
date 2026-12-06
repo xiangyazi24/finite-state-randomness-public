@@ -1,6 +1,8 @@
-import Agafonov.Holzer.GeneralProgramStatement
-import Mathlib.Data.Nat.Basic
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.Holzer.GeneralProgramStatement
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -50,8 +52,8 @@ theorem holzerPackMark_ofFn {α : Type} {n : ℕ}
     · have hqr : q.val = (List.ofFn y).length + 1 := by omega
       simp [HolzerRead, holzerPackMark, hr, hqr]
     · have hqr : q.val ≠ (List.ofFn y).length + 1 := by omega
-      simp only [HolzerRead, holzerPackMark, dif_neg hqz, dif_neg hqr,
-        dif_neg hz, dif_neg hr, List.getElem_ofFn]
+      simp only [HolzerRead, holzerPackMark, dite_eq_right hqz, dite_eq_right hqr,
+        dite_eq_right hz, dite_eq_right hr, List.getElem_ofFn]
       apply congrArg HolzerTapeSym.letter
       apply congrArg y
       apply Fin.ext
@@ -163,7 +165,7 @@ private theorem holzerPackBase_mark {α : Type} {n k : ℕ}
         apply Fin.ext
         change p.val - 1 + 1 = p.val
         omega
-      simp only [holzerPackMark, dif_neg hz, dif_neg hr, holzerPackData]
+      simp only [holzerPackMark, dite_eq_right hz, dite_eq_right hr, holzerPackData]
       rw [hi, hb]
       rfl
 

@@ -1,4 +1,6 @@
-import Agafonov.FSD.CircuitEvaluation
+module
+public import Agafonov.FSD.CircuitEvaluation
+@[expose] public section
 
 /-!
 # Boolean circuit projections by inserting zero bits
@@ -87,8 +89,8 @@ private theorem pad_binary_mod (w : Word) : binaryWordValue (pad w) % 3 = w.coun
         exact double_pow_mod_three w.length
       cases b
       · simpa [pad, binaryWordValue] using ih
-      · simp only [pad, binaryWordValue, Bool.false_eq_true, if_false,
-          if_true, zero_add, List.count_cons_self]
+      · simp only [pad, binaryWordValue, Bool.false_eq_true, ite_false,
+          ite_true, zero_add, List.count_cons_self]
         rw [Nat.add_mod (2 ^ (pad w).length), hp, ih]
         omega
 

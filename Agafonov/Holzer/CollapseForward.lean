@@ -1,9 +1,13 @@
-import Agafonov.Holzer.CollapseStatement
-import Agafonov.Holzer.NonuniformSubset
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.CollapseStatement
+public import Agafonov.Holzer.NonuniformSubset
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Constant-width programs from data-independent machines
@@ -208,7 +212,7 @@ private theorem collapse_choose_iff {S : Type} (P : S → Prop)
   classical
   unfold collapseChoose
   by_cases h : ∃ r, P r
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     constructor
     · intro he
       have hs : Classical.choose h = r := Option.some.inj he
@@ -216,7 +220,7 @@ private theorem collapse_choose_iff {S : Type} (P : S → Prop)
       exact Classical.choose_spec h
     · intro hr
       exact congrArg some (hu _ _ (Classical.choose_spec h) hr)
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro he
       cases he
@@ -295,15 +299,15 @@ private theorem collapse_read_step {k q n : ℕ} (x : Fin n → Bool)
   · let j : Fin n := ⟨(p i).val-1,by omega⟩
     have hb : collapseBit x p i = x j := by
       unfold collapseBit
-      rw [dif_pos h]
+      rw [dite_eq_left h]
     rw [hb]
     have he : collapseReadLayer p i (some (s,v)) =
         CollapseNode.query j (some (s,collapsePut v i false))
           (some (s,collapsePut v i true)) := by
-      exact dif_pos h
+      exact dite_eq_left h
     rw [he]
     cases hx : x j <;> simp [collapseStep,hx]
-  · simp only [collapseReadLayer,collapseBit,dif_neg h,collapseStep]
+  · simp only [collapseReadLayer,collapseBit,dite_eq_right h,collapseStep]
 
 private def collapseReadMany {k n : ℕ} (x : Fin n → Bool)
     (p : CollapseAddress k n) : List (Fin k) → CollapseBits k → CollapseBits k
@@ -352,7 +356,7 @@ private theorem collapse_reads_path {k q n : ℕ} (x : Fin n → Bool)
     funext j
     rw [collapse_read_value]
     have hj : j ∈ collapseHeadList k := List.mem_ofFn.mpr ⟨j,rfl⟩
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
   unfold collapseReads
   rw [collapse_read_many,he]
 
@@ -553,9 +557,9 @@ private theorem collapse_macro_det {k q n : ℕ}
     | some u =>
         obtain ⟨s,v⟩ := u
         by_cases hd : 0 < (p i).val ∧ (p i).val < n+1
-        · simp only [collapseReadLayer, dif_pos hd]
+        · simp only [collapseReadLayer, dite_eq_left hd]
           trivial
-        · simp only [collapseReadLayer, dif_neg hd]
+        · simp only [collapseReadLayer, dite_eq_right hd]
           trivial
   · have he := List.mem_singleton.mp h
     subst f

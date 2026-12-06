@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindPredictableMaximum
-import Agafonov.Closing.Heads.BlindTargetWrite
+module
+public import Agafonov.Closing.Heads.BlindPredictableMaximum
+public import Agafonov.Closing.Heads.BlindTargetWrite
+@[expose] public section
 
 /-!
 # Predictable tests inside a fixed source interval
@@ -43,7 +45,7 @@ private theorem blindBlockSource_other (a R r j : ℕ) (_hr : r < 3) (fixed u v 
     have he := Nat.mod_add_div (c-a) 3
     rw [H.2.2] at he
     exact hc (by omega)
-  rw [blindBlockSource,blindBlockSource,if_neg h,if_neg h]
+  rw [blindBlockSource,blindBlockSource,ite_eq_right h,ite_eq_right h]
 
 /-- Bounded pre-read coefficient at one free source coordinate.
 The test reads the rebuilt target prefix and the four-flank

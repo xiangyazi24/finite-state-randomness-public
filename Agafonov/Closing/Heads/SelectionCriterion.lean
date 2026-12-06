@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AdaptiveGambling
-import Agafonov.Algthermo.SelectorCyclePreservation
-import Agafonov.Algthermo.SemanticSelection
+module
+public import Agafonov.Algthermo.AdaptiveGambling
+public import Agafonov.Algthermo.SelectorCyclePreservation
+public import Agafonov.Algthermo.SemanticSelection
+@[expose] public section
 
 /-!
 # Dimension-drop criteria for selection witnesses

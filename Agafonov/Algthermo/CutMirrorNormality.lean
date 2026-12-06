@@ -1,8 +1,10 @@
 -- Agafonov/Algthermo/CutMirrorNormality.lean
-import Agafonov.Algthermo.CutMirrorSchedule
-import Agafonov.NivenCounts
-import Agafonov.NormalityDimension
-import Agafonov.RealNormality
+module
+public import Agafonov.Algthermo.CutMirrorSchedule
+public import Agafonov.NivenCounts
+public import Agafonov.NormalityDimension
+public import Agafonov.RealNormality
+@[expose] public section
 
 /-!
 # Normality under short mirrored cuts
@@ -136,11 +138,11 @@ theorem cutSourceTape_reverse_indicator (x : Tape) (w : Word) (J t : ℕ)
   exact (show (if v.reverse == w then (1:ℕ) else 0)=
       (if v == w.reverse then 1 else 0) by
     by_cases h : v.reverse=w
-    · rw [if_pos (beq_iff_eq.mpr h),if_pos (beq_iff_eq.mpr (hiff.mp h))]
+    · rw [ite_eq_left (beq_iff_eq.mpr h),ite_eq_left (beq_iff_eq.mpr (hiff.mp h))]
     · have h' : v≠w.reverse := fun he => h (hiff.mpr he)
       have hb : ¬(v.reverse == w)=true := fun he => h (beq_iff_eq.mp he)
       have hb' : ¬(v == w.reverse)=true := fun he => h' (beq_iff_eq.mp he)
-      rw [if_neg hb,if_neg hb'])
+      rw [ite_eq_right hb,ite_eq_right hb'])
 
 /-- Sliding starts in a translated interval, including starts whose
 word extends beyond the interval. -/

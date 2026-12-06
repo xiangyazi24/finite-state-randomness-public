@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.HilbertDistanceOnRows
+module
+public import Agafonov.Closing.Umbrella.HilbertDistanceOnRows
+@[expose] public section
 
 /-!
 # Hilbert projective metric for finite nonnegative rows

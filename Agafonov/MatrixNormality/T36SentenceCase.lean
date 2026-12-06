@@ -1,4 +1,6 @@
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+module
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+@[expose] public section
 
 /-!
 # Sentence and risk predicates for Theorem 36

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ReturnRateUniformMean
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+public import Agafonov.Closing.Energy.ReturnRateUniformMean
+public import Mathlib.Algebra.Order.Floor.Semiring
+@[expose] public section
 
 /-!
 # Uniform mean from a typical return rate

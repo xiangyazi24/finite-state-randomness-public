@@ -1,11 +1,13 @@
-import Agafonov.Kamae1973.SelectorWindowCount
-import Agafonov.Kamae1973.EmpiricalLaw
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.SelectorWindowCount
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Limits of finite selector-window counts
@@ -238,10 +240,11 @@ private theorem headIndicator_eq_eligible_add_bad
       (if windowSelectorEligible q L y then 1 else 0) +
         (if badWindowBlock q L y then 1 else 0) := by
   by_cases hhead : (List.ofFn y).head? = some true
-  · by_cases hq : q ≤ (List.ofFn y).count true
-    · simp [windowSelectorEligible, badWindowBlock, hhead, hq]
-    · have hlt : (List.ofFn y).count true < q := Nat.lt_of_not_ge hq
-      simp [windowSelectorEligible, badWindowBlock, hhead, hq, hlt]
+  · simp only [windowSelectorEligible, badWindowBlock, hhead, true_and,
+      decide_eq_true_eq, ite_true]
+    by_cases hq : q ≤ (List.ofFn y).count true
+    · rw [ite_eq_left hq, ite_eq_right (Nat.not_lt.mpr hq), add_zero]
+    · rw [ite_eq_right hq, ite_eq_left (Nat.lt_of_not_ge hq), zero_add]
   · simp [windowSelectorEligible, badWindowBlock, hhead]
 
 private theorem density_le_eligible_add_bad

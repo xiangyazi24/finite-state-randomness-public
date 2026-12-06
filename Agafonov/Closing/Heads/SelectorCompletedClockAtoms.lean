@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorClockTraceLaw
-import Agafonov.Closing.Heads.SelectorPairedBlockLaw
+module
+public import Agafonov.Closing.Heads.SelectorClockTraceLaw
+public import Agafonov.Closing.Heads.SelectorPairedBlockLaw
+@[expose] public section
 
 /-!
 # Atom bound for the actual shared-root physical clock

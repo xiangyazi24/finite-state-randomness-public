@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Mathlib.Data.Set.Card
+module
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Mathlib.Data.Set.Card
+@[expose] public section
 
 /-!
 # Factor languages for Kamae's affine-floor example

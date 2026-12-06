@@ -1,5 +1,7 @@
-import Agafonov.AgafonovTheorem
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.AgafonovTheorem
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 namespace Agafonov.Selector
 variable {α : Type u} {Q : Type v} {R : Type w}

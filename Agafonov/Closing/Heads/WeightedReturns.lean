@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorCycles
+module
+public import Agafonov.Algthermo.SelectorCycles
+@[expose] public section
 
 /-!
 # Equal-length returns of different displacement
@@ -54,7 +56,7 @@ private theorem potential_of_walkWeight_average {α Q : Type} (step : Q → α �
   let access (q : Q) := if h : q ∈ C then Classical.choose (hC.2.2 z hz q h) else []
   let H (q : Q) := walkWeight step wt z (access q) - d*(access q).length
   have ha (q : Q) (hq : q ∈ C) : (access q).foldl step z = q := by
-    simpa only [access,dif_pos hq] using Classical.choose_spec (hC.2.2 z hz q hq)
+    simpa only [access,dite_eq_left hq] using Classical.choose_spec (hC.2.2 z hz q hq)
   refine ⟨H, fun q hq a => ?_⟩
   let p := step q a
   have hp : p ∈ C := hC.2.1 q hq a

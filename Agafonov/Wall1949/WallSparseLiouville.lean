@@ -1,7 +1,9 @@
-import Agafonov.Wall1949.WallSparseDigitSeries
-import Mathlib.NumberTheory.Transcendental.Liouville.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Wall1949.WallSparseDigitSeries
+public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Liouville approximation of sparse factorial-digit series

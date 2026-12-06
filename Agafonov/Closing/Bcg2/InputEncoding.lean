@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg2.Canny.Encoding
-import Agafonov.Closing.Bcg.StationaryQuerySize
-import Init.Data.Nat.ToString
+module
+public import Agafonov.Closing.Bcg2.Canny.Encoding
+public import Agafonov.Closing.Bcg.StationaryQuerySize
+public import Init.Data.Nat.ToString
+@[expose] public section
 
 /-!
 # Binary inputs for the certified algebraic classifier
@@ -39,14 +41,14 @@ def InputPayload.ofCode {q m : ℕ} (I : T36InputCode q m) : InputPayload :=
     List.ofFn fun i : Fin m =>
       List.ofFn fun j : Fin m => EntryPayload.ofCode (I.entries.entries a i j)⟩
 
-private def polynomialData : IntegerPolynomial → Data
+def polynomialData : IntegerPolynomial → Data
   | .constant c => .l [unary 0, integer c]
   | .indeterminate => .l [unary 1]
   | .add p q => .l [unary 2, polynomialData p, polynomialData q]
   | .multiply p q => .l [unary 3, polynomialData p, polynomialData q]
   | .negate p => .l [unary 4, polynomialData p]
 
-private def readPolynomial : Data → Option IntegerPolynomial
+def readPolynomial : Data → Option IntegerPolynomial
   | .l [tag] =>
     if readUnary tag = some 1 then some .indeterminate else none
   | .l [tag, x] => do
@@ -67,10 +69,10 @@ private def readPolynomial : Data → Option IntegerPolynomial
     readPolynomial (polynomialData p) = some p := by
   induction p <;> simp [polynomialData, readPolynomial, *]
 
-private def rationalData (r : ℚ) : Data :=
+def rationalData (r : ℚ) : Data :=
   .l [integer r.num, natural r.den]
 
-private def readRational : Data → Option ℚ
+def readRational : Data → Option ℚ
   | .l [num, den] => do
     let n ← readInteger num
     let d ← readNatural den
@@ -81,12 +83,12 @@ private def readRational : Data → Option ℚ
     readRational (rationalData r) = some r := by
   simp [readRational, rationalData, r.den_nz, Rat.mkRat_self]
 
-private def signData : AlgebraicRealSign → Data
+def signData : AlgebraicRealSign → Data
   | .negative => unary 0
   | .zero => unary 1
   | .positive => unary 2
 
-private def readSign (d : Data) : Option AlgebraicRealSign := do
+def readSign (d : Data) : Option AlgebraicRealSign := do
   match ← readUnary d with
   | 0 => some .negative
   | 1 => some .zero
@@ -97,10 +99,10 @@ private def readSign (d : Data) : Option AlgebraicRealSign := do
     readSign (signData s) = some s := by
   cases s <;> simp [readSign, signData]
 
-private def entryData (e : EntryPayload) : Data :=
+def entryData (e : EntryPayload) : Data :=
   .l [polynomialData e.polynomial, rationalData e.lower, rationalData e.upper, signData e.sign]
 
-private def readEntry : Data → Option EntryPayload
+def readEntry : Data → Option EntryPayload
   | .l [p, l, u, s] => do
     let polynomial ← readPolynomial p
     let lower ← readRational l
@@ -114,10 +116,10 @@ private def readEntry : Data → Option EntryPayload
   cases e
   simp [entryData, readEntry]
 
-private def listData {α : Type} (encode : α → Data) (xs : List α) : Data :=
+def listData {α : Type} (encode : α → Data) (xs : List α) : Data :=
   .l (xs.map encode)
 
-private def readList {α : Type} (decode : Data → Option α) : Data → Option (List α)
+def readList {α : Type} (decode : Data → Option α) : Data → Option (List α)
   | .l xs => xs.mapM decode
 
 @[simp] private theorem readList_listData {α : Type} {encode : α → Data}
@@ -130,7 +132,7 @@ private def readList {α : Type} (decode : Data → Option α) : Data → Option
 def InputPayload.encode (x : InputPayload) : List Bool :=
   (Data.l [unary x.letters, unary x.dimension, listData (listData (listData entryData)) x.entries]).toBits
 
-private def readInput : Data → Option InputPayload
+def readInputPayload : Data → Option InputPayload
   | .l [q, m, xs] => do
     let letters ← readUnary q
     let dimension ← readUnary m
@@ -140,13 +142,13 @@ private def readInput : Data → Option InputPayload
 
 /-- Parse the finite fields of a binary input. -/
 def InputPayload.decode (bits : List Bool) : Option InputPayload :=
-  (Data.fromBits bits).bind readInput
+  (Data.fromBits bits).bind readInputPayload
 
 /-- Every encoded finite input round trips exactly. -/
 @[simp] theorem InputPayload.decode_encode (x : InputPayload) :
     InputPayload.decode x.encode = some x := by
   cases x
-  simp [InputPayload.decode, InputPayload.encode, readInput,
+  simp [InputPayload.decode, InputPayload.encode, readInputPayload,
     readList_listData (readList_listData (readList_listData readEntry_entryData))]
 
 /-- The executable input representation uses only the finite fields of the code. -/
@@ -238,7 +240,8 @@ private theorem polynomial_size_lower (p : IntegerPolynomial) :
     have hc := integer_size_lower c
     simp only [polynomialData, Data.cons_size, Data.size_empty, Bcg.integerPolynomialBytes,
       Bcg.rationalBytes, List.length_cons, List.length_append, Rat.num_intCast, Rat.den_intCast]
-    have h1 : (Bcg.naturalBytes 1).length = 2 := rfl
+    have h1 : (Bcg.naturalBytes 1).length = 2 := by
+      simp [Bcg.naturalBytes, Nat.toDigits_of_lt_base (show 1 < 2 by decide)]
     omega
   | indeterminate =>
     simp [polynomialData, unary, Bcg.integerPolynomialBytes]
@@ -272,7 +275,8 @@ theorem inputByteBudget_le_inputBits {q m : ℕ} (I : T36InputCode q m) :
     have hsize : q.bits.length ≤ q := by
       rw [Nat.size_eq_bits_len, Nat.size_le]
       exact Nat.lt_two_pow_self
-    have h1 : (Bcg.naturalBytes 1).length = 2 := rfl
+    have h1 : (Bcg.naturalBytes 1).length = 2 := by
+      simp [Bcg.naturalBytes, Nat.toDigits_of_lt_base (show 1 < 2 by decide)]
     simp only [Bcg.rationalBytes, List.length_cons, List.length_append,
       Rat.num_natCast, Rat.den_natCast, Int.natAbs_natCast]
     omega

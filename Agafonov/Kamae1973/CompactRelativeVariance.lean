@@ -1,9 +1,11 @@
-import Agafonov.Kamae1973.CompactRelativeExpectedLaw
-import Mathlib.Probability.ProductMeasure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+module
+public import Agafonov.Kamae1973.CompactRelativeExpectedLaw
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+@[expose] public section
 
 /-!
 # Variance bounds for centered conditional windows
@@ -66,7 +68,7 @@ private theorem relativeWindowExpectation_abs_le
   let f := relativeWindowBoundedFunction r F hF
   let ν : Measure (Fin r → X) :=
     Measure.pi (fun j : Fin r => conditionalCellMeasure P q (u j))
-  letI : ∀ j : Fin r, IsProbabilityMeasure (conditionalCellMeasure P q (u j)) :=
+  let : ∀ j : Fin r, IsProbabilityMeasure (conditionalCellMeasure P q (u j)) :=
     fun j => conditionalCellMeasure_probability P q (u j)
   have hInt : Integrable F ν :=
     BoundedContinuousFunction.integrable ν f
@@ -101,7 +103,7 @@ private theorem relativeWindowObservable_integrable
     Integrable (fun ω : ℕ → X => F (compactWindow ω i r))
       (relativeBernoulliMeasure P q y) := by
   let f := relativeWindowBoundedFunction r F hF
-  letI : IsProbabilityMeasure (relativeBernoulliMeasure P q y) :=
+  let : IsProbabilityMeasure (relativeBernoulliMeasure P q y) :=
     relativeBernoulli_probability P q y
   have hcont :
       Continuous (fun ω : ℕ → X => F (compactWindow ω i r)) :=
@@ -163,7 +165,7 @@ theorem centeredRelativeWindow_integrable
       centeredRelativeWindow P q y r F i ω)
       (relativeBernoulliMeasure P q y) := by
   let f := relativeWindowBoundedFunction r F hF
-  letI : IsProbabilityMeasure (relativeBernoulliMeasure P q y) :=
+  let : IsProbabilityMeasure (relativeBernoulliMeasure P q y) :=
     relativeBernoulli_probability P q y
   have hcont :
       Continuous (fun ω : ℕ → X =>
@@ -207,7 +209,7 @@ theorem centeredRelativeWindow_mean_zero
   let μ := relativeBernoulliMeasure P q y
   let e := relativeWindowExpectation P q r F
     (fun j : Fin r => y (i + j.val))
-  letI : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
+  let : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
   have hFInt := relativeWindowObservable_integrable P q y r i F hF
   calc
     (∫ ω : ℕ → X,
@@ -248,7 +250,7 @@ private theorem relativeCoordinateBlocks_independent
   let μ := relativeBernoulliMeasure P q y
   let μcoord : ℕ → Measure X :=
     fun k => conditionalCellMeasure P q (y k)
-  letI : ∀ k : ℕ, IsProbabilityMeasure (μcoord k) :=
+  let : ∀ k : ℕ, IsProbabilityMeasure (μcoord k) :=
     fun k => conditionalCellMeasure_probability P q (y k)
   have hcoord :
       iIndepFun (fun k (ω : ℕ → X) => ω k) μ := by
@@ -301,7 +303,7 @@ private theorem centeredRelativeWindow_indepFun
       relativeCoordinateBlocks_independent P q y r i j hij
   have hleftWindowMeas :
       Measurable[mL] (fun ω : ℕ → X => compactWindow ω i r) := by
-    letI : MeasurableSpace (ℕ → X) := mL
+    let : MeasurableSpace (ℕ → X) := mL
     apply measurable_pi_iff.mpr
     intro a
     apply measurable_iff_comap_le.mpr
@@ -309,7 +311,7 @@ private theorem centeredRelativeWindow_indepFun
       (le_iSup_of_le (show i + a.val ∈ S from ⟨a, rfl⟩) le_rfl)
   have hrightWindowMeas :
       Measurable[mR] (fun ω : ℕ → X => compactWindow ω j r) := by
-    letI : MeasurableSpace (ℕ → X) := mR
+    let : MeasurableSpace (ℕ → X) := mR
     apply measurable_pi_iff.mpr
     intro a
     apply measurable_iff_comap_le.mpr
@@ -335,13 +337,13 @@ private theorem centeredRelativeWindow_indepFun
       MeasurableSpace.comap
         (fun ω : ℕ → X => centeredRelativeWindow P q y r F i ω)
         (inferInstance : MeasurableSpace ℝ) ≤ mL := by
-    letI : MeasurableSpace (ℕ → X) := mL
+    let : MeasurableSpace (ℕ → X) := mL
     exact measurable_iff_comap_le.mp hleftMeas
   have hrightLe :
       MeasurableSpace.comap
         (fun ω : ℕ → X => centeredRelativeWindow P q y r F j ω)
         (inferInstance : MeasurableSpace ℝ) ≤ mR := by
-    letI : MeasurableSpace (ℕ → X) := mR
+    let : MeasurableSpace (ℕ → X) := mR
     exact measurable_iff_comap_le.mp hrightMeas
   have hIndepScalars :
       Indep
@@ -368,7 +370,7 @@ theorem centeredRelativeWindow_covariance_zero
       centeredRelativeWindow P q y r F j ω ∂
       (relativeBernoulliMeasure P q y)) = 0 := by
   let μ := relativeBernoulliMeasure P q y
-  letI : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
+  let : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
   have hIndep := centeredRelativeWindow_indepFun P q y r i j hij F hF
   have hleft := centeredRelativeWindow_integrable P q y r i F hF
   have hright := centeredRelativeWindow_integrable P q y r j F hF
@@ -430,7 +432,7 @@ private theorem centeredRelativeWindow_product_integrable
           centeredRelativeWindow P q y r F j ω)
       (relativeBernoulliMeasure P q y) := by
   let μ := relativeBernoulliMeasure P q y
-  letI : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
+  let : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
   have hi := centeredRelativeWindow_integrable P q y r i F hF
   have hj := centeredRelativeWindow_integrable P q y r j F hF
   refine Integrable.of_bound
@@ -468,7 +470,7 @@ private theorem centeredRelativeWindow_pair_integral_le
       if i + r > j ∧ j + r > i then B ^ 2 else 0 := by
   classical
   let μ := relativeBernoulliMeasure P q y
-  letI : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
+  let : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
   have hInt := centeredRelativeWindow_product_integrable
     P q y r F hF B hB hbound i j
   split_ifs with hoverlap
@@ -546,7 +548,7 @@ theorem relativeCenteredSum_secondMoment_le
   refine ⟨C, hC, ?_⟩
   intro N
   let μ := relativeBernoulliMeasure P q y
-  letI : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
+  let : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
   let s : Finset ℕ := Finset.range N
   have hprodInt (i j : ℕ) :
       Integrable

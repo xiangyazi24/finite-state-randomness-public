@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.FairRootCylinders
-import Agafonov.Becher.A3Concentration
-import Agafonov.Algthermo.SelectionRanks
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.FairRootCylinders
+public import Agafonov.Becher.A3Concentration
+public import Agafonov.Algthermo.SelectionRanks
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Uniform lower flag counts on deterministic windows
@@ -22,7 +24,7 @@ noncomputable section
 private theorem contained_flagCount (x : ℕ → Fin 2) (n : ℕ) :
     containedCount [1] (prefixList x n) = retained (fun i => x i = 1) n := by
   rw [retained_eq_natCount, Nat.count_eq_card_filter_range]
-  simp only [containedCount, List.cons_ne_nil, if_false, finiteSlidingCount, prefix_length,
+  simp only [containedCount, List.cons_ne_nil, ite_false, finiteSlidingCount, prefix_length,
     List.length_singleton, Nat.sub_self, Nat.sub_zero]
   rw [Finset.card_filter]
   apply Finset.sum_congr rfl
@@ -40,11 +42,11 @@ private theorem contained_flagCount (x : ℕ → Fin 2) (n : ℕ) :
         omega
       simpa [hj] using h
   by_cases hx : x i = 1
-  · rw [if_pos hx]
-    rw [if_pos (he.mpr hx)] at H
+  · rw [ite_eq_left hx]
+    rw [ite_eq_left (he.mpr hx)] at H
     exact_mod_cast H
-  · rw [if_neg hx]
-    rw [if_neg (fun h => hx (he.mp h))] at H
+  · rw [ite_eq_right hx]
+    rw [ite_eq_right (fun h => hx (he.mp h))] at H
     exact_mod_cast H
 
 /-- A window of `n ≥ 24` independent fair letters contains at least

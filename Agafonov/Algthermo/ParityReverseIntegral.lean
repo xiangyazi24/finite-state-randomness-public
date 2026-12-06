@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.ParityPhase
-import Mathlib.MeasureTheory.Integral.CompactlySupported
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.MeasurableSpace.Instances
+module
+public import Agafonov.Algthermo.ParityPhase
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+@[expose] public section
 
 /-!
 # Reverse-cylinder integral bounds for the parity source
@@ -38,7 +40,7 @@ private theorem parityCylinder_ofFn (n : ℕ) (w : Fin n → Fin 2) :
     parityCylinder (List.ofFn w) =
       parityFiniteCoordinates n ⁻¹' {w} := by
   ext x
-  simp only [parityCylinder, List.length_ofFn, Set.mem_setOf_eq,
+  simp only [parityCylinder, List.length_ofFn, Set.mem_ofPred_eq,
     Set.mem_preimage, Set.mem_singleton_iff, prefixList, List.ofFn_inj]
   rfl
 
@@ -57,7 +59,7 @@ theorem parityCylinder_cons_one (w : List (Fin 2)) :
       {x : ℕ → Fin 2 | x 0 = 1} ∩
         tapeShift 1 ⁻¹' parityCylinder w := by
   ext x
-  simp only [parityCylinder, Set.mem_setOf_eq, Set.mem_inter_iff,
+  simp only [parityCylinder, Set.mem_ofPred_eq, Set.mem_inter_iff,
     Set.mem_preimage]
   have hlen : (1 :: w).length = 1 + w.length := by
     simp [Nat.add_comm]

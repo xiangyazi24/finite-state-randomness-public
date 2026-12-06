@@ -1,5 +1,7 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 
 /-!
 # Limits of first-entrance sums

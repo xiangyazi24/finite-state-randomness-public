@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.FiniteTurnSnapshots
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Algthermo.FiniteTurnSnapshots
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Uniform entropy of consumed segments

@@ -1,7 +1,9 @@
-import Agafonov.Becher.A2Statements
-import Agafonov.Becher.Bch54AcceptedRecords
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+public import Agafonov.Becher.A2Statements
+public import Agafonov.Becher.Bch54AcceptedRecords
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Algebra.Order.Floor.Semiring
+@[expose] public section
 
 /-!
 # Aligned normality and finite information-lossless records
@@ -82,7 +84,7 @@ theorem finalStateTagStatement_holds : finalStateTagStatement := by
       have hh := congrArg (fun w : List (Fin b) => w[i.val]?) he
       change (List.ofFn (e.symm (Fin.castLE hcard p)))[i.val]? =
         (List.ofFn (e.symm (Fin.castLE hcard r)))[i.val]? at hh
-      simp only [List.getElem?_ofFn, dif_pos i.isLt] at hh
+      simp only [List.getElem?_ofFn, dite_eq_left i.isLt] at hh
       exact Option.some.inj hh
     have hcast := e.symm.injective hv
     exact Fin.ext (congrArg (fun z : Fin (Fintype.card (Fin H → Fin b)) => z.val) hcast)

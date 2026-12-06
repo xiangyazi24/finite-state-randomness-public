@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlockReplay
-import Agafonov.Closing.Heads.SelectorExitRoots
-import Agafonov.Closing.Heads.SelectorMiddleReplay
+module
+public import Agafonov.Closing.Heads.BlockReplay
+public import Agafonov.Closing.Heads.SelectorExitRoots
+public import Agafonov.Closing.Heads.SelectorMiddleReplay
+@[expose] public section
 
 /-!
 # Replaying an old view without the source zone
@@ -30,13 +32,13 @@ theorem selectorPatchRoots_fresh {I : Type*} {h : ℕ} (a : Fin h → I) (v : Fi
     (x : I → Fin 2) (ha : Function.Injective a) (j : Fin h) :
     selectorPatchRoots a v x (a j) = v j := by
   have hj : ∃ j', a j' = a j := ⟨j,rfl⟩
-  rw [selectorPatchRoots,dif_pos hj,ha (Classical.choose_spec hj)]
+  rw [selectorPatchRoots,dite_eq_left hj,ha (Classical.choose_spec hj)]
 
 /-- Outside the fresh address range the patched tape is unchanged. -/
 theorem selectorPatchRoots_base {I : Type*} {h : ℕ} (a : Fin h → I) (v : Fin h → Fin 2)
     (x : I → Fin 2) (i : I) (hi : ∀ j, a j ≠ i) :
     selectorPatchRoots a v x i = x i := by
-  rw [selectorPatchRoots,dif_neg (fun ⟨j,hj⟩ => hi j hj)]
+  rw [selectorPatchRoots,dite_eq_right (fun ⟨j,hj⟩ => hi j hj)]
 
 /-- Replacing an old interval by an equal-length word leaves the
 capital factors unchanged when no old read window meets it. -/

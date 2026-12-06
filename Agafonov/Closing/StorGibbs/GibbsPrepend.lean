@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.SuppressionEnergy
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Closing.StorGibbs.SuppressionEnergy
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # Uniform distortion of prepended Gibbs weights
@@ -28,7 +30,7 @@ theorem prefixList_prependTape {b : ℕ} (u : List (Fin b)) (x : ℕ → Fin b) 
     _ = List.ofFn (fun i : Fin u.length => u.get i) := by
       apply congrArg List.ofFn
       funext i
-      exact dif_pos i.isLt
+      exact dite_eq_left i.isLt
     _ = u := List.ofFn_get u
 
 /-- Shifting a prepended tape by the length of the prepended word
@@ -37,7 +39,7 @@ theorem tapeShift_prependTape {b : ℕ} (u : List (Fin b)) (x : ℕ → Fin b) :
     tapeShift u.length (prependTape u x) = x := by
   funext i
   unfold tapeShift prependTape
-  rw [dif_neg (by omega : ¬ u.length+i < u.length), Nat.add_sub_cancel_left]
+  rw [dite_eq_right (by omega : ¬ u.length+i < u.length), Nat.add_sub_cancel_left]
 
 /-- Two equal finite prefixes remain equal after a common word is prepended. -/
 theorem prefixList_prependTape_add {b : ℕ} (u : List (Fin b)) (x : ℕ → Fin b) (m : ℕ) :

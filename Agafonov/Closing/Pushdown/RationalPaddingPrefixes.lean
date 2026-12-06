@@ -1,6 +1,8 @@
-import Agafonov.Closing.Pushdown.RationalPaddingIndex
-import Agafonov.Closing.Pushdown.RationalPaddingPullGambler
-import Agafonov.Algthermo.StorageRun
+module
+public import Agafonov.Closing.Pushdown.RationalPaddingIndex
+public import Agafonov.Closing.Pushdown.RationalPaddingPullGambler
+public import Agafonov.Algthermo.StorageRun
+@[expose] public section
 
 /-! The finite padding routine and the periodic infinite tape agree at
 each complete padding block (Corollary 4.4). -/
@@ -21,7 +23,7 @@ private theorem padFromPhase_finish {p : ℕ} (hp : 0 < p) (h : ℕ)
     by_cases hi : i.val + 1 < p
     · have hs : u.length + (sourcePaddingPhase hp i).val = p := by
         simp [sourcePaddingPhase, hi]; omega
-      rw [List.cons_append, padFromPhase, fillerAfter, if_pos hi, List.nil_append,
+      rw [List.cons_append, padFromPhase, fillerAfter, ite_eq_left hi, List.nil_append,
         ih _ hs]
       simp [List.cons_append, List.append_assoc]
     · have hn : u.length = 0 := by omega
@@ -50,14 +52,14 @@ private theorem padded_shift_block (p h k : ℕ) (hp : 0 < p) (x : Tape) :
     funext i
     change periodicPad p (p+h) (0 : Bit) x ((p+h)*k+i.val) = x (p*k+i.val)
     rw [periodicPad_at_block (p:=p) (q:=p+h) (j:=k) (i:=i.val)
-      (by omega) (by have := i.isLt; omega) 0 x, if_pos i.isLt]
+      (by omega) (by have := i.isLt; omega) 0 x, ite_eq_left i.isLt]
   · rw [← prefix_const_zero h]
     unfold prefixList
     congr 1
     funext i
     change periodicPad p (p+h) (0 : Bit) x ((p+h)*k+(p+i.val)) = 0
     rw [periodicPad_at_block (p:=p) (q:=p+h) (j:=k) (i:=p+i.val)
-      (by omega) (by have := i.isLt; omega) 0 x, if_neg (by omega : ¬ p+i.val < p)]
+      (by omega) (by have := i.isLt; omega) 0 x, ite_eq_right (by omega : ¬ p+i.val < p)]
 
 /-- Every complete padded prefix is the actual expansion of the equally
 many source blocks. -/
@@ -89,10 +91,10 @@ theorem padFromPhase_prefix_endpoint (p h : ℕ) (hp : 0 < p) (x : Tape) (k : �
         _ = _ := Nat.add_mul_div_left _ _ hq
     rw [hm, hd, Nat.mul_add]
     by_cases hh : i.val % (p+h) < p
-    · simp only [if_pos hh,Nat.mul_one]
+    · simp only [ite_eq_left hh,Nat.mul_one]
       congr 1
       omega
-    · rw [if_neg hh,if_neg hh]
+    · rw [ite_eq_right hh,ite_eq_right hh]
 
 end
 end Agafonov.Closing.Pushdown

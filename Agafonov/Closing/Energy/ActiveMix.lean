@@ -1,4 +1,6 @@
-import Agafonov.Closing.Energy.ReturnBaseLaw
+module
+public import Agafonov.Closing.Energy.ReturnBaseLaw
+@[expose] public section
 
 /-!
 # Arithmetic of active channel combinations

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryRMExpr
+module
+public import Agafonov.Holzer.UnaryRMExpr
+@[expose] public section
 
 /-!
 # Bounding register expressions by a power of a common bound (Theorem 17)

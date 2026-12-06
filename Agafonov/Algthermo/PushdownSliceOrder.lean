@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.PushdownBlockEntropy
-import Mathlib.Data.List.Pairwise
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
+public import Agafonov.Algthermo.PushdownBlockEntropy
+public import Mathlib.Data.List.Pairwise
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+@[expose] public section
 
 /-! Orders on stack positions consumed from a common residue, and the
 corresponding order of the last visits to their heights. -/
@@ -24,7 +26,7 @@ private theorem later_owner_of_consumed (G : PushdownGambler)
     (d : ℕ) : j < owner G w k (i + 1 + d) p := by
   induction d with
   | zero =>
-      rw [Nat.add_zero, owner, if_neg (Nat.not_lt.mpr hp)]
+      rw [Nat.add_zero, owner, ite_eq_right (Nat.not_lt.mpr hp)]
       exact Nat.lt_succ_of_le hj
   | succ d ih =>
       rw [Nat.add_succ, owner]

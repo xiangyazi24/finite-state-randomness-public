@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PushdownBlockEntropy
+module
+public import Agafonov.Algthermo.PushdownBlockEntropy
+@[expose] public section
 
 /-! Linear-time amortization of silent pushdown closures by stack-height potential. -/
 
@@ -50,9 +52,9 @@ theorem Control.trace_restart {C : Type}
                   (fun z => (z.1,r+z.2))
           rw [hread]
           by_cases hsil : M.silent d = true
-          · simp only [if_pos hsil]
+          · simp only [ite_eq_left hsil]
             cases M.advance d none <;> rfl
-          · simp only [if_neg hsil]
+          · simp only [ite_eq_right hsil]
             cases (w.drop r)[u]? with
             | none => rfl
             | some b =>
@@ -71,12 +73,11 @@ private theorem silentTime_advance_match
           | [] => none
           | a :: rest => some ⟨v.1, a, rest⟩) := by
   simp only [Pushdown.control]
-  all_goals
-    cases M.table c.state c.top e with
-    | none => rfl
-    | some v =>
-        rcases v with ⟨q,l⟩
-        rfl
+  cases M.table c.state c.top e with
+  | none => rfl
+  | some v =>
+      rcases v with ⟨q,l⟩
+      rfl
 
 /-- A successful transition on a local nonempty stack also succeeds
 with an arbitrary untouched stack below it. -/

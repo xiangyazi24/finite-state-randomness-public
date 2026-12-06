@@ -1,14 +1,16 @@
-import Agafonov.Wall1949.WallDistributionAndDigits
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDistributionAndDigits
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Weyl's criterion, forward half
@@ -112,7 +114,7 @@ private theorem wallGrid_indicator_sum (g : ℝ → ℂ)
                 (if (i : ℝ) / (k : ℝ) ≤ Int.fract y ∧
                     Int.fract y < ((i + 1 : ℕ) : ℝ) / (k : ℝ)
                   then g ((i : ℝ) / (k : ℝ)) else (0 : ℂ)) = 0 :=
-              if_neg hn
+              ite_eq_right hn
             simpa only [Nat.cast_add, Nat.cast_one] using hzero
           · intro hnot
             exact (hnot hi₀).elim
@@ -126,7 +128,7 @@ private theorem wallGrid_indicator_sum (g : ℝ → ℂ)
               Int.fract y < ((i₀ + 1 : ℕ) : ℝ) / (k : ℝ)
             then g ((i₀ : ℝ) / (k : ℝ)) else (0 : ℂ)) =
               g ((i₀ : ℝ) / (k : ℝ)) :=
-        if_pos hcell
+        ite_eq_left hcell
       simpa only [wallGridStep, i₀, Nat.cast_add, Nat.cast_one] using hvalue
 
 /-- Grouping the one-based observations by half-open cells gives

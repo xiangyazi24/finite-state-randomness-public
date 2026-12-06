@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.CylinderEvents
-import Mathlib.Dynamics.Ergodic.Ergodic
+module
+public import Agafonov.Closing.StorGibbs.CylinderEvents
+public import Mathlib.Dynamics.Ergodic.Ergodic
+@[expose] public section
 
 /-!
 # Lower mixing and ergodicity of the Gibbs reference law
@@ -28,7 +30,7 @@ theorem tupleEvent_inter_preimage {b n m : ℕ}
   classical
   rw [Finset.product_eq_sprod]
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_preimage, tupleEvent, Set.mem_setOf_eq, Finset.mem_map,
+  simp only [Set.mem_inter_iff, Set.mem_preimage, tupleEvent, Set.mem_ofPred_eq, Finset.mem_map,
     Finset.mem_product]
   rw [prefixTuple_add x]
   constructor
@@ -77,8 +79,9 @@ theorem ergodic_of_cylinder_lower_product {b : ℕ} (μ : Measure (ℕ → Fin b
     (hP : ∀ u v, cylinderProbability μ u * cylinderProbability μ v / D ≤
       cylinderProbability μ (u ++ v)) :
     Ergodic (tapeShift 1) μ := by
-  refine ⟨hs, ⟨fun E hE hInv => ?_⟩⟩
-  rw [eventuallyConst_set']
+  apply Ergodic.of_preimage_eq hs
+  intro E hE hInv
+  rw [eventuallyEmptyOrUniv_iff']
   by_contra h
   push Not at h
   have hE₀ : (μ E).toReal ≠ 0 := by

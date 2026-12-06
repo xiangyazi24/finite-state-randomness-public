@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorClockMacroBlock
+module
+public import Agafonov.Closing.Heads.SelectorClockMacroBlock
+@[expose] public section
 
 /-!
 # The common reached absolute-parity class of the physical selector
@@ -32,7 +34,7 @@ theorem selectorActualParityVertex_succ {q : ℕ} (R : SelectionRule 2 1 (Fin q)
     rw [retained_succ]
     by_cases h : adaptiveFlag R x n
     · have ha : R.accepts (selectorFreeState R x n).1 = true := h
-      rw [if_pos h,ha]
+      rw [ite_eq_left h,ha]
       by_cases he : retained (adaptiveFlag R x) n%2 = 1
       · have hf : ¬ (retained (adaptiveFlag R x) n+1)%2 = 1 := by omega
         simp [he,hf]
@@ -42,7 +44,7 @@ theorem selectorActualParityVertex_succ {q : ℕ} (R : SelectionRule 2 1 (Fin q)
         cases H : R.accepts (selectorFreeState R x n).1
         · rfl
         · exact (h H).elim
-      rw [if_neg h,ha]
+      rw [ite_eq_right h,ha]
       simp
 
 /-- Every future physical parity vertex is in the closed lifted

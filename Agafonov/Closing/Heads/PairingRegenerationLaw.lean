@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingExcursions
-import Agafonov.Closing.Heads.FairRootCylinders
+module
+public import Agafonov.Closing.Heads.PairingExcursions
+public import Agafonov.Closing.Heads.FairRootCylinders
+@[expose] public section
 
 /-!
 # Fair finite laws of the pairing excursions

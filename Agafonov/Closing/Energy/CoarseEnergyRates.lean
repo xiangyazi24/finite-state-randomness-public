@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.TropicalCoarseCellCover
-import Agafonov.Algthermo.ComponentGibbsEquilibria
+module
+public import Agafonov.Closing.Energy.TropicalCoarseCellCover
+public import Agafonov.Algthermo.ComponentGibbsEquilibria
+@[expose] public section
 
 /-!
 # Energy bounds from coarse cells
@@ -23,7 +25,7 @@ private theorem coarseCellProduct_le {b d n : ℕ} {M : WeightedEdges b d}
   classical
   calc
     (∏ i, mass i) ≤ ∏ i, (2 : ℝ) ^ (u + if s i = none then δ else 0) :=
-      Finset.prod_le_prod (fun i _ => hnonneg i) (fun i _ => hbound i)
+      Finset.prod_le_prod₀ (fun i _ => hnonneg i) (fun i _ => hbound i)
     _ = (2 : ℝ) ^ ((n : ℝ) * u +
         (↑(∑ i, if s i = none then (1 : ℕ) else 0) : ℝ) * δ) := by
       rw [← Real.rpow_sum_of_pos (by norm_num : (0 : ℝ) < 2), Finset.sum_add_distrib,

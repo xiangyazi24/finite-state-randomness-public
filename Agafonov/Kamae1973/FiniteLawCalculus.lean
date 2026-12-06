@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Finite-law calculus for the block-painting argument
@@ -156,7 +158,7 @@ theorem finite_chebyshev {Ω : Type*} [Fintype Ω]
       apply Finset.sum_le_sum
       intro ω _
       by_cases hω : ε ≤ |X ω - finiteExpectation p X|
-      · rw [if_pos hω]
+      · rw [ite_eq_left hω]
         apply (le_div_iff₀ hεsq).2
         have hsq :
             ε ^ 2 ≤ (X ω - finiteExpectation p X) ^ 2 := by
@@ -165,7 +167,7 @@ theorem finite_chebyshev {Ω : Type*} [Fintype Ω]
             (sq_le_sq₀ hε.le (abs_nonneg _)).2 hω
           simpa only [sq_abs] using habs
         exact mul_le_mul_of_nonneg_left hsq (hp0 ω)
-      · rw [if_neg hω]
+      · rw [ite_eq_right hω]
         exact div_nonneg
           (mul_nonneg (hp0 ω) (sq_nonneg _)) hεsq.le
     _ = finiteVariance p X / ε ^ 2 := by
@@ -190,7 +192,7 @@ theorem finiteEventMass_iUnion_le {I Ω : Type*}
       apply Finset.sum_le_sum
       intro ω _
       by_cases hω : ∃ i, E i ω
-      · rw [if_pos hω]
+      · rw [ite_eq_left hω]
         obtain ⟨i, hi⟩ := hω
         have hsingle :
             (if E i ω then p ω else 0) ≤
@@ -203,7 +205,7 @@ theorem finiteEventMass_iUnion_le {I Ω : Type*}
               · simp [hj])
             (Finset.mem_univ i)
         simpa [hi] using hsingle
-      · rw [if_neg hω]
+      · rw [ite_eq_right hω]
         exact Finset.sum_nonneg fun i _ => by
           by_cases hi : E i ω
           · simpa [hi] using hp0 ω

@@ -1,8 +1,10 @@
-import Agafonov.Closing.Pushdown.SelectionBatchNormalLimit
-import Agafonov.Closing.Pushdown.SelectionBatchDiscrepancy
-import Agafonov.Closing.Pushdown.SelectionBatchScheduleRates
-import Agafonov.Closing.Pushdown.SelectionOutputBias
-import Agafonov.Closing.Pushdown.SelectionLanguage
+module
+public import Agafonov.Closing.Pushdown.SelectionBatchNormalLimit
+public import Agafonov.Closing.Pushdown.SelectionBatchDiscrepancy
+public import Agafonov.Closing.Pushdown.SelectionBatchScheduleRates
+public import Agafonov.Closing.Pushdown.SelectionOutputBias
+public import Agafonov.Closing.Pushdown.SelectionLanguage
+@[expose] public section
 
 /-! Theorem 8.3: a real-time deterministic context-free selector
 selects a positive-density biased subsequence of a normal tape. -/

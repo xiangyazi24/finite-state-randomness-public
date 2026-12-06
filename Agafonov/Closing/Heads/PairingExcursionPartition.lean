@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingRegenerationLaw
-import Agafonov.Closing.Heads.PairingFlagRuns
+module
+public import Agafonov.Closing.Heads.PairingRegenerationLaw
+public import Agafonov.Closing.Heads.PairingFlagRuns
+@[expose] public section
 
 /-!
 # Unique excursion decomposition of the pairing flags
@@ -173,7 +175,7 @@ theorem pairingExcursionPrefix_iff (A B : ℕ → Fin 2) (es : List PairingExcur
     have he : ∃ d, MatchingPairingExcursion A B d := matchingPairingExcursion_exists A B
       (by simpa only [Nat.zero_add] using hA 0) (by simpa only [Nat.zero_add] using hB 0)
     have hnext : MatchingPairingExcursion A B (pairingNextExcursion A B) := by
-      rw [pairingNextExcursion,dif_pos he]
+      rw [pairingNextExcursion,dite_eq_left he]
       exact Classical.choose_spec he
     have hAs (L : ℕ) : ∀ N, ∃ j, A (L+(N+j)) = 0 := by
       intro N
@@ -220,7 +222,7 @@ theorem pairingExcursionPrefix_mass {I : Type*} [DecidableEq I] (a b : ℕ → I
         prefixList (fun n => z (b n)) (es.flatMap PairingExcursion.secondFlags).length =
           es.flatMap PairingExcursion.secondFlags} := by
     filter_upwards [he a ha,he b hb] with z h0 h1
-    exact propext (pairingExcursionPrefix_iff _ _ es h0 h1)
+    exact pairingExcursionPrefix_iff (fun n => z (a n)) (fun n => z (b n)) es h0 h1
   rw [measure_congr H]
   exact pairingExcursions_mass a b ha hb hab es
 

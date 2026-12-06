@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.SuppressionEnergy
+module
+public import Agafonov.Closing.StorGibbs.SuppressionEnergy
+@[expose] public section
 
 /-!
 # A fixed-length tilt for discrimination of hidden laws

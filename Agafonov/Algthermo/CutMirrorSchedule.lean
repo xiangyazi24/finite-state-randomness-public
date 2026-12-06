@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.PushdownEntropy
-import Mathlib.Data.Nat.Log
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Agafonov.Algthermo.PushdownEntropy
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # The logarithmic cut schedule
@@ -333,11 +335,13 @@ theorem concatenate_stageJoin (stage : ℕ → Word)
     prefixList (concatenate stage) (stageJoin stage J).length=stageJoin stage J := by
   apply List.ext_getElem (prefix_length _ _)
   intro i _ hi
-  change (List.ofFn (fun a : Fin (stageJoin stage J).length =>
-    concatenate stage a.val))[i] = (stageJoin stage J)[i]
-  rw [List.getElem_ofFn,concatenate_agrees_stageJoin stage hstage J i hi,
-    List.getElem?_eq_getElem hi]
-  rfl
+  calc
+    _ = concatenate stage i := by
+      exact List.getElem_ofFn (i := i) (f := fun a : Fin (stageJoin stage J).length =>
+        concatenate stage a.val) (by simpa only [List.length_ofFn] using hi)
+    _ = _ := by
+      simp only [concatenate_agrees_stageJoin stage hstage J i hi,
+        List.getElem?_eq_getElem hi, Option.getD_some]
 
 /-- The cut-and-reverse construction for an arbitrary source tape. -/
 def cutSourceStage (x : Tape) (j : ℕ) : Word :=

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.WindowEntropy
+module
+public import Agafonov.Closing.Affine.WindowEntropy
+@[expose] public section
 
 /-!
 # Stability of finite sample entropy under endpoint edits
@@ -23,7 +25,7 @@ private theorem count_insert {I A : Type*} [DecidableEq I]
     observationCount (insert i S) x t = observationCount S x t + if x i = x t then 1 else 0 := by
   classical
   by_cases h : x i = x t
-  · simp only [observationCount, Finset.filter_insert, if_pos h]
+  · simp only [observationCount, Finset.filter_insert, ite_eq_left h]
     exact Finset.card_insert_of_notMem fun hmem => hi (Finset.mem_of_mem_filter i hmem)
   · simp [observationCount, Finset.filter_insert, h]
 
@@ -49,8 +51,8 @@ private theorem logFiberSum_insert_sub_bounds {I A : Type*} [DecidableEq I]
           by_cases heq : x t = x i
           · have hcount : observationCount S x t = observationCount S x i := by
               simp only [observationCount, heq]
-            simp only [if_pos heq, if_pos heq.symm, hcount, Nat.cast_add, Nat.cast_one, step, n]
-          · simp only [if_neg heq, if_neg (Ne.symm heq), add_zero, sub_self]
+            simp only [ite_eq_left heq, ite_eq_left heq.symm, hcount, Nat.cast_add, Nat.cast_one, step, n]
+          · simp only [ite_eq_right heq, ite_eq_right (Ne.symm heq), add_zero, sub_self]
         _ = _ := by
           rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
           rfl

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.TypicalWordExpectation
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.TypicalWordExpectation
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Variance of internal word frequencies
@@ -611,14 +613,14 @@ private theorem varianceCenteredOccurrenceProduct_le {b L r : ℕ}
             (occurrenceIndicator u k w - P.wordMass (List.ofFn w))) ≤
       if startsOverlap j k then (1 : ℝ) / 4 else 0 := by
   by_cases hover : startsOverlap j k
-  · rw [varianceCenteredOccurrenceProduct_eq P hrL w j k, if_pos hover]
+  · rw [varianceCenteredOccurrenceProduct_eq P hrL w j k, ite_eq_left hover]
     have hpair := variancePairMoment_le_wordMass P hrL w j k
     have hquad :
         P.wordMass (List.ofFn w) - P.wordMass (List.ofFn w) ^ 2 ≤
           (1 : ℝ) / 4 := by
       nlinarith [sq_nonneg (P.wordMass (List.ofFn w) - (1 : ℝ) / 2)]
     linarith
-  · rw [varianceCenteredOccurrenceProduct_eq P hrL w j k, if_neg hover,
+  · rw [varianceCenteredOccurrenceProduct_eq P hrL w j k, ite_eq_right hover,
       variancePairMoment_eq_of_not_overlap P hrL w j k hover]
     simp
 
@@ -651,14 +653,14 @@ private theorem varianceOverlapCount_le {L r : ℕ}
     apply Fin.ext
     by_cases ha : (a.1 : ℕ) ≤ (j : ℕ)
     · by_cases hb : (b.1 : ℕ) ≤ (j : ℕ)
-      · simp only [encode, dif_pos ha, dif_pos hb, Fin.val_mk] at habval
+      · simp only [encode, dite_eq_left ha, dite_eq_left hb, Fin.val_mk] at habval
         omega
-      · simp only [encode, dif_pos ha, dif_neg hb, Fin.val_mk] at habval
+      · simp only [encode, dite_eq_left ha, dite_eq_right hb, Fin.val_mk] at habval
         omega
     · by_cases hb : (b.1 : ℕ) ≤ (j : ℕ)
-      · simp only [encode, dif_neg ha, dif_pos hb, Fin.val_mk] at habval
+      · simp only [encode, dite_eq_right ha, dite_eq_left hb, Fin.val_mk] at habval
         omega
-      · simp only [encode, dif_neg ha, dif_neg hb, Fin.val_mk] at habval
+      · simp only [encode, dite_eq_right ha, dite_eq_right hb, Fin.val_mk] at habval
         omega
   have hcard := Fintype.card_le_of_injective encode hencode
   have hsource :

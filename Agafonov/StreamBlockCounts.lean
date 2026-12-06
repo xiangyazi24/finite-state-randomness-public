@@ -1,4 +1,6 @@
-import Agafonov.OccurrenceBound
+module
+public import Agafonov.OccurrenceBound
+@[expose] public section
 
 namespace Agafonov
 

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussAddressPreparation
-import Agafonov.Closing.Holzer2.BussAddressScans
+module
+public import Agafonov.Closing.Holzer2.BussAddressPreparation
+public import Agafonov.Closing.Holzer2.BussAddressScans
+@[expose] public section
 
 /-!
 # Decode the capped quotient on the shared tape file
@@ -15,15 +17,15 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private abbrev extractRoutine (ops : List (Fin 4 × List ℕ)) :
+abbrev extractRoutine (ops : List (Fin 4 × List ℕ)) :
     BussRoutine 1 7 (bussAddressExtract ops).control :=
   BussRoutine.ofMachine (bussAddressExtract ops)
 
-private abbrev scanRoutine (H : ℕ) (hH : 0 < H) :
+abbrev scanRoutine (H : ℕ) (hH : 0 < H) :
     BussRoutine 1 7 (bussAddressScans H hH).control :=
   BussRoutine.ofMachine (bussAddressScans H hH)
 
-private def sendToAddressScan (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H)
+def sendToAddressScan (ops : List (Fin 4 × List ℕ)) (H : ℕ) (hH : 0 < H)
     (candidate : Option Bool) (_ : Fin (bussAddressExtract ops).control) :
     Fin (bussAddressScans H hH).control :=
   (bussAddressScans H hH).start candidate

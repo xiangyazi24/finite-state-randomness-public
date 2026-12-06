@@ -1,11 +1,14 @@
-import Agafonov.Algthermo.AffineSelection
-import Agafonov.Algthermo.PairProfileObservations
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.Closing.Affine.BiasedAffineSource
-import Agafonov.Closing.Affine.RankMatching
-import Mathlib.Logic.Encodable.Basic
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Agafonov.Algthermo.PairProfileObservations
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.Closing.Affine.BiasedAffineSource
+public import Agafonov.Closing.Affine.RankMatching
+public import Mathlib.Data.Nat.PadicValNat
+public import Mathlib.Logic.Encodable.Basic
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # The affine rank-cover obstruction
@@ -149,21 +152,22 @@ private theorem exists_rank_set_avoiding_lines {e : ℕ → ℕ} (h : ¬ Compara
 /-- Multiplying by the base raises its valuation by one, including for a composite base. -/
 private theorem rank_valuation_mul {q m : ℕ} (hq : 2 ≤ q) (hm : 0 < m) :
     padicValNat q (q * m) = padicValNat q m + 1 := by
+  simp only [Nat.padicValNat_def]
   have hq₁ : q ≠ 1 := by omega
   have hq₀ : 0 < q := by omega
-  have ha : q ^ padicValNat q m ∣ m :=
-    (padicValNat_dvd_iff_le_of_ne_one hq₁ hm.ne').mpr le_rfl
-  have hb : q ^ (padicValNat q m + 1) ∣ q * m := by
+  have ha : q ^ multiplicity q m ∣ m :=
+    (Nat.pow_dvd_iff_le_multiplicity hq₁ hm.ne').mpr le_rfl
+  have hb : q ^ (multiplicity q m + 1) ∣ q * m := by
     rw [pow_succ', Nat.mul_dvd_mul_iff_left hq₀]
     exact ha
-  have hle := (padicValNat_dvd_iff_le_of_ne_one hq₁ (Nat.mul_pos hq₀ hm).ne').mp hb
+  have hle := (Nat.pow_dvd_iff_le_multiplicity hq₁ (Nat.mul_pos hq₀ hm).ne').mp hb
   apply le_antisymm _ hle
   by_contra! ht
-  have hc : q ^ ((padicValNat q m + 1) + 1) ∣ q * m :=
-    (padicValNat_dvd_iff_le_of_ne_one hq₁ (Nat.mul_pos hq₀ hm).ne').mpr
+  have hc : q ^ ((multiplicity q m + 1) + 1) ∣ q * m :=
+    (Nat.pow_dvd_iff_le_multiplicity hq₁ (Nat.mul_pos hq₀ hm).ne').mpr
       (Nat.succ_le_of_lt ht)
   rw [pow_succ', Nat.mul_dvd_mul_iff_left hq₀] at hc
-  have hd := (padicValNat_dvd_iff_le_of_ne_one hq₁ hm.ne').mp hc
+  have hd := (Nat.pow_dvd_iff_le_multiplicity hq₁ hm.ne').mp hc
   omega
 
 private theorem frequency_partition (P C : ℕ → Prop) (n : ℕ) :
@@ -234,7 +238,7 @@ theorem rankLabel_right {e : ℕ → ℕ} (he : StrictMono e)
   classical
   let h : ∃ r ∈ B, e (q * r) = e (q * m) := ⟨m, hm, rfl⟩
   unfold rankLabel
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg e (Nat.mul_left_cancel hq (he.injective h.choose_spec.2))
 
 /-- The left endpoint labels itself because no selected base rank is
@@ -244,7 +248,7 @@ theorem rankLabel_left {e : ℕ → ℕ} (he : StrictMono e) {q : ℕ} {B : Set 
     rankLabel e q B (e m) = e m := by
   classical
   unfold rankLabel
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨k, hk, ht⟩
   exact hB k hk (by rwa [he.injective ht])
 
@@ -261,19 +265,19 @@ theorem rankLabel_eq_iff_edge {e : ℕ → ℕ} (he : StrictMono e)
     by_cases hx : ∃ m ∈ B, e (q * m) = x
     · by_cases hy : ∃ m ∈ B, e (q * m) = y
       · unfold rankLabel at h
-        rw [dif_pos hx, dif_pos hy] at h
+        rw [dite_eq_left hx, dite_eq_left hy] at h
         have hm := he.injective h
         have heq := congrArg (fun m => e (q * m)) hm
         exact (hxy (hx.choose_spec.2.symm.trans (heq.trans hy.choose_spec.2))).elim
       · unfold rankLabel at h
-        rw [dif_pos hx, dif_neg hy] at h
+        rw [dite_eq_left hx, dite_eq_right hy] at h
         exact ⟨hx.choose, hx.choose_spec.1, Or.inr ⟨h.symm, hx.choose_spec.2.symm⟩⟩
     · by_cases hy : ∃ m ∈ B, e (q * m) = y
       · unfold rankLabel at h
-        rw [dif_neg hx, dif_pos hy] at h
+        rw [dite_eq_right hx, dite_eq_left hy] at h
         exact ⟨hy.choose, hy.choose_spec.1, Or.inl ⟨h, hy.choose_spec.2.symm⟩⟩
       · unfold rankLabel at h
-        rw [dif_neg hx, dif_neg hy] at h
+        rw [dite_eq_right hx, dite_eq_right hy] at h
         exact (hxy h).elim
   · rintro ⟨m, hm, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
     · rw [rankLabel_left he hB hm, rankLabel_right he hq hm]
@@ -463,7 +467,7 @@ private theorem tendsto_equal_rank_letter_frequency {k q : ℕ} (hk : 2 ≤ k) (
   have hpos (i : Fin 2) : 0 < s i := by
     by_cases hi : i = 0
     · simpa only [hi, hs₀] using Nat.zero_lt_one
-    · simpa only [s, if_neg hi] using hqpos
+    · simpa only [s, ite_eq_right hi] using hqpos
   have hmono : StrictMono s := by
     intro i j hij
     have hi₂ := i.isLt
@@ -598,7 +602,7 @@ private theorem integral_binary_labelEquality (u v : ℕ) :
     generalize ω u = a
     generalize ω v = b
     fin_cases a <;> fin_cases b <;> norm_num
-  rw [heq, integral_add (hi 0) (hi 1), hm 0, hm 1, if_neg huv]
+  rw [heq, integral_add (hi 0) (hi 1), hm 0, hm 1, ite_eq_right huv]
   norm_num
 
 /-- Almost every assignment of independent uniform symbols to the labels
@@ -617,9 +621,9 @@ theorem ae_not_jointNormal_rankLabel_output {e : ℕ → ℕ} (he : StrictMono e
   have hf (a : Fin 2) : Function.Injective (f a) := by
     intro m n h
     by_cases ha : a = 0
-    · exact he.injective (by simpa only [f, if_pos ha] using h)
+    · exact he.injective (by simpa only [f, ite_eq_left ha] using h)
     · exact Nat.mul_left_cancel hqpos
-        (he.injective (by simpa only [f, if_neg ha] using h))
+        (he.injective (by simpa only [f, ite_eq_right ha] using h))
   have hfiber (a : Fin 2) : ∃ C : ℕ, ∀ N u,
       ((Finset.range N).filter (fun m => A a m = u)).card ≤ C :=
     ⟨2, fun N u => card_rankLabel_comp_fiber_le he q B (Finset.range N) (hf a).injOn u⟩
@@ -656,7 +660,7 @@ theorem ae_not_jointNormal_rankLabel_output {e : ℕ → ℕ} (he : StrictMono e
   have havgfreq : ∃ᶠ N in atTop, 1 / 2 + δ / 2 ≤ avg N :=
     (hδfreq.and_eventually havg).mono fun _ ⟨hd, ha⟩ => by linarith only [hd, ha]
   let ν (_n : ℕ) := Kamae1973.letterMeasure (LetterDistribution.uniform 2 (by decide))
-  letI (n : ℕ) : IsProbabilityMeasure (ν n) := Kamae1973.letterMeasure_isProbabilityMeasure _
+  let (n : ℕ) : IsProbabilityMeasure (ν n) := Kamae1973.letterMeasure_isProbabilityMeasure _
   have hsample := ae_centered_query_average_tendsto ν A hfiber F hF
   filter_upwards [hsample] with ω hω
   intro k hk

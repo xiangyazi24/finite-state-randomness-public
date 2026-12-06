@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.ReturnChannels
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.ReturnChannels
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite channel moments and bounded tilting
@@ -158,9 +160,9 @@ def channelCut (T z : ℝ) : ℝ :=
 
 theorem channelCut_abs (T z : ℝ) (hT : 0 ≤ T) : |channelCut T z| ≤ T := by
   by_cases h : |z| ≤ T
-  · rw [channelCut, if_pos h]
+  · rw [channelCut, ite_eq_left h]
     exact h
-  · rw [channelCut, if_neg h, abs_zero]
+  · rw [channelCut, ite_eq_right h, abs_zero]
     exact hT
 
 /-- Truncation retains at least half the prescribed positive
@@ -180,12 +182,12 @@ theorem channelMoment_cutCorrelation {Ω : Type*} [Fintype Ω]
     by_cases h : |Z ω| ≤ T
     · have he : R ω = 0 := by
         change Z ω - channelCut T (Z ω) = 0
-        rw [channelCut, if_pos h, sub_self]
+        rw [channelCut, ite_eq_left h, sub_self]
       rw [he, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero]
       positivity
     · have he : R ω = Z ω := by
         change Z ω - channelCut T (Z ω) = Z ω
-        rw [channelCut, if_neg h, sub_zero]
+        rw [channelCut, ite_eq_right h, sub_zero]
       have hs : T^2 ≤ (Z ω)^2 := by
         rw [← sq_abs (Z ω)]
         exact pow_le_pow_left₀ hT.le (lt_of_not_ge h).le 2

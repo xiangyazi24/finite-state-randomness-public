@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg.BoundedReduction
-import Agafonov.Closing.Bcg2.Canny.Encoding
-import Agafonov.Closing.Bcg2.RationalTerm
+module
+public import Agafonov.Closing.Bcg.BoundedReduction
+public import Agafonov.Closing.Bcg2.Canny.Encoding
+public import Agafonov.Closing.Bcg2.RationalTerm
+@[expose] public section
 
 /-!
 # The stationary query in the canonical ETR language

@@ -1,8 +1,10 @@
-import Agafonov.Wall1949.WallGreedyWrapBlocker
-import Agafonov.Wall1949.WallDeBruijnConcat
-import Agafonov.Wall1949.WallGreedyOrbit
-import Agafonov.Wall1949.WallGreedyExtremal
-import Mathlib.Data.Nat.ModEq
+module
+public import Agafonov.Wall1949.WallGreedyWrapBlocker
+public import Agafonov.Wall1949.WallDeBruijnConcat
+public import Agafonov.Wall1949.WallGreedyOrbit
+public import Agafonov.Wall1949.WallGreedyExtremal
+public import Mathlib.Data.Nat.ModEq
+@[expose] public section
 
 /-!
 # Cyclic windows of the rotated greedy cycle

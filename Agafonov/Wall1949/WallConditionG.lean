@@ -1,6 +1,8 @@
-import Agafonov.Wall1949.WallDeBruijnGrowth
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+public import Agafonov.Wall1949.WallDeBruijnGrowth
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-!
 # Condition (G) for concatenated de Bruijn cycles

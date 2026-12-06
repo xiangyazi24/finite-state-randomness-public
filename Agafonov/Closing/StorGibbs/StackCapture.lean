@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.StackReplay
+module
+public import Agafonov.Closing.StorGibbs.StackReplay
+@[expose] public section
 
 /-!
 # Capture clocks in the two-stack predictor

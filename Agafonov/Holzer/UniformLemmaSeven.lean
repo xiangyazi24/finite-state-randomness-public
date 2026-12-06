@@ -1,6 +1,8 @@
-import Agafonov.Holzer.LayerGapProjectionIndexed
-import Agafonov.Holzer.LayerGapLanguageEq
-import Agafonov.Holzer.HeadReverseHalf
+module
+public import Agafonov.Holzer.LayerGapProjectionIndexed
+public import Agafonov.Holzer.LayerGapLanguageEq
+public import Agafonov.Holzer.HeadReverseHalf
+@[expose] public section
 
 /-! # Lemma 7 from numerical indexability
 

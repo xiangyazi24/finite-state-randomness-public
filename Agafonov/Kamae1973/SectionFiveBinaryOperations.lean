@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.Statements
-import Mathlib.Data.Finset.Interval
-import Mathlib.Data.Nat.Nth
-import Mathlib.Order.LiminfLimsup
+module
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Binary operations for Kamae's Section 5

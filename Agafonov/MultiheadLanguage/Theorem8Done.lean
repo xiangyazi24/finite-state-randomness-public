@@ -1,8 +1,10 @@
-import Agafonov.MultiheadLanguage.Theorem8
-import Agafonov.MultiheadLanguage.Theorem8PrefaceRun
-import Agafonov.MultiheadLanguage.Theorem8Preface
-import Agafonov.MultiheadLanguage.Theorem8PhaseOrbit
-import Agafonov.MultiheadLanguage.Theorem8Closing
+module
+public import Agafonov.MultiheadLanguage.Theorem8
+public import Agafonov.MultiheadLanguage.Theorem8PrefaceRun
+public import Agafonov.MultiheadLanguage.Theorem8Preface
+public import Agafonov.MultiheadLanguage.Theorem8PhaseOrbit
+public import Agafonov.MultiheadLanguage.Theorem8Closing
+@[expose] public section
 
 /-!
 # Theorem 8 of Duris, Kralovic and Pardubska

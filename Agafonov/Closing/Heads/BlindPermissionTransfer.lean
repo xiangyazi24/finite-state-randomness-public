@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindStageSpeedLaw
-import Agafonov.Closing.Heads.BlindPermissionLaw
-import Agafonov.Closing.Heads.BlindDrawWordLaw
+module
+public import Agafonov.Closing.Heads.BlindStageSpeedLaw
+public import Agafonov.Closing.Heads.BlindPermissionLaw
+public import Agafonov.Closing.Heads.BlindDrawWordLaw
+@[expose] public section
 
 /-!
 # Transferring blind radius occupations to the copied stage
@@ -106,7 +108,7 @@ theorem blindPermissionCount_uniform_tail (k : ℕ) (F : List (Fin 2 × Bool) �
       simp only [Finset.mem_filter,Finset.mem_range]
       exact and_congr_right (fun hi => by rw [he x i hi])
     change T (prefixList x D) ↔ _
-    simp only [T,Set.mem_setOf_eq,hc]
+    simp only [T,Set.mem_ofPred_eq,hc]
   rw [hset]
   exact h s hs p c R j n stride hR hstride t ht
 

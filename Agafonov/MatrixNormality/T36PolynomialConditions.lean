@@ -1,14 +1,16 @@
-import Agafonov.MatrixNormality.AlgebraicRealEncoding
-import Agafonov.MatrixNormality.ShortWordDefectTest
-import Agafonov.MatrixNormality.SupportReachabilityBound
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.CaseTwoLiveDecay
-import Agafonov.MatrixNormality.StronglyConnectedCapital
-import Agafonov.MatrixNormality.PositiveEigenrow
-import Agafonov.MatrixNormality.PositiveEigenrowSpectral
-import Agafonov.MatrixNormality.PositiveEigenvalueModulus
-import Agafonov.MatrixNormality.ProjectiveConvergence
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.MatrixNormality.AlgebraicRealEncoding
+public import Agafonov.MatrixNormality.ShortWordDefectTest
+public import Agafonov.MatrixNormality.SupportReachabilityBound
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.CaseTwoLiveDecay
+public import Agafonov.MatrixNormality.StronglyConnectedCapital
+public import Agafonov.MatrixNormality.PositiveEigenrow
+public import Agafonov.MatrixNormality.PositiveEigenrowSpectral
+public import Agafonov.MatrixNormality.PositiveEigenvalueModulus
+public import Agafonov.MatrixNormality.ProjectiveConvergence
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Polynomial conditions for the finite classification

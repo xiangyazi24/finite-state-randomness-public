@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AdaptiveStateRecurrence
-import Agafonov.NormalityDimension
-import Mathlib.Order.Filter.AtTopBot.Finite
+module
+public import Agafonov.Algthermo.AdaptiveStateRecurrence
+public import Agafonov.NormalityDimension
+public import Mathlib.Order.Filter.AtTopBot.Finite
+@[expose] public section
 
 /-!
 # Recurrence for bounded trailer lag

@@ -1,10 +1,12 @@
-import Agafonov.MultiheadLanguage.Theorem12Plan
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Algebra.Order.Ring.Int
+module
+public import Agafonov.MultiheadLanguage.Theorem12Plan
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Algebra.Order.Ring.Int
+@[expose] public section
 
 /-!
 # Marker-only signed counters and copying
@@ -169,7 +171,7 @@ inductive TwelveDigitMode
 
 abbrev TwelveDigitState (B : ℕ) := Fin (B + 1) × Bool × TwelveDigitMode
 
-private def digitChoice (zero neg plus : Bool) : Bool × Bool :=
+def digitChoice (zero neg plus : Bool) : Bool × Bool :=
   if zero then (!plus, true) else (neg, plus != neg)
 
 private def digitMagnitude {B : ℕ} (n : ℕ) (high : Fin (B + 1)) (p : ℕ) : ℕ :=
@@ -210,7 +212,7 @@ private theorem digit_choice_arithmetic (m : ℕ) (neg plus : Bool) :
       digitSigned (if c.2 then m + 1 else m - 1) c.1 ∧
       (c.2 = false → 0 < m) := by
   cases m <;> cases neg <;> cases plus <;> simp [digitChoice, digitSigned]
-  all_goals omega
+  omega
 
 /-- The literal marker-only transition on one high digit, one sign,
 one finite mode and the letter under the counter head. -/
@@ -242,24 +244,24 @@ def twelveDigitTick {B : ℕ} (s : TwelveDigitState B) (v : TwoWaySymbol Unit) :
       some ((s.1,s.2.1,.done (decide (s.1.val = 0 ∧ v = .left))),.stay)
   | .done _ => none
 
-private def digitStart (B : ℕ) : TwelveDigitState B := (0,false,.entry true)
+def digitStart (B : ℕ) : TwelveDigitState B := (0,false,.entry true)
 
-private def digitAccept {B : ℕ} (s : TwelveDigitState B) : Bool :=
+def digitAccept {B : ℕ} (s : TwelveDigitState B) : Bool :=
   match s.2.2 with
   | .done _ => true
   | _ => false
 
-private def digitZeroTest {B : ℕ} (s : TwelveDigitState B) : Bool :=
+def digitZeroTest {B : ℕ} (s : TwelveDigitState B) : Bool :=
   match s.2.2 with
   | .done z => z
   | _ => false
 
-private def digitVectorTick {B : ℕ} (s : TwelveDigitState B)
+def digitVectorTick {B : ℕ} (s : TwelveDigitState B)
     (v : Fin 1 → TwoWaySymbol Unit) :
     Option (TwelveDigitState B × (Fin 1 → TwoWayDir)) :=
   (twelveDigitTick s (v 0)).map (fun z => (z.1, fun _ => z.2))
 
-private def digitMachine (B : ℕ) : TwoWayMachine Unit 1 (Fintype.card (TwelveDigitState B)) :=
+def digitMachine (B : ℕ) : TwoWayMachine Unit 1 (Fintype.card (TwelveDigitState B)) :=
   twelveRoutineMachine (k := 1) (digitStart B) digitAccept (@digitVectorTick B)
 
 /-- The finite program interface exposes the sign, bounded high digit,
@@ -492,7 +494,7 @@ theorem twelveUnitCounter_correct (B : ℕ) :
     let d := digitConfig (g,c.1,.done z) r
     have hentrypos : (fun i : Fin 1 => if i = 0 then p else 0) = fun _ => p := by
       funext i
-      exact if_pos (Subsingleton.elim i (0 : Fin 1))
+      exact ite_eq_left (Subsingleton.elim i (0 : Fin 1))
     refine ⟨d, ?_, ?_, ?_, ?_⟩
     · refine ⟨?_,?_,?_⟩
       · change Relation.ReflTransGen
@@ -533,16 +535,20 @@ inductive TwelveCopyMode
   | distribute
   | restore
   | done
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
 
-private def copyAccept : TwelveCopyMode → Bool
+instance : Fintype TwelveCopyMode where
+  elems := {.resetAuxiliary, .resetProbe, .distribute, .restore, .done}
+  complete x := by cases x <;> simp
+
+def copyAccept : TwelveCopyMode → Bool
   | .done => true
   | _ => false
 
 private def copyPos (x y z : ℕ) : Fin 3 → ℕ := ![x,y,z]
-private def copyMoves (x y z : TwoWayDir) : Fin 3 → TwoWayDir := ![x,y,z]
+def copyMoves (x y z : TwoWayDir) : Fin 3 → TwoWayDir := ![x,y,z]
 
-private def copyTick (s : TwelveCopyMode) (v : Fin 3 → TwoWaySymbol Unit) :
+def copyTick (s : TwelveCopyMode) (v : Fin 3 → TwoWaySymbol Unit) :
     Option (TwelveCopyMode × (Fin 3 → TwoWayDir)) :=
   match s with
   | .resetAuxiliary =>
@@ -618,7 +624,7 @@ private theorem copy_resetAuxiliary (n x y z : ℕ)
           change (if twoWayLetter (List.replicate n ()) (y+1) = .left then
             some (TwelveCopyMode.resetProbe, copyMoves .stay .stay .stay)
             else some (TwelveCopyMode.resetAuxiliary,copyMoves .stay .left .stay)) = _
-          rw [if_neg hne]) rfl rfl rfl
+          rw [ite_eq_right hne]) rfl rfl rfl
       exact Relation.ReflTransGen.head hs (ih hy')
 
 private theorem copy_resetProbe (n x z : ℕ) (hx : x ≤ n+1) (hz : z ≤ n+1) :
@@ -639,7 +645,7 @@ private theorem copy_resetProbe (n x z : ℕ) (hx : x ≤ n+1) (hz : z ≤ n+1) 
           change (if twoWayLetter (List.replicate n ()) (z+1) = .left then
             some (TwelveCopyMode.distribute,copyMoves .stay .stay .stay)
             else some (TwelveCopyMode.resetProbe,copyMoves .stay .stay .left)) = _
-          rw [if_neg hne]) rfl rfl rfl
+          rw [ite_eq_right hne]) rfl rfl rfl
       exact Relation.ReflTransGen.head hs (ih hz')
 
 /-- Move the first head left while duplicating the displacement into
@@ -672,7 +678,7 @@ private theorem copy_distribute (n : ℕ) :
           change (if twoWayLetter (List.replicate n ()) (x+1) = .left then
             some (TwelveCopyMode.restore,copyMoves .stay .stay .stay)
             else some (TwelveCopyMode.distribute,copyMoves .left .right .right)) = _
-          rw [if_neg hne]) rfl rfl rfl
+          rw [ite_eq_right hne]) rfl rfl rfl
       have hr := Relation.ReflTransGen.head hs (ih (y+1) (by omega))
       have he : x+(y+1) = (x+1)+y := by omega
       rw [he] at hr
@@ -706,7 +712,7 @@ private theorem copy_restore (n : ℕ) :
           change (if twoWayLetter (List.replicate n ()) (z+1) = .left then
             some (TwelveCopyMode.done,copyMoves .stay .stay .stay)
             else some (TwelveCopyMode.restore,copyMoves .right .stay .left)) = _
-          rw [if_neg hne]) rfl rfl rfl
+          rw [ite_eq_right hne]) rfl rfl rfl
       have hr := Relation.ReflTransGen.head hs (ih (x+1) y (by omega) hy)
       have he : (x+1)+z = x+(z+1) := by omega
       rw [he] at hr

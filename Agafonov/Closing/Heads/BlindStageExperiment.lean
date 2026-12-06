@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindFiniteExperiment
-import Agafonov.Closing.Heads.BlindVirtualJointSupply
-import Agafonov.Closing.Heads.BlindStageSpeedLaw
+module
+public import Agafonov.Closing.Heads.BlindFiniteExperiment
+public import Agafonov.Closing.Heads.BlindVirtualJointSupply
+public import Agafonov.Closing.Heads.BlindStageSpeedLaw
+@[expose] public section
 
 /-!
 # The independent physical stage experiment
@@ -26,7 +28,7 @@ abbrev BlindStageStreams := ((ℕ → Fin 2) × (ℕ → Fin 2)) × (ℕ → Fin
 def blindStageStreamsLaw : Measure BlindStageStreams :=
   ((fairRootLaw ℕ).prod (fairRootLaw ℕ)).prod (fairRootLaw ℕ)
 
-private def fairToggleWord (s : Bool × ℕ) (x : ℕ → Fin 2) (n : ℕ) : Bool × ℕ :=
+def fairToggleWord (s : Bool × ℕ) (x : ℕ → Fin 2) (n : ℕ) : Bool × ℕ :=
   (prefixList x n).foldl finiteToggleStep s
 
 /-- The source passes the upper speed check and transport cap,
@@ -47,7 +49,7 @@ private theorem measurable_fairToggleWord {Ω : Type*} [MeasurableSpace Ω]
     (hx : ∀ i, Measurable (fun a => x a i)) (n : ℕ) :
     Measurable (fun a => fairToggleWord (s a) (x a) n) := by
   let view (a : Ω) : (Bool × ℕ) × (Fin n → Fin 2) := (s a,fun i => x a i.val)
-  have hv : Measurable view := hs.prodMk (measurable_pi_lambda _ (fun i => hx i.val))
+  have hv : Measurable view := hs.prodMk (Measurable.of_eval (fun i => hx i.val))
   let run (v : (Bool × ℕ) × (Fin n → Fin 2)) := (List.ofFn v.2).foldl finiteToggleStep v.1
   exact (measurable_of_countable run).comp hv
 
@@ -106,7 +108,7 @@ theorem blindStageSupply_failure (s : Bool × ℕ) (N : ℕ) (hN : 100 ≤ N) :
   have hsub : {z | ¬ blindStageSupplyGood s N z} ⊆
       ((source ⁻¹' A ∪ B) ∪ target ⁻¹' C) ∪ Prod.fst ⁻¹' D := by
     intro z hz
-    simp only [Set.mem_union,Set.mem_preimage,A,B,C,D,source,target,sourceEnd,Set.mem_setOf_eq]
+    simp only [Set.mem_union,Set.mem_preimage,A,B,C,D,source,target,sourceEnd,Set.mem_ofPred_eq]
     change ¬ (5*(fairToggleWord s z.1.2 u).2 ≤ 5*s.2+2*u ∧
       N+2 ≤ (fairToggleWord (fairToggleWord s z.1.2 u) z.2 (4*N)).2 ∧
       5*(fairToggleWord (false,N+2) z.1.1 L).2 ≤ 5*(N+2)+2*L ∧
@@ -156,7 +158,7 @@ theorem blindStageSupply_physical (old : ℕ → Fin 2) (z : BlindStageStreams) 
   have hstartN : N ≤ start := by dsimp [start]; omega
   have hstartU : N+u ≤ start := by dsimp [start]; omega
   have hpilot0 : toggleRun pilot N = s :=
-    blindStage_toggle_eq _ _ _ (fun i hi => by simp only [pilot,blindTransportPilot,if_pos hi])
+    blindStage_toggle_eq _ _ _ (fun i hi => by simp only [pilot,blindTransportPilot,ite_eq_left hi])
   have hpilotU : toggleRun pilot (N+u) = q := by
     rw [toggleRun_word,hpilot0]
     have H : prefixList (fun i => pilot (N+i)) u = prefixList source u := by
@@ -164,8 +166,8 @@ theorem blindStageSupply_physical (old : ℕ → Fin 2) (z : BlindStageStreams) 
       apply congrArg List.ofFn
       funext i
       have hi := i.isLt
-      simp only [pilot,blindTransportPilot,if_neg (by omega : ¬ N+i.val < N),
-        if_pos (show N+i.val < N+N/2 by exact Nat.add_lt_add_left hi N),Nat.add_sub_cancel_left]
+      simp only [pilot,blindTransportPilot,ite_eq_right (by omega : ¬ N+i.val < N),
+        ite_eq_left (show N+i.val < N+N/2 by exact Nat.add_lt_add_left hi N),Nat.add_sub_cancel_left]
     rw [H]
     rfl
   have hpilotCap : toggleRun pilot (N+u+4*N) = fairToggleWord q transport (4*N) := by
@@ -173,7 +175,7 @@ theorem blindStageSupply_physical (old : ℕ → Fin 2) (z : BlindStageStreams) 
     have H : (fun i => pilot (N+u+i)) = transport := by
       funext i
       simp only [pilot,blindTransportPilot,show u = N/2 from rfl,
-        if_neg (by omega : ¬ N+N/2+i < N),if_neg (by omega : ¬ N+N/2+i < N+N/2),
+        ite_eq_right (by omega : ¬ N+N/2+i < N),ite_eq_right (by omega : ¬ N+N/2+i < N+N/2),
         Nat.add_sub_cancel_left]
     rw [H]
     rfl
@@ -185,13 +187,13 @@ theorem blindStageSupply_physical (old : ℕ → Fin 2) (z : BlindStageStreams) 
     omega
   have hcap' : N+2 ≤ (toggleRun pilot (N+u+4*N)).2 := by rw [hpilotCap]; exact hcap
   obtain ⟨ht,hentrance⟩ := blindStageVirtual_entrance old source transport target N hbefore hcap'
-  have hy (i : ℕ) (hi : i < start+L) : y i = x i := by simp only [y,if_neg (ne_of_lt hi)]
+  have hy (i : ℕ) (hi : i < start+L) : y i = x i := by simp only [y,ite_eq_right (ne_of_lt hi)]
   have hbeforeEq (n : ℕ) (hn : n ≤ start) : toggleRun y n = toggleRun pilot n := by
     apply blindStage_toggle_eq
     intro i hi
     rw [hy i (by omega)]
     change (if i < start then pilot i else target (i-start)) = _
-    exact if_pos (hi.trans_le hn)
+    exact ite_eq_left (hi.trans_le hn)
   have hentranceY : toggleRun y start = (false,N+2) := by
     rw [blindStage_toggle_eq y x start (fun i hi => hy i (by omega))]
     exact hentrance
@@ -205,15 +207,15 @@ theorem blindStageSupply_physical (old : ℕ → Fin 2) (z : BlindStageStreams) 
   have hboundY : 5*(toggleRun y (N+u)).2 ≤ 5*(toggleRun y N).2+2*u := by
     rw [hstartEq,hbeforeEq N hstartN,hpilot0]
     exact hsource
-  have hclose : y (start+L) = 0 := by simp only [y,if_pos rfl]
+  have hclose : y (start+L) = 0 := by simp only [y,ite_eq_left rfl]
   have hready := blindTransport_closing_zero y N t hN ht hprepY hboundY
     (congrArg Prod.snd hentranceY) htailY hclose
   refine ⟨?_,hentranceY,hready,?_,hraw⟩
   · intro i hi
     rw [hy i (by omega)]
     change (if i < start then pilot i else target (i-start)) = old i
-    rw [if_pos (hi.trans_le hstartN)]
-    simp only [pilot,blindTransportPilot,if_pos hi]
+    rw [ite_eq_left (hi.trans_le hstartN)]
+    simp only [pilot,blindTransportPilot,ite_eq_left hi]
   · intro i
     have hmL : 16*m ≤ L := by
       rw [Nat.mul_comm]
@@ -318,7 +320,7 @@ theorem blindStageSupply_finite_failure (s : Bool × ℕ) (N H d b : ℕ)
       ENNReal.ofReal (Real.exp (-(L : ℝ)/1800))+
       (ENNReal.ofReal (Real.exp (-((1-Real.log 2)/256)*(m : ℝ)))+
         ENNReal.ofReal (Real.exp (-((1-Real.log 2)/8192)*(m : ℝ)))) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   intro u L m
   let F := ((Fin L → Fin 2) × (Fin H → Fin 2)) × (Fin (4*N) → Fin 2)
   let f (z : BlindStageStreams) : F := ((fun i => z.1.1 i.val,fun i => z.1.2 i.val),fun i => z.2 i.val)
@@ -326,7 +328,7 @@ theorem blindStageSupply_finite_failure (s : Bool × ℕ) (N H d b : ℕ)
   let E : Set F := {v | ¬ blindStageSupplyGood s N (pad v)}
   have hread (n : ℕ) : MeasurePreserving (fun (z : ℕ → Fin 2) (i : Fin n) => z i.val)
       (fairRootLaw ℕ) (finiteUniformLaw (Fin n → Fin 2)) :=
-    ⟨measurable_pi_lambda _ (fun i => measurable_pi_apply i.val),fairRoot_map_initialVector n⟩
+    ⟨Measurable.of_eval (fun i => measurable_pi_apply i.val),fairRoot_map_initialVector n⟩
   have hp₁ := uniformProduct_projection (fairRootLaw ℕ) (fairRootLaw ℕ) _ _ (hread L) (hread H)
   have hp : MeasurePreserving f blindStageStreamsLaw (finiteUniformLaw F) :=
     uniformProduct_projection _ _ _ _ hp₁ (hread (4*N))
@@ -335,11 +337,11 @@ theorem blindStageSupply_finite_failure (s : Bool × ℕ) (N H d b : ℕ)
     apply not_congr
     apply blindStageSupply_stable s N H hH
     · intro i hi
-      simp only [pad,f,finiteEmissionDraws,dif_pos (show i < L from hi)]
+      simp only [pad,f,finiteEmissionDraws,dite_eq_left (show i < L from hi)]
     · intro i hi
-      simp only [pad,f,finiteEmissionDraws,dif_pos hi]
+      simp only [pad,f,finiteEmissionDraws,dite_eq_left hi]
     · intro i hi
-      simp only [pad,f,finiteEmissionDraws,dif_pos hi]
+      simp only [pad,f,finiteEmissionDraws,dite_eq_left hi]
   have hmass := blindStageSupply_failure s N hN
   rw [he,← Measure.map_apply hp.measurable (Set.toFinite E).measurableSet,hp.map_eq] at hmass
   let g (z : BlindFiniteStageSample H N d) : F :=

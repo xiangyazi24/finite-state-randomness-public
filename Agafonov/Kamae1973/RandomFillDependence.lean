@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.RandomFillExpectation
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Moments.Basic
+module
+public import Agafonov.Kamae1973.RandomFillExpectation
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Moments.Basic
+@[expose] public section
 
 /-!
 # Finite-range dependence of random-fill windows

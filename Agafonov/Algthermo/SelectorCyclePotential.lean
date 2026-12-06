@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectorCycles
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+public import Agafonov.Algthermo.SelectorCycles
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-!
 # Potentials on closed selector classes

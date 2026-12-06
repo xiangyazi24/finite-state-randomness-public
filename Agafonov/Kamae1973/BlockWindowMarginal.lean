@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
+module
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 /-!
 # Marginals of finite block windows

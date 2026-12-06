@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3AlphabetStatements
-import Agafonov.Becher.Bch33BlockMachine
+module
+public import Agafonov.Becher.A3AlphabetStatements
+public import Agafonov.Becher.Bch33BlockMachine
+@[expose] public section
 
 /-!
 # Unary compression and the scope of Theorem 2
@@ -35,7 +37,7 @@ private theorem unary_ratio_bound (x : ℕ → Fin 1) (k : ℕ) (hk : 0 < k) :
   intro t
   by_cases ht : t = 0
   · simp [ht]
-  rw [if_neg ht, show (blockOut k code (input1 x) t).length = t / k from
+  rw [ite_eq_right ht, show (blockOut k code (input1 x) t).length = t / k from
     unary_block_output k x t]
   have ht' : (t : ℝ≥0∞) ≠ 0 := by exact_mod_cast ht
   have hk' : (k : ℝ≥0∞) ≠ 0 := by exact_mod_cast hk.ne'

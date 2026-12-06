@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingExcursionWeights
-import Agafonov.Closing.Heads.WeightedWordLaw
+module
+public import Agafonov.Closing.Heads.PairingExcursionWeights
+public import Agafonov.Closing.Heads.WeightedWordLaw
+@[expose] public section
 
 /-!
 # Events of finite pairing excursions
@@ -34,14 +36,14 @@ theorem pairingExcursion_event_le {I : Type*} [DecidableEq I] (a b : ℕ → I)
       simp only [List.getElem_ofFn,w]
     have hp : P (List.ofFn w) := hw.symm ▸ hz
     refine Set.mem_iUnion.mpr ⟨w,?_⟩
-    simpa only [E,if_pos hp,Set.mem_setOf_eq] using hw.symm
+    simpa only [E,ite_eq_left hp,Set.mem_ofPred_eq] using hw.symm
   have hmass (w : Fin n → PairingExcursion) :
       fairRootLaw I (E w) = if P (List.ofFn w) then ∏ i, pairingExcursionWeight (w i) else 0 := by
     by_cases hp : P (List.ofFn w)
-    · simp only [E,if_pos hp]
+    · simp only [E,ite_eq_left hp]
       simpa only [List.length_ofFn,List.map_ofFn,List.prod_ofFn,pairingExcursionWeight,F,Function.comp_apply] using
         pairingExcursionPrefix_mass a b ha hb hab (List.ofFn w)
-    · simp only [E,if_neg hp,measure_empty]
+    · simp only [E,ite_eq_right hp,measure_empty]
   calc
     _ ≤ fairRootLaw I (⋃ w, E w) := measure_mono hE
     _ ≤ ∑' w, fairRootLaw I (E w) := measure_iUnion_le E
@@ -70,10 +72,12 @@ theorem pairingExcursion_exp_tail {I : Type*} [DecidableEq I] (a b : ℕ → I)
     _ ≤ ∑' w : Fin n → PairingExcursion, if P (List.ofFn w) then ∏ i, pairingExcursionWeight (w i) else 0 :=
       pairingExcursion_event_le a b ha hb hab n P
     _ ≤ ∑' w : Fin n → PairingExcursion, (∏ i, f (w i))*ENNReal.ofReal (Real.exp (-s)) := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro w
+      change (if P (List.ofFn w) then ∏ i, pairingExcursionWeight (w i) else 0) ≤
+        (∏ i, f (w i))*ENNReal.ofReal (Real.exp (-s))
       by_cases h : P (List.ofFn w)
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         let v := t*(((List.ofFn w).map PairingExcursion.displacement).sum : ℝ)
         have he := pairingExp_product t (List.ofFn w)
         change ENNReal.ofReal (Real.exp v) = _ at he
@@ -87,7 +91,7 @@ theorem pairingExcursion_exp_tail {I : Type*} [DecidableEq I] (a b : ℕ → I)
           exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by change s ≤ v at h; linarith))
         conv_lhs => rw [← mul_one (∏ i, pairingExcursionWeight (w i))]
         gcongr
-      · simp only [if_neg h,zero_le]
+      · simp only [ite_eq_right h,zero_le]
     _ ≤ _ := by
       rw [ENNReal.tsum_mul_right,finiteWordWeights_tsum]
       have h₀ : (∑' e, f e) ≤ ENNReal.ofReal (Real.exp (4*t^2)) := by

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.AdviceTokenReader
-import Mathlib.Data.Fintype.Option
+module
+public import Agafonov.Holzer.AdviceTokenReader
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 /-!
 # Record comparison and search for unary-addressed advice
@@ -26,7 +28,7 @@ def AdviceRecordsAt (z : List Bool) (a : ℕ) (rs : List AdviceDagRecord) : Prop
 def AdviceRecordKeysUnique (rs : List AdviceDagRecord) : Prop :=
   ∀ ⦃r s : AdviceDagRecord⦄, r ∈ rs → s ∈ rs → r.key = s.key → r = s
 
-private def restoreBody (_ : Unit) : HeadProg 2 (Unit ⊕ Unit) :=
+def restoreBody (_ : Unit) : HeadProg 2 (Unit ⊕ Unit) :=
   headSeq backToken (headBind peekToken fun t =>
     match t with
     | some .u =>
@@ -35,16 +37,16 @@ private def restoreBody (_ : Unit) : HeadProg 2 (Unit ⊕ Unit) :=
     | _ => .fail)
 
 /-- Repeatedly restore C while moving H back to the record tag. -/
-private def restoreToRecord : HeadProg 2 Unit :=
+def restoreToRecord : HeadProg 2 Unit :=
   .loop (inferInstance : Fintype Unit) restoreBody ()
 
 /-- Consume one U token on H and decrement the right-distance counter. -/
-private def advancePair : HeadProg 2 Unit :=
+def advancePair : HeadProg 2 Unit :=
   headBind readToken (fun _ => .act (headMoveAt adviceC .right))
 
 /-- One comparison iteration. The U branch advances both heads unless
 C is already at Right; the F branch succeeds exactly at Right. -/
-private def compareBody (_ : Unit) : HeadProg 2 (Unit ⊕ Bool) :=
+def adviceCompareBody (_ : Unit) : HeadProg 2 (Unit ⊕ Bool) :=
   headBind peekToken fun t =>
     match t with
     | some .u =>
@@ -61,15 +63,15 @@ private def compareBody (_ : Unit) : HeadProg 2 (Unit ⊕ Bool) :=
 
 /-- Compare the unary key at H with the value held as C's right distance. -/
 def compareKey : HeadProg 2 Bool :=
-  .loop (inferInstance : Fintype Unit) compareBody ()
+  .loop (inferInstance : Fintype Unit) adviceCompareBody ()
 
 /-- Skip a statically specified sequence of unary fields. The list
 values are syntax only; the program uses its finite field count. -/
-private def skipFields : List ℕ → HeadProg 2 Unit
+def skipFields : List ℕ → HeadProg 2 Unit
   | [] => .ret ()
   | _::ks => headSeq skipField (skipFields ks)
 
-private def skipBodyTag : AdviceDagToken → HeadProg 2 Unit
+def skipBodyTag : AdviceDagToken → HeadProg 2 Unit
   | .query => skipFields [0,0,0]
   | .split => skipFields [0,0]
   | .relay => skipFields [0]
@@ -93,7 +95,7 @@ def skipRecord : HeadProg 2 Unit :=
 
 /-- A search iteration compares the current record and skips it only
 when the comparison mismatches. -/
-private def searchBody (_ : Unit) : HeadProg 2 (Unit ⊕ Unit) :=
+def searchBody (_ : Unit) : HeadProg 2 (Unit ⊕ Unit) :=
   headBind readToken fun t =>
     match t with
     | some .record =>
@@ -134,8 +136,8 @@ private theorem advancePair_det : HeadDet advancePair := by
   exact HeadDet.bind readToken_det (fun _ => HeadDet.act _)
 
 /-- Every comparison iteration is globally deterministic. -/
-private theorem compareBody_det : HeadDet (compareBody ()) := by
-  unfold compareBody
+private theorem compareBody_det : HeadDet (adviceCompareBody ()) := by
+  unfold adviceCompareBody
   apply HeadDet.bind peekToken_det
   intro t
   cases t with
@@ -248,7 +250,7 @@ end Agafonov.Holzer
 namespace Agafonov.Holzer
 open Logspace
 /-! Exact two-head execution contracts (Holzer, Theorem 24). -/
-private abbrev scanCell {n : ℕ} (p : HeadPos 2 n) := (p adviceH).val
+abbrev scanCell {n : ℕ} (p : HeadPos 2 n) := (p adviceH).val
 local notation "CV" => adviceCounterValue
 private theorem counter_balance (z : List Bool) (p : HeadPos 2 z.length) :
     CV z p+(p adviceC).val=z.length+1 := by
@@ -352,7 +354,7 @@ private def ComparePost (z : List Bool) (a j k : ℕ) (p : HeadPos 2 z.length)
 private theorem compare_mismatch (z : List Bool) (a j k : ℕ) (p : HeadPos 2 z.length)
     (hr : AdviceTokenAt z a .record) (ht : ∀ l<j, AdviceTokenAt z (a+4*(l+1)) .u)
     (hp : scanCell p=a+4*(j+1)) (hc : CV z p+j≤z.length+1)
-    (hne : k≠CV z p) (hbody : ∀ q, HeadExec z restoreToRecord p () q → HeadExec z (compareBody ()) p (.inr false) q) :
+    (hne : k≠CV z p) (hbody : ∀ q, HeadExec z restoreToRecord p () q → HeadExec z (adviceCompareBody ()) p (.inr false) q) :
     ∃ b q, HeadExec z compareKey p b q ∧ ComparePost z a j k p b q := by
   obtain ⟨q,hq,hh,hv⟩ := restore_exists z a j p hr ht hp hc; exact ⟨false,q,HeadExec.loopDone (hbody q hq),Or.inr ⟨rfl,hne,hh,hv⟩⟩
 private theorem compare_exists (z : List Bool) (a j k : ℕ) (p : HeadPos 2 z.length)
@@ -364,23 +366,23 @@ private theorem compare_exists (z : List Bool) (a j k : ℕ) (p : HeadPos 2 z.le
   | zero =>
       have htok := ((adviceTokensAt_cons_iff z _ .f []).mp hf).1; have hpeek := peek_known z p .f htok
       by_cases hz : CV z p=0
-      · have hbody : HeadExec z (compareBody ()) p (.inr true) p := by
-          unfold compareBody; refine HeadExec.bind hpeek (HeadExec.bind (HeadExec.read adviceC p) ?_)
-          rw [if_pos ((right_counter z p).mpr hz)]; exact HeadExec.ret _ p
+      · have hbody : HeadExec z (adviceCompareBody ()) p (.inr true) p := by
+          unfold adviceCompareBody; refine HeadExec.bind hpeek (HeadExec.bind (HeadExec.read adviceC p) ?_)
+          rw [ite_eq_left ((right_counter z p).mpr hz)]; exact HeadExec.ret _ p
         exact ⟨true,p,HeadExec.loopDone hbody,Or.inl ⟨rfl,hz.symm,by omega,hz⟩⟩
       · apply compare_mismatch z a j 0 p hr ht hp hc (Ne.symm hz)
-        intro q hq; unfold compareBody; refine HeadExec.bind hpeek (HeadExec.bind (HeadExec.read adviceC p) ?_)
-        rw [if_neg (fun h => hz ((right_counter z p).mp h))]; exact HeadExec.bind hq (HeadExec.ret _ q)
+        intro q hq; unfold adviceCompareBody; refine HeadExec.bind hpeek (HeadExec.bind (HeadExec.read adviceC p) ?_)
+        rw [ite_eq_right (fun h => hz ((right_counter z p).mp h))]; exact HeadExec.bind hq (HeadExec.ret _ q)
   | succ k ih =>
       rw [adviceDagField_succ] at hf; obtain ⟨hu,hf⟩ := (adviceTokensAt_cons_iff z _ .u _).mp hf; have hpeek := peek_known z p .u hu
       by_cases hz : CV z p=0
       · apply compare_mismatch z a j (k+1) p hr ht hp hc (by omega)
-        intro q hq; unfold compareBody; refine HeadExec.bind hpeek (HeadExec.bind (HeadExec.read adviceC p) ?_)
-        rw [if_pos ((right_counter z p).mpr hz)]; exact HeadExec.bind hq (HeadExec.ret _ q)
+        intro q hq; unfold adviceCompareBody; refine HeadExec.bind hpeek (HeadExec.bind (HeadExec.read adviceC p) ?_)
+        rw [ite_eq_left ((right_counter z p).mpr hz)]; exact HeadExec.bind hq (HeadExec.ret _ q)
       · obtain ⟨v,hv,hh,hvc⟩ := advancePair_exists z p hu (by omega)
-        have hbody : HeadExec z (compareBody ()) p (.inl ()) v := by
-          unfold compareBody; refine HeadExec.bind hpeek (HeadExec.bind (HeadExec.read adviceC p) ?_)
-          rw [if_neg (fun h => hz ((right_counter z p).mp h))]; exact HeadExec.bind hv (HeadExec.ret _ v)
+        have hbody : HeadExec z (adviceCompareBody ()) p (.inl ()) v := by
+          unfold adviceCompareBody; refine HeadExec.bind hpeek (HeadExec.bind (HeadExec.read adviceC p) ?_)
+          rw [ite_eq_right (fun h => hz ((right_counter z p).mp h))]; exact HeadExec.bind hv (HeadExec.ret _ v)
         have ht' : ∀ l<j+1, AdviceTokenAt z (a+4*(l+1)) .u := by
           intro l hl; by_cases he : l=j
           · subst l; rw [← hp]; exact hu

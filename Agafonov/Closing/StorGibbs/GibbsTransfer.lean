@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.GibbsPrepend
-import Agafonov.Closing.StorGibbs.TransferEigenfunction
+module
+public import Agafonov.Closing.StorGibbs.GibbsPrepend
+public import Agafonov.Closing.StorGibbs.TransferEigenfunction
+@[expose] public section
 
 /-!
 # The Gibbs transfer operator and its normalized weights

@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindBlockRecords
-import Agafonov.Closing.Heads.BlindStageGain
-import Agafonov.Closing.Heads.BlindVisibilityFiber
+module
+public import Agafonov.Closing.Heads.BlindBlockRecords
+public import Agafonov.Closing.Heads.BlindStageGain
+public import Agafonov.Closing.Heads.BlindVisibilityFiber
+@[expose] public section
 
 /-!
 # The visibility coefficient of a physical blind record test
@@ -79,7 +81,7 @@ theorem blindVisibilityRecordTest_matches {m H l : ℕ} (k : Fin m → ℕ) (F :
         priorRecords l (feedbackRun (F j) x (start+t)).2 := he
     simp only [htcut,htl,hq,hpermit,hr,true_and,he',hsign]
     split <;> ring
-  · simp only [blindVisibilityRecordTest,hpermit,hr,false_and,and_false,if_false,zero_mul]
+  · simp only [blindVisibilityRecordTest,hpermit,hr,false_and,and_false,ite_false,zero_mul]
 
 /-- The pilot produced from the prescribed outside letters
 agrees with the actual pilot off the entire physical block. -/
@@ -91,13 +93,13 @@ theorem blindVisibility_pilot_outside (old src transport : ℕ → Fin 2) (N H a
         blindTransportPilot old src transport N p := by
   intro p hp
   by_cases hN : p < N
-  · simp only [blindTransportPilot,if_pos hN]
+  · simp only [blindTransportPilot,ite_eq_left hN]
   · by_cases hsrc : p < N+N/2
     · have hc : p-N ∈ blindResidueOutside H a R r := by
         apply Finset.mem_filter.mpr
         exact ⟨Finset.mem_range.mpr (by omega),fun ht => by omega⟩
-      simp only [blindTransportPilot,if_neg hN,if_pos hsrc,blindResidueOutsideTape,dif_pos hc,hv]
-    · simp only [blindTransportPilot,if_neg hN,if_neg hsrc]
+      simp only [blindTransportPilot,ite_eq_right hN,ite_eq_left hsrc,blindResidueOutsideTape,dite_eq_left hc,hv]
+    · simp only [blindTransportPilot,ite_eq_right hN,ite_eq_right hsrc]
 
 /-- A raw candidate on a guard-neutral written target has the
 same address and retention test as the physical candidate. -/

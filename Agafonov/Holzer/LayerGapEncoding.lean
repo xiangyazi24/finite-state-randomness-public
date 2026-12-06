@@ -1,5 +1,7 @@
-import Agafonov.Holzer.Machine
-import Mathlib.Data.List.Basic
+module
+public import Agafonov.Holzer.Machine
+public import Mathlib.Data.List.Basic
+@[expose] public section
 
 /-!
 # Serialized layered accessibility

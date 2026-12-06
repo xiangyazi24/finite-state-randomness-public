@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineCycleClock
-import Mathlib.Data.Fintype.Pi
+module
+public import Agafonov.Algthermo.AffineCycleClock
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 /-!
 # Finite buffers for affine positional cycles
@@ -162,7 +164,7 @@ theorem affineCycleSideFor_tape {b k m L : ℕ}
       ⟨Finset.mem_image.mpr ⟨i.val,Finset.mem_univ _,rfl⟩,
         hpos,i.property⟩
   unfold affineCycleSideFor
-  rw [dif_pos hmem]
+  rw [dite_eq_left hmem]
   rfl
 
 /-- Update both kinds of history using exactly one cycle of fresh letters. -/

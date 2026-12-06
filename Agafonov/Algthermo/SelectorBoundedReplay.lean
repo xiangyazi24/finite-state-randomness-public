@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectorNormalSymbols
-import Agafonov.Algthermo.QuotaReplayQueue
-import Agafonov.Algthermo.ObservationWindowSimulation
+module
+public import Agafonov.Algthermo.SelectorNormalSymbols
+public import Agafonov.Algthermo.QuotaReplayQueue
+public import Agafonov.Algthermo.ObservationWindowSimulation
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -84,9 +86,9 @@ def selectorReplayMachine {q r k : ℕ}
     · exact (uniformAdaptive (b := 2) (by decide) k).bet_nonneg 0 a
   bet_sum st := by
     by_cases h : S.keep st.2.1 = true
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       exact G.bet_sum st.1
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
       exact (uniformAdaptive (b := 2) (by decide) k).bet_sum 0
 
 private theorem selectorReplayState_succ {q : ℕ}
@@ -185,7 +187,7 @@ theorem selectorReplayMachine_capital {q r k : ℕ}
             have hs : scan i = true := by
               change decide ((reg i n).val.length < C) = true
               simp [hl]
-            rw [if_pos hp, hs]
+            rw [ite_eq_left hp, hs]
             rfl
           · have hl : ¬ (reg i n).val.length < C :=
               fun hh => hp ((quotaReplayContents_scan x P (D i) C n
@@ -193,7 +195,7 @@ theorem selectorReplayMachine_capital {q r k : ℕ}
             have hs : scan i = false := by
               change decide ((reg i n).val.length < C) = false
               simp [hl]
-            rw [if_neg hp, hs]
+            rw [ite_eq_right hp, hs]
             rfl
         have hv :
             (if keep then v.1 else G.betState y (retained P n),
@@ -212,13 +214,13 @@ theorem selectorReplayMachine_capital {q r k : ℕ}
                 (fun i => y (G.position y (retained P n) i)) (y (retained P n)) := by
               dsimp only [v]
               rw [hread, ha]
-            rw [retained_succ, if_pos hp, hk, hv']
+            rw [retained_succ, ite_eq_left hp, hk, hv']
             rfl
           · have hk : keep = false := by
               cases he : keep with
               | false => rfl
               | true => exact (hp he).elim
-            rw [retained_succ, if_neg hp, Nat.add_zero, hk]
+            rw [retained_succ, ite_eq_right hp, Nat.add_zero, hk]
             rfl
         have hconsume (i : Fin k) :
             (keep && v.2 i).toNat = D i (n + 1) - D i n := by
@@ -276,8 +278,8 @@ theorem selectorReplayMachine_capital {q r k : ℕ}
               G.bet (G.betState y (retained P n)) (x n) := by
             change (if S.keep (σ n) then G.bet (G.betState y (retained P n)) (x n)
               else (uniformAdaptive (b := 2) (by decide) k).bet 0 (x n)) = _
-            exact if_pos hk
-          rw [if_pos hp]
+            exact ite_eq_left hk
+          rw [ite_eq_left hp]
           unfold AdaptiveMultiheadGambler.factor
           rw [hb]
         · have hk : ¬ S.keep (σ n) = true := hp
@@ -285,19 +287,19 @@ theorem selectorReplayMachine_capital {q r k : ℕ}
               (uniformAdaptive (b := 2) (by decide) k).bet 0 (x n) := by
             change (if S.keep (σ n) then G.bet (G.betState y (retained P n)) (x n)
               else (uniformAdaptive (b := 2) (by decide) k).bet 0 (x n)) = _
-            exact if_neg hk
-          rw [if_neg hp]
+            exact ite_eq_right hk
+          rw [ite_eq_right hp]
           unfold AdaptiveMultiheadGambler.factor
           rw [hb]
           exact uniformAdaptive_factor (b := 2) (by decide) k 0 (x n)
       rw [AdaptiveMultiheadGambler.prefixList_snoc', H.finiteNormalizedCapital_snoc,
         H.finiteBetState_prefix, hs, ih, hf]
       by_cases hp : P n
-      · simp only [retained_succ, if_pos hp]
+      · simp only [retained_succ, ite_eq_left hp]
         have ha : y (retained P n) = x n := output_at_selected x P n hp
         rw [AdaptiveMultiheadGambler.prefixList_snoc', G.finiteNormalizedCapital_snoc,
           G.finiteBetState_prefix, ha]
-      · simp only [retained_succ, if_neg hp, Nat.add_zero, mul_one]
+      · simp only [retained_succ, ite_eq_right hp, Nat.add_zero, mul_one]
 
 /-- Same-head finite replay compiler for a finite one-head selector. -/
 theorem exists_selectorReplay_capital {q r k : ℕ}

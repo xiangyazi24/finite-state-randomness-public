@@ -1,6 +1,8 @@
-import Agafonov.Normality
-import Agafonov.WeightedNormalAlmostSure
-import Mathlib.Probability.Independence.InfinitePi
+module
+public import Agafonov.Normality
+public import Agafonov.WeightedNormalAlmostSure
+public import Mathlib.Probability.Independence.InfinitePi
+@[expose] public section
 
 /-!
 # A normal word fixed by even-position extraction
@@ -47,7 +49,7 @@ positive position. -/
 private theorem rootIndex_factor (n : ℕ) :
     ∃ k : ℕ, n + 1 = 2 ^ k * (rootIndex n + 1) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hn : n % 2 = 1
     · obtain ⟨k, hk⟩ := ih (n / 2) (by omega)
       refine ⟨k + 1, ?_⟩
@@ -119,11 +121,11 @@ private theorem measure_injective_predicate
       α.bernoulli {z | P (fun i => z i)} := by
   let ν : Measure (Fin 2) := α.toPMF.toMeasure
   let μ : Measure (ℕ → Fin 2) := α.bernoulli
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     dsimp [ν]
     infer_instance
-  letI : ∀ _ : ℕ, IsProbabilityMeasure ν := fun _ => inferInstance
-  letI : ∀ _ : Fin t, IsProbabilityMeasure ν := fun _ => inferInstance
+  let : ∀ _ : ℕ, IsProbabilityMeasure ν := fun _ => inferInstance
+  let : ∀ _ : Fin t, IsProbabilityMeasure ν := fun _ => inferInstance
   have hμ : μ = Measure.infinitePi (fun _ : ℕ => ν) := rfl
   have hmap (f : Fin t → ℕ) (hf : Function.Injective f) :
       μ.map (fun z i => z (f i)) =
@@ -133,7 +135,7 @@ private theorem measure_injective_predicate
       (P := fun _ : ℕ => ν) hf
   have hm (f : Fin t → ℕ) :
       Measurable (fun (z : ℕ → Fin 2) (i : Fin t) => z (f i)) :=
-    measurable_pi_lambda _ (fun i => measurable_pi_apply (f i))
+    Measurable.of_eval (fun i => measurable_pi_apply (f i))
   let S : Set (Fin t → Fin 2) := {u | P u}
   have hS : MeasurableSet S := (Set.to_countable S).measurableSet
   change μ ((fun (z : ℕ → Fin 2) (i : Fin t) => z (e i)) ⁻¹' S) =
@@ -361,7 +363,7 @@ private theorem prefix_frequency_of_shell_frequency
   have hbound : ∀ n : ℕ, |D n| ≤ 2 * δ * (n : ℝ) + ((2 * K : ℕ) : ℝ) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       by_cases hn : n < 2 * K
       · have hnR : (n : ℝ) ≤ ((2 * K : ℕ) : ℝ) := by exact_mod_cast hn.le
         have hnn : 0 ≤ 2 * δ * (n : ℝ) := by positivity

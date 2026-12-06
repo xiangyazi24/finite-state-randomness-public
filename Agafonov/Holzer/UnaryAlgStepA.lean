@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgLookSpec
-import Agafonov.Holzer.UnaryAlgCtl
+module
+public import Agafonov.Holzer.UnaryAlgLookSpec
+public import Agafonov.Holzer.UnaryAlgCtl
+@[expose] public section
 
 /-!
 # Infrastructure for the register program of the upper bound (Theorem 17)

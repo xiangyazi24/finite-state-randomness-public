@@ -1,5 +1,7 @@
-import Agafonov.MultiheadHierarchyBadFamily
-import Agafonov.MultiheadHierarchyUpper
+module
+public import Agafonov.MultiheadHierarchyBadFamily
+public import Agafonov.MultiheadHierarchyUpper
+@[expose] public section
 
 /-!
 # The strict multi-head hierarchy

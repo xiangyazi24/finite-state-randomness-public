@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.T36CommonRootSearch
-import Agafonov.MatrixNormality.T36CommonRootBracket
+module
+public import Agafonov.MatrixNormality.T36CommonRootSearch
+public import Agafonov.MatrixNormality.T36CommonRootBracket
+@[expose] public section
 
 /-!
 # A valid common-root packet exists for every certified input

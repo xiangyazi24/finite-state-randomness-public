@@ -1,10 +1,12 @@
-import Agafonov.Closing.Holzer2.BussDyadicEdgeTail
-import Agafonov.Closing.Holzer2.BussEdgeRun
-import Agafonov.Closing.Holzer2.BussEdgeTarget
-import Agafonov.Closing.Holzer2.BussDyadicDispatch
-import Agafonov.Closing.Holzer2.BussDyadicProjection
-import Agafonov.Closing.Holzer2.BussMountedAddressDecode
-import Agafonov.Closing.Holzer2.BussSymbolTail
+module
+public import Agafonov.Closing.Holzer2.BussDyadicEdgeTail
+public import Agafonov.Closing.Holzer2.BussEdgeRun
+public import Agafonov.Closing.Holzer2.BussEdgeTarget
+public import Agafonov.Closing.Holzer2.BussDyadicDispatch
+public import Agafonov.Closing.Holzer2.BussDyadicProjection
+public import Agafonov.Closing.Holzer2.BussMountedAddressDecode
+public import Agafonov.Closing.Holzer2.BussSymbolTail
+@[expose] public section
 
 /-!
 # A finite-control evaluator for the dyadic reduction
@@ -20,26 +22,26 @@ open Agafonov.Holzer
 
 noncomputable section
 
-private theorem machine_macro_pos (k q : ℕ) : 0 < layerGapMacroLength k q := by
+theorem machine_macro_pos (k q : ℕ) : 0 < layerGapMacroLength k q := by
   simp [layerGapMacroLength]
 
-private abbrev MachineFlags := Fin 3 × Bool
+abbrev MachineFlags := Fin 3 × Bool
 
-private def lowerDecoderTapes (k : ℕ) : Fin 9 ↪ Fin ((11 + 2 * k) + 2) :=
+def lowerDecoderTapes (k : ℕ) : Fin 9 ↪ Fin ((11 + 2 * k) + 2) :=
   ⟨Fin.castLE (by omega), fun _ _ h => Fin.ext (congrArg (fun i : Fin ((11 + 2 * k) + 2) => i.val) h)⟩
 
-private def machinePasses (k q C p : ℕ) : List (Fin 4 × List ℕ) :=
+def machinePasses (k q C p : ℕ) : List (Fin 4 × List ℕ) :=
   bussDyadicAddressPasses k q (p + 1) (C + p)
 
-private abbrev machineDecoder (k q C p : ℕ) : HolzerLogtimeMachine :=
+abbrev machineDecoder (k q C p : ℕ) : HolzerLogtimeMachine :=
   bussAddressDecode (machinePasses k q C p) (layerGapMacroLength k q) (machine_macro_pos k q)
 
-private abbrev machineCarryDecoder (k q C p : ℕ) :
+abbrev machineCarryDecoder (k q C p : ℕ) :
     BussRoutine 1 (11 + 2 * k) (Fintype.card (MachineFlags × Fin (machineDecoder k q C p).control)) :=
   bussMountedAddressDecode (machinePasses k q C p) (layerGapMacroLength k q) (machine_macro_pos k q)
     (lowerDecoderTapes k)
 
-private def symbolHandoffFor {k q d c t : ℕ} (G : BussRoutine 1 t c)
+def symbolHandoffFor {k q d c t : ℕ} (G : BussRoutine 1 t c)
     (observe : Fin d → Option ((ℕ × ℕ × ℕ) × (BussFieldMetadata × BussFieldMetadata)))
     (choose : BussFieldMetadata → BussFieldMetadata → Option Bool → Fin 3 →
       LayerGapConfigPhase k q → Bool → Fin c)
@@ -53,7 +55,7 @@ private def symbolHandoffFor {k q d c t : ℕ} (G : BussRoutine 1 t c)
       bussSymbolTailStart G (choose row column) candidate decoded.1.1 decoded.1.2
         (bussSymbolAction k q high low residue column row)
 
-private def machineSymbolHandoff {k q : ℕ} (M : HolzerMachine Bool k q) (det : Bool) (C p : ℕ)
+def machineSymbolHandoff {k q : ℕ} (M : HolzerMachine Bool k q) (det : Bool) (C p : ℕ)
     (candidate : Option Bool) (s : Fin (Fintype.card (MachineFlags × Fin (machineDecoder k q C p).control))) :
     Fin (Fintype.card (Bool ⊕ Fin (bussDyadicEdgeProgram M det).control)) :=
   symbolHandoffFor (bussDyadicEdgeProgram M det).routine
@@ -82,13 +84,13 @@ abbrev bussDyadicSuffix {k q : ℕ} (M : HolzerMachine Bool k q) (det : Bool) (C
   bussControlCompose (machineCarryDecoder k q C p) (bussSymbolTail (bussDyadicEdgeProgram M det).routine)
     (machineSymbolHandoff M det C p)
 
-private def machineDecoderStart (k q C p : ℕ) (candidate : Option Bool) (rem : Fin 3) (overflow : Bool) :
+def machineDecoderStart (k q C p : ℕ) (candidate : Option Bool) (rem : Fin 3) (overflow : Bool) :
     Fin (Fintype.card (MachineFlags × Fin (machineDecoder k q C p).control)) :=
   bussCarryState MachineFlags (machineDecoder k q C p).control (rem, overflow)
     (bussAddressDecodeEntry (machinePasses k q C p) (layerGapMacroLength k q)
       (machine_macro_pos k q) candidate [] [] 0 0 0).state
 
-private def suffixStartFor {t c d : ℕ} (F : BussRoutine 1 t c) (G : BussRoutine 1 t d)
+def suffixStartFor {t c d : ℕ} (F : BussRoutine 1 t c) (G : BussRoutine 1 t d)
     (send : Option Bool → Fin c → Fin d) (candidate : Option Bool) (s : Fin c) :
     Fin (bussControlCompose F G send).control :=
   (bussControlComposeLeft F G send candidate ⟨s, fun _ => 0, fun _ _ => none⟩).state

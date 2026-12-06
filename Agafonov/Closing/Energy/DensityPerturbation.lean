@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Density cost of a discrete perturbation

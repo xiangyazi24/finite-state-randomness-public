@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformRefPacked
-import Agafonov.Holzer.UniformMachineReg
+module
+public import Agafonov.Holzer.UniformRefPacked
+public import Agafonov.Holzer.UniformMachineReg
+@[expose] public section
 
 /-!
 # Register computability of the packed reference run

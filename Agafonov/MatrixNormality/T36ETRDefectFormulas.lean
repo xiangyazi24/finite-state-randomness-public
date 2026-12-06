@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36ETRDefectPoly
-import Agafonov.MatrixNormality.T36ETRFold
-import Agafonov.MatrixNormality.T36ETRSyntax
-import Agafonov.MatrixNormality.T36PolynomialConditions
+module
+public import Agafonov.MatrixNormality.T36ETRDefectPoly
+public import Agafonov.MatrixNormality.T36ETRFold
+public import Agafonov.MatrixNormality.T36ETRSyntax
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+@[expose] public section
 
 /-!
 # Computable finite defect formulas for Theorem 36

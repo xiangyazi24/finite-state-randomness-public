@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectorExitBounds
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.ENNReal.BigOperators
+module
+public import Agafonov.Algthermo.SelectorExitBounds
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Basic.ENNReal.BigOperators
+@[expose] public section
 
 /-!
 # The capital mean on a weighted replay tree
@@ -103,7 +105,7 @@ theorem weightedReplayTree_tail
   apply Finset.sum_le_sum
   intro w _
   by_cases h : T ≤ causalWordMultiplier f [] (List.ofFn w)
-  · rw [if_pos h,mul_assoc,← ENNReal.ofReal_mul (causalWordMultiplier_nonneg f hf _ _)]
+  · rw [ite_eq_left h,mul_assoc,← ENNReal.ofReal_mul (causalWordMultiplier_nonneg f hf _ _)]
     have hh : 1 ≤ causalWordMultiplier f [] (List.ofFn w)*(1/T) := by
       rw [one_div,← div_eq_mul_inv]
       exact (one_le_div hT).2 h

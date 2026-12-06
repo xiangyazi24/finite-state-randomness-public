@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PairingScaleBounds
-import Agafonov.Closing.Heads.PairingWindowContacts
-import Agafonov.Closing.Heads.PairingMaskLaw
+module
+public import Agafonov.Closing.Heads.PairingScaleBounds
+public import Agafonov.Closing.Heads.PairingWindowContacts
+public import Agafonov.Closing.Heads.PairingMaskLaw
+@[expose] public section
 
 /-!
 # Almost-sure contact counts at the pairing grid scales

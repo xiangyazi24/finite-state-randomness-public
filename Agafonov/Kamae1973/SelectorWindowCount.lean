@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SelectorCounting
-import Agafonov.Kamae1973.EmpiricalLaw
+module
+public import Agafonov.Kamae1973.SelectorCounting
+public import Agafonov.Kamae1973.EmpiricalLaw
+@[expose] public section
 
 /-!
 # Finite selector-window counts
@@ -15,7 +17,7 @@ open scoped BigOperators
 
 noncomputable section
 
-private def selectedLetters {b : ℕ} (z : List (Fin b × Bool)) : List (Fin b) :=
+def selectedLetters {b : ℕ} (z : List (Fin b × Bool)) : List (Fin b) :=
   z.filterMap fun a => if a.2 then some a.1 else none
 
 @[simp] private theorem selectedLetters_nil {b : ℕ} :
@@ -170,7 +172,7 @@ private theorem trueCountInWindow_succ (t : ℕ → Bool) (i L : ℕ) :
   unfold trueCountInWindow
   rw [hset, Finset.filter_insert]
   by_cases hi : t i = true
-  · simp only [hi, if_true]
+  · simp only [hi, ite_true]
     rw [Finset.card_insert_of_notMem hnotmem]
     omega
   · simp [hi]
@@ -187,11 +189,11 @@ private theorem selectedLetters_window_length {b : ℕ}
       cases hi : t i with
       | false =>
           simpa only [selectedLetters_cons_false, hi, Bool.false_eq_true,
-            if_false, zero_add] using (ih (i := i + 1))
+            ite_false, zero_add] using (ih (i := i + 1))
       | true =>
           have hs := congrArg Nat.succ (ih (i := i + 1))
           simpa only [selectedLetters_cons_true, List.length_cons, hi,
-            if_true, Nat.one_add] using hs
+            ite_true, Nat.one_add] using hs
 
 private theorem rangeOneCount_succ_eq (τ : ℕ → ℕ) (i : ℕ) :
     rangeOneCount τ (i + 1) = rangeOneCount τ i +
@@ -643,8 +645,8 @@ private theorem selectedPrefix_wordMass_sum {b L : ℕ}
                     then P.wordMass (c :: w) else 0 := by
                   rw [ofFn_finConsEquiv]
                   by_cases hle : w.length ≤ (List.ofFn yTail).count true
-                  · simp [hle, LetterDistribution.wordMass]
-                  · simp [hle]
+                  · simp [LetterDistribution.wordMass]
+                  · simp
 
 /-- Under a Bernoulli letter law, summing the bounded selector observable over
 the letter coordinates gives the mass of `w` times the binary success event.

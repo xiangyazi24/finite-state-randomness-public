@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussControlCarry
-import Agafonov.Closing.Holzer2.BussControlResume
+module
+public import Agafonov.Closing.Holzer2.BussControlCarry
+public import Agafonov.Closing.Holzer2.BussControlResume
+@[expose] public section
 
 /-!
 # A finite sequence of Buss stages with retained observations
@@ -132,12 +134,12 @@ structure BussStageSequence (α : Type) (g t : ℕ) where
   /-- Data returned at the stopped terminal stage. -/
   read : Fin control → Option α
 
-private def stageTerminal (seed : α) (accept : α → Bool) : BussStageSequence α g t :=
+def stageTerminal (seed : α) (accept : α → Bool) : BussStageSequence α g t :=
   let code := Fintype.equivFin α
   ⟨Fintype.card α, ⟨fun _ => code seed, fun q => accept (code.symm q), fun _ => false, fun _ _ _ => none⟩,
     fun _ s => code s, fun q => some (code.symm q)⟩
 
-private def stageHandoff (S : BussStage α g t) (G : BussStageSequence α g t)
+def stageHandoff (S : BussStage α g t) (G : BussStageSequence α g t)
     (candidate : Option Bool) (q : Fin (Fintype.card (α × Fin S.control))) : Fin G.control :=
   let data := bussCarryRead α S.control q
   G.enter candidate (S.finish data.1 data.2)

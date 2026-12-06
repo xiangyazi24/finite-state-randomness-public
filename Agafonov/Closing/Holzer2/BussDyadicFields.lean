@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussDivideThree
-import Agafonov.Closing.Holzer2.DyadicConfigCodes
-import Agafonov.Closing.Holzer2.DyadicLayerWord
+module
+public import Agafonov.Closing.Holzer2.BussDivideThree
+public import Agafonov.Closing.Holzer2.DyadicConfigCodes
+public import Agafonov.Closing.Holzer2.DyadicLayerWord
+@[expose] public section
 
 /-!
 # Binary fields of the dyadic configuration word
@@ -105,7 +107,7 @@ theorem dyadicFieldTokenAt_eq {d m : ℕ}
   unfold dyadicLayerTokenAt dyadicFieldTokenAt
   dsimp only
   rw [dyadicToken_column_field, dyadicToken_row_field, dyadicLayerStride_pow]
-  simp only [dif_pos hr]
+  simp only [dite_eq_left hr]
 
 /-- In the emitted word, select the bit of the token found by
 binary field extraction on the quotient. -/

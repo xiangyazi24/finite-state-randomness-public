@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.CompactBernoulliNormality
+module
+public import Agafonov.Kamae1973.CompactBernoulliNormality
+@[expose] public section
 
 /-!
 # Finite-prefix marginals of the Bernoulli product measure

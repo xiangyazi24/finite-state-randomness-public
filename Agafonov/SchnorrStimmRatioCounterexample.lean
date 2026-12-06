@@ -1,7 +1,9 @@
-import Agafonov.OneStateRate
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+public import Agafonov.OneStateRate
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 /-! A concrete counterexample to the fixed-rate ratio assertion in the proof on
 Schnorr–Stimm (1972), p.354. The exponential-winning theorem is unaffected. -/

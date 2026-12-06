@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.BlindFeedback
-import Mathlib.Data.Finset.Max
+module
+public import Agafonov.Algthermo.BlindFeedback
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 /-!
 # The toggle has no centered potential in a blind record chain
@@ -112,7 +114,7 @@ theorem blindDrift_no_potential (k : ℕ) (F : List (Fin 2 × Bool) → Fin 2 �
     rw [hrun (k+1)]
     simp [blindDriftStep]
   have hcommon : blindDriftStep k F A 0 = blindDriftStep k F B 0 := by
-    simp only [blindDriftStep,hab,show (0 : Fin 2) ≠ 1 by decide,if_false]
+    simp only [blindDriftStep,hab,show (0 : Fin 2) ≠ 1 by decide,ite_false]
   have hA := hH A (hrunC (k+1)) 0
   have hB := hH B (hrunC (k+2)) 0
   have hpot : H A = H B := (hrunH (k+1)).trans (hrunH (k+2)).symm

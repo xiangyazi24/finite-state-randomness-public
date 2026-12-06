@@ -1,10 +1,12 @@
 -- Agafonov/YaoRivest/PatternCounting.lean
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Set.Card
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.NormNum
+module
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Set.Card
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Counting patterns in the head hierarchy

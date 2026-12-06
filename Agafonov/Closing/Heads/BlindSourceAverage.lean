@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.NullKernelGroupLaw
+module
+public import Agafonov.Algthermo.NullKernelGroupLaw
+@[expose] public section
 
 /-!
 # Averaging the copied target likelihood over source centers
@@ -27,8 +29,8 @@ private theorem blindSourceFlip_involutive {I : Type*} [DecidableEq I] (i : I) :
   funext j
   by_cases h : j = i
   · have H (a : Fin 2) : 1-(1-a) = a := by fin_cases a <;> decide
-    simpa only [blindSourceFlip,if_pos h] using H (x j)
-  · simp only [blindSourceFlip,if_neg h]
+    simpa only [blindSourceFlip,ite_eq_left h] using H (x j)
+  · simp only [blindSourceFlip,ite_eq_right h]
 
 private theorem blindSourceFlip_sign {I : Type*} [DecidableEq I] (i : I) (x : I → Fin 2) :
     kernelLetterSign (blindSourceFlip i x i) = -kernelLetterSign (x i) := by
@@ -76,7 +78,7 @@ theorem blindSource_average_likelihood {I J : Type*} [Fintype I] [DecidableEq I]
         intro j hj
         rw [ha j (Finset.mem_insert_of_mem hj) i (Finset.mem_insert_self _ _)]
         have hne : c j ≠ c i := fun h => hi (hc (Finset.mem_insert_of_mem hj) (Finset.mem_insert_self _ _) h ▸ hj)
-        simp only [blindSourceFlip,if_neg hne]
+        simp only [blindSourceFlip,ite_eq_right hne]
       have hf (x : I → Fin 2) : base (blindSourceFlip (c i) x)*P (blindSourceFlip (c i) x)*
           coeff i (blindSourceFlip (c i) x) = base x*P x*coeff i x := by
         rw [hb i (Finset.mem_insert_self _ _),hP,ha i (Finset.mem_insert_self _ _) i (Finset.mem_insert_self _ _)]

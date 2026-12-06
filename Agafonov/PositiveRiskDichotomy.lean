@@ -1,4 +1,6 @@
-import Agafonov.PositiveRiskRates
+module
+public import Agafonov.PositiveRiskRates
+@[expose] public section
 
 /-! A corrected positive-wager version of ADSD III.1(2). Its strict cumulative-risk
 bound is restricted to positive recurrent risk; zero recurrent risk is separate. -/

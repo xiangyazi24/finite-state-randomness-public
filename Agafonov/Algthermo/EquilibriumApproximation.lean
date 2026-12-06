@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.EquilibriumDimension
-import Agafonov.Kamae1973.BlockEntropyRatios
-import Agafonov.Kamae1973.LimitProfiles
-import Agafonov.Kamae1973.StochasticRealization
+module
+public import Agafonov.Algthermo.EquilibriumDimension
+public import Agafonov.Kamae1973.BlockEntropyRatios
+public import Agafonov.Kamae1973.LimitProfiles
+public import Agafonov.Kamae1973.StochasticRealization
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -155,7 +157,7 @@ theorem equilibriumLaw_realized {b : ℕ}
   have hx' : IsLimitProfile x Set.univ μ := hx
   refine ⟨x, ?_⟩
   intro S ν hν
-  letI : (atTop ⊓ Filter.principal S).NeBot := by
+  let : (atTop ⊓ Filter.principal S).NeBot := by
     rw [← Nat.cofinite_eq_atTop]
     exact hν.1.cofinite_inf_principal_neBot
   have he : ∀ n w, ν.law n w = μ.law n w := by

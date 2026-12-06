@@ -1,19 +1,21 @@
-import Agafonov.Algthermo.AffineProbeScores
-import Agafonov.Algthermo.ChannelDeficitTilt
-import Agafonov.Algthermo.NormalOutput
-import Agafonov.Algthermo.NullKernelProgressions
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.Algthermo.UniformProjection
-import Agafonov.Closing.Affine.AffineWindowPacking
-import Agafonov.Closing.Affine.ClockInitialState
-import Agafonov.Closing.Affine.InformationPacking
-import Agafonov.Kamae1973.SectionFiveFactorEntropy
-import Mathlib.Logic.Encodable.Pi
-import Mathlib.Topology.MetricSpace.PiNat
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UnitInterval
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.AffineProbeScores
+public import Agafonov.Algthermo.ChannelDeficitTilt
+public import Agafonov.Algthermo.NormalOutput
+public import Agafonov.Algthermo.NullKernelProgressions
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.Algthermo.UniformProjection
+public import Agafonov.Closing.Affine.AffineWindowPacking
+public import Agafonov.Closing.Affine.ClockInitialState
+public import Agafonov.Closing.Affine.InformationPacking
+public import Agafonov.Kamae1973.SectionFiveFactorEntropy
+public import Mathlib.Logic.Encodable.Pi
+public import Mathlib.Topology.MetricSpace.PiNat
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Empirical laws for affine orthogonality with clocks
@@ -40,11 +42,11 @@ theorem exists_affine_observation_limit {E : Type*} [Fintype E]
         Tendsto (fun n => frequency (fun t => obs t = e) (cut (φ n)))
           atTop (𝓝 (p e)) := by
   classical
-  letI : Encodable E := Fintype.toEncodable E
+  let : Encodable E := Fintype.toEncodable E
   let u : ℕ → (E → unitInterval) := fun n e =>
     ⟨frequency (fun t => obs t = e) (cut n), frequency_mem_unitInterval _ _⟩
   have hcompact : IsCompact (Set.univ : Set (E → unitInterval)) := isCompact_univ
-  letI : MetricSpace (E → unitInterval) := PiCountable.metricSpace
+  let : MetricSpace (E → unitInterval) := PiCountable.metricSpace
   obtain ⟨v, _, φ, hφ, hv⟩ :=
     hcompact.tendsto_subseq (x := u) (fun n => Set.mem_univ (u n))
   let p (e : E) := (v e : ℝ)
@@ -135,7 +137,7 @@ theorem affine_observation_source_mask_factorization
       (∑ c', q (u, c') * G (u, c')) = q (u, c) * centeredSourceWord a u := by
     simp [G, mul_ite]
   simp_rw [hinner, centeredSourceWord, mul_sub, mul_one, mul_ite, mul_zero,
-    Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h0'
+    Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h0'
   let M := (b : ℝ) ^ m
   have hM : M ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.mpr (by omega : b ≠ 0))
   have hmass : (∑ u, q (u, c)) = finiteSndMarginal p c := by
@@ -332,8 +334,8 @@ theorem affine_active_mixed_score_sq_le
     apply Finset.sum_congr rfl
     intro j _
     by_cases hj : active c j
-    · simp only [W, hj, if_true]
-    · simp only [W, hj, if_false, hzero c j (hactive c j hj), hG, mul_zero]
+    · simp only [W, hj, ite_true]
+    · simp only [W, hj, ite_false, hzero c j (hactive c j hj), hG, mul_zero]
   have hmass : (∑ a : P × J, W a) =
       ∑ c, w c * ((Finset.univ.filter (active c)).card : ℝ) := by
     rw [Fintype.sum_prod_type]
@@ -470,7 +472,7 @@ theorem affine_clock_subseq_score_sq_le
     (L : ℝ) * δ ^ 2 ≤ 2 * (K : ℝ) *
       Real.log (Fintype.card (∀ i, ClockInitialState (D i) L) : ℝ) := by
   classical
-  letI : Nonempty (Fin b) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0, by omega⟩⟩
   let Y := ∀ i, ClockInitialState (D i) L
   let ini (t : ℕ) : Y := fun i => clockInitialCode (D i) L (X i t)
   let obs (t : ℕ) := ((fun i => x ((F i).cell t), ini t), fun j => z ((B j).cell t))

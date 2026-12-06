@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.RankPatchCover
-import Agafonov.Closing.Order.ClockWindows
-import Agafonov.Algthermo.SelectedLetterBias
+module
+public import Agafonov.Closing.Order.RankPatchCover
+public import Agafonov.Closing.Order.ClockWindows
+public import Agafonov.Algthermo.SelectedLetterBias
+@[expose] public section
 
 /-!
 # Effective affine patches and their counting clocks

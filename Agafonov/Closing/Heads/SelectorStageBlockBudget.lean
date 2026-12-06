@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorRegularCopyBlock
-import Agafonov.Closing.Heads.SelectorFreshBlockTail
+module
+public import Agafonov.Closing.Heads.SelectorRegularCopyBlock
+public import Agafonov.Closing.Heads.SelectorFreshBlockTail
+@[expose] public section
 
 /-!
 # Exceptional block counts over one entire geometric stage

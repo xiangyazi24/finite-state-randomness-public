@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussComposition
-import Agafonov.Closing.Holzer2.BussLengthRuler
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+public import Agafonov.Closing.Holzer2.BussLengthRuler
+@[expose] public section
 
 /-!
 # Copying a Buss field with the length ruler
@@ -14,9 +16,9 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer Agafonov.Holzer.Logspace
 
-private abbrev CopyCell := Option (Bool ⊕ Fin 1)
+abbrev CopyCell := Option (Bool ⊕ Fin 1)
 
-private def rulerCopyCommand (s : Fin 6) (seen : CopyCell) :
+def rulerCopyCommand (s : Fin 6) (seen : CopyCell) :
     Option (Fin 6 × Move × Bool) :=
   if s = 0 then some (1, .left, false)
   else if s = 1 then
@@ -28,7 +30,7 @@ private def rulerCopyCommand (s : Fin 6) (seen : CopyCell) :
     if seen = none then some (5, .stay, false) else some (4, .right, false)
   else none
 
-private def rulerCopyActions {t : ℕ} (src dst : Fin (t + 2))
+def rulerCopyActions {t : ℕ} (src dst : Fin (t + 2))
     (seen : Fin (t + 2) → CopyCell) (rm : Move) (copy : Bool)
     (i : Fin (t + 2)) : CopyCell × Move :=
   if i = 0 then (seen i, rm)
@@ -59,21 +61,21 @@ private theorem rulerCopyOverlay_push (prior : ℕ → CopyCell) (written : List
   · have hlt : i < (written ++ [b]).length := by
       rw [List.length_append, List.length_singleton]
       omega
-    rw [Function.update_of_ne hi.ne, bussRulerCopyOverlay, if_pos hi, bussRulerCopyOverlay,
-      if_pos hlt, List.getElem?_append_left hi]
+    rw [Function.update_of_ne hi.ne, bussRulerCopyOverlay, ite_eq_left hi, bussRulerCopyOverlay,
+      ite_eq_left hlt, List.getElem?_append_left hi]
   · have hlt : written.length < (written ++ [b]).length := by
       rw [List.length_append, List.length_singleton]
       omega
-    rewrite [Function.update_self, bussRulerCopyOverlay, if_pos hlt, List.getElem?_append_right le_rfl,
+    rewrite [Function.update_self, bussRulerCopyOverlay, ite_eq_left hlt, List.getElem?_append_right le_rfl,
       Nat.sub_self]
     rfl
   · have hn : ¬ i < (written ++ [b]).length := by
       rw [List.length_append, List.length_singleton]
       omega
-    rw [Function.update_of_ne hi.ne', bussRulerCopyOverlay, if_neg (Nat.not_lt_of_ge hi.le),
-      bussRulerCopyOverlay, if_neg hn]
+    rw [Function.update_of_ne hi.ne', bussRulerCopyOverlay, ite_eq_right (Nat.not_lt_of_ge hi.le),
+      bussRulerCopyOverlay, ite_eq_right hn]
 
-private def rulerCopyAt {t : ℕ} (src dst : Fin (t + 2))
+def rulerCopyAt {t : ℕ} (src dst : Fin (t + 2))
     (heads : Fin (t + 2) → ℕ) (cells : Fin (t + 2) → ℕ → CopyCell)
     (rp : ℕ) (written : List Bool) (s : Fin 6) :
     HolzerLogtimeConfig (bussRulerCopy src dst).toMachine :=
@@ -119,9 +121,9 @@ private theorem rulerCopyStep {t : ℕ} (src dst : Fin (t + 2))
   let z := rulerCopyAt src dst heads cells rp written s
   let seen := rulerCopySeen z
   have hseen0 : seen 0 = bussRulerIndexTape e rp := by
-    simp only [seen, rulerCopySeen, z, rulerCopyAt, if_neg hd.symm, if_true, hc]
+    simp only [seen, rulerCopySeen, z, rulerCopyAt, ite_eq_right hd.symm, ite_true, hc]
   have hseenS (h : copy = true) : seen src = some (.inl bit) := by
-    simpa only [seen, rulerCopySeen, z, rulerCopyAt, if_neg hs, if_neg hsd, if_true] using hbit h
+    simpa only [seen, rulerCopySeen, z, rulerCopyAt, ite_eq_right hs, ite_eq_right hsd, ite_true] using hbit h
   have ha : holzerLogtimeAction (bussRulerCopy src dst).toMachine w time z =
       some (s', rulerCopyActions src dst seen rm copy) := by
     change (rulerCopyCommand s (seen 0)).map
@@ -136,31 +138,31 @@ private theorem rulerCopyStep {t : ℕ} (src dst : Fin (t + 2))
   · funext i
     by_cases h0 : i = 0
     · subst i
-      simp only [bussWrite, rulerCopyActions, z, rulerCopyAt, if_true]
+      simp only [bussWrite, rulerCopyActions, z, rulerCopyAt, ite_true]
     by_cases hsrc : i = src
     · subst i
-      simp only [bussWrite, rulerCopyActions, z, rulerCopyAt, if_neg hs, if_true]
+      simp only [bussWrite, rulerCopyActions, z, rulerCopyAt, ite_eq_right hs, ite_true]
       cases copy with
       | false => rfl
-      | true => simp only [if_true, Move.apply, List.length_append, List.length_singleton, Nat.add_assoc]
+      | true => simp only [ite_true, Move.apply, List.length_append, List.length_singleton, Nat.add_assoc]
     by_cases hdst : i = dst
     · subst i
-      simp only [bussWrite, rulerCopyActions, z, rulerCopyAt, if_neg hd, if_neg hsd.symm, if_true]
+      simp only [bussWrite, rulerCopyActions, z, rulerCopyAt, ite_eq_right hd, ite_eq_right hsd.symm, ite_true]
       cases copy with
       | false => rfl
-      | true => simp only [if_true, Move.apply, List.length_append, List.length_singleton]
-    · simp only [bussWrite, rulerCopyActions, z, rulerCopyAt, if_neg h0, if_neg hsrc, if_neg hdst,
+      | true => simp only [ite_true, Move.apply, List.length_append, List.length_singleton]
+    · simp only [bussWrite, rulerCopyActions, z, rulerCopyAt, ite_eq_right h0, ite_eq_right hsrc, ite_eq_right hdst,
         Move.apply]
   · funext i
     by_cases hi : i = dst
     · subst i
-      simp only [bussWrite, z, rulerCopyAt, if_neg hd, if_neg hsd.symm, if_true]
+      simp only [bussWrite, z, rulerCopyAt, ite_eq_right hd, ite_eq_right hsd.symm, ite_true]
       cases copy with
       | false =>
         change Function.update (bussRulerCopyOverlay (cells dst) written) written.length
           ((rulerCopyActions src dst seen rm false dst).1) = bussRulerCopyOverlay (cells dst) written
         rw [show (rulerCopyActions src dst seen rm false dst).1 = seen dst by
-          simp only [rulerCopyActions, if_neg hd, if_neg hsd.symm, if_true, Bool.false_eq_true, if_false]]
+          simp only [rulerCopyActions, ite_eq_right hd, ite_eq_right hsd.symm, ite_true, Bool.false_eq_true, ite_false]]
         have hseenD : seen dst =
             bussRulerCopyOverlay (cells dst) written written.length := by
           simp [seen, rulerCopySeen, z, rulerCopyAt, hd, hsd.symm]
@@ -171,21 +173,21 @@ private theorem rulerCopyStep {t : ℕ} (src dst : Fin (t + 2))
           ((rulerCopyActions src dst seen rm true dst).1) =
           bussRulerCopyOverlay (cells dst) (written ++ [bit])
         rw [show (rulerCopyActions src dst seen rm true dst).1 = seen src by
-          simp only [rulerCopyActions, if_neg hd, if_neg hsd.symm, if_true], hseenS rfl]
+          simp only [rulerCopyActions, ite_eq_right hd, ite_eq_right hsd.symm, ite_true], hseenS rfl]
         exact rulerCopyOverlay_push _ _ _
     · have hsame : (rulerCopyActions src dst seen rm copy i).1 = seen i := by
         by_cases h0 : i = 0
-        · rw [rulerCopyActions, if_pos h0]
+        · rw [rulerCopyActions, ite_eq_left h0]
         · by_cases hsrc : i = src
-          · rw [rulerCopyActions, if_neg h0, if_pos hsrc]
-          · rw [rulerCopyActions, if_neg h0, if_neg hsrc, if_neg hi]
+          · rw [rulerCopyActions, ite_eq_right h0, ite_eq_left hsrc]
+          · rw [rulerCopyActions, ite_eq_right h0, ite_eq_right hsrc, ite_eq_right hi]
       have hcells : z.cells i = cells i := by
         change (if i = dst then bussRulerCopyOverlay (cells dst) written else cells i) = cells i
-        rw [if_neg hi]
+        rw [ite_eq_right hi]
       change Function.update (z.cells i) (z.head i) ((rulerCopyActions src dst seen rm copy i).1) =
         (if i = dst then bussRulerCopyOverlay (cells dst) (if copy then written ++ [bit] else written)
           else cells i)
-      rw [hsame, if_neg hi, ← hcells]
+      rw [hsame, ite_eq_right hi, ← hcells]
       exact Function.update_eq_self _ _
 
 private theorem rulerCopyFirst {M : HolzerLogtimeMachine} {w : List Bool} {time : ℕ}
@@ -225,14 +227,14 @@ private theorem rulerCopyRestore (written : List Bool) :
   | zero =>
     intro _ time
     have hblank : bussRulerIndexTape e (e + 1) = none := by
-      rw [bussRulerIndexTape, if_neg (Nat.succ_ne_zero e), if_neg (by omega)]
+      rw [bussRulerIndexTape, ite_eq_right (Nat.succ_ne_zero e), ite_eq_right (by omega)]
     have ha := rulerCopyStep src dst hs hd hsd w time e (e + 1) heads cells hc
       written 4 5 .stay false false (by
         rewrite [hblank]
         rfl)
       (fun h => (Bool.false_ne_true h).elim)
     simpa only [bussContinue, Option.bind_some, Nat.add_zero, Nat.sub_zero, Move.apply,
-      Bool.false_eq_true, if_false] using ha
+      Bool.false_eq_true, ite_false] using ha
   | succ j ih =>
     intro hj time
     let p := e + 1 - (j + 1)
@@ -240,10 +242,10 @@ private theorem rulerCopyRestore (written : List Bool) :
     have hnext : p + 1 = e + 1 - j := by dsimp [p]; omega
     have hnonblank : bussRulerIndexTape e p ≠ none := by
       by_cases hzero : p = 0
-      · rw [bussRulerIndexTape, if_pos hzero]
+      · rw [bussRulerIndexTape, ite_eq_left hzero]
         intro h
         cases h
-      · rw [bussRulerIndexTape, if_neg hzero, if_pos hpe]
+      · rw [bussRulerIndexTape, ite_eq_right hzero, ite_eq_left hpe]
         intro h
         cases h
     have ha := rulerCopyStep src dst hs hd hsd w time e p heads cells hc
@@ -252,7 +254,7 @@ private theorem rulerCopyRestore (written : List Bool) :
     have ha' : bussStep (bussRulerCopy src dst).toMachine w time
         (rulerCopyAt src dst heads cells (e + 1 - (j + 1)) written 4) =
       some (rulerCopyAt src dst heads cells (e + 1 - j) written 4) := by
-        simpa only [Move.apply, hnext, Bool.false_eq_true, if_false] using ha
+        simpa only [Move.apply, hnext, Bool.false_eq_true, ite_false] using ha
     exact (rulerCopyFirst ha' (j + 1)).trans (ih (Nat.le_of_succ_le hj) (time + 1))
 
 variable (bits : List Bool)
@@ -319,7 +321,7 @@ private theorem rulerCopyScan : ∀ j, j ≤ e → ∀ (time : ℕ) (written res
     | cons bit rest =>
       have hbit := rulerCopyRead src heads cells bits written rest bit hsrc hparts
       have hseen : bussRulerIndexTape e (j + 1) = some (.inl false) := by
-        rw [bussRulerIndexTape, if_neg (Nat.succ_ne_zero j), if_pos hj]
+        rw [bussRulerIndexTape, ite_eq_right (Nat.succ_ne_zero j), ite_eq_left hj]
       have ha := rulerCopyStep src dst hs hd hsd w time e (j + 1) heads cells hc
         written 1 1 .left true bit (by
           rewrite [hseen]
@@ -327,7 +329,7 @@ private theorem rulerCopyScan : ∀ j, j ≤ e → ∀ (time : ℕ) (written res
       have ha' : bussStep (bussRulerCopy src dst).toMachine w time
           (rulerCopyAt src dst heads cells (j + 1) written 1) =
         some (rulerCopyAt src dst heads cells j (written ++ [bit]) 1) := by
-        simpa only [Move.apply, Nat.add_sub_cancel, if_true] using ha
+        simpa only [Move.apply, Nat.add_sub_cancel, ite_true] using ha
       have hparts' : bits = (written ++ [bit]) ++ rest := by
         simpa only [List.append_assoc, List.cons_append, List.nil_append] using hparts
       have hlen' : rest.length = j + 2 := by
@@ -367,7 +369,7 @@ theorem bussRulerCopy_run (time : ℕ) (hhead : heads 0 = e + 1) (hdst : heads d
   have he : bussStep (bussRulerCopy src dst).toMachine w time
       (rulerCopyAt src dst heads cells (e + 1) [] 0) =
       some (rulerCopyAt src dst heads cells e [] 1) := by
-    simpa only [Move.apply, Nat.add_sub_cancel, Bool.false_eq_true, if_false] using
+    simpa only [Move.apply, Nat.add_sub_cancel, Bool.false_eq_true, ite_false] using
       rulerCopyStep src dst hs hd hsd w time e (e + 1) heads cells hc [] 0 1 .left false false
         rfl (fun h => (Bool.false_ne_true h).elim)
   rw [← hin, show 2 * e + 6 = (e + e + 5) + 1 by omega, rulerCopyFirst he]
@@ -403,7 +405,7 @@ theorem bussRulerCopy_exit_tapes {t : ℕ} (src dst : Fin (t + 2))
       simp
     · simp [h0, hS, hD]
   · intro i hi
-    rw [if_neg hi]
+    rw [ite_eq_right hi]
 
 
 end Agafonov.Closing.Holzer2

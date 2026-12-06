@@ -1,6 +1,8 @@
-import Agafonov.Closing.BhvRegular.RegularCovers
-import Agafonov.FSD.BHVEntropyDimension
-import Agafonov.Kamae1973.SectionFiveFactorEntropy
+module
+public import Agafonov.Closing.BhvRegular.RegularCovers
+public import Agafonov.FSD.BHVEntropyDimension
+public import Agafonov.Kamae1973.SectionFiveFactorEntropy
+@[expose] public section
 
 /-!
 # Finite-state strong dimension of regular covers
@@ -74,7 +76,7 @@ private theorem empirical_mem_support (S : Sequence) (A : Set Word) (l n : ℕ)
     intro i _
     have hi := h (0 + i * l)
     simp only [blockIndicator, v, List.length_ofFn, Function.comp_apply, beq_iff_eq,
-      if_neg hi]
+      ite_eq_right hi]
   obtain ⟨i, hi⟩ := hocc
   refine ⟨⟨⟨window S i l, hA i⟩, by simp [window]⟩, ?_⟩
   simpa only [window, List.map_ofFn, Function.comp_def, prefixList] using hi

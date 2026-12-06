@@ -1,11 +1,13 @@
-import Agafonov.Becher.A2Unary
-import Agafonov.Becher.A2Rates
-import Agafonov.Becher.A2Grouping
-import Agafonov.Becher.A2SelectionProof
-import Mathlib.Data.Fintype.OfMap
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A2Unary
+public import Agafonov.Becher.A2Rates
+public import Agafonov.Becher.A2Grouping
+public import Agafonov.Becher.A2SelectionProof
+public import Mathlib.Data.Fintype.OfMap
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite block and tagged-frame compilers
@@ -129,10 +131,10 @@ private theorem cutStepSound {a r : ℕ} (hr : 0 < r)
     flattenGrouped (cutStep hr w x).2 ++ (cutStep hr w x).1.val =
       w.val ++ [x] := by
   by_cases h : (w.val ++ [x]).length = r
-  · rw [cutStep, dif_pos h]
+  · rw [cutStep, dite_eq_left h]
     change (List.ofFn (blockWordEquiv a r (blockCode (w.val ++ [x]) h)) ++ []) ++ [] = _
     simp only [List.append_nil, blockCodeDecode]
-  · rw [cutStep, dif_neg h]
+  · rw [cutStep, dite_eq_right h]
     rfl
 
 private def controlRun {α σ γ : Type} (f : σ → α → σ × List γ) (p : σ) :
@@ -253,7 +255,7 @@ private theorem groupedRate {a b r q s : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
   · subst n
     simp
   · have hnr : r*n ≠ 0 := Nat.mul_ne_zero (Nat.ne_of_gt hr) hn
-    simp only [SequentialTable.prefixRatio, if_neg hn, if_neg hnr, h,
+    simp only [SequentialTable.prefixRatio, ite_eq_right hn, ite_eq_right hnr, h,
       a2_grouped_informationUnit, ENNReal.ofReal_mul (Nat.cast_nonneg r),
       ENNReal.ofReal_natCast, Nat.cast_mul]
     rw [show (n : ℝ≥0∞) * ((r : ℝ≥0∞) * ENNReal.ofReal (informationUnit a b)) =
@@ -624,7 +626,7 @@ private theorem frameRate {a b m q s : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
     change D.prefixRatio ha hb x n ≤ K*C.prefixRatio ha hb x n ∧
       K*C.prefixRatio ha hb x n ≤
         D.prefixRatio ha hb x n+((2*(m+1) : ℕ) : ℝ≥0∞)/T
-    simp only [SequentialTable.prefixRatio, if_neg hnz]
+    simp only [SequentialTable.prefixRatio, ite_eq_right hnz]
     change (D.totalLength (prefixList x n) : ℝ≥0∞)/T ≤
       K*((C.totalLength (prefixList x n) : ℝ≥0∞)/T) ∧
       K*((C.totalLength (prefixList x n) : ℝ≥0∞)/T) ≤

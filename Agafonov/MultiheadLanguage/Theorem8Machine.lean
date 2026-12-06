@@ -1,9 +1,11 @@
-import Agafonov.MultiheadLanguage.ChecksK
-import Agafonov.MultiheadLanguage.Oblivious
-import Agafonov.MultiheadLanguage.Theorem8Schedule
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.MultiheadLanguage.ChecksK
+public import Agafonov.MultiheadLanguage.Oblivious
+public import Agafonov.MultiheadLanguage.Theorem8Schedule
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # The oblivious finite control for the cell-equation recognizer

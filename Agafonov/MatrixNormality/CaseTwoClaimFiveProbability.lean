@@ -1,9 +1,18 @@
-import Agafonov.MatrixNormality.CaseTwoClaimFive
-import Agafonov.WeightedOccupationAlmostSure
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.Order.Filter.Finite
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+public import Agafonov.MatrixNormality.CaseTwoClaimFive
+public import Agafonov.WeightedOccupationAlmostSure
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Measure.CompleteLattice
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Filter
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Module
+public import Mathlib.MeasureTheory.Measure.OuterMeasure
+public import Mathlib.MeasureTheory.Measure.Sum
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Analysis.SpecialFunctions.Exp
+@[expose] public section
 
 /-!
 # Case 2, Claim 5: the finite-word probability form
@@ -128,7 +137,7 @@ private theorem caseTwo_probability_prefix_measurable {q N : ℕ}
   have hprefix :
       Measurable
         (fun x : ℕ → Fin q => fun k : Fin N => x k) :=
-    measurable_pi_lambda _ (fun k => measurable_pi_apply (k : ℕ))
+    Measurable.of_eval (fun k => measurable_pi_apply (k : ℕ))
   have hP : MeasurableSet {z : Fin N → Fin q | P z} :=
     (Set.toFinite _).measurableSet
   exact hprefix hP

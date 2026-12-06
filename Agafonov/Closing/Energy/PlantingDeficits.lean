@@ -1,4 +1,6 @@
-import Agafonov.Closing.Energy.PlantingRates
+module
+public import Agafonov.Closing.Energy.PlantingRates
+@[expose] public section
 
 /-!
 # Finite deficit families from a negative return rate

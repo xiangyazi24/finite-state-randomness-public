@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CompactQuantizationMeasure
-import Agafonov.Kamae1973.CompactNormalityDescends
+module
+public import Agafonov.Kamae1973.CompactQuantizationMeasure
+public import Agafonov.Kamae1973.CompactNormalityDescends
+@[expose] public section
 
 /-!
 # Almost-sure normality at one compact quantization level
@@ -29,14 +31,14 @@ private theorem measurable_randomFill_sequence
         (fun z : ℕ → Fin b => randomFill τ y z k) =
           fun _ => y (Classical.choose hk) := by
       funext z
-      simp only [randomFill, dif_pos hk]
+      simp only [randomFill, dite_eq_left hk]
     rw [heq]
     exact measurable_const
   · have heq :
         (fun z : ℕ → Fin b => randomFill τ y z k) =
           fun z => z k := by
       funext z
-      simp only [randomFill, dif_neg hk]
+      simp only [randomFill, dite_eq_right hk]
     rw [heq]
     exact measurable_pi_apply k
 

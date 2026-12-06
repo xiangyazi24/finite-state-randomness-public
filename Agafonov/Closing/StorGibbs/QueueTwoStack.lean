@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.RepeatedPrefixNormality
-import Agafonov.Closing.StorGibbs.StackCost
-import Agafonov.Closing.StorGibbs.StorageCost
+module
+public import Agafonov.Closing.StorGibbs.RepeatedPrefixNormality
+public import Agafonov.Closing.StorGibbs.StackCost
+public import Agafonov.Closing.StorGibbs.StorageCost
+@[expose] public section
 
 /-!
 # Queue and two-stack optimality on normal tapes

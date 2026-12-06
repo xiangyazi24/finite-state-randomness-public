@@ -1,5 +1,7 @@
-import Agafonov.Closing.Affine.IdentityWindowLimits
-import Agafonov.Closing.Affine.WindowVectors
+module
+public import Agafonov.Closing.Affine.IdentityWindowLimits
+public import Agafonov.Closing.Affine.WindowVectors
+@[expose] public section
 
 /-!
 # Rescaling affine windows
@@ -326,7 +328,7 @@ private theorem identityWindow_bigSample_eq {A : Type*} (z : ℕ → A) (f : Aff
     have hnot (n : ℕ) (hn : ¬ good n) :
         ¬ (identityWindowIndex (rescaledWindowDilations f D) R i).1*n ≤ f.slope*N :=
       fun hN => hn ⟨_,Finset.mem_filter.mpr ⟨hi,hN⟩⟩
-    simp only [identityWindowLetter, if_neg (hnot s hs), if_neg (hnot t hb)]
+    simp only [identityWindowLetter, ite_eq_right (hnot s hs), ite_eq_right (hnot t hb)]
   have hsmall (n : ℕ) (hn : good n) : n ≤ N := by
     obtain ⟨b,hb⟩ := hn
     change b ∈ identityActivity (rescaledWindowDilations f D) (f.slope*N) n at hb
@@ -543,7 +545,7 @@ private theorem truncatedEntropy_le_context_mul {A : Type*} [Fintype A] (z : ℕ
   let L := Real.log (Fintype.card A : ℝ) / Real.log 2
   by_contra! hbad
   let ε := (truncatedEntropy z F - S*H)/2
-  letI : Nonempty A := ⟨z 0⟩
+  let : Nonempty A := ⟨z 0⟩
   have hε : 0 < ε := div_pos (sub_pos.mpr hbad) (by norm_num)
   have hS : 0 ≤ S := Finset.sum_nonneg fun _ _ => Nat.cast_nonneg _
   have hL : 0 ≤ L := div_nonneg (Real.log_nonneg (by
@@ -651,7 +653,7 @@ theorem truncatedEntropy_le_slope_sum_mul_pastEntropy {A : Type*} [Fintype A]
     exact h
   · have hSp : 0 < S := lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => Nat.cast_nonneg _) (Ne.symm hz)
     have h : truncatedEntropy z F / S ≤ pastEntropy z := by
-      letI : Nonempty PastContext := ⟨C₀⟩
+      let : Nonempty PastContext := ⟨C₀⟩
       unfold pastEntropy
       apply le_ciInf
       intro C

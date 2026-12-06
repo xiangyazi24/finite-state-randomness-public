@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorClockFootprint
-import Agafonov.Closing.Heads.FairRootEncodedFiber
+module
+public import Agafonov.Closing.Heads.SelectorClockFootprint
+public import Agafonov.Closing.Heads.FairRootEncodedFiber
+@[expose] public section
 
 /-!
 # Averaging the overflow coordinates of the physical paired clock
@@ -17,7 +19,7 @@ open scoped ENNReal Classical BigOperators
 
 noncomputable section
 
-private def indexedPathWeight {Q W : Type*} (step : ℕ → Q → W → Q) (wt : ℕ → Q → W → ℤ)
+def indexedPathWeight {Q W : Type*} (step : ℕ → Q → W → Q) (wt : ℕ → Q → W → ℤ)
     (terminal : ℕ → Q → ℤ) (x : ℕ → W) : ℕ → Q → ℕ → ℤ
   | i,s,0 => terminal i s
   | i,s,n+1 => wt i s (x i)+indexedPathWeight step wt terminal x (i+1) (step i s (x i)) n
@@ -131,10 +133,10 @@ private theorem selectorPairedMacroWeight_event {q : ℕ} (R : SelectionRule 2 1
     apply selectorPairedBlock_congr_footprint
     intro r hr
     by_cases hQ : r ∈ Q
-    · simp only [selectorMarkerPatch,dif_pos hQ,words,dif_pos hi,w,addr]
+    · simp only [selectorMarkerPatch,dite_eq_left hQ,words,dite_eq_left hi,w,addr]
     · have ho : (i,r) ∈ O := Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
         ⟨Finset.mem_range.mpr (by omega),Finset.mem_union_left _ hr⟩,fun h => hQ h.2⟩
-      simp only [selectorMarkerPatch,dif_neg hQ,outside,dif_pos ho,v]
+      simp only [selectorMarkerPatch,dite_eq_right hQ,outside,dite_eq_left ho,v]
   have hterminal (p : SelectorClockPair R D) :
       selectorPairedBlock R D hD p remainder cap (fun r => x (N,r)) =
       selectorPairedBlock R D hD p remainder cap (outside v N) := by
@@ -142,7 +144,7 @@ private theorem selectorPairedMacroWeight_event {q : ℕ} (R : SelectionRule 2 1
     intro r hr
     have ho : (N,r) ∈ O := Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
       ⟨Finset.mem_range.mpr (Nat.lt_succ_self _),Finset.mem_union_left _ hr⟩,fun h => (Nat.lt_irrefl _) h.1⟩
-    simp only [outside,dif_pos ho,v]
+    simp only [outside,dite_eq_left ho,v]
   change selectorPairedMacroWeight R D hD s B cap N remainder x = y at hx
   unfold selectorPairedMacroWeight at hx
   have he := indexedPathWeight_compare
@@ -156,7 +158,7 @@ private theorem selectorPairedMacroWeight_event {q : ℕ} (R : SelectionRule 2 1
   rw [he,indexedPathWeight_word] at hx
   have hw : (fun i : Fin N => words (0+i.val)) = fun i : Fin N => fun j : Q => w (i,j) := by
     funext i j
-    simp only [Nat.zero_add,words,dif_pos i.isLt]
+    simp only [Nat.zero_add,words,dite_eq_left i.isLt]
   rw [hw] at hx
   exact hx
 

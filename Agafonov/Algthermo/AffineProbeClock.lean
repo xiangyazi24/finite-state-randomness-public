@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineGambling
-import Agafonov.MultiheadGamblerReindex
+module
+public import Agafonov.Algthermo.AffineGambling
+public import Agafonov.MultiheadGamblerReindex
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -106,10 +108,10 @@ theorem initial_clock_positions (n : ℕ) (hn : n ≤ S.warmup) :
         have hstep : n + 1 < S.warmup + S.period := by
           have := S.period_pos
           omega
-        rw [S.clockNext_val, ht, if_pos hstep]
+        rw [S.clockNext_val, ht, ite_eq_left hstep]
       · intro i
         change (S.machine hb initial advance weights hnonneg hfair).position n i + (S.move ((S.machine hb initial advance weights hnonneg hfair).positionState n) i).toNat = _
-        rw [hp i, move, ht, if_pos (by omega : n < S.warmup)]
+        rw [hp i, move, ht, ite_eq_left (by omega : n < S.warmup)]
         exact min_advance n (S.offset i)
 
 private theorem phase_from (n u : ℕ)
@@ -127,12 +129,12 @@ private theorem phase_from (n u : ℕ)
       refine ⟨?_, ?_⟩
       · change (S.clockNext ((S.machine hb initial advance weights hnonneg hfair).positionState (n + u))).val = S.warmup + u + 1
         have hstep : S.warmup + u + 1 < S.warmup + S.period := by omega
-        rw [S.clockNext_val, ht, if_pos hstep]
+        rw [S.clockNext_val, ht, ite_eq_left hstep]
       · intro i
         change (S.machine hb initial advance weights hnonneg hfair).position (n + u) i +
           (S.move ((S.machine hb initial advance weights hnonneg hfair).positionState (n + u)) i).toNat =
           (S.machine hb initial advance weights hnonneg hfair).position n i + min (u + 1) (S.stride i)
-        rw [hp i, move, ht, if_neg (by omega : ¬ S.warmup + u < S.warmup)]
+        rw [hp i, move, ht, ite_eq_right (by omega : ¬ S.warmup + u < S.warmup)]
         rw [show S.warmup + u - S.warmup = u by omega, Nat.add_assoc, min_advance]
 
 private theorem cycle_return (n : ℕ)
@@ -154,12 +156,12 @@ private theorem cycle_return (n : ℕ)
   refine ⟨?_, ?_⟩
   · change (S.clockNext ((S.machine hb initial advance weights hnonneg hfair).positionState (n + u))).val = S.warmup
     have hstep : ¬ S.warmup + u + 1 < S.warmup + S.period := by omega
-    rw [S.clockNext_val, ht, if_neg hstep]
+    rw [S.clockNext_val, ht, ite_eq_right hstep]
   · intro i
     change (S.machine hb initial advance weights hnonneg hfair).position (n + u) i +
       (S.move ((S.machine hb initial advance weights hnonneg hfair).positionState (n + u)) i).toNat =
       (S.machine hb initial advance weights hnonneg hfair).position n i + S.stride i
-    rw [hp i, move, ht, if_neg (by omega : ¬ S.warmup + u < S.warmup)]
+    rw [hp i, move, ht, ite_eq_right (by omega : ¬ S.warmup + u < S.warmup)]
     rw [show S.warmup + u - S.warmup = u by omega,
       Nat.add_assoc, min_advance, he, Nat.min_eq_right (S.stride_le i)]
 
@@ -272,9 +274,9 @@ theorem capture_correct (hstride : ∀ i, d ≤ S.stride i)
           have := j.isLt
           omega
         have heq : S.warmup + u = S.warmup + j.val := by omega
-        rw [if_pos heq, H.2 i, Nat.min_eq_left hs, hj']
+        rw [ite_eq_left heq, H.2 i, Nat.min_eq_left hs, hj']
       · have hne : S.warmup + u ≠ S.warmup + j.val := by omega
-        rw [if_neg hne]
+        rw [ite_eq_right hne]
         exact ih hu' i j (by omega)
 
 /-- The entire context is available before the first target wager

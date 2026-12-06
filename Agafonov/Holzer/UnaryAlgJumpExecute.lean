@@ -1,8 +1,10 @@
-import Agafonov.Holzer.UnaryAlgJumpCommit
-import Agafonov.Holzer.UnaryAlgJumpInverse
-import Agafonov.Holzer.UnaryAlgJumpMagnitude
-import Agafonov.Holzer.UnaryAlgJumpOffset
-import Agafonov.Holzer.UnaryAlgLoopRun
+module
+public import Agafonov.Holzer.UnaryAlgJumpCommit
+public import Agafonov.Holzer.UnaryAlgJumpInverse
+public import Agafonov.Holzer.UnaryAlgJumpMagnitude
+public import Agafonov.Holzer.UnaryAlgJumpOffset
+public import Agafonov.Holzer.UnaryAlgLoopRun
+@[expose] public section
 
 /-!
 # Register execution of a selected far jump (Holzer, Theorem 17)

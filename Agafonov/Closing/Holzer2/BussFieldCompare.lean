@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussComposition
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Synchronised comparison of binary position fields
@@ -179,12 +181,12 @@ theorem bussComparison_spec (pairs : List (Bool × Bool)) :
 
 noncomputable section
 
-private def comparisonCode : (Bool × BussComparison) ≃ Fin (Fintype.card (Bool × BussComparison)) :=
+def comparisonCode : (Bool × BussComparison) ≃ Fin (Fintype.card (Bool × BussComparison)) :=
   Fintype.equivFin _
 
-private abbrev ComparisonCell := Option (Bool ⊕ Fin 1)
+abbrev ComparisonCell := Option (Bool ⊕ Fin 1)
 
-private def comparisonActions (seen : Fin 6 → ComparisonCell) (dir : Move) :
+def comparisonActions (seen : Fin 6 → ComparisonCell) (dir : Move) :
     Fin 6 → ComparisonCell × Move :=
   fun i => (seen i, if i = 4 ∨ i = 5 then dir else .stay)
 
@@ -246,7 +248,7 @@ private theorem comparisonStep_at (w : List Bool) (time i : ℕ)
     rfl
   unfold bussStep holzerLogtimeAction
   change (bussFieldCompare.next (comparisonCode (false, result)) seen none).map _ = _
-  simp only [bussFieldCompare, Equiv.symm_apply_apply, Bool.false_eq_true, if_false, h₄, h₅,
+  simp only [bussFieldCompare, Equiv.symm_apply_apply, Bool.false_eq_true, ite_false, h₄, h₅,
     Option.map_some]
   exact congrArg some (comparison_write idle pairs i false false _ _ .right)
 
@@ -262,7 +264,7 @@ private theorem comparisonStep_exit (w : List Bool) (time : ℕ)
     rfl
   unfold bussStep holzerLogtimeAction
   change (bussFieldCompare.next (comparisonCode (false, result)) seen none).map _ = _
-  simp only [bussFieldCompare, Equiv.symm_apply_apply, Bool.false_eq_true, if_false, h₄,
+  simp only [bussFieldCompare, Equiv.symm_apply_apply, Bool.false_eq_true, ite_false, h₄,
     Option.map_some]
   exact congrArg some (comparison_write idle pairs pairs.length false true _ _ .stay)
 

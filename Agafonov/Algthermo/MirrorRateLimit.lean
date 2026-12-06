@@ -1,6 +1,8 @@
 -- Agafonov/Algthermo/MirrorRateLimit.lean
-import Agafonov.Algthermo.CutMirrorSchedule
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Algthermo.CutMirrorSchedule
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Dyadic alignment and the limiting mirror rate

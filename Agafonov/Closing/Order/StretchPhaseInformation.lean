@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.VectorInformation
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.ADSDRelativePinsker
+module
+public import Agafonov.Algthermo.VectorInformation
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.ADSDRelativePinsker
+@[expose] public section
 
 /-!
 # Window correlations in a finite stretch phase
@@ -49,7 +51,7 @@ private theorem sum_projected_mul {A B : Type*} [Fintype A] [Fintype B]
     · subst b
       simp
     · simp [hb, Ne.symm hb]
-  simp only [h, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [h, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 private theorem uniform_window_marginal
     {A Y : Type*} [Fintype A] [Nonempty A] [Fintype Y] {m r : ℕ}
@@ -67,8 +69,8 @@ private theorem uniform_window_marginal
   apply Finset.sum_congr rfl
   intro w _
   by_cases hw : w ∘ f = v
-  · simpa only [hw, if_true, projected_law] using hu w
-  · simp only [hw, if_false]
+  · simpa only [hw, ite_true, projected_law] using hu w
+  · simp only [hw, ite_false]
 
 private theorem centered_mixed_mean_sq_le_information
     {A B : Type*} [Fintype A] [Fintype B] (p : A × B → ℝ)

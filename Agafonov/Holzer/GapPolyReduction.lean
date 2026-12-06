@@ -1,4 +1,6 @@
-import Agafonov.Holzer.GapReduction
+module
+public import Agafonov.Holzer.GapReduction
+@[expose] public section
 
 /-!
 # Polynomial-width projection completeness for GAP

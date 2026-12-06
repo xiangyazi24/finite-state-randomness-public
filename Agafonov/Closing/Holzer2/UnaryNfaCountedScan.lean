@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.UnaryNfaScanProgram
+module
+public import Agafonov.Closing.Holzer2.UnaryNfaScanProgram
+@[expose] public section
 
 /-!
 # Checking the exact count of a streaming pass
@@ -12,7 +14,7 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer
 
-private def unaryNfaCheckCount {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
+def unaryNfaCheckCount {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
     (tally expected : Fin m) (bit : Bool) : HeadProg K Bool :=
   headBind ((RCond.eq tally expected).compile L) fun ok =>
     if ok then .ret bit else .fail

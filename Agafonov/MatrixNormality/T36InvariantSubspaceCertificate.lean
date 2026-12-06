@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36CaseTwoStationary
-import Agafonov.MatrixNormality.WordSpanStabilization
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36CaseTwoStationary
+public import Agafonov.MatrixNormality.WordSpanStabilization
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Invariant-subspace certificate for Theorem 36, Case 2

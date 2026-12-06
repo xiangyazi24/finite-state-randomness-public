@@ -1,6 +1,8 @@
 -- Agafonov/Algthermo/QuotaBlockLaw.lean
-import Agafonov.Algthermo.QuotaTiming
-import Agafonov.PositiveGambler
+module
+public import Agafonov.Algthermo.QuotaTiming
+public import Agafonov.PositiveGambler
+@[expose] public section
 
 /-!
 # Predictable selection with a prescribed block quota
@@ -56,10 +58,10 @@ theorem quotaBlockSelect_length {α : Type*} {Q : Type*}
       by_cases h : quotaDecision k 0 (w.length + 1) (M.keep s) = true
       · have hp := quotaBlockTake_pos k w.length (M.keep s) h
         have htail : k - 1 ≤ w.length := by omega
-        rw [quotaBlockSelect, if_pos h, List.length_cons,
+        rw [quotaBlockSelect, ite_eq_left h, List.length_cons,
           ih (k - 1) (M.step s a) htail]
         omega
-      · rw [quotaBlockSelect, if_neg h]
+      · rw [quotaBlockSelect, ite_eq_right h]
         exact ih k (M.step s a) (quotaBlockSkip_le k w.length (M.keep s) hkn h)
 
 /-- Normalization changes no selected letter when the original
@@ -88,7 +90,7 @@ theorem quotaBlockSelect_agrees {α : Type*} {Q : Type*}
             quotaBlockSelect M k s (a :: w) =
                 quotaBlockSelect M k (M.step s a) w := by
               rw [quotaBlockSelect, hagree, hp]
-              exact if_neg (by decide : ¬ (false = true))
+              exact ite_eq_right (by decide : ¬ (false = true))
             _ = M.select (M.step s a) w := ih k (M.step s a) hlen
             _ = M.select s (a :: w) := by simp [Selector.select, hp]
       | true =>
@@ -110,7 +112,7 @@ theorem quotaBlockSelect_agrees {α : Type*} {Q : Type*}
             quotaBlockSelect M k s (a :: w) =
                 a :: quotaBlockSelect M (k - 1) (M.step s a) w := by
               rw [quotaBlockSelect, hagree, hp]
-              exact if_pos (show true = true from rfl)
+              exact ite_eq_left (show true = true from rfl)
             _ = a :: M.select (M.step s a) w :=
               congrArg (List.cons a) (ih (k - 1) (M.step s a) ht)
             _ = M.select s (a :: w) := by simp [Selector.select, hp]
@@ -145,7 +147,7 @@ theorem quotaBlockSelect_sum {b : ℕ} {Q : Type*}
             have hstep (a : Fin b) (w : Fin n → Fin b) :
                 quotaBlockSelect M (k + 1) s (a :: List.ofFn w) =
                   a :: quotaBlockSelect M k (M.step s a) (List.ofFn w) := by
-              rw [quotaBlockSelect, List.length_ofFn, if_pos h,
+              rw [quotaBlockSelect, List.length_ofFn, ite_eq_left h,
                 show k + 1 - 1 = k by omega]
             have hsum :
                 (∑ v : Fin (k + 1) → Fin b, f (List.ofFn v)) =
@@ -167,7 +169,7 @@ theorem quotaBlockSelect_sum {b : ℕ} {Q : Type*}
         have hstep (a : Fin b) (w : Fin n → Fin b) :
             quotaBlockSelect M k s (a :: List.ofFn w) =
               quotaBlockSelect M k (M.step s a) (List.ofFn w) := by
-          rw [quotaBlockSelect, List.length_ofFn, if_neg h]
+          rw [quotaBlockSelect, List.length_ofFn, ite_eq_right h]
         simp_rw [hstep]
         calc
           _ = ∑ _a : Fin b, (b : ℝ) ^ (n - k) *

@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.InducedCappedLaw
-import Agafonov.Kamae1973.ReturnSelectedCounts
-import Agafonov.Kamae1973.CountableTotalVariation
-import Mathlib.Order.Interval.Finset.Basic
-import Mathlib.Topology.Algebra.Order.Field
+module
+public import Agafonov.Kamae1973.InducedCappedLaw
+public import Agafonov.Kamae1973.ReturnSelectedCounts
+public import Agafonov.Kamae1973.CountableTotalVariation
+public import Mathlib.Order.Interval.Finset.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 # Identification of the induced capped-return profile
@@ -61,8 +63,6 @@ private theorem profileWordCount_card
       rw [← profileCountP_filter
         (fun j => decide (wordAt x j m = w)) N]
       congr 1
-      ext j
-      simp
 
 /-- Partition a finite set of selected starts by the exact tuple,
 then retain just those tuple fibers satisfying a predicate.

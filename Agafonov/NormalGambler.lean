@@ -1,7 +1,9 @@
-import Agafonov.PositiveGambler
-import Agafonov.Stream
-import Agafonov.WindowAverages
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.PositiveGambler
+public import Agafonov.Stream
+public import Agafonov.WindowAverages
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 namespace Agafonov
 open scoped BigOperators

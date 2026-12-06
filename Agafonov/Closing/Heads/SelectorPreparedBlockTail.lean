@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorTargetReplay
-import Agafonov.Closing.Heads.UniformRootFiberTest
+module
+public import Agafonov.Closing.Heads.SelectorTargetReplay
+public import Agafonov.Closing.Heads.UniformRootFiberTest
+@[expose] public section
 
 /-!
 # Uniform capital bound for a prepared noncontact block

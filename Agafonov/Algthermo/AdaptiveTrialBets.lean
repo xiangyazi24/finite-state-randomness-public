@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AdaptiveCapitalRate
+module
+public import Agafonov.Algthermo.AdaptiveCapitalRate
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

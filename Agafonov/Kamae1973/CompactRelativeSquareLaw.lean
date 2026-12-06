@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.CompactRelativeVariance
-import Agafonov.Kamae1973.SquareTimeStrongLaw
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Kamae1973.CompactRelativeVariance
+public import Agafonov.Kamae1973.SquareTimeStrongLaw
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Almost-sure square-time cancellation of centered relative windows
@@ -63,7 +65,7 @@ private theorem relativeCenteredFiniteSum_square_integrable
           centeredRelativeWindow P q y r F i ω) ^ 2)
       (relativeBernoulliMeasure P q y) := by
   let μ := relativeBernoulliMeasure P q y
-  letI : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
+  let : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
   let S : (ℕ → X) → ℝ := fun ω =>
     ∑ i ∈ Finset.range N, centeredRelativeWindow P q y r F i ω
   have hS : Integrable S μ := by
@@ -106,7 +108,7 @@ theorem relativeCenteredSquareAverage_ae
         atTop (𝓝 0) := by
   classical
   let μ := relativeBernoulliMeasure P q y
-  letI : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
+  let : IsProbabilityMeasure μ := relativeBernoulli_probability P q y
   obtain ⟨B, hB, hbound⟩ :=
     centeredRelativeWindow_uniformBound P q y r F hF
   obtain ⟨C, hC, hsecond⟩ :=

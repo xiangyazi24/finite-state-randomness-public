@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorRankCopies
+module
+public import Agafonov.Algthermo.SelectorRankCopies
+@[expose] public section
 
 /-!
 # Root collisions in ordered copy streams
@@ -43,25 +45,25 @@ theorem rankCopyRoot_collision (g : ℕ → ℕ) (u v : ℕ) (huv : u < v)
   have hle₂ := rankCopyCount_le g (v/2)
   by_cases hu : u%2=0
   · by_cases hv : v%2=0
-    · simp only [rankCopyRoot, if_pos hu, if_pos hv, Sum.inl.injEq] at h
+    · simp only [rankCopyRoot, ite_eq_left hu, ite_eq_left hv, Sum.inl.injEq] at h
       omega
     · by_cases hv' : rankCopyCount g (v/2+1)=rankCopyCount g (v/2)
       · simp [rankCopyRoot, hu, hv, hv'] at h
-      · simp only [rankCopyRoot, if_pos hu, if_neg hv, if_neg hv', Sum.inl.injEq] at h
+      · simp only [rankCopyRoot, ite_eq_left hu, ite_eq_right hv, ite_eq_right hv', Sum.inl.injEq] at h
         exact ⟨by omega,hv',by omega⟩
   · by_cases hv : v%2=0
     · by_cases hu' : rankCopyCount g (u/2+1)=rankCopyCount g (u/2)
       · simp [rankCopyRoot, hu, hv, hu'] at h
-      · simp only [rankCopyRoot, if_neg hu, if_pos hv, if_neg hu', Sum.inl.injEq] at h
+      · simp only [rankCopyRoot, ite_eq_right hu, ite_eq_left hv, ite_eq_right hu', Sum.inl.injEq] at h
         omega
     · have hd : u/2+1 ≤ v/2 := by omega
       by_cases hu' : rankCopyCount g (u/2+1)=rankCopyCount g (u/2) <;>
         by_cases hv' : rankCopyCount g (v/2+1)=rankCopyCount g (v/2)
-      · simp only [rankCopyRoot, if_neg hu, if_neg hv, if_pos hu', if_pos hv', Sum.inr.injEq] at h
+      · simp only [rankCopyRoot, ite_eq_right hu, ite_eq_right hv, ite_eq_left hu', ite_eq_left hv', Sum.inr.injEq] at h
         omega
       · simp [rankCopyRoot, hu, hv, hu', hv'] at h
       · simp [rankCopyRoot, hu, hv, hu', hv'] at h
-      · simp only [rankCopyRoot, if_neg hu, if_neg hv, if_neg hu', if_neg hv', Sum.inl.injEq] at h
+      · simp only [rankCopyRoot, ite_eq_right hu, ite_eq_right hv, ite_eq_right hu', ite_eq_right hv', Sum.inl.injEq] at h
         have h₁ := hm hd
         have h₂ := hm (show u/2 ≤ u/2+1 by omega)
         omega

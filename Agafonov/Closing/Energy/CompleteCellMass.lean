@@ -1,7 +1,9 @@
-import Agafonov.Closing.Energy.ReturnClusterEnergy
-import Agafonov.Closing.Energy.TropicalCoarseCellCover
-import Agafonov.Closing.Energy.ChannelLengthBound
-import Agafonov.Algthermo.ComponentGibbsEquilibria
+module
+public import Agafonov.Closing.Energy.ReturnClusterEnergy
+public import Agafonov.Closing.Energy.TropicalCoarseCellCover
+public import Agafonov.Closing.Energy.ChannelLengthBound
+public import Agafonov.Algthermo.ComponentGibbsEquilibria
+@[expose] public section
 
 /-!
 # Complete-component masses after a return
@@ -148,7 +150,7 @@ theorem completeCellMass_le_returnClusterEnergy {b d : ℕ} (M : WeightedEdges b
       by_cases hm : 0 < matrixChannelMass M J C w
       · have h := hE C hC
         change (if w = [] then 0 else _) ≤ E at h
-        rw [if_neg hw, matrixRunSize_eq_logChannelMass M J C w hw] at h
+        rw [ite_eq_right hw, matrixRunSize_eq_logChannelMass M J C w hw] at h
         rw [← completeCell_two_rpow_logBits hm]
         exact Real.rpow_le_rpow_of_exponent_le (by norm_num) h
       · exact (le_of_not_gt hm).trans hpos.le
@@ -166,7 +168,7 @@ theorem completeCellMass_le_returnClusterEnergy {b d : ℕ} (M : WeightedEdges b
           exact z.property
         have hr := returnOrbit_permitted_run M hJ hv C' (Y.map Subtype.val) hY
           (returnOrbit_self_mem M hJ hv C')
-        rw [if_neg hw, tropicalRunSize_eq_logChannelMass M J C w hr] at h
+        rw [ite_eq_right hw, tropicalRunSize_eq_logChannelMass M J C w hr] at h
         rw [← completeCell_two_rpow_logBits hm]
         exact Real.rpow_le_rpow_of_exponent_le (by norm_num) h
       · exact (le_of_not_gt hm).trans hpos.le
@@ -194,7 +196,7 @@ theorem returnClusterEnergy_le_energy {b d : ℕ} (M : WeightedEdges b d)
       cases hew : w with
       | nil => exact (hw hew).elim
       | cons a t => rfl
-    rw [if_neg hw, he]
+    rw [ite_eq_right hw, he]
     exact hle
 
 

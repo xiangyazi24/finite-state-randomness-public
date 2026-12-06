@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SelectorMotionCases
-import Agafonov.Algthermo.AdaptiveStateDensity
-import Agafonov.Algthermo.SelectionRanks
+module
+public import Agafonov.Algthermo.SelectorMotionCases
+public import Agafonov.Algthermo.AdaptiveStateDensity
+public import Agafonov.Algthermo.SelectionRanks
+@[expose] public section
 
 /-!
 # Closed recurrent classes of adaptive selectors

@@ -1,7 +1,9 @@
-import Agafonov.Holzer.AdviceSquareScanPlan
-import Agafonov.Holzer.AdviceLayerReplay
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Holzer.AdviceSquareScanPlan
+public import Agafonov.Holzer.AdviceLayerReplay
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 /-! # The finite replay overlay
 Holzer (2002), Theorem 26. The tape reads below are only data updates.
 Neither the command alphabet nor any decoded value affects the schedule. -/
@@ -13,17 +15,17 @@ abbrev AdviceScanData (h : ℕ) := (Fin h → Bool) × (Fin 6 × Fin 6 × Option
 /-- Read the three replay fields of the finite product. -/
 def adviceScanReplay {h : ℕ} (d : AdviceScanData h) : AdviceLayerReplayState 5 :=
   ⟨d.2.1,d.2.2.1,d.2.2.2⟩
-private def pack {h : ℕ} (b : Fin h → Bool) (s : AdviceLayerReplayState 5) :
+def adviceScanPack {h : ℕ} (b : Fin h → Bool) (s : AdviceLayerReplayState 5) :
     AdviceScanData h := (b,s.current,s.pending,s.done)
 /-- Packing preserves the three replay fields (Theorem 26). -/
 private theorem replay_pack {h : ℕ} (b : Fin h → Bool) (s : AdviceLayerReplayState 5) :
-    adviceScanReplay (pack b s)=s := by
+    adviceScanReplay (adviceScanPack b s)=s := by
   cases s
   rfl
 /-- The finite initial data, independently of the input. -/
 def adviceScanInitial (h : ℕ) : AdviceScanData h :=
-  pack (fun _ => false) (adviceLayerReplayInitial 5)
-private def scanBit : HolzerTapeSym Bool → Bool
+  adviceScanPack (fun _ => false) (adviceLayerReplayInitial 5)
+def scanBit : HolzerTapeSym Bool → Bool
   | .letter b => b
   | _ => false
 /-- Reading a bit fills one buffer slot. The full-block phase applies
@@ -36,10 +38,10 @@ def adviceScanUpdate (h : ℕ) (e : AdviceScanPhase h) (d : AdviceScanData h)
         match v 3 with
         | .letter b => (Function.update d.1 ⟨i.val,hi⟩ b,d.2)
         | _ => d
-      else pack d.1 (adviceLayerReplayApply (adviceScanReplay d)
+      else adviceScanPack d.1 (adviceLayerReplayApply (adviceScanReplay d)
         (decodeAdviceLayerCommand (List.ofFn d.1)) (scanBit (v 2)))
   | .check =>
-      if v 2=.right then pack d.1 (adviceLayerReplayCommit (adviceScanReplay d))
+      if v 2=.right then adviceScanPack d.1 (adviceLayerReplayCommit (adviceScanReplay d))
       else d
   | _ => d
 /-- The single concrete table, with an accepting predicate rather
@@ -49,7 +51,7 @@ def adviceSquareScanTable (h : ℕ) : MarkerPhaseTable (AdviceScanPhase h) (Advi
     (fun d => (adviceScanReplay d).done.getD false)
 local notation "S" => adviceScanState
 local notation "R" => adviceScanRead
-private abbrev EState (h : ℕ) := MarkerState (AdviceScanPhase h) 5 × AdviceScanData h
+abbrev EState (h : ℕ) := MarkerState (AdviceScanPhase h) 5 × AdviceScanData h
 /-- An incomplete command only updates a buffer slot on a letter (Theorem 26). -/
 private theorem scan_update_short {h k : ℕ} (hk : k<h) (d : AdviceScanData h)
     (v : HolzerView Bool 5) :
@@ -61,22 +63,22 @@ private theorem scan_update_short {h k : ℕ} (hk : k<h) (d : AdviceScanData h)
       (match v 3 with
       | .letter b => (Function.update d.1 ⟨k,hi⟩ b,d.2)
       | _ => d)
-    else pack d.1 (adviceLayerReplayApply (adviceScanReplay d)
+    else adviceScanPack d.1 (adviceLayerReplayApply (adviceScanReplay d)
       (decodeAdviceLayerCommand (List.ofFn d.1)) (scanBit (v 2)))) = _
-  rw [dif_pos hk]
+  rw [dite_eq_left hk]
 /-- A completed block executes its decoded command (Theorem 26). -/
 private theorem scan_update_full {h : ℕ} (d : AdviceScanData h) (v : HolzerView Bool 5) :
     adviceScanUpdate h (R h h le_rfl) d v =
-      pack d.1 (adviceLayerReplayApply (adviceScanReplay d)
+      adviceScanPack d.1 (adviceLayerReplayApply (adviceScanReplay d)
         (decodeAdviceLayerCommand (List.ofFn d.1)) (scanBit (v 2))) := by
   change (if hi : h<h then
       (match v 3 with
       | .letter b => (Function.update d.1 ⟨h,hi⟩ b,d.2)
       | _ => d)
-    else pack d.1 (adviceLayerReplayApply (adviceScanReplay d)
+    else adviceScanPack d.1 (adviceLayerReplayApply (adviceScanReplay d)
       (decodeAdviceLayerCommand (List.ofFn d.1)) (scanBit (v 2)))) = _
-  rw [dif_neg (Nat.lt_irrefl h)]
-private def scanView {h : ℕ} (w : List Bool) (s : MarkerState (AdviceScanPhase h) 5) :
+  rw [dite_eq_right (Nat.lt_irrefl h)]
+def scanView {h : ℕ} (w : List Bool) (s : MarkerState (AdviceScanPhase h) 5) :
     HolzerView Bool 5 :=
   fun i => HolzerRead w ⟨w.length+1-s.2 i,by omega⟩
 private theorem scan_view_right {h : ℕ} (w : List Bool)
@@ -94,7 +96,7 @@ private theorem scan_view_letter {h : ℕ} (w : List Bool)
   have hz : w.length+1-s.2 i≠0 := by omega
   have hr : w.length+1-s.2 i≠w.length+1 := by omega
   unfold scanView HolzerRead
-  rw [dif_neg hz,dif_neg hr]
+  rw [dite_eq_right hz,dite_eq_right hr]
   congr 1
   rw [List.getElem_eq_getD (h := (by omega : w.length+1-s.2 i-1<w.length)) false,he]
 /-- A timed step with the actual finite-data update attached. This
@@ -176,14 +178,14 @@ private theorem blockPrefix_succ {h : ℕ} (w : List Bool) (c k : ℕ) (hk : k<h
     rw [Function.update_of_ne hi]
     unfold blockPrefix
     by_cases hl : i.val<k
-    · rw [if_pos hl,if_pos (by omega : i.val<k+1)]
-    · rw [if_neg hl,if_neg (by omega : ¬ i.val<k+1)]
+    · rw [ite_eq_left hl,ite_eq_left (by omega : i.val<k+1)]
+    · rw [ite_eq_right hl,ite_eq_right (by omega : ¬ i.val<k+1)]
 private theorem blockPrefix_full {h : ℕ} (w : List Bool) (c : ℕ) (old : Fin h → Bool) :
     List.ofFn (blockPrefix w c h old)=adviceLayerBlockAt h w c := by
   unfold adviceLayerBlockAt
   apply congrArg (fun b : Fin h → Bool => List.ofFn b)
   funext i
-  exact if_pos i.isLt
+  exact ite_eq_left i.isLt
 private theorem read_data {h : ℕ} (w : List Bool) (d : AdviceScanData h)
     {m x a c k : ℕ} (hm : m≤w.length) (hx : x≤w.length)
     (ha : w.length=c*h+a) (hk : k≤h) (hka : k≤a) :
@@ -221,10 +223,10 @@ private theorem next_distance {m : ℕ} (hm : 0<m) (j : Fin m) :
   have hj := j.isLt
   by_cases he : j.val+1=m
   · have hx : m-j.val=1 := by omega
-    rw [adviceScanNext,if_pos hx,nextColumn,dif_pos he]
+    rw [adviceScanNext,ite_eq_left hx,nextColumn,dite_eq_left he]
     rfl
   · have hx : m-j.val≠1 := by omega
-    rw [adviceScanNext,if_neg hx,nextColumn,dif_neg he]
+    rw [adviceScanNext,ite_eq_right hx,nextColumn,dite_eq_right he]
     change m-j.val-1=m-(j.val+1)
     omega
 private def replayNext {m : ℕ} (w : List Bool) (j : Fin m)
@@ -259,75 +261,75 @@ private theorem command_data {h : ℕ} (w : List Bool) (d : AdviceScanData h)
   rw [hidx] at hbit
   have he : adviceScanDataStep w
       (S (R h h le_rfl) m 0 x (a-h) w.length,(b,d.2))
-      (S .advance m 0 x (a-h) w.length,pack b u) := by
+      (S .advance m 0 x (a-h) w.length,adviceScanPack b u) := by
     refine ⟨scan_execute_step h hml (by omega) (by omega),?_⟩
-    change pack b u=adviceScanUpdate h (R h h le_rfl) (b,d.2)
+    change adviceScanPack b u=adviceScanUpdate h (R h h le_rfl) (b,d.2)
       (scanView w (S (R h h le_rfl) m 0 x (a-h) w.length))
     rw [scan_update_full,hbit]
-    change pack b (adviceLayerReplayApply (adviceScanReplay d)
+    change adviceScanPack b (adviceLayerReplayApply (adviceScanReplay d)
         (decodeAdviceLayerCommand (adviceLayerBlockAt h w c)) (adviceLayerDataBit m w j)) =
-      pack b (adviceLayerReplayApply (adviceScanReplay d)
+      adviceScanPack b (adviceLayerReplayApply (adviceScanReplay d)
         (decodeAdviceLayerCommand (List.ofFn b)) (adviceLayerDataBit m w j))
     rw [show List.ofFn b=adviceLayerBlockAt h w c from blockPrefix_full w c d.1]
   have hv : adviceScanDataStep w
-      (S .advance m 0 x (a-h) w.length,pack b u)
-      (S .check m 0 (x-1) (a-h) w.length,pack b u) :=
+      (S .advance m 0 x (a-h) w.length,adviceScanPack b u)
+      (S .check m 0 (x-1) (a-h) w.length,adviceScanPack b u) :=
     ⟨scan_advance_step h hml (by omega) hx (by omega),rfl⟩
   have hpath := marker_timed_append (marker_timed_append hp (marker_timed_single he)) (marker_timed_single hv)
   by_cases hwrap : j.val+1=m
   · have hx' : x=1 := by dsimp [x]; omega
     have hzero : x-1=0 := by omega
     rw [hzero] at hpath
-    let d' := pack b (adviceLayerReplayCommit u)
-    have hc : adviceScanDataStep w (S .check m 0 0 (a-h) w.length,pack b u)
+    let d' := adviceScanPack b (adviceLayerReplayCommit u)
+    have hc : adviceScanDataStep w (S .check m 0 0 (a-h) w.length,adviceScanPack b u)
         (S .copyConsume m 0 0 (a-h) w.length,d') := by
       refine ⟨scan_check_wrap h hml (by omega),?_⟩
       have hright := (scan_view_right (h := h) w (S .check m 0 0 (a-h) w.length) 2).mpr rfl
-      change pack b (adviceLayerReplayCommit u) =
+      change adviceScanPack b (adviceLayerReplayCommit u) =
         (if scanView w (S (AdviceScanPhase.check : AdviceScanPhase h) m 0 0 (a-h) w.length) 2=.right then
-          pack b (adviceLayerReplayCommit (adviceScanReplay (pack b u))) else pack b u)
-      rw [if_pos hright,replay_pack]
+          adviceScanPack b (adviceLayerReplayCommit (adviceScanReplay (adviceScanPack b u))) else adviceScanPack b u)
+      rw [ite_eq_left hright,replay_pack]
     have hcopy := copy_data (h := h) w d' hml (by omega : a-h≤w.length+1)
     have ht := marker_timed_append (marker_timed_append hpath (marker_timed_single hc)) hcopy
     refine ⟨d',?_,?_⟩
     · change MarkerTimed (adviceScanDataStep w) _ (adviceScanCost h m x)
         (S (R h 0 (Nat.zero_le h)) m 0 (m-(nextColumn hm j).val) (a-h) w.length,d')
-      rw [adviceScanCost,if_pos hx',nextColumn,dif_pos hwrap]
+      rw [adviceScanCost,ite_eq_left hx',nextColumn,dite_eq_left hwrap]
       change MarkerTimed (adviceScanDataStep w) _ (h+3+(2*m+2))
         (S (R h 0 (Nat.zero_le h)) m 0 m (a-h) w.length,d')
       exact ht
     · unfold replayNext
-      rw [if_pos hwrap]
-      change adviceScanReplay (pack b (adviceLayerReplayCommit u))=adviceLayerReplayCommit u
+      rw [ite_eq_left hwrap]
+      change adviceScanReplay (adviceScanPack b (adviceLayerReplayCommit u))=adviceLayerReplayCommit u
       exact replay_pack b (adviceLayerReplayCommit u)
   · have hx' : x≠1 := by dsimp [x]; omega
     have hpos : 0<x-1 := by omega
-    have hc : adviceScanDataStep w (S .check m 0 (x-1) (a-h) w.length,pack b u)
-        (S (R h 0 (Nat.zero_le h)) m 0 (x-1) (a-h) w.length,pack b u) := by
+    have hc : adviceScanDataStep w (S .check m 0 (x-1) (a-h) w.length,adviceScanPack b u)
+        (S (R h 0 (Nat.zero_le h)) m 0 (x-1) (a-h) w.length,adviceScanPack b u) := by
       refine ⟨scan_check_nowrap h hml (by omega) hpos (by omega),?_⟩
       have hnot : scanView w (S (AdviceScanPhase.check : AdviceScanPhase h) m 0 (x-1) (a-h) w.length) 2≠.right := by
         intro hh
         have hz := (scan_view_right w (S (AdviceScanPhase.check : AdviceScanPhase h) m 0 (x-1) (a-h) w.length) 2).mp hh
         change x-1=0 at hz
         omega
-      change pack b u =
+      change adviceScanPack b u =
         (if scanView w (S (AdviceScanPhase.check : AdviceScanPhase h) m 0 (x-1) (a-h) w.length) 2=.right then
-          pack b (adviceLayerReplayCommit (adviceScanReplay (pack b u))) else pack b u)
-      rw [if_neg hnot]
+          adviceScanPack b (adviceLayerReplayCommit (adviceScanReplay (adviceScanPack b u))) else adviceScanPack b u)
+      rw [ite_eq_right hnot]
     have ht := marker_timed_append hpath (marker_timed_single hc)
-    refine ⟨pack b u,?_,?_⟩
+    refine ⟨adviceScanPack b u,?_,?_⟩
     · have hnext : m-(nextColumn hm j).val=x-1 := by
         rw [← next_distance hm j]
         change adviceScanNext m x=x-1
-        rw [adviceScanNext,if_neg hx']
+        rw [adviceScanNext,ite_eq_right hx']
       change MarkerTimed (adviceScanDataStep w) _ (adviceScanCost h m x) _
-      rw [adviceScanCost,if_neg hx',hnext]
+      rw [adviceScanCost,ite_eq_right hx',hnext]
       exact ht
     · unfold replayNext
-      rw [if_neg hwrap]
-      change adviceScanReplay (pack b u)=u
+      rw [ite_eq_right hwrap]
+      change adviceScanReplay (adviceScanPack b u)=u
       exact replay_pack b u
-private def commandSlice (h : ℕ) (w : List Bool) (c b : ℕ) : List (AdviceLayerCommand 5) :=
+def commandSlice (h : ℕ) (w : List Bool) (c b : ℕ) : List (AdviceLayerCommand 5) :=
   (List.range b).map (fun i => decodeAdviceLayerCommand (adviceLayerBlockAt h w (c+i)))
 private theorem range_map_shift {α : Type} (F : ℕ → α) (c b : ℕ) :
     (List.range (b+1)).map (fun i => F (c+i))=F c::(List.range b).map (fun i => F (c+1+i)) := by
@@ -346,8 +348,8 @@ private theorem scan_replay_cons {m : ℕ} (hm : 0<m) (w : List Bool) (j : Fin m
   rw [adviceLayerReplayScan]
   unfold nextColumn replayNext
   by_cases he : j.val+1=m
-  · rw [dif_pos he,if_pos he,dif_pos he]
-  · rw [dif_neg he,if_neg he,dif_neg he]
+  · rw [dite_eq_left he,ite_eq_left he,dite_eq_left he]
+  · rw [dite_eq_right he,ite_eq_right he,dite_eq_right he]
 
 /-- Every complete-command prefix has the abstract replay semantics
 with the cyclic column given by its actual X distance (Theorem 26). -/
@@ -437,10 +439,10 @@ private theorem square_data {h : ℕ} (hh : 0<h) (w : List Bool) {m : ℕ}
   refine ⟨v,marker_timed_append (marker_timed_append hready hu) hv,?_⟩
   rw [hr,he]
   unfold adviceReplay adviceReplayAtWidth
-  rw [dif_pos hm']
+  rw [dite_eq_left hm']
   have hcmd : commandSlice h w 0 (w.length/h)=decodeAdviceLayerStream (C := 5) h w := by
     unfold commandSlice decodeAdviceLayerStream
-    rw [if_neg (Nat.ne_of_gt hh)]
+    rw [ite_eq_right (Nat.ne_of_gt hh)]
     simp only [Nat.zero_add]
   have hinit : adviceScanReplay (adviceScanInitial h)=adviceLayerReplayInitial 5 :=
     replay_pack (fun _ : Fin h => false) (adviceLayerReplayInitial 5)
@@ -450,7 +452,7 @@ private theorem square_data {h : ℕ} (hh : 0<h) (w : List Bool) {m : ℕ}
       ⟨0,hm'⟩ (adviceLayerReplayInitial 5)).done.getD false
   rw [hcmd,hinit]
 
-private def forgetData {h : ℕ} (w : List Bool)
+def forgetData {h : ℕ} (w : List Bool)
     (c : HolzerConfig 5 (Fintype.card (AdviceScanPhase h × AdviceScanData h)) w.length) :
     EState h :=
   (markerAbstract (E := AdviceScanPhase h) (D := AdviceScanData h) c,

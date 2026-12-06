@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.RandomFillSquareTimes
-import Mathlib.Data.Nat.Sqrt
+module
+public import Agafonov.Kamae1973.RandomFillSquareTimes
+public import Mathlib.Data.Nat.Sqrt
+@[expose] public section
 
 /-!
 # Interpolation from square times

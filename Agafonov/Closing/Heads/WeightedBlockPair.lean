@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.WeightedReturns
+module
+public import Agafonov.Closing.Heads.WeightedReturns
+@[expose] public section
 
 /-!
 # Equal-length rejoining words at every entrance
@@ -45,7 +47,7 @@ theorem weightedBlockPair_of_no_potential {α Q : Type} [Nonempty α]
   intro s hs
   let p := List.replicate (L - ((access s).length+u.length)) (Classical.choice ‹Nonempty α›)
   have ha : (access s).foldl step s = z := by
-    simpa only [access,dif_pos hs] using Classical.choose_spec (hC.2.2 s hs z hz)
+    simpa only [access,dite_eq_left hs] using Classical.choose_spec (hC.2.2 s hs z hz)
   have hl : (access s).length+u.length ≤ L :=
     Nat.add_le_add_right (Finset.le_sup (f := fun s => (access s).length) hs) _
   have ⟨hr,hd⟩ := walkWeight_pad_pair step wt s z (access s) u v p ha hu hv

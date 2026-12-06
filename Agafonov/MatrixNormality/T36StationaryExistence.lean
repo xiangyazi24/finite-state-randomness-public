@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.T36StationaryRow
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Topology.Sequences
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.MatrixNormality.T36StationaryRow
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.FiniteStationary
+public import Mathlib.Topology.Sequences
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Stationary mass-stable rows for Theorem 36, Case 2
@@ -331,14 +333,14 @@ private theorem t36_stationary_closed_stable {q m : ℕ}
       IsClosed {s : Fin m → ℝ |
         ∀ (N : ℕ) (z : Fin N → Fin q),
           RowMass (Matrix.vecMul s (wordMatrix M z)) = RowMass s} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun N =>
       isClosed_iInter fun z =>
         isClosed_eq (t36_stationary_continuous_mass_vecMul (wordMatrix M z))
           t36_stationary_continuous_mass
   have hNonneg :
       IsClosed {s : Fin m → ℝ | NonnegRow s} := by
-    simp only [NonnegRow, Set.setOf_forall]
+    simp only [NonnegRow, Set.ofPred_forall]
     exact isClosed_iInter fun i =>
       isClosed_le continuous_const (continuous_apply i)
   change IsClosed
@@ -374,12 +376,12 @@ theorem t36_exists_stationary_of_stable {q m : ℕ}
   have hClosed : IsClosed K := by
     change IsClosed {s : Fin m → ℝ | StableRow M s ∧ RowMass s = 1}
     exact t36_stationary_closed_stable_unit M
-  have hSubset : K ⊆ stdSimplex ℝ (Fin m) := by
+  have hSubset : K ⊆ Agafonov.Closing.Migrate.probabilitySimplex (Fin m) := by
     intro s hs
     change StableRow M s ∧ RowMass s = 1 at hs
     exact ⟨hs.1.1, hs.2⟩
   have hCompact : IsCompact K :=
-    (isCompact_stdSimplex ℝ (Fin m)).of_isClosed_subset hClosed hSubset
+    (Agafonov.Closing.Migrate.isCompact_probabilitySimplex (Fin m)).of_isClosed_subset hClosed hSubset
   have hCesaro (n : ℕ) : t36_stationary_cesaro P x n ∈ K := by
     change StableRow M (t36_stationary_cesaro P x n) ∧
       RowMass (t36_stationary_cesaro P x n) = 1

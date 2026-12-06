@@ -1,4 +1,6 @@
-import Agafonov.Closing.Energy.WeightedExpectation
+module
+public import Agafonov.Closing.Energy.WeightedExpectation
+@[expose] public section
 
 /-!
 # Expected energy of the planting mixture

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.EquilibriumSpectrum
-import Agafonov.Algthermo.EndpointSupportingSlopes
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Algthermo.EquilibriumSpectrum
+public import Agafonov.Algthermo.EndpointSupportingSlopes
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

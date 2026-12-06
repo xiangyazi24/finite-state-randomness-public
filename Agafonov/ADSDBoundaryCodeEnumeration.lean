@@ -1,11 +1,13 @@
-import Agafonov.ADSDBoundaryGamblerCode
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Countable.Basic
-import Mathlib.Data.Rat.Encodable
-import Mathlib.Data.Sigma.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.ADSDBoundaryGamblerCode
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Data.Rat.Encodable
+public import Mathlib.Data.Sigma.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Countable bounded codes for the ADSD boundary counterexample
@@ -26,13 +28,13 @@ noncomputable section
 
 /-- The finite data retained by a boundary code. The proposition-valued
 invariants are omitted because proofs of the same proposition are equal. -/
-private def adsdBoundaryCodeData (C : ADSDBoundaryGamblerCode) :
+def adsdBoundaryCodeData (C : ADSDBoundaryGamblerCode) :
     Σ n : ℕ, (Fin n → Fin 2 → Fin n) ×
       (Fin n → Fin n) × (Fin n → Fin 2 → ℚ) × ℕ :=
   ⟨C.states, (C.step, (C.thirdStep, (C.wager, C.factorBound)))⟩
 
 /-- The finite-data encoding determines the complete code. -/
-private theorem adsdBoundaryCodeData_injective :
+theorem adsdBoundaryCodeData_injective :
     Function.Injective adsdBoundaryCodeData := by
   intro C D h
   cases C with
@@ -58,14 +60,14 @@ private theorem adsdBoundaryCodeData_injective :
 bound belongs to a countable family. -/
 instance adsdBoundaryGamblerCode_countable :
     Countable ADSDBoundaryGamblerCode := by
-  letI : Countable
+  let : Countable
       (Σ n : ℕ, (Fin n → Fin 2 → Fin n) ×
         (Fin n → Fin n) × (Fin n → Fin 2 → ℚ) × ℕ) := inferInstance
   exact Function.Injective.countable adsdBoundaryCodeData_injective
 
 /-- The boundary probability of the first supported letter is at least
 one half, since it is the square root of two divided by two. -/
-private theorem adsdBoundaryP_half_le :
+theorem adsdBoundaryP_half_le :
     (1 : ℝ) / 2 ≤ adsdBoundaryP := by
   unfold adsdBoundaryP
   have hroot : Real.sqrt 1 ≤ Real.sqrt 2 :=

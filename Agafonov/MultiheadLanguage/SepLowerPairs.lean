@@ -1,12 +1,14 @@
 -- Agafonov/MultiheadLanguage/SepLowerPairs.lean
-import Agafonov.MultiheadLanguage.DefinitionFive
-import Agafonov.MultiheadLanguage.DataIndependent
-import Agafonov.MultiheadLanguage.Splice
-import Agafonov.MultiheadLanguage.PatternBound
-import Agafonov.YaoRivest.NestedPairs
-import Agafonov.YaoRivest.PatternCounting
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Nat.Choose.Basic
+module
+public import Agafonov.MultiheadLanguage.DefinitionFive
+public import Agafonov.MultiheadLanguage.DataIndependent
+public import Agafonov.MultiheadLanguage.Splice
+public import Agafonov.MultiheadLanguage.PatternBound
+public import Agafonov.YaoRivest.NestedPairs
+public import Agafonov.YaoRivest.PatternCounting
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 
 /-!
 # Uniform uncovered pairs for the separated-run language

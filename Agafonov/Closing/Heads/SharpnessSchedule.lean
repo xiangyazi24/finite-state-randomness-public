@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.ClockedQuota
+module
+public import Agafonov.Closing.Heads.ClockedQuota
+@[expose] public section
 
 /-!
 # The power-of-two clock for head-product sharpness
@@ -14,7 +16,7 @@ namespace Agafonov.Closing.Heads
 open Algthermo
 open scoped Classical
 
-private def sharpnessPeriod {k : ℕ} (i : Fin k) : ℕ := 2^(k-i.val)
+def sharpnessPeriod {k : ℕ} (i : Fin k) : ℕ := 2^(k-i.val)
 
 private theorem sharpnessPeriod_mul {k : ℕ} (i : Fin k) :
     sharpnessPeriod i * 2^i.val = 2^k := by
@@ -26,7 +28,7 @@ private theorem sharpnessPeriod_lower {k : ℕ} (i : Fin k) : 2 ≤ sharpnessPer
   have he : 1 ≤ k-i.val := by have := i.isLt; omega
   simpa using Nat.pow_le_pow_right (by decide : 0 < 2) he
 
-private noncomputable def sharpnessAddress {k : ℕ} (flags : Fin k → Fin 2) : Fin (2^k) :=
+noncomputable def sharpnessAddress {k : ℕ} (flags : Fin k → Fin 2) : Fin (2^k) :=
   ⟨(if ∀ i, flags i = 0 then 0 else 1) % (2^k), Nat.mod_lt _ (Nat.two_pow_pos _)⟩
 
 private theorem sharpnessAddress_val {k : ℕ} (flags : Fin k → Fin 2) :

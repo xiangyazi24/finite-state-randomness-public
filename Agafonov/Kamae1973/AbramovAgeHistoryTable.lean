@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.StationaryAgeHistoryLaw
+module
+public import Agafonov.Closing.Umbrella.StationaryAgeHistoryLaw
+@[expose] public section
 
 /-!
 # Finite age and return-history probability tables
@@ -51,15 +53,15 @@ private theorem returnAgeHistory_tail_filter
     refine Summable.of_nonneg_of_le ?_ ?_ (returnGap_forward_summable μ d)
     · intro r
       by_cases hr : a ≤ r
-      · simp only [if_pos hr]
+      · simp only [ite_eq_left hr]
         exact returnGapMass_nonneg μ (Fin.snoc d r)
-      · simp only [if_neg hr]
+      · simp only [ite_eq_right hr]
         exact le_rfl
     · intro r
       by_cases hr : a ≤ r
-      · simp only [if_pos hr]
+      · simp only [ite_eq_left hr]
         exact le_rfl
-      · simp only [if_neg hr]
+      · simp only [ite_eq_right hr]
         exact returnGapMass_nonneg μ (Fin.snoc d r)
   have hshift :
       (∑' r : ℕ, returnGapMass μ (Fin.snoc d (r + a))) =
@@ -76,7 +78,7 @@ private theorem returnAgeHistory_tail_filter
     have hn : ¬ a ≤ r := by
       have hlt := Finset.mem_range.mp hr
       omega
-    simp only [if_neg hn]
+    simp only [ite_eq_right hn]
   have htail :
       (∑' r : ℕ,
         if a ≤ r + a then returnGapMass μ (Fin.snoc d (r + a)) else 0) =
@@ -84,7 +86,7 @@ private theorem returnAgeHistory_tail_filter
     apply tsum_congr
     intro r
     have hr : a ≤ r + a := by omega
-    simp only [if_pos hr]
+    simp only [ite_eq_left hr]
   have hpart := hs.sum_add_tsum_nat_add a
   rw [hhead, htail, zero_add] at hpart
   exact hpart.symm.trans hshift
@@ -199,11 +201,11 @@ private theorem returnAgeHistory_cap_event_tsum
       by_cases h : returnGapCapTuple K d = v ∧ R r
       · have ht : P (returnGapCapTuple D (Fin.snoc d r)) :=
           (hP d r).mpr h
-        simp only [if_pos ht, one_mul, if_pos h]
+        simp only [ite_eq_left ht, one_mul, ite_eq_left h]
       · have ht : ¬ P (returnGapCapTuple D (Fin.snoc d r)) := by
           intro hp
           exact h ((hP d r).mp hp)
-        simp only [if_neg ht, zero_mul, if_neg h]
+        simp only [ite_eq_right ht, zero_mul, ite_eq_right h]
     _ = ∑' d : ReturnGapTuple p,
           if returnGapCapTuple K d = v then
             (∑' r : ℕ,
@@ -220,7 +222,7 @@ private theorem returnAgeHistory_cap_event_tsum
       apply tsum_congr
       intro d
       by_cases hd : returnGapCapTuple K d = v
-      · simp only [if_pos hd]
+      · simp only [ite_eq_left hd]
         calc
           (∑' r : ℕ,
               if R r then returnGapProbability μ (Fin.snoc d r) else 0) =
@@ -230,13 +232,13 @@ private theorem returnAgeHistory_cap_event_tsum
             apply tsum_congr
             intro r
             by_cases hr : R r
-            · simp only [if_pos hr, returnGapProbability]
-            · simp only [if_neg hr, zero_div]
+            · simp only [ite_eq_left hr, returnGapProbability]
+            · simp only [ite_eq_right hr, zero_div]
           _ = (∑' r : ℕ,
                 if R r then returnGapMass μ (Fin.snoc d r) else 0) /
                   returnGapOneMass μ :=
             tsum_div_const
-      · simp only [if_neg hd, zero_div]
+      · simp only [ite_eq_right hd, zero_div]
     _ = (∑' d : ReturnGapTuple p,
           if returnGapCapTuple K d = v then
             (∑' r : ℕ,
@@ -281,9 +283,9 @@ theorem returnPalmHistorySurvival_finiteCap
     apply tsum_congr
     intro d
     by_cases hd : returnGapCapTuple K d = v
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact returnAgeHistory_tail_filter μ d a
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
   change returnPalmHistorySurvival μ p K a v =
     ∑ w : Fin (p + 1) → Fin (D + 1),
       if P w then (inducedCappedLaw μ D hρ).law (p + 1) w else 0
@@ -311,8 +313,8 @@ theorem returnPalmHistorySurvival_finiteCap
       apply Finset.sum_congr rfl
       intro w _
       by_cases hw : P w
-      · simp only [if_pos hw, one_mul]
-      · simp only [if_neg hw, zero_mul]
+      · simp only [ite_eq_left hw, one_mul]
+      · simp only [ite_eq_right hw, zero_mul]
 
 /-- Palm hits are a finite sum over the cap-D induced law because
 D > a+1 makes the exact return distinguishable from its capped tail.
@@ -357,9 +359,9 @@ theorem returnPalmHistoryHit_finiteCap
     apply tsum_congr
     intro d
     by_cases hd : returnGapCapTuple K d = v
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact hsingle d
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
   change returnPalmHistoryHit μ p K a v =
     ∑ w : Fin (p + 1) → Fin (D + 1),
       if P w then (inducedCappedLaw μ D hρ).law (p + 1) w else 0
@@ -387,7 +389,7 @@ theorem returnPalmHistoryHit_finiteCap
       apply Finset.sum_congr rfl
       intro w _
       by_cases hw : P w
-      · simp only [if_pos hw, one_mul]
-      · simp only [if_neg hw, zero_mul]
+      · simp only [ite_eq_left hw, one_mul]
+      · simp only [ite_eq_right hw, zero_mul]
 
 end Agafonov.Kamae1973

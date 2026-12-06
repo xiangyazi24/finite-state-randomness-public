@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Agafonov.MatrixNormality.T36PseudoMixerEigenrowRate
-import Agafonov.MatrixNormality.T36RowRiskComplement
-import Agafonov.MatrixNormality.CaseTwoPositiveLimit
-import Agafonov.MatrixNormality.LiveHilbertContinuity
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.OrderClosed
+module
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Agafonov.MatrixNormality.T36PseudoMixerEigenrowRate
+public import Agafonov.MatrixNormality.T36RowRiskComplement
+public import Agafonov.MatrixNormality.CaseTwoPositiveLimit
+public import Agafonov.MatrixNormality.LiveHilbertContinuity
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.OrderClosed
+@[expose] public section
 
 /-!
 # Theorem 36: independence of the selected positive eigenrow

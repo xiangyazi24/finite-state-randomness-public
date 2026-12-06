@@ -1,10 +1,12 @@
-import Agafonov.LinearConsistency
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Set.List
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.LinearConsistency
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Set.List
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Finite defect columns for Theorem 36
 Bienvenu--Cifuentes--Gimbert, Theorem 36
@@ -43,7 +45,7 @@ private theorem t36_span_cons (L : List (Fin m → F))
   have hs : {x : Fin m → F | x ∈ v :: L} =
       ({v} : Set (Fin m → F)) ∪ {x : Fin m → F | x ∈ L} := by
     ext x
-    simp only [Set.mem_setOf_eq, List.mem_cons,
+    simp only [Set.mem_ofPred_eq, List.mem_cons,
       Set.mem_union, Set.mem_singleton_iff]
   change Submodule.span F {x : Fin m → F | x ∈ v :: L} =
     F ∙ v ⊔ Submodule.span F {x : Fin m → F | x ∈ L}
@@ -119,7 +121,7 @@ private theorem t36_insert_independent (L : List (Fin m → F))
       simp [t36InsertColumn, h]
     rw [hins, hg]
     exact hi
-private def t36ExtendBasis (B C : List (Fin m → F)) :
+def t36ExtendBasis (B C : List (Fin m → F)) :
     List (Fin m → F) :=
   C.foldl t36InsertColumn B
 private theorem t36_extend_span (B C : List (Fin m → F)) :
@@ -142,19 +144,19 @@ private theorem t36_extend_independent (B C : List (Fin m → F))
       change LinearIndependent F
         (t36ExtendBasis (t36InsertColumn B v) C).get
       exact ih (t36InsertColumn B v) (t36_insert_independent B v hB)
-private def t36Seeds (M : Fin q → Matrix (Fin m) (Fin m) F) :
+def t36Seeds (M : Fin q → Matrix (Fin m) (Fin m) F) :
     List (Fin m → F) :=
   (List.finRange q).map (t36DefectVector M)
-private def t36SeedBasis (M : Fin q → Matrix (Fin m) (Fin m) F) :
+def t36SeedBasis (M : Fin q → Matrix (Fin m) (Fin m) F) :
     List (Fin m → F) :=
   t36ExtendBasis [] (t36Seeds M)
-private def t36LetterColumns (M : Fin q → Matrix (Fin m) (Fin m) F)
+def t36LetterColumns (M : Fin q → Matrix (Fin m) (Fin m) F)
     (B : List (Fin m → F)) : List (Fin m → F) :=
   B.flatMap (fun v => (List.finRange q).map (fun a => (M a).mulVec v))
-private def t36Round (M : Fin q → Matrix (Fin m) (Fin m) F)
+def t36Round (M : Fin q → Matrix (Fin m) (Fin m) F)
     (B : List (Fin m → F)) : List (Fin m → F) :=
   t36ExtendBasis B (t36LetterColumns M B)
-private def t36Rounds (M : Fin q → Matrix (Fin m) (Fin m) F) :
+def t36Rounds (M : Fin q → Matrix (Fin m) (Fin m) F) :
     ℕ → List (Fin m → F)
   | 0 => t36SeedBasis M
   | n + 1 => t36Round M (t36Rounds M n)
@@ -435,7 +437,7 @@ private theorem t36_rounds_independent
         (t36ExtendBasis [] (t36Seeds M)).get
       have hEmpty : LinearIndependent F
           (([] : List (Fin m → F)).get) := by
-        haveI : IsEmpty (Fin ([] : List (Fin m → F)).length) := by
+        have : IsEmpty (Fin ([] : List (Fin m → F)).length) := by
           change IsEmpty (Fin 0)
           infer_instance
         exact linearIndependent_empty_type

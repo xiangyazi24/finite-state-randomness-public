@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadProgramGraphs
+module
+public import Agafonov.Holzer.HeadProgramGraphs
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -243,15 +245,15 @@ theorem headGraph_complete {k : ℕ} (w : List Bool)
       rw [headGraph_pick, headReturnGraph_eval]
       exact ⟨Finset.mem_toList.mpr hr,rfl⟩
   | @bind σ ρ F p f u v z s r hp hf ihp ihf =>
-      letI : Fintype σ := F
+      let : Fintype σ := F
       rw [headGraph_bind, headBindGraph_eval]
       exact ⟨s,v,ihp,ihf⟩
   | @loopDone σ ρ F body s r u v hp ih =>
-      letI : Fintype σ := F
+      let : Fintype σ := F
       rw [headGraph_loop, headLoopGraph_eval]
       exact .done ih rfl
   | @loopAgain σ ρ F body s t r u v z hp hh ihp ihh =>
-      letI : Fintype σ := F
+      let : Fintype σ := F
       rw [headGraph_loop, headLoopGraph_eval] at ihh ⊢
       exact .again ihp rfl ihh
 
@@ -297,13 +299,13 @@ theorem headGraph_sound {k : ℕ} {ρ : Type} (p : HeadProg k ρ) :
       subst v
       exact .pick u (Finset.mem_toList.mp hr)
   | @bind σ ρ F p f ihp ihf =>
-      letI : Fintype σ := F
+      let : Fintype σ := F
       intro w u v r h
       rw [headGraph_bind, headBindGraph_eval] at h
       obtain ⟨s,z,hp,hq⟩ := h
       exact .bind (ihp w u z s hp) (ihf s w z v r hq)
   | @loop σ ρ F body s ih =>
-      letI : Fintype σ := F
+      let : Fintype σ := F
       intro w u v r h
       rw [headGraph_loop, headLoopGraph_eval] at h
       induction h with
@@ -350,11 +352,11 @@ theorem headGraph_functional {k : ℕ} {ρ : Type} {p : HeadProg k ρ}
       intro v a ha b hb
       exact hS a (Finset.mem_toList.mp ha) b (Finset.mem_toList.mp hb)
   | @bind σ ρ F p f hp hf ihp ihf =>
-      letI : Fintype σ := F
+      let : Fintype σ := F
       rw [headGraph_bind]
       exact headBindGraph_functional _ _ ihp ihf
   | @loop σ ρ F body s hb ih =>
-      letI : Fintype σ := F
+      let : Fintype σ := F
       rw [headGraph_loop]
       exact headLoopGraph_functional _ _ ih
 

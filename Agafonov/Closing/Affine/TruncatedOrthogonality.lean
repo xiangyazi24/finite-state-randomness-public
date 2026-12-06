@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.ProgressionNormalOutput
-import Agafonov.Closing.Affine.ClockOrthogonality
-import Agafonov.Closing.Affine.PackedWindowScore
-import Agafonov.Closing.Affine.WindowMaster
-import Agafonov.Closing.Affine.WindowSampleLaw
+module
+public import Agafonov.Algthermo.ProgressionNormalOutput
+public import Agafonov.Closing.Affine.ClockOrthogonality
+public import Agafonov.Closing.Affine.PackedWindowScore
+public import Agafonov.Closing.Affine.WindowMaster
+public import Agafonov.Closing.Affine.WindowSampleLaw
+@[expose] public section
 
 /-!
 # Truncated affine windows and source orthogonality
@@ -54,9 +56,9 @@ theorem windowLimit_phase_factor {X Y : Type*} [Fintype X] [Fintype Y]
     apply Finset.sum_congr rfl
     intro a _
     rw [Finset.sum_eq_single s]
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
     · intro t _ ht
-      exact if_neg ht
+      exact ite_eq_right ht
     · intro h
       exact (h (Finset.mem_univ _)).elim
   rw [hsnd] at hs
@@ -163,7 +165,7 @@ theorem normalizedWindowCost_ge_of_mixed_gap
   let mix (t : ℕ) := u (fun i => x ((f i).cell t)) * v (fun i => z ((g i).cell t))
   let len : ℝ := (R : ℝ) * D.card
   have hlen : 0 < len := mul_pos (Nat.cast_pos.mpr hR) (Nat.cast_pos.mpr (Finset.card_pos.mpr hD₀))
-  letI : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
   obtain ⟨cut₀, hc₀, hcut₀⟩ := exists_gap_cutoffs (scalarCesaro mix) hgap
   obtain ⟨φ, hφ, p, hp, _, hlim₀⟩ := exists_windowSample_limit obs cut₀ hc₀
   let cut := cut₀ ∘ φ
@@ -188,10 +190,10 @@ theorem normalizedWindowCost_ge_of_mixed_gap
       have hmask (i : Fin s) :
           (win N t (j, conv i)).getD (z 0) = z ((g i).cell (j.1.val*t+j.2.val)) := by
         obtain ⟨a,c⟩ := j
-        simp only [win, affineWindowVector, if_pos ha, Option.getD_some, hform]
-      simp only [obs, V, hac, ha, if_true, hmask, slot, master, windowMasterEmbed_cell, mix]
+        simp only [win, affineWindowVector, ite_eq_left ha, Option.getD_some, hform]
+      simp only [obs, V, hac, ha, ite_true, hmask, slot, master, windowMasterEmbed_cell, mix]
     · have hac : ¬ active (phase N t) j := by simp [active, phase, windowPhaseCode, ha]
-      simp only [obs, V, if_neg hac, mul_zero, if_neg ha]
+      simp only [obs, V, ite_eq_right hac, mul_zero, ite_eq_right ha]
   have hW (N t : ℕ) :
       W (obs N t) = ∑ j : J, if j.1.val * t ≤ N then (1 : ℝ) else 0 := by
     unfold W
@@ -220,7 +222,7 @@ theorem normalizedWindowCost_ge_of_mixed_gap
   have hpack := affine_active_mixed_score_sq_le p hp hfactor slot
     (windowMasterEmbed_injective f hf D R hD) (windowMasterEmbed_overlap f D R hD)
     (fun _ => u) V (fun _ => hu) (fun _ => hU) hboundV active
-    (fun c j h y => if_neg h)
+    (fun c j h y => ite_eq_right h)
   let E := finiteConditionalEntropy (fun cy : C × Y => ∑ a : X, p ((a,cy.2),cy.1))
   have hcost : (∑ a, p a * G a)^2 ≤ len * (2 * (r : ℝ) * E) := by
     dsimp only at hpack

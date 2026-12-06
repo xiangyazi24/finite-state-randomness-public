@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryRM
+module
+public import Agafonov.Holzer.UnaryRM
+@[expose] public section
 
 /-!
 # Compilation of `RMCmd` and its soundness

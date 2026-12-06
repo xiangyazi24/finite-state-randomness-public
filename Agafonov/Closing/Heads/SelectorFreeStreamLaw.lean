@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.CausalPairCylinders
-import Agafonov.Algthermo.SelectorFreeCycles
+module
+public import Agafonov.Closing.Heads.CausalPairCylinders
+public import Agafonov.Algthermo.SelectorFreeCycles
+@[expose] public section
 
 /-!
 # Independent retained, discarded and corridor streams
@@ -32,7 +34,7 @@ structure SelectorFreeReadState (Q : Type) where
   /-- Number of new corridor letters. -/
   moved : ℕ
 
-private def freeReadUpdate {q : ℕ} (R : SelectionRule 2 1 (Fin q))
+def freeReadUpdate {q : ℕ} (R : SelectionRule 2 1 (Fin q))
     (s : SelectorFreeReadState (Fin q)) (a : Fin 2 × Fin 2) : SelectorFreeReadState (Fin q) :=
   let accept := R.accepts s.vertex.1
   let move := (R.step s.vertex.1 (fun _ => s.vertex.2,a.1)).2 0
@@ -168,9 +170,9 @@ theorem selectorFreeLeaderRoot_restart {q : ℕ} (R : SelectionRule 2 1 (Fin q))
   rw [hv,hk,hd]
   dsimp [b] at *
   by_cases h : R.accepts (selectorFreeReadState R (selectorFreeReadState R s parity u).vertex parity v).vertex.1 = true
-  · rw [if_pos h,if_pos h,selectorFreeRootOffset]
+  · rw [ite_eq_left h,ite_eq_left h,selectorFreeRootOffset]
     congr 3 <;> omega
-  · rw [if_neg h,if_neg h]
+  · rw [ite_eq_right h,ite_eq_right h]
     rfl
 
 /-- Restarted corridor and dummy addresses have the shifted counters
@@ -187,8 +189,8 @@ theorem selectorFreeTrailerRoot_restart {q : ℕ} (R : SelectionRule 2 1 (Fin q)
   rw [hv,hm,List.length_append]
   cases h : (R.step (selectorFreeReadState R b.vertex parity v).vertex.1
     (fun _ => (selectorFreeReadState R b.vertex parity v).vertex.2,a)).2 0
-  · simp only [Bool.false_eq_true,if_false,selectorFreeRootOffset,Nat.add_comm]
-  · simp only [if_true,selectorFreeRootOffset]
+  · simp only [Bool.false_eq_true,ite_false,selectorFreeRootOffset,Nat.add_comm]
+  · simp only [ite_true,selectorFreeRootOffset]
     rfl
 
 private theorem freeRead_counters_mono {q : ℕ} (R : SelectionRule 2 1 (Fin q))
@@ -235,12 +237,12 @@ private theorem freeRead_leader_ordered {q : ℕ} (R : SelectionRule 2 1 (Fin q)
   intro he
   have he' := Sum.inl.inj he
   cases hz : R.accepts z.vertex.1 <;> cases hv : R.accepts v.vertex.1
-  · simp only [hz,hv,Bool.false_eq_true,if_false,Sum.inr.injEq] at he'
+  · simp only [hz,hv,Bool.false_eq_true,ite_false,Sum.inr.injEq] at he'
     simp only [hz,Bool.not_false,Bool.toNat_true] at H
     omega
-  · simp only [hz,hv,Bool.false_eq_true,if_true,if_false,Sum.inr_ne_inl] at he'
-  · simp only [hz,hv,Bool.false_eq_true,if_true,if_false,Sum.inl_ne_inr] at he'
-  · simp only [hz,hv,if_true,Sum.inl.injEq,Prod.mk.injEq] at he'
+  · simp only [hz,hv,Bool.false_eq_true,ite_true,ite_false,Sum.inr_ne_inl] at he'
+  · simp only [hz,hv,Bool.false_eq_true,ite_true,ite_false,Sum.inl_ne_inr] at he'
+  · simp only [hz,hv,ite_true,Sum.inl.injEq,Prod.mk.injEq] at he'
     simp only [hz,Bool.toNat_true] at H
     omega
 
@@ -260,12 +262,12 @@ private theorem freeRead_trailer_ordered {q : ℕ} (R : SelectionRule 2 1 (Fin q
   intro he
   have he' := Sum.inr.inj he
   cases hb : b <;> cases hc : c
-  · simp only [hb,hc,Bool.false_eq_true,if_false,Sum.inr.injEq,List.length_take,
+  · simp only [hb,hc,Bool.false_eq_true,ite_false,Sum.inr.injEq,List.length_take,
       Nat.min_eq_left i.isLt.le,Nat.min_eq_left j.isLt.le] at he'
     omega
-  · simp only [hb,hc,Bool.false_eq_true,if_true,if_false,Sum.inr_ne_inl] at he'
-  · simp only [hb,hc,Bool.false_eq_true,if_true,if_false,Sum.inl_ne_inr] at he'
-  · simp only [hb,hc,if_true,Sum.inl.injEq] at he'
+  · simp only [hb,hc,Bool.false_eq_true,ite_true,ite_false,Sum.inr_ne_inl] at he'
+  · simp only [hb,hc,Bool.false_eq_true,ite_true,ite_false,Sum.inl_ne_inr] at he'
+  · simp only [hb,hc,ite_true,Sum.inl.injEq] at he'
     simp only [hb,Bool.toNat_true] at H
     omega
 

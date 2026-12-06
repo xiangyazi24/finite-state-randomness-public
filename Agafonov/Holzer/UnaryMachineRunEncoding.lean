@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryMachineEncoding
+module
+public import Agafonov.Holzer.UnaryMachineEncoding
+@[expose] public section
 
 namespace Agafonov.Holzer.Diag
 
@@ -13,30 +15,30 @@ def cfgOf {k q n : ℕ} (M : HolzerMachine (Fin 1) k q)
 theorem read_of_zero {w : List (Fin 1)} {p : Fin (w.length + 2)} (h : p.val = 0) :
     HolzerRead w p = .left := by
   unfold HolzerRead
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem read_of_last {w : List (Fin 1)} {p : Fin (w.length + 2)} (h : p.val ≠ 0)
     (h2 : p.val = w.length + 1) : HolzerRead w p = .right := by
   unfold HolzerRead
-  rw [dif_neg h, dif_pos h2]
+  rw [dite_eq_right h, dite_eq_left h2]
 
 theorem read_of_mid {w : List (Fin 1)} {p : Fin (w.length + 2)} (h : p.val ≠ 0)
     (h2 : p.val ≠ w.length + 1) : HolzerRead w p = .letter 0 := by
   unfold HolzerRead
-  rw [dif_neg h, dif_neg h2]
+  rw [dite_eq_right h, dite_eq_right h2]
   exact congrArg HolzerTapeSym.letter (Subsingleton.elim _ _)
 
 theorem vw_of_zero {N x : ℕ} (h : x = 0) : Sim.vw N x = 0 := by
   unfold Sim.vw
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem vw_of_last {N x : ℕ} (h : x ≠ 0) (h2 : x = N) : Sim.vw N x = 2 := by
   unfold Sim.vw
-  rw [if_neg h, if_pos h2]
+  rw [ite_eq_right h, ite_eq_left h2]
 
 theorem vw_of_mid {N x : ℕ} (h : x ≠ 0) (h2 : x ≠ N) : Sim.vw N x = 1 := by
   unfold Sim.vw
-  rw [if_neg h, if_neg h2]
+  rw [ite_eq_right h, ite_eq_right h2]
 
 /-- The table's numerical observation decodes to the marked unary observation. -/
 theorem decodeView_vw {k q : ℕ}
@@ -188,7 +190,7 @@ theorem stepS_eq_some_iff {k : ℕ} (N : ℕ) (t : Sim.Tab k) (c c' : Sim.Cfg k)
       by_cases hL : Legal N m c.2
       · constructor
         · intro hh
-          simp only [hL, if_true, Option.some.injEq] at hh
+          simp only [hL, ite_true, Option.some.injEq] at hh
           exact ⟨s', m, rfl, hL, hh.symm⟩
         · rintro ⟨s2, m2, h2, hL2, rfl⟩
           simp only [Option.some.injEq, Prod.mk.injEq] at h2
@@ -219,7 +221,7 @@ theorem tab_act_some {k q : ℕ} (M : HolzerMachine (Fin 1) k q)
   show (tabOf M hd).act (stateRelabel M c.state).val
     (fun i => vw (u.length + 1) (c.pos i).val) = _
   have hv := decodeView_vw u c
-  simp only [tabOf, dif_pos hs, relabel_symm_val M c.state hs, hv, h]
+  simp only [tabOf, dite_eq_left hs, relabel_symm_val M c.state hs, hv, h]
 
 theorem tab_act_none {k q : ℕ} (M : HolzerMachine (Fin 1) k q)
     (hd : HolzerDeterministic M.instruction) (u : List (Fin 1))
@@ -231,13 +233,13 @@ theorem tab_act_none {k q : ℕ} (M : HolzerMachine (Fin 1) k q)
   show (tabOf M hd).act (stateRelabel M c.state).val
     (fun i => vw (u.length + 1) (c.pos i).val) = _
   have hv := decodeView_vw u c
-  simp only [tabOf, dif_pos hs, relabel_symm_val M c.state hs, hv, h]
+  simp only [tabOf, dite_eq_left hs, relabel_symm_val M c.state hs, hv, h]
 
 theorem tab_fin {k q : ℕ} (M : HolzerMachine (Fin 1) k q)
     (hd : HolzerDeterministic M.instruction) (s : Fin q) :
     (tabOf M hd).fin (stateRelabel M s).val = decide (s ∈ M.final) := by
   have hs : (stateRelabel M s).val < q := (stateRelabel M s).isLt
-  simp only [tabOf, dif_pos hs, relabel_symm_val M s hs]
+  simp only [tabOf, dite_eq_left hs, relabel_symm_val M s hs]
 
 /-- One machine step is one table step. -/
 theorem tabOf_step {k q : ℕ} (M : HolzerMachine (Fin 1) k q)

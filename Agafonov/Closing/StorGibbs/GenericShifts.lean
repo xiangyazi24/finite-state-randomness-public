@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.GibbsLikelihood
-import Agafonov.NivenCounts
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+public import Agafonov.Algthermo.GibbsLikelihood
+public import Agafonov.NivenCounts
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # Shifts of generic tapes

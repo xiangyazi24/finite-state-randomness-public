@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CodeMeasurableEntropy
-import Agafonov.Kamae1973.CappedGapCodeLaw
+module
+public import Agafonov.Kamae1973.CodeMeasurableEntropy
+public import Agafonov.Kamae1973.CappedGapCodeLaw
+@[expose] public section
 
 /-!
 # Decoder entropy for capped gaps

@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Pattern
+module
+public import Agafonov.MultiheadLanguage.Pattern
+@[expose] public section
 
 /-!
 # Local replay and splicing of multi-head runs
@@ -190,9 +192,9 @@ private theorem splice_replay_of_run (sense : Bool) (A : Machine α k q)
     have he' : (d :: l).getLast? = some z := List.getLast?_cons_cons.symm.trans he
     have hcert := ih d he' htail
     by_cases ht : typeVec ty d = typeVec ty c
-    · rw [patternAux, if_pos ht, splice_patternAux_same ty c d ht l]
+    · rw [patternAux, ite_eq_left ht, splice_patternAux_same ty c d ht l]
       exact splice_replay_prepend sense A ty w c d (patternAux ty d l) ht hcd hcert
-    · rw [patternAux, if_neg ht]
+    · rw [patternAux, ite_eq_right ht]
       change (∀ v : List α, w.length = v.length → spliceAgreement ty c w v →
         Relation.ReflTransGen (Step sense A v) c d) ∧
         spliceReplay sense A ty w d (patternAux ty d l)

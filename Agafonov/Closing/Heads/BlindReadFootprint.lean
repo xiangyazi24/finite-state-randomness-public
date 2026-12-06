@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.BlindFeedback
+module
+public import Agafonov.Algthermo.BlindFeedback
+@[expose] public section
 
 /-!
 # Read footprints of blind feedback windows
@@ -59,7 +61,7 @@ theorem priorRecords_at {k : ℕ} (F : FeedbackTable k) (x : ℕ → Fin 2) (l n
   intro t
   have ht : t < n := by dsimp [t]; have := i.isLt; omega
   unfold priorRecords
-  rw [(feedbackPosition k F x n).2,if_pos (by omega)]
+  rw [(feedbackPosition k F x n).2,ite_eq_left (by omega)]
   exact feedbackRecord_at F x n t ht
 
 /-- A short source block is absent from all the trailer reads in

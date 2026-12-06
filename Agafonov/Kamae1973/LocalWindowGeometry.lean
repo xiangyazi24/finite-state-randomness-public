@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CappedGapGeometry
-import Mathlib.Data.Finset.Interval
+module
+public import Agafonov.Kamae1973.CappedGapGeometry
+public import Mathlib.Data.Finset.Interval
+@[expose] public section
 
 /-!
 # Local selected-window geometry
@@ -49,7 +51,7 @@ private theorem localSelectedOffset_eq_prefixSum {q : ℕ}
   have hsindex : s + 1 < q := by
     have hrlt : r.val < q := r.isLt
     omega
-  rw [dif_pos hslt]
+  rw [dite_eq_left hslt]
   simp [localGapValue, hsindex]
 
 /-- Positive summands make the ordinary prefix-sum function strictly increasing
@@ -118,7 +120,7 @@ private theorem localSelectedOffset_eq_cappedGapSum
   apply congrArg (fun t : ℕ => a.val + t)
   apply Finset.sum_congr rfl
   intro s hs
-  rw [dif_pos (Finset.mem_range.mp hs)]
+  rw [dite_eq_left (Finset.mem_range.mp hs)]
   have hindex : k - 1 + (s + 1) = k + s := by
     omega
   change (cappedGap τ q (k - 1 + (s + 1))).val =

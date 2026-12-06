@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.PrefixUpper
+module
+public import Agafonov.Algthermo.PrefixUpper
+@[expose] public section
 
 /-! # Gale success from a positive empirical margin 
 This construction supports the Lutz–Nandakumar–Pulari entropy formulas

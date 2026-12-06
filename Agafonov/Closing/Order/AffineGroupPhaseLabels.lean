@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.AffineGroupPhases
+module
+public import Agafonov.Closing.Order.AffineGroupPhases
+@[expose] public section
 
 /-!
 # Symbolic affine group labels on one phase

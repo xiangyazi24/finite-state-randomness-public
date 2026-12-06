@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryRMRegLib
-import Mathlib.Computability.PartrecBasis
+module
+public import Agafonov.Holzer.UnaryRMRegLib
+public import Mathlib.Computability.PartrecBasis
+@[expose] public section
 
 /-!
 # Register evaluation with private work banks

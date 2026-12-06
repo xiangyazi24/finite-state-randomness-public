@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.SelectorSourceRates
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+public import Agafonov.Algthermo.SelectorSourceRates
+public import Mathlib.Algebra.Order.Floor.Semiring
+@[expose] public section
 
 /-!
 # Capital rates on a grid with exceptional blocks
@@ -89,12 +91,12 @@ theorem logRate_of_small_exception_length (u : ℕ → ℝ) (B : ℕ → ℕ) (h
       have hi : u (B k) ≤ D+a*(B k : ℝ)+C*charged k := ih (Nat.le_add_right K d)
       rw [hcb]
       by_cases hbk : bad k
-      · rw [if_pos hbk, hlen]
+      · rw [ite_eq_left hbk, hlen]
         have hb := incBound_iterate u C hstep (B k) (B (k+1)) (hB.monotone (Nat.le_succ k))
         change u (B (k+1)) ≤ u (B k)+C*len k at hb
         rw [hlen] at hb
         linarith
-      · rw [if_neg hbk, add_zero]
+      · rw [ite_eq_right hbk, add_zero]
         have hb := hK k (Nat.le_add_right _ _) hbk
         change u (B (k+1)) ≤ u (B k)+a*len k at hb
         rw [hlen] at hb

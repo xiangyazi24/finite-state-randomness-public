@@ -1,6 +1,6 @@
 module
 public import DoobSelection.Selector
-public import Mathlib.Data.ENNReal.BigOperators
+public import Mathlib.Basic.ENNReal.BigOperators
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 

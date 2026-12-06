@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorLagConditioning
-import Agafonov.Closing.Heads.ConditionalHitTail
+module
+public import Agafonov.Closing.Heads.SelectorLagConditioning
+public import Agafonov.Closing.Heads.ConditionalHitTail
+@[expose] public section
 
 /-!
 # Upper tails for separated rows of selector lag bands
@@ -39,12 +41,12 @@ private theorem selectorLagRow_conditional {q : ℕ} (S : Selector (Fin 2) (Fin 
   intro E μ
   have hE (i : ℕ) : MeasurableSet (E i) := by
     by_cases h : active i
-    · simpa only [E,selectorLagRow,if_pos h] using measurableSet_selectorPairLagBand S s g (a i) lag b w
-    · simp only [E,selectorLagRow,if_neg h,MeasurableSet.empty]
+    · simpa only [E,selectorLagRow,ite_eq_left h] using measurableSet_selectorPairLagBand S s g (a i) lag b w
+    · simp only [E,selectorLagRow,ite_eq_right h,MeasurableSet.empty]
   refine ⟨hE,?_⟩
   intro j v
   by_cases hj : active j
-  · rw [show E j = selectorPairLagBand S s g (a j) lag b w by simp only [E,selectorLagRow,if_pos hj]]
+  · rw [show E j = selectorPairLagBand S s g (a j) lag b w by simp only [E,selectorLagRow,ite_eq_left hj]]
     apply selectorPairLagBand_inter_le S s g (a j) lag b w hLag (hitPattern E v)
     · exact measurableSet_hitPattern E hE v
     · intro old ho x y hx hy
@@ -58,13 +60,13 @@ private theorem selectorLagRow_conditional {q : ℕ} (S : Selector (Fin 2) (Fin 
       intro i
       by_cases hi : active i.val
       · have hseq := horder i.val j i.isLt hi hj
-        rw [show E i.val = selectorPairLagBand S s g (a i.val) lag b w by simp only [E,selectorLagRow,if_pos hi]]
+        rw [show E i.val = selectorPairLagBand S s g (a i.val) lag b w by simp only [E,selectorLagRow,ite_eq_left hi]]
         exact iff_congr
           (selectorPairLagBand_congr_stop S s g (a i.val) lag b w (2*a j) old.length
             (by omega) x y hX hY (hx.trans hy.symm)) Iff.rfl
       · simp [E,selectorLagRow,hi]
     · exact hbound j hj
-  · simp only [E,selectorLagRow,if_neg hj,Set.inter_empty,measure_empty,zero_le]
+  · simp only [E,selectorLagRow,ite_eq_right hj,Set.inter_empty,measure_empty,zero_le]
 
 /-- A row whose active windows are ordered and disjoint has the
 conditional finite-indicator upper tail. -/

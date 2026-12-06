@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.BlindStageRates
+module
+public import Agafonov.Closing.Heads.BlindStageRates
+@[expose] public section
 
 /-!
 # Delayed activation of tests on nested prefixes
@@ -103,7 +105,7 @@ theorem blindDelayed_prefix_chain
         have hg : threshold (active t+1) ≤ (w (t+1)).length := by
           rw [he]
           exact ((le_max_right _ _).trans (Nat.le_succ t)).trans (hw.id_le (t+1))
-        exact ⟨t+1,by rw [hactive,if_pos hg,he]⟩
+        exact ⟨t+1,by rw [hactive,ite_eq_left hg,he]⟩
   have hcofinal : Tendsto active atTop atTop := by
     apply tendsto_atTop.2
     intro K

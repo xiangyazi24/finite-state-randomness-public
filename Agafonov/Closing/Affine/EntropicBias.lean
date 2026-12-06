@@ -1,5 +1,7 @@
-import Agafonov.Closing.Affine.AffineResidual
-import Agafonov.Closing.Affine.BiasConsequences
+module
+public import Agafonov.Closing.Affine.AffineResidual
+public import Agafonov.Closing.Affine.BiasConsequences
+@[expose] public section
 
 /-!
 # Quantitative entropic bias for affine selection

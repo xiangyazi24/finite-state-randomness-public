@@ -1,12 +1,14 @@
-import Agafonov.ADSDBoundarySchedule
-import Agafonov.ADSDBoundaryGamblerCode
-import Agafonov.ADSDNonneutralUniformLoss
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.ADSDBoundarySchedule
+public import Agafonov.ADSDBoundaryGamblerCode
+public import Agafonov.ADSDNonneutralUniformLoss
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Stage bounds for the boundary counterexample

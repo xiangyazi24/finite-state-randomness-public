@@ -1,4 +1,6 @@
-import Agafonov.Holzer.Machine
+module
+public import Agafonov.Holzer.Machine
+@[expose] public section
 
 /-!
 # Address arithmetic for the layered symbol predicate
@@ -31,13 +33,13 @@ theorem markedQuery_read (w : List Bool) (p : Fin (w.length + 2)) :
   · simp [markedQuery, HolzerRead, h0]
   · by_cases hr : p.val = w.length + 1
     · have he : w[p.val-1]? = none := List.getElem?_eq_none_iff.mpr (by omega)
-      rw [markedQuery, if_neg h0, he, HolzerRead, dif_neg h0, dif_pos hr]
+      rw [markedQuery, ite_eq_right h0, he, HolzerRead, dite_eq_right h0, dite_eq_left hr]
       by_cases h1 : p.val = 1
-      · rw [if_pos (Or.inl h1)]
+      · rw [ite_eq_left (Or.inl h1)]
       · have hp : p.val - 2 < w.length := by omega
-        rw [if_pos (Or.inr (by simp [List.getElem?_eq_getElem hp]))]
+        rw [ite_eq_left (Or.inr (by simp [List.getElem?_eq_getElem hp]))]
     · have hp : p.val - 1 < w.length := by have := p.isLt; omega
-      rw [markedQuery, if_neg h0, List.getElem?_eq_getElem hp, HolzerRead, dif_neg h0, dif_neg hr]
+      rw [markedQuery, ite_eq_right h0, List.getElem?_eq_getElem hp, HolzerRead, dite_eq_right h0, dite_eq_right hr]
 
 /-- Positions beyond Right are detected even when the input has
 length zero (Holzer, Lemma 7). -/
@@ -75,11 +77,11 @@ theorem layerAddress_exact (width address : ℕ) (hw : 0 < width)
       Nat.mul_add_mod, Nat.mod_eq_of_lt hv]
   change (if q ≤ r then (q, r-q) else (q-1, width+r+1-q)) = _
   by_cases h : q ≤ r
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     apply encode _ _ ((Nat.sub_le r q).trans_lt (hr.trans (Nat.lt_succ_self _)))
     rw [Nat.add_mul, Nat.one_mul]
     omega
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hq0 : q - 1 + 1 = q := by omega
     have hm : width * (q - 1) + width = width * q := by
       rw [← Nat.mul_succ]

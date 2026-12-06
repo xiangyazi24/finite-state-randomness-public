@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.PushdownEntropy
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Algthermo.PushdownEntropy
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Aligned block entropy bounds for finite-state dimension
@@ -525,7 +527,7 @@ theorem exists_uniform_aligned_gambler (k : ℕ) (hk : 0 < k) (ε : ℝ) (hε : 
   obtain ⟨M, hM, hsmall⟩ := exists_small_superblock k hδ
   obtain ⟨μ, hμ, hlap⟩ := laplaceSuperblock k M hk hM
   obtain ⟨Q, hQ, F, hRat, rfl⟩ := hμ
-  letI : Fintype Q := hQ
+  let : Fintype Q := hQ
   refine ⟨Q, hQ, F, hRat, fun x s => ⟨?_, ?_⟩⟩
   · intro hs
     let H := liminf (entropySample x k) atTop
@@ -592,7 +594,7 @@ theorem alignedEntropyDimension : alignedEntropyDimensionStatement := by
     obtain ⟨M, hM, hsmall⟩ := exists_small_superblock k hε
     obtain ⟨μ, hμ, hlap⟩ := laplaceSuperblock k M hk hM
     rcases hμ with ⟨Q, hQ, F, hRat, heq⟩
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     subst μ
     have hfreq :
         ∃ᶠ m : ℕ in atTop, entropySample x k m ≤ H + ε :=
@@ -628,7 +630,7 @@ theorem alignedEntropyDimension : alignedEntropyDimensionStatement := by
     obtain ⟨M, hM, hsmall⟩ := exists_small_superblock k hε
     obtain ⟨μ, hμ, hlap⟩ := laplaceSuperblock k M hk hM
     rcases hμ with ⟨Q, hQ, F, hRat, heq⟩
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     subst μ
     have hevent :
         ∀ᶠ m : ℕ in atTop, entropySample x k m ≤ H + ε :=

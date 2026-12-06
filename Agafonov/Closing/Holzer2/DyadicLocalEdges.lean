@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.DyadicConfigDecode
-import Agafonov.Closing.Holzer.LogtimeLayout
+module
+public import Agafonov.Closing.Holzer2.DyadicConfigDecode
+public import Agafonov.Closing.Holzer.LogtimeLayout
+@[expose] public section
 
 /-!
 # Local tests for the dyadic configuration graph
@@ -57,13 +59,13 @@ theorem dyadicBufferedProbe_correct {k q : ℕ} (w : List Bool)
     dyadicBufferedProbe w (c.pos i).val (v i).val = some (layerGapBufferedView c v i) := by
   rw [dyadicBufferedProbe, Agafonov.Closing.Holzer.markedQuery_read, layerGapBufferedView, HolzerRead]
   by_cases hl : (c.pos i).val = 0
-  · rw [dif_pos hl, if_pos hl]
+  · rw [dite_eq_left hl, ite_eq_left hl]
     rfl
-  · rw [dif_neg hl, if_neg hl]
+  · rw [dite_eq_right hl, ite_eq_right hl]
     by_cases hr : (c.pos i).val = w.length + 1
-    · rw [dif_pos hr, if_pos hr]
+    · rw [dite_eq_left hr, ite_eq_left hr]
       rfl
-    · rw [dif_neg hr, if_neg hr]
+    · rw [dite_eq_right hr, ite_eq_right hr]
       rfl
 
 /-- A read-phase buffer update uses a letter read at its valid
@@ -75,16 +77,16 @@ theorem dyadicReadProbe_correct {k q : ℕ} (w : List Bool)
       | _ => false) = layerGapReadBit (HolzerBPInput w) c i := by
   rw [Agafonov.Closing.Holzer.markedQuery_read, HolzerRead, layerGapReadBit, layerGapPositionQuery]
   by_cases hl : (c.pos i).val = 0
-  · rw [dif_pos hl, dif_neg (by omega)]
+  · rw [dite_eq_left hl, dite_eq_right (by omega)]
     rfl
-  · rw [dif_neg hl]
+  · rw [dite_eq_right hl]
     by_cases hr : (c.pos i).val = w.length + 1
-    · rw [dif_pos hr, dif_neg (by omega)]
+    · rw [dite_eq_left hr, dite_eq_right (by omega)]
       rfl
     · have hh : 0 < (c.pos i).val ∧ (c.pos i).val < w.length + 1 := by
         have := (c.pos i).isLt
         omega
-      rw [dif_neg hr, dif_pos hh]
+      rw [dite_eq_right hr, dite_eq_left hh]
       rfl
 
 /-- For a legal source action, target equality uses only the fixed

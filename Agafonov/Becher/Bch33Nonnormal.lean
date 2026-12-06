@@ -1,6 +1,8 @@
-import Agafonov.NivenEquivalence
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Topology.Sequences
+module
+public import Agafonov.NivenEquivalence
+public import Agafonov.FiniteStationary
+public import Mathlib.Topology.Sequences
+@[expose] public section
 
 /-!
 # Nonnormality and aligned block frequencies
@@ -127,7 +129,7 @@ theorem exists_aligned_block_limit_subsequence {b k : ℕ} [NeZero b]
   let f : ℕ → (Fin k → Fin b) → ℝ :=
     fun n w =>
       (stepBlockCount x (List.ofFn w) k 0 (m n) : ℝ) / m n
-  have hf (n : ℕ) : f n ∈ stdSimplex ℝ (Fin k → Fin b) := by
+  have hf (n : ℕ) : f n ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin k → Fin b) := by
     constructor
     · intro w
       dsimp [f]
@@ -150,7 +152,7 @@ theorem exists_aligned_block_limit_subsequence {b k : ℕ} [NeZero b]
             (lt_of_lt_of_le (by decide : 0 < 1) (hmpos n)))
       simp [hmR]
   obtain ⟨π, hπ, φ, hφ, hlim⟩ :=
-    (isCompact_stdSimplex ℝ (Fin k → Fin b)).tendsto_subseq hf
+    (Agafonov.Closing.Migrate.isCompact_probabilitySimplex (Fin k → Fin b)).tendsto_subseq hf
   refine ⟨φ, hφ, π, hπ.1, hπ.2, ?_⟩
   intro w
   exact hlim.apply_nhds w

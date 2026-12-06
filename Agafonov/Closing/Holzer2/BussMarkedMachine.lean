@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussMarkedProbe
+module
+public import Agafonov.Closing.Holzer2.BussMarkedProbe
+@[expose] public section
 
 /-!
 # A finite-control machine for marked random access
@@ -14,7 +16,7 @@ open Agafonov.Holzer Agafonov.Holzer.Logspace
 
 noncomputable section
 
-private inductive MarkPhase where
+inductive MarkPhase where
   | subtractFirst : Fin 4 → MarkPhase
   | probeFirst
   | seekLast
@@ -23,17 +25,17 @@ private inductive MarkPhase where
   | exit : Fin 5 → MarkPhase
   deriving Fintype
 
-private def markCode : MarkPhase ≃ Fin (Fintype.card MarkPhase) := Fintype.equivFin _
+def markCode : MarkPhase ≃ Fin (Fintype.card MarkPhase) := Fintype.equivFin _
 
-private abbrev MarkCell := Option (Bool ⊕ Fin 1)
+abbrev MarkCell := Option (Bool ⊕ Fin 1)
 
-private def markMoves (seen : Fin 4 → MarkCell) (dir : Move) :
+def markMoves (seen : Fin 4 → MarkCell) (dir : Move) :
     Fin 4 → MarkCell × Move :=
   fun i => (seen i, if i = 0 ∨ i = 3 then dir else .stay)
 
-private def markStart : Fin 4 := bussDecrement.start none
+def markStart : Fin 4 := bussDecrement.start none
 
-private def markTable (phase : MarkPhase) (seen : Fin 4 → MarkCell)
+def markTable (phase : MarkPhase) (seen : Fin 4 → MarkCell)
     (response : Option (Option Bool)) : Option (MarkPhase × (Fin 4 → MarkCell × Move)) :=
   match phase with
   | .subtractFirst s =>
@@ -88,14 +90,14 @@ def bussMarkedResult (c : HolzerLogtimeConfig bussMarkedMachine) :
       else none
   | _ => none
 
-private def markConfig (s : MarkPhase) (z : HolzerLogtimeConfig bussDecrement) :
+def markConfig (s : MarkPhase) (z : HolzerLogtimeConfig bussDecrement) :
     HolzerLogtimeConfig bussMarkedMachine :=
   ⟨markCode s, z.head, z.cells⟩
 
-private def markBorrowPhase (second : Bool) (s : Fin 4) : MarkPhase :=
+def markBorrowPhase (second : Bool) (s : Fin 4) : MarkPhase :=
   if second then .subtractSecond s else .subtractFirst s
 
-private def markBorrowConfig (second : Bool) (z : HolzerLogtimeConfig bussDecrement) :
+def markBorrowConfig (second : Bool) (z : HolzerLogtimeConfig bussDecrement) :
     HolzerLogtimeConfig bussMarkedMachine :=
   markConfig (markBorrowPhase second z.state) z
 
@@ -112,7 +114,7 @@ private theorem markAction (w : List Bool) (t : ℕ)
           | .probeFirst | .probeSecond => some w[holzerLogtimeAddress t (z.cells 0)]?
           | _ => none)).map (fun (z', a) => (markCode z', a)) := by
   cases s <;> simp only [holzerLogtimeAction, bussMarkedMachine, markConfig,
-    Equiv.symm_apply_apply, if_true, Bool.false_eq_true, if_false]
+    Equiv.symm_apply_apply, ite_true, Bool.false_eq_true, ite_false]
 
 private theorem markAction_borrow (second : Bool) (w : List Bool) (t : ℕ)
     (z : HolzerLogtimeConfig bussDecrement) :
@@ -394,12 +396,12 @@ theorem bussMarkedMachine_run_frame (w bits : List Bool) (t : ℕ)
   have hrun := markRun_add w t l 1 hr₁ (markRun_one w _ hstep)
   cases h₁ : first.2 with
   | true =>
-      simp only [h₁, if_true] at hrun
+      simp only [h₁, ite_true] at hrun
       refine ⟨l + 1, _, by omega, hrun, markStop _ _ _ _, ?_,
         markBorrowFrame idle first.1 first.2 _ hf⟩
       simpa [bussMarkedResult, markConfig, bussMarkFromProbes, h₁] using hcalc
   | false =>
-      simp only [h₁, Bool.false_eq_true, if_false] at hrun
+      simp only [h₁, Bool.false_eq_true, ite_false] at hrun
       have hz₁ : z₁ = bussBorrowConfig idle first.1 0 true false := by
         change bussBorrowConfig idle first.1 0 true first.2 = _
         rw [h₁]
@@ -436,12 +438,12 @@ theorem bussMarkedMachine_run_frame (w bits : List Bool) (t : ℕ)
           have hr₂ := markRun_add w t u 1 hu (markRun_one w _ hstep₂)
           cases h₂ : second.2 with
           | true =>
-              simp only [h₂, if_true] at hr₂
+              simp only [h₂, ite_true] at hr₂
               refine ⟨u + 1, _, by dsimp [u, v, a]; omega, hr₂, markStop _ _ _ _, ?_,
                 markBorrowFrame idle second.1 second.2 _ hs⟩
               simpa [bussMarkedResult, markConfig, bussMarkFromProbes, h₁, h₂, hq] using hcalc
           | false =>
-              simp only [h₂, Bool.false_eq_true, if_false] at hr₂
+              simp only [h₂, Bool.false_eq_true, ite_false] at hr₂
               have hz₂ : z₂ = bussBorrowConfig idle second.1 0 true false := by
                 change bussBorrowConfig idle second.1 0 true second.2 = _
                 rw [h₂]

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgJumpSlots
+module
+public import Agafonov.Holzer.UnaryAlgJumpSlots
+@[expose] public section
 
 /-!
 # Slot contracts from the geometry of a jump (Holzer, Theorem 17)

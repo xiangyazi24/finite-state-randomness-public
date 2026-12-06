@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorStageReplaySchedule
-import Agafonov.Closing.Heads.BlockReplay
+module
+public import Agafonov.Closing.Heads.SelectorStageReplaySchedule
+public import Agafonov.Closing.Heads.BlockReplay
+@[expose] public section
 
 /-!
 # Reconstructing a physical old view around a withheld source hole

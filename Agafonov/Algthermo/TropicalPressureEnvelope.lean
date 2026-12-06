@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.TropicalBlockEnvelope
-import Agafonov.Algthermo.PressureTransitionCriteria
+module
+public import Agafonov.Algthermo.TropicalBlockEnvelope
+public import Agafonov.Algthermo.PressureTransitionCriteria
+@[expose] public section
 
 /-!
 # Positive tropical pressure and component attainment

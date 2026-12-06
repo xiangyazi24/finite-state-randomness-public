@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.GibbsBlockApproximation
-import Agafonov.Algthermo.FiniteStateDimensionJump
-import Agafonov.Algthermo.MatrixRunEnergy
-import Agafonov.Algthermo.TropicalRunEnergy
+module
+public import Agafonov.Algthermo.GibbsBlockApproximation
+public import Agafonov.Algthermo.FiniteStateDimensionJump
+public import Agafonov.Algthermo.MatrixRunEnergy
+public import Agafonov.Algthermo.TropicalRunEnergy
+@[expose] public section
 
 /-!
 # Equilibrium dimension at a pressure corner

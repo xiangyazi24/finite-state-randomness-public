@@ -1,9 +1,11 @@
-import Agafonov.MultiheadLanguage.PatternBound
-import Agafonov.MultiheadLanguage.Splice
-import Agafonov.YaoRivest.NestedPairs
-import Agafonov.YaoRivest.PatternCounting
-import Agafonov.YaoRivest.Theorem1Languages
-import Agafonov.YaoRivest.Theorem1Splice
+module
+public import Agafonov.MultiheadLanguage.PatternBound
+public import Agafonov.MultiheadLanguage.Splice
+public import Agafonov.YaoRivest.NestedPairs
+public import Agafonov.YaoRivest.PatternCounting
+public import Agafonov.YaoRivest.Theorem1Languages
+public import Agafonov.YaoRivest.Theorem1Splice
+@[expose] public section
 
 /-!
 # The lower bound for the one-way head hierarchy
@@ -128,7 +130,7 @@ private theorem lower_decode_encode {k q : ℕ} (A : Machine Sigma3 k q)
     change (∀ i, pos i ≤ N) at hc
     change Config.mk (if h : state.val < q then ⟨state.val, h⟩ else A.start)
       (fun i => min (pos i) N) = ⟨state, pos⟩
-    rw [dif_pos state.isLt]
+    rw [dite_eq_left state.isLt]
     have hp : (fun i => min (pos i) N) = pos :=
       funext (fun i => Nat.min_eq_left (hc i))
     rw [hp]
@@ -239,7 +241,7 @@ theorem lower_bound_heads (k b : ℕ) (hb : 1 ≤ b) (h : langPal b ∈ R Sigma3
   have hC : 2 ≤ Fintype.card C := lower_code_card_two A N
   obtain ⟨hfinite, hcard⟩ := card_patterns_lt startCode hC T hT
   have hfin : S.Finite := hfinite
-  letI : Fintype S := hfin.fintype
+  let : Fintype S := hfin.fintype
   have hcount : Fintype.card S < Fintype.card (Fin n → Bool) := by
     calc
       Fintype.card S = Nat.card S := Nat.card_eq_fintype_card.symm

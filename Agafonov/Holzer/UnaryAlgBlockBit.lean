@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgLoopRun
-import Agafonov.Holzer.UnaryAlgOrd
+module
+public import Agafonov.Holzer.UnaryAlgLoopRun
+public import Agafonov.Holzer.UnaryAlgOrd
+@[expose] public section
 
 /-!
 # Reading the terminal bit of a simulated table
@@ -14,10 +16,10 @@ open Agafonov.Holzer Agafonov.Holzer.Diag Agafonov.Holzer.Sim
 
 variable {n : ℕ}
 
-private def finPosE (n : ℕ) : Ex (Rn n) :=
+def finPosE (n : ℕ) : Ex (Rn n) :=
   .add (.add (.reg (rQ n)) (.const 2)) (.reg (rS n))
 
-private def nonfinalE (n : ℕ) : Ex (Rn n) :=
+def nonfinalE (n : ℕ) : Ex (Rn n) :=
   .sub (.const 1) (.mod (.reg (rX n)) (.const 2))
 
 /-- Read the table's final bit at the current state and complement it. -/
@@ -79,10 +81,16 @@ theorem blockBit_run {B W M : ℕ} (a : Gh n) (s : RMState (Rn n) n)
   · simp (disch := omega) [u, v, Function.update_apply, Agafonov.Holzer.rg_eq_iff]
   · change Function.update v (rAccept n) _ (rAccept n) = _
     rw [Function.update_self]
-    simp only [nonfinalE, Ex.eval, hx, codeTab, decide_eq_true hs, Bool.true_and,
-      decide_eq_true_eq, bitN]
-    change 1 - a.e / 2 ^ idx % 2 = if a.e / 2 ^ idx % 2 = 1 then 0 else 1
-    split <;> omega
+    simp only [nonfinalE, Ex.eval, hx, codeTab, decide_eq_true hs, Bool.true_and, bitN]
+    change 1 - a.e / 2 ^ idx % 2 =
+      (if decide (a.e / 2 ^ idx % 2 = 1) = true then 0 else 1)
+    split
+    · rename_i h
+      have h' := of_decide_eq_true h
+      omega
+    · rename_i h
+      have h' : a.e / 2 ^ idx % 2 ≠ 1 := fun he => h (decide_eq_true he)
+      omega
 
 
 end Agafonov.Holzer.Alg

@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UniformRegToIndexed
-import Agafonov.Holzer.UniformRegSearch
-import Agafonov.Holzer.HeadSpaceRoundRegisters
-import Agafonov.Closing.Holzer2.UnarySimulation
+module
+public import Agafonov.Holzer.UniformRegToIndexed
+public import Agafonov.Holzer.UniformRegSearch
+public import Agafonov.Holzer.HeadSpaceRoundRegisters
+public import Agafonov.Closing.Holzer2.UnarySimulation
+@[expose] public section
 
 /-!
 # Nondeterministic register choice below a stored bound
@@ -15,7 +17,7 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer
 
-private def registerChoiceStep {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
+def registerChoiceStep {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
     (dst limit : Fin m) (_ : Unit) : HeadProg K (Unit ⊕ Unit) :=
   headBind ((RCond.lt dst limit).compile L) fun ok =>
     if ok then headBind (.pick (Finset.univ : Finset Bool)) fun stop =>
@@ -51,22 +53,22 @@ private theorem registerChoiceStep_sound {K m d : ℕ} (L : UniformRegLayout K d
   subst u
   cases ok with
   | false =>
-    simp only [Bool.false_eq_true, if_false] at h
+    simp only [Bool.false_eq_true, ite_false] at h
     exact (headExec_fail_false h).elim
   | true =>
     have hlt : a dst < a limit := hok.mp rfl
     refine ⟨hlt, ?_⟩
-    simp only [if_true] at h
+    simp only [ite_true] at h
     obtain ⟨b, v, hr, h⟩ := (headExec_bind_iff _ _ _ _ _ _).mp h
     have hv := ((HeadRoundProof.execPick w _ _ _ _).mp hr).2
     subst v
     cases b with
     | true =>
-      simp only [if_true] at h
+      simp only [ite_true] at h
       obtain ⟨rfl, rfl⟩ := (HeadRoundProof.execRet w _ _ _ _).mp h
       rfl
     | false =>
-      simp only [Bool.false_eq_true, if_false] at h
+      simp only [Bool.false_eq_true, ite_false] at h
       obtain ⟨v, hx, hy⟩ := (headExec_seq_iff _ _ _ _ _ _).mp h
       obtain ⟨rfl, rfl⟩ := (HeadRoundProof.execRet w _ _ _ _).mp hy
       exact (registerChoice_increment L dst limit hp hlt).2 () _ hx
@@ -84,9 +86,9 @@ private theorem registerChoiceStep_done {K m d : ℕ} (L : UniformRegLayout K d 
   unfold registerChoiceStep
   rw [headExec_bind_iff]
   refine ⟨true, p, hu, ?_⟩
-  rw [if_pos rfl, headExec_bind_iff]
+  rw [ite_eq_left rfl, headExec_bind_iff]
   refine ⟨true, p, .pick p (Finset.mem_univ true), ?_⟩
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   exact .ret (Sum.inr () : Unit ⊕ Unit) p
 
 private theorem registerChoiceStep_more {K m d : ℕ} (L : UniformRegLayout K d (m + 2))
@@ -107,9 +109,9 @@ private theorem registerChoiceStep_more {K m d : ℕ} (L : UniformRegLayout K d 
   unfold registerChoiceStep
   rw [headExec_bind_iff]
   refine ⟨true, p, hu, ?_⟩
-  rw [if_pos rfl, headExec_bind_iff]
+  rw [ite_eq_left rfl, headExec_bind_iff]
   refine ⟨false, p, .pick p (Finset.mem_univ false), ?_⟩
-  rw [if_neg Bool.false_ne_true, headExec_seq_iff]
+  rw [ite_eq_right Bool.false_ne_true, headExec_seq_iff]
   exact ⟨q, hq, .ret (Sum.inl () : Unit ⊕ Unit) q⟩
 
 /-- Clear the destination and guess a value below the limit register

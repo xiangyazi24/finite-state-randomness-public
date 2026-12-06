@@ -1,11 +1,13 @@
-import Agafonov.Kamae1973.FiniteEntropy
-import Agafonov.Kamae1973.EmpiricalLaw
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Agafonov.Kamae1973.EmpiricalLaw
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Entropy increments of stationary block families

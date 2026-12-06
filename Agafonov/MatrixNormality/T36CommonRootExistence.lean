@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36CommonRootPacket
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.MatrixNormality.T36CommonRootPacket
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Common-root existence data for Theorem 36
@@ -152,7 +154,7 @@ theorem inputEntryField_finiteDimensional {q m : ℕ}
     (I : T36InputCode q m) :
     FiniteDimensional ℚ (inputEntryField I) := by
   classical
-  letI : Finite (Set.range (inputEntryValue I)) :=
+  let : Finite (Set.range (inputEntryValue I)) :=
     Finite.of_surjective
       (fun k : EntryIndex q m =>
         (⟨inputEntryValue I k, Set.mem_range_self k⟩ :
@@ -185,7 +187,7 @@ theorem primitivePolynomialWitness_exists {q m : ℕ}
     (I : T36InputCode q m) :
     Nonempty (PrimitivePolynomialWitness I) := by
   classical
-  letI : FiniteDimensional ℚ (inputEntryField I) :=
+  let : FiniteDimensional ℚ (inputEntryField I) :=
     inputEntryField_finiteDimensional I
   obtain ⟨theta, hprimitive⟩ :=
     Field.exists_primitive_element ℚ (inputEntryField I)
@@ -223,7 +225,7 @@ theorem primitivePolynomialWitness_modulus_properties {q m : ℕ}
       0 < (minpoly ℚ W.theta).natDegree ∧
       Polynomial.aeval W.theta (minpoly ℚ W.theta) = 0 ∧
       Polynomial.aeval W.theta (minpoly ℚ W.theta).derivative ≠ 0 := by
-  letI : FiniteDimensional ℚ (inputEntryField I) :=
+  let : FiniteDimensional ℚ (inputEntryField I) :=
     inputEntryField_finiteDimensional I
   have htheta_integral : IsIntegral ℚ W.theta :=
     Algebra.IsIntegral.isIntegral W.theta

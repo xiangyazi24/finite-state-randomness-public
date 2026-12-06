@@ -1,10 +1,12 @@
-import Agafonov.Algthermo.AffineEmpiricalMarginals
-import Agafonov.Algthermo.AffineProbeScores
-import Agafonov.Algthermo.SelectionRanks
-import Mathlib.Logic.Encodable.Pi
-import Mathlib.Topology.MetricSpace.PiNat
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UnitInterval
+module
+public import Agafonov.Algthermo.AffineEmpiricalMarginals
+public import Agafonov.Algthermo.AffineProbeScores
+public import Agafonov.Algthermo.SelectionRanks
+public import Mathlib.Logic.Encodable.Pi
+public import Mathlib.Topology.MetricSpace.PiNat
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UnitInterval
+@[expose] public section
 
 /-!
 # Empirical profiles and affine probe capital
@@ -56,12 +58,12 @@ theorem affineProfile_of_failed_frequency {D : Type*} [Fintype D]
     intro N
     filter_upwards [eventually_ge_atTop N] with n hn'
     exact hn'.trans ((Nat.le_succ n).trans (hcut n))
-  letI : Encodable D := Fintype.toEncodable D
+  let : Encodable D := Fintype.toEncodable D
   let u : ℕ → (D → unitInterval) := fun n w =>
     ⟨frequency (fun t => y t = w) (cut n),
       frequency_mem_unitInterval (fun t => y t = w) (cut n)⟩
   have hcompact : IsCompact (Set.univ : Set (D → unitInterval)) := isCompact_univ
-  letI : MetricSpace (D → unitInterval) := PiCountable.metricSpace
+  let : MetricSpace (D → unitInterval) := PiCountable.metricSpace
   obtain ⟨v, _, φ, hφ, hv⟩ := hcompact.tendsto_subseq (x := u)
     (fun n => Set.mem_univ (u n))
   let f := cut ∘ φ

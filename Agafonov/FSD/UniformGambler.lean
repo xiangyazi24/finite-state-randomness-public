@@ -1,5 +1,7 @@
-import Agafonov.FSD.AccountCapital
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.FSD.AccountCapital
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Transport of binary fair capital
@@ -88,7 +90,7 @@ theorem exists_weighted_transport (G : Gambler) (hone : G.accounts = 1) :
         simp only [Fin.sum_univ_two]
         have hf : decodeBit 0 = false := rfl
         have ht : decodeBit 1 = true := rfl
-        simp only [p, hf, ht, Bool.false_eq_true, if_false, if_true, Rat.cast_sub, Rat.cast_one]
+        simp only [p, hf, ht, Bool.false_eq_true, ite_false, ite_true, Rat.cast_sub, Rat.cast_one]
         ring }
   refine ⟨H, ?_, ?_⟩
   · intro q a
@@ -195,7 +197,7 @@ theorem uniform_exponents (S : Sequence) :
     rw [he, map_pref] at hh
     exact ⟨n, hn, lt_of_mul_lt_mul_left hh hc.le⟩
   · rintro ⟨hs, Q, hQ, H, hrat, hH⟩
-    letI : Fintype Q := hQ
+    let : Fintype Q := hQ
     obtain ⟨G, _, _, he⟩ := exists_account_transport H hrat
     refine ⟨hs, G, ?_⟩
     intro T hT M N

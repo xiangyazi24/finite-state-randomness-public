@@ -1,8 +1,10 @@
-import Agafonov.Closing.Order.AffineGroupBiasSum
-import Agafonov.Closing.Order.AffineGroupCylinderMeans
-import Agafonov.Closing.Order.AffineGroupOutputMeans
-import Agafonov.Closing.Order.CommonSlopeKernel
-import Agafonov.Closing.Order.MultiplicativeMoments
+module
+public import Agafonov.Closing.Order.AffineGroupBiasSum
+public import Agafonov.Closing.Order.AffineGroupCylinderMeans
+public import Agafonov.Closing.Order.AffineGroupOutputMeans
+public import Agafonov.Closing.Order.CommonSlopeKernel
+public import Agafonov.Closing.Order.MultiplicativeMoments
+@[expose] public section
 
 /-!
 # A finite-order obstruction from a non-deterministic affine chart
@@ -35,7 +37,7 @@ private theorem selected_dilation_contrast_null {r : ℕ} (hr : 0 < r)
     (x : ℕ → Fin 2) (hx : JointNormal r x) :
     Tendsto (scalarCesaro (fun t => ∏ i, kernelLetterSign (x (q i*t)))) atTop (𝓝 0) := by
   let I : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
-  letI := I
+  let := I
   let y (n : ℕ) (i : Fin r) := x (q i*n)
   have H (w : Fin r → Fin 2) :
       Tendsto (frequency (fun t => y t = w)) atTop (𝓝 (((2 : ℝ)^r)⁻¹)) := by
@@ -82,7 +84,7 @@ theorem exists_affineGroup_obstruction {e : ℕ → ℕ} (he : StrictMono e)
   let E (t : ℕ) := ∫ z, Z z t ∂μ
   have hbound (w : Fin r → Fin 2) : |∏ i, kernelLetterSign (w i)| ≤ 1 := by
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun i _ => abs_nonneg _) (fun i _ => sign_abs_le _)
+    exact Finset.prod_le_one₀ (fun i _ => abs_nonneg _) (fun i _ => sign_abs_le _)
   have hCon : ∀ᵐ z ∂μ, Tendsto (scalarCesaro (fun t => Z z t - E t)) atTop (𝓝 0) := by
     apply ae_centered_tape_query_average pμ L u (fun t i => e (q i*t))
       (fun w => ∏ i, kernelLetterSign (w i)) 1 zero_le_one hbound F r 1 hF hsize

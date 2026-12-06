@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorCopiedWindow
-import Agafonov.Closing.Heads.WindowCapitalLaw
+module
+public import Agafonov.Closing.Heads.SelectorCopiedWindow
+public import Agafonov.Closing.Heads.WindowCapitalLaw
+@[expose] public section
 
 /-!
 # Fair target capital at a guessed selector exit

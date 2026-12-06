@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorSharedClock
+module
+public import Agafonov.Closing.Heads.SelectorSharedClock
+@[expose] public section
 
 /-!
 # Realizing two compatible free histories on the same shared roots
@@ -99,7 +101,7 @@ theorem selectorPairedHistory_realize {q : ℕ} (R : SelectionRule 2 1 (Fin q))
   let x (r : SelectorPairedRoots) := if h : ∃ i, Q i = r then W (Classical.choose h) else 0
   have hx (i : (Fin u.length ⊕ Fin u.length) ⊕ (Fin v.length ⊕ Fin v.length)) : x (Q i) = W i := by
     let h : ∃ j, Q j = Q i := ⟨i,rfl⟩
-    rw [show x (Q i) = W (Classical.choose h) from dif_pos h]
+    rw [show x (Q i) = W (Classical.choose h) from dite_eq_left h]
     exact selectorPairedHistory_consistent R s t u v hword (Classical.choose h) i (Classical.choose_spec h)
   refine ⟨x,?_,?_⟩
   · apply (selectorPairedHistory_iff R s false u x).mpr

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorStageCopyInterval
-import Agafonov.Closing.Heads.CorridorMaskedReplay
+module
+public import Agafonov.Closing.Heads.SelectorStageCopyInterval
+public import Agafonov.Closing.Heads.CorridorMaskedReplay
+@[expose] public section
 
 /-!
 # A fixed-rank copy schedule for the actual stage
@@ -103,14 +105,14 @@ theorem corridorActualTrace_step {q : ℕ} (R : SelectionRule 2 1 (Fin q))
   unfold corridorActualTrace at hx
   unfold corridorActualTrace corridorStep
   rw [hrun,AdaptiveMultiheadGambler.prefixList_snoc',selectedWord_succ]
-  try dsimp only
+  dsimp only
   rw [← hx]
   have ht : adaptiveFlag R x t ↔ R.accepts (R.run x t).1 = true := Iff.rfl
   rw [ht]
   by_cases h : R.accepts (R.run x t).1 = true
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     congr 1; omega
-  · simp only [if_neg h,List.append_nil]
+  · simp only [ite_eq_right h,List.append_nil]
     congr 1; omega
 
 /-- The actual tape's fixed stage schedule gives its precise causal
@@ -145,12 +147,12 @@ theorem selectorStageCopySchedule_letter {q : ℕ} (R : SelectionRule 2 1 (Fin q
       change x t = (if corridorStageGate K M j ((R.run x A).2 0) ∧ F t ∧ r%2 = 1 ∧
         retained F A ≤ 2*sparseSelectorSource P y i ∧ 2*sparseSelectorSource P y i < retained F (A+W/2)
         then y (2*sparseSelectorSource P y i) else raw t) at H
-      rw [if_pos ⟨he.1,hf,hc.1,he.2.2.2.1,he.2.2.2.2⟩,hlag i hc.2.1 hc.2.2] at H
+      rw [ite_eq_left ⟨he.1,hf,hc.1,he.2.2.2.1,he.2.2.2.2⟩,hlag i hc.2.1 hc.2.2] at H
       unfold corridorLetter
-      rw [if_pos hf₀,hlen,selectorStageReplaySchedule,if_pos hc,hword]
+      rw [ite_eq_left hf₀,hlen,selectorStageReplaySchedule,ite_eq_left hc,hword]
       have hindex : 2*(i-lag) < r := by omega
       change 2*(r/2-lag) < r at hindex
-      simpa only [prefixList,List.getElem?_ofFn,dif_pos hindex,Option.getD_some] using H
+      simpa only [prefixList,List.getElem?_ofFn,dite_eq_left hindex,Option.getD_some] using H
     · have H : x t = raw t := by
         by_cases hmid : t < A+W/2
         · exact selectorGatedTape_firstHalf_fresh R K M P j hK u raw t hu ha hmid
@@ -159,13 +161,13 @@ theorem selectorStageCopySchedule_letter {q : ℕ} (R : SelectionRule 2 1 (Fin q
             retained F A ≤ 2*sparseSelectorSource P y i ∧ 2*sparseSelectorSource P y i < retained F (A+W/2)
             then _ else raw t) at H
           apply H.trans
-          apply if_neg
+          apply ite_eq_right
           rintro ⟨hg,_,ho,hs,he⟩
           apply hc
           have hidx : 2*i+1 = r := by omega
           have hret₀ := retainedMonotone F (le_of_not_gt hmid)
           have hret₁ := retainedMonotone F (Nat.succ_le_of_lt hb)
-          rw [retained_succ,if_pos hf] at hret₁
+          rw [retained_succ,ite_eq_left hf] at hret₁
           refine ⟨ho,(hinterval i).mp ⟨hg,?_,?_,hs,he⟩⟩
           · change retained F (A+W/2) ≤ 2*i+1
             rw [hidx]
@@ -175,11 +177,11 @@ theorem selectorStageCopySchedule_letter {q : ℕ} (R : SelectionRule 2 1 (Fin q
             change r+1 ≤ retained F (A+W) at hret₁
             omega
       unfold corridorLetter
-      rw [if_pos hf₀,hlen,selectorStageReplaySchedule,if_neg hc]
+      rw [ite_eq_left hf₀,hlen,selectorStageReplaySchedule,ite_eq_right hc]
       exact H
   · have hf₀ : ¬ R.accepts (corridorActualTrace R x left t).state = true := fun h => hf (hflag.mp h)
     unfold corridorLetter
-    rw [if_neg hf₀]
+    rw [ite_eq_right hf₀]
     exact selectorGatedTape_nonOdd_fresh R K M P u raw t hu (fun h => hf h.1)
 
 end

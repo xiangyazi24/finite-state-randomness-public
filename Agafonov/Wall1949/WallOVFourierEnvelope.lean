@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallOVNonresonance
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+public import Agafonov.Wall1949.WallOVNonresonance
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+@[expose] public section
 
 /-!
 # Summable Fourier covariance bounds

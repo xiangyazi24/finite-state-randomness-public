@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.SupportBottomComponent
-import Agafonov.MatrixNormality.SupportReachabilityBound
-import Agafonov.MatrixNormality.PseudoMixingLengthBound
+module
+public import Agafonov.MatrixNormality.SupportBottomComponent
+public import Agafonov.MatrixNormality.SupportReachabilityBound
+public import Agafonov.MatrixNormality.PseudoMixingLengthBound
+@[expose] public section
 
 /-!
 # A quantitative pseudo-mixing word for the bottom support component
@@ -386,7 +388,7 @@ theorem lemma25_short_pseudo_mixer {q m : ℕ}
     refine ⟨⟨E, ?_⟩⟩
     exact ⟨Finset.nonempty_iff_ne_empty.mpr hne,
       hc, ⟨i, hr⟩⟩
-  letI : Nonempty T := hT
+  let : Nonempty T := hT
   obtain ⟨F₀, hmin₀⟩ :=
     Finite.exists_min (fun G : T => G.1.card)
   let F : Finset (Fin m) := F₀.1

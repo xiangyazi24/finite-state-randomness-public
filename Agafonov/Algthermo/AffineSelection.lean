@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.EmpiricalContextEntropy
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Finset.Sort
-import Agafonov.Algthermo.AffineNormality
-import Agafonov.Kamae1973.Statements
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+public import Agafonov.Algthermo.EmpiricalContextEntropy
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Finset.Sort
+public import Agafonov.Algthermo.AffineNormality
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+@[expose] public section
 
 /-!
 # Point selection for joint affine normality
@@ -215,7 +217,7 @@ private theorem initialSegment_subset (x : ℝ) :
   | cons b bs ih =>
       intro a ha
       by_cases hb : b < x
-      · simp only [initialSegment, if_pos hb, List.mem_cons] at ha
+      · simp only [initialSegment, ite_eq_left hb, List.mem_cons] at ha
         rcases ha with rfl | ha
         · simp
         · exact List.mem_cons_of_mem b (ih ha)
@@ -232,7 +234,7 @@ private theorem initialSegment_nodup (x : ℝ) :
       intro h
       rcases List.nodup_cons.mp h with ⟨ha, hl⟩
       by_cases hax : a < x
-      · simp only [initialSegment, if_pos hax, List.nodup_cons]
+      · simp only [initialSegment, ite_eq_left hax, List.nodup_cons]
         exact ⟨fun hm => ha (initialSegment_subset x hm), ih hl⟩
       · simp [initialSegment, hax]
 
@@ -262,7 +264,7 @@ private theorem initialSegment_toFinset (x : ℝ) :
               p ∈ l.toFinset.filter (fun b => b < x) := by
             rw [ih htail]
           simpa only [List.mem_toFinset, Finset.mem_filter] using hm
-        simp only [initialSegment, if_pos hax, List.mem_toFinset,
+        simp only [initialSegment, ite_eq_left hax, List.mem_toFinset,
           Finset.mem_filter, List.mem_cons, hpTail]
         constructor
         · rintro (rfl | ⟨hp, hpx⟩)
@@ -295,7 +297,7 @@ private theorem take_initialSegment (x : ℝ) :
   | cons a l ih =>
       by_cases hax : a < x
       · have hseg : initialSegment x (a :: l) = a :: initialSegment x l := by
-          simp only [initialSegment, if_pos hax]
+          simp only [initialSegment, ite_eq_left hax]
         rw [hseg, List.length_cons, List.take_succ_cons, ih]
       · simp [initialSegment, hax]
 
@@ -324,7 +326,7 @@ private theorem sortedTakeFilter (s : Finset ℝ) (x : ℝ) :
   simpa only [Finset.sort_toFinset] using
     initialSegment_toFinset x _ (Finset.pairwise_sort (s := s) (· ≤ ·))
 
-private noncomputable def lookupPastRead {α : Type*} (a : PastForm) :
+noncomputable def lookupPastRead {α : Type*} (a : PastForm) :
     List PastForm → List (Option α) → Option α
   | [], _ => none
   | _ :: _, [] => none
@@ -346,7 +348,7 @@ private theorem lookupPastRead_map {α : Type*} (a : PastForm)
         simp [lookupPastRead]
       · have htail : a ∈ bs :=
           (List.mem_cons.mp ha).resolve_left hab
-        simpa only [List.map_cons, lookupPastRead, if_neg hab] using ih htail
+        simpa only [List.map_cons, lookupPastRead, ite_eq_right hab] using ih htail
 
 /-- Project a refined observation to the coarser context. The phase coordinate
 is recovered by counting the coarse cuts among the first refined cuts. -/

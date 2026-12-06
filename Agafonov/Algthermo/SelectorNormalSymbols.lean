@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.SelectorCycleDiscrepancy
-import Agafonov.NormalityDimension
+module
+public import Agafonov.Algthermo.SelectorCycleDiscrepancy
+public import Agafonov.NormalityDimension
+@[expose] public section
 
 /-!
 # Normal inputs of full adaptive dimension

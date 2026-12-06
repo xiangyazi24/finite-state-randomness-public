@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.CausalPairCylinders
+module
+public import Agafonov.Closing.Heads.CausalPairCylinders
+@[expose] public section
 
 /-!
 # Private path masses with a prescribed shared word
@@ -45,7 +47,7 @@ theorem causalPairWord_frozen_mass {S I : Type*} [DecidableEq I]
   have he : {x | causalPairWord leader trailer (Sum.elim shared x) w.length = w} =
       {x | ∀ i : U, x (addr i) = v i.val} := by
     ext x
-    rw [Set.mem_setOf_eq,Set.mem_setOf_eq,causalPairWord_iff]
+    rw [Set.mem_ofPred_eq,Set.mem_ofPred_eq,causalPairWord_iff]
     have hproj (i : Fin w.length ⊕ Fin w.length)
         (hf : ∀ j : U, x (addr j) = v j.val) : Sum.elim shared x (A i) = v i := by
       cases hi : A i with

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorStageGoodProperties
-import Agafonov.Closing.Heads.SelectorNoncontactInterfaceBounds
+module
+public import Agafonov.Closing.Heads.SelectorStageGoodProperties
+public import Agafonov.Closing.Heads.SelectorNoncontactInterfaceBounds
+@[expose] public section
 
 /-!
 # An actual large copied block must contact a paired source

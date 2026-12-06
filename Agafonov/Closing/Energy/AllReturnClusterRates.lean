@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.ReturnClusterConcentration
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Closing.Energy.ReturnClusterConcentration
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Simultaneous rates of all return classes
@@ -87,7 +89,7 @@ theorem allReturnClusterRates {b d p : ℕ} (M : WeightedEdges b d) (mode : Ener
   let I := ↥(returnClasses M v)
   let Ω := Fin p → ReturnLetter v
   obtain ⟨c₀, hc₀⟩ := returnClasses_nonempty M hb hM v
-  letI : Nonempty I := ⟨⟨c₀, hc₀⟩⟩
+  let : Nonempty I := ⟨⟨c₀, hc₀⟩⟩
   have hcomponent (c : I) := (returnClass_component_center M c).1
   have hcent (c : I) : ∃ C : ↥(M.columnClusters c.val.1 v),
       c.val.2 = M.returnOrbit c.val.1 v C.val :=

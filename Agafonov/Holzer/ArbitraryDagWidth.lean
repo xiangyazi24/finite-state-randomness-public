@@ -1,6 +1,8 @@
-import Agafonov.Holzer.PackingTheorems
-import Agafonov.Holzer.ComplexityStatement
-import Mathlib.Data.Set.Card
+module
+public import Agafonov.Holzer.PackingTheorems
+public import Agafonov.Holzer.ComplexityStatement
+public import Mathlib.Data.Set.Card
+@[expose] public section
 
 /-!
 # Branching-program width and alphabet scope

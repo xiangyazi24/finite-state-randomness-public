@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.ProjectiveConvergence
-import Agafonov.MatrixNormality.StableCapitalGeometry
+module
+public import Agafonov.MatrixNormality.ProjectiveConvergence
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+@[expose] public section
 
 /-!
 # Positive normalized eigenrows of strictly positive matrices

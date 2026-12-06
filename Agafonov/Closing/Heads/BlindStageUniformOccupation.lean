@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindFinitePermission
-import Agafonov.Closing.Heads.BlindStageScales
-import Agafonov.Closing.Heads.BlindWrittenPrefix
+module
+public import Agafonov.Closing.Heads.BlindFinitePermission
+public import Agafonov.Closing.Heads.BlindStageScales
+public import Agafonov.Closing.Heads.BlindWrittenPrefix
+@[expose] public section
 
 /-!
 # Uniform radius occupation for the actual finite stage
@@ -56,7 +58,7 @@ theorem blindStageOccupation_uniform {m : ℕ} (k : Fin m → ℕ) (F : ∀ j, F
   choose M hM B hB hprob using H
   refine ⟨M,B,fun j => ⟨hM j,hB j⟩,?_⟩
   intro H N d b K hN hH hd hb hK hscale hMmax
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let L := N/2-5
   let μ := finiteUniformLaw (BlindFiniteStageSample H N d)
   let E (e : ∀ j, BlindBehavioralEntrance (k j) (6*N)) (j : Fin m) : Set (BlindFiniteStageSample H N d) :=
@@ -142,7 +144,7 @@ theorem blindStageOccupation_actual {m H N d : ℕ} (k : Fin m → ℕ) (F : ∀
     by_contra! h
     exact hgood ⟨e,j,h⟩
   rw [hm] at hbound
-  have hxy (i : ℕ) (hi : i < start+L) : x i = y i := by simp only [y,if_neg (ne_of_lt hi)]
+  have hxy (i : ℕ) (hi : i < start+L) : x i = y i := by simp only [y,ite_eq_right (ne_of_lt hi)]
   have hfilter : (Finset.range (L/16)).filter (fun i => ¬ blindRadiusAway (K^4)
       (feedbackRun (F j) y (start+16*i+7)).1 (blindSlotSource y start i)) =
       (Finset.range (L/16)).filter (fun i => ¬ blindRadiusAway (K^4)

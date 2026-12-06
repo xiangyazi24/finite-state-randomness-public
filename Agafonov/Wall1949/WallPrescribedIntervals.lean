@@ -1,11 +1,13 @@
-import Agafonov.Wall1949.WallNestedClosedCores
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Algebra.Order.Archimedean.Defs
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.Wall1949.WallNestedClosedCores
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Algebra.Order.Archimedean.Defs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Prescribed intervals and the emptiness of Wall's Class VI

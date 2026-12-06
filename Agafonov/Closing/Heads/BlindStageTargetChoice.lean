@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.BlindFiniteTargetLaw
-import Agafonov.Closing.Heads.BlindBehavioralReplay
-import Agafonov.Closing.Heads.BlindVirtualPhysical
+module
+public import Agafonov.Closing.Heads.BlindFiniteTargetLaw
+public import Agafonov.Closing.Heads.BlindBehavioralReplay
+public import Agafonov.Closing.Heads.BlindVirtualPhysical
+@[expose] public section
 
 /-!
 # Physical guarded writes at a prescribed blind entrance
@@ -37,18 +39,18 @@ private theorem blindTargetChoice_eq_finite {L : ℕ} (src : Fin L → Fin 2) (m
     blindTargetChoice (blindFiniteSource src) m (blindFiniteTargetPermit src m permit) w =
       blindFiniteTargetChoice m permit src w := by
   unfold blindTargetChoice blindFiniteTargetPermit blindFiniteTargetChoice blindFiniteTargetAddress
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   cases blindTargetSourceAt (blindWordTape w) m w.length with
   | none => simp
   | some c =>
     by_cases hc : 2 ≤ c ∧ c+2 < L
     · have hL : c < L := by omega
-      simp only [Option.bind_some,dif_pos hc]
+      simp only [Option.bind_some,dite_eq_left hc]
       change (if decide (permit w c ∧ blindFiniteQualified src ⟨c,hL⟩) then
         (some c).map (blindFiniteSource src) else none) = _
       by_cases hs : permit w c ∧ blindFiniteQualified src ⟨c,hL⟩ <;>
         simp [hs,blindFiniteSource,hL]
-    · simp only [Option.bind_some,dif_neg hc]
+    · simp only [Option.bind_some,dite_eq_right hc]
       rfl
 
 /-- A physical raw-bit and copy-coin writer at a prescribed
@@ -107,7 +109,7 @@ theorem blindPrescribedTarget_permit_matches {l m H : ℕ} (k : Fin m → ℕ) (
     change blindFlankQualified (blindFiniteSource src) c = true ↔ _
     rw [blindFlankQualified_iff _ _ hc₀,blindFlankQualified_iff _ _ hc₀]
     have H' (j : ℕ) (hj : j < l) : blindFiniteSource src j = x (N+j) := by
-      simp only [blindFiniteSource,dif_pos hj]
+      simp only [blindFiniteSource,dite_eq_left hj]
       exact (hsrc ⟨j,hj⟩).symm
     rw [H' (c-2) (by omega),H' (c-1) (by omega),H' (c+1) (by omega),H' (c+2) hc]
   have hrad : blindPrescribedTargetPermit k F e R N w a.val ↔ blindRadiusPermit k F x start R i.val := by
@@ -116,12 +118,12 @@ theorem blindPrescribedTarget_permit_matches {l m H : ℕ} (k : Fin m → ℕ) (
     rw [← haddr]
     exact blindBehavioralPermit_matches k F hF x start H R i.val hH
   unfold blindFiniteTargetPermit
-  rw [if_pos hw.symm,haddress,hret]
+  rw [ite_eq_left hw.symm,haddress,hret]
   simp only [blindVirtualRetained,blindVirtualGuards,Finset.mem_filter,Finset.mem_univ,true_and]
   change _ ↔ (blindSlotGuard v 0 i.val ∧ blindFlankQualified (fun j => x (N+j)) c = true) ∧
     blindRadiusPermit k F x start R i.val
   by_cases hg : blindSlotGuard v 0 i.val
-  · rw [if_pos hg]
+  · rw [ite_eq_left hg]
     change decide (blindPrescribedTargetPermit k F e R N w a.val ∧ blindFiniteQualified src a) = true ↔ _
     simp only [decide_eq_true_eq,hf,hrad,hg,true_and,and_comm]
   · simp [hg]

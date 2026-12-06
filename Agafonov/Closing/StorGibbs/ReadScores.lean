@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.MirrorSelectionMachine
-import Agafonov.Algthermo.StorageMassBounds
+module
+public import Agafonov.Algthermo.MirrorSelectionMachine
+public import Agafonov.Algthermo.StorageMassBounds
+@[expose] public section
 
 /-!
 # Read scores for real-time storage machines

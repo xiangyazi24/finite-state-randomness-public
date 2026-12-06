@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.RejoiningLocalAtoms
+module
+public import Agafonov.Closing.Heads.RejoiningLocalAtoms
+@[expose] public section
 
 /-!
 # Rejoining atoms with prescribed macro-block continuations

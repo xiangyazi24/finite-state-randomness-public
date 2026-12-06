@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.T36StationaryRow
-import Agafonov.MatrixNormality.T36StationaryExistence
-import Agafonov.MatrixNormality.T36DynamicalClassification
-import Agafonov.MatrixNormality.RiskDefectIdentity
-import Agafonov.WeightedNormalAlmostSure
-import Mathlib.Data.Matrix.Mul
+module
+public import Agafonov.MatrixNormality.T36StationaryRow
+public import Agafonov.MatrixNormality.T36StationaryExistence
+public import Agafonov.MatrixNormality.T36DynamicalClassification
+public import Agafonov.MatrixNormality.RiskDefectIdentity
+public import Agafonov.WeightedNormalAlmostSure
+public import Mathlib.Data.Matrix.Mul
+@[expose] public section
 
 /-!
 # Stationary characterization of Case 2 in Theorem 36

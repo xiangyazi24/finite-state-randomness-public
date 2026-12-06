@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorDiscardClock
+module
+public import Agafonov.Closing.Heads.SelectorDiscardClock
+@[expose] public section
 
 /-!
 # Retentions forced by patterns in the discarded stream

@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.QuotaTiming
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.Algthermo.QuotaTiming
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-!
 # Clocked block selection
@@ -14,7 +16,7 @@ namespace Agafonov.Closing.Heads
 
 open Algthermo
 
-private def blockPhase {L : ℕ} (hL : 0 < L) (n : ℕ) : Fin L :=
+def blockPhase {L : ℕ} (hL : 0 < L) (n : ℕ) : Fin L :=
   ⟨n % L, Nat.mod_lt _ hL⟩
 
 private theorem blockPhase_succ {L : ℕ} (hL : 0 < L) (n : ℕ) :
@@ -158,7 +160,7 @@ private theorem addressRule_address {k L : ℕ} (hL : 0 < L) (period : Fin k →
     rw [Equiv.symm_apply_apply, addressRule_phase, blockPhase_succ]
     change (if (blockPhase hL (j * L + (u + 1))).val = 0 then _ else _) = _
     rw [blockPhase_at hL j (u + 1) hu]
-    exact (if_neg (Nat.succ_ne_zero u)).trans (ih (Nat.lt_of_succ_lt hu))
+    exact (ite_eq_right (Nat.succ_ne_zero u)).trans (ih (Nat.lt_of_succ_lt hu))
 
 private theorem addressRule_keeps_at {k L : ℕ} (hL : 0 < L) (period : Fin k → ℕ)
     (address : (Fin k → Fin 2) → Fin L) (x : ℕ → Fin 2) (j u : ℕ) (hu : u < L) :
@@ -191,8 +193,8 @@ private theorem addressRule_count {k L : ℕ} (hL : 0 < L) (period : Fin k → �
     · have hn : ¬ u = addr := hlt.ne
       have ha : ¬ addr < u + 1 := by omega
       simp [hkeep, hn, ha, not_lt_of_ge hlt.le]
-    · rw [if_pos (hkeep.mpr heq), if_neg (by omega : ¬ addr < u),
-        if_pos (by omega : addr < u + 1), Nat.add_zero]
+    · rw [ite_eq_left (hkeep.mpr heq), ite_eq_right (by omega : ¬ addr < u),
+        ite_eq_left (by omega : addr < u + 1), Nat.add_zero]
     · have hn : ¬ u = addr := Ne.symm hgt.ne
       have ha : addr < u + 1 := by omega
       simp [hkeep, hn, ha, hgt]
@@ -207,7 +209,7 @@ theorem clockedAddressRule_quota {k L : ℕ} (hL : 0 < L) (period : Fin k → �
   rw [Nat.succ_mul]
   have h := addressRule_count hL period address x j L le_rfl
   dsimp only at h
-  rw [if_pos (clockedBlockAddress hL period address x j).isLt] at h
+  rw [ite_eq_left (clockedBlockAddress hL period address x j).isLt] at h
   exact h
 
 /-- The tape at output rank `j` is the letter at the cached address of
@@ -226,7 +228,7 @@ theorem clockedAddressRule_output {k L : ℕ} (hL : 0 < L) (period : Fin k → �
   have hcount := addressRule_count hL period address x j a.val a.isLt.le
   change retained P (j * L + a.val) = retained P (j * L) +
     (if a.val < a.val then 1 else 0) at hcount
-  rw [if_neg (lt_irrefl _), Nat.add_zero, hboundary] at hcount
+  rw [ite_eq_right (lt_irrefl _), Nat.add_zero, hboundary] at hcount
   have hcount' : retained P (j * L + a.val) = j := hcount
   have hkeep : P (j * L + a.val) :=
     (addressRule_keeps_at hL period address x j a.val a.isLt).2 rfl

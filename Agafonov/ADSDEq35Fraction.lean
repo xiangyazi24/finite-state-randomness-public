@@ -1,5 +1,7 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Real.Basic
+module
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Basic.Real.Basic
+@[expose] public section
 
 /-!
 # Fraction comparison for ADSD Eq. (35)

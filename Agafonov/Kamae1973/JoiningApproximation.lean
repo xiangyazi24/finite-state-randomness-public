@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.JoiningKernel
-import Agafonov.Kamae1973.FiniteVectorBalance
-import Agafonov.Kamae1973.MarginalProfiles
+module
+public import Agafonov.Kamae1973.JoiningKernel
+public import Agafonov.Kamae1973.FiniteVectorBalance
+public import Agafonov.Kamae1973.MarginalProfiles
+@[expose] public section
 
 /-!
 # Expected pair counts and fixed-accuracy joining lifts
@@ -150,7 +152,7 @@ private theorem joiningPrefixMassSuccStep {D : Type*}
       apply Finset.sum_congr rfl
       intro v _
       by_cases h : joiningWindowFrom 0 hzero v = w
-      · simp only [h, if_pos]
+      · simp only [h, ite_eq_left]
         exact μ.prefix_consistent n v
       · simp [h]
     _ = μ.law r w := by
@@ -169,7 +171,7 @@ private theorem joiningPrefixWindowMass {D : Type*}
       subst r
       have hw : w = default := Subsingleton.elim _ _
       subst w
-      rw [Fintype.sum_unique, if_pos (Subsingleton.elim _ _)]
+      rw [Fintype.sum_unique, ite_eq_left (Subsingleton.elim _ _)]
   | succ n ih =>
       by_cases hre : r = n + 1
       · subst r
@@ -224,7 +226,7 @@ private theorem joiningWindowMass {D : Type*}
               apply Finset.sum_congr rfl
               intro v _
               by_cases h : joiningWindowFrom a har' v = w
-              · simp only [h, if_pos]
+              · simp only [h, ite_eq_left]
                 exact μ.shift_invariant n v
               · simp [h]
             _ = μ.law r w := ih har'

@@ -1,7 +1,9 @@
-import Agafonov.MultiheadHierarchyPivots
-import Agafonov.MultiheadAffineFiber
-import Mathlib.Data.Finset.Sort
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadHierarchyPivots
+public import Agafonov.MultiheadAffineFiber
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Ordered expansions in the multi-head hierarchy
@@ -39,7 +41,7 @@ structure BlockData (h : ℕ) where
 namespace BlockData
 variable {h : ℕ} (C : BlockData h)
 
-private abbrev A := C.primes.schedule
+abbrev A := C.primes.schedule
 
 /-- The eligible arithmetic row positions, including depth zero. -/
 def eligible : Finset ℕ :=

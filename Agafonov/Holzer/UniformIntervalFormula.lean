@@ -1,9 +1,11 @@
-import Agafonov.Holzer.UniformCWStream
-import Agafonov.Holzer.UniformFormulaLabels
-import Agafonov.Holzer.BarringtonBackward
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UniformCWStream
+public import Agafonov.Holzer.UniformFormulaLabels
+public import Agafonov.Holzer.BarringtonBackward
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # Midpoint formulas and their structural address decoder
 Holzer (2002), Theorem 8, §6 V3. A fixed-width interval formula
@@ -13,7 +15,7 @@ unconsumed heap-address bits, never a recursively expanded formula.
 -/
 namespace Agafonov.Holzer
 noncomputable section
-private def cwFormulaOr {n : ℕ} {ι : Type} (f : ι → HolzerFormula n) :
+def cwFormulaOr {n : ℕ} {ι : Type} (f : ι → HolzerFormula n) :
     List ι → HolzerFormula n
   | [] => .const false
   | i::is => .disj (f i) (cwFormulaOr f is)
@@ -61,7 +63,7 @@ inductive CWIntervalAtom (n : ℕ) where
   | zeroTerm (j : Fin n) (ok : Bool)
   | oneTerm (j : Fin n) (ok : Bool)
   | queryTest (j : Fin n) (z o : Bool)
-private def cwAtomFormula {n : ℕ} : CWIntervalAtom n → HolzerFormula n
+def cwAtomFormula {n : ℕ} : CWIntervalAtom n → HolzerFormula n
   | .constant v => .const v
   | .«variable» j => .var j
   | .negVariable j => .neg (.var j)
@@ -154,9 +156,9 @@ theorem cwIntervalFormulaFuel_eval (S : CWStreamSpec) {n : ℕ} (x : Fin n → B
     exact cwLeafAtom_eval S x a len s r (by simpa only [pow_zero] using hc)
   | succ h ih =>
     by_cases hs : len≤1
-    · rw [cwIntervalFormulaFuel,if_pos hs]
+    · rw [cwIntervalFormulaFuel,ite_eq_left hs]
       exact cwLeafAtom_eval S x a len s r hs
-    · rw [cwIntervalFormulaFuel,if_neg hs,cwFormulaOr_eval]
+    · rw [cwIntervalFormulaFuel,ite_eq_right hs,cwFormulaOr_eval]
       have hp : len≤2^h*2 := by simpa only [pow_succ] using hc
       have hl : len/2≤2^h := by omega
       have hr : len-len/2≤2^h := by omega
@@ -195,9 +197,9 @@ theorem cwIntervalFormulaFuel_depth (S : CWStreamSpec) (n h a len : ℕ)
     exact cwLeafAtom_depth S n a len s r
   | succ h ih =>
     by_cases hs : len≤1
-    · rw [cwIntervalFormulaFuel,if_pos hs]
+    · rw [cwIntervalFormulaFuel,ite_eq_left hs]
       exact (cwLeafAtom_depth S n a len s r).trans (by omega)
-    · rw [cwIntervalFormulaFuel,if_neg hs]
+    · rw [cwIntervalFormulaFuel,ite_eq_right hs]
       have ht (u : Fin S.b) :
           (HolzerFormula.conj (cwIntervalFormulaFuel S n h a (len/2) s u)
             (cwIntervalFormulaFuel S n h (a+len/2) (len-len/2) u r)).depth≤3+(S.b+1)*h+1 := by
@@ -332,8 +334,8 @@ theorem cwIntervalCursor_formula (S : CWStreamSpec) (n h a len : ℕ) (s r : Fin
   | zero => rfl
   | succ h =>
     by_cases hs : len≤1
-    · simp only [cwIntervalCursor,cwIntervalFormulaFuel,if_pos hs,cwCursorFormula]
-    · simp only [cwIntervalCursor,cwIntervalFormulaFuel,if_neg hs,cwCursorFormula]
+    · simp only [cwIntervalCursor,cwIntervalFormulaFuel,ite_eq_left hs,cwCursorFormula]
+    · simp only [cwIntervalCursor,cwIntervalFormulaFuel,ite_eq_right hs,cwCursorFormula]
 /-- Read the current node label without expanding either child (Theorem 8). -/
 def cwCursorLabel {b n : ℕ} : CWFormulaCursor b n → ℕ
   | .atom c => cwAtomLabel c
@@ -402,8 +404,8 @@ theorem cwHeapPath_length (p : ℕ) : (cwHeapPath p).length=Nat.log 2 p := by
   refine Nat.strong_induction_on p ?_
   intro p ih
   by_cases hp : p<2
-  · rw [cwHeapPath,if_pos hp,Nat.log_of_lt hp]; simp
-  · rw [cwHeapPath,if_neg hp,List.length_append,ih (p/2) (by omega)]
+  · rw [cwHeapPath,ite_eq_left hp,Nat.log_of_lt hp]; simp
+  · rw [cwHeapPath,ite_eq_right hp,List.length_append,ih (p/2) (by omega)]
     exact (Nat.log_of_one_lt_of_le (by decide : 1<2) (by omega : 2≤p)).symm
 /-- Follow the path with one optional current descriptor; absent is absorbing.
 The fold scans bits in the order in which the decoder consumes them. -/
@@ -415,8 +417,8 @@ def cwCursorAt (S : CWStreamSpec) (n p : ℕ) : Option (CWFormulaCursor S.b n) :
 theorem cwCursorAt_step (S : CWStreamSpec) (n p : ℕ) (hp : 2≤p) :
     cwCursorAt S n p=(cwCursorAt S n (p/2)).bind
       (fun v => cwCursorChild S n v (decide (p%2=1))) := by
-  simp only [cwCursorAt,if_neg (show p≠0 by omega),if_neg (show p/2≠0 by omega)]
-  rw [cwHeapPath,if_neg (show ¬p<2 by omega),List.foldl_append]; simp
+  simp only [cwCursorAt,ite_eq_right (show p≠0 by omega),ite_eq_right (show p/2≠0 by omega)]
+  rw [cwHeapPath,ite_eq_right (show ¬p<2 by omega),List.foldl_append]; simp
 /-- The path decoder selects exactly the frozen heap subtree on every
 address, including zero and descendants of leaves (Theorem 8, V3). -/
 theorem cwCursorAt_correct (S : CWStreamSpec) (n p : ℕ) :
@@ -427,7 +429,7 @@ theorem cwCursorAt_correct (S : CWStreamSpec) (n p : ℕ) :
   · subst p; exact (holzerFormulaAt_zero (cwStreamFormula S n)).symm
   by_cases ho : p=1
   · subst p
-    rw [holzerFormulaAt_one,cwCursorAt,if_neg (by decide : (1:ℕ)≠0),cwHeapPath,if_pos (by decide : (1:ℕ)<2)]; simp [cwCursorFormula,cwStreamFormula]
+    rw [holzerFormulaAt_one,cwCursorAt,ite_eq_right (by decide : (1:ℕ)≠0),cwHeapPath,ite_eq_left (by decide : (1:ℕ)<2)]; simp [cwCursorFormula,cwStreamFormula]
   have hp : 2≤p := by omega
   rw [cwCursorAt_step S n p hp,holzerFormulaAt_step _ p hp,← ih (p/2) (by omega)]
   cases cwCursorAt S n (p/2) with
@@ -450,7 +452,7 @@ private theorem intervalCursor_bound (S : CWStreamSpec) (n h a len : ℕ)
   | succ h =>
     by_cases hs : len≤1
     · simp [cwIntervalCursor,hs,CWCursorBound]
-    · simp only [cwIntervalCursor,if_neg hs,CWCursorBound]
+    · simp only [cwIntervalCursor,ite_eq_right hs,CWCursorBound]
       exact ⟨ha,by omega,by simp [cwSlots]⟩
 private theorem cursorChild_bound (S : CWStreamSpec) (n : ℕ)
     (c v : CWFormulaCursor S.b n) (bit : Bool)

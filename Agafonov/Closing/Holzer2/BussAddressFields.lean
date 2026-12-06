@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussFieldSequence
-import Agafonov.Closing.Holzer2.BussTapeEmbed
+module
+public import Agafonov.Closing.Holzer2.BussFieldSequence
+public import Agafonov.Closing.Holzer2.BussTapeEmbed
+@[expose] public section
 
 /-!
 # Extract address fields to separate physical tapes
@@ -19,7 +21,7 @@ noncomputable section
 /-- The four address fields occupy tapes five through eight. -/
 def bussAddressFieldPosition (i : Fin 4) : Fin 9 := ⟨5 + i.val, by omega⟩
 
-private def addressFieldMap (target : Fin 4) : Fin 6 ↪ Fin 9 where
+def addressFieldMap (target : Fin 4) : Fin 6 ↪ Fin 9 where
   toFun i := if i = 5 then bussAddressFieldPosition target else i.castLE (by decide)
   inj' := by
     intro i j he
@@ -33,10 +35,10 @@ def bussAddressField (passes : List ℕ) (target : Fin 4) :
     BussRoutine 1 7 (bussFieldSequence passes).1 :=
   (bussFieldSequence passes).2.embedTapes (addressFieldMap target)
 
-private def addressFieldHeads (fields : Fin 4 → List Bool) (i : Fin 9) : ℕ :=
+def addressFieldHeads (fields : Fin 4 → List Bool) (i : Fin 9) : ℕ :=
   if hi : 5 ≤ i.val then (fields ⟨i.val - 5, by have := i.isLt; omega⟩).length else 0
 
-private def addressFieldCells (fields : Fin 4 → List Bool) (i : Fin 9) (p : ℕ) :
+def addressFieldCells (fields : Fin 4 → List Bool) (i : Fin 9) (p : ℕ) :
     Option (Bool ⊕ Fin 1) :=
   if hi : 5 ≤ i.val then (fields ⟨i.val - 5, by have := i.isLt; omega⟩)[p]?.map Sum.inl
   else none
@@ -209,9 +211,9 @@ theorem bussAddressFieldEntry_slot (passes : List ℕ) (target peer : Fin 4)
         have := (bussAddressFieldPosition peer).isLt
         omega⟩ : Fin 4) = peer := Fin.ext (by simp [bussAddressFieldPosition])
     refine ⟨hh.1.trans ?_, hh.2.trans ?_⟩
-    · rw [addressFieldHeads, dif_pos hs, hp]
+    · rw [addressFieldHeads, dite_eq_left hs, hp]
     · funext p
-      rw [addressFieldCells, dif_pos hs, hp]
+      rw [addressFieldCells, dite_eq_left hs, hp]
 
 /-- Every next-field choice shares the same entry heads and cells.
 Only its finite control differs. -/

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformRefRun
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.Holzer.UniformRefRun
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Pigeonhole bound for the reference run

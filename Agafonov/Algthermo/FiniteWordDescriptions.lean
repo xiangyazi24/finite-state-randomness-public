@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.FiniteWordSliceWeights
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.FiniteWordSliceWeights
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-! Finite subprobability descriptions of stack slices and their concatenations. -/
 
@@ -687,7 +689,7 @@ private theorem description_cost_row (G : PushdownGambler) (w : Word)
   · simp [h, description_empty_cost G w k i j h]
   · have hhit : (!(slicePositions G w k i (j+1)).isEmpty) = true := by
       simpa using h
-    rw [if_pos hhit]
+    rw [ite_eq_left hhit]
 
 private theorem description_duration_row (G : PushdownGambler) (w : Word)
     (k i : ℕ) :
@@ -706,7 +708,7 @@ private theorem description_duration_row (G : PushdownGambler) (w : Word)
   · simp [h]
   · have hhit : (!(slicePositions G w k i (j+1)).isEmpty) = true := by
       simpa using h
-    rw [if_pos hhit, if_pos h]
+    rw [ite_eq_left hhit, ite_eq_left h]
 
 private theorem description_duration_total (G : PushdownGambler) (w : Word)
     (k N : ℕ) :

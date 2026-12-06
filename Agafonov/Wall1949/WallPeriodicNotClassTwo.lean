@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallPeriodicDigits
-import Agafonov.Wall1949.WallClassTwo
+module
+public import Agafonov.Wall1949.WallPeriodicDigits
+public import Agafonov.Wall1949.WallClassTwo
+@[expose] public section
 
 /-!
 # Periodic radix words are not Class II

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.SortedSlopeGroups
-import Agafonov.Algthermo.UniformProjection
-import Mathlib.Data.Fintype.Sigma
+module
+public import Agafonov.Algthermo.SortedSlopeGroups
+public import Agafonov.Algthermo.UniformProjection
+public import Mathlib.Data.Fintype.Sigma
+@[expose] public section
 
 /-!
 # Uniform finite affine samples
@@ -60,7 +62,7 @@ theorem affine_tuple_uniform_of_grouped_words {A : Type*} [Fintype A] [Nonempty 
       (fun i => x (((slope i : ℤ) * (t : ℤ) + offset i).toNat)) = a)
       atTop (𝓝 (((b : ℝ) ^ Fintype.card A)⁻¹)) := by
   classical
-  letI : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0,hb⟩⟩
   let r := ((Finset.univ : Finset A).image slope).card
   obtain ⟨s, hs, hp, hr, c, L, hL, _, coverage⟩ := exists_sorted_slope_groups slope offset positive
   have cover (i : A) : (slope i, offset i) ∈ Set.range (offsetRectangle s c L) := by

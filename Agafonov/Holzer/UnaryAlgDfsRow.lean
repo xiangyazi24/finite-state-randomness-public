@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgLookSpec
-import Agafonov.Holzer.UnaryDiagDfsNumber
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UnaryAlgLookSpec
+public import Agafonov.Holzer.UnaryDiagDfsNumber
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Register instructions for a row of the numbered reverse-search table
@@ -172,9 +174,9 @@ theorem eval_preserves (Z : ℕ) (c : RowCalc n) (ρ : Fin (Rn n) → ℕ)
   | set dst e => exact Function.update_of_ne hr _ _
   | ifZ test yes no hy hn =>
       by_cases hz : ρ test = 0
-      · rw [eval, if_pos hz]
+      · rw [eval, ite_eq_left hz]
         exact hy _ (fun h => hr (Or.inl h))
-      · rw [eval, if_neg hz]
+      · rw [eval, ite_eq_right hz]
         exact hn _ (fun h => hr (Or.inr h))
   | lookup => exact lookup_preserves hr
   | shift =>
@@ -191,10 +193,10 @@ theorem eval_clean {W Z : ℕ} (c : RowCalc n) (ρ : Fin (Rn n) → ℕ)
   | set dst e => exact clean_updP hc hs.1 _
   | ifZ test yes no hy hn =>
       by_cases hz : ρ test = 0
-      · rw [eval, if_pos hz]
-        exact hy _ hc (by simpa only [Safe, if_pos hz] using hs)
-      · rw [eval, if_neg hz]
-        exact hn _ hc (by simpa only [Safe, if_neg hz] using hs)
+      · rw [eval, ite_eq_left hz]
+        exact hy _ hc (by simpa only [Safe, ite_eq_left hz] using hs)
+      · rw [eval, ite_eq_right hz]
+        exact hn _ hc (by simpa only [Safe, ite_eq_right hz] using hs)
   | lookup => exact lookup_clean (a := (ρ, Z)) hc
   | shift =>
       exact clean_updP (clean_updP hc (plain_ge (by omega) (by omega)) _)
@@ -218,11 +220,11 @@ theorem compile_exec {B : ℕ} {lookupCmd : RMCmd (Rn n) n}
         hs.2.1 hs.2.2.2 hc hs.2.2.1 hs.1.1) sl
   | ifZ test yes no hy hn =>
       by_cases hz : ρ test = 0
-      · rw [eval, if_pos hz]
-        exact RMExec.ifZ_z hz (hy _ hi hc (by simpa only [Safe, if_pos hz] using hs))
-      · rw [eval, if_neg hz]
+      · rw [eval, ite_eq_left hz]
+        exact RMExec.ifZ_z hz (hy _ hi hc (by simpa only [Safe, ite_eq_left hz] using hs))
+      · rw [eval, ite_eq_right hz]
         exact RMExec.ifZ_nz (Nat.pos_of_ne_zero hz)
-          (hn _ hi hc (by simpa only [Safe, if_neg hz] using hs))
+          (hn _ hi hc (by simpa only [Safe, ite_eq_right hz] using hs))
   | lookup => exact hlookup W M (ρ, Z) sl hi hs
   | shift =>
       exact shr_run (B := B) (W := W) (M := M) (S := n) (envR n) (rE0 n) (rPos n)

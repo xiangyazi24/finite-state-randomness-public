@@ -1,4 +1,6 @@
-import Agafonov.Holzer.LayerGapWalkInvariant
+module
+public import Agafonov.Holzer.LayerGapWalkInvariant
+@[expose] public section
 
 /-!
 # Indexed selection and suffix alignment
@@ -216,7 +218,7 @@ theorem layerGap_select_decompose (det i terminal : Bool) (r : LayerGapRow)
         gap_select_next]
       cases b with
       | false =>
-          simp only [Bool.false_eq_true,if_false,List.mem_singleton,exists_eq_left]
+          simp only [Bool.false_eq_true,ite_false,List.mem_singleton,exists_eq_left]
           rw [layerGap_skip_decompose]
           constructor
           · rintro ⟨mid,hm,ha⟩
@@ -231,7 +233,7 @@ theorem layerGap_select_decompose (det i terminal : Bool) (r : LayerGapRow)
       | true =>
           cases det with
           | true =>
-              simp only [if_true,List.mem_singleton,exists_eq_left]
+              simp only [ite_true,List.mem_singleton,exists_eq_left]
               rw [hseek ys]
               constructor
               · intro h
@@ -244,7 +246,7 @@ theorem layerGap_select_decompose (det i terminal : Bool) (r : LayerGapRow)
                     exact hf
                 | succ j => exact (gap_no_later_true r hv j hj).elim
           | false =>
-              simp only [if_true,Bool.false_eq_true,if_false]
+              simp only [ite_true,Bool.false_eq_true,ite_false]
               constructor
               · rintro ⟨next,hn,ha⟩
                 simp only [List.mem_cons,List.not_mem_nil,or_false] at hn

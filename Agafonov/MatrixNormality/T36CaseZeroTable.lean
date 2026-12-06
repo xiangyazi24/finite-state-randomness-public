@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.T36SupportTable
-import Agafonov.MatrixNormality.SupportReachabilitySharp
-import Mathlib.Data.Fintype.Powerset
+module
+public import Agafonov.MatrixNormality.T36SupportTable
+public import Agafonov.MatrixNormality.SupportReachabilitySharp
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 /-!
 # Closed support states and executable Case 0

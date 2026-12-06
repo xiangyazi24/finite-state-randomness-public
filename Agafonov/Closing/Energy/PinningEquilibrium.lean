@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.CounterPinningPressure
-import Agafonov.Algthermo.GibbsBlockApproximation
-import Agafonov.Algthermo.NormalTemperatureEquilibria
-import Agafonov.Kamae1973.ShiftedNormalProfiles
+module
+public import Agafonov.Algthermo.CounterPinningPressure
+public import Agafonov.Algthermo.GibbsBlockApproximation
+public import Agafonov.Algthermo.NormalTemperatureEquilibria
+public import Agafonov.Kamae1973.ShiftedNormalProfiles
+@[expose] public section
 
 /-!
 # Free-start pinning equilibria
@@ -47,8 +49,8 @@ theorem pinningDeriv_eq_zero {ε β : ℝ} (hε : 0 < ε) (hβ : β ≤ 1 / ε) 
   have hflat : HasDerivWithinAt (wordPressure (pinningEnergy ε)) 0 (Set.Iic β) β := by
     apply (hasDerivWithinAt_const β (Set.Iic β) (1 : ℝ)).congr
     · intro t ht
-      exact (hformula t).1.trans (if_pos (le_trans (show t ≤ β from ht) hβ))
-    · exact (hformula β).1.trans (if_pos hβ)
+      exact (hformula t).1.trans (ite_eq_left (le_trans (show t ≤ β from ht) hβ))
+    · exact (hformula β).1.trans (ite_eq_left hβ)
   have hu := uniqueDiffWithinAt_Iic β
   exact (hdiff.hasDerivAt.hasDerivWithinAt.derivWithin hu).symm.trans
     (hflat.derivWithin hu)
@@ -110,7 +112,7 @@ theorem PinningEquilibrium_holds : PinningEquilibriumStatement := by
   have hb : 2 ≤ 2 := le_rfl
   have hdiff (β : ℝ) : DifferentiableAt ℝ P β :=
     (hsmooth.differentiable (by norm_num)).differentiableAt
-  have hflat (β : ℝ) (hβ : β ≤ c) : P β = 1 := (hformula β).1.trans (if_pos hβ)
+  have hflat (β : ℝ) (hβ : β ≤ c) : P β = 1 := (hformula β).1.trans (ite_eq_left hβ)
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hbits : logBits (2 : ℝ) = 1 := div_self hlog.ne'
   refine ⟨?_, ?_, ?_⟩

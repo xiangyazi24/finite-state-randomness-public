@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.T36WitnessIndependence
-import Agafonov.MatrixNormality.StronglyConnectedCapital
-import Agafonov.MatrixNormality.PseudoMixingLengthBound
+module
+public import Agafonov.MatrixNormality.T36WitnessIndependence
+public import Agafonov.MatrixNormality.StronglyConnectedCapital
+public import Agafonov.MatrixNormality.PseudoMixingLengthBound
+@[expose] public section
 
 /-!
 # Theorem 36: finite case classification

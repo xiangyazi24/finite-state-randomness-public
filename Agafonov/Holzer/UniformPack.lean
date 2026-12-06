@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformCursorMachine
+module
+public import Agafonov.Holzer.UniformCursorMachine
+@[expose] public section
 
 /-!
 # Mixed-radix packing and arithmetic tape reading
@@ -187,13 +189,13 @@ theorem tapeV_sym (b : Fin r → ℕ) (c : UniformTupleCursor r) (hc : c.Valid b
               .letter (decide (off < b j)) := rfl
           rw [hsym]
           unfold tapeV
-          rw [if_neg h0, if_neg hL]
+          rw [ite_eq_right h0, ite_eq_right hL]
           by_cases hlt : off < b j
           · have hsum : (∑ i : Fin r, (if 1 + uniformTupleBefore b j.val + off =
                 uniformTupleBefore b (i.val + 1) then 1 else 0)) = 0 := by
               apply Finset.sum_eq_zero
               intro i _
-              rw [if_neg]
+              rw [ite_eq_right]
               intro h
               have := (term_eq b j off hoff i h).2
               omega
@@ -211,7 +213,7 @@ theorem tapeV_sym (b : Fin r → ℕ) (c : UniformTupleCursor r) (hc : c.Valid b
               rw [Finset.sum_eq_zero_iff] at h0
               have h1 := h0 j (Finset.mem_univ j)
               simp [hterm] at h1
-            rw [if_pos hpos]
+            rw [ite_eq_left hpos]
             simp [hlt, symCode]
 
 end Tape

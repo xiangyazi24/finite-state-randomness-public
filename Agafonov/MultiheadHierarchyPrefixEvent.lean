@@ -1,5 +1,7 @@
-import Agafonov.MultiheadHierarchyBlockBets
-import Agafonov.MultiheadRevealAverage
+module
+public import Agafonov.MultiheadHierarchyBlockBets
+public import Agafonov.MultiheadRevealAverage
+@[expose] public section
 
 /-!
 # Prefix events for the multi-head hierarchy
@@ -35,7 +37,7 @@ private theorem choiceProduct_le_period_pow {h : ℕ}
   unfold choiceProduct
   calc
     (∏ t : Fin e, A.rate (w t).val) ≤ ∏ _t : Fin e, A.period := by
-      apply Finset.prod_le_prod'
+      apply Finset.prod_le_prod
       intro t ht
       exact (A.rate_lt (w t).val).le
     _ = A.period ^ e := by simp

@@ -1,4 +1,6 @@
-import Agafonov.SchnorrStimm
+module
+public import Agafonov.SchnorrStimm
+@[expose] public section
 
 /-!
 # The causal machine interface of arXiv:2509.22912v2

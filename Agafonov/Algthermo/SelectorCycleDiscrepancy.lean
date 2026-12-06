@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorNormalRuns
+module
+public import Agafonov.Algthermo.SelectorNormalRuns
+@[expose] public section
 
 /-!
 # Cycle balance and discrepancy on normal runs

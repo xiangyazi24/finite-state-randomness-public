@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.DyadicConfigCodes
-import Agafonov.Closing.Holzer2.DyadicConfigWord
-import Agafonov.Holzer.HeadsToLogspace
+module
+public import Agafonov.Closing.Holzer2.DyadicConfigCodes
+public import Agafonov.Closing.Holzer2.DyadicConfigWord
+public import Agafonov.Holzer.HeadsToLogspace
+@[expose] public section
 
 /-!
 # Canonical binary layout for the configuration reduction

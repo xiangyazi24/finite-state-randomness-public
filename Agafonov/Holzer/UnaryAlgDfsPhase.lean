@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgDfsRowSpec
+module
+public import Agafonov.Holzer.UnaryAlgDfsRowSpec
+@[expose] public section
 
 /-!
 # The elementary phases of a numbered reverse-search query
@@ -92,12 +94,12 @@ theorem RowCorrect.seq {W Z : ℕ} {p q : RowCalc n} {ρ : Fin (Rn n) → ℕ} {
 theorem RowCorrect.ifZ_yes {W Z : ℕ} {p q : RowCalc n} {ρ : Fin (Rn n) → ℕ} {r d}
     (hz : ρ d = 0) (hp : RowCorrect n W Z p ρ r) :
     RowCorrect n W Z (.ifZ d p q) ρ r := by
-  simpa only [RowCorrect, RowCalc.Safe, RowCalc.eval, if_pos hz] using hp
+  simpa only [RowCorrect, RowCalc.Safe, RowCalc.eval, ite_eq_left hz] using hp
 
 theorem RowCorrect.ifZ_no {W Z : ℕ} {p q : RowCalc n} {ρ : Fin (Rn n) → ℕ} {r d}
     (hz : ρ d ≠ 0) (hq : RowCorrect n W Z q ρ r) :
     RowCorrect n W Z (.ifZ d p q) ρ r := by
-  simpa only [RowCorrect, RowCalc.Safe, RowCalc.eval, if_neg hz] using hq
+  simpa only [RowCorrect, RowCalc.Safe, RowCalc.eval, ite_eq_right hz] using hq
 
 theorem scanIndex_spec {W e : ℕ} {ρ : Fin (Rn n) → ℕ} {a j : Ex (Rn n)}
     {s : SourceState e} {port : Fin (portCount n e + 1)}
@@ -191,7 +193,7 @@ theorem enterRow_spec {W Z e : ℕ} (h : RowBounds n W Z e) (ρ : Fin (Rn n) →
       (checkMoves_frame Z ρa _ _ (rg_ne (by omega) (by omega) (by omega))).trans ha
     by_cases hV : ∀ i, v i ≠ 0
     · apply RowCorrect.ifZ_yes (hleg.2 ((leftMoves_legal v).2 hV))
-      simp only [searchAction, dfsAct, hz, true_and, if_pos hV, Option.map_some]
+      simp only [searchAction, dfsAct, hz, true_and, ite_eq_left hV, Option.map_some]
       let t := DState.testL s (b := portCount n e)
       have ht := h.number_le t
       have ht' : 3 + (codeQ e + 1) + s.val ≤ W := ht
@@ -207,10 +209,10 @@ theorem enterRow_spec {W Z e : ℕ} (h : RowBounds n W Z e) (ρ : Fin (Rn n) →
           simpa (disch := omega) [Function.update_apply, rg_eq_iff] using hsb
         simp only [Ex.eval, fe.count, hse, dfsStateNumber, searchSource_q]
     · apply RowCorrect.ifZ_no (fun h0 => hV ((leftMoves_legal v).1 (hleg.1 h0)))
-      simp only [searchAction, dfsAct, hz, true_and, if_neg hV, Option.map_some]
+      simp only [searchAction, dfsAct, hz, true_and, ite_eq_right hV, Option.map_some]
       exact emitScanZero h fb s hsb (1 : Fin 3)
   · apply RowCorrect.ifZ_no (fun h0 => hz (ha.symm.trans h0))
-    simp only [searchAction, dfsAct, hz, false_and, if_false, Option.map_some]
+    simp only [searchAction, dfsAct, hz, false_and, ite_false, Option.map_some]
     exact emitScanZero h fa s ha (1 : Fin 3)
 
 theorem emitNumeral {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (d : ℕ) (m : Fin 3)
@@ -256,11 +258,11 @@ theorem testLeftRow_spec {W Z e : ℕ} (h : RowBounds n W Z e) (ρ : Fin (Rn n) 
   by_cases hV : ∀ i, v i = 0
   · have h0 : ρa (rDfsView n) = 0 := fa.view.trans ((viewIdx_zero_iff v).2 hV)
     apply RowCorrect.ifZ_yes h0
-    simp only [searchAction, dfsAct, if_pos hV, Option.map_some, dfsStateNumber]
+    simp only [searchAction, dfsAct, ite_eq_left hV, Option.map_some, dfsStateNumber]
     exact emitNumeral (Z := Z) ρa 1 1 h.two_le (by have := h.two_le; omega)
   · have h0 : ρa (rDfsView n) ≠ 0 := fun h0 => hV ((viewIdx_zero_iff v).1 (fa.view.symm.trans h0))
     apply RowCorrect.ifZ_no h0
-    simp only [searchAction, dfsAct, if_neg hV, Option.map_some]
+    simp only [searchAction, dfsAct, ite_eq_right hV, Option.map_some]
     exact emitScanZero h fa s hsa (2 : Fin 3)
 
 theorem RowBounds.lookupFields {W Z e : ℕ} (h : RowBounds n W Z e) (ρ : Fin (Rn n) → ℕ)

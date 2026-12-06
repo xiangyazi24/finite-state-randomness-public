@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.WallDensityBounds
-import Agafonov.NormalityDimension
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.ContDiff.Defs
+module
+public import Agafonov.Algthermo.WallDensityBounds
+public import Agafonov.NormalityDimension
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+@[expose] public section
 
 /-!
 # Pointwise wall microcanonical characterization
@@ -60,7 +62,7 @@ theorem wallProfileRates_eq_projected (x : ℕ → Fin 2) (hx : StaysAboveWall x
     obtain ⟨T,hT,μ,hμ⟩ := exists_isLimitProfile_subset (wallLift x) S hν.1
     have hνT := isLimitProfile_of_subset x ν hν hT hμ.1
     have hproj := wallProfile_firstMarginal x T μ hμ
-    letI : NeBot (atTop ⊓ Filter.principal T) := by
+    let : NeBot (atTop ⊓ Filter.principal T) := by
       rw [← Nat.cofinite_eq_atTop]
       exact hμ.1.cofinite_inf_principal_neBot
     have hlaw : ν.law = (Kamae1973.firstMarginal μ).law := by
@@ -147,7 +149,7 @@ theorem wallProfile_mass_of_densityLimit (x : ℕ → Fin 2)
     (S : Set ℕ) (μ : BlockFamily (Fin 2 × Bool))
     (hμ : IsLimitProfile (wallLift x) S μ) :
     wallMarkMass μ = r := by
-  letI : NeBot (atTop ⊓ Filter.principal S) := by
+  let : NeBot (atTop ⊓ Filter.principal S) := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
   exact tendsto_nhds_unique (wallProfile_returnDensity x S μ hμ)
@@ -202,7 +204,7 @@ theorem wallLocalized_characterization (ε : ℝ) (hε : 0 < ε)
 theorem wallPressure_ge_one (ε : ℝ) (hε : 0 < ε) (β : ℝ) :
     1 ≤ pinningFreePressure ε β := by
   by_cases hb : β ≤ 1 / ε
-  · rw [pinningFreePressure, if_pos hb]
+  · rw [pinningFreePressure, ite_eq_left hb]
   · exact (pinningFreePressure_gt_one hε (lt_of_not_ge hb)).le
 
 /-- Every maximizing affine support at a subcritical or critical
@@ -224,7 +226,7 @@ theorem wallCritical_supportingSlope_zero (ε : ℝ) (hε : 0 < ε)
     change ∀ᶠ t in 𝓝 β, P β ≤ P t
     apply Eventually.of_forall
     intro t
-    have hbase : P β = 1 := if_pos hβ
+    have hbase : P β = 1 := ite_eq_left hβ
     rw [hbase]
     exact wallPressure_ge_one ε hε t
   have hderiv : deriv P β = 0 := hmin.hasDerivAt_eq_zero hdiff.hasDerivAt
@@ -255,7 +257,7 @@ theorem wallNormal_profile (x : ℕ → Fin 2) (hx : StaysAboveWall x)
   have h := wallProfile_variational 1 zero_lt_one x hx S μ hμ 1
   have hp : pinningFreePressure 1 1 = 1 := by
     unfold pinningFreePressure
-    rw [if_pos (by norm_num : (1 : ℝ) ≤ 1/1)]
+    rw [ite_eq_left (by norm_num : (1 : ℝ) ≤ 1/1)]
   rw [hp, hrate] at h
   simp only [one_mul] at h
   have hm : wallMarkMass μ ≤ 0 := by
@@ -284,7 +286,7 @@ theorem wallColdEquilibrium_profile (ε : ℝ) (hε : 0 < ε)
       _ ≤ _ := wallProfile_variational ε hε x h.1 S μ hμ t
   have hz := wallCritical_supportingSlope_zero ε hε β _ hβ hs
   have hm := (mul_eq_zero.mp hz).resolve_left hε.ne'
-  rw [hm, mul_zero, add_zero, pinningFreePressure, if_pos hβ] at he
+  rw [hm, mul_zero, add_zero, pinningFreePressure, ite_eq_left hβ] at he
   exact ⟨he,hm⟩
 
 /-- Normal wall tapes are precisely the equilibrium tapes for any
@@ -299,7 +301,7 @@ theorem wallColdEquilibrium_iff_normal (ε : ℝ) (hε : 0 < ε)
     obtain ⟨hr,hm⟩ := wallNormal_profile x hx hn S μ hμ
     change μ.entropyRate / Real.log 2 + β * ε * wallMarkMass μ =
       pinningFreePressure ε β
-    rw [hr, hm, mul_zero, add_zero, pinningFreePressure, if_pos hβ]
+    rw [hr, hm, mul_zero, add_zero, pinningFreePressure, ite_eq_left hβ]
   · intro h
     apply (finiteStateDimension_binary_eq_one_iff_normal x).1
     exact (wallDimensions_of_constantRate x hx 1

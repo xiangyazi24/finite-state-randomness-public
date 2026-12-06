@@ -1,4 +1,6 @@
-import Agafonov.WeightedNormality
+module
+public import Agafonov.WeightedNormality
+@[expose] public section
 
 /-! Finite expectation under the shared Bernoulli word law. -/
 namespace Agafonov

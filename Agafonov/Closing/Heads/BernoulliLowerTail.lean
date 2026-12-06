@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.FlagCountTail
+module
+public import Agafonov.Closing.Heads.FlagCountTail
+@[expose] public section
 
 /-!
 # Lower tails of independent finite indicators
@@ -70,7 +72,7 @@ theorem bernoulli_half_lower_tail {Ω : Type*} [MeasurableSpace Ω] (μ : Measur
       _ = _ := by rw [← Real.exp_nat_mul,Real.rpow_def_of_pos (by norm_num),← Real.exp_add]; congr 1; ring
   have hE : {x | (bandHitCount (Y x) : ℝ) < p*n/2} = ⋃ w ∈ B, {x | Y x = w} := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion,B,Finset.mem_filter,Finset.mem_univ,true_and]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion,B,Finset.mem_filter,Finset.mem_univ,true_and]
     exact ⟨fun h => ⟨Y x,h,rfl⟩,fun ⟨w,h,he⟩ => he.symm ▸ h⟩
   rw [hE]
   calc

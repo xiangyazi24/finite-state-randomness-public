@@ -1,7 +1,9 @@
 -- Agafonov/Algthermo/FiniteAutomatonRecurrence.lean
-import Agafonov.Algthermo.AdaptiveRecurrence
-import Agafonov.Normality
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+public import Agafonov.Normality
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Recurrence of finite automata on normal streams
@@ -350,11 +352,9 @@ theorem finiteLetterRun_recurrence {b : ℕ} {Q : Type*}
         (C : ℝ) / (n : ℝ) := by
     classical
     unfold frequency
-    first
-    | rfl
-    | apply congrArg (fun s : Finset ℕ => (s.card : ℝ) / (n : ℝ))
-      ext t
-      simp only [Finset.mem_filter]
+    apply congrArg (fun s : Finset ℕ => (s.card : ℝ) / (n : ℝ))
+    ext t
+    simp only [Finset.mem_filter]
   rw [hfreq]
   apply (le_div_iff₀ hnpositive).2
   calc

@@ -1,9 +1,11 @@
-import Mathlib.Probability.UniformOn
-import Mathlib.Probability.ProductMeasure
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Tactic.NormNum
+module
+public import Mathlib.Probability.UniformOn
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Eventual avoidance of summable Boolean-prefix events
@@ -80,7 +82,7 @@ private theorem cylinder_eq_pi {n : ℕ} (w : Fin n → Bool) :
     have hj' : j < n := Finset.mem_range.mp hj
     change x j ∈
       (if h : j < n then ({w ⟨j, h⟩} : Set Bool) else Set.univ)
-    rw [dif_pos hj']
+    rw [dite_eq_left hj']
     exact hx ⟨j, hj'⟩
   · intro hx j
     have h := hx j.val (Finset.mem_range.mpr j.isLt)
@@ -105,7 +107,7 @@ private theorem cylinder_mass {n : ℕ} (w : Fin n → Bool) :
       have hj' : j < n := Finset.mem_range.mp hj
       change MeasurableSet
         (if h : j < n then ({w ⟨j, h⟩} : Set Bool) else Set.univ)
-      rw [dif_pos hj']
+      rw [dite_eq_left hj']
       exact measurableSet_singleton _
     _ = ∏ _j ∈ Finset.range n, (2 : ℝ≥0∞)⁻¹ := by
       apply Finset.prod_congr rfl
@@ -114,14 +116,14 @@ private theorem cylinder_mass {n : ℕ} (w : Fin n → Bool) :
       change bitLaw
         (if h : j < n then ({w ⟨j, h⟩} : Set Bool) else Set.univ) =
         (2 : ℝ≥0∞)⁻¹
-      rw [dif_pos hj']
+      rw [dite_eq_left hj']
       exact bitLaw_singleton _
     _ = ((2 : ℝ≥0∞)⁻¹) ^ n := by simp
 
 private theorem event_eq_union (n : ℕ) (S : Finset (Fin n → Bool)) :
     event n S = ⋃ w ∈ S, cylinder w := by
   ext x
-  simp only [event, Set.mem_setOf_eq, Set.mem_iUnion, cylinder]
+  simp only [event, Set.mem_ofPred_eq, Set.mem_iUnion, cylinder]
   constructor
   · intro hx
     exact ⟨pfx x n, hx, fun _ => rfl⟩
@@ -181,7 +183,7 @@ theorem avoidAll_of_tsum_lt_one
       fairLaw (⋃ n, E n) ≤ ∑' n, fairLaw (E n) :=
         measure_iUnion_le E
       _ ≤ ∑' n, ENNReal.ofReal (fraction (N n) (Bad n)) :=
-        ENNReal.tsum_le_tsum (fun n => event_mass_le (N n) (Bad n))
+        tsum_le_tsum (fun n => event_mass_le (N n) (Bad n))
       _ = ENNReal.ofReal (∑' n, fraction (N n) (Bad n)) :=
         (ENNReal.ofReal_tsum_of_nonneg
           (fun n => fraction_nonneg (N n) (Bad n)) hsum).symm
@@ -250,7 +252,7 @@ theorem avoidBeyondCutoffs
         measure_iUnion_le _
       _ ≤ ∑' n, ENNReal.ofReal
           (fraction (N i (n + cutoff i)) (Bad i (n + cutoff i))) :=
-        ENNReal.tsum_le_tsum (fun n =>
+        tsum_le_tsum (fun n =>
           event_mass_le (N i (n + cutoff i)) (Bad i (n + cutoff i)))
       _ = ENNReal.ofReal
           (∑' n, fraction (N i (n + cutoff i)) (Bad i (n + cutoff i))) :=
@@ -265,7 +267,7 @@ theorem avoidBeyondCutoffs
       fairLaw (⋃ i, E i) ≤ ∑' i, fairLaw (E i) :=
         measure_iUnion_le E
       _ ≤ ∑' i, ENNReal.ofReal (quota i) :=
-        ENNReal.tsum_le_tsum hmass
+        tsum_le_tsum hmass
       _ = ENNReal.ofReal (∑' i, quota i) :=
         (ENNReal.ofReal_tsum_of_nonneg quota_nonneg quota_summable).symm
       _ = ENNReal.ofReal (1 / 2 : ℝ) := by rw [quota_tsum]

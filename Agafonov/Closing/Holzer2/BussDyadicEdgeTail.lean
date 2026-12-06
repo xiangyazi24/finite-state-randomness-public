@@ -1,9 +1,11 @@
-import Agafonov.Closing.Holzer2.BussEdgeRun
-import Agafonov.Closing.Holzer2.BussEdgeTarget
-import Agafonov.Closing.Holzer2.BussDyadicDispatch
-import Agafonov.Closing.Holzer2.BussDyadicProjection
-import Agafonov.Closing.Holzer2.BussMountedAddressDecode
-import Agafonov.Closing.Holzer2.BussSymbolTail
+module
+public import Agafonov.Closing.Holzer2.BussEdgeRun
+public import Agafonov.Closing.Holzer2.BussEdgeTarget
+public import Agafonov.Closing.Holzer2.BussDyadicDispatch
+public import Agafonov.Closing.Holzer2.BussDyadicProjection
+public import Agafonov.Closing.Holzer2.BussMountedAddressDecode
+public import Agafonov.Closing.Holzer2.BussSymbolTail
+@[expose] public section
 
 /-!
 # Finite-control evaluation after symbol dispatch
@@ -126,7 +128,7 @@ theorem bussDyadicSymbolTail_run {k q : ℕ} (M : HolzerMachine Bool k q) (det :
       change _ = candidate ↔
         (layerGapCode (layerGapIndicator (bussDyadicEdgeFn M det w row col hr phase shift)))[rem.val]? = candidate
       unfold bussDyadicEdgeFn dyadicEdgeAt
-      rewrite [dif_pos hv]
+      rewrite [dite_eq_left hv]
       have hphase : before.data.2.phase = phase := rfl
       have hslot0 : slots 0 = ⟨bussLowValue row, hr⟩ := rfl
       have hslot1 : slots 1 = ⟨v, hv⟩ := rfl

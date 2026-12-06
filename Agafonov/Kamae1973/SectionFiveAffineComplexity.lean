@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SectionFiveMechanicalLanguage
-import Agafonov.Kamae1973.SectionFiveLinearComplexity
+module
+public import Agafonov.Kamae1973.SectionFiveMechanicalLanguage
+public import Agafonov.Kamae1973.SectionFiveLinearComplexity
+@[expose] public section
 
 /-!
 # Factor complexity of affine-floor selectors
@@ -62,7 +64,7 @@ private theorem mechanicalWord_eq_phase
       mechanicalWord a (mechanicalPhase t) n := by
   unfold mechanicalPhase
   by_cases h : Int.fract t = 0
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     have ht : t = (⌊t⌋ : ℝ) := by
       calc
         t = (⌊t⌋ : ℝ) + Int.fract t :=
@@ -78,7 +80,7 @@ private theorem mechanicalWord_eq_phase
       mechanicalWord a t n = mechanicalWord a 0 n := hzero
       _ = mechanicalWord a 1 n := by
         simpa using (mechanicalWord_add_one a 0 n).symm
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     exact mechanicalWord_eq_fract a t n
 
 /-- The affine-floor range indicator has at most ⌈c⌉₊ exceptional

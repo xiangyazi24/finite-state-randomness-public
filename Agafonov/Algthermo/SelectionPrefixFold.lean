@@ -1,6 +1,8 @@
-import Init.Data.List.OfFn
-import Init.Data.List.Nat.TakeDrop
-import Init.Data.List.Lemmas
+module
+public import Init.Data.List.OfFn
+public import Init.Data.List.Nat.TakeDrop
+public import Init.Data.List.Lemmas
+@[expose] public section
 
 /-! Prefix-defined selection is a left-to-right fold. A prefix after which
 every decision restarts can be split off without changing later selections. -/

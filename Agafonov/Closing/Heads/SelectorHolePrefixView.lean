@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorHoleRoots
-import Agafonov.Closing.Heads.CorridorPhysicalHole
+module
+public import Agafonov.Closing.Heads.SelectorHoleRoots
+public import Agafonov.Closing.Heads.CorridorPhysicalHole
+@[expose] public section
 
 /-!
 # The exterior old view of a fixed adaptive copy block
@@ -40,7 +42,7 @@ theorem selectorStageReplaySchedule_earlier {q : ℕ} (R : SelectionRule 2 1 (Fi
   let F := adaptiveFlag R x
   let r := retained F n
   have hcount := retainedMonotone F (Nat.succ_le_of_lt hnt)
-  rw [retained_succ,if_pos hf] at hcount
+  rw [retained_succ,ite_eq_left hf] at hcount
   unfold selectorStageReplaySchedule at hj
   split at hj
   next h =>

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformIntervalFormula
+module
+public import Agafonov.Holzer.UniformIntervalFormula
+@[expose] public section
 
 /-!
 # Numerical cursors of the interval formula
@@ -125,22 +127,22 @@ theorem curMatch_icur (S : CWStreamSpec) (n : ℕ) (E : CurEnv) (hE : CurEnvOk S
   cases h with
   | zero =>
       unfold icurN cwIntervalCursor
-      rw [if_pos (Or.inl rfl)]
+      rw [ite_eq_left (Or.inl rfl)]
       exact hE.leaf_eq a len s r
   | succ h =>
       by_cases hs : len ≤ 1
       · rw [show cwIntervalCursor S n (h + 1) a len s r =
             CWFormulaCursor.atom (cwLeafAtom S n a len s r) by
-              simp only [cwIntervalCursor, if_pos hs]]
+              simp only [cwIntervalCursor, ite_eq_left hs]]
         unfold icurN
-        rw [if_pos (Or.inr hs)]
+        rw [ite_eq_left (Or.inr hs)]
         exact hE.leaf_eq a len s r
       · have hn : ¬ (h + 1 = 0 ∨ len ≤ 1) := by omega
         rw [show cwIntervalCursor S n (h + 1) a len s r =
             CWFormulaCursor.midChain h a len s r (cwSlots S.b) by
-              simp only [cwIntervalCursor, if_neg hs]]
+              simp only [cwIntervalCursor, ite_eq_right hs]]
         unfold icurN
-        rw [if_neg hn]
+        rw [ite_eq_right hn]
         refine ⟨rfl, Nat.add_sub_cancel h 1, rfl, rfl, rfl, rfl, ?_⟩
         exact List.drop_zero.symm
 

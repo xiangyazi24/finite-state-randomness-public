@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Data.Finset.Card
+module
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 /-!
 # Entropy controlled by a code-measurable bad event

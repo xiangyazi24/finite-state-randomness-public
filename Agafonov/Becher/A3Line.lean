@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3Balance
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+module
+public import Agafonov.Becher.A3Balance
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+@[expose] public section
 
 /-!
 # Line schedules and universal fairness
@@ -179,7 +181,7 @@ theorem line_adj_project (M : CompleteDriver a b Q)
 theorem line_reaches_project (M : CompleteDriver a b Q)
     {o r : Option M.LegalEdge} (h : M.line.Reaches o r) :
     M.Reaches (M.lineControl o) (M.lineControl r) :=
-  Relation.ReflTransGen.lift M.lineControl (fun _ _ h => M.line_adj_project h) h
+  Relation.ReflTransGen.lift M.lineControl (fun _ _ h => M.line_adj_project h) _ _ h
 
 theorem line_lift_adj (M : CompleteDriver a b Q)
     (o : Option M.LegalEdge) {p : Q} (h : M.Adj (M.lineControl o) p) :
@@ -236,20 +238,20 @@ theorem line_kernel_fiber (M : CompleteDriver a b Q) [Fintype M.LegalEdge]
       intro r _
       rw [M.line.kernel_letter_sum, M.line_degree]
       by_cases h : M.lineControl r = p
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         apply Finset.sum_congr rfl
         intro c _
         by_cases hc : M.line.target o c = some r
         · have hboth : M.lineControl r = p ∧ M.line.target o c = some r := ⟨h,hc⟩
-          rw [if_pos hc, if_pos hboth]
+          rw [ite_eq_left hc, ite_eq_left hboth]
         · have hboth : ¬ (M.lineControl r = p ∧ M.line.target o c = some r) :=
             fun he => hc he.2
-          rw [if_neg hc, if_neg hboth]
-      · rw [if_neg h]
+          rw [ite_eq_right hc, ite_eq_right hboth]
+      · rw [ite_eq_right h]
         symm
         apply Finset.sum_eq_zero
         intro c _
-        exact if_neg (fun he => h he.1)
+        exact ite_eq_right (fun he => h he.1)
     _ = ∑ c : Fin a ⊕ Fin b, ∑ r : Option M.LegalEdge,
         (if M.lineControl r = p ∧ M.line.target o c = some r
           then (M.degree (M.lineControl o) : ℝ)⁻¹ else 0) := Finset.sum_comm
@@ -300,7 +302,7 @@ theorem line_push_stationary (M : CompleteDriver a b Q)
       rw [Finset.sum_eq_single (M.lineControl o)]
       · simp
       · intro p _ hp
-        exact if_neg (Ne.symm hp)
+        exact ite_eq_right (Ne.symm hp)
       · simp
     _ = ∑ o : Option M.LegalEdge, ∑ r : Option M.LegalEdge,
         (if M.lineControl r = q then w o * M.line.kernel o r else 0) := by
@@ -316,7 +318,7 @@ theorem line_push_stationary (M : CompleteDriver a b Q)
       apply Finset.sum_congr rfl
       intro r _
       by_cases h : M.lineControl r = q
-      · simp only [if_pos h]
+      · simp only [ite_eq_left h]
         exact congrFun hw r
       · simp [h]
 
@@ -347,15 +349,15 @@ theorem line_push_law (M : CompleteDriver a b Q)
     unfold linePush
     have hle := Finset.single_le_sum (fun r _ => hnonneg p r)
       (Finset.mem_univ o)
-    rw [if_pos he] at hle
+    rw [ite_eq_left he] at hle
     exact (hw.2.1 o ho).trans_le hle
   · intro p hp
     unfold linePush
     apply Finset.sum_eq_zero
     intro o _
     by_cases he : M.lineControl o = p
-    · rw [if_pos he, hw.2.2 o (fun ho => hp ⟨o,ho,he⟩)]
-    · exact if_neg he
+    · rw [ite_eq_left he, hw.2.2 o (fun ho => hp ⟨o,ho,he⟩)]
+    · exact ite_eq_right he
 
 theorem line_stationary_edge (M : CompleteDriver a b Q)
     [Fintype M.LegalEdge] (w : Option M.LegalEdge → ℝ)
@@ -402,7 +404,7 @@ def positiveAlphabetLineWeightStatement : Prop := by
 theorem positiveAlphabetLineWeight_holds : positiveAlphabetLineWeightStatement := by
   classical
   intro a b ha' hb' q M
-  letI : Fintype M.LegalEdge := Fintype.ofFinite _
+  let : Fintype M.LegalEdge := Fintype.ofFinite _
   change ∀ (π : Fin q → ℝ) (le : Option M.LegalEdge → ℝ),
     M.ComponentWeight π → M.line.ComponentWeight le →
     le none = 0 ∧ ∀ e : M.LegalEdge,
@@ -439,7 +441,7 @@ theorem positiveAlphabetLineWeight_holds : positiveAlphabetLineWeightStatement :
       rw [huniq] at hstation
       change (if some e ∈ D then le (some e) else 0) =
         (if e.1.1 ∈ C then π e.1.1 else 0) / (M.degree e.1.1 : ℝ) at hstation
-      rwa [if_pos heD, if_pos hs] at hstation
+      rwa [ite_eq_left heD, ite_eq_left hs] at hstation
     · have hn : ¬ ∃ C, M.ClosedClass C ∧ e.1.1 ∈ C := by
         rintro ⟨C,hC,hsrc⟩
         exact he (M.edge_in_line_class C hC e hsrc)

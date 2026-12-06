@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.QueuePass
+module
+public import Agafonov.Closing.StorGibbs.QueuePass
+@[expose] public section
 
 /-!
 # Two-stack capture and transfer
@@ -26,8 +28,8 @@ inductive ReplayPhase
 /-- The flag tells which physical stack supplies the cells for the pass. -/
 abbrev ReplayState := Bool × ReplayPhase
 
-private def replayStateCode : ReplayState ≃ Fin (Fintype.card ReplayState) := Fintype.equivFin _
-private def replayCellCode : ReplayCell ≃ Fin (Fintype.card ReplayCell) := Fintype.equivFin _
+def replayStateCode : ReplayState ≃ Fin (Fintype.card ReplayState) := Fintype.equivFin _
+def replayCellCode : ReplayCell ≃ Fin (Fintype.card ReplayCell) := Fintype.equivFin _
 
 /-- A dummy on a stack needs a capture position tag. -/
 def stackClockCell (tag : PassTag) : ReplayCell := (queueClockCell tag, false)
@@ -101,7 +103,7 @@ theorem stackPass_advance (side : Bool) (p : ReplayPhase) (src dst : List Replay
       Equiv.symm_apply_apply, List.map_nil, List.map_cons, List.head?_nil, List.head?_cons,
       Option.map_none, Option.map_some, Option.isNone_none, Option.isNone_some,
       Option.toList_none, Option.toList_some, List.tail_nil, List.tail_cons,
-      Bool.false_eq_true, if_false, if_true, List.append_nil, List.map_append] <;>
+      Bool.false_eq_true, ite_false, ite_true, List.append_nil, List.map_append] <;>
     split <;> simp_all [List.append_assoc]
 
 /-- The wager agrees with the direction-neutral pass description. -/

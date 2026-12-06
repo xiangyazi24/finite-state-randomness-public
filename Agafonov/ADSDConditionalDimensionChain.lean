@@ -1,4 +1,6 @@
-import Agafonov.ADSDSupportedDimensionBaseline
+module
+public import Agafonov.ADSDSupportedDimensionBaseline
+@[expose] public section
 
 /-!
 # The conditional finite-state dimension chain

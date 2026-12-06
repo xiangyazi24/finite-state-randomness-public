@@ -1,15 +1,17 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch33PrefixCodes
-import Agafonov.Becher.Bch33BlockMachine
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch33PrefixCodes
+public import Agafonov.Becher.Bch33BlockMachine
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Conditional coding from a joint-frequency defect
@@ -142,7 +144,7 @@ theorem exists_positive_conditional_weights {b : ℕ} (hb : 2 ≤ b)
       (∀ e a, 0 < R e a) ∧ (∀ e, ∑ a, R e a = 1) ∧
       (∑ p : Fin b × Fin b, (π p * (-Real.logb b (R p.2 p.1)))) < 1 := by
   classical
-  letI : Nonempty (Fin b) := ⟨d⟩
+  let : Nonempty (Fin b) := ⟨d⟩
   have hbR : 1 < (b : ℝ) := by exact_mod_cast (show 1 < b by omega)
   have hb0 : 0 < (b : ℝ) := zero_lt_one.trans hbR
   let w (e : Fin b) : ℝ := ∑ a, π (a, e)
@@ -164,7 +166,7 @@ theorem exists_positive_conditional_weights {b : ℕ} (hb : 2 ≤ b)
     · simp [q, hz, hb0.ne']
     · change (∑ a : Fin b, if w e = 0 then 1 / (b : ℝ)
         else π (a, e) / w e) = 1
-      simp only [if_neg hz, div_eq_mul_inv]
+      simp only [ite_eq_right hz, div_eq_mul_inv]
       rw [← Finset.sum_mul]
       change w e * (w e)⁻¹ = 1
       exact mul_inv_cancel₀ hz
@@ -177,7 +179,7 @@ theorem exists_positive_conditional_weights {b : ℕ} (hb : 2 ≤ b)
       exact le_antisymm hle (hπ (a, e))
     · change π (a, e) = w e * (if w e = 0 then 1 / (b : ℝ)
         else π (a, e) / w e)
-      rw [if_neg hz, mul_comm, div_mul_cancel₀ _ hz]
+      rw [ite_eq_right hz, mul_comm, div_mul_cancel₀ _ hz]
   have hwd : 0 < w d := by
     apply lt_of_le_of_ne (hw d)
     intro hz
@@ -493,7 +495,7 @@ private theorem conditional_ratio_lt_one {b : ℕ} (hb : 2 ≤ b)
     change (if s n = 0 then (0 : ℝ≥0∞) else
       ((blockOut k code (input2 x y) (s n)).length : ℝ≥0∞) / (s n : ℝ≥0∞)) ≤
         ENNReal.ofReal B
-    rw [if_neg (Nat.ne_of_gt hnt), ← he]
+    rw [ite_eq_right (Nat.ne_of_gt hnt), ← he]
     exact ENNReal.ofReal_le_ofReal hreal
   have hfreq : ∃ᶠ t : ℕ in atTop, v t ≤ ENNReal.ofReal B := by
     apply frequently_atTop.mpr

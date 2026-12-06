@@ -1,5 +1,7 @@
-import Agafonov.Holzer.GenPackSimulation
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.GenPackSimulation
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -50,7 +52,7 @@ theorem holzerPackFamily_power {α : Type} [Fintype α] {k : ℕ}
     holzerPackFamily a hk B ((n + 2) ^ k) = holzerPackProgram a hk (B n) := by
   unfold holzerPackFamily
   have h : ∃ m : ℕ, (m + 2) ^ k = (n + 2) ^ k := ⟨n, rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have aux (m : ℕ) (hm : (m + 2) ^ k = (n + 2) ^ k) :
       holzerPackTransport hm (holzerPackProgram a hk (B m)) =
         holzerPackProgram a hk (B n) := by
@@ -64,7 +66,7 @@ theorem holzerPackFamily_invalid {α : Type} [Fintype α] {k : ℕ}
     (h : ¬ ∃ n : ℕ, (n + 2) ^ k = N) :
     holzerPackFamily a hk B N = holzerPackReject (HolzerTupleAlphabet α k) N := by
   unfold holzerPackFamily
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 private theorem holzerPackSource_at {α : Type}
     (B : (n : ℕ) → HolzerGenProgram α n) (w : List α) {n : ℕ}

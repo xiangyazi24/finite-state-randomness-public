@@ -1,7 +1,9 @@
-import Agafonov.FSD.AccountSimulation
-import Agafonov.FSD.CompressionRecords
-import Agafonov.Becher.Bch33PrefixCodes
-import Mathlib.Data.List.Induction
+module
+public import Agafonov.FSD.AccountSimulation
+public import Agafonov.FSD.CompressionRecords
+public import Agafonov.Becher.Bch33PrefixCodes
+public import Mathlib.Data.List.Induction
+@[expose] public section
 
 /-!
 # Lossless block coding from a single account
@@ -184,17 +186,17 @@ private theorem bufferCoder_transitions (G : Gambler) (k : ℕ) (hk : 0 < k)
        (bufferCoder G k hk code).out (bufferCodeEquiv G k (q,r)) b = code q u)
   rw [ho, show t = (bufferEdge G hk code q r b).2 from hs]
   by_cases hv : v.length < k
-  · rw [if_pos hv]
-    simp only [bufferEdge, show r.word ++ [b] = v from rfl, dif_pos hv,
+  · rw [ite_eq_left hv]
+    simp only [bufferEdge, show r.word ++ [b] = v from rfl, dite_eq_left hv,
       Compressor.Buffer.word_ofWord, and_self]
-  · rw [if_neg hv]
+  · rw [ite_eq_right hv]
     have hlen : v.length = k := by
       have hr := r.word_length_lt
       have he : v.length = r.word.length + 1 := by simp only [v, List.length_append, List.length_singleton]
       omega
     refine ⟨?_, tupleOfWord v hlen, tupleOfWord_word v hlen, ?_⟩
-    · simp only [bufferEdge, show r.word ++ [b] = v from rfl, dif_neg hv]
-    · simp only [bufferEdge, show r.word ++ [b] = v from rfl, dif_neg hv]
+    · simp only [bufferEdge, show r.word ++ [b] = v from rfl, dite_eq_right hv]
+    · simp only [bufferEdge, show r.word ++ [b] = v from rfl, dite_eq_right hv]
       rfl
 
 private theorem bufferWord_short (G : Gambler) {k : ℕ} (hk : 0 < k) (C : Compressor)
@@ -222,7 +224,7 @@ private theorem bufferWord_short (G : Gambler) {k : ℕ} (hk : 0 < k) (C : Compr
     have hv : t.2.word ++ [b] = w ++ [b] := congrArg (· ++ [b]) h₂
     have hstep := hs t.1 t.2 b
     change (if (t.2.word ++ [b]).length < k then _ else _) at hstep
-    rw [hv, if_pos hw] at hstep
+    rw [hv, ite_eq_left hw] at hstep
     have heq : e.symm (t.1,t.2) = C.endStateFrom p w := e.symm_apply_apply _
     obtain ⟨hstate,hword,hout⟩ := hstep
     rw [heq] at hstate hword hout
@@ -258,7 +260,7 @@ private theorem bufferWord_complete (G : Gambler) {k : ℕ} (hk : 0 < k) (C : Co
   have heq : e.symm (t.1,t.2) = C.endStateFrom p a := e.symm_apply_apply _
   have hstep := hs t.1 t.2 b
   change (if (t.2.word ++ [b]).length < k then _ else _) at hstep
-  rw [hv, hw, if_neg (lt_irrefl k)] at hstep
+  rw [hv, hw, ite_eq_right (lt_irrefl k)] at hstep
   obtain ⟨hstate,v,hv',hout⟩ := hstep
   rw [heq, h₁] at hstate hout
   have huv : v = u := List.ofFn_injective hv'
@@ -277,7 +279,7 @@ private theorem bufferCode_injective (G : Gambler) {k : ℕ} (hk : 0 < k) (C : C
     Function.Injective (C.runFrom (e.symm (q, Compressor.emptyBuffer hk))) := by
   intro w v
   induction hw : w.length using Nat.strong_induction_on generalizing w v q with
-  | h n ih =>
+  | ind n ih =>
     intro he
     let p := e.symm (q, Compressor.emptyBuffer hk)
     have ho : C.outputFrom p w = C.outputFrom p v := congrArg Prod.fst he
@@ -360,10 +362,7 @@ theorem gamblerCompressorConstruction_holds : gamblerCompressorConstructionState
     rw [hnil, List.length_nil] at hlen
     omega
   refine ⟨C, ⟨e,code,hstart,hf,hl,hs⟩, ?_⟩
-  have hp : C.start = e.symm (G.start, Compressor.emptyBuffer hk) := by
-    rw [← hstart, Equiv.symm_apply_apply]
   unfold Compressor.IL
-  rw [hp]
   exact bufferCode_injective G hk C e code hf hn hs G.start
 
 private theorem code_cost_le (G : Gambler) (h : G.accounts = 1) (hG : G.nonvanishing)
@@ -414,7 +413,7 @@ private theorem bufferCode_output_bound (G : Gambler) (h : G.accounts = 1) (hG :
   let j := G.sole h
   change _ ≤ s * w.length - Real.logb 2 (G.multiplier j q w : ℝ)
   induction hw : w.length using Nat.strong_induction_on generalizing w q with
-  | h n ih =>
+  | ind n ih =>
     have hwcast : (w.length : ℝ) = n := by exact_mod_cast hw
     by_cases hshort : w.length < k
     · rw [(bufferWord_short G hk C e code hs q w hshort).2.2, List.length_nil, Nat.cast_zero]

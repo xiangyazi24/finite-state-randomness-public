@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg2.StationaryEncoding
-import Init.Data.Nat.ToString
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Closing.Bcg2.StationaryEncoding
+public import Init.Data.Nat.ToString
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Bit length of the canonical stationary query
@@ -97,7 +99,13 @@ private theorem integerTerms_size {n : ℕ} (p : T36Poly n) :
       rw [pow_two]
       exact Nat.mul_le_mul_left _ h
   | var i =>
-    have h1 : (Term.const 1).toData.size ≤ 20 := constant_size 1
+    have hbytes : (Bcg.naturalBytes 1).length = 2 := by
+      simp [Bcg.naturalBytes, Nat.toDigits_of_lt_base (show 1 < 2 by decide)]
+    have h1 : (Term.const 1).toData.size ≤ 20 := by
+      have h := constant_size 1
+      change (Term.const 1).toData.size ≤ 12 + 4 * (Bcg.naturalBytes 1).length at h
+      rw [hbytes] at h
+      exact h
     constructor
     · simp only [integerTerms, Bcg.polynomialBytes, List.length_cons, List.length_append,
         List.length_replicate, List.length_nil]
@@ -129,7 +137,13 @@ private theorem integerTerms_size {n : ℕ} (p : T36Poly n) :
   | neg p ih =>
     obtain ⟨hd, hn⟩ := ih
     have hp := polynomialBytes_pos p
-    have hc : (Term.const (-1)).toData.size ≤ 20 := constant_size (-1)
+    have hbytes : (Bcg.naturalBytes 1).length = 2 := by
+      simp [Bcg.naturalBytes, Nat.toDigits_of_lt_base (show 1 < 2 by decide)]
+    have hc : (Term.const (-1)).toData.size ≤ 20 := by
+      have h := constant_size (-1)
+      change (Term.const (-1)).toData.size ≤ 12 + 4 * (Bcg.naturalBytes 1).length at h
+      rw [hbytes] at h
+      exact h
     simp only [integerTerms, Bcg.polynomialBytes, List.length_cons, term_mul_size]
     constructor
     · omega

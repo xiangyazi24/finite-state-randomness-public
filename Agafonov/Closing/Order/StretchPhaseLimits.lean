@@ -1,6 +1,8 @@
-import Agafonov.Closing.Order.StretchEmpiricalLaws
-import Agafonov.Closing.Order.StretchConditionalLaws
-import Agafonov.Closing.Order.StretchPhases
+module
+public import Agafonov.Closing.Order.StretchEmpiricalLaws
+public import Agafonov.Closing.Order.StretchConditionalLaws
+public import Agafonov.Closing.Order.StretchPhases
+@[expose] public section
 
 /-!
 # Phase marginals of stretched samples
@@ -110,7 +112,7 @@ theorem stretch_phase_source_factor {D : Finset ℕ} (hOne : 1 ∈ D) (hd : ∀ 
           @ite ℝ (a' = a ∧ z.1 = u) (Classical.propDecidable _) (p (a', z)) 0) = _
         by_cases ha : a' = a
         · subst a'
-          rw [if_pos rfl, Fintype.sum_prod_type]
+          rw [ite_eq_left rfl, Fintype.sum_prod_type]
           calc
             _ = ∑ u' : X, if u' = u then ∑ v : Y, p (a, (u, v)) else 0 := by
               apply Finset.sum_congr rfl
@@ -121,12 +123,12 @@ theorem stretch_phase_source_factor {D : Finset ℕ} (hOne : 1 ∈ D) (hd : ∀ 
               · subst u'
                 simp
               · simp [hu]
-            _ = _ := by rw [Finset.sum_ite_eq', if_pos (Finset.mem_univ u)]
+            _ = _ := by rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ u)]
         · simp [ha]
-      _ = _ := by rw [Finset.sum_ite_eq', if_pos (Finset.mem_univ a)]
+      _ = _ := by rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ a)]
   rw [hsource_sum] at HU
   rw [stretch_phase_event_sum p (fun j => j = a), Finset.sum_ite_eq',
-    if_pos (Finset.mem_univ a), mul_one] at HP
+    ite_eq_left (Finset.mem_univ a), mul_one] at HP
   exact HU.trans (congrArg (· * w u) HP.symm)
 
 /-- One positive stretch of size a is active on a fraction 1/a of

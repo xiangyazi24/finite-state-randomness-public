@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.NullKernelBlockTests
-import Mathlib.Data.Nat.ModEq
+module
+public import Agafonov.Algthermo.NullKernelBlockTests
+public import Mathlib.Data.Nat.ModEq
+@[expose] public section
 
 /-!
 # Ordinary normality with periodic masks
@@ -24,7 +26,7 @@ private theorem thresholdRead_short (z : ℕ → Bool) (s n : ℕ) (h : n < s+1)
   have hl : (n : ℚ) < ((s+1 : ℕ) : ℚ) := by exact_mod_cast h
   have hneg := not_le_of_gt (sub_neg.mpr hl)
   unfold pastRead
-  simp only [thresholdForm, one_mul, ← sub_eq_add_neg, hneg, false_and, and_false, if_false]
+  simp only [thresholdForm, one_mul, ← sub_eq_add_neg, hneg, false_and, and_false, ite_false]
 
 private theorem thresholdRead_long (z : ℕ → Bool) (s n : ℕ) (h : s+1 ≤ n) :
     pastRead z (thresholdForm s) n = some (z (n-(s+1))) := by
@@ -213,7 +215,7 @@ theorem affineOrthogonal_of_eventually_periodic (z : ℕ → Bool)
   classical
   intro b hb x hx r k f g hf u v hzero
   by_cases hr : 0 < r
-  · letI : Nonempty (Fin r) := ⟨⟨0,hr⟩⟩
+  · let : Nonempty (Fin r) := ⟨⟨0,hr⟩⟩
     let A (t : ℕ) := u (fun i => x ((f i).cell t)) * v (fun i => z ((g i).cell t))
     change Tendsto (scalarCesaro A) atTop (𝓝 0)
     let C := ∑ w : Fin r → Fin b, |u w|

@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.HiddenSupport
-import Agafonov.Closing.StorGibbs.FirstEntrance
-import Agafonov.Closing.StorGibbs.EmissionMarginals
+module
+public import Agafonov.Closing.StorGibbs.HiddenSupport
+public import Agafonov.Closing.StorGibbs.FirstEntrance
+public import Agafonov.Closing.StorGibbs.EmissionMarginals
+@[expose] public section
 
 /-!
 # Uniform escape of the transient hidden path weights
@@ -98,7 +100,7 @@ theorem outsideRows_uniform_pow {d : ℕ} (P : Matrix (Fin d) (Fin d) ℝ)
     have hrows (k : Fin d) : (∑ j, T k j) = if k ∈ S then 0 else 1 := by
       by_cases hk : k ∈ S
       · simp [T,outsideRows_apply,hk]
-      · simp only [T,outsideRows_apply,hk,if_false]
+      · simp only [T,outsideRows_apply,hk,ite_false]
         exact Matrix.sum_row_of_mem_rowStochastic hP k
     simp_rw [hrows, mul_ite, mul_zero, mul_one]
     let C := Finset.univ.filter fun k : Fin d => k ∉ S

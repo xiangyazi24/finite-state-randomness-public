@@ -1,10 +1,12 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Oracle coding of a transducer output
@@ -29,11 +31,11 @@ open scoped ENNReal
 
 noncomputable section
 
-private def ocUnary {b : ℕ} (M : Transducer b 1) (p : Fin M.size)
+def ocUnary {b : ℕ} (M : Transducer b 1) (p : Fin M.size)
     (a : Fin b) : Option (Fin M.size × List (Fin b)) :=
   M.step p (fun _ => a)
 
-private def ocCap {b : ℕ} (M : Transducer b 1) : ℕ :=
+def ocCap {b : ℕ} (M : Transducer b 1) : ℕ :=
   (Finset.univ : Finset (Fin M.size × Fin b)).sup
     (fun pa => ((ocUnary M pa.1 pa.2).map (fun r => r.2.length)).getD 0)
 
@@ -48,9 +50,9 @@ private theorem oc_emission_bound {b : ℕ} (M : Transducer b 1)
   rw [h] at H
   exact H
 
-private abbrev OCBuffer (b L : ℕ) := {l : List (Fin b) // l.length ≤ L}
+abbrev OCBuffer (b L : ℕ) := {l : List (Fin b) // l.length ≤ L}
 
-private instance ocBufferFintype (b L : ℕ) : Fintype (OCBuffer b L) :=
+local instance ocBufferFintype (b L : ℕ) : Fintype (OCBuffer b L) :=
   Fintype.ofInjective (fun l : OCBuffer b L => fun i : Fin L => l.val[i.val]?) (by
     intro l l' he
     apply Subtype.ext
@@ -62,25 +64,25 @@ private instance ocBufferFintype (b L : ℕ) : Fintype (OCBuffer b L) :=
       have hl' := l'.property
       rw [getElem?_neg l.val i (by omega), getElem?_neg l'.val i (by omega)])
 
-private def ocTail {b L : ℕ} (l : OCBuffer b L) : OCBuffer b L :=
+def ocTail {b L : ℕ} (l : OCBuffer b L) : OCBuffer b L :=
   ⟨l.val.tail, by
     have h := l.property
     rw [List.length_tail]
     omega⟩
 
-private abbrev OCState {b : ℕ} (M : Transducer b 1) (k : ℕ) :=
+abbrev OCState {b : ℕ} (M : Transducer b 1) (k : ℕ) :=
   Fin M.size × OCBuffer b (ocCap M) × Fin (k+1)
 
-private def ocEquiv {b : ℕ} (M : Transducer b 1) (k : ℕ) :
+def ocEquiv {b : ℕ} (M : Transducer b 1) (k : ℕ) :
     OCState M k ≃ Fin (Fintype.card (OCState M k)) :=
   Fintype.equivFin _
 
-private def ocStart {b : ℕ} (M : Transducer b 1) (k : ℕ) : OCState M k :=
+def ocStart {b : ℕ} (M : Transducer b 1) (k : ℕ) : OCState M k :=
   (M.start, ⟨[], Nat.zero_le _⟩, 0)
 
-private def ocZero {b : ℕ} (hb : 0 < b) : Fin b := ⟨0,hb⟩
+def ocZero {b : ℕ} (hb : 0 < b) : Fin b := ⟨0,hb⟩
 
-private def ocTick {b : ℕ} (hb : 0 < b) (k : ℕ) (r : Fin (k+1)) :
+def ocTick {b : ℕ} (hb : 0 < b) (k : ℕ) (r : Fin (k+1)) :
     Fin (k+1) × List (Fin b) :=
   if h : r.val < k then (⟨r.val+1, by omega⟩, [])
   else (0, [ocZero hb])
@@ -90,24 +92,24 @@ private theorem oc_tick_account {b : ℕ} (hb : 0 < b) (k : ℕ)
     (h : p = (k+1)*v.length+r.val) :
     p+1 = (k+1)*(v++(ocTick hb k r).2).length+(ocTick hb k r).1.val := by
   by_cases hr : r.val < k
-  · rw [ocTick, dif_pos hr]
+  · rw [ocTick, dite_eq_left hr]
     change p+1 = (k+1)*(v++[]).length+(r.val+1)
     rw [List.append_nil]
     omega
-  · rw [ocTick, dif_neg hr]
+  · rw [ocTick, dite_eq_right hr]
     change p+1 = (k+1)*(v++[ocZero hb]).length+0
     rw [List.length_append, List.length_singleton, Nat.mul_add, Nat.mul_one]
     have hl := r.isLt
     omega
 
-private def ocRead {b : ℕ} {M : Transducer b 1} {k : ℕ} (s : OCState M k) : Fin 2 :=
+def ocRead {b : ℕ} {M : Transducer b 1} {k : ℕ} (s : OCState M k) : Fin 2 :=
   if s.2.1.val = [] then 1 else 0
 
-private def ocFilled {b : ℕ} {M : Transducer b 1} {k : ℕ} (s : OCState M k)
+def ocFilled {b : ℕ} {M : Transducer b 1} {k : ℕ} (s : OCState M k)
     (r : Fin M.size × List (Fin b)) (h : r.2.length ≤ ocCap M) : OCState M k :=
   (r.1, ⟨r.2,h⟩, s.2.2)
 
-private def ocFill {b : ℕ} (M : Transducer b 1) {k : ℕ}
+def ocFill {b : ℕ} (M : Transducer b 1) {k : ℕ}
     (s : OCState M k) (a : Fin b) : Option (OCState M k × List (Fin b)) :=
   (ocUnary M s.1 a).bind fun r =>
     if h : r.2.length ≤ ocCap M then some (ocFilled s r h, [])
@@ -117,13 +119,13 @@ private theorem oc_fill_some {b : ℕ} (M : Transducer b 1) {k : ℕ}
     (s : OCState M k) (a : Fin b) (r : Fin M.size × List (Fin b))
     (h : ocUnary M s.1 a = some r) :
     ocFill M s a = some (ocFilled s r (oc_emission_bound M s.1 a r h), []) := by
-  simp only [ocFill, h, Option.bind_some, dif_pos (oc_emission_bound M s.1 a r h)]
+  simp only [ocFill, h, Option.bind_some, dite_eq_left (oc_emission_bound M s.1 a r h)]
 
-private def ocConsumed {b : ℕ} (hb : 0 < b) {M : Transducer b 1}
+def ocConsumed {b : ℕ} (hb : 0 < b) {M : Transducer b 1}
     {k : ℕ} (s : OCState M k) : OCState M k :=
   (s.1, ocTail s.2.1, (ocTick hb k s.2.2).1)
 
-private def ocTable {b : ℕ} (hb : 0 < b) (M : Transducer b 1)
+def ocTable {b : ℕ} (hb : 0 < b) (M : Transducer b 1)
     {k : ℕ} (s : OCState M k) (a : Fin b) :
     Option (OCState M k × List (Fin b)) :=
   if s.2.1.val = [] then ocFill M s a
@@ -190,10 +192,10 @@ private theorem oc_next_empty {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k : �
     (oracleMatchMachine hb M k).next (input2 y x) (ocPack hb M k s p o v) =
       (ocFill M s (x o)).map (fun r => ocPack hb M k r.1 p (o+1) (v++r.2)) := by
   rw [oc_next_formula]
-  simp only [ocRead, if_pos he]
+  simp only [ocRead, ite_eq_left he]
   change (ocTable hb M s (x o)).map
     (fun r => ocPack hb M k r.1 p (o+1) (v++r.2)) = _
-  rw [ocTable, if_pos he]
+  rw [ocTable, ite_eq_left he]
 
 private theorem oc_next_cons {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k : ℕ)
     (y x : ℕ → Fin b) (s : OCState M k) (p o : ℕ) (v : List (Fin b))
@@ -203,14 +205,14 @@ private theorem oc_next_cons {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k : �
         (v++(ocTick hb k s.2.2).2)) else none := by
   have hne : s.2.1.val ≠ [] := by rw [he]; simp
   rw [oc_next_formula]
-  simp only [ocRead, if_neg hne]
+  simp only [ocRead, ite_eq_right hne]
   change (ocTable hb M s (y p)).map
     (fun r => ocPack hb M k r.1 (p+1) o (v++r.2)) = _
-  rw [ocTable, if_neg hne, he]
+  rw [ocTable, ite_eq_right hne, he]
   by_cases h : y p = a
-  · rw [if_pos (by simp [h]), if_pos h]
+  · rw [ite_eq_left (by simp [h]), ite_eq_left h]
     rfl
-  · rw [if_neg (by simp [Ne.symm h]), if_neg h]
+  · rw [ite_eq_right (by simp [Ne.symm h]), ite_eq_right h]
     rfl
 
 /-- Any enabled unary transition reads its single tape. It is therefore
@@ -243,7 +245,7 @@ private theorem oc_unary_next {b : ℕ} (M : Transducer b 1) (x : ℕ → Fin b)
       funext j
       have hj : j = 0 := Subsingleton.elim _ _
       subst j
-      rw [if_pos hz]
+      rw [ite_eq_left hz]
     rw [hp]
 
 private theorem oc_prefix_succ {b : ℕ} (y : ℕ → Fin b) (p : ℕ) :
@@ -255,7 +257,7 @@ private theorem oc_prefix_get {b : ℕ} (y : ℕ → Fin b) (p i : ℕ) (hi : i 
     (l : List (Fin b)) :
     (prefixList y p ++ l)[i]? = some (y i) := by
   rw [List.getElem?_append_left (by rw [prefix_length]; exact hi)]
-  simp only [prefixList, List.getElem?_ofFn, dif_pos hi]
+  simp only [prefixList, List.getElem?_ofFn, dite_eq_left hi]
 
 private theorem oc_config_some {b l : ℕ} (M : Transducer b l)
     (x : Fin l → ℕ → Fin b) (t : ℕ) (h : (M.config x t).isSome) :
@@ -348,7 +350,7 @@ private theorem oc_good_step {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k : �
   | cons a l =>
     rw [oc_next_cons hb M k y x s p o v a l hbuf] at hn
     by_cases ha : y p = a
-    · rw [if_pos ha] at hn
+    · rw [ite_eq_left ha] at hn
       have he := Option.some.inj hn
       subst c'
       refine ⟨ocConsumed hb s,p+1,o,v++(ocTick hb k s.2.2).2,d,rfl,
@@ -356,7 +358,7 @@ private theorem oc_good_step {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k : �
       change d.out = prefixList y (p+1) ++ s.2.1.val.tail
       rw [hout,hbuf,List.tail_cons,oc_prefix_succ,ha,List.append_assoc]
       rfl
-    · rw [if_neg ha] at hn
+    · rw [ite_eq_right ha] at hn
       cases hn
 
 private theorem oc_good_config {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k : ℕ)
@@ -407,10 +409,10 @@ private theorem oc_match_next {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k : �
       rfl
     have hy : d.out[p]? = some (y p) := by
       rw [hM.2 o d hd]
-      simp only [prefixList,List.getElem?_ofFn,dif_pos hp]
+      simp only [prefixList,List.getElem?_ofFn,dite_eq_left hp]
     have he := Option.some.inj (hy.symm.trans ha)
     refine ⟨ocPack hb M k (ocConsumed hb s) (p+1) o (v++(ocTick hb k s.2.2).2),?_⟩
-    rw [oc_next_cons hb M k y x s p o v a l hbuf,if_pos he]
+    rw [oc_next_cons hb M k y x s p o v a l hbuf,ite_eq_left he]
 
 private theorem oc_match_defined {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k : ℕ)
     (y x : ℕ → Fin b) (hM : M.Computes (input1 x) y) (t : ℕ) :
@@ -541,9 +543,9 @@ private theorem oc_ratioAt_bound {b : ℕ} (hb : 0 < b) (M : Transducer b 1) (k 
   obtain ⟨s,p,o,v,_d,rfl,_,_,_,_,hcount,_⟩ := oc_good_config hb M k y x t c hc
   change (if p=0 then 0 else (v.length : ℝ≥0∞)/(p : ℝ≥0∞)) ≤ _
   by_cases hp : p = 0
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     exact zero_le
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hk : k+1 ≠ 0 := by omega
     have hp' : (p : ℝ≥0∞) ≠ 0 := by exact_mod_cast hp
     have hk' : ((k+1 : ℕ) : ℝ≥0∞) ≠ 0 := by exact_mod_cast hk

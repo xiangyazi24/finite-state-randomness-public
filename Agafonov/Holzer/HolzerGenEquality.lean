@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HolzerGenConverse
+module
+public import Agafonov.Holzer.HolzerGenConverse
+@[expose] public section
 
 /-!
 # General-alphabet nonuniform branching-program characterization
@@ -17,8 +19,8 @@ theorem HolzerGenLemmaTwelveStatement_of_inclusions
       ∀ det : Bool, HolzerNuClass α k det false ⊆ HolzerGenBPClass α k det) :
     HolzerGenLemmaTwelveStatement := by
   intro α hfin hne k hk det
-  letI : Finite α := hfin
-  letI : Nonempty α := hne
+  let : Finite α := hfin
+  let : Nonempty α := hne
   exact Set.Subset.antisymm (hfwd α k hk det) (holzerGenBP_subset_nu α k hk det)
 
 end Agafonov.Holzer

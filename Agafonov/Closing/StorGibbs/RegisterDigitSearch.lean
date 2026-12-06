@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.BoundedRegisterEvaluator
+module
+public import Agafonov.Closing.StorGibbs.BoundedRegisterEvaluator
+@[expose] public section
 
 /-!
 # A terminating register program for each computable tape

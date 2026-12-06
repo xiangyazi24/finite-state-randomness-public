@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.TransientMass
-import Agafonov.Closing.StorGibbs.SmallWordMass
+module
+public import Agafonov.Closing.StorGibbs.TransientMass
+public import Agafonov.Closing.StorGibbs.SmallWordMass
+@[expose] public section
 
 /-!
 # Suppression of paths before their first closed class
@@ -72,7 +74,7 @@ theorem outside_totalEmission_genericDecay {b d : ℕ}
       totalEmission (fun a => outsideRows S (M a)) (prefixList x n) ≤
         Real.exp (-c*n) * cylinderProbability μ (prefixList x n) := by
   obtain ⟨hProb,_,φ,p,C,θ,K,_,_,_,hK,_,hG⟩ := hμ
-  letI : IsProbabilityMeasure μ := hProb
+  let : IsProbabilityMeasure μ := hProb
   let S := (closedClasses (fun i j => 0 < hiddenTransition M i j)).biUnion id
   let T := fun a => outsideRows S (M a)
   have hD : 1 ≤ K^3 := one_le_pow₀ hK

@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryDiag
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Holzer.UnaryDiag
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Numerical codes and view indices for unary tables
@@ -18,11 +20,11 @@ private theorem pow_ones_sub_one_le (x : ℕ) : 2 ^ ones x - 1 ≤ x := by
   | _ x ih =>
     rw [ones]
     by_cases hx : x % 2 = 1
-    · rw [dif_pos hx, pow_succ]
+    · rw [dite_eq_left hx, pow_succ]
       have h := ih (x / 2) (by omega)
       have hp : 1 ≤ (2 : ℕ) ^ ones (x / 2) := Nat.one_le_two_pow
       omega
-    · rw [dif_neg hx]
+    · rw [dite_eq_right hx]
       simp
 
 /-- An odd code has `codeQ e + 1` consecutive one bits at its low end. -/

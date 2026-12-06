@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.PressureWordDeficits
-import Agafonov.Algthermo.PartitionConcatenation
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.PressureWordDeficits
+public import Agafonov.Algthermo.PartitionConcatenation
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite tests of negative normal pressure

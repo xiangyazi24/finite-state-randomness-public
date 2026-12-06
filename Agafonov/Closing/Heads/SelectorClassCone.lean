@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.ClassHoldWords
-import Agafonov.Closing.Heads.StoppedSelectionWitness
+module
+public import Agafonov.Closing.Heads.ClassHoldWords
+public import Agafonov.Closing.Heads.StoppedSelectionWitness
+@[expose] public section
 
 /-!
 # Classwise movement constants for adaptive selectors
@@ -70,7 +72,7 @@ theorem selectorClass_motionConstants {q : ℕ} (R : SelectionRule 2 1 (Fin q)) 
   refine ⟨ε,T,?_⟩
   intro C hclosed hadv hhold
   have h : good C := ⟨hclosed,hadv,hhold⟩
-  simpa only [ε,T,dif_pos h] using Classical.choose_spec (Classical.choose_spec (hC C h))
+  simpa only [ε,T,dite_eq_left h] using Classical.choose_spec (Classical.choose_spec (hC C h))
 
 /-- The separated entrance vertex is determined by the physical prefix
 through the preceding cell. -/

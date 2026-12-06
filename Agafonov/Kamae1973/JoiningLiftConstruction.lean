@@ -1,10 +1,12 @@
-import Agafonov.Kamae1973.JoiningApproximation
-import Agafonov.Kamae1973.FiniteVectorBalance
-import Agafonov.Kamae1973.ErgodicBlockPainting
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.JoiningApproximation
+public import Agafonov.Kamae1973.FiniteVectorBalance
+public import Agafonov.Kamae1973.ErgodicBlockPainting
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Kamae1973
 
@@ -348,9 +350,9 @@ theorem joiningLiftCountVector_coord_bounds
   · apply Finset.sum_nonneg
     intro j _
     by_cases h : joiningLiftBlockValid H L ω.1 j
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact Nat.cast_nonneg _
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
   · calc
       (∑ j : Fin H,
           if joiningLiftBlockValid H L ω.1 j then
@@ -362,13 +364,13 @@ theorem joiningLiftCountVector_coord_bounds
             apply Finset.sum_le_sum
             intro j _
             by_cases h : joiningLiftBlockValid H L ω.1 j
-            · rw [if_pos h]
+            · rw [ite_eq_left h]
               exact Nat.cast_le.mpr
                 (pairWordInternalCount_le_of_pos L (ω.2 j)
                   (wordAt β (joiningLiftBlockStart q H L ω.1 j) L)
                   (hk := by omega)
                   ((joiningLiftWordIndexEquivFin A C r).symm t).2)
-            · rw [if_neg h]
+            · rw [ite_eq_right h]
               exact Nat.cast_nonneg _
       _ = (H : ℝ) * (L : ℝ) := by simp
 

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.BlockFamilyDefs
-import Mathlib.Order.LiminfLimsup
+module
+public import Agafonov.Kamae1973.BlockFamilyDefs
+public import Mathlib.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Kamae (1973), Theorem 4: frozen statements

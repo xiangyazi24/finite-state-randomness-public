@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Model
+module
+public import Agafonov.MultiheadLanguage.Model
+@[expose] public section
 
 /-!
 # Runs and patterns of one-way multi-head automata

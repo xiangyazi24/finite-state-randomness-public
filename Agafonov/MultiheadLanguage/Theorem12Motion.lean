@@ -1,6 +1,8 @@
-import Agafonov.MultiheadLanguage.Theorem12MotionFetch
-import Agafonov.MultiheadLanguage.Theorem12MotionGuard
-import Agafonov.MultiheadLanguage.Theorem12MotionClock
+module
+public import Agafonov.MultiheadLanguage.Theorem12MotionFetch
+public import Agafonov.MultiheadLanguage.Theorem12MotionGuard
+public import Agafonov.MultiheadLanguage.Theorem12MotionClock
+@[expose] public section
 
 /-!
 # Physical duration comparison
@@ -387,7 +389,7 @@ private theorem rewind_terminal (n : ℕ) :
   rw [Equiv.symm_apply_apply] at ha
   have hz : rewindTick () (fun i => twoWayLetter (List.replicate n ()) (twelveMotionZeroPositions i)) = none := by
     unfold rewindTick
-    exact if_pos (fun _ => rfl)
+    exact ite_eq_left (fun _ => rfl)
   rw [hz] at ha
   exact (Finset.notMem_empty _ ha).elim
 
@@ -419,20 +421,20 @@ private theorem rewind_reach (n m : ℕ) (v : Fin 3 → ℕ)
         have ht : rewindTick () (fun i => twoWayLetter (List.replicate n ()) (v i)) =
             some ((),mv) := by
           unfold rewindTick
-          rw [if_neg hnot]
+          rw [ite_eq_right hnot]
         have hmove (i : Fin 3) : TwoWayMoveAt (mv i) (v i) (r i) := by
           by_cases h : v i = 0
           · have hl := (twelveUnaryLetter_left_iff n (v i)).mpr h
             change TwoWayMoveAt
               (if twoWayLetter (List.replicate n ()) (v i) = .left then .stay else .left)
               (v i) (v i-1)
-            rw [if_pos hl,h]; rfl
+            rw [ite_eq_left hl,h]; rfl
           · have hl : twoWayLetter (List.replicate n ()) (v i) ≠ .left :=
               fun e => h ((twelveUnaryLetter_left_iff n (v i)).mp e)
             change TwoWayMoveAt
               (if twoWayLetter (List.replicate n ()) (v i) = .left then .stay else .left)
               (v i) (v i-1)
-            rw [if_neg hl]
+            rw [ite_eq_right hl]
             change v i = v i-1+1
             omega
         have hs := twelveRoutineMachine_step () (fun _ => true) rewindTick
@@ -550,7 +552,7 @@ private theorem phase_fetch_chain {α : Type} {B h q : ℕ}
       have hread : phaseReadLabel C F g j =
           ⟨PhaseSlot.fetch g i,(F g i).machine.start⟩ := by
         unfold phaseReadLabel
-        rw [dif_pos hjlt]
+        rw [dite_eq_left hjlt]
       obtain ⟨es,c,hpath,hterm,hpos,he,hide⟩ :=
         (hF g i).2 α w t x 0 v hx (Nat.zero_le _) hv htime
           (hp.2.2.2.2.2.1 i) haddr
@@ -605,7 +607,7 @@ private theorem phase_read_all {α : Type} {B h q : ℕ}
   have hlabel : phaseReadLabel C F g h =
       ⟨PhaseSlot.advance g,⟨0,by exact Nat.zero_lt_one⟩⟩ := by
     unfold phaseReadLabel
-    rw [dif_neg (Nat.lt_irrefl h)]
+    rw [dite_eq_right (Nat.lt_irrefl h)]
   have htake : (phaseFetchEvents w p t).take h = phaseFetchEvents w p t := by
     apply List.take_of_length_le
     rw [phaseFetchEvents,List.length_ofFn]
@@ -645,7 +647,7 @@ private theorem phase_tick {α : Type} {B h q : ℕ}
       some (phaseReadLabel C F (C.high c.state) 0) := by
     change (if C.equal c.state then some ⟨PhaseSlot.rewind,rewindMachine.start⟩
       else some (phaseReadLabel C F (C.high c.state) 0)) = _
-    rw [if_neg hbit]
+    rw [ite_eq_right hbit]
   have hd := G.dispatch_idle w PhaseSlot.compare c
     (phaseReadLabel C F (C.high c.state) 0) hcBound hc.2.1 hdispatch rfl
   have hd' : G.Trace w (G.pack PhaseSlot.compare c)
@@ -772,7 +774,7 @@ theorem twelveMotion_phase_exists {α : Type} {h q : ℕ}
   have hn : G.next ⟨.compare,c.state⟩ = some ⟨.rewind,rewindMachine.start⟩ := by
     change (if C.equal c.state then some ⟨PhaseSlot.rewind,rewindMachine.start⟩
       else some (phaseReadLabel C F (C.high c.state) 0)) = _
-    rw [if_pos hbit]; rfl
+    rw [ite_eq_left hbit]; rfl
   have Hd := G.dispatch_idle w PhaseSlot.compare c
     ⟨.rewind,rewindMachine.start⟩ hb hc.2.1 hn rfl
   have hw := rewind_call n c.pos hb

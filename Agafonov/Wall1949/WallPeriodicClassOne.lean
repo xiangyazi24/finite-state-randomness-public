@@ -1,12 +1,14 @@
-import Agafonov.Wall1949.WallPeriodicDigits
-import Agafonov.Wall1949.WallRealFoundations
-import Mathlib.Data.Nat.Count
-import Mathlib.Data.Int.CardIntervalMod
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallPeriodicDigits
+public import Agafonov.Wall1949.WallRealFoundations
+public import Mathlib.Data.Nat.Count
+public import Mathlib.Data.Int.CardIntervalMod
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The recurring radix word is simply normal

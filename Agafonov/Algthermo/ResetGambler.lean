@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.ResetCode
-import Agafonov.Algthermo.GamblerLikelihood
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.ResetCode
+public import Agafonov.Algthermo.GamblerLikelihood
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 ## Exact realization of a reset code
@@ -31,18 +33,18 @@ private theorem extendedCodeMass_pos {A : Type*} (K : ℕ) (mass : List A→ℝ)
     (positive : ∀ w, w.length≤K→0<mass w) (w : List A) :
     0<extendedCodeMass K mass w := by
   by_cases h : w.length≤K
-  · simp only [extendedCodeMass,if_pos h]
+  · simp only [extendedCodeMass,ite_eq_left h]
     exact positive _ h
   · simp [extendedCodeMass,h]
 
-private theorem codeWager_pos_memory {A : Type*} {K : ℕ} (mass : List A→ℝ)
+theorem codeWager_pos_memory {A : Type*} {K : ℕ} (mass : List A→ℝ)
     (positive : ∀ w, w.length≤K→0<mass w) (q : ResetMemory A K) (a : A) :
     0<codeWager mass q.val a := by
   unfold codeWager
   exact div_pos (positive _ (by simpa using Nat.succ_le_of_lt q.property))
     (positive _ (Nat.le_of_lt q.property))
 
-private theorem base_mul_code_factor (b : ℕ) (hb : 0<b) (a : Fin b) (z : ℝ) :
+theorem base_mul_code_factor (b : ℕ) (hb : 0<b) (a : Fin b) (z : ℝ) :
     (LetterDistribution.uniform b hb).prob a * ((b:ℝ)*z)=z := by
   change (b:ℝ)⁻¹*((b:ℝ)*z)=z
   rw [← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr hb.ne'),one_mul]
@@ -106,7 +108,7 @@ private theorem resetGambler_word_eq_product {b K : ℕ} (hb : 0<b) (hK : 0<K) (
     rw [ih]
     have qK : q.val.length≤K := Nat.le_of_lt q.property
     have uK : (q.val++[a]).length≤K := by simpa using Nat.succ_le_of_lt q.property
-    simp only [codeWager,extendedCodeMass,if_pos qK,if_pos uK]
+    simp only [codeWager,extendedCodeMass,ite_eq_left qK,ite_eq_left uK]
 
 /-- Within one reset window, word likelihood is the ratio of final and initial cylinder masses. -/
 theorem resetGambler_word_div {b K : ℕ} (hb : 0<b) (hK : 0<K) (mass : List (Fin b)→ℝ)
@@ -118,7 +120,7 @@ theorem resetGambler_word_div {b K : ℕ} (hb : 0<b) (hK : 0<K) (mass : List (Fi
   rw [resetGambler_word_eq_product,
     resetWagerProduct_eq_div _ (extendedCodeMass_pos K mass positive) _ _ _ inside]
   have uK : (q.val++w).length≤K := by simpa using inside
-  simp only [extendedCodeMass,if_pos uK,if_pos (Nat.le_of_lt q.property)]
+  simp only [extendedCodeMass,ite_eq_left uK,ite_eq_left (Nat.le_of_lt q.property)]
 
 private theorem resetGambler_after_full {b K : ℕ} (hb : 0<b) (hK : 0<K) (mass : List (Fin b)→ℝ)
     (positive : ∀ w, w.length≤K→0<mass w)
@@ -136,12 +138,15 @@ private theorem resetGambler_after_full {b K : ℕ} (hb : 0<b) (hK : 0<K) (mass 
     | nil =>
       change resetMemoryStep hK q a = resetInitial hK
       have e : (q.val++[a]).length=K := by simpa using full
-      simp [resetMemoryStep, e, resetInitial]
+      have hn : ¬ (q.val ++ [a]).length < K := by omega
+      exact dite_eq_right hn
     | cons a' w =>
       have enough : (q.val++[a]).length<K := by
         simp only [List.length_cons,List.length_nil,List.length_append] at full ⊢
         omega
-      rw [resetMemoryStep,dif_pos enough]
+      have hstep : resetMemoryStep hK q a = ⟨q.val ++ [a], enough⟩ := by
+        exact dite_eq_left enough
+      rw [hstep]
       apply ih
       simp only [List.length_append,List.length_cons,List.length_nil] at full ⊢
       omega

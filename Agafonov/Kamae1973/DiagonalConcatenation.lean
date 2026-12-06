@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.ErgodicApproximation
+module
+public import Agafonov.Kamae1973.ErgodicApproximation
+@[expose] public section
 
 /-!
 # Finite diagonal concatenation
@@ -368,8 +370,6 @@ theorem diagonalCuts_succ {S : Set ℕ} (hS : S.Infinite)
     (b : ℕ → ℕ → ℕ) (b0 : ℕ) (m : ℕ) :
     diagonalCuts hS b b0 (m + 1) ∈ S ∧
       b m (diagonalCuts hS b b0 m) < diagonalCuts hS b b0 (m + 1) := by
-  conv => enter [1, 1]; unfold diagonalCuts
-  conv => enter [2, 2]; unfold diagonalCuts
   exact Classical.choose_spec (hS.exists_gt (b m (diagonalCuts hS b b0 m)))
 
 end Agafonov.Kamae1973

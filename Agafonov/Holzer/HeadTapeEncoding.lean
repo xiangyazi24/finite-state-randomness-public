@@ -1,8 +1,10 @@
-import Agafonov.Holzer.HeadSpaceProgram
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.HeadSpaceProgram
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Encoding a bounded work tape in head registers
@@ -43,7 +45,7 @@ theorem headAlphabet_holds : HeadAlphabetStatement := by
   have hD (a : M.Γ) : D (E a) = a := by
     have h : ∃ b, E b = E a := ⟨a,rfl⟩
     change (if h : ∃ b, E b = E a then Classical.choose h else M.blank) = a
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact E.injective (Classical.choose_spec h)
   have hblank : E M.blank = o := Equiv.swap_apply_left _ _
   exact ⟨⟨hg,E,D,hD,congrArg (fun i : Fin g => i.val) hblank⟩⟩

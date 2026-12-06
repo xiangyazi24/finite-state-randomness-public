@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryRegs
+module
+public import Agafonov.Holzer.UnaryRegs
+@[expose] public section
 
 /-!
 # Digit primitives on counters

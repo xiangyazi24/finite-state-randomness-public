@@ -1,12 +1,14 @@
-import Agafonov.Wall1949.WallGreedyCycle
-import Agafonov.Wall1949.WallDigitExtraction
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Fin.Rev
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Wall1949.WallGreedyCycle
+public import Agafonov.Wall1949.WallDigitExtraction
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # The periodic greedy orbit
@@ -24,7 +26,7 @@ open scoped BigOperators
 
 /-- Identify the positive-order greedy modulus with the corresponding
 power of two. Wall (1949), Theorem 9. -/
-private theorem wallOrbit_modulus (n : ℕ) (hn : 1 ≤ n) :
+theorem wallOrbit_modulus (n : ℕ) (hn : 1 ≤ n) :
     2 * 2 ^ (n - 1) = 2 ^ n := by
   cases n with
   | zero => omega
@@ -83,14 +85,14 @@ theorem wallOrbitState_step (n : ℕ) (hn : 1 ≤ n) (j : ℕ) :
           wallGreedyVisited n t
     · refine ⟨⟨0, by decide⟩, ?_⟩
       have hstep := wallGreedy_step_mod n t
-      rw [if_pos hc] at hstep
+      rw [ite_eq_left hc] at hstep
       change (wallGreedy n ((j + 1) % M)).val =
         (2 * (wallGreedy n t).val + 0) % M
       rw [hindex]
       simpa only [Nat.add_zero, ← hmod] using hstep
     · refine ⟨⟨1, by decide⟩, ?_⟩
       have hstep := wallGreedy_step_mod n t
-      rw [if_neg hc] at hstep
+      rw [ite_eq_right hc] at hstep
       change (wallGreedy n ((j + 1) % M)).val =
         (2 * (wallGreedy n t).val + 1) % M
       rw [hindex]
@@ -270,7 +272,7 @@ theorem wallCycle_window_index (n : ℕ) (hn : 1 ≤ n) (j : ℕ) :
     have htn : t < n := Finset.mem_range.mp ht
     have hbit := wallOrbitState_bit_of_shift n hn j t htn
     have hexp : n - (t + 1) = n - 1 - t := by omega
-    simp only [dif_pos htn, hexp]
+    simp only [dite_eq_left htn, hexp]
     change (wallOrbitState n hn (j + t)).val / 2 ^ (n - 1) *
         2 ^ (n - 1 - t) =
       (((wallOrbitState n hn j).val / 2 ^ (n - 1 - t)) % 2) *

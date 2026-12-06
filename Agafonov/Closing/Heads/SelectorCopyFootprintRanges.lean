@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorCopyFootprint
+module
+public import Agafonov.Closing.Heads.SelectorCopyFootprint
+@[expose] public section
 
 /-!
 # The exact footprint of a selector-copy word
@@ -55,12 +57,12 @@ theorem selectorCopyQueries_eq_ranges {q : ℕ} (S : Selector (Fin 2) (Fin q)) (
     · have hs : (S.select s (u++[a])).length = (S.select s u).length+1 := by
         rw [Selector.select_append]
         simp [Selector.select,h]
-      rw [selectorCopyRoot,if_pos h,hs,List.length_append,List.length_singleton,
+      rw [selectorCopyRoot,ite_eq_left h,hs,List.length_append,List.length_singleton,
         Nat.add_sub_add_right,Finset.range_add_one,Finset.image_insert,Finset.insert_union]
     · have hs : (S.select s (u++[a])).length = (S.select s u).length := by
         rw [Selector.select_append]
         simp [Selector.select,h]
-      rw [selectorCopyRoot,if_neg h,hs,List.length_append,List.length_singleton,
+      rw [selectorCopyRoot,ite_eq_right h,hs,List.length_append,List.length_singleton,
         show u.length+1-(S.select s u).length = u.length-(S.select s u).length+1 by omega,
         Finset.range_add_one,Finset.image_insert,Finset.union_insert]
 
@@ -78,7 +80,7 @@ theorem selectorCopyQueries_even_mem {q : ℕ} (S : Selector (Fin 2) (Fin q)) (s
     (g : ℕ → ℕ) (u : List (Fin 2)) {i : ℕ} (hi : 2*i < (S.select s u).length) :
     Sum.inl (Sum.inl i) ∈ selectorCopyQueries S s g u := by
   have he : rankCopyRoot g (2*i) = Sum.inl i := by
-    rw [rankCopyRoot,if_pos (by omega : (2*i)%2 = 0)]
+    rw [rankCopyRoot,ite_eq_left (by omega : (2*i)%2 = 0)]
     congr 1
     omega
   rw [← he]

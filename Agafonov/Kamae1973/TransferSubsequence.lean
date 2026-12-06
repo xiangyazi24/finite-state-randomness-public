@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.ImageLimitProfiles
-import Agafonov.Kamae1973.LinearGrowthSpans
-import Agafonov.Kamae1973.RestrictedSubsequences
+module
+public import Agafonov.Kamae1973.ImageLimitProfiles
+public import Agafonov.Kamae1973.LinearGrowthSpans
+public import Agafonov.Kamae1973.RestrictedSubsequences
+@[expose] public section
 
 /-!
 # A common transfer subsequence

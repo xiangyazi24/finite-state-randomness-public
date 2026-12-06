@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindStageRates
-import Agafonov.RealNormality
+module
+public import Agafonov.Closing.Heads.BlindStageRates
+public import Agafonov.RealNormality
+@[expose] public section
 
 /-!
 # Prefix discrepancy tests for blind local and ordinary normality

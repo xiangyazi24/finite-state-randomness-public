@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.FiniteLawCalculus
-import Agafonov.Kamae1973.FiniteLimitUtilities
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.Pseudo.Pi
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+public import Agafonov.Kamae1973.FiniteLawCalculus
+public import Agafonov.Kamae1973.FiniteLimitUtilities
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Pseudo.Pi
+public import Mathlib.Topology.UniformSpace.HeineCantor
+@[expose] public section
 
 /-!
 # Entropy continuity on finite probability simplices

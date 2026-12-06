@@ -1,9 +1,11 @@
-import Agafonov.MultiheadUnionCapital
-import Agafonov.MultiheadGales
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadUnionCapital
+public import Agafonov.MultiheadGales
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Shifted success for a finite-state union gambler

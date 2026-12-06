@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.MirrorSelectionMachine
+module
+public import Agafonov.Algthermo.MirrorSelectionMachine
+@[expose] public section
 
 /-! The concrete real-time selector emits the macro-level selected word
 on every reflected stage, as required in Theorem 8.3. -/

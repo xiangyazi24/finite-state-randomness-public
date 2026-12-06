@@ -1,8 +1,10 @@
-import Agafonov.Holzer.BranchingProgram
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Holzer.BranchingProgram
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 namespace Agafonov.Holzer
 
@@ -104,7 +106,7 @@ theorem decodeAdviceLayerCommand_code {C : ℕ}
   have hex : ∃ c : AdviceLayerCommand C, adviceLayerCode c = adviceLayerCode command :=
     ⟨command, rfl⟩
   unfold decodeAdviceLayerCommand
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact adviceLayerCode_injective (Classical.choose_spec hex)
 
 /-- Every block not in the code image decodes to Nop. -/
@@ -114,7 +116,7 @@ theorem decodeAdviceLayerCommand_nop_of_unused {C : ℕ}
     (decodeAdviceLayerCommand bits : AdviceLayerCommand C) = .nop := by
   classical
   unfold decodeAdviceLayerCommand
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- The block size is positive. -/
 theorem adviceLayerBlockLength_pos (C : ℕ) :

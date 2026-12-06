@@ -1,6 +1,8 @@
-import Agafonov.Holzer.AdviceSquareScan
-import Agafonov.Holzer.AdviceDiUpper
-import Agafonov.Holzer.UniformStatement
+module
+public import Agafonov.Holzer.AdviceSquareScan
+public import Agafonov.Holzer.AdviceDiUpper
+public import Agafonov.Holzer.UniformStatement
+@[expose] public section
 
 /-!
 # Holzer Theorem 26, unconditional

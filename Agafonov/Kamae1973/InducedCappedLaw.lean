@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.ReturnGapMass
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
+module
+public import Agafonov.Kamae1973.ReturnGapMass
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+@[expose] public section
 
 /-!
 # The induced capped-return block law
@@ -48,9 +50,9 @@ private theorem inducedCappedRaw_eq_cap_sum (μ : BlockFamily Bool)
   intro d
   by_cases h : returnGapCapTuple L d = w
   · have hd : d ∈ returnGapCapFiber L w := h
-    simp only [if_pos h, if_pos hd]
+    simp only [ite_eq_left h, ite_eq_left hd]
   · have hd : d ∉ returnGapCapFiber L w := h
-    simp only [if_neg h, if_neg hd]
+    simp only [ite_eq_right h, ite_eq_right hd]
 
 private theorem summable_restrict_nonneg
     {α : Type*} (f : α → ℝ)
@@ -60,15 +62,15 @@ private theorem summable_restrict_nonneg
   refine Summable.of_nonneg_of_le ?_ ?_ hf
   · intro a
     by_cases ha : P a
-    · simp only [if_pos ha]
+    · simp only [ite_eq_left ha]
       exact h0 a
-    · simp only [if_neg ha]
+    · simp only [ite_eq_right ha]
       exact le_rfl
   · intro a
     by_cases ha : P a
-    · simp only [if_pos ha]
+    · simp only [ite_eq_left ha]
       exact le_rfl
-    · simp only [if_neg ha]
+    · simp only [ite_eq_right ha]
       exact h0 a
 
 private theorem returnGapMass_restrict_summable
@@ -116,8 +118,8 @@ theorem inducedCappedRaw_eq_probability_tsum
         apply tsum_congr
         intro d
         by_cases hd : d ∈ returnGapCapFiber L w
-        · simp only [if_pos hd, returnGapProbability]
-        · simp only [if_neg hd, zero_div]
+        · simp only [ite_eq_left hd, returnGapProbability]
+        · simp only [ite_eq_right hd, zero_div]
       _ = _ := tsum_div_const
   unfold inducedCappedRaw
   exact hsum.symm
@@ -135,9 +137,9 @@ theorem inducedCappedRaw_nonneg (μ : BlockFamily Bool)
   · apply tsum_nonneg
     intro d
     by_cases hd : d ∈ returnGapCapFiber L w
-    · simp only [if_pos hd]
+    · simp only [ite_eq_left hd]
       exact returnGapMass_nonneg μ d
-    · simp only [if_neg hd]
+    · simp only [ite_eq_right hd]
       exact le_rfl
   · exact hρ.le
 
@@ -304,16 +306,16 @@ private theorem cap_snoc_sum (μ : BlockFamily Bool)
     · by_cases hc : returnGapCapTuple L t (Fin.last m) = c
       · have heq : returnGapCapTuple L t = Fin.snoc w c :=
           (cap_snoc_iff L t w c).mpr ⟨hp, hc⟩
-        simp only [if_pos heq]
-        simp only [g, if_pos hc, f, if_pos hp]
+        simp only [ite_eq_left heq]
+        simp only [g, ite_eq_left hc, f, ite_eq_left hp]
       · have hne : returnGapCapTuple L t ≠ Fin.snoc w c :=
           fun h => hc ((cap_snoc_iff L t w c).mp h).2
-        simp only [if_neg hne, g, if_neg hc]
+        simp only [ite_eq_right hne, g, ite_eq_right hc]
     · have hne : returnGapCapTuple L t ≠ Fin.snoc w c :=
         fun h => hp ((cap_snoc_iff L t w c).mp h).1
       by_cases hc : returnGapCapTuple L t (Fin.last m) = c
-      · simp only [if_neg hne, g, if_pos hc, f, if_neg hp]
-      · simp only [if_neg hne, g, if_neg hc]
+      · simp only [ite_eq_right hne, g, ite_eq_left hc, f, ite_eq_right hp]
+      · simp only [ite_eq_right hne, g, ite_eq_right hc]
   calc
     (∑ c : Fin (L + 1),
       ∑' t : ReturnGapTuple (m + 1),
@@ -361,16 +363,16 @@ private theorem cap_cons_sum (μ : BlockFamily Bool)
     · by_cases hc : returnGapCapTuple L t 0 = c
       · have heq : returnGapCapTuple L t = Fin.cons c w :=
           (cap_cons_iff L t w c).mpr ⟨hp, hc⟩
-        simp only [if_pos heq]
-        simp only [g, if_pos hc, f, if_pos hp]
+        simp only [ite_eq_left heq]
+        simp only [g, ite_eq_left hc, f, ite_eq_left hp]
       · have hne : returnGapCapTuple L t ≠ Fin.cons c w :=
           fun h => hc ((cap_cons_iff L t w c).mp h).2
-        simp only [if_neg hne, g, if_neg hc]
+        simp only [ite_eq_right hne, g, ite_eq_right hc]
     · have hne : returnGapCapTuple L t ≠ Fin.cons c w :=
         fun h => hp ((cap_cons_iff L t w c).mp h).1
       by_cases hc : returnGapCapTuple L t 0 = c
-      · simp only [if_neg hne, g, if_pos hc, f, if_neg hp]
-      · simp only [if_neg hne, g, if_neg hc]
+      · simp only [ite_eq_right hne, g, ite_eq_left hc, f, ite_eq_right hp]
+      · simp only [ite_eq_right hne, g, ite_eq_right hc]
   calc
     (∑ c : Fin (L + 1),
       ∑' t : ReturnGapTuple (m + 1),
@@ -434,18 +436,18 @@ private theorem capped_snoc_tsum (μ : BlockFamily Bool)
       by_cases hd : returnGapCapTuple L d = w
       · have hd' : Fin.init (returnGapCapTuple L (e (d, r))) = w :=
           hcap.trans hd
-        simp only [if_pos hd, if_pos hd', hmass]
+        simp only [ite_eq_left hd, ite_eq_left hd', hmass]
       · have hd' : Fin.init (returnGapCapTuple L (e (d, r))) ≠ w :=
           fun h => hd (hcap.symm.trans h)
-        simp only [if_neg hd, if_neg hd']
+        simp only [ite_eq_right hd, ite_eq_right hd']
     _ = ∑' d : ReturnGapTuple m,
           if returnGapCapTuple L d = w then returnGapMass μ d else 0 := by
       apply tsum_congr
       intro d
       by_cases hd : returnGapCapTuple L d = w
-      · simp only [if_pos hd]
+      · simp only [ite_eq_left hd]
         exact returnGap_forward_tsum μ d
-      · simp only [if_neg hd, tsum_zero]
+      · simp only [ite_eq_right hd, tsum_zero]
 
 private theorem capped_cons_tsum (μ : BlockFamily Bool)
     (L m : ℕ) (w : Fin m → Fin (L + 1)) :
@@ -494,18 +496,18 @@ private theorem capped_cons_tsum (μ : BlockFamily Bool)
       by_cases hd : returnGapCapTuple L d = w
       · have hd' : Fin.tail (returnGapCapTuple L (e (d, r))) = w :=
           hcap.trans hd
-        simp only [if_pos hd, if_pos hd', hmass]
+        simp only [ite_eq_left hd, ite_eq_left hd', hmass]
       · have hd' : Fin.tail (returnGapCapTuple L (e (d, r))) ≠ w :=
           fun h => hd (hcap.symm.trans h)
-        simp only [if_neg hd, if_neg hd']
+        simp only [ite_eq_right hd, ite_eq_right hd']
     _ = ∑' d : ReturnGapTuple m,
           if returnGapCapTuple L d = w then returnGapMass μ d else 0 := by
       apply tsum_congr
       intro d
       by_cases hd : returnGapCapTuple L d = w
-      · simp only [if_pos hd]
+      · simp only [ite_eq_left hd]
         exact returnGap_backward_tsum μ d
-      · simp only [if_neg hd, tsum_zero]
+      · simp only [ite_eq_right hd, tsum_zero]
 
 /-- The forward telescoping identity gives right consistency for
 capped gaps, Kamae (1973), (4.25). -/

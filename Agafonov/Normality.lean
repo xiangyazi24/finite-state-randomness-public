@@ -1,4 +1,6 @@
-import Agafonov.Target
+module
+public import Agafonov.Target
+@[expose] public section
 
 namespace Agafonov
 variable {b : Nat} {x : Nat → Fin b}

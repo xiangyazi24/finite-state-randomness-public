@@ -1,4 +1,6 @@
-import Agafonov.PositiveGamblerRisk
+module
+public import Agafonov.PositiveGamblerRisk
+@[expose] public section
 
 /-! Joint capital/risk rates from the existing bottom-component and occupation proofs. -/
 namespace Agafonov

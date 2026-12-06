@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryRMExpr
+module
+public import Agafonov.Holzer.UnaryRMExpr
+@[expose] public section
 
 /-!
 # Straight-line assignment programs (Theorem 17, register layer)

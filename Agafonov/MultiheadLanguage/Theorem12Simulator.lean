@@ -1,8 +1,10 @@
-import Agafonov.MultiheadLanguage.Theorem12SimulatorPhases
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Sigma
+module
+public import Agafonov.MultiheadLanguage.Theorem12SimulatorPhases
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Sigma
+@[expose] public section
 /-!
 # Physical routine calls and independent finite registers
 Ďuriš, Královič and Pardubská, JCSS 114 (2020), Theorem 12.
@@ -82,7 +84,7 @@ def twelvePlace {X : Type} (e : Fin k ↪ Fin l) (u : Fin k → X) (v : Fin l �
   classical
   have he : ∃ j, e j = e i := ⟨i, rfl⟩
   unfold twelvePlace
-  rw [dif_pos he, e.injective (Classical.choose_spec he)]
+  rw [dite_eq_left he, e.injective (Classical.choose_spec he)]
 /-- Theorem 12: Placing a vector preserves the old value outside the embedding image. -/
 theorem twelve_place_miss {X : Type} (e : Fin k ↪ Fin l)
     (u : Fin k → X) (v : Fin l → X) (i : Fin l)
@@ -90,7 +92,7 @@ theorem twelve_place_miss {X : Type} (e : Fin k ↪ Fin l)
     twelvePlace e u v i = v i := by
   classical
   unfold twelvePlace
-  rw [dif_neg hi]
+  rw [dite_eq_right hi]
 def twelveExpandConfig (e : Fin k ↪ Fin l) (p : Fin l → ℕ)
     (c : Config k q) : Config l q :=
   ⟨c.state, twelvePlace e c.pos p⟩
@@ -518,11 +520,11 @@ theorem twelve_call_det (P : (s : S) → TwoWayMachine Unit k (sz s))
       | none => ∅
       | some z => {(Fintype.equivFin (TwelveCallLabel sz) z, fun _ => .stay)}) at hb'
   by_cases hn : actions.Nonempty
-  · rw [if_pos hn] at ha' hb'
+  · rw [ite_eq_left hn] at ha' hb'
     obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp ha'
     obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hb'
     rw [hP u.1 u.2 v x y hx hy]
-  · rw [if_neg hn] at ha' hb'
+  · rw [ite_eq_right hn] at ha' hb'
     cases he : cont u with
     | none => rw [he] at ha'; simp at ha'
     | some z =>
@@ -553,7 +555,7 @@ theorem twelve_call_step (P : (s : S) → TwoWayMachine Unit k (sz s))
       else match cont ⟨s,c.state⟩ with
         | none => ∅
         | some z => {(Fintype.equivFin (TwelveCallLabel sz) z, fun _ => .stay)})
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
     exact Finset.mem_image.mpr ⟨a, ha, rfl⟩
   · exact congrArg (fun j : Fin (sz s) =>
       Fintype.equivFin (TwelveCallLabel sz) ⟨s,j⟩) hstate
@@ -650,7 +652,7 @@ theorem twelve_call_return (P : (s : S) → TwoWayMachine Unit k (sz s))
       (twoWayObserve false (List.replicate n ()) c)
   rw [Equiv.symm_apply_apply]
   unfold twelveCallTable
-  rw [if_neg hn, hz]
+  rw [ite_eq_right hn, hz]
   exact Finset.mem_singleton_self _
 end Calls
 
@@ -754,8 +756,8 @@ theorem twelve_simulation_of_motion {h q : ℕ} [Fintype α]
     change (if W.emptyTag c.state then decide (Accepts false A [])
       else decide (A.halt z.1 = some true)) = true ↔ _
     by_cases hw : w = []
-    · rw [if_pos (he.mpr hw), hw, decide_eq_true_iff]
-    · rw [if_neg (fun h => hw (he.mp h)), decide_eq_true_iff]
+    · rw [ite_eq_left (he.mpr hw), hw, decide_eq_true_iff]
+    · rw [ite_eq_right (fun h => hw (he.mp h)), decide_eq_true_iff]
       obtain ⟨desc,hm,hg,hes⟩ := hseq (List.length_pos_iff.mpr hw)
       change A.halt ((es.foldl (twelveEventUpdate A) r).1) = some true ↔ _
       rw [twelve_event_filter_effect, hes]
@@ -780,7 +782,7 @@ def twelveMotionCompilerStatement : Prop :=
 theorem twelve_simulator_of_motion_compiler (hM : twelveMotionCompilerStatement) :
     twelveSimulatorStatement := by
   intro α inst h q A a hh D hA hD hcert
-  letI : Fintype α := inst
+  let : Fintype α := inst
   obtain ⟨W⟩ := hM α inst h q A a hh D hA hD hcert
   exact twelve_simulation_of_motion A a D W hA hD hcert
 

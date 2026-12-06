@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.NormalOutput
+module
+public import Agafonov.Algthermo.NormalOutput
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -98,7 +100,7 @@ theorem exists_pastContext_lt_of_pastEntropy_lt {A : Type*}
   · exact H
   · exfalso
     apply not_le_of_gt h
-    letI : Nonempty PastContext := ⟨⟨[], 1, by decide, ∅, by simp⟩⟩
+    let : Nonempty PastContext := ⟨⟨[], 1, by decide, ∅, by simp⟩⟩
     unfold pastEntropy
     apply le_ciInf
     intro C

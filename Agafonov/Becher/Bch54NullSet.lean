@@ -1,15 +1,17 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch54AcceptedRecords
-import Agafonov.Becher.Bch54RecordInjection
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Data.ENNReal.Real
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch54AcceptedRecords
+public import Agafonov.Becher.Bch54RecordInjection
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Nullity of streams compressed relative to a fixed oracle
@@ -36,7 +38,7 @@ private noncomputable def prefixFamily {b : ℕ} (C : Transducer b 2)
     (fun u => u ∈ acceptedPrefixes C y (j * (k + M)) ((j - 1) * (k + M)))
 
 /-- The cylinder event associated with a fixed deficit and a given multiple of its denominator. -/
-private def deficitEvents {b : ℕ} (C : Transducer b 2) (y : ℕ → Fin b)
+private noncomputable def deficitEvents {b : ℕ} (C : Transducer b 2) (y : ℕ → Fin b)
     (j M : ℕ) : ℕ → Set (ℕ → Fin b) :=
   fun k => prefixCylinderUnion (prefixFamily C y j M k)
 
@@ -436,13 +438,13 @@ private theorem prefixFamily_limsup_null {b : ℕ} (hb : 2 ≤ b)
     calc
       (∑' k, unifMeasure b (by omega) (deficitEvents C y j M k)) ≤
           ∑' k, ENNReal.ofReal (prefixMajorant C K j M k) :=
-        ENNReal.tsum_le_tsum (fun k =>
+        tsum_le_tsum (fun k =>
           prefixFamily_measure_le hb C y K M j hj hbound k)
       _ < ∞ := hmajorant.tsum_ofReal_lt_top
   exact MeasureTheory.measure_limsup_atTop_eq_zero htsum
 
 /-- The exceptional limsup for a fixed reciprocal deficit, with small indices excluded. -/
-private def deficitLimsup {b : ℕ} (C : Transducer b 2)
+private noncomputable def deficitLimsup {b : ℕ} (C : Transducer b 2)
     (y : ℕ → Fin b) (M j : ℕ) : Set (ℕ → Fin b) :=
   if 3 ≤ j then Filter.limsup (deficitEvents C y j M) atTop else ∅
 

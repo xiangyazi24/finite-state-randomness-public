@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FiniteWalkConcentration
-import Agafonov.Algthermo.SelectorFreeCycles
+module
+public import Agafonov.Closing.Heads.FiniteWalkConcentration
+public import Agafonov.Algthermo.SelectorFreeCycles
+@[expose] public section
 
 /-!
 # The common retained-count drift of the adaptive free graph
@@ -17,9 +19,9 @@ open scoped Classical
 
 noncomputable section
 
-private abbrev CorridorLabel := Fin 2 × Fin 2
+abbrev CorridorLabel := Fin 2 × Fin 2
 
-private def corridorLabelEquiv : CorridorLabel ≃ Fin 4 := finProdFinEquiv
+def corridorLabelEquiv : CorridorLabel ≃ Fin 4 := finProdFinEquiv
 
 private def corridorClassStep {q : ℕ} (R : SelectionRule 2 1 (Fin q)) {C : Finset (Fin q × Fin 2)}
     (hC : ClosedLetterClass (freeSelectorStep R) C) (s : C) (a : Fin 4) : C :=

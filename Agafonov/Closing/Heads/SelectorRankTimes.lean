@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorCopyFootprintRanges
+module
+public import Agafonov.Closing.Heads.SelectorCopyFootprintRanges
+@[expose] public section
 
 /-!
 # Physical stopping times of retained ranks

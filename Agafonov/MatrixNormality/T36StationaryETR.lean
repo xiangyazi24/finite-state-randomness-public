@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.T36ETRExistentialSentences
-import Agafonov.MatrixNormality.T36ETRSentenceAt
+module
+public import Agafonov.MatrixNormality.T36ETRExistentialSentences
+public import Agafonov.MatrixNormality.T36ETRSentenceAt
+@[expose] public section
 
 /-!
 # Polynomial stationary-subspace sentence for Theorem 36
@@ -28,7 +30,7 @@ theorem t36StationaryVars_count (q m : ℕ) :
         (m + (m * m + (q * m * m + q * m))) := rfl
 
 /-- A rectangular row-major index, including empty rectangles. -/
-private def t36StationaryRectIndex {r c : ℕ}
+def t36StationaryRectIndex {r c : ℕ}
     (i : Fin r) (j : Fin c) : Fin (r * c) :=
   ⟨i.val * c + j.val, by
     calc

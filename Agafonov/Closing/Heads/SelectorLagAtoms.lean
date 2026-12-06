@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.SelectorRankTimes
-import Agafonov.Closing.Heads.SelectorMiddleReplay
-import Agafonov.Closing.Heads.SelectorCopiedAtoms
+module
+public import Agafonov.Closing.Heads.SelectorRankTimes
+public import Agafonov.Closing.Heads.SelectorMiddleReplay
+public import Agafonov.Closing.Heads.SelectorCopiedAtoms
+@[expose] public section
 
 /-!
 # Conditional physical lag bands on the selector-copy tape

@@ -1,7 +1,9 @@
-import Agafonov.Closing.StorGibbs.EntranceProjection
-import Agafonov.Closing.StorGibbs.MatchingEntrance
-import Agafonov.Closing.StorGibbs.CutConvergence
-import Agafonov.Closing.StorGibbs.TransientSuppression
+module
+public import Agafonov.Closing.StorGibbs.EntranceProjection
+public import Agafonov.Closing.StorGibbs.MatchingEntrance
+public import Agafonov.Closing.StorGibbs.CutConvergence
+public import Agafonov.Closing.StorGibbs.TransientSuppression
+@[expose] public section
 
 /-!
 # Likelihood convergence for a matching class contribution
@@ -99,7 +101,7 @@ theorem classEndLikelihood_tendsto_of_match {b d : ℕ} {μ : Measure (ℕ → F
   let κ (t : ℕ) i := (α ᵥ* emissionProduct T (prefixList x t)) (classOriginal J i)
   have hμ' := hμ
   obtain ⟨hProb,_,φ,p,C,θ,K,_,_,_,hK,_,hG⟩ := hμ'
-  letI : IsProbabilityMeasure μ := hProb
+  let : IsProbabilityMeasure μ := hProb
   obtain ⟨hp,hQB⟩ := gibbsCylinderProduct b hb μ hProb φ p K hK hG
   have hp₁ (w : List (Fin b)) : P w ≤ 1 := by
     simpa only [P,cylinderProbability,ENNReal.toReal_one] using

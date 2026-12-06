@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.CylinderMarginals
-import Agafonov.Closing.StorGibbs.PrefixObservation
-import Agafonov.Closing.StorGibbs.EmissionMarginals
+module
+public import Agafonov.Closing.StorGibbs.CylinderMarginals
+public import Agafonov.Closing.StorGibbs.PrefixObservation
+public import Agafonov.Closing.StorGibbs.EmissionMarginals
+@[expose] public section
 
 /-!
 # Aligned block tilts and their finite expectations

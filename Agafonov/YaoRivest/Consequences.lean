@@ -1,7 +1,9 @@
-import Agafonov.YaoRivest.Theorem1Languages
-import Mathlib.Computability.DFA
-import Mathlib.Data.List.OfFn
-import Init.Data.List.SplitOn
+module
+public import Agafonov.YaoRivest.Theorem1Languages
+public import Mathlib.Computability.DFA
+public import Mathlib.Data.List.OfFn
+public import Init.Data.List.SplitOn
+@[expose] public section
 
 /-!
 # Consequences of the one-way multi-head hierarchy
@@ -99,7 +101,7 @@ theorem yr_lang_complement_empty_mem (k : ℕ) :
   change ([] : List Sigma3) ∉ langPal (yrThreshold k)
   intro h
   have hn := h.1
-  change 1 = 2 * (k.choose 2 + 1) at hn
+  simp only [List.splitOn_nil, List.length_singleton, yrThreshold] at hn
   omega
 
 /-- Theorem 2, including k = 1. The audit confirms the statement,
@@ -145,19 +147,23 @@ empty word. This distinguishes D8 from the full complement in D7. -/
 theorem yr_lang_mismatch_empty_not_mem :
     ([] : List Sigma3) ∉ yrLangMismatch := by
   rintro ⟨b, _, hb, _⟩
-  change 1 = 2 * b at hb
+  change (([] : List Sigma3).splitOn sep).length = 2*b at hb
+  simp only [List.splitOn_nil, List.length_singleton] at hb
   omega
 
 /-- D8 sanity check: a two-field word with different binary values
 is in the single mismatch language. -/
 theorem yr_lang_mismatch_example :
     ([0, sep, 1] : List Sigma3) ∈ yrLangMismatch := by
+  have hs : ([0, sep, 1] : List Sigma3).splitOn sep = [[0], [1]] := by
+    simp [List.splitOn_cons_eq_ite_modifyHead, sep]
   refine ⟨1, by decide, ?_, ?_⟩
   · change (([0, sep, 1] : List Sigma3).splitOn sep).length = 2 * 1
-    decide
+    simp [hs]
   · change ¬ ((([0, sep, 1] : List Sigma3).splitOn sep).length = 2 * 1 ∧
       (([0, sep, 1] : List Sigma3).splitOn sep).reverse =
         ([0, sep, 1] : List Sigma3).splitOn sep)
+    rw [hs]
     decide
 
 /-- D8 sanity check using the existing equal-length mirrored slices
@@ -332,7 +338,7 @@ theorem yr_lang_tag_empty_not_mem :
   rintro ⟨b, hb, t, u, hw, _⟩
   have hc := yr_tagged_word_field_count b hb t u
   rw [← hw] at hc
-  change 1 = 2 * b at hc
+  simp only [List.splitOn_nil, List.length_singleton] at hc
   omega
 
 /-- D9 sanity check: two fields with the same empty tag and with

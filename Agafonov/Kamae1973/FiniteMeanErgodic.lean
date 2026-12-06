@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.CylinderAverageMoments
-import Agafonov.Kamae1973.CesaroDoubleAverage
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+public import Agafonov.Kamae1973.CylinderAverageMoments
+public import Agafonov.Kamae1973.CesaroDoubleAverage
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 /-!
 # Finite-cylinder mean-ergodic equivalence

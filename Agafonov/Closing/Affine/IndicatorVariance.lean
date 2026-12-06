@@ -1,6 +1,8 @@
-import Agafonov.Closing.Affine.IndicatorEntropy
-import Agafonov.Closing.Affine.ResidualBlocks
-import Agafonov.Algthermo.BinaryContextVariance
+module
+public import Agafonov.Closing.Affine.IndicatorEntropy
+public import Agafonov.Closing.Affine.ResidualBlocks
+public import Agafonov.Algthermo.BinaryContextVariance
+@[expose] public section
 
 /-!
 # From finite-alphabet entropy to indicator variance
@@ -30,7 +32,7 @@ private theorem conditional_upperLimit_nonnegative {A C : Type*} (z : ℕ → A)
 
 /-- Affine past entropy is nonnegative for the full context infimum. -/
 theorem pastEntropy_nonnegative {A : Type*} (z : ℕ → A) : 0 ≤ pastEntropy z := by
-  letI : Nonempty PastContext := ⟨⟨[], 1, by decide, ∅, by simp⟩⟩
+  let : Nonempty PastContext := ⟨⟨[], 1, by decide, ∅, by simp⟩⟩
   exact le_ciInf (fun C => conditional_upperLimit_nonnegative z (C.observe z))
 
 private theorem pastEntropy_le_context {A : Type*} (z : ℕ → A) (C : PastContext) :

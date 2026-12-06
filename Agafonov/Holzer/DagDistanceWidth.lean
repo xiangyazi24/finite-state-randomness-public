@@ -1,5 +1,7 @@
-import Agafonov.Holzer.ArbitraryDagWidth
-import Agafonov.Holzer.ComplexityTheorems
+module
+public import Agafonov.Holzer.ArbitraryDagWidth
+public import Agafonov.Holzer.ComplexityTheorems
+@[expose] public section
 
 /-!
 # Width measured by shortest distance in a branching program
@@ -240,7 +242,7 @@ private theorem spine_reached {n : ℕ} (B : HolzerDagProgram n) (bit : Fin n)
     change (if h : (i.castSucc).val < B.size then
       nextSpine i = nextSpine ⟨i.castSucc.val,h⟩ ∨ nextSpine i = .gate ⟨i.castSucc.val,h⟩
       else nextSpine i = .node B.start)
-    rw [dif_pos (show i.castSucc.val < B.size from i.isLt)]
+    rw [dite_eq_left (show i.castSucc.val < B.size from i.isLt)]
     exact Or.inl rfl
 
 private theorem reached_at_distance {n : ℕ} (B : HolzerDagProgram n)
@@ -253,7 +255,7 @@ private theorem reached_at_distance {n : ℕ} (B : HolzerDagProgram n)
     change (if h : (i.castSucc).val < B.size then
       Slot.gate i = nextSpine ⟨i.castSucc.val,h⟩ ∨ Slot.gate i = .gate ⟨i.castSucc.val,h⟩
       else Slot.gate i = .node B.start)
-    rw [dif_pos (show i.castSucc.val < B.size from i.isLt)]
+    rw [dite_eq_left (show i.castSucc.val < B.size from i.isLt)]
     exact Or.inr rfl
   cases v with
   | spine i => exact spine_reached B bit i
@@ -364,7 +366,7 @@ private theorem actual_spine {n : ℕ} (B : HolzerDagProgram n) (bit : Fin n)
           (if x bit then Slot.gate ⟨i.castSucc.val,h⟩ else nextSpine ⟨i.castSucc.val,h⟩)
         else (if x bit then Slot.gate i else nextSpine i) = Slot.node B.start)
       have hi : i.castSucc.val < B.size := i.isLt
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
       have hsame : (⟨i.castSucc.val,hi⟩ : Fin B.size) = i := Fin.ext rfl
       rw [hsame]
     cases hb : x bit
@@ -374,7 +376,7 @@ private theorem actual_spine {n : ℕ} (B : HolzerDagProgram n) (bit : Fin n)
       apply (ih.tail hs).tail
       apply (spine_step B bit x _ _).mpr
       change nextSpine i = (if x bit then nextSpine i else reverseNode i)
-      simp only [hb, if_true]
+      simp only [hb, ite_true]
 
 private theorem actual_original_start {n : ℕ} (B : HolzerDagProgram n) (bit : Fin n)
     (x : Fin n → Bool) :
@@ -385,7 +387,7 @@ private theorem actual_original_start {n : ℕ} (B : HolzerDagProgram n) (bit : 
   change (if h : B.size < B.size then
     Slot.node B.start = (if x bit then Slot.gate ⟨B.size,h⟩ else nextSpine ⟨B.size,h⟩)
     else Slot.node B.start = Slot.node B.start)
-  rw [dif_neg (Nat.lt_irrefl _)]
+  rw [dite_eq_right (Nat.lt_irrefl _)]
 
 private theorem spine_accepts_slot {n : ℕ} (B : HolzerDagProgram n) (bit : Fin n)
     (v : Slot B.size) :
@@ -405,8 +407,7 @@ private theorem spine_accepts {n : ℕ} (B : HolzerDagProgram n) (bit : Fin n)
   constructor
   · rintro ⟨v, hv, ha⟩
     have ha' : (withSpine B bit).nodes (Slot.decode v).code = .accept := by
-      rw [Slot.code_decode]
-      exact ha
+      exact (congrArg (withSpine B bit).nodes (Slot.code_decode (m := B.size) v)).trans ha
     obtain ⟨j, hj, hj'⟩ := (spine_accepts_slot B bit _).mp ha'
     have hs := (spine_sim_sound B bit x hv).2
     rw [hj] at hs
@@ -448,12 +449,12 @@ private noncomputable def atEmpty (L : Set (List Bool)) : HolzerDagProgram 0 := 
 private theorem atEmpty_accept (L : Set (List Bool)) (v : Fin (atEmpty L).size)
     (h : [] ∈ L) : (atEmpty L).nodes v = .accept := by
   classical
-  simp only [atEmpty, if_pos h]
+  simp only [atEmpty, ite_eq_left h]
 
 private theorem atEmpty_reject (L : Set (List Bool)) (v : Fin (atEmpty L).size)
     (h : [] ∉ L) : (atEmpty L).nodes v = .reject := by
   classical
-  simp only [atEmpty, if_neg h]
+  simp only [atEmpty, ite_eq_right h]
 
 private theorem atEmpty_ordered (L : Set (List Bool)) : HolzerDagOrdered (atEmpty L) := by
   classical

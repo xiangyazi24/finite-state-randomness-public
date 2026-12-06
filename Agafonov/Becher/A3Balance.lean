@@ -1,7 +1,9 @@
-import Agafonov.Becher.A3Weights
-import Agafonov.Algthermo.AffineProbeScores
-import Agafonov.Algthermo.SelectionRanks
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Agafonov.Becher.A3Weights
+public import Agafonov.Algthermo.AffineProbeScores
+public import Agafonov.Algthermo.SelectionRanks
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Local balance and convergence of state frequencies
@@ -87,7 +89,7 @@ private theorem edge_illegal_zero (M : CompleteDriver a b Q)
       @ite ℝ (observation M x y i = (p,c)) (Classical.propDecidable _) 1 0) = 0 := by
     apply Finset.sum_eq_zero
     intro i _
-    apply if_neg
+    apply ite_eq_right
     intro h
     have h' : (M.run x y i).state = p ∧
         M.readLabel x y (M.run x y i) = c := by
@@ -109,9 +111,9 @@ theorem edgeFair_localBalanced (M : CompleteDriver a b Q)
       Tendsto (M.edgeFrequency x y p z) atTop
         (𝓝 (if M.allowed p z then L else 0)) := by
     by_cases hz : M.allowed p z
-    · rw [if_pos hz]
+    · rw [ite_eq_left hz]
       exact hL z hz
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       exact tendsto_const_nhds.congr (fun n => (edge_illegal_zero M x y p z hz n).symm)
   have hsum := tendsto_finsetSum Finset.univ (fun z _ => ht z)
   have hlim : (∑ z : Fin a ⊕ Fin b, if M.allowed p z then L else 0) =
@@ -129,7 +131,7 @@ theorem edgeFair_localBalanced (M : CompleteDriver a b Q)
   rw [hval] at h
   exact h
 
-private noncomputable def successorFrequency (M : CompleteDriver a b Q)
+noncomputable def successorFrequency (M : CompleteDriver a b Q)
     (x : ℕ → Fin a) (y : ℕ → Fin b) (q : Q) (t : ℕ) : ℝ :=
   Algthermo.frequency (fun i => (M.run x y (i+1)).state = q) t
 
@@ -203,7 +205,7 @@ theorem successor_sub_state_tendsto (M : CompleteDriver a b Q)
 
 private theorem state_simplex [Fintype Q] (M : CompleteDriver a b Q)
     (x : ℕ → Fin a) (y : ℕ → Fin b) (t : ℕ) (ht : 0 < t) :
-    (fun p => M.stateFrequency x y p t) ∈ stdSimplex ℝ Q := by
+    (fun p => M.stateFrequency x y p t) ∈ Agafonov.Closing.Migrate.probabilitySimplex Q := by
   classical
   constructor
   · intro p
@@ -223,8 +225,8 @@ theorem stationary_of_localBalanced_limit [Fintype Q] (M : CompleteDriver a b Q)
     (hπ : Tendsto (fun n p => M.stateFrequency x y p (f n)) atTop (𝓝 π)) :
     FiniteMarkov.IsStationary M.kernel π := by
   classical
-  have hsimplex : π ∈ stdSimplex ℝ Q := by
-    apply (isClosed_stdSimplex ℝ Q).mem_of_tendsto hπ
+  have hsimplex : π ∈ Agafonov.Closing.Migrate.probabilitySimplex Q := by
+    apply (Agafonov.Closing.Migrate.isClosed_probabilitySimplex Q).mem_of_tendsto hπ
     filter_upwards [hf.eventually (eventually_ge_atTop (1 : ℕ))] with n hn
     exact state_simplex M x y (f n) (by omega)
   refine ⟨hsimplex, ?_⟩
@@ -236,19 +238,19 @@ theorem stationary_of_localBalanced_limit [Fintype Q] (M : CompleteDriver a b Q)
     by_cases hc : M.allowed p c
     · change Tendsto (fun n => M.edgeFrequency x y p c (f n)) atTop
         (𝓝 (if M.allowed p c then π p / (M.degree p : ℝ) else 0))
-      rw [if_pos hc]
+      rw [ite_eq_left hc]
       have h := ((hB p c hc).comp hf).add ((hπ.apply_nhds p).div_const (M.degree p : ℝ))
       simpa only [Function.comp_apply, sub_add_cancel, zero_add] using h
     · change Tendsto (fun n => M.edgeFrequency x y p c (f n)) atTop
         (𝓝 (if M.allowed p c then π p / (M.degree p : ℝ) else 0))
-      rw [if_neg hc]
+      rw [ite_eq_right hc]
       exact tendsto_const_nhds.congr (fun n => (edge_illegal_zero M x y p c hc (f n)).symm)
   have hterm (p : Q) (c : Fin a ⊕ Fin b) :
       Tendsto (fun n => if M.target p c = some q then M.edgeFrequency x y p c (f n) else 0)
         atTop (𝓝 (if M.target p c = some q then L p c else 0)) := by
     by_cases h : M.target p c = some q
-    · simpa only [if_pos h] using hL p c
-    · simp only [if_neg h]
+    · simpa only [ite_eq_left h] using hL p c
+    · simp only [ite_eq_right h]
       exact tendsto_const_nhds
   have hsum := tendsto_finsetSum Finset.univ (fun p _ =>
     tendsto_finsetSum Finset.univ (fun c _ => hterm p c))
@@ -339,7 +341,7 @@ theorem localBalanced_enters_class [Fintype Q] (M : CompleteDriver a b Q)
     (hB : M.LocalBalanced x y) :
     ∃ C : Set Q, M.ClosedClass C ∧ ∃ T, ∀ t ≥ T, (M.run x y t).state ∈ C := by
   classical
-  obtain ⟨π, _, f, hf, hπ⟩ := (isCompact_stdSimplex ℝ Q).tendsto_subseq
+  obtain ⟨π, _, f, hf, hπ⟩ := (Agafonov.Closing.Migrate.isCompact_probabilitySimplex Q).tendsto_subseq
     (fun n => state_simplex M x y (n+1) (Nat.succ_pos n))
   let g : ℕ → ℕ := fun n => f n + 1
   have hg : Tendsto g atTop atTop := (tendsto_add_atTop_nat 1).comp hf.tendsto_atTop
@@ -382,7 +384,7 @@ theorem localBalanced_class_tendsto [Fintype Q] (M : CompleteDriver a b Q)
   apply (tendsto_add_atTop_iff_nat 1).mp
   apply Filter.tendsto_of_subseq_tendsto
   intro ns hns
-  obtain ⟨ρ, _, ms, hms, hρ⟩ := (isCompact_stdSimplex ℝ Q).tendsto_subseq
+  obtain ⟨ρ, _, ms, hms, hρ⟩ := (Agafonov.Closing.Migrate.isCompact_probabilitySimplex Q).tendsto_subseq
     (fun n => state_simplex M x y (ns n+1) (Nat.succ_pos (ns n)))
   let f : ℕ → ℕ := fun n => ns (ms n) + 1
   have hf : Tendsto f atTop atTop :=
@@ -412,7 +414,7 @@ theorem localBalanced_fair [Fintype Q] (M : CompleteDriver a b Q)
     intro p hp
     have he : ρ p = π p := by
       by_cases hmem : p ∈ C
-      · exact if_pos hmem
+      · exact ite_eq_left hmem
       · have hn : ¬ ∃ D, M.ClosedClass D ∧ p ∈ D := by
           rintro ⟨D, hD, hpD⟩
           obtain ⟨s, hs⟩ := hp
@@ -421,7 +423,7 @@ theorem localBalanced_fair [Fintype Q] (M : CompleteDriver a b Q)
           have hiD := hstay (max s T) (le_max_left _ _)
           exact hmem (M.closedClass_eq_of_mem hD hC hiD hiC ▸ hpD)
         change (if p ∈ C then π p else 0) = π p
-        rw [if_neg hmem, hπ.2 p hn]
+        rw [ite_eq_right hmem, hπ.2 p hn]
     have h := hlim.apply_nhds p
     rw [he] at h
     exact h

@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.CompactBernoulliNormality
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
+module
+public import Agafonov.Kamae1973.CompactBernoulliNormality
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
+@[expose] public section
 
 /-!
 # Countably many positive-mass metric spheres

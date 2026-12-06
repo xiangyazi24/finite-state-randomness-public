@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.AdaptiveAlphabetBalance
-import Agafonov.Closing.Heads.SelectorBlockRates
-import Agafonov.Closing.Heads.SelectorPositionClock
-import Agafonov.Closing.Heads.BlockExceptionRates
+module
+public import Agafonov.Algthermo.AdaptiveAlphabetBalance
+public import Agafonov.Closing.Heads.SelectorBlockRates
+public import Agafonov.Closing.Heads.SelectorPositionClock
+public import Agafonov.Closing.Heads.BlockExceptionRates
+@[expose] public section
 
 /-!
 # Capital on regular selector grid blocks

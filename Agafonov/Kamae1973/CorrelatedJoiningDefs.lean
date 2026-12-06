@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.Statements
+module
+public import Agafonov.Kamae1973.Statements
+@[expose] public section
 
 /-!
 # Definitions for the correlated joining (Kamae 1973, Lemma 3.1)

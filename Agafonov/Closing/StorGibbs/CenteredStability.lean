@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.FutureColumns
-import Agafonov.Closing.StorGibbs.PrefixObservation
+module
+public import Agafonov.Closing.StorGibbs.FutureColumns
+public import Agafonov.Closing.StorGibbs.PrefixObservation
+@[expose] public section
 
 /-!
 # Word-summed stability on centered future observations

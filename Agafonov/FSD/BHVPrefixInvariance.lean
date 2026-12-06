@@ -1,5 +1,7 @@
-import Agafonov.FSD.BHVLogLoss
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+public import Agafonov.FSD.BHVLogLoss
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+@[expose] public section
 
 /-!
 # Finite prefixes and predictor dimension

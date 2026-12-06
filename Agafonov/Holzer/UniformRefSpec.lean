@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformRefReg
-import Agafonov.Holzer.UniformCWStream
-import Agafonov.Holzer.UniformRegToIndexed
+module
+public import Agafonov.Holzer.UniformRefReg
+public import Agafonov.Holzer.UniformCWStream
+public import Agafonov.Holzer.UniformRegToIndexed
+@[expose] public section
 
 /-!
 # The one-query stream of a position-independent machine
@@ -100,7 +102,7 @@ theorem desc_valid_aux (M : HolzerMachine Bool k q) (n p j : ℕ) :
     · right
       refine ⟨?_, ?_, hlt _, hlt _⟩
       · simp [tagOf, zInd, lInd, hz, hl]
-      · simp only [addrOf, tagOf, zInd, lInd, hz, hl, if_true, if_false]
+      · simp only [addrOf, tagOf, zInd, lInd, hz, hl, ite_true, ite_false]
         omega
     · left
       refine ⟨?_, ?_, ?_, hlt _⟩

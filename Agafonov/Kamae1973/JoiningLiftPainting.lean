@@ -1,7 +1,9 @@
-import Agafonov.Kamae1973.JoiningLiftConstruction
-import Agafonov.Kamae1973.ErgodicPaintedSequence
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.JoiningLiftConstruction
+public import Agafonov.Kamae1973.ErgodicPaintedSequence
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite painting for the joining lift
@@ -225,7 +227,7 @@ theorem joiningLiftExpectedCount_eq_admissible_sum
             (wordAt β (joiningLiftBlockStart q H L a j) L) w
         else 0 := by
     by_cases hvalid : joiningLiftBlockValid H L a j
-    · simp only [if_pos hvalid]
+    · simp only [ite_eq_left hvalid]
       calc
         (∑ f : Fin H → Fin L → A,
           (∏ j' : Fin H, p a j' (f j')) *
@@ -406,7 +408,7 @@ theorem joiningLiftSequence_on_block
     rintro q' d rfl rfl hb hfin
     unfold joiningLiftSequence
     dsimp only
-    rw [if_pos hb]
+    rw [ite_eq_left hb]
     split_ifs with hslot
     · exact hfin hslot
     · exfalso

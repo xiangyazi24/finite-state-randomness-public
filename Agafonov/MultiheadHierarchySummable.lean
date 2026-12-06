@@ -1,15 +1,17 @@
-import Agafonov.MultiheadHierarchyCommon
-import Agafonov.MultiheadHierarchyChaining
-import Agafonov.MultiheadEventualAvoidance
-import Agafonov.MultiheadPredimension
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadHierarchyCommon
+public import Agafonov.MultiheadHierarchyChaining
+public import Agafonov.MultiheadEventualAvoidance
+public import Agafonov.MultiheadPredimension
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Geometric summability and capital decay

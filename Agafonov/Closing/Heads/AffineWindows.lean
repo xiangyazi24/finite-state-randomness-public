@@ -1,7 +1,9 @@
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Separated affine coordinates

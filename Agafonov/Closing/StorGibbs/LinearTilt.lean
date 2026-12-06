@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.TiltedEnergy
+module
+public import Agafonov.Closing.StorGibbs.TiltedEnergy
+@[expose] public section
 
 /-!
 # A positive linear block tilt

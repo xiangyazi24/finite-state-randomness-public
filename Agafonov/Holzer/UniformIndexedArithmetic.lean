@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UniformLemmaSeven
-import Agafonov.Holzer.UniformMachineReg
-import Agafonov.Holzer.UniformRegToIndexed
-import Agafonov.Holzer.UniformIndexDerive
+module
+public import Agafonov.Holzer.UniformLemmaSeven
+public import Agafonov.Holzer.UniformMachineReg
+public import Agafonov.Holzer.UniformRegToIndexed
+public import Agafonov.Holzer.UniformIndexDerive
+@[expose] public section
 
 /-!
 # Indexed arithmetic, unconditionally
@@ -38,9 +40,9 @@ theorem regComp_of_lindexed {r : ℕ} {g : (Fin r → ℕ) → ℕ} (h : LIndexe
     rw [holzerIndexQuery_tuple, ← hM] at hq
     by_cases h : HolzerUniformAccepts M
         (holzerTuple (Fin.snoc (α := fun _ => ℕ) a j : Fin (r + 1) → ℕ))
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact ⟨fun _ => hq.mp h, fun _ => one_ne_zero⟩
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact ⟨fun h0 => absurd rfl h0, fun hj => absurd (hq.mpr hj) h⟩
   unfold holzerIndexSearch
   split

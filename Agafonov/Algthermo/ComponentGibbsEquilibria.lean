@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.PressureComponentEnvelope
-import Agafonov.Algthermo.EquilibriumApproximation
-import Agafonov.Algthermo.MatrixConnectingMass
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.PressureComponentEnvelope
+public import Agafonov.Algthermo.EquilibriumApproximation
+public import Agafonov.Algthermo.MatrixConnectingMass
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Gibbs cylinder bounds and component pressure
@@ -35,7 +37,7 @@ theorem matrixMass_eq_energyExponential {b d : ℕ} (M : WeightedEdges b d)
   | nil => exact (hw rfl).elim
   | cons a w =>
       have he : M.energy .matrixProduct (a::w)=logBits (matrixMass M (a::w)) := by
-        simp only [WeightedEdges.energy,List.isEmpty_cons,Bool.false_eq_true,if_false,
+        simp only [WeightedEdges.energy,List.isEmpty_cons,Bool.false_eq_true,ite_false,
           matrixRunSize_eq_logMass]
       rw [he,two_rpow_logMass _ (matrixMass_pos M hM _)]
 

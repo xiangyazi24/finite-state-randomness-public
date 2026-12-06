@@ -1,5 +1,7 @@
-import Agafonov.GamblingConverse
-import Agafonov.SelectionGambling
+module
+public import Agafonov.GamblingConverse
+public import Agafonov.SelectionGambling
+@[expose] public section
 
 namespace Agafonov
 

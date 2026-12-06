@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.CaseOneEndpoint
-import Agafonov.MatrixNormality.SupportBottomComponent
+module
+public import Agafonov.MatrixNormality.CaseOneEndpoint
+public import Agafonov.MatrixNormality.SupportBottomComponent
+@[expose] public section
 
 /-!
 # A surviving row for Case 1

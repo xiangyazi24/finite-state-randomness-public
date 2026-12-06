@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.FiniteClassAtoms
-import Agafonov.Closing.Heads.IndependentRootTests
-import Agafonov.ResetMixtureLaw
+module
+public import Agafonov.Closing.Heads.FiniteClassAtoms
+public import Agafonov.Closing.Heads.IndependentRootTests
+public import Agafonov.ResetMixtureLaw
+@[expose] public section
 
 /-!
 # Point counts at fixed physical input times

@@ -1,7 +1,9 @@
-import Agafonov.MultiheadLanguage.Theorem8Done
-import Agafonov.MultiheadLanguage.Theorem9
-import Agafonov.MultiheadLanguage.AnBnLower
-import Agafonov.MultiheadLanguage.AnBnUpper
+module
+public import Agafonov.MultiheadLanguage.Theorem8Done
+public import Agafonov.MultiheadLanguage.Theorem9
+public import Agafonov.MultiheadLanguage.AnBnLower
+public import Agafonov.MultiheadLanguage.AnBnUpper
+@[expose] public section
 
 /-!
 # Theorem 7 of Duris, Kralovic and Pardubska

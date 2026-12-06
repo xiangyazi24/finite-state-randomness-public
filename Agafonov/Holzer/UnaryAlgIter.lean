@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgLay
+module
+public import Agafonov.Holzer.UnaryAlgLay
+@[expose] public section
 
 /-!
 # Counted loops for existential register programs (Theorem 17, register layer)

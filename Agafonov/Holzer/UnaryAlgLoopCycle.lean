@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgRound
-import Agafonov.Holzer.UnaryAlgFinAudit
-import Agafonov.Holzer.UnaryDiagCodeEx
+module
+public import Agafonov.Holzer.UnaryAlgRound
+public import Agafonov.Holzer.UnaryAlgFinAudit
+public import Agafonov.Holzer.UnaryDiagCodeEx
+@[expose] public section
 
 /-!
 # A periodic execution of the unary simulation
@@ -16,9 +18,9 @@ open Agafonov.Holzer.Sim Agafonov.Holzer.Diag
 
 variable {n : ℕ}
 
-private def stayState (n m : ℕ) : St n := (initSt n).setM m
+def stayState (n m : ℕ) : St n := (initSt n).setM m
 
-private def stayPhase : ℕ → ℕ
+def stayPhase : ℕ → ℕ
   | 0 => 0
   | j + 1 => j % 2 + 1
 
@@ -57,7 +59,7 @@ private theorem stay_step {N : ℕ} {t : Tab (n + 1)}
   rw [hact]
   change (if Legal N (fun _ => 1) (fun h => (stayState n m).lp N ((stayState n m).f h))
     then _ else none) = _
-  rw [if_pos hleg]
+  rw [ite_eq_left hleg]
   rfl
 
 private theorem stay_offset_le (t : Tab (n + 1)) (m : ℕ) :
@@ -73,19 +75,19 @@ private theorem stay_pre_iff {N m : ℕ} {t : Tab (n + 1)} {st : St n} (hq : t.q
   unfold Pre
   constructor
   · rintro (⟨hm, hc⟩ | ⟨hm, hst⟩)
-    · rw [if_pos (hPhase.mp hm)]
+    · rw [ite_eq_left (hPhase.mp hm)]
       cases hc with
       | small _ => rfl
       | anchor h _ _ => exact ((not_lt_of_ge (stay_offset_le t m)) h).elim
       | jump h _ _ _ => exact ((not_lt_of_ge (stay_offset_le t m)) h).elim
-    · rw [if_neg (fun h => hm (hPhase.mpr h))]
+    · rw [ite_eq_right (fun h => hm (hPhase.mpr h))]
       exact hst
   · intro hst
     by_cases hm : m = 2
-    · rw [if_pos hm] at hst
+    · rw [ite_eq_left hm] at hst
       subst st
       exact Or.inl ⟨hPhase.mpr hm, .small (stay_offset_le t m)⟩
-    · rw [if_neg hm] at hst
+    · rw [ite_eq_right hm] at hst
       exact Or.inr ⟨fun h => hm (hPhase.mp h), hst⟩
 
 private theorem stay_rd_iff {N : ℕ} {t : Tab (n + 1)} (hq : t.q = 1)
@@ -123,7 +125,7 @@ private theorem stay_cfg_step {N : ℕ} {t : Tab (n + 1)}
     stepS N t (0, fun _ => 1) = some (0, fun _ => 1) := by
   have hact : t.act 0 (fun _ => vw N 1) = some (0, fun _ => 1) := ha _
   have hleg : Legal N (fun _ : Fin (n + 1) => 1) (fun _ => 1) := stay_legal N _
-  simp only [stepS, hact, if_pos hleg, mvp]
+  simp only [stepS, hact, ite_eq_left hleg, mvp]
   rfl
 
 private theorem stay_run {N : ℕ} {t : Tab (n + 1)}
@@ -190,16 +192,16 @@ private theorem stayTable_ok (k : ℕ) : TabOk (stayTable k) := by
   · intro s _ s' mv h
     change (if s = 0 then some (0, fun _ => (1 : Fin 3)) else none) = some (s', mv) at h
     by_cases hs : s = 0
-    · rw [if_pos hs] at h
+    · rw [ite_eq_left hs] at h
       have hzero : 0 = s' := congrArg Prod.fst (Option.some.inj h)
       change s' < 1
       omega
-    · rw [if_neg hs] at h
+    · rw [ite_eq_right hs] at h
       cases h
   · intro s hs _
     change 1 ≤ s at hs
     change (if s = 0 then some (0, fun _ : Fin k => (1 : Fin 3)) else none) = none
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
 
 /-- For any head count in Holzer's Theorem 17, an odd diagonal code supplies
 the table hypotheses of the periodic stay execution. -/

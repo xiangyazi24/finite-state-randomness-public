@@ -1,6 +1,8 @@
-import Agafonov.FSD.SetDimension
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.FSD.SetDimension
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Bernoulli betting and frequency bounds

@@ -1,14 +1,16 @@
-import Agafonov.Kamae1973.CompactNormalityDescends
-import Mathlib.Topology.ContinuousMap.Bounded.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Pi
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Archimedean.Basic
+module
+public import Agafonov.Kamae1973.CompactNormalityDescends
+public import Mathlib.Topology.ContinuousMap.Bounded.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Pi
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Order.Archimedean.Basic
+@[expose] public section
 
 /-!
 # Uniform finite-step approximation of compact windows
@@ -160,7 +162,16 @@ theorem compactQuantizedStep_integral
       G (quantizeWindow q w) =
         ∑ u : Fin r → Fin q.size,
           (compactStepCell q r u).indicator (fun _ => G u) w := by
-    simp [compactStepCell, Set.indicator, Finset.sum_ite_eq]
+    symm
+    calc
+      _ = (compactStepCell q r (quantizeWindow q w)).indicator
+          (fun _ => G (quantizeWindow q w)) w := by
+        apply Finset.sum_eq_single (quantizeWindow q w)
+        · intro u _ hne
+          have hn : quantizeWindow q w ≠ u := Ne.symm hne
+          simp [compactStepCell, Set.indicator, hn]
+        · simp
+      _ = _ := by simp [compactStepCell, Set.indicator]
   calc
     (∫ w : Fin r → X, G (quantizeWindow q w) ∂μ) =
         ∫ w : Fin r → X,

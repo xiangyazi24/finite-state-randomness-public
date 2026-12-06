@@ -1,4 +1,6 @@
-import Agafonov.MatrixNormality.UniformWordConcentration
+module
+public import Agafonov.MatrixNormality.UniformWordConcentration
+@[expose] public section
 
 /-!
 # Elementary identities for uniform word probabilities

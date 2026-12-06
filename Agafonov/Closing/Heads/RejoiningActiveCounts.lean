@@ -1,7 +1,9 @@
-import Agafonov.AdaptiveMultihead
-import Agafonov.Closing.Heads.RejoiningWordWeights
-import Agafonov.Closing.Heads.CausalHitMoments
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+public import Agafonov.AdaptiveMultihead
+public import Agafonov.Closing.Heads.RejoiningWordWeights
+public import Agafonov.Closing.Heads.CausalHitMoments
+public import Mathlib.Analysis.SpecialFunctions.Exp
+@[expose] public section
 
 /-!
 # A positive supply of rejoining branch choices
@@ -71,7 +73,7 @@ theorem rejoiningHit_lower_tail {W Q : Type*} [Fintype W] [DecidableEq W]
       causalHitCount (rejoiningHit step u v s) [] (List.ofFn w) < K)).card : ℝ)/(c : ℝ)^n ≤
       Real.exp (-(n : ℝ)/(2*(c : ℝ))) := by
   intro c K
-  letI : Nonempty W := ⟨u s⟩
+  let : Nonempty W := ⟨u s⟩
   have hc : 0 < (c : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   have hc₁ : 1 ≤ (c : ℝ) := by exact_mod_cast (show 1 ≤ c from Fintype.card_pos)
   have hrow (past : List W) : (2/(c : ℝ))*c ≤

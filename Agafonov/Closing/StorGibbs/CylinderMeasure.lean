@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.CylinderEvents
+module
+public import Agafonov.Closing.StorGibbs.CylinderEvents
+@[expose] public section
 
 /-!
 # Identification and domination by word cylinders

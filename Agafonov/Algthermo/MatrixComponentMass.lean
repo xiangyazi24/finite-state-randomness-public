@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.ComponentGibbsEquilibria
-import Agafonov.Algthermo.ConnectingPartitionBounds
-import Mathlib.Data.Finset.Max
+module
+public import Agafonov.Algthermo.ComponentGibbsEquilibria
+public import Agafonov.Algthermo.ConnectingPartitionBounds
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -19,7 +21,7 @@ theorem matrixComponentMass_nil {b d : ℕ} (M : WeightedEdges b d) :
 
 theorem matrixComponentMass_of_ne_nil {b d : ℕ} (M : WeightedEdges b d)
     (w : List (Fin b)) (hw : w≠[]) :
-    matrixComponentMass M w=matrixMass M w := if_neg hw
+    matrixComponentMass M w=matrixMass M w := ite_eq_right hw
 
 theorem matrixComponentMass_nonneg {b d : ℕ} (M : WeightedEdges b d)
     (w : List (Fin b)) : 0≤matrixComponentMass M w := by

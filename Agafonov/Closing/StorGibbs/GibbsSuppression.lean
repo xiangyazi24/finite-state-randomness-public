@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.EmissionMass
-import Agafonov.Closing.StorGibbs.SuppressionEnergy
+module
+public import Agafonov.Closing.StorGibbs.EmissionMass
+public import Agafonov.Closing.StorGibbs.SuppressionEnergy
+@[expose] public section
 
 /-!
 # Generic suppression of substochastic presentations
@@ -101,7 +103,7 @@ private theorem flooredMass_tilt_le {b d : ℕ} (hb : 0 < b)
       S (List.ofFn w) * Real.exp (if w ∈ E then c * k else 0) ≤
         (if w ∈ E then S (List.ofFn w) * Real.exp (c * k) else 0) + S (List.ofFn w) := by
     by_cases h : w ∈ E
-    · simpa only [if_pos h] using le_add_of_nonneg_right (a := S (List.ofFn w) * Real.exp (c * k)) (hs w)
+    · simpa only [ite_eq_left h] using le_add_of_nonneg_right (a := S (List.ofFn w) * Real.exp (c * k)) (hs w)
     · simp [h]
   have hTilt := Finset.sum_le_sum (s := Finset.univ) (fun w _ => leTilt w)
   rw [Finset.sum_add_distrib, ← Finset.sum_filter] at hTilt
@@ -119,7 +121,7 @@ private theorem genericSuppression : GenericSuppressionStatement := by
   classical
   intro b d hb _ μ hG M hM hrow E A c hA hc htyp hrare x hx
   obtain ⟨hμ, _, φ, p, _, _, K, _, _, _, hK, _, hGibbs⟩ := hG
-  letI : IsProbabilityMeasure μ := hμ
+  let : IsProbabilityMeasure μ := hμ
   obtain ⟨hP, hprod⟩ := gibbsCylinderProduct b hb μ hμ φ p K hK hGibbs
   let P := cylinderProbability μ
   let D := K ^ 3

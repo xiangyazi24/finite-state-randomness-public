@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.PaddedRetainedSampling
-import Agafonov.Closing.Heads.WindowCapitalLaw
-import Agafonov.Algthermo.SelectorFreshWords
+module
+public import Agafonov.Closing.Heads.PaddedRetainedSampling
+public import Agafonov.Closing.Heads.WindowCapitalLaw
+public import Agafonov.Algthermo.SelectorFreshWords
+@[expose] public section
 
 /-!
 # Fresh-word capital for a prescribed adaptive target block
@@ -60,7 +62,7 @@ theorem selectorTargetReplayRead_injective {Q : Type*} (S : Selector (Fin 2) Q) 
     have hj : kj/2-r/2 ≤ H := (hk j).trans j.isLt.le
     intro he
     by_cases hp : pi <;> by_cases hq : pj
-    · rw [if_pos hp,if_pos hq] at he
+    · rw [ite_eq_left hp,ite_eq_left hq] at he
       have hroot := congrArg Fin.val (Sum.inl.inj he)
       change min H (ki/2-r/2) = min H (kj/2-r/2) at hroot
       rw [min_eq_right hi,min_eq_right hj] at hroot
@@ -73,11 +75,11 @@ theorem selectorTargetReplayRead_injective {Q : Type*} (S : Selector (Fin 2) Q) 
       have hpar₁ := hp.2.1
       have hpar₂ := hq.2.1
       omega
-    · rw [if_pos hp,if_neg hq] at he
+    · rw [ite_eq_left hp,ite_eq_right hq] at he
       contradiction
-    · rw [if_neg hp,if_pos hq] at he
+    · rw [ite_eq_right hp,ite_eq_left hq] at he
       contradiction
-    · rw [if_neg hp,if_neg hq] at he
+    · rw [ite_eq_right hp,ite_eq_right hq] at he
       have hroot := congrArg Fin.val (Sum.inr.inj he)
       change min H (prefixList x i.val).length = min H (prefixList x j.val).length at hroot
       rw [prefix_length,prefix_length,min_eq_right i.isLt.le,min_eq_right j.isLt.le] at hroot

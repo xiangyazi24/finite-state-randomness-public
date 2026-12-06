@@ -1,12 +1,14 @@
-import Agafonov.Wall1949.WallDeBruijnConcat
-import Agafonov.Wall1949.WallGreedyOrbit
-import Agafonov.Wall1949.WallGreedyExtremal
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Finset.Order
-import Mathlib.Data.Fintype.Lattice
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDeBruijnConcat
+public import Agafonov.Wall1949.WallGreedyOrbit
+public import Agafonov.Wall1949.WallGreedyExtremal
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Finset.Order
+public import Mathlib.Data.Fintype.Lattice
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Lexicographic bridges for cyclic de Bruijn words

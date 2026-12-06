@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgIter
-import Agafonov.Holzer.UnaryAlgEx
+module
+public import Agafonov.Holzer.UnaryAlgIter
+public import Agafonov.Holzer.UnaryAlgEx
+@[expose] public section
 
 /-!
 # Tests and switches that leave the flag register at zero (Theorem 17, register layer)

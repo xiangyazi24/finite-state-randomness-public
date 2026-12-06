@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformInputTuple
+module
+public import Agafonov.Holzer.UniformInputTuple
+@[expose] public section
 
 /-!
 # Semantic contract of the one-pass tuple parser
@@ -266,7 +268,7 @@ theorem uniformUnaryRun_returns {k d : ℕ} (R : HeadReg k d) (i : Fin k)
     have hmark : headMarkInput (HolzerRead w (u i)) = .bit true := by
       rw [hsym]; exact hs
     have hle := read_bit_le w (u i) true hmark
-    rw [if_pos hmark]
+    rw [ite_eq_left hmark]
     refine transfer_returns_bind
       (transfer_shift (k := k) R w u (by omega)) ?_
     rintro _ v1 ⟨hf1, hv1⟩
@@ -294,7 +296,7 @@ theorem uniformUnaryRun_returns {k d : ℕ} (R : HeadReg k d) (i : Fin k)
     exact ⟨⟨hF2, by omega, by omega, by omega⟩, by omega⟩
   · have hmark : headMarkInput (HolzerRead w (u i)) ≠ .bit true := by
       rw [hsym]; exact hs
-    rw [if_neg hmark]
+    rw [ite_eq_right hmark]
     apply transfer_returns_ret
     have h0 := lead_of_not_true hs
     rw [hlead] at h0
@@ -325,7 +327,7 @@ theorem uniformUnaryField_returns {k d : ℕ} (R : HeadReg k d) (i : Fin k)
   rcases hcases with ⟨h1, h2⟩ | ⟨u, h1, h2⟩
   · have hmark : headMarkInput (HolzerRead w (v1 i)) ≠ .bit false := by
       rw [hsym, h1]; simp [symOf]
-    rw [if_neg hmark]
+    rw [ite_eq_right hmark]
     apply transfer_returns_ret
     refine ⟨hf1, hv1, ?_, ?_⟩
     · simp [h2]
@@ -334,7 +336,7 @@ theorem uniformUnaryField_returns {k d : ℕ} (R : HeadReg k d) (i : Fin k)
   · have hmark : headMarkInput (HolzerRead w (v1 i)) = .bit false := by
       rw [hsym, h1]; simp [symOf]
     have hle := read_bit_le w (v1 i) false hmark
-    rw [if_pos hmark]
+    rw [ite_eq_left hmark]
     refine transfer_returns_bind (transfer_move i .right w v1) ?_
     rintro _ v2 ⟨hf2, hp2⟩
     apply transfer_returns_ret
@@ -428,7 +430,7 @@ theorem uniformParseFields_returns {k d : ℕ} (hd : 0 < d) :
         (L.registers.reg 0) L.readHead hrh w p hj _ rfl hfit) ?_
       rintro s v ⟨hf1, hv1, hs, hp1⟩
       by_cases hsT : s = true
-      · rw [if_pos hsT]
+      · rw [ite_eq_left hsT]
         have hjv : 1 ≤ (v L.readHead).val := by rw [hp1 hsT]; omega
         have hzv : ∀ i : Fin r, V (L.tail.registers.reg i) v = 0 := fun i => by
           show V (L.registers.reg i.succ) v = 0
@@ -472,7 +474,7 @@ theorem uniformParseFields_returns {k d : ℕ} (hd : 0 < d) :
           · have := hl'' i'
             show V (L.tail.registers.reg i') q = _
             simpa using this
-      · rw [if_neg hsT]
+      · rw [ite_eq_right hsT]
         apply transfer_returns_ret
         have hnone : afterField (w.drop ((p L.readHead).val-1)) = none := by
           cases h : afterField (w.drop ((p L.readHead).val-1)) with

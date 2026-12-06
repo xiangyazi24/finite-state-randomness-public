@@ -1,11 +1,13 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Agafonov.Becher.Bch41Join
-import Agafonov.NivenEquivalence
-import Agafonov.NivenCounts
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Agafonov.Becher.Bch41Join
+public import Agafonov.NivenEquivalence
+public import Agafonov.NivenCounts
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Uniform oracle use on accepting transducer runs
@@ -73,7 +75,7 @@ private theorem runFrom_congr {b l : ℕ} (M : Transducer b l)
           funext i
           symm
           apply hagree i.1 (d.pos i.1)
-          rw [hpos, if_pos i.property]
+          rw [hpos, ite_eq_left i.property]
           exact Nat.lt_succ_self _
         have hn' : M.next x' d = M.next x d := by
           unfold Transducer.next

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgReal
+module
+public import Agafonov.Holzer.UnaryAlgReal
+@[expose] public section
 
 /-!
 # Register layout and control combinators (Theorem 17, register layer)

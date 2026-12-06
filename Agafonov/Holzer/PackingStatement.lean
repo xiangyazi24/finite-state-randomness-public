@@ -1,6 +1,8 @@
-import Agafonov.Holzer.BranchingProgram
-import Agafonov.Holzer.Trajectory
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.Holzer.BranchingProgram
+public import Agafonov.Holzer.Trajectory
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Tuple packing and nonuniform head hierarchies

@@ -1,5 +1,7 @@
-import Agafonov.FSD.StatementsDLLM
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+public import Agafonov.FSD.StatementsDLLM
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-!
 # Rational account capital
@@ -53,7 +55,7 @@ theorem capital_children (G : Gambler) (w : Word) :
   rw [← Finset.sum_add_distrib, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  simp only [multiplier_append, multiplier, Bool.false_eq_true, if_false, if_true, mul_one]
+  simp only [multiplier_append, multiplier, Bool.false_eq_true, ite_false, ite_true, mul_one]
   ring
 
 /-- The sole account index in a one-account gambler (DLLM, Section 4). -/
@@ -93,8 +95,9 @@ private theorem account_return (G : Gambler) (j : Fin G.accounts) (i : Fin (G.ac
 /-- Isolating an account preserves its balance on every word (DLLM, Section 4). -/
 theorem account_capital (G : Gambler) (j : Fin G.accounts) (w : Word) :
     (G.account j).capital w = G.seed j * G.multiplier j G.start w := by
-  rw [capital_single _ rfl, account_return]
-  rfl
+  rw [capital_single _ rfl]
+  exact congrArg (fun r => G.seed j * r)
+    (account_return G j ((G.account j).sole rfl) G.start w)
 
 /-- The one-state neutral account with a prescribed nonnegative seed (DLLM, Section 3). -/
 def neutral (c : ℚ) (hc : 0 ≤ c) : Gambler where
@@ -120,8 +123,10 @@ private theorem neutral_return (c : ℚ) (hc : 0 ≤ c) (i q : Fin 1) (w : Word)
 
 /-- Neutral betting preserves the seed (DLLM, Section 3). -/
 theorem neutral_capital (c : ℚ) (hc : 0 ≤ c) (w : Word) : (neutral c hc).capital w = c := by
-  rw [capital_single _ rfl, neutral_return]
-  exact mul_one c
+  rw [capital_single _ rfl]
+  exact (congrArg (fun r => c * r)
+    (neutral_return c hc ((neutral c hc).sole rfl) (neutral c hc).start w)).trans
+    (mul_one c)
 
 private def pairState (G H : Gambler) :
     Fin G.states × Fin H.states ≃ Fin (G.states * H.states) :=
@@ -281,9 +286,9 @@ theorem positiveApproximation_preserving_initial_capital (G : Gambler)
       a * (2 * (if b then (G.bet q j : ℝ) else 1 - G.bet q j)) ≤
         2 * (if b then (p q j : ℝ) else 1 - p q j) := by
     cases b
-    · simp only [Bool.false_eq_true, if_false]
+    · simp only [Bool.false_eq_true, ite_false]
       linarith [hphi q j]
-    · simp only [if_true]
+    · simp only [ite_true]
       linarith [hplo q j]
   have hret (j : Fin G.accounts) (q : Fin G.states) (w : Word) :
       (2 : ℝ) ^ (-ε * w.length) * (G.multiplier j q w : ℝ) ≤ H.multiplier j q w := by
@@ -307,10 +312,10 @@ theorem positiveApproximation_preserving_initial_capital (G : Gambler)
             exact_mod_cast G.multiplier_nonneg j (G.step q b) w
           positivity) (by
             cases b
-            · simp only [Bool.false_eq_true, if_false]
+            · simp only [Bool.false_eq_true, ite_false]
               have hp : (p q j : ℝ) ≤ 1 := by exact_mod_cast (hmem q j).2.le
               positivity
-            · simp only [if_true]
+            · simp only [ite_true]
               have hp : 0 ≤ (p q j : ℝ) := by exact_mod_cast (hmem q j).1.le
               positivity)
   have hseed : H.capital [] = G.capital [] := rfl
@@ -353,7 +358,7 @@ theorem finiteRatios_holds : finiteRatiosStatement := by
   refine ⟨G.runFrom G.start w, ?_⟩
   have he : G.capital (w ++ [true]) =
       (2 * G.bet (G.runFrom G.start w) (G.sole h)) * G.capital w := by
-    simp only [G.capital_single h, G.multiplier_append, Gambler.multiplier, if_true, mul_one]
+    simp only [G.capital_single h, G.multiplier_append, Gambler.multiplier, ite_true, mul_one]
     ring
   rw [he, mul_div_cancel_right₀ _ hpos.ne']
 

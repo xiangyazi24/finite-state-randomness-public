@@ -8,12 +8,14 @@ conventions; the mathematics is unchanged.  Licensed under the Apache
 License, Version 2.0; a copy of the license is at
 http://www.apache.org/licenses/LICENSE-2.0.
 -/
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Nat.Log
-import Mathlib.Logic.Function.Basic
-import Mathlib.Tactic.DeriveFintype
-import Mathlib.Data.Fintype.Sum
+module
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Tactic.DeriveFintype
+public import Mathlib.Data.Fintype.Sum
+@[expose] public section
 
 /-!
 # Logarithmic-space Turing machines: the classes L and NL
@@ -60,7 +62,11 @@ inductive Move
   | left
   | stay
   | right
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Move where
+  elems := {.left, .stay, .right}
+  complete := by intro x; cases x <;> simp
 
 /-- Move a head on a semi-infinite tape, keeping it at zero on a leftward exit. -/
 def Move.apply : Move → ℕ → ℕ

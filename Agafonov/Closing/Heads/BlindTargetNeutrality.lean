@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindSlots
-import Agafonov.Closing.Heads.BlindTransport
+module
+public import Agafonov.Closing.Heads.BlindSlots
+public import Agafonov.Closing.Heads.BlindTransport
+@[expose] public section
 
 /-!
 # Neutral copying in the target corridor

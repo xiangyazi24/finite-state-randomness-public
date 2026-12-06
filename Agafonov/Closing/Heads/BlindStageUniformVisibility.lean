@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindFiniteVisibility
-import Agafonov.Closing.Heads.BlindWrittenPrefix
+module
+public import Agafonov.Closing.Heads.BlindFiniteVisibility
+public import Agafonov.Closing.Heads.BlindWrittenPrefix
+@[expose] public section
 
 /-!
 # Uniform visibility over the physical stage interfaces
@@ -37,7 +39,7 @@ theorem blindStageVisibility_uniform {m H N d : ℕ} (k l : Fin m → ℕ) (F : 
       (Fintype.card (∀ j, BlindBehavioralEntrance (k j) (6*N)) : ℝ≥0∞)*(m : ℝ≥0∞)*
         ((6*N+1 : ℕ) : ℝ≥0∞)*((N/2-5+2 : ℕ) : ℝ≥0∞)*(S : ℝ≥0∞)*3*
         (2*(K^4+1 : ℕ) : ℝ≥0∞)*ENNReal.ofReal (Real.exp (-(K : ℝ)^2/2)) := by
-  letI : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin (2*d)) := ⟨⟨0,by omega⟩⟩
   let I := (∀ j, BlindBehavioralEntrance (k j) (6*N)) × Fin m × Fin (6*N+1) ×
       Fin (N/2-5+2) × Fin S × Fin 3
   let E (θ : I) : Set (BlindFiniteStageSample H N d) :=
@@ -99,7 +101,7 @@ theorem blindStageVisibility_actual {m H N d : ℕ} (k l : Fin m → ℕ) (F : �
     rw [hC₀,Finset.filter_empty,Finset.sum_empty,abs_zero]
     positivity
   have hL : 16*(L/16)+5 ≤ N/2 := by unfold L; omega
-  have hxy (i : ℕ) (hi : i < start+L) : x i = y i := by simp only [y,if_neg (ne_of_lt hi)]
+  have hxy (i : ℕ) (hi : i < start+L) : x i = y i := by simp only [y,ite_eq_right (ne_of_lt hi)]
   have hC : blindStageCopyTimes k F x start (K^4) (L/16) = C :=
     blindStageCopyTimes_prefix_eq k F x y N start L (K^4) hstart (by unfold start; omega) hL hxy
   by_cases hnstart : start ≤ n

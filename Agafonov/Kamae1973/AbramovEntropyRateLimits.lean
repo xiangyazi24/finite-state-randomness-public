@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.EntropyIncrements
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import Agafonov.Kamae1973.EntropyIncrements
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Entropy rate as the limit of stationary entropy increments

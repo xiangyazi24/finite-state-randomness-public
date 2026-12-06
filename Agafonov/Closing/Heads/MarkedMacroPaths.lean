@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.MacroPathDuration
-import Agafonov.Algthermo.SelectorCycles
+module
+public import Agafonov.Closing.Heads.MacroPathDuration
+public import Agafonov.Algthermo.SelectorCycles
+@[expose] public section
 
 /-!
 # Retained-letter macro paths in a closed selector class
@@ -39,7 +41,7 @@ theorem markedTagWord_append {Q A B : Type*} (step : Q → A → Q) (mark : Q �
   | nil => rfl
   | cons a u ih =>
       cases h : mark q <;> simp only [List.cons_append,markedTagWord,h,Bool.false_eq_true,
-        if_false,if_true,ih,List.foldl_cons]
+        ite_false,ite_true,ih,List.foldl_cons]
 
 /-- No marked pre-read vertex makes the tag word empty. -/
 theorem markedTagWord_eq_nil_of_unmarked {Q A B : Type*} (step : Q → A → Q) (mark : Q → Bool)
@@ -52,7 +54,7 @@ theorem markedTagWord_eq_nil_of_unmarked {Q A B : Type*} (step : Q → A → Q) 
       have hq : mark q = false := h 0 (by simp)
       have htail (i : ℕ) (hi : i < w.length) : mark ((w.take i).foldl step (step q a)) = false :=
         h (i+1) (by simp; omega)
-      simp only [markedTagWord,hq,Bool.false_eq_true,if_false]
+      simp only [markedTagWord,hq,Bool.false_eq_true,ite_false]
       exact ih (step q a) htail
 
 /-- Every path between two marked vertices factors at its
@@ -65,7 +67,7 @@ theorem markedMacroPath_factor {Q A B : Type*} (step : Q → A → Q) (mark : Q 
       (markedTagWord step mark letter q w) r (w.length : ℤ) := by
   revert hq hr hw
   induction hlen : w.length using Nat.strong_induction_on generalizing q r w with
-  | h n ih =>
+  | ind n ih =>
     intro hq hr hw
     cases w with
     | nil =>
@@ -116,7 +118,7 @@ theorem markedMacroPath_factor {Q A B : Type*} (step : Q → A → Q) (mark : Q 
         ⟨hq,hz,a,v,rfl,rfl,rfl,hno⟩
       have htags : markedTagWord step mark letter q (a::u) =
           letter a :: markedTagWord step mark letter z rest := by
-        rw [markedTagWord,if_pos hq]
+        rw [markedTagWord,ite_eq_left hq]
         change letter a :: markedTagWord step mark letter s u = _
         have he : u = v++rest := (List.take_append_drop i u).symm
         conv_lhs => arg 2; rw [he,markedTagWord_append,

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorClockBands
-import Agafonov.Closing.Heads.ConditionalHitTail
+module
+public import Agafonov.Closing.Heads.SelectorClockBands
+public import Agafonov.Closing.Heads.ConditionalHitTail
+@[expose] public section
 
 /-!
 # Conditional physical-clock bands at synchronized rank cuts
@@ -108,7 +110,7 @@ theorem selectorClockBand_inter_le {q : ℕ} (R : SelectionRule 2 1 (Fin q))
   calc
     _ ≤ μ (⋃ u, (P ∩ C u) ∩ B) := measure_mono hcover
     _ ≤ ∑' u, μ ((P ∩ C u) ∩ B) := measure_iUnion_le _
-    _ ≤ ∑' u, μ (P ∩ C u)*κ := ENNReal.tsum_le_tsum hrow
+    _ ≤ ∑' u, μ (P ∩ C u)*κ := tsum_le_tsum hrow
     _ = μ (⋃ u, P ∩ C u)*κ := by
       rw [ENNReal.tsum_mul_right,measure_iUnion
         (fun i j h => (hdis h).mono Set.inter_subset_right Set.inter_subset_right) hmeas]

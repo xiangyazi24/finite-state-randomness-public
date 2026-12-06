@@ -1,6 +1,8 @@
-import Agafonov.Closing.Holzer2.BussFieldTake
-import Agafonov.Closing.Holzer2.BussFieldCompare
-import Agafonov.Closing.Holzer2.BussDivideThree
+module
+public import Agafonov.Closing.Holzer2.BussFieldTake
+public import Agafonov.Closing.Holzer2.BussFieldCompare
+public import Agafonov.Closing.Holzer2.BussDivideThree
+@[expose] public section
 
 /-!
 # Numerical values of a field pass

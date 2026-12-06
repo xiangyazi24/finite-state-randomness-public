@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.CoprimeDensity
-import Mathlib.NumberTheory.Divisors
+module
+public import Agafonov.Closing.Order.CoprimeDensity
+public import Mathlib.NumberTheory.Divisors
+@[expose] public section
 
 /-!
 # Normalized offsets of multiplicative stretches

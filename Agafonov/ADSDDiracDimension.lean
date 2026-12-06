@@ -1,4 +1,6 @@
-import Agafonov.FiniteStateDimension
+module
+public import Agafonov.FiniteStateDimension
+@[expose] public section
 
 /-!
 # Finite-state dimensions for a Dirac reference law
@@ -59,7 +61,7 @@ private theorem diracBadCount_tendsto {b : ℕ} (S : ℕ → Fin b) (a : Fin b)
         obtain ⟨m, hnm, hmBad⟩ := hInf n
         refine ⟨m + 1, by omega, ?_⟩
         have hmono := diracBadCount_mono S a hnm
-        rw [diracBadCount_succ, if_pos hmBad]
+        rw [diracBadCount_succ, ite_eq_left hmBad]
         omega
   apply Filter.tendsto_atTop.2
   intro K
@@ -425,9 +427,9 @@ theorem finiteStateDimension_dirac_classification {b : ℕ}
     have hStrong :=
       dirac_strongSuccessExponents_eq_singleton α a S ha hzero hInf
     constructor
-    · rw [if_pos hInf]
+    · rw [ite_eq_left hInf]
       simp [finiteStateDimension, hOrd]
-    · rw [if_pos hInf]
+    · rw [ite_eq_left hInf]
       simp [finiteStateStrongDimension, hStrong]
   · have htail : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → S n = a := by
       by_contra h
@@ -436,9 +438,9 @@ theorem finiteStateDimension_dirac_classification {b : ℕ}
     have hOrd := dirac_successExponents_eq_empty α a S ha hzero htail
     have hStrong := dirac_strongSuccessExponents_eq_empty α a S ha hzero htail
     constructor
-    · rw [if_neg hInf]
+    · rw [ite_eq_right hInf]
       simp [finiteStateDimension, hOrd]
-    · rw [if_neg hInf]
+    · rw [ite_eq_right hInf]
       simp [finiteStateStrongDimension, hStrong]
 
 end

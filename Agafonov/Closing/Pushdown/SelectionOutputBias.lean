@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.CounterSelectionClock
-import Agafonov.Closing.Pushdown.SelectionPrefixTape
+module
+public import Agafonov.Algthermo.CounterSelectionClock
+public import Agafonov.Closing.Pushdown.SelectionPrefixTape
+@[expose] public section
 
 /-! Positive lower density makes the nested selected words an infinite
 output. Additive prefix defects then transfer to all output ranks.

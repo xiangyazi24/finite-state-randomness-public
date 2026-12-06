@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.LimitProfiles
-import Agafonov.Kamae1973.FiniteLimitUtilities
+module
+public import Agafonov.Kamae1973.LimitProfiles
+public import Agafonov.Kamae1973.FiniteLimitUtilities
+@[expose] public section
 
 /-!
 # Empirical finite-block observables
@@ -163,7 +165,7 @@ theorem empiricalObservable_tendsto_of_all_limitProfiles
       (Filter.atTop ⊓ Filter.principal S).NeBot := by
     rw [← Nat.cofinite_eq_atTop]
     exact hμ.1.cofinite_inf_principal_neBot
-  letI : NeBot (Filter.atTop ⊓ Filter.principal S) := hne
+  let : NeBot (Filter.atTop ⊓ Filter.principal S) := hne
   obtain ⟨N, hNnear, hNfar⟩ := (hnear.and hfar).exists
   exact (not_lt_of_ge hNfar) hNnear
 

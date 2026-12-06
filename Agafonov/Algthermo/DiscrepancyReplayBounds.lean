@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.QuotaReplayQueue
-import Agafonov.Algthermo.QuotaFiniteControl
-import Agafonov.Algthermo.SelectorCycleDiscrepancy
-import Agafonov.Algthermo.ObservationRepresentation
+module
+public import Agafonov.Algthermo.QuotaReplayQueue
+public import Agafonov.Algthermo.QuotaFiniteControl
+public import Agafonov.Algthermo.SelectorCycleDiscrepancy
+public import Agafonov.Algthermo.ObservationRepresentation
+@[expose] public section
 
 namespace Agafonov.Algthermo
 
@@ -179,7 +181,7 @@ theorem discrepancyFiniteSimulation {b k : ℕ} {Q : Type}
           ((if h : z.1 ∈ F then (⟨z.1, h⟩ : ↥F) else init),
             fun i => (R.run x n).2 i + (z.2 i).toNat) =
           (⟨z.1, hz⟩, fun i => (R.run x n).2 i + (z.2 i).toNat)
-        rw [dif_pos hz]
+        rw [dite_eq_left hz]
   refine ⟨↥F, inferInstance, S, ?_⟩
   intro n
   rw [hrun n]

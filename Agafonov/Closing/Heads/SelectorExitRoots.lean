@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorCopiedWindow
-import Agafonov.Closing.Heads.SelectorCopyZones
+module
+public import Agafonov.Closing.Heads.SelectorCopiedWindow
+public import Agafonov.Closing.Heads.SelectorCopyZones
+@[expose] public section
 
 /-!
 # Fresh root vectors at the two guessed selector boundaries

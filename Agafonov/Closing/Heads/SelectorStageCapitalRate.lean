@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlockExceptionRates
-import Agafonov.Closing.Heads.SelectorCorridorGate
+module
+public import Agafonov.Closing.Heads.BlockExceptionRates
+public import Agafonov.Closing.Heads.SelectorCorridorGate
+@[expose] public section
 
 /-!
 # Upper capital rates from uniform finite geometric stage budgets
@@ -48,10 +50,10 @@ theorem selectorStagePrefix_log_le (u : ℕ → ℝ) (C D : ℝ) (hC : 0 ≤ C) 
         by_cases hb : bad j
         · have H := stageStepIterate u C hstep (a+j*L) L
           rw [show a+j*L+L = a+(j+1)*L by ring] at H
-          rw [if_pos hb,Nat.cast_one]
+          rw [ite_eq_left hb,Nat.cast_one]
           nlinarith only [H,h,hD]
         · have H := hgood j (Nat.lt_of_succ_le hj) hb
-          rw [if_neg hb,Nat.cast_zero]
+          rw [ite_eq_right hb,Nat.cast_zero]
           linarith only [H,h]
   have hB : B k ≤ E := (Finset.card_le_card (Finset.filter_subset_filter _ (Finset.range_mono hkm))).trans hbad
   have hdiv := Nat.mod_add_div (n-a) L

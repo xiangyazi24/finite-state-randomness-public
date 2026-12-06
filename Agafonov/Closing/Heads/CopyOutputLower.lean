@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.AdaptiveFamily
-import Agafonov.Closing.Heads.WindowCapitalLaw
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+public import Agafonov.Closing.Heads.AdaptiveFamily
+public import Agafonov.Closing.Heads.WindowCapitalLaw
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+@[expose] public section
 
 /-!
 # Adaptive dimension from the fair even ranks of a copy stream
@@ -60,7 +62,7 @@ private theorem evenPrefix_bad_mass {Ω : Type*} [MeasurableSpace Ω]
   have he : {ω | (2*r)^n ≤ G.finiteNormalizedCapital (prefixList (x ω) (2*n))} =
       ⋃ w ∈ B, {ω | W ω = w} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · intro h
       exact ⟨W ω, Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩, rfl⟩
@@ -93,8 +95,8 @@ theorem ae_evenPrefix_capital_bound {Ω : Type*} [MeasurableSpace Ω]
   have hs := summable_geometric_of_norm_lt_one hinv
   have hsum : (∑' n, μ (E n)) ≠ ∞ :=
     ne_top_of_le_ne_top hs.tsum_ofReal_ne_top
-      (ENNReal.tsum_le_tsum (evenPrefix_bad_mass μ x hcyl G r hr₀))
-  simpa only [E, Set.mem_setOf_eq, not_le] using ae_eventually_notMem (μ := μ) hsum
+      (tsum_le_tsum (evenPrefix_bad_mass μ x hcyl G r hr₀))
+  simpa only [E, Set.mem_ofPred_eq, not_le] using ae_eventually_notMem (μ := μ) hsum
 
 private theorem binaryGale_succ_le {q k : ℕ} (G : AdaptiveMultiheadGambler (Fin 2) (Fin q) k)
     (x : ℕ → Fin 2) (c s : ℝ) (hc : 0 ≤ c) (n : ℕ) :
@@ -165,7 +167,7 @@ theorem ae_adim_ge_half_of_evenPrefix_mass {Ω : Type*} [MeasurableSpace Ω]
     intro k
     apply ae_all_iff.mpr
     intro q
-    letI := adaptiveGambler_countable q k
+    let := adaptiveGambler_countable q k
     apply ae_all_iff.mpr
     intro G
     apply ae_all_iff.mpr

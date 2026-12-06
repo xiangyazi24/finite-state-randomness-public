@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.PairingDataRoots
+module
+public import Agafonov.Closing.Heads.PairingDataRoots
+@[expose] public section
 
 /-!
 # Exact data-prefix mass at fixed flags
@@ -49,7 +51,7 @@ theorem copyRoot_prefix_mass (address : ℕ → Sum ℕ ℕ) (mask : ℕ → Fin
     · exact Or.inr h
     · exact Or.inl (Finset.mem_filter.mpr ⟨hj,fun i hi hlink => h ⟨⟨i,hi⟩,hlink⟩⟩)
   by_cases hcompat : copyRootCompatibility address mask a b u v
-  · rw [if_pos hcompat]
+  · rw [ite_eq_left hcompat]
     have hset : W = {z : Sum ℕ ℕ → Fin 2 |
         (∀ i : a, z (Sum.inl i.val) = u i) ∧
         (∀ j : C, z (address j.val) = v (res j)-mask j.val)} := by
@@ -70,7 +72,7 @@ theorem copyRoot_prefix_mass (address : ℕ → Sum ℕ ℕ) (mask : ℕ → Fin
       (fun _ _ h => Subtype.ext (hinj h))
       (fun i j h => (Finset.mem_filter.mp j.property).2 i.val i.property h.symm)
     simpa only [Fintype.card_coe] using hf
-  · rw [if_neg hcompat]
+  · rw [ite_eq_right hcompat]
     have hset : W = ∅ := by
       apply Set.eq_empty_iff_forall_notMem.mpr
       rintro z ⟨ha,hb⟩

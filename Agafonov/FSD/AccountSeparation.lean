@@ -1,4 +1,6 @@
-import Agafonov.FSD.UniformGambler
+module
+public import Agafonov.FSD.UniformGambler
+@[expose] public section
 
 /-!
 # Separation of one and two accounts
@@ -36,7 +38,8 @@ private theorem opposite_zero_true_capital (n : ℕ) :
   let w := List.replicate n false
   have hstate : oppositeBets.runFrom oppositeBets.start w = (0 : Fin 1) := Subsingleton.elim (α := Fin 1) _ _
   rw [opposite_capital_eq]
-  simp only [Gambler.multiplier_append]
+  erw [Gambler.multiplier_append oppositeBets (0 : Fin 2) (0 : Fin 1) w [true],
+    Gambler.multiplier_append oppositeBets (1 : Fin 2) (0 : Fin 1) w [true]]
   change _ = (1/2 : ℚ) * (4/3)^n * (2/3) + (1/2 : ℚ) * (2/3)^n * (4/3)
   change (1/2 : ℚ) * (oppositeBets.multiplier (0 : Fin 2) (0 : Fin 1) w *
       oppositeBets.multiplier (0 : Fin 2) (oppositeBets.runFrom oppositeBets.start w) [true]) +

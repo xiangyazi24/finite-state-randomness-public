@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg2.Canny.Syntax
-import Agafonov.MatrixNormality.T36Poly
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Closing.Bcg2.Canny.Syntax
+public import Agafonov.MatrixNormality.T36Poly
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Clearing denominators in rational ETR terms

@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.PastCoordinates
+module
+public import Agafonov.Closing.Affine.PastCoordinates
+@[expose] public section
 
 /-!
 # Affine window overlap

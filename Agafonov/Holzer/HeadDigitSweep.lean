@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadDigitMotion
-import Agafonov.Holzer.HeadExecShape
+module
+public import Agafonov.Holzer.HeadDigitMotion
+public import Agafonov.Holzer.HeadExecShape
+@[expose] public section
 
 /-!
 # Deterministic evaluation and marker sweeps
@@ -195,7 +197,7 @@ private theorem seek_stop {k : ℕ} (up : Bool) (i : Fin k)
   refine ⟨_,p,HeadExec.read i p,?_⟩
   have hn : ¬ (decide (headMarkInput (HolzerRead w (p i)) ≠
       headDigitEnd up) = true) := by simp [he]
-  rw [if_neg hn]
+  rw [ite_eq_right hn]
   exact HeadExec.ret (Sum.inr ()) p
 
 private theorem seek_continue {k : ℕ} (up : Bool) (i : Fin k)
@@ -210,7 +212,7 @@ private theorem seek_continue {k : ℕ} (up : Bool) (i : Fin k)
     refine ⟨_,p,HeadExec.read i p,?_⟩
     have ht : decide (headMarkInput (HolzerRead w (p i)) ≠
         headDigitEnd up) = true := decide_eq_true he
-    rw [if_pos ht,headExec_seq_iff]
+    rw [ite_eq_left ht,headExec_seq_iff]
     exact ⟨q,hm,HeadExec.ret (Sum.inl ()) q⟩
   · exact hr
 

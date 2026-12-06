@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FiniteClassPhysicalAtoms
-import Agafonov.Closing.Heads.SelectorRankLaw
+module
+public import Agafonov.Closing.Heads.FiniteClassPhysicalAtoms
+public import Agafonov.Closing.Heads.SelectorRankLaw
+@[expose] public section
 
 /-!
 # Selected-rank atoms at physical input times
@@ -82,7 +84,7 @@ theorem selectorRankTime_atom {q : ℕ} (S : Selector (Fin 2) (Fin q))
           (fun s _ => ((S.keep s.val).toNat : ℤ)) (fun _ => 0) ⟨s,hs⟩ (prefixList x m) = (k : ℤ)} :=
         measure_mono (fun x hx => by
           change selectorRankStop S s k (prefixList x m) at hx
-          simpa only [Set.mem_setOf_eq,selectorCount_eq_pathWeight,Int.ofNat_inj] using hx.1)
+          simpa only [Set.mem_ofPred_eq,selectorCount_eq_pathWeight,Int.ofNat_inj] using hx.1)
       _ ≤ ENNReal.ofReal (B/Real.sqrt ((m : ℝ)+1)) := hA ⟨s,hs⟩ m k
       _ ≤ _ := ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_left hB.le
         (Real.sqrt_pos.2 (by positivity)) (Real.sqrt_le_sqrt (by exact_mod_cast Nat.add_le_add_right hkm 1)))

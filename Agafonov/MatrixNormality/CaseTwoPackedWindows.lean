@@ -1,13 +1,15 @@
-import Agafonov.MatrixNormality.CaseTwoLiveDecay
-import Agafonov.MatrixNormality.BottomVisitDensity
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.CaseTwoLiveDecay
+public import Agafonov.MatrixNormality.BottomVisitDensity
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Packed windows and stable-capital bounds for Case 2
@@ -297,7 +299,29 @@ theorem caseTwo_packedSupportWindows {q m : ℕ}
             (((Finset.range N).filter
               (caseTwoEligibleStart M F w x i)).card : ℝ) / (N : ℝ))
           atTop (𝓝 rho) := by
-      simpa only [caseTwoEligibleStart, Finset.sum_boole] using hfreq
+      have hfilter (N : ℕ) :
+          (Finset.range N).filter (caseTwoEligibleStart M F w x i) =
+            (Finset.range N).filter (fun n =>
+              (supportSelector M).run {i} (prefixList x n) = F ∧
+                ∀ j : Fin w.length, x (n + j.val) = w.get j) := by
+        ext n
+        constructor
+        · intro hn
+          obtain ⟨hr, hc⟩ := Finset.mem_filter.mp hn
+          exact Finset.mem_filter.mpr ⟨hr, by simpa only [caseTwoEligibleStart] using hc⟩
+        · intro hn
+          obtain ⟨hr, hc⟩ := Finset.mem_filter.mp hn
+          exact Finset.mem_filter.mpr ⟨hr, by simpa only [caseTwoEligibleStart] using hc⟩
+      have he :
+          (fun N : ℕ => (((Finset.range N).filter
+              (caseTwoEligibleStart M F w x i)).card : ℝ) / (N : ℝ)) =
+          (fun N : ℕ => (((Finset.range N).filter (fun n =>
+              (supportSelector M).run {i} (prefixList x n) = F ∧
+                ∀ j : Fin w.length, x (n + j.val) = w.get j)).card : ℝ) / (N : ℝ)) := by
+        funext N
+        rw [hfilter N]
+      rw [he]
+      simpa only [Finset.sum_boole] using hfreq
     exact caseTwo_pack_density w.length hw
       (caseTwoEligibleStart M F w x i) rho hfreq'
 

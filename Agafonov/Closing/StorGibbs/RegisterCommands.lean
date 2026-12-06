@@ -1,4 +1,6 @@
-import Agafonov.Closing.StorGibbs.CounterProgram
+module
+public import Agafonov.Closing.StorGibbs.CounterProgram
+@[expose] public section
 
 /-!
 # Compiling finite structured register commands
@@ -52,7 +54,7 @@ structure RegisterSegment (r : ℕ) where
 def singleRegisterInstruction {r : ℕ} (I : RegisterInstruction r (Option Unit)) :
     RegisterSegment r := ⟨Unit, inferInstance, (), fun _ => I⟩
 
-private def successorLabel {r : ℕ} (A B : RegisterSegment r) :
+def successorLabel {r : ℕ} (A B : RegisterSegment r) :
     Option A.Labels → Option (A.Labels ⊕ B.Labels)
   | none => some (.inr B.entry)
   | some a => some (.inl a)
@@ -141,14 +143,14 @@ theorem RegisterSegment.ifZero_runs {r : ℕ} (i : Fin r) (A B : RegisterSegment
     {u v : Fin r → ℕ} (h : if u i = 0 then A.runs u v else B.runs u v) :
     (RegisterSegment.ifZero i A B).runs u v := by
   by_cases hu : u i = 0
-  · simp only [if_pos hu] at h
+  · simp only [ite_eq_left hu] at h
     have h₁ : (RegisterSegment.ifZero i A B).step (some (.inl false),u)
         (some (.inr (.inl A.entry)),u) := by
       exact ⟨_,rfl,by simp [RegisterSegment.ifZero, RegisterInstruction.execute, hu]⟩
     exact (Relation.ReflTransGen.single h₁).trans
       (transferSegmentRun (B := RegisterSegment.ifZero i A B)
         (Option.map (Sum.inr ∘ Sum.inl)) (fun q => ⟨_,rfl,rfl⟩) h)
-  · simp only [if_neg hu] at h
+  · simp only [ite_eq_right hu] at h
     let u' := Function.update u i (u i-1)
     have h₁ : (RegisterSegment.ifZero i A B).step (some (.inl false),u) (some (.inl true),u') :=
       ⟨_,rfl,by simp [RegisterSegment.ifZero, RegisterInstruction.execute, hu, u']⟩
@@ -198,8 +200,8 @@ theorem commandSegment_runs {r B W D : ℕ} {c : RMCmd r 0} {s t : RMState r 0}
         simp [commandSegment, singleRegisterInstruction, RegisterInstruction.execute,
           RMState.setReg, hi]
   | seq _ _ h₁ h₂ => exact RegisterSegment.seq_runs _ _ h₁ h₂
-  | ifZ_z hi _ ih => exact RegisterSegment.ifZero_runs _ _ _ (by simpa only [if_pos hi] using ih)
-  | ifZ_nz hi _ ih => exact RegisterSegment.ifZero_runs _ _ _ (by simpa only [if_neg hi.ne'] using ih)
+  | ifZ_z hi _ ih => exact RegisterSegment.ifZero_runs _ _ _ (by simpa only [ite_eq_left hi] using ih)
+  | ifZ_nz hi _ ih => exact RegisterSegment.ifZero_runs _ _ _ (by simpa only [ite_eq_right hi.ne'] using ih)
   | whileNZ_done hi => exact RegisterSegment.whileDone_runs _ _ hi
   | whileNZ_step hi _ _ h₁ h₂ => exact RegisterSegment.whileAgain_runs _ _ hi h₁ h₂
   | slotClr j | slotFill j => exact Fin.elim0 j

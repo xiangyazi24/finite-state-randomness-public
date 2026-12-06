@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.DefinedTimeComparisons
+module
+public import Agafonov.Closing.Holzer2.DefinedTimeComparisons
+@[expose] public section
 
 /-! # Complete-language tests for defined-time comparisons
 
@@ -10,7 +12,6 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer Agafonov.Holzer.Logspace
 
-private abbrev D := HolzerDiUnion .definedTime
 
 private theorem uniformNC_eq_L_iff_layerGap :
     HolzerUniformNCClass = LogspaceL ↔ HolzerLayerGap true ∈ HolzerUniformNCClass := by
@@ -44,9 +45,9 @@ private theorem uniformNC_eq_NL_iff_layerGap :
 membership for the corresponding fixed witnesses under the head inclusions. -/
 theorem holzerDefinedTime_corollaryNine_iff_layerGap :
     HolzerDefinedTimeCorollaryNineStatement ↔
-      ((HolzerUniformClass Bool 2 true true ⊆ D →
+      ((HolzerUniformClass Bool 2 true true ⊆ (HolzerDiUnion .definedTime) →
         HolzerLayerGap true ∈ HolzerUniformNCClass) ∧
-      (HolzerUniformClass Bool 2 false true ⊆ D →
+      (HolzerUniformClass Bool 2 false true ⊆ (HolzerDiUnion .definedTime) →
         HolzerLayerGap false ∈ HolzerUniformNCClass)) := by
   constructor
   · intro h
@@ -72,7 +73,7 @@ theorem holzerDefinedTime_theoremNineteen_iff_layerGap :
 /-- The deterministic converse alone transfers Corollary 9 to
 the exact-head premise of Theorem 19. -/
 theorem holzerDefinedTime_theoremNineteen_of_det_converse
-    (h : HolzerUniformClass Bool 2 true true ⊆ D → HolzerUniformNCClass = LogspaceL) :
+    (h : HolzerUniformClass Bool 2 true true ⊆ (HolzerDiUnion .definedTime) → HolzerUniformNCClass = LogspaceL) :
     HolzerDefinedTimeTheoremNineteenStatement := by
   rintro ⟨k, hk, he⟩
   apply h
@@ -91,7 +92,7 @@ theorem holzerDefinedTime_theoremNineteen_of_corollaryNine
 infer L = NL from the nondeterministic inclusion in Corollary 9. -/
 theorem holzerDefinedTime_ndet_inclusion_implies_L_eq_NL
     (hclosed : HolzerReductionClosed LogspaceL HolzerIndexedProjectionRed)
-    (h : HolzerUniformClass Bool 2 false true ⊆ D) : LogspaceL = LogspaceNL := by
+    (h : HolzerUniformClass Bool 2 false true ⊆ (HolzerDiUnion .definedTime)) : LogspaceL = LogspaceNL := by
   apply Set.Subset.antisymm holzerLogspaceL_subset_NL
   intro A hA
   obtain ⟨f, hf, hr⟩ := holzerLogspaceNL_layerProjection holzerIndexedArithmetic_holds A hA
@@ -102,7 +103,7 @@ theorem holzerDefinedTime_ndet_inclusion_implies_L_eq_NL
 Under the nondeterministic premise it yields the uniform upper inclusion. -/
 theorem holzerDefinedTime_corollaryNine_iff_det_converse :
     HolzerDefinedTimeCorollaryNineStatement ↔
-      (HolzerUniformClass Bool 2 true true ⊆ D → HolzerUniformNCClass = LogspaceL) := by
+      (HolzerUniformClass Bool 2 true true ⊆ (HolzerDiUnion .definedTime) → HolzerUniformNCClass = LogspaceL) := by
   constructor
   · intro h
     exact h.1.mpr
@@ -110,11 +111,11 @@ theorem holzerDefinedTime_corollaryNine_iff_det_converse :
     refine ⟨⟨holzerDefinedTime_corollaryNine_forward.1, h⟩,
       ⟨holzerDefinedTime_corollaryNine_forward.2, ?_⟩⟩
     intro hn
-    have hd : HolzerUniformClass Bool 2 true true ⊆ D := by
+    have hd : HolzerUniformClass Bool 2 true true ⊆ (HolzerDiUnion .definedTime) := by
       intro A hA
       obtain ⟨hf, hne, hk, q, M, _, how, hlang⟩ := hA
       exact hn ⟨hf, hne, hk, q, M, (fun he => by cases he), how, hlang⟩
-    have hupper : D ⊆ HolzerUniformNCClass := by
+    have hupper : (HolzerDiUnion .definedTime) ⊆ HolzerUniformNCClass := by
       rw [h hd]
       exact holzerDefinedTime_subset_logspace
     exact (holzerDefinedTime_corollaryNine_of_upper hupper).2.mpr hn

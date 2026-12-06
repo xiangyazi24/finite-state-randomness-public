@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.QuotaReplayCompiler
-import Agafonov.Algthermo.QuotaRankTests
+module
+public import Agafonov.Algthermo.QuotaReplayCompiler
+public import Agafonov.Algthermo.QuotaRankTests
+@[expose] public section
 
 /-!
 # Quota selection preservation
@@ -26,7 +28,7 @@ theorem quotaClocked_preservation {b g r : ℕ} (hb : 2 ≤ b)
   classical
   intro hc hx
   obtain ⟨A,hA,S,hS,hclock⟩ := quotaFiniteSimulation R hF x hq
-  letI : Fintype A := hA
+  let : Fintype A := hA
   let P : ℕ → Prop := fun n => R.accepts (R.run x n).1 = true
   let P' : ℕ → Prop := fun n => S.accepts (S.run x n).1 = true
   have he : P'=P := by
@@ -44,7 +46,7 @@ theorem quotaClocked_preservation {b g r : ℕ} (hb : 2 ≤ b)
       _=g*r := Nat.mul_comm _ _
   obtain ⟨K,base,hK,I,hI,e,slot,hslot,C,hC,hmacro⟩ :=
     quotaClocked_macroNormal hb S x hc' hq' hx a ha hstrict hs hheads
-  letI : Fintype I := hI
+  let : Fintype I := hI
   exact quotaMacro_rankTest (by omega) (output x P') a ha K base hK
     e C hC slot hslot hmacro c w
 

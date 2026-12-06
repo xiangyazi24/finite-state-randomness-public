@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FiniteClassBands
-import Agafonov.Closing.Heads.ConditionalHitTail
+module
+public import Agafonov.Closing.Heads.FiniteClassBands
+public import Agafonov.Closing.Heads.ConditionalHitTail
+@[expose] public section
 
 /-!
 # Stride-row occupation of integer bands
@@ -44,7 +46,7 @@ theorem finiteClassStrideBand_tail {Q : Type} (step : Q → Fin 2 → Q) (wt : Q
     apply measurableSet_of_finite_root_read (Finset.range (a+(i+1)*d))
     intro x z h
     have he := hprefix x z _ _ le_rfl (fun j => h j.val (Finset.mem_range.mpr j.isLt))
-    simp only [E,Set.mem_setOf_eq,hit,finiteClassPrefixWeight,he]
+    simp only [E,Set.mem_ofPred_eq,hit,finiteClassPrefixWeight,he]
   have hset : {z : ℕ → Fin 2 | 2*κ*n+t ≤ (bandHitCount (fun i : Fin n => decide (hit z i.val)) : ℝ)} =
       {z : ℕ → Fin 2 | 2*κ*n+t ≤ (bandHitCount (fun i : Fin n => @decide (z ∈ E i.val) (Classical.propDecidable (z ∈ E i.val))) : ℝ)} := by
     ext z
@@ -73,7 +75,7 @@ theorem finiteClassStrideBand_tail {Q : Type} (step : Q → Fin 2 → Q) (wt : Q
     have hN : a+(i.val+1)*d ≤ N :=
       Nat.add_le_add_left (Nat.mul_le_mul_right d i.isLt) a
     have H := hprefix x z N _ hN h
-    simp only [E,Set.mem_setOf_eq,hit,finiteClassPrefixWeight,H]
+    simp only [E,Set.mem_ofPred_eq,hit,finiteClassPrefixWeight,H]
 
 end
 end Agafonov.Closing.Heads

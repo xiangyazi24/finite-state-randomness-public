@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.SelectionOrder
-import Agafonov.Algthermo.SelectedLetterBias
-import Agafonov.Kamae1973.SectionFiveFactorEntropy
-import Agafonov.Kamae1973.CompleteDeterminism
-import Mathlib.Data.Nat.Log
+module
+public import Agafonov.Algthermo.SelectionOrder
+public import Agafonov.Algthermo.SelectedLetterBias
+public import Agafonov.Kamae1973.SectionFiveFactorEntropy
+public import Agafonov.Kamae1973.CompleteDeterminism
+public import Mathlib.Data.Nat.Log
+@[expose] public section
 
 /-!
 # A completely deterministic staircase with incomparable ranks
@@ -141,7 +143,7 @@ theorem staircase_not_comparable : ¬ ComparableRanks staircase := by
   obtain ⟨F, hF, hsmall⟩ := H 2 (by decide) (1 / 4) (by norm_num)
   let bad (t : ℕ) := ∀ v ∈ F,
     (v.1 : ℤ) * staircase (2 * t) - v.2.1 * (staircase t : ℤ) ≠ v.2.2
-  letI : DecidablePred bad := fun t => Classical.propDecidable (bad t)
+  let : DecidablePred bad := fun t => Classical.propDecidable (bad t)
   change limsup (frequency bad) atTop < 1 / 4 at hsmall
   have hp : Tendsto (fun k : ℕ => (4 : ℕ) ^ k) atTop atTop := by
     apply StrictMono.tendsto_atTop
@@ -229,21 +231,21 @@ private theorem staircase_tail_step (L n : ℕ) (hn : 8 * L ≤ n) (hL : 0 < L) 
       (rangeIndicator_eq_true_iff _ _).trans hr
     have hi := i.isLt
     by_cases H : i.val < min L (5 * p - n)
-    · simp only [stepWord, if_pos H]
+    · simp only [stepWord, ite_eq_left H]
       exact (htest.mpr (by omega)).symm
-    · simp only [stepWord, if_neg H, Bool.not_true]
+    · simp only [stepWord, ite_eq_right H, Bool.not_true]
       exact (Bool.eq_false_iff.mpr fun h => by have := htest.mp h; omega).symm
   · refine ⟨(false, ⟨min L (8 * p - n), by omega⟩), ?_⟩
     funext i
     have hi := i.isLt
     by_cases H : i.val < min L (8 * p - n)
-    · simp only [stepWord, if_pos H]
+    · simp only [stepWord, ite_eq_left H]
       refine (Bool.eq_false_iff.mpr fun he => ?_).symm
       have hmem := (rangeIndicator_eq_true_iff _ _).mp he
       have hlt := (staircase_range_of_scale (k := k) (n := n + i.val)
         (by omega) (by omega)).mp hmem
       omega
-    · simp only [stepWord, if_neg H, Bool.not_false]
+    · simp only [stepWord, ite_eq_right H, Bool.not_false]
       apply Eq.symm
       apply (rangeIndicator_eq_true_iff _ _).mpr
       have hnext' : 4 ^ (k + 1) = 4 * p := by simp [p, pow_succ, Nat.mul_comm]

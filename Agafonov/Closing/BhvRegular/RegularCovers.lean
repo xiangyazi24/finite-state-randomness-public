@@ -1,6 +1,8 @@
-import Agafonov.Closing.BhvRegular.LanguageGrowth
-import Agafonov.Closing.BhvRegular.Saturation
-import Agafonov.FSD.BHVLanguageEntropy
+module
+public import Agafonov.Closing.BhvRegular.LanguageGrowth
+public import Agafonov.Closing.BhvRegular.Saturation
+public import Agafonov.FSD.BHVLanguageEntropy
+@[expose] public section
 
 /-!
 # Prefix closure and regular covers
@@ -46,7 +48,7 @@ theorem isRegular_prefixClosure {A : Set Word} (hA : IsRegular A) :
   obtain ⟨M, hM⟩ := hA
   refine ⟨{ M with label := fun q => decide (∃ u : Word, M.label (u.foldl M.step q) = true) }, ?_⟩
   intro w
-  simp only [prefixClosure, Set.mem_setOf_eq, hM, Readout.eval, List.foldl_append,
+  simp only [prefixClosure, Set.mem_ofPred_eq, hM, Readout.eval, List.foldl_append,
     decide_eq_true_eq]
 
 private theorem summable_prefixClosure {A : Set Word} (hA : IsRegular A) (s : ℝ)
@@ -84,7 +86,7 @@ private theorem summable_prefixClosure {A : Set Word} (hA : IsRegular A) (s : �
       congr 1
       ring
     exact hh.congr he
-  · letI : IsEmpty (Q q) := not_nonempty_iff.mp hq
+  · let : IsEmpty (Q q) := not_nonempty_iff.mp hq
     exact Summable.of_finite
 
 /-- Every prefix of a stream with arbitrarily late accepted prefixes has an accepted extension

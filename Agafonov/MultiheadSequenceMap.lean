@@ -1,10 +1,12 @@
-import Agafonov.MultiheadRepairedMachine
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadRepairedMachine
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+@[expose] public section
 /-!
 # The prime sequence map in Definitions 5.2 and 5.3
 Huang, Li, Lutz, and Lutz, *Multi-Head Finite-State Dimension*,
@@ -28,7 +30,7 @@ def bitDecode (z : ZMod 2) : Bool := decide (z = 1)
   cases b <;> decide
 @[simp] theorem bitEncode_decode (z : ZMod 2) :
     bitEncode (bitDecode z) = z := by
-  fin_cases z <;> decide
+  fin_cases z <;> rfl
 /-- Characteristic-two addition is Boolean exclusive-or. -/
 theorem bitDecode_add (z w : ZMod 2) :
     bitDecode (z + w) = Bool.xor (bitDecode z) (bitDecode w) := by
@@ -73,7 +75,7 @@ theorem freePosition_block (p q r : ℕ)
       _ = q := by rw [Nat.div_eq_of_lt hrlt, Nat.zero_add]
   have hmod : (q * (p - 1) + (r - 1)) % (p - 1) = r - 1 := by
     simp [Nat.add_mod, Nat.mod_eq_of_lt hrlt]
-  simp only [freePosition, if_neg hpos.ne', hsub, hdiv, hmod]
+  simp only [freePosition, ite_eq_right hpos.ne', hsub, hdiv, hmod]
   omega
 /-- The positive source indices recover their ordinal positions. -/
 theorem freeIndex_freePosition (p k : ℕ) (hp : 2 ≤ p) (hk : 0 < k) :
@@ -111,7 +113,7 @@ theorem freePosition_eq (p k : ℕ) (hk : 0 < k) :
     freePosition p k = k + (k - 1) / (p - 1) := by
   by_cases hp : p = 0
   · subst p
-    simp only [freePosition, if_neg hk.ne', Nat.zero_sub,
+    simp only [freePosition, ite_eq_right hk.ne', Nat.zero_sub,
       Nat.div_zero, Nat.mod_zero, Nat.mul_zero,
       Nat.zero_add, Nat.add_zero]
     omega
@@ -126,7 +128,7 @@ theorem freePosition_eq (p k : ℕ) (hk : 0 < k) :
         _ = ((k - 1) / (p - 1)) * ((p - 1) + 1) :=
           congrArg (fun z : ℕ => ((k - 1) / (p - 1)) * z) hpa.symm
         _ = _ := by rw [Nat.mul_add, Nat.mul_one]
-    simp only [freePosition, if_neg hk.ne']
+    simp only [freePosition, ite_eq_right hk.ne']
     omega
 theorem freePosition_strictMono (p : ℕ) :
     StrictMonoOn (freePosition p) {k : ℕ | 0 < k} := by
@@ -210,7 +212,7 @@ theorem transformSubset_free {h : ℕ} (A : Schedule h) (J : Finset (Fin h))
     rw [hmod]
     exact hr0.ne'
   rw [transformSubset]
-  simp only [dif_neg hn, dif_neg hrem]
+  simp only [dite_eq_right hn, dite_eq_right hrem]
 /-- The Boolean version of the subset-copy map F_J. -/
 def F {h : ℕ} (A : Schedule h) (J : Finset (Fin h))
     (R : ℕ → Bool) (n : ℕ) : Bool :=
@@ -420,11 +422,11 @@ theorem rate_valuation {h : ℕ} (P : PrimeSchedule h)
     (j i : Fin h) :
     padicValNat (P.schedule.rate j) (P.schedule.rate i) =
       if i = j then 1 else 0 := by
-  letI : Fact (P.schedule.rate j).Prime := ⟨P.rate_prime j⟩
+  let : Fact (P.schedule.rate j).Prime := ⟨P.rate_prime j⟩
   by_cases hij : i = j
   · subst i
-    rw [if_pos rfl]
-    exact padicValNat_self
+    rw [ite_eq_left rfl, Nat.padicValNat_def]
+    exact Nat.Prime.multiplicity_self
   · have hneq : P.schedule.rate j ≠ P.schedule.rate i := by
       intro heq
       exact hij ((P.rate_strictMono.injective heq).symm)
@@ -433,8 +435,8 @@ theorem rate_valuation {h : ℕ} (P : PrimeSchedule h)
       exact hneq
         ((Nat.prime_dvd_prime_iff_eq (P.rate_prime j)
           (P.rate_prime i)).mp hdvd)
-    rw [if_neg hij]
-    exact padicValNat.eq_zero_of_not_dvd hnot
+    rw [ite_eq_right hij, Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd hnot
 /-- The p_j-adic valuation of a choice product is exactly the
 number of occurrences of the letter j. -/
 theorem choiceProduct_valuation {h : ℕ} (P : PrimeSchedule h)
@@ -442,18 +444,19 @@ theorem choiceProduct_valuation {h : ℕ} (P : PrimeSchedule h)
     (w : Fin e → J) :
     padicValNat (P.schedule.rate j) (choiceProduct P.schedule J w) =
       choiceCount j w := by
-  letI : Fact (P.schedule.rate j).Prime := ⟨P.rate_prime j⟩
+  let : Fact (P.schedule.rate j).Prime := ⟨P.rate_prime j⟩
   induction e with
   | zero =>
-      simp [choiceProduct, choiceCount]
+      simp [choiceProduct, choiceCount, Nat.padicValNat_def]
   | succ e ih =>
       rw [choiceProduct_succ]
       have hhead : P.schedule.rate (w 0).val ≠ 0 :=
         Nat.ne_of_gt (P.schedule.rate_pos (w 0).val)
       have htail : choiceProduct P.schedule J (Fin.tail w) ≠ 0 :=
         Nat.ne_of_gt (choiceProduct_pos P.schedule J (Fin.tail w))
-      rw [padicValNat.mul hhead htail,
-        rate_valuation P j (w 0).val, ih (Fin.tail w)]
+      rw [Nat.padicValNat_def, Nat.multiplicity_mul (p := P.schedule.rate j) hhead htail]
+      simp only [← Nat.padicValNat_def]
+      rw [rate_valuation P j (w 0).val, ih (Fin.tail w)]
       exact (choiceCount_succ j w).symm
 /-- Every expanded word has the precise additive valuation claimed
 in the signed-hierarchy triangularity argument. -/
@@ -463,9 +466,10 @@ theorem word_valuation {h : ℕ} (P : PrimeSchedule h)
     padicValNat (P.schedule.rate j)
         (s * choiceProduct P.schedule J w) =
       padicValNat (P.schedule.rate j) s + choiceCount j w := by
-  letI : Fact (P.schedule.rate j).Prime := ⟨P.rate_prime j⟩
-  rw [padicValNat.mul (Nat.ne_of_gt hs)
+  let : Fact (P.schedule.rate j).Prime := ⟨P.rate_prime j⟩
+  rw [Nat.padicValNat_def, Nat.multiplicity_mul (p := P.schedule.rate j) (Nat.ne_of_gt hs)
     (Nat.ne_of_gt (choiceProduct_pos P.schedule J w))]
+  simp only [← Nat.padicValNat_def]
   rw [choiceProduct_valuation P J j w]
 /-- The pivot column has valuation nu_j(s) + e. -/
 theorem pivot_valuation {h : ℕ} (P : PrimeSchedule h)
@@ -473,10 +477,11 @@ theorem pivot_valuation {h : ℕ} (P : PrimeSchedule h)
     padicValNat (P.schedule.rate j)
         (s * P.schedule.rate j ^ e) =
       padicValNat (P.schedule.rate j) s + e := by
-  letI : Fact (P.schedule.rate j).Prime := ⟨P.rate_prime j⟩
-  rw [padicValNat.mul (Nat.ne_of_gt hs)
+  let : Fact (P.schedule.rate j).Prime := ⟨P.rate_prime j⟩
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (p := P.schedule.rate j) (Nat.ne_of_gt hs)
       (pow_ne_zero _ (Nat.ne_of_gt (P.schedule.rate_pos j))),
-    padicValNat.prime_pow]
+    Nat.multiplicity_prime_pow]
 /-- At least one non-j letter forces a strictly smaller choice count. -/
 theorem choiceCount_lt {h : ℕ} {J : Finset (Fin h)}
     {e : ℕ} (j : Fin h) (w : Fin e → J)

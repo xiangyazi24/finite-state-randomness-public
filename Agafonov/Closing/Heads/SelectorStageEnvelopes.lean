@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorStageSummability
+module
+public import Agafonov.Closing.Heads.SelectorStageSummability
+@[expose] public section
 
 /-!
 # Polynomial interface envelopes for a geometric stage

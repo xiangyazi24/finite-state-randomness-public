@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.AffineGambling
-import Agafonov.NivenNormalization
+module
+public import Agafonov.Algthermo.AffineGambling
+public import Agafonov.NivenNormalization
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

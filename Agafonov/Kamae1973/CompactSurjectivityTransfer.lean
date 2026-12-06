@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.CompactRandomFillAssembly
-import Agafonov.Kamae1973.CompactPreservationTransfer
-import Agafonov.Kamae1973.CompactRandomFillDefs
+module
+public import Agafonov.Kamae1973.CompactRandomFillAssembly
+public import Agafonov.Kamae1973.CompactPreservationTransfer
+public import Agafonov.Kamae1973.CompactRandomFillDefs
+@[expose] public section
 
 /-!
 # Surjectivity of selection on compact-normal sequences

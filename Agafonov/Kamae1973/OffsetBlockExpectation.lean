@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.OffsetBlockGeometry
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Kamae1973.OffsetBlockGeometry
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Averaging offset block laws
@@ -47,7 +49,7 @@ private theorem offsetAverage_coordinate {H L : ℕ}
       (∑ r : Fin L, f r) / (L : ℝ) := by
   classical
   let Rest := {j : Fin H // j ≠ i} → Fin L
-  letI : Nonempty Rest := ⟨fun _ => ⟨0, hL⟩⟩
+  let : Nonempty Rest := ⟨fun _ => ⟨0, hL⟩⟩
   have hrestNat : Fintype.card Rest ≠ 0 := Fintype.card_ne_zero
   have hrest : (Fintype.card Rest : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.mpr hrestNat
@@ -190,7 +192,7 @@ theorem offsetAverage_selectedSecondLaw {B : Type*}
   funext v
   let J := Fintype.card (SelectedBlock H Q)
   let K := H * ((Q - 1) * L)
-  letI : Nonempty (SelectedBlock H Q) :=
+  let : Nonempty (SelectedBlock H Q) :=
     ⟨⟨⟨0, hH⟩, ⟨0, by omega⟩⟩⟩
   have hJNat : J ≠ 0 := by
     dsimp [J]

@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.BlindCorrelation
-import Agafonov.Closing.Heads.BlindDiagonal
-import Agafonov.Closing.Heads.BlindPrefixTests
-import Agafonov.Closing.Heads.BlindHoldNormal
+module
+public import Agafonov.Closing.Heads.BlindCorrelation
+public import Agafonov.Closing.Heads.BlindDiagonal
+public import Agafonov.Closing.Heads.BlindPrefixTests
+public import Agafonov.Closing.Heads.BlindHoldNormal
+@[expose] public section
 
 /-!
 # A finite extension criterion for the blind separator

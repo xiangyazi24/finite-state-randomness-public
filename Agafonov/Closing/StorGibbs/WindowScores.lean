@@ -1,7 +1,9 @@
-import Agafonov.Closing.StorGibbs.CylinderMarginals
-import Agafonov.Closing.StorGibbs.EmissionMarginals
-import Agafonov.Closing.StorGibbs.PrefixObservation
-import Agafonov.Closing.StorGibbs.SubstochasticCesaro
+module
+public import Agafonov.Closing.StorGibbs.CylinderMarginals
+public import Agafonov.Closing.StorGibbs.EmissionMarginals
+public import Agafonov.Closing.StorGibbs.PrefixObservation
+public import Agafonov.Closing.StorGibbs.SubstochasticCesaro
+@[expose] public section
 
 /-!
 # Averaged contained-window scores

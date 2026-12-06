@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.Theorem12Statement
+module
+public import Agafonov.MultiheadLanguage.Theorem12Statement
+@[expose] public section
 /-! Theorem 12, JCSS 114 (2020): staged proof contracts for the corrected full-trajectory simulation. -/
 namespace Agafonov.MultiheadLanguage
 -- E9: finite terminal horizon; no assumption that the run terminates.

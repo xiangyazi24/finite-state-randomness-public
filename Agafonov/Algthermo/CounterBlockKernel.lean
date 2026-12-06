@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.CounterBlockTrace
-import Agafonov.Algthermo.FiniteTurnControl
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Algthermo.CounterBlockTrace
+public import Agafonov.Algthermo.FiniteTurnControl
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Local block prediction by bounded counters
@@ -33,7 +35,7 @@ theorem counterMass_defined {m : ℕ} (G : CounterGambler m) (w : Word)
   by_cases hd : G.toCounterMachine.control.Defined G.timing w
   · exact hd
   · unfold CounterGambler.wordMass mass at h
-    rw [if_neg hd] at h
+    rw [ite_eq_right hd] at h
     exact (lt_irrefl _ h).elim
 
 /-- Defined betting snapshots are their earliest eligible traces. -/
@@ -53,7 +55,7 @@ theorem counterRead_data {m : ℕ} (G : CounterGambler m) (w : Word)
     Nat.find_min' he hu
   have htime : M.time G.timing w r = some (Nat.find he) := by
     unfold Control.time
-    rw [dif_pos he]
+    rw [dite_eq_left he]
   have hsnap : M.snapshot G.timing w r = some z :=
     Control.snapshot_eq_first_candidate M G.timing w r (Nat.find he)
       z hz hs hmin

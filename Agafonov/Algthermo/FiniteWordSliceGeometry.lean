@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.PushdownSliceOrder
-import Agafonov.Algthermo.StorageMassBounds
-import Mathlib.Data.List.Sort
+module
+public import Agafonov.Algthermo.PushdownSliceOrder
+public import Agafonov.Algthermo.StorageMassBounds
+public import Mathlib.Data.List.Sort
+@[expose] public section
 
 /-! Stack owners, slice reconstruction, and locality of internal betting snapshots. -/
 
@@ -270,10 +272,10 @@ private theorem sliceGeom_owner_take (G : PushdownGambler) (w : Word)
         have hbelow : p < minHeight G w k i := by
           by_contra h
           have hh := hown
-          rw [owner,if_neg h] at hh
+          rw [owner,ite_eq_right h] at hh
           exact hj hh.symm
         have hown' : owner G w k i p = j := by
-          rw [owner,if_pos hbelow] at hown
+          rw [owner,ite_eq_left hbelow] at hown
           exact hown
         have hbi : i*k ≤ w.length :=
           (Nat.mul_le_mul_right k (Nat.le_succ i)).trans hb
@@ -293,10 +295,10 @@ private theorem sliceGeom_origin_min (G : PushdownGambler) (w : Word)
   | zero => omega
   | succ i ih =>
       by_cases h : p < minHeight G w k i
-      · rw [owner,if_pos h] at hown
+      · rw [owner,ite_eq_left h] at hown
         have H := owner_le_index G w k i p
         exact ih (by omega) hown
-      · rw [owner,if_neg h] at hown
+      · rw [owner,ite_eq_right h] at hown
         have H : j = i := by omega
         subst j
         exact Nat.le_of_not_lt h

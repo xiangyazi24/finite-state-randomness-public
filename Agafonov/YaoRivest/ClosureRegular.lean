@@ -1,10 +1,14 @@
-import Agafonov.YaoRivest.Consequences
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Finset.Filter
-import Mathlib.Data.Finset.Basic
+module
+public import Agafonov.YaoRivest.Consequences
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Finset.Filter
+public import Mathlib.Data.Finset.Basic
+@[expose] public section
 
 /-!
 # Finite union and regular intersection
@@ -588,7 +592,7 @@ theorem c1IntersectionRegularStatement_holds : c1IntersectionRegularStatement :=
   classical
   intro α _inst k hk sense L K hK
   obtain ⟨σ, hσ, D, hD⟩ := hK
-  letI : Fintype σ := hσ
+  let : Fintype σ := hσ
   let j : Fin k := ⟨0, by omega⟩
   have product_language (q : ℕ) (A : Machine α k q) (hA : language sense A = L) :
       language sense (c1Machine (c1RegularControl A D j)) = L ∩ K := by

@@ -1,12 +1,14 @@
-import Agafonov.Algthermo.CounterPinningComparison
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Topology.Piecewise
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.List.TakeDrop
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.CounterPinningComparison
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.List.TakeDrop
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! Free-start and hard-wall pressures and their critical derivatives for the binary
 pinning model in *Partition functions of finite-state energies and loss of normality*, §6. -/
@@ -172,7 +174,7 @@ theorem uniformMeanEnergy_eq_zero_of_flat_pressure
 /-- The pinning pressure is strictly above one on the supercritical interval. -/
 theorem pinningFreePressure_gt_one {ε β : ℝ} (he : 0 < ε) (hβ : 1 / ε < β) :
     1 < pinningFreePressure ε β := by
-  rw [pinningFreePressure, if_neg (not_le_of_gt hβ)]
+  rw [pinningFreePressure, ite_eq_right (not_le_of_gt hβ)]
   let t := β * ε
   let y := (2 : ℝ) ^ t
   have ht : 1 < t := (div_lt_iff₀ he).mp hβ
@@ -223,7 +225,7 @@ theorem normalTemperatures_pinning {ε : ℝ} (he : 0 < ε)
   · intro H
     exact le_of_not_gt fun h => (ne_of_gt (pinningFreePressure_gt_one he h)) H
   · intro H
-    rw [pinningFreePressure, if_pos H]
+    rw [pinningFreePressure, ite_eq_left H]
 
 private def rewardWeight (e b : ℝ) : ℝ := (2 : ℝ) ^ (b * e)
 
@@ -278,18 +280,18 @@ private theorem pinning_pressure_deriv {e : ℝ} (he : 0 < e) (b : ℝ) :
   have critical := rewardWeight_critical he
   have left : Set.EqOn (pinningFreePressure e) (fun _ => 1) (Set.Iic c) := by
     intro t ht
-    exact if_pos ht
+    exact ite_eq_left ht
   have right : Set.EqOn (pinningFreePressure e) (rewardedPressure e) (Set.Ici c) := by
     intro t ht
     rcases eq_or_lt_of_le (show c ≤ t from ht) with rfl | h
     · rw [rewardedPressure_critical he]
-      exact if_pos le_rfl
-    · exact if_neg h.not_ge
+      exact ite_eq_left le_rfl
+    · exact ite_eq_right h.not_ge
   rcases lt_trichotomy b c with h | rfl | h
-  · rw [if_pos h.le]
+  · rw [ite_eq_left h.le]
     exact (((hasDerivAt_const b (1:ℝ)).hasDerivWithinAt).congr_of_mem left
       (show b ∈ Set.Iic c from h.le)).hasDerivAt (Iic_mem_nhds h)
-  · rw [if_pos (le_rfl : c ≤ 1/e)]
+  · rw [ite_eq_left (le_rfl : c ≤ 1/e)]
     have hl : HasDerivWithinAt (pinningFreePressure e) 0 (Set.Iic c) c :=
       ((hasDerivAt_const c (1:ℝ)).hasDerivWithinAt).congr_of_mem left Set.self_mem_Iic
     have hb : 1 < rewardWeight e c := by rw [critical]; norm_num
@@ -298,7 +300,7 @@ private theorem pinning_pressure_deriv {e : ℝ} (he : 0 < e) (b : ℝ) :
     have hr : HasDerivWithinAt (pinningFreePressure e) 0 (Set.Ici c) c :=
       hd.hasDerivWithinAt.congr_of_mem right Set.self_mem_Ici
     exact (hl.union hr).hasDerivAt (by rw [Set.Iic_union_Ici]; exact Filter.univ_mem)
-  · rw [if_neg h.not_ge]
+  · rw [ite_eq_right h.not_ge]
     have hb : 1 < rewardWeight e b := by
       have ht := rewardWeight_mono he h
       rw [critical] at ht
@@ -358,15 +360,15 @@ private theorem not_differentiable_pinning_slope {e : ℝ} (he : 0 < e) :
   have hl : HasDerivWithinAt (deriv (pinningFreePressure e)) 0 (Set.Iic c) c :=
     ((hasDerivAt_const c (0:ℝ)).hasDerivWithinAt).congr_of_mem (by
       intro b hb
-      simpa only [if_pos (show b ≤ 1/e from hb)] using (pinning_pressure_deriv he b).deriv) Set.self_mem_Iic
+      simpa only [ite_eq_left (show b ≤ 1/e from hb)] using (pinning_pressure_deriv he b).deriv) Set.self_mem_Iic
   have hr : HasDerivWithinAt (deriv (pinningFreePressure e))
       (e^2 * Real.log 2) (Set.Ici c) c :=
     (slope_deriv_critical he).hasDerivWithinAt.congr_of_mem (by
       intro b hb
       rcases eq_or_lt_of_le (show c ≤ b from hb) with rfl | H
       · rw [show pressureSlope e c = 0 from slope_critical he]
-        simpa only [if_pos (show c ≤ 1/e from le_rfl)] using (pinning_pressure_deriv he c).deriv
-      · simpa only [if_neg (show ¬ b ≤ 1/e from H.not_ge)] using
+        simpa only [ite_eq_left (show c ≤ 1/e from le_rfl)] using (pinning_pressure_deriv he c).deriv
+      · simpa only [ite_eq_right (show ¬ b ≤ 1/e from H.not_ge)] using
           (pinning_pressure_deriv he b).deriv) Set.self_mem_Ici
   have Hₗ := hl.derivWithin (uniqueDiffWithinAt_Iic c)
   have Hᵣ := hr.derivWithin (uniqueDiffWithinAt_Ici c)
@@ -386,7 +388,7 @@ theorem pinningPressure : PinningPressureStatement := by
     PinningEstimate.free_pinning_limit he β
   have htest : 0 < 1 / ε := one_div_pos.mpr he
   have hflat : Tendsto (pressureAtLength (pinningEnergy ε) (1 / ε)) atTop (𝓝 1) := by
-    simpa only [pinningFreePressure, if_pos le_rfl] using free_limit (1 / ε)
+    simpa only [pinningFreePressure, ite_eq_left le_rfl] using free_limit (1 / ε)
   have hmean : uniformMeanEnergy (pinningEnergy ε) = 0 :=
     uniformMeanEnergy_eq_zero_of_flat_pressure (pinningEnergy ε)
       (pinningEnergy_nonneg he.le) htest hflat

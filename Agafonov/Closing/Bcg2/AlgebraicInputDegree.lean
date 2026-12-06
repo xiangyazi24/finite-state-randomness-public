@@ -1,6 +1,8 @@
-import Agafonov.Closing.Bcg2.InputEncoding
-import Agafonov.MatrixNormality.T36CommonRootExistence
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+module
+public import Agafonov.Closing.Bcg2.InputEncoding
+public import Agafonov.MatrixNormality.T36CommonRootExistence
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+@[expose] public section
 
 /-!
 # Degree of the algebraic input field
@@ -94,7 +96,7 @@ theorem inputField_degree_le_bits {q m : ℕ} (I : T36InputCode q m) :
       ((Bcg.entry_length_le_input I k.1 k.2.1 k.2.2).trans (inputByteBudget_le_inputBits I))
   calc
     _ ≤ ∏ _k : EntryIndex q m, ((inputBits I).length + 16) :=
-      Finset.prod_le_prod' (fun k _ => h k)
+      Finset.prod_le_prod (fun k _ => h k)
     _ = _ := by simp [EntryIndex, Nat.mul_assoc]
 
 /-- The degree bound has a fixed polynomial exponent in the input bit length. -/

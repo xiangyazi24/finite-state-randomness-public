@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.CopyOutputLower
-import Agafonov.Algthermo.SelectorRankCopies
+module
+public import Agafonov.Closing.Heads.CopyOutputLower
+public import Agafonov.Algthermo.SelectorRankCopies
+@[expose] public section
 
 /-!
 # Cylinder bounds for ordered copy outputs

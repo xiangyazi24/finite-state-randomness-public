@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.CounterWordEntropy
-import Agafonov.Algthermo.CounterMassInclusion
-import Agafonov.Algthermo.AlignedEntropyDimension
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.Algthermo.CounterWordEntropy
+public import Agafonov.Algthermo.CounterMassInclusion
+public import Agafonov.Algthermo.AlignedEntropyDimension
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Dimension of bounded counter predictors

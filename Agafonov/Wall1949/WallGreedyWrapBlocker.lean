@@ -1,5 +1,7 @@
-import Agafonov.Wall1949.WallGreedyPrefixOrder
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallGreedyPrefixOrder
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The wrap-blocking states of Wall's greedy de Bruijn cycle

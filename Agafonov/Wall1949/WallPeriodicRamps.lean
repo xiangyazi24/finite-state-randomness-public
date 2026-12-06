@@ -1,10 +1,12 @@
-import Mathlib.Topology.Algebra.Order.Floor
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Algebra.Field.Periodic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Periodic interval ramps
@@ -233,9 +235,9 @@ theorem wall_interval_ramp_sandwich (u v η : ℝ) (hu : 0 ≤ u) (huv : u ≤ v
     change wallRamp u v δ (Int.fract y) ≤
       if u ≤ Int.fract y ∧ Int.fract y < v then (1 : ℝ) else 0
     by_cases hi : u ≤ Int.fract y ∧ Int.fract y < v
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       exact wallRamp_le_one u v δ (Int.fract y)
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       by_cases hpos : u ≤ Int.fract y
       · have hright : v ≤ Int.fract y := by
           by_contra hn
@@ -248,11 +250,11 @@ theorem wall_interval_ramp_sandwich (u v η : ℝ) (hu : 0 ≤ u) (huv : u ≤ v
       (1 : ℝ) - wallRamp 0 u δ (Int.fract y) -
         wallRamp v 1 δ (Int.fract y)
     by_cases hi : u ≤ Int.fract y ∧ Int.fract y < v
-    · rw [if_pos hi,
+    · rw [ite_eq_left hi,
         wallRamp_zero_right 0 u δ (Int.fract y) hδ hi.1,
         wallRamp_zero_left v 1 δ (Int.fract y) hδ hi.2.le]
       norm_num
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       by_cases hleft : Int.fract y ≤ u
       · have hright : Int.fract y ≤ v := hleft.trans huv
         rw [wallRamp_zero_left v 1 δ (Int.fract y) hδ hright]

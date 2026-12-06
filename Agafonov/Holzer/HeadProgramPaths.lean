@@ -1,5 +1,7 @@
-import Agafonov.Holzer.HeadProgram
-import Agafonov.Holzer.LemmaTwelveSchedule
+module
+public import Agafonov.Holzer.HeadProgram
+public import Agafonov.Holzer.LemmaTwelveSchedule
+@[expose] public section
 
 namespace Agafonov.Holzer
 

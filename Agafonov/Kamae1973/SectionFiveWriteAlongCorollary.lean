@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SectionFiveComposition
-import Agafonov.Kamae1973.SectionFiveDensityGrowth
-import Agafonov.Kamae1973.SectionFiveIndicatorAlgebra
+module
+public import Agafonov.Kamae1973.SectionFiveComposition
+public import Agafonov.Kamae1973.SectionFiveDensityGrowth
+public import Agafonov.Kamae1973.SectionFiveIndicatorAlgebra
+@[expose] public section
 
 /-!
 # The write-along form of Corollary 5

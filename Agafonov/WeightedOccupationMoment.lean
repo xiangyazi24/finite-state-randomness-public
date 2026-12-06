@@ -1,7 +1,9 @@
-import Agafonov.WeightedStationary
-import Agafonov.FinitePoisson
-import Agafonov.FinitePathVariance
-import Agafonov.FiniteVariance
+module
+public import Agafonov.WeightedStationary
+public import Agafonov.FinitePoisson
+public import Agafonov.FinitePathVariance
+public import Agafonov.FiniteVariance
+@[expose] public section
 
 /-! Linear second moments for centered state-letter occupation rewards. -/
 namespace Agafonov

@@ -26,8 +26,8 @@ theorem ae_tendsto_of_quadratic_tail {Ω : Type*} [MeasurableSpace Ω]
       intro n
       ring
     have hsum : (∑' n, μ {ω | ε ≤ |f n ω - l|}) ≠ ∞ :=
-      ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum (fun n => hbound n ε hε))
-    simpa only [Set.mem_setOf_eq, not_le] using ae_eventually_notMem hsum
+      ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum (fun n => hbound n ε hε))
+    simpa only [Set.mem_ofPred_eq, not_le] using ae_eventually_notMem hsum
   let e : ℕ → ℝ := fun k => 1 / ((k : ℝ) + 1)
   have he : Tendsto e atTop (𝓝 0) := by
     simpa only [e, Nat.cast_add, Nat.cast_one, Function.comp_def] using

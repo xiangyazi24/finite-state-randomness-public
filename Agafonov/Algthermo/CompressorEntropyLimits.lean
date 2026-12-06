@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.CompressorEntropyBounds
-import Agafonov.Algthermo.AlignedEntropyDimension
+module
+public import Agafonov.Algthermo.CompressorEntropyBounds
+public import Agafonov.Algthermo.AlignedEntropyDimension
+@[expose] public section
 
 /-! Bounded output increments, aligned subsequence rates, and lower
 and strong finite-state dimension inequalities. -/
@@ -105,7 +107,7 @@ theorem compressor_rate_aligned_error (C : Compressor) (x : Tape)
   have hfrac : A/(n : ℝ)-B/(m : ℝ) =
       ((A-B)-B/(m : ℝ)*((n : ℝ)-(m : ℝ)))/(n : ℝ) := by
     field_simp [hnR.ne', hmR.ne']
-    all_goals ring
+    ring
   change |A/(n : ℝ)-B/(m : ℝ)| ≤ 2*E*(k : ℝ)/(n : ℝ)
   rw [hfrac,abs_div,abs_of_pos hnR]
   apply div_le_div_of_nonneg_right _ hnR.le

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryPass
+module
+public import Agafonov.Holzer.UnaryPass
+@[expose] public section
 
 /-!
 # Digit passes driven by a transducer (Theorem 17, register layer)
@@ -85,7 +87,7 @@ theorem trRho2_step (hcore : Core2 B W M core cnt d1 d2 e1 e2 c T δ Inv)
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hsp
   refine ⟨_, h1, h2, h3, h4, h5, h6, ?_⟩
   simp only [trRho2]
-  rw [dif_pos hI]
+  rw [dite_eq_left hI]
 
 theorem trRho2_spec (hcore : Core2 B W M core cnt d1 d2 e1 e2 c T δ Inv)
     (hB : 0 < B) (x1 x2 : ℕ) (ρ0 : Fin R → ℕ)
@@ -182,7 +184,7 @@ theorem trRho1_step (hcore : Core1 B W M core cnt d e c T δ Inv)
   obtain ⟨h1, h2, h3, h4, h5⟩ := hsp
   refine ⟨_, h1, h2, h3, h4, h5, ?_⟩
   simp only [trRho1]
-  rw [dif_pos hI]
+  rw [dite_eq_left hI]
 
 theorem trRho1_spec (hcore : Core1 B W M core cnt d e c T δ Inv)
     (hB : 0 < B) (x : ℕ) (ρ0 : Fin R → ℕ)

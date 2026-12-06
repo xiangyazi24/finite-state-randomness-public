@@ -1,12 +1,14 @@
-import Agafonov.Kamae1973.InducedCappedLaw
-import Agafonov.Kamae1973.InducedCapRefinement
-import Agafonov.Kamae1973.ReturnGapTails
-import Agafonov.Kamae1973.ReturnGapHistorySums
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.InducedCappedLaw
+public import Agafonov.Kamae1973.InducedCapRefinement
+public import Agafonov.Kamae1973.ReturnGapTails
+public import Agafonov.Kamae1973.ReturnGapHistorySums
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # The stationary age and return-history law
@@ -149,7 +151,7 @@ private theorem returnTailFiber_step
         apply tsum_congr
         intro d
         by_cases h : returnGapCapTuple K d = v
-        · simp only [h, if_pos]
+        · simp only [h, ite_eq_left]
           exact returnGapRightTail_step μ d a
         · simp [h]
     _ = (∑' d : ReturnGapTuple p,
@@ -339,15 +341,15 @@ private theorem returnAgeHistory_finite_partition
     refine Summable.of_nonneg_of_le ?_ ?_ hf
     · intro x
       by_cases hx : cap x = v
-      · simp only [if_pos hx]
+      · simp only [ite_eq_left hx]
         exact hf0 x
-      · simp only [if_neg hx]
+      · simp only [ite_eq_right hx]
         exact le_rfl
     · intro x
       by_cases hx : cap x = v
-      · simp only [if_pos hx]
+      · simp only [ite_eq_left hx]
         exact le_rfl
-      · simp only [if_neg hx]
+      · simp only [ite_eq_right hx]
         exact hf0 x
   calc
     (∑ v : β, ∑' x : α, if cap x = v then f x else 0) =
@@ -512,7 +514,7 @@ theorem returnAgeHistoryJoint_bit_marginal
           rw [Finset.sum_fin_eq_sum_range]
           congr 1
           exact Finset.sum_congr rfl (fun i hi => by
-            rw [dif_pos (Finset.mem_range.mp hi)])
+            rw [dite_eq_left (Finset.mem_range.mp hi)])
         _ = returnAllZeroMass μ (A + 1) +
               ∑ r ∈ Finset.range A,
                 (returnAllZeroMass μ (r + 1) -
@@ -564,7 +566,7 @@ theorem returnAgeHistoryJoint_bit_marginal
           rw [Finset.sum_fin_eq_sum_range]
           congr 1
           exact Finset.sum_congr rfl (fun i hi => by
-            rw [dif_pos (Finset.mem_range.mp hi)])
+            rw [dite_eq_left (Finset.mem_range.mp hi)])
         _ = returnZerosThenOneMass μ A +
               (returnOneThenZerosMass μ 0 -
                 returnOneThenZerosMass μ A) := by

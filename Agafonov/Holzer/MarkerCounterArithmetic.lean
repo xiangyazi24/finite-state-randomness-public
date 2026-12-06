@@ -1,6 +1,8 @@
-import Agafonov.Holzer.MarkerPhaseTables
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.MarkerPhaseTables
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Timed single-head arithmetic

@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AffinePhaseCuts
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Data.Int.Interval
+module
+public import Agafonov.Algthermo.AffinePhaseCuts
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Data.Int.Interval
+@[expose] public section
 
 /-!
 # Affine phase boundaries

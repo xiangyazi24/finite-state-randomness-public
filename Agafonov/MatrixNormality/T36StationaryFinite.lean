@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.T36CaseTwoStationary
-import Agafonov.MatrixNormality.T36SupportTable
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.T36CaseTwoStationary
+public import Agafonov.MatrixNormality.T36SupportTable
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite stationary equations for Theorem 36

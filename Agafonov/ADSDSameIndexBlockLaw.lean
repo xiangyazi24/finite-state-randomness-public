@@ -1,12 +1,14 @@
-import Agafonov.BlockEntropy
-import Agafonov.OrdinaryDimensionBound
-import Agafonov.RationalGridLaw
-import Agafonov.RationalLogScore
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Order.Filter.Finite
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.BlockEntropy
+public import Agafonov.OrdinaryDimensionBound
+public import Agafonov.RationalGridLaw
+public import Agafonov.RationalLogScore
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # A common-index rational block law

@@ -1,5 +1,7 @@
-import Agafonov.Holzer.BarringtonForwardAlgebra
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.BarringtonForwardAlgebra
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Agafonov.Holzer
 

@@ -1,6 +1,8 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Algebra.Module.Basic
+module
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Algebra.Module.Basic
+@[expose] public section
 
 /-!
 # A positive transfer eigenfunction from bounded iterates

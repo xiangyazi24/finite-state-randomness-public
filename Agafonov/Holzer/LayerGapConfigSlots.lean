@@ -1,11 +1,13 @@
-import Agafonov.Holzer.LayerGapEncoding
-import Agafonov.Holzer.HeadRadix
-import Agafonov.Holzer.IndexedProjection
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.LayerGapEncoding
+public import Agafonov.Holzer.HeadRadix
+public import Agafonov.Holzer.IndexedProjection
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Numerical configuration slots and literal micro-edges
@@ -78,7 +80,7 @@ theorem layerGapConfigEquiv_pos {k q n : ℕ}
     (((layerGapConfigEquiv k q n).symm j).pos i).val =
       ((j.val % (n+2)^k) / (n+2)^i.val) % (n+2) := rfl
 
-private def layerGapDirEquiv : HolzerDir ≃ Fin 3 where
+def layerGapDirEquiv : HolzerDir ≃ Fin 3 where
   toFun
     | .left => 0
     | .stay => 1
@@ -182,8 +184,8 @@ theorem layerGapBufferedView_observe {k q : ℕ} (w : List Bool)
   · simp [layerGapBufferedView,HolzerObserve,HolzerRead,hr]
   have hi : 0 < (c.pos i).val ∧ (c.pos i).val < w.length+1 := by omega
   simp only [layerGapBufferedView,HolzerObserve,HolzerRead,hl,hr,
-    if_false,layerGapReadDigit,layerGapReadBit,layerGapPositionQuery,
-    dif_pos hi,Option.map_some,Option.getD_some,HolzerBPInput]
+    ite_false,layerGapReadDigit,layerGapReadBit,layerGapPositionQuery,
+    dite_eq_left hi,Option.map_some,Option.getD_some,HolzerBPInput]
   split <;> simp_all
 
 /-- Total coordinate update. The exceptional right fallback is never
@@ -224,7 +226,7 @@ theorem layerGapMoveConfig_signed {k q n : ℕ}
         have hl : (c.pos i).val ≠ 0 := by omega
         exact (ha.2 i).2 (by simp [layerGapBufferedView,hz]) hd
       have hr : (c.pos i).val+1 < n+2 := by omega
-      simp only [layerGapMoveConfig,hd,layerGapMovePosition,dif_pos hr,HolzerOffset,Int.ofNat_eq_natCast]
+      simp only [layerGapMoveConfig,hd,layerGapMovePosition,dite_eq_left hr,HolzerOffset,Int.ofNat_eq_natCast]
       omega
 
 private theorem layerGapConfig_eq {k q n : ℕ} {c d : HolzerConfig k q n}
@@ -331,10 +333,8 @@ theorem layerGapSuccessors_bound {k q n : ℕ} (M : HolzerMachine Bool k q)
       rcases s with j | ⟨c,v,m⟩
       · cases det <;> simp [layerGapSuccessors,layerGapDegreeCap]
       · by_cases hm : m = 0
-        · by_cases he : (¬ ∃ a, HolzerEnabled M.instruction c.state
-              (layerGapBufferedView c v) a) ∧ c.state ∈ M.final <;>
-            cases det <;> (simp [layerGapSuccessors,hm,he,layerGapDegreeCap] <;>
-              split <;> simp)
+        · cases det <;> simp only [layerGapSuccessors, hm, ite_true, layerGapDegreeCap]
+          all_goals split <;> simp
         · cases det <;> simp [layerGapSuccessors,hm,layerGapDegreeCap]
 
 /-- Substitute the one query, if any, into the micro-edge table. -/

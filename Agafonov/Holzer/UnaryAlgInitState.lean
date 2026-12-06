@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgInitWidth
-import Agafonov.Holzer.UnaryAlgStepA
+module
+public import Agafonov.Holzer.UnaryAlgInitWidth
+public import Agafonov.Holzer.UnaryAlgStepA
+@[expose] public section
 
 /-!
 # Initial register layout for the unary hierarchy
@@ -129,7 +131,7 @@ theorem startRM_head (n w e : ℕ) (j : Fin (n + 1)) :
     (startRM n w e).reg (rHd n j.val) = j.val := by
   have hj := j.isLt
   change seedHeads n (n + 1) _ (rHd n j.val) = j.val
-  rw [seedHeads_read le_rfl (by omega), if_pos hj]
+  rw [seedHeads_read le_rfl (by omega), ite_eq_left hj]
 
 private theorem startRM_scalar {i : ℕ} (hi : i < 80) (hE : i ≠ 2) (w e : ℕ) :
     (startRM n w e).reg (rg n i) = headerRegs n w e (codeQ e) 0 0 (rg n i) := by
@@ -178,10 +180,10 @@ private theorem ones_le (x : ℕ) : ones x ≤ x := by
   | _ x ih =>
     rw [ones]
     by_cases hx : x % 2 = 1
-    · rw [dif_pos hx]
+    · rw [dite_eq_left hx]
       have := ih (x / 2) (by omega)
       omega
-    · rw [dif_neg hx]; omega
+    · rw [dite_eq_right hx]; omega
 
 /-- The decoded state count is bounded by the table code. -/
 theorem codeQ_le_code (e : ℕ) : codeQ e ≤ e :=

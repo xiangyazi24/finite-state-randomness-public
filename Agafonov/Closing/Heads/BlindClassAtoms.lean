@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindErasedWalk
-import Agafonov.Closing.Heads.FiniteClassAtoms
+module
+public import Agafonov.Closing.Heads.BlindErasedWalk
+public import Agafonov.Closing.Heads.FiniteClassAtoms
+@[expose] public section
 
 /-!
 # Local displacement bounds in a closed erased class

@@ -1,10 +1,12 @@
-import Agafonov.Becher.A3TheoremOne
-import Agafonov.Becher.A3LineFair
-import Agafonov.NivenCounts
-import Agafonov.Algthermo.SelectionRanks
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Algebra.GroupWithZero.Units.Basic
+module
+public import Agafonov.Becher.A3TheoremOne
+public import Agafonov.Becher.A3LineFair
+public import Agafonov.NivenCounts
+public import Agafonov.Algthermo.SelectionRanks
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+@[expose] public section
 
 /-!
 # Frequencies of aligned finite paths
@@ -131,19 +133,19 @@ private theorem frequency_partition {Q : Type} (z : ℕ → Q) (S : Finset Q)
   apply Finset.sum_congr rfl
   intro i _
   by_cases h : z i ∈ S ∧ E i
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     symm
     rw [Finset.sum_eq_single (z i)]
-    · exact if_pos ⟨rfl,h.2⟩
+    · exact ite_eq_left ⟨rfl,h.2⟩
     · intro p _ hp
-      exact if_neg (fun he => hp he.1.symm)
+      exact ite_eq_right (fun he => hp he.1.symm)
     · intro hn
       exact (hn h.1).elim
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     symm
     apply Finset.sum_eq_zero
     intro p hp
-    apply if_neg
+    apply ite_eq_right
     rintro ⟨he,hE⟩
     exact h ⟨he.symm ▸ hp,hE⟩
 
@@ -267,16 +269,16 @@ theorem aligned_event_frequency (r j : ℕ) (hj : j < r)
     intro i _
     simp only [pathCountIndicator]
     by_cases hi : P i
-    · rw [if_pos hi,Finset.sum_eq_single j]
-      · exact if_pos ((h i j hj).mpr ⟨rfl,hi⟩)
+    · rw [ite_eq_left hi,Finset.sum_eq_single j]
+      · exact ite_eq_left ((h i j hj).mpr ⟨rfl,hi⟩)
       · intro s hs hne
-        exact if_neg (fun hs' => hne ((h i s (Finset.mem_range.mp hs)).mp hs').1)
+        exact ite_eq_right (fun hs' => hne ((h i s (Finset.mem_range.mp hs)).mp hs').1)
       · intro hn
         exact (hn (Finset.mem_range.mpr hj)).elim
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       apply Finset.sum_eq_zero
       intro s hs
-      exact if_neg (fun hs' => hi ((h i s (Finset.mem_range.mp hs)).mp hs').2)
+      exact ite_eq_right (fun hs' => hi ((h i s (Finset.mem_range.mp hs)).mp hs').2)
   rw [frequency_eq_retained, frequency_eq_retained, he, Nat.cast_mul,
     ← mul_div_assoc, mul_comm (N : ℝ) (r : ℝ)]
   have hr : (r : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt (Nat.zero_lt_of_lt hj))
@@ -434,7 +436,7 @@ private theorem path_monitor_test {a q r : ℕ} (M : CompleteDriver a a (Fin q))
     have hz : ((pathMonitor M hr p v).run x y (i*r+0)).state.2.1.val = 0 :=
       congrArg Fin.val (path_monitor_block_phase M hr p v x y i 0 hr)
     unfold pathMatch
-    rw [if_pos hz,path_monitor_control,block_test_zero,Nat.add_zero]
+    rw [ite_eq_left hz,path_monitor_control,block_test_zero,Nat.add_zero]
   | succ j ih =>
     have hjr : j < r := by omega
     have hp := path_monitor_block_phase M hr p v x y i (j+1) hj
@@ -448,7 +450,7 @@ private theorem path_monitor_test {a q r : ℕ} (M : CompleteDriver a a (Fin q))
       rw [hp]
       exact Nat.succ_ne_zero j
     unfold pathMatch
-    rw [if_neg hn,hm,hprior,decide_eq_true_iff,ih hjr]
+    rw [ite_eq_right hn,hm,hprior,decide_eq_true_iff,ih hjr]
     exact (block_test_succ M x y p v i j hjr).symm
 
 private def pathActive {q r : ℕ} (p : Fin q) (j : ℕ) : Finset (PathControl q r) := by

@@ -1,10 +1,12 @@
-import Agafonov.MatrixNormality.CoordinateReachability
-import Agafonov.MatrixNormality.StronglyConnectedCapital
-import Agafonov.MatrixNormality.WordProbBasics
-import Agafonov.MatrixNormality.StableCapitalGeometry
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.CoordinateReachability
+public import Agafonov.MatrixNormality.StronglyConnectedCapital
+public import Agafonov.MatrixNormality.WordProbBasics
+public import Agafonov.MatrixNormality.StableCapitalGeometry
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Stable cones of coordinate restrictions
@@ -103,7 +105,7 @@ private theorem component_restrict_extend_self {m : ℕ}
   funext i
   change coordExtendRow S u (coordIndex S i) = u i
   have hi : coordIndex S i ∈ S := (S.orderIsoOfFin rfl i).2
-  simp only [coordExtendRow, dif_pos hi]
+  simp only [coordExtendRow, dite_eq_left hi]
   change u ((S.orderIsoOfFin rfl).symm ((S.orderIsoOfFin rfl) i)) = u i
   rw [OrderIso.symm_apply_apply]
 
@@ -116,7 +118,7 @@ private theorem component_restrict_extend_complement {m : ℕ}
   have hi : coordIndex (coordComplement S) i ∉ S :=
     (Finset.mem_sdiff.mp
       ((coordComplement S).orderIsoOfFin rfl i).2).2
-  simp only [coordExtendRow, dif_neg hi]
+  simp only [coordExtendRow, dite_eq_right hi]
 
 /-- A row zero-extended from D has no C coordinates. -/
 private theorem component_restrict_source_extend_complement {m : ℕ}
@@ -128,7 +130,7 @@ private theorem component_restrict_source_extend_complement {m : ℕ}
   have hi : coordIndex C i ∉ coordComplement C := by
     have hiC : coordIndex C i ∈ C := (C.orderIsoOfFin rfl i).2
     simp [coordComplement, hiC]
-  simp only [coordExtendRow, dif_neg hi]
+  simp only [coordExtendRow, dite_eq_right hi]
 
 /-- Extending a row by zero preserves its total mass. -/
 private theorem component_extend_mass {m : ℕ}
@@ -152,9 +154,9 @@ private theorem component_extend_mono {m : ℕ}
     ∀ i, coordExtendRow S u i ≤ coordExtendRow S v i := by
   intro i
   by_cases hi : i ∈ S
-  · simp only [coordExtendRow, dif_pos hi]
+  · simp only [coordExtendRow, dite_eq_left hi]
     exact huv _
-  · simp only [coordExtendRow, dif_neg hi]
+  · simp only [coordExtendRow, dite_eq_right hi]
     exact le_rfl
 
 /-- Live mass never exceeds total mass on a nonnegative row.

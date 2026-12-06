@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.TropicalChannelMass
-import Agafonov.Closing.Energy.CommonMarker
-import Agafonov.Closing.Energy.BooleanStructure
+module
+public import Agafonov.Closing.Energy.TropicalChannelMass
+public import Agafonov.Closing.Energy.CommonMarker
+public import Agafonov.Closing.Energy.BooleanStructure
+@[expose] public section
 
 /-!
 # Max-product cuts on return channels
@@ -95,7 +97,7 @@ private theorem tropicalRunWeight_restrict (J : Finset (Fin d)) (w : List (Fin b
   intro i _
   change (if q i.castSucc ∈ J ∧ q i.succ ∈ J then
     M.weight (q i.castSucc) (w.get i) (q i.succ) else none).getD 0 = _
-  rw [if_pos ⟨hs _, hs _⟩]
+  rw [ite_eq_left ⟨hs _, hs _⟩]
 
 private theorem tropicalRestricted_cut (J : Finset (Fin d)) (u w : List (Fin b))
     (z : Fin ((u ++ w).length + 1) → Fin d) (hz : M.Legal (u ++ w) z)

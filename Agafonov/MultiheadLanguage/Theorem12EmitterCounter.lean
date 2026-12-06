@@ -1,5 +1,7 @@
-import Agafonov.MultiheadLanguage.Theorem12Emitter
-import Mathlib.Algebra.Order.Ring.Int
+module
+public import Agafonov.MultiheadLanguage.Theorem12Emitter
+public import Mathlib.Algebra.Order.Ring.Int
+@[expose] public section
 
 /-!
 # Signed affine counter commands
@@ -327,7 +329,7 @@ private theorem unit_counter (B n : ℕ) (plus : Bool) (a : CounterState B) (p :
       exact hp)
   have hr := Relation.ReflTransGen.lift
     (fun c : Config 1 (twelveUnitCounter B).size => ((plus,decode B c.state),c.pos 0))
-    (counter_decode_step B n plus) hd.1
+    (counter_decode_step B n plus) _ _ hd.1
   change Relation.ReflTransGen (UnitStep (counterTarget B) n)
     ((plus,decode B ((twelveUnitCounter B).entry plus a.2.1 a.2.2.1)),p)
     (b,d.pos 0) at hr

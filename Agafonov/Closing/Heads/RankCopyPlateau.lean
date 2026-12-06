@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorRankCopies
+module
+public import Agafonov.Algthermo.SelectorRankCopies
+@[expose] public section
 
 /-!
 # Copy addresses between changes of the prescribed lag
@@ -25,10 +27,10 @@ theorem rankCopyCount_plateau (g : ℕ → ℕ) (a d : ℕ)
   | succ d ih =>
     have hg := h d (Nat.lt_succ_self d)
     have hprev := ih (fun j hj => h j (hj.trans (Nat.lt_succ_self d)))
-    rw [Nat.add_succ, rankCopyCount, hg, if_neg (Nat.succ_ne_zero d), hprev]
+    rw [Nat.add_succ, rankCopyCount, hg, ite_eq_right (Nat.succ_ne_zero d), hprev]
     by_cases hd : d = 0
-    · simp only [if_pos hd, Nat.add_succ]
-    · simp only [if_neg hd, max_assoc, Nat.add_succ]
+    · simp only [ite_eq_left hd, Nat.add_succ]
+    · simp only [ite_eq_right hd, max_assoc, Nat.add_succ]
       rw [max_eq_right (by omega : a+d-g a ≤ (a+d).succ-g a)]
 
 /-- At an interior odd rank sufficiently far from the start of a
@@ -43,12 +45,12 @@ theorem rankCopyTape_plateau (g : ℕ → ℕ) (E O : ℕ → Fin 2) (a i : ℕ)
     have hflat' (k : ℕ) (hk : k < j-a) : g (a+k) = g a :=
       hflat _ (by omega) (by omega)
     have hc := rankCopyCount_plateau g a (j-a) hflat'
-    rw [hja, if_neg hpos, max_eq_right ((rankCopyCount_le g a).trans (by omega))] at hc
+    rw [hja, ite_eq_right hpos, max_eq_right ((rankCopyCount_le g a).trans (by omega))] at hc
     exact hc
   have ha := hcount i hlate (by omega)
   have hb := hcount (i+1) (by omega) le_rfl
   unfold rankCopyTape
-  rw [if_neg (by omega : (2*i+1)%2 ≠ 0), show (2*i+1)/2=i by omega, ha, hb,
-    if_neg (by omega : i+1-g a ≠ i-g a)]
+  rw [ite_eq_right (by omega : (2*i+1)%2 ≠ 0), show (2*i+1)/2=i by omega, ha, hb,
+    ite_eq_right (by omega : i+1-g a ≠ i-g a)]
 
 end Agafonov.Closing.Heads

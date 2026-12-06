@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.ObservationSelection
-import Mathlib.Data.Nat.Nth
-import Mathlib.Topology.Order.LiminfLimsup
+module
+public import Agafonov.Algthermo.ObservationSelection
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Physical ranks and positive selection density
@@ -168,19 +170,19 @@ theorem selectedWord_eq_output {b : ℕ} (x : ℕ → Fin b)
       · calc
           selectedWord x P (n + 1) =
               selectedWord x P n ++ [x n] := by
-            rw [selectedWord_succ, if_pos hp]
+            rw [selectedWord_succ, ite_eq_left hp]
           _ = prefixList (output x P) (retained P n) ++
                 [output x P (retained P n)] := by
             rw [ih, output_at_selected x P n hp]
           _ = prefixList (output x P) (retained P (n + 1)) := by
-            rw [retained_succ, if_pos hp,
+            rw [retained_succ, ite_eq_left hp,
               AdaptiveMultiheadGambler.prefixList_snoc']
       · calc
           selectedWord x P (n + 1) = selectedWord x P n := by
-            rw [selectedWord_succ, if_neg hp, List.append_nil]
+            rw [selectedWord_succ, ite_eq_right hp, List.append_nil]
           _ = prefixList (output x P) (retained P n) := ih
           _ = prefixList (output x P) (retained P (n + 1)) := by
-            rw [retained_succ, if_neg hp, add_zero]
+            rw [retained_succ, ite_eq_right hp, add_zero]
 
 /-- The ranked output word has precisely the retained length. -/
 theorem selectedWord_length {b : ℕ} (x : ℕ → Fin b)

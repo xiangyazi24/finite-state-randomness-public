@@ -1,7 +1,9 @@
-import Agafonov.MultiheadLanguage.DataIndependent
-import Mathlib.Data.Finset.Image
-import Mathlib.Data.Finset.Filter
-import Mathlib.Tactic.DeriveFintype
+module
+public import Agafonov.MultiheadLanguage.DataIndependent
+public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Finset.Filter
+public import Mathlib.Tactic.DeriveFintype
+@[expose] public section
 
 /-!
 # Two-way finite automata with several heads
@@ -36,7 +38,11 @@ inductive TwoWayDir
   | left
   | stay
   | right
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype TwoWayDir where
+  elems := {.left, .stay, .right}
+  complete := by intro x; cases x <;> simp
 
 /-- Finite observations; no time, absolute position or length oracle. -/
 structure TwoWayView (α : Type) (k : ℕ) where
@@ -312,19 +318,19 @@ def RDiTwoWay (α : Type) (k : ℕ) (sense : Bool) : Set (Set (List α)) :=
   {L | ∃ (q : ℕ) (A : TwoWayMachine α k q),
     TwoWayDeterministic A ∧ TwoWayDataIndependent sense A ∧ twoWayLanguage sense A = L}
 
-private def tw_eraseMarker {α : Type} : TwoWaySymbol α → Option α
+def tw_eraseMarker {α : Type} : TwoWaySymbol α → Option α
   | .left => none
   | .data a => some a
   | .right => none
 
-private def tw_eraseView {α : Type} {k : ℕ} (v : TwoWayView α k) : View α k :=
+def tw_eraseView {α : Type} {k : ℕ} (v : TwoWayView α k) : View α k :=
   ⟨fun i => tw_eraseMarker (v.letters i), v.coincident⟩
 
-private def tw_liftDir : Bool → TwoWayDir
+def tw_liftDir : Bool → TwoWayDir
   | false => .stay
   | true => .right
 
-private def tw_liftAction {q k : ℕ} (a : Action q k) :
+def tw_liftAction {q k : ℕ} (a : Action q k) :
     TwoWayAction (q + 1) k :=
   ⟨a.1.succ, fun i => tw_liftDir (a.2 i)⟩
 
@@ -388,7 +394,7 @@ private theorem tw_liftTable_mem {α : Type} {k q : ℕ} (A : Machine α k q)
   change a ∈ (if A.halt s = none then
     (A.delta s (tw_eraseView v)).image tw_liftAction else ∅) ↔ _
   by_cases h : A.halt s = none
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact ⟨fun ha => ⟨h, Finset.mem_image.mp ha⟩,
       fun ha => Finset.mem_image.mpr ha.2⟩
   · simp [h]

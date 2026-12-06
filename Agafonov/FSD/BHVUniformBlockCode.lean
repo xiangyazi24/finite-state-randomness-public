@@ -1,7 +1,9 @@
-import Agafonov.FSD.BHVCompressorEntropy
-import Agafonov.Algthermo.AlignedEntropyDimension
-import Agafonov.Algthermo.PushdownMassComparison
-import Agafonov.Becher.A2Infimum
+module
+public import Agafonov.FSD.BHVCompressorEntropy
+public import Agafonov.Algthermo.AlignedEntropyDimension
+public import Agafonov.Algthermo.PushdownMassComparison
+public import Agafonov.Becher.A2Infimum
+@[expose] public section
 
 /-!
 # A common finite-state block code
@@ -60,7 +62,8 @@ private theorem map_bit_inverse_injective : Function.Injective (List.map bitEqui
 private theorem binaryCompressor_IL {q : ℕ} (T : SequentialTable 2 2 1 q)
     (hT : T.FiniteLossless) : (binaryCompressor T).IL := by
   intro u v he
-  rw [binaryCompressor_run, binaryCompressor_run] at he
+  change (binaryCompressor T).runFrom T.start u = (binaryCompressor T).runFrom T.start v at he
+  erw [binaryCompressor_run T T.start u, binaryCompressor_run T T.start v] at he
   apply map_bit_injective
   apply hT
   apply Prod.ext
@@ -72,9 +75,10 @@ private theorem binaryCompressor_IL {q : ℕ} (T : SequentialTable 2 2 1 q)
 
 private theorem binaryCompressor_length {q : ℕ} (T : SequentialTable 2 2 1 q) (w : Word) :
     ((binaryCompressor T).encode w).length = (T.output (w.map encodeBit) 0).length := by
-  unfold Compressor.encode Compressor.outputFrom
-  rw [binaryCompressor_run, List.length_map]
-  rfl
+  change ((binaryCompressor T).runFrom T.start w).1.length =
+    ((T.runFrom T.start (w.map encodeBit)).2 0).length
+  have h := congrArg (fun x : Word × Fin q => x.1.length) (binaryCompressor_run T T.start w)
+  simpa only [List.length_map] using h
 
 /-- The conditional mass of all words of a fixed length sums to one (Section 5.3). -/
 theorem weighted_word_mass_sum {Q : Type} (G : WeightedGambler fairLaw Q) (q : Q) (r : ℕ) :

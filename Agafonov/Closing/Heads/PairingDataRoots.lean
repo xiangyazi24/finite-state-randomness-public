@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.PairingPrefix
-import Agafonov.Closing.Heads.FairRootCylinders
+module
+public import Agafonov.Closing.Heads.PairingPrefix
+public import Agafonov.Closing.Heads.FairRootCylinders
+@[expose] public section
 
 /-!
 # Data roots of the asynchronous pairing tape
@@ -69,14 +71,14 @@ theorem pairingDataAddress_link (A B : ℕ → Fin 2) (i j : ℕ) :
     pairingDataAddress A B j = Sum.inl i ↔ pairingLink A B i j := by
   unfold pairingDataAddress pairingLink
   by_cases h : ∃ r, pairingSync A B r ∧ (pairingRun A B (r+1)).2.1 = j
-  · rw [dif_pos h,Sum.inl.injEq]
+  · rw [dite_eq_left h,Sum.inl.injEq]
     constructor
     · intro hval
       exact ⟨Classical.choose h,(Classical.choose_spec h).1,hval,(Classical.choose_spec h).2⟩
     · rintro ⟨r,hr,hi,hj⟩
       rw [pairingLink_round_unique (Classical.choose_spec h) ⟨hr,hj⟩]
       exact hi
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro he
       cases he
@@ -112,13 +114,13 @@ predetermined additive mask. -/
 theorem pairingCopy_dataAddress (A B U V : ℕ → Fin 2) (j : ℕ) :
     pairingCopy A B U V j = Sum.elim U V (pairingDataAddress A B j)+pairingDataMask A B j := by
   by_cases h : ∃ r, pairingSync A B r ∧ (pairingRun A B (r+1)).2.1 = j
-  · rw [pairingDataAddress,dif_pos h,pairingDataMask,dif_pos h]
+  · rw [pairingDataAddress,dite_eq_left h,pairingDataMask,dite_eq_left h]
     conv_lhs => rw [← (Classical.choose_spec h).2]
     exact pairingCopy_of_sync A B U V _ (Classical.choose_spec h).1
-  · rw [pairingDataAddress,dif_neg h,pairingDataMask,dif_neg h]
+  · rw [pairingDataAddress,dite_eq_right h,pairingDataMask,dite_eq_right h]
     simp only [Sum.elim_inr,add_zero]
     unfold pairingCopy
-    exact dif_neg h
+    exact dite_eq_right h
 
 /-- At fixed flags and fixed observed first-column data, the exterior
 copies add one independent fair constraint per observed copy address. -/

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Energy.ChannelMass
-import Agafonov.Closing.Energy.BooleanStructure
+module
+public import Agafonov.Closing.Energy.ChannelMass
+public import Agafonov.Closing.Energy.BooleanStructure
+@[expose] public section
 
 /-!
 # Matrix-product cuts on return channels

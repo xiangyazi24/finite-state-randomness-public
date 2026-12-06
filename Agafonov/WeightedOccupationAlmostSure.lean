@@ -1,6 +1,8 @@
-import Agafonov.WeightedStateFrequencies
-import Agafonov.BernoulliFiniteLaw
-import Agafonov.AlmostSureConcentration
+module
+public import Agafonov.WeightedStateFrequencies
+public import Agafonov.BernoulliFiniteLaw
+public import Agafonov.AlmostSureConcentration
+@[expose] public section
 
 /-!
 # Almost-sure weighted occupation frequencies

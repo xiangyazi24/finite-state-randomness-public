@@ -1,4 +1,6 @@
-import Agafonov.Holzer.TrajectoryComparisons
+module
+public import Agafonov.Holzer.TrajectoryComparisons
+@[expose] public section
 
 /-!
 # Uniform complexity comparisons at defined times

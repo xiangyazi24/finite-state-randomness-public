@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CappedGapDecoder
-import Agafonov.Kamae1973.FiniteLimitUtilities
+module
+public import Agafonov.Kamae1973.CappedGapDecoder
+public import Agafonov.Kamae1973.FiniteLimitUtilities
+@[expose] public section
 
 /-!
 # Joint law of capped gaps and selected-start codes

@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.SectionFiveBinaryOperations
-import Mathlib.Data.Nat.Nth
+module
+public import Agafonov.Kamae1973.SectionFiveBinaryOperations
+public import Mathlib.Data.Nat.Nth
+@[expose] public section
 
 /-!
 # Enumeration of the support of a binary sequence

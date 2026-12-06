@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.ReturnOrbitKernel
-import Agafonov.Closing.Energy.ReturnOrbitCuts
-import Agafonov.Closing.Energy.ChannelLengthBound
+module
+public import Agafonov.Closing.Energy.ReturnOrbitKernel
+public import Agafonov.Closing.Energy.ReturnOrbitCuts
+public import Agafonov.Closing.Energy.ChannelLengthBound
+@[expose] public section
 
 /-!
 # Energy from a starting return cluster
@@ -80,7 +82,7 @@ theorem exists_returnClusterEnergy_cut {b d : ℕ} (M : WeightedEdges b d)
     (fun h => hu (List.append_eq_nil_iff.mp h).1)
   rw [List.map_append, List.flatten_append] at hUV0
   simp only [returnClusterEnergy, List.map_append, List.flatten_append,
-    if_neg hU0, if_neg hV0, if_neg hUV0]
+    ite_eq_right hU0, ite_eq_right hV0, ite_eq_right hUV0]
   let run (S : Finset (Fin d)) (w : List (Fin b)) :=
     M.runSize mode w (fun q => q 0 ∈ S ∧ ∀ t, q t ∈ J)
   let E := (returnOrbitWordAction M hJ hv C U D).val
@@ -107,7 +109,7 @@ theorem orbitEnergy_eq_mean_returnClusterEnergy {b d : ℕ} (M : WeightedEdges b
   have hw := returnWordConcat_ne_nil hv hY
   have hempty : ((Y.map Subtype.val).flatten).isEmpty = false := List.isEmpty_eq_false_iff.mpr hw
   simp only [WeightedEdges.orbitEnergy, returnClusterEnergy, hempty, Bool.false_eq_true,
-    if_false, if_neg hw, Finset.univ_eq_attach]
+    ite_false, ite_eq_right hw, Finset.univ_eq_attach]
   congr 1
   exact (Finset.sum_attach O (fun D => M.runSize mode (Y.map Subtype.val).flatten
     (fun q => q 0 ∈ D ∧ ∀ t, q t ∈ J))).symm

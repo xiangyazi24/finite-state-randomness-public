@@ -1,8 +1,10 @@
-import Agafonov.Algthermo.SelectionRanks
-import Agafonov.NormalityDimension
-import Mathlib.Data.Set.Countable
-import Mathlib.Data.Finset.Prod
-import Mathlib.Algebra.BigOperators.Field
+module
+public import Agafonov.Algthermo.SelectionRanks
+public import Agafonov.NormalityDimension
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Algebra.BigOperators.Field
+@[expose] public section
 
 /-!
 # Observation betting and finite-window capital
@@ -331,9 +333,9 @@ def selectionBets {b k r : ℕ} (hb : 2 ≤ b)
   fair := by
     intro s
     by_cases hs : [] ∈ s.1.val
-    · simp only [if_pos hs]
+    · simp only [ite_eq_left hs]
       rw [← Finset.mul_sum, H.bet_sum, mul_one]
-    · simp only [if_neg hs]
+    · simp only [ite_eq_right hs]
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
 
 /-- The lifted betting computation has a finite active set, without
@@ -354,7 +356,7 @@ theorem selectionBets_finite_active {b k r : ℕ} (hb : 2 ≤ b)
     apply Finset.mem_product.mpr
     exact ⟨(Set.Finite.mem_toFinset _).2 ha, Finset.mem_univ _⟩
   change (if [] ∈ s.1.val then (b : ℚ) * H.bet s.2 a else 1) = 1
-  exact if_neg hreject
+  exact ite_eq_right hreject
 
 /-- An adaptive one-head gambler's finite state after appending a letter
 uses the unique empty tuple of trailing-head observations. -/
@@ -403,10 +405,10 @@ theorem selectionBets_state {b q k r : ℕ} (hb : 2 ≤ b)
         by_cases hp : history G x n ∈ L
         · have ha : [] ∈ residual L (history G x n) :=
             (rightQuotient_nil_mem L _).2 hp
-          rw [if_pos ha, if_pos hp, oneHeadState_snoc]
+          rw [ite_eq_left ha, ite_eq_left hp, oneHeadState_snoc]
         · have ha : ¬ [] ∈ residual L (history G x n) :=
             fun hh => hp ((rightQuotient_nil_mem L _).1 hh)
-          rw [if_neg ha, if_neg hp, List.append_nil]
+          rw [ite_eq_right ha, ite_eq_right hp, List.append_nil]
 
 /-- The exact capital identity at physical time, prior to changing
 the clock to output rank. -/
@@ -429,20 +431,20 @@ theorem selectionBets_capital_word {b q k r : ℕ} (hb : 2 ≤ b)
       by_cases hp : history G x n ∈ L
       · have ha : [] ∈ residual L (history G x n) :=
           (rightQuotient_nil_mem L _).2 hp
-        rw [if_pos hp, H.finiteNormalizedCapital_snoc]
+        rw [ite_eq_left hp, H.finiteNormalizedCapital_snoc]
         change _ * ((if [] ∈ residual L (history G x n) then
           (b : ℚ) * H.bet (H.finiteBetState (selectedWord x
             (fun t => history G x t ∈ L) n)) (x n) else 1 : ℚ) : ℝ) = _
-        rw [if_pos ha, Rat.cast_mul, Rat.cast_natCast]
+        rw [ite_eq_left ha, Rat.cast_mul, Rat.cast_natCast]
         unfold AdaptiveMultiheadGambler.factor
         rw [Fintype.card_fin]
       · have ha : ¬ [] ∈ residual L (history G x n) :=
           fun hh => hp ((rightQuotient_nil_mem L _).1 hh)
-        rw [if_neg hp, List.append_nil]
+        rw [ite_eq_right hp, List.append_nil]
         change _ * ((if [] ∈ residual L (history G x n) then
           (b : ℚ) * H.bet (H.finiteBetState (selectedWord x
             (fun t => history G x t ∈ L) n)) (x n) else 1 : ℚ) : ℝ) = _
-        rw [if_neg ha, Rat.cast_one, mul_one]
+        rw [ite_eq_right ha, Rat.cast_one, mul_one]
 
 /-- The lifted capital is precisely the output capital at retained rank. -/
 theorem selectionBets_capital {b q k r : ℕ} (hb : 2 ≤ b)

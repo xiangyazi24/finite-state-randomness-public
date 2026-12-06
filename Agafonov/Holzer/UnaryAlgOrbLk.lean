@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgOrd
-import Agafonov.Holzer.UnaryAlgChain
+module
+public import Agafonov.Holzer.UnaryAlgOrd
+public import Agafonov.Holzer.UnaryAlgChain
+@[expose] public section
 
 /-!
 # Table lookup as a framed block (Theorem 17, orbit)

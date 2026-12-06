@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.SelectedWindowCounting
-import Agafonov.NivenCounts
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+public import Agafonov.Algthermo.SelectedWindowCounting
+public import Agafonov.NivenCounts
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-!
 # Normality from affine mask orthogonality
@@ -53,7 +55,7 @@ theorem selectedWindowTerm_tendsto {z : ℕ → Bool}
       funext N
       have hzero (n : ℕ) : selectedWindowTerm z x w d n=0 := by
         unfold selectedWindowTerm
-        exact if_neg (fun h => hd h.1)
+        exact ite_eq_right (fun h => hd h.1)
       simp only [hzero,Finset.sum_const_zero,zero_div]
     rw [he]
     exact tendsto_const_nhds
@@ -310,11 +312,11 @@ theorem selectedRank_sum_count {e : ℕ → ℕ} {b k : ℕ}
     by_cases h : (fun i : Fin (k+1) => x (e (t+i.val))) = w
     · have hv : (prefixList (fun j => (x ∘ e) (t+j)) (List.ofFn w).length ==
           List.ofFn w) = true := beq_iff_eq.mpr (hword.mpr h)
-      simp only [if_pos h, if_pos hv, Nat.cast_one, mul_one]
+      simp only [ite_eq_left h, ite_eq_left hv, Nat.cast_one, mul_one]
     · have hv : ¬ (prefixList (fun j => (x ∘ e) (t+j)) (List.ofFn w).length ==
           List.ofFn w) = true :=
         fun hbe => h (hword.mp (beq_iff_eq.mp hbe))
-      simp only [if_neg h, if_neg hv, Nat.cast_zero, mul_zero]
+      simp only [ite_eq_right h, ite_eq_right hv, Nat.cast_zero, mul_zero]
   calc
     _ = ∑ t ∈ Finset.range M,
         ((b : ℝ)^(k+1)*(blockIndicator (x ∘ e) (List.ofFn w) t : ℝ)-1) :=

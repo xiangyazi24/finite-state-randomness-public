@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.CounterSelectionClock
-import Agafonov.Algthermo.CounterFiniteState
+module
+public import Agafonov.Algthermo.CounterSelectionClock
+public import Agafonov.Algthermo.CounterFiniteState
+@[expose] public section
 
 /-!
 # Finite betting annotations of counter selectors
@@ -46,7 +48,7 @@ def selectionCounterTable {m : ℕ} {Q : Type} [Fintype Q]
   (P.table q.1 v a).map (fun z =>
     (e (selectionAnnotationStep P next q v a z.1),z.2))
 
-private theorem selectionTable_isSome {m : ℕ} {Q : Type} [Fintype Q]
+theorem selectionTable_isSome {m : ℕ} {Q : Type} [Fintype Q]
     (P : CounterSelector m) (next : Q → Bit → Q)
     (s : Fin (Fintype.card (SelectionAnnotation P Q)))
     (v : Fin m → Bool) (a : Option Bit) :

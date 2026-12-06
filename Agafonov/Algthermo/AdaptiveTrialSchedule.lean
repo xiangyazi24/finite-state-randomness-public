@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.AdaptiveTrialBets
-import Agafonov.Algthermo.SelectionRanks
-import Mathlib.Data.Finset.Prod
+module
+public import Agafonov.Algthermo.AdaptiveTrialBets
+public import Agafonov.Algthermo.SelectionRanks
+public import Mathlib.Data.Finset.Prod
+@[expose] public section
 
 /-!
 # Disjoint finite trials
@@ -333,7 +335,7 @@ theorem retained_disjoint_window_charge (B V : ℕ → Prop) (M n : ℕ)
   let v (t : ℕ) : ℕ := if ht : t∈S then Classical.choose (hex t ht) else 0
   have hv (t : ℕ) (ht : t∈S) :
       v t≤t+1 ∧ t+1≤v t+M ∧ V (v t) := by
-    rw [show v t = Classical.choose (hex t ht) from dif_pos ht]
+    rw [show v t = Classical.choose (hex t ht) from dite_eq_left ht]
     exact Classical.choose_spec (hex t ht)
   let f (t : ℕ) := (v t,decide (v t=t+1))
   have hmaps : (S : Set ℕ).MapsTo f (T.product (Finset.univ : Finset Bool)) := by

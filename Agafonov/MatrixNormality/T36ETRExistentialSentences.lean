@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36ETRExistential
-import Agafonov.MatrixNormality.T36ETRSentence
-import Agafonov.MatrixNormality.T36ETREigenrow
-import Agafonov.MatrixNormality.T36ETRDefectFormulas
+module
+public import Agafonov.MatrixNormality.T36ETRExistential
+public import Agafonov.MatrixNormality.T36ETRSentence
+public import Agafonov.MatrixNormality.T36ETREigenrow
+public import Agafonov.MatrixNormality.T36ETRDefectFormulas
+@[expose] public section
 
 /-!
 # Existential-fragment certificates for Theorem 36 sentences

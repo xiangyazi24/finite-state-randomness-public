@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformStreamCodes
-import Agafonov.Holzer.UniformSchedulerData
+module
+public import Agafonov.Holzer.UniformStreamCodes
+public import Agafonov.Holzer.UniformSchedulerData
+@[expose] public section
 
 /-!
 # The scheduler family of a stream machine

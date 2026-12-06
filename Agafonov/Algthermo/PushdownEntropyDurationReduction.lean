@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.PushdownEmpiricalSurprisal
-import Agafonov.Algthermo.PushdownEntropyOverhead
-import Agafonov.Algthermo.PushdownSilentClock
+module
+public import Agafonov.Algthermo.PushdownEmpiricalSurprisal
+public import Agafonov.Algthermo.PushdownEntropyOverhead
+public import Agafonov.Algthermo.PushdownSilentClock
+@[expose] public section
 
 /-! The finite-word estimate follows from an explicitly priced segment
 description and a bound on the total length of its replay intervals. -/

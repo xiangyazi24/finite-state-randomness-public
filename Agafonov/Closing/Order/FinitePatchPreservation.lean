@@ -1,4 +1,6 @@
-import Agafonov.Closing.Order.RankPatchSums
+module
+public import Agafonov.Closing.Order.RankPatchSums
+@[expose] public section
 
 /-!
 # Finite-order preservation by deterministic comparable selectors
@@ -36,7 +38,7 @@ private theorem chart_slope_count {r : ℕ} {f g : Fin r → AffineForm}
 private theorem mean_full_cylinder {r b : ℕ} (hb : 2 ≤ b) (w : Fin r → Fin b) :
     (∑ v : Fin r → Fin b, ((if v = w then (1 : ℝ) else 0) - ((b : ℝ) ^ r)⁻¹)) = 0 := by
   have hpos : (b : ℝ) ≠ 0 := by exact_mod_cast (show b ≠ 0 by omega)
-  simp only [Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+  simp only [Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_fun, Fintype.card_fin,
     Nat.cast_pow, mul_inv_cancel₀ (pow_ne_zero _ hpos), sub_self]
 
@@ -125,7 +127,7 @@ theorem preserves_finite_of_cd_and_comparable {e : ℕ → ℕ} (he : StrictMono
     filter_upwards [hgood, hbd, Metric.tendsto_nhds.mp hcut (ε/4) (by linarith)]
       with T hgoodT hbdT hsmall
     let bad t := ¬ ∃ v ∈ P, v.describes D e f t
-    letI : DecidablePred bad := fun t => Classical.propDecidable (bad t)
+    let : DecidablePred bad := fun t => Classical.propDecidable (bad t)
     let R := (Finset.range T).filter (fun t => ¬ covered t)
     have hR : R.card ≤ ((Finset.range T).filter bad).card + M := by
       calc
@@ -167,8 +169,8 @@ theorem preserves_finite_of_cd_and_comparable {e : ℕ → ℕ} (he : StrictMono
     have hiff : ((fun j => x (e ((f j).cell t))) = w) ↔
         affineCylinder (x ∘ e) f w t := funext_iff
     by_cases hw : affineCylinder (x ∘ e) f w t
-    · rw [if_pos (hiff.mpr hw), if_pos hw]
-    · rw [if_neg (fun h => hw (hiff.mp h)), if_neg hw]
+    · rw [ite_eq_left (hiff.mpr hw), ite_eq_left hw]
+    · rw [ite_eq_right (fun h => hw (hiff.mp h)), ite_eq_right hw]
   simp only [hfun, scalarCesaro, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range,
     nsmul_eq_mul, sub_div, mul_div_cancel_left₀ _ hne, sub_add_cancel]
   rw [← Finset.sum_filter]

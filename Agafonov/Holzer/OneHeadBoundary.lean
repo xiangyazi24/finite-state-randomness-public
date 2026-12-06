@@ -1,7 +1,11 @@
-import Agafonov.Holzer.OneHeadGraph
-import Mathlib.Computability.MyhillNerode
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Set.Finite.Range
+module
+public import Agafonov.Holzer.OneHeadGraph
+public import Mathlib.Computability.MyhillNerode
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Set.Finite.Range
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Finite boundary relations for one-head languages

@@ -1,7 +1,9 @@
-import Agafonov.Holzer.AdviceDagEncoding
-import Agafonov.Holzer.HeadDigitSweep
-import Mathlib.Data.Fintype.Option
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Holzer.AdviceDagEncoding
+public import Agafonov.Holzer.HeadDigitSweep
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 /-! # Two-head token primitives for Holzer (2002), Theorem 24.
 Coordinates are physical cells; alignment is relative to the supplied start. -/
 namespace Agafonov.Holzer
@@ -180,7 +182,7 @@ private theorem moveH_left_iff {z : List Bool} {p q : HeadPos 2 z.length} :
   · rintro ⟨hh,hc⟩; exact ⟨hc,by simp only [HolzerOffset]; omega⟩
 private theorem fail_noExec {ρ : Type} {z : List Bool} {p q : HeadPos 2 z.length} {r : ρ}
     (h : HeadExec z (.fail : HeadProg 2 ρ) p r q) : False := by cases h
-private def readAdviceBit : HeadProg 2 Bool :=
+def readAdviceBit : HeadProg 2 Bool :=
   headBind (.read adviceH) fun s =>
     match s with
     | .bit b => headSeq (.act (headMoveAt adviceH .right)) (.ret b)
@@ -218,7 +220,7 @@ private theorem readAdviceBit_iff {z : List Bool} {p q : HeadPos 2 z.length} {b 
     rw [headExec_seq_iff]
     exact ⟨q,moveH_right_iff.mpr hm,HeadExec.ret b q⟩
 -- Fixed syntax generation, not an unbounded machine register.
-private def readAdviceBlock : ℕ → List Bool → HeadProg 2 (Option AdviceDagToken)
+def readAdviceBlock : ℕ → List Bool → HeadProg 2 (Option AdviceDagToken)
   | 0,acc => .ret (adviceDagDecodeToken acc)
   | n+1,acc => headBind readAdviceBit fun b => readAdviceBlock n (acc++[b])
 private theorem readAdviceBlock_det (n : ℕ) (acc : List Bool) : HeadDet (readAdviceBlock n acc) := by
@@ -294,7 +296,7 @@ theorem readToken_on_token_iff (z : List Bool) (p q : HeadPos 2 z.length)
     exact ⟨hr,hh,hc⟩
   · rintro ⟨hr,hh,hc⟩
     exact ⟨_,hcode,ht,hr.trans (adviceDagDecodeToken_code t).symm,hh,hc⟩
-private def backSteps : ℕ → HeadProg 2 Unit
+def backSteps : ℕ → HeadProg 2 Unit
   | 0 => .ret ()
   | n+1 => headSeq (.act (headMoveAt adviceH .left)) (backSteps n)
 private theorem backSteps_det (n : ℕ) : HeadDet (backSteps n) := by
@@ -361,7 +363,7 @@ theorem peekToken_iff (z : List Bool) (p q : HeadPos 2 z.length) (r : Option Adv
       exact ⟨p,(backToken_iff z u p).mpr ⟨huH.symm,huC.symm⟩,HeadExec.ret r p⟩
     exact (headExec_bind_iff z readToken (fun s => headSeq backToken (.ret s)) p p r).mpr
       ⟨r,u,hread,hback⟩
-private def tally (load : Bool) : HeadProg 2 Unit :=
+def tally (load : Bool) : HeadProg 2 Unit :=
   if load then .act (headMoveAt adviceC .left) else .ret ()
 private theorem tally_det (load : Bool) : HeadDet (tally load) := by
   cases load
@@ -391,13 +393,13 @@ private theorem tally_iff (load : Bool) (z : List Bool) (p q : HeadPos 2 z.lengt
         refine ⟨(frameC_iff p q).mpr hh,?_⟩
         simp [HolzerOffset]
         omega
-private def fieldBody (load : Bool) (_ : Unit) : HeadProg 2 (Unit ⊕ Unit) :=
+def fieldBody (load : Bool) (_ : Unit) : HeadProg 2 (Unit ⊕ Unit) :=
   headBind readToken fun t =>
     match t with
     | some .u => headSeq (tally load) (.ret (.inl ()))
     | some .f => .ret (.inr ())
     | _ => .fail
-private def fieldReader (load : Bool) : HeadProg 2 Unit :=
+def fieldReader (load : Bool) : HeadProg 2 Unit :=
   .loop (inferInstance : Fintype Unit) (fieldBody load) ()
 private theorem fieldReader_det (load : Bool) : HeadDet (fieldReader load) := by
   unfold fieldReader
@@ -497,7 +499,7 @@ private theorem fieldReader_iff (load : Bool) (z : List Bool) (k : ℕ) (p q : H
       · rintro ⟨hqH,hqC⟩
         have hcost : (if load then 1 else 0)≤(p adviceC).val := by
           cases load <;> simp at hqC ⊢
-          all_goals omega
+          omega
         have hq := (q adviceH).isLt
         have hp := (p adviceC).isLt
         let v := headSetPos (headSetPos p adviceH ⟨(p adviceH).val+4,by omega⟩)

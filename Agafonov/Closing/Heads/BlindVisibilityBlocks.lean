@@ -1,9 +1,11 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Adding short-block visibility with wide-span charges
@@ -65,7 +67,7 @@ theorem blindVisibility_sum_of_spans (s c : ℕ → ℕ) (hs : Monotone s) (hc :
         exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) (fun j _ _ => hnon j)
   have hy (j : ℕ) (hj : j ∈ Finset.range n) : |Y j| ≤ τ+(if j ∈ A then (d : ℝ) else 0) := by
     by_cases hjA : j ∈ A
-    · rw [if_pos hjA]
+    · rw [ite_eq_left hjA]
       calc
         _ ≤ ∑ i ∈ Finset.Ico (s j) (s (j+1)), |f i| := Finset.abs_sum_le_sum_abs _ _
         _ ≤ ∑ _i ∈ Finset.Ico (s j) (s (j+1)), (1 : ℝ) := Finset.sum_le_sum (fun i _ => hf i)
@@ -73,7 +75,7 @@ theorem blindVisibility_sum_of_spans (s c : ℕ → ℕ) (hs : Monotone s) (hc :
           simp only [Finset.sum_const,nsmul_eq_mul,mul_one,Nat.card_Ico]
           have H : ((s (j+1)-s j : ℕ) : ℝ) ≤ (d : ℝ) := Nat.cast_le.mpr (hd j (Finset.mem_range.mp hj))
           linarith
-    · rw [if_neg hjA,add_zero]
+    · rw [ite_eq_right hjA,add_zero]
       exact hshort j (Finset.mem_range.mp hj)
         (le_of_not_gt (fun h => hjA (Finset.mem_filter.mpr ⟨hj,h⟩)))
   rw [← sourceInterval_sum s hs hs₀ f n]

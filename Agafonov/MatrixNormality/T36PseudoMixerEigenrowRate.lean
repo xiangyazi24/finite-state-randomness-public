@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.T36PolynomialConditions
-import Agafonov.MatrixNormality.ProjectiveConvergence
-import Agafonov.MatrixNormality.ProjectiveMixing
-import Agafonov.MatrixNormality.HilbertProjectiveMetric
+module
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+public import Agafonov.MatrixNormality.ProjectiveConvergence
+public import Agafonov.MatrixNormality.ProjectiveMixing
+public import Agafonov.MatrixNormality.HilbertProjectiveMetric
+@[expose] public section
 
 /-!
 # The supported pseudo-mixing eigenrow and its geometric rate

@@ -1,5 +1,7 @@
 -- Agafonov/Becher/Bch53OracleShift.lean
-import Agafonov.Becher.Bch53OracleUse
+module
+public import Agafonov.Becher.Bch53OracleUse
+@[expose] public section
 
 /-!
 # Replay and charging lemmas for oracle use
@@ -52,9 +54,9 @@ private theorem runFrom_congr_local {b l : ℕ} (M : Transducer b l)
               have hmono (j : Fin l) : d.pos j ≤ c.pos j := by
                 rw [hpos]
                 by_cases hm : j ∈ M.mask d.state
-                · rw [if_pos hm]
+                · rw [ite_eq_left hm]
                   omega
-                · rw [if_neg hm]
+                · rw [ite_eq_right hm]
               have hd' : runFrom M x' z t = some d :=
                 ih d hd (fun j i hi => hagree j i (hi.trans_le (hmono j)))
               have hletters :
@@ -63,7 +65,7 @@ private theorem runFrom_congr_local {b l : ℕ} (M : Transducer b l)
                 funext i
                 symm
                 apply hagree i.1 (d.pos i.1)
-                rw [hpos, if_pos i.property]
+                rw [hpos, ite_eq_left i.property]
                 omega
               have hn' : M.next x' d = M.next x d := by
                 unfold Transducer.next
@@ -114,9 +116,9 @@ private theorem runFrom_pos_mono {b l : ℕ} (M : Transducer b l)
           have hmono : c.pos j ≤ e.pos j := ih e hd
           rw [next_pos M x e d hn j]
           by_cases hm : j ∈ M.mask e.state
-          · rw [if_pos hm]
+          · rw [ite_eq_left hm]
             omega
-          · rw [if_neg hm]
+          · rw [ite_eq_right hm]
             exact hmono
 
 /-- If the primary cursor is unchanged, every transition reads the
@@ -146,14 +148,14 @@ private theorem runFrom_oracle_pos_of_primary_frozen {b : ℕ}
           have hed : e.pos 0 ≤ d.pos 0 := by
             rw [next_pos M x e d hn 0]
             by_cases hm : (0 : Fin 2) ∈ M.mask e.state
-            · rw [if_pos hm]
+            · rw [ite_eq_left hm]
               omega
-            · rw [if_neg hm]
+            · rw [ite_eq_right hm]
           have heq : e.pos 0 = c.pos 0 := by omega
           have hnot : (0 : Fin 2) ∉ M.mask e.state := by
             intro hm
             have hp := next_pos M x e d hn (0 : Fin 2)
-            rw [if_pos hm] at hp
+            rw [ite_eq_left hm] at hp
             omega
           cases hs : M.step e.state (fun i => x i.1 (e.pos i.1)) with
           | none =>
@@ -181,7 +183,7 @@ private theorem runFrom_oracle_pos_of_primary_frozen {b : ℕ}
                 rw [← hj1]
                 exact hj
               have hp1 := next_pos M x e d hn (1 : Fin 2)
-              rw [if_pos hmem] at hp1
+              rw [ite_eq_left hmem] at hp1
               have hrec := ih e hd heq
               omega
 
@@ -290,9 +292,9 @@ private theorem next_shift_control {b : ℕ} (M : Transducer b 2)
               (if (0 : Fin 2) ∈ M.mask d.state then d.pos 0 + 1 else d.pos 0) := by
             rw [hstate, hpos0]
             by_cases hm : (0 : Fin 2) ∈ M.mask d.state
-            · simp only [if_pos hm]
+            · simp only [ite_eq_left hm]
               omega
-            · simp only [if_neg hm]
+            · simp only [ite_eq_right hm]
           _ = P + f.pos 0 := rfl
       · have hp' :
             (if (1 : Fin 2) ∈ M.mask c.state then c.pos 1 + 1 else c.pos 1) =
@@ -306,9 +308,9 @@ private theorem next_shift_control {b : ℕ} (M : Transducer b 2)
               (if (1 : Fin 2) ∈ M.mask d.state then d.pos 1 + 1 else d.pos 1) := by
             rw [hstate, hpos1]
             by_cases hm : (1 : Fin 2) ∈ M.mask d.state
-            · simp only [if_pos hm]
+            · simp only [ite_eq_left hm]
               omega
-            · simp only [if_neg hm]
+            · simp only [ite_eq_right hm]
           _ = O + f.pos 1 := rfl
 
 /-- A finite run from arbitrary cursor offsets is simulated from zero
@@ -497,7 +499,7 @@ theorem maximality_excludes_oracle_only_block {b : ℕ}
         have hfpos : f.pos 0 = 1 := by
           have hp := next_pos C (input2 xw (forwardWordStream a₀ v)) e f
             hnext' (0 : Fin 2)
-          rw [if_pos hm, he0] at hp
+          rw [ite_eq_left hm, he0] at hp
           exact hp
         have hle0 : f.pos 0 ≤ 0 := by
           rw [hdPos0'] at hle

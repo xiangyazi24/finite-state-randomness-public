@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UniformFormulaLabels
-import Agafonov.Holzer.IndexedProjection
-import Mathlib.Data.Nat.Init
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.UniformFormulaLabels
+public import Agafonov.Holzer.IndexedProjection
+public import Mathlib.Data.Nat.Init
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Literal substitution on canonical heap labels
@@ -85,17 +87,17 @@ theorem holzerFormulaAt_projection {n N : ℕ} (P : Fin N → HolzerGapLiteral n
             (fun G => holzerFormulaExtraChild P G (decide ((p/2)%2=1)))).bind
           (fun G => holzerFormulaChild G (decide (p%2=1)))) =
           (if p<2 then none else none)
-        rw [if_neg hp]
+        rw [ite_eq_right hp]
         by_cases hq : p/2<2
-        · rw [if_pos hq]; rfl
-        · rw [if_neg hq]
+        · rw [ite_eq_left hq]; rfl
+        · rw [ite_eq_right hq]
           exact formula_extra_option_leaf P _ _ _
     | some G =>
         change holzerFormulaChild (holzerFormulaProjection P G) (decide (p%2=1)) =
           match holzerFormulaChild G (decide (p%2=1)) with
           | some H => some (holzerFormulaProjection P H)
           | none => if p<2 then none else holzerFormulaExtraChild P G (decide (p%2=1))
-        simp only [if_neg hp,formula_child_projection]
+        simp only [ite_eq_right hp,formula_child_projection]
 
 /-- Arithmetic label of the root of a valid encoded literal.
 The cases are constant, positive variable, and negative variable. -/
@@ -119,12 +121,12 @@ theorem holzerLiteralRootLabelCode_exact {n : ℕ} (l : HolzerGapLiteral n) :
           change 3=holzerLiteralRootLabelCode (2*i.val+1+2)
           have ha : ¬ (2*i.val+1+2<2) := by omega
           have hb : ¬ ((2*i.val+1+2)%2=0) := by omega
-          simp only [holzerLiteralRootLabelCode,if_neg ha,if_neg hb]
+          simp only [holzerLiteralRootLabelCode,ite_eq_right ha,ite_eq_right hb]
       | true =>
           change 6+i.val=holzerLiteralRootLabelCode (2*i.val+2)
           have ha : ¬ (2*i.val+2<2) := by omega
           have hb : (2*i.val+2)%2=0 := by omega
-          simp only [holzerLiteralRootLabelCode,if_neg ha,if_pos hb]
+          simp only [holzerLiteralRootLabelCode,ite_eq_right ha,ite_eq_left hb]
           omega
 
 /-- The arithmetic child-label rule agrees with the literal grammar. -/
@@ -139,13 +141,13 @@ theorem holzerLiteralLeftLabelCode_exact {n : ℕ} (l : HolzerGapLiteral n) :
           change 6+i.val=holzerLiteralLeftLabelCode (2*i.val+1+2)
           have ha : ¬ (2*i.val+1+2<2) := by omega
           have hb : ¬ ((2*i.val+1+2)%2=0) := by omega
-          simp only [holzerLiteralLeftLabelCode,if_neg ha,if_neg hb]
+          simp only [holzerLiteralLeftLabelCode,ite_eq_right ha,ite_eq_right hb]
           omega
       | true =>
           change 0=holzerLiteralLeftLabelCode (2*i.val+2)
           have ha : ¬ (2*i.val+2<2) := by omega
           have hb : (2*i.val+2)%2=0 := by omega
-          simp only [holzerLiteralLeftLabelCode,if_neg ha,if_pos hb]
+          simp only [holzerLiteralLeftLabelCode,ite_eq_right ha,ite_eq_left hb]
 
 private theorem formula_literal_no_right {n : ℕ} (l : HolzerGapLiteral n) :
     holzerFormulaChild (holzerLiteralFormula l) true=none := by
@@ -217,7 +219,7 @@ private theorem formula_project_present_label {n N : ℕ}
               else holzerLiteralLeftLabelCode (ell (parent-6))
           else 6+i.val
         else holzerLiteralRootLabelCode (ell (6+i.val-6)))
-      rw [if_neg (show ¬ 6+i.val<6 by omega),Nat.add_sub_cancel_left,hc i]
+      rw [ite_eq_right (show ¬ 6+i.val<6 by omega),Nat.add_sub_cancel_left,hc i]
       exact holzerLiteralRootLabelCode_exact (P i)
 
 private theorem formula_project_extra_label {n N : ℕ}
@@ -246,7 +248,7 @@ private theorem formula_project_extra_label {n N : ℕ}
               change holzerFormulaOptionLabel
                 (holzerFormulaChild (holzerLiteralFormula (P i)) false) =
                 (if 6+i.val<6 then 0 else holzerLiteralLeftLabelCode (ell (6+i.val-6)))
-              rw [if_neg (show ¬ 6+i.val<6 by omega),Nat.add_sub_cancel_left,hc i]
+              rw [ite_eq_right (show ¬ 6+i.val<6 by omega),Nat.add_sub_cancel_left,hc i]
               exact holzerLiteralLeftLabelCode_exact (P i)
 
 /-- The closed numerical rule is exact for canonical heap labels
@@ -269,10 +271,10 @@ theorem holzerFormulaProjection_label {n N : ℕ}
         holzerProjectedNodeCode ell p 0
           (holzerFormulaOptionLabel (holzerFormulaAt F (p/2)))
       unfold holzerProjectedNodeCode
-      simp only [if_pos (show (0:ℕ)<6 by decide)]
+      simp only [ite_eq_left (show (0:ℕ)<6 by decide)]
       by_cases hp : p<2
-      · simp only [if_pos hp,holzerFormulaOptionLabel]; simp
-      · simp only [if_neg hp]
+      · simp only [ite_eq_left hp,holzerFormulaOptionLabel]; simp
+      · simp only [ite_eq_right hp]
         rw [formula_project_extra_label P ell hc]
         by_cases hb : p%2=1 <;> simp [hb]
 

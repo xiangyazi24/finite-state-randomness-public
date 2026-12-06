@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.WeightedBlockPair
-import Agafonov.Closing.Heads.RejoiningLocalAtoms
+module
+public import Agafonov.Closing.Heads.WeightedBlockPair
+public import Agafonov.Closing.Heads.RejoiningLocalAtoms
+@[expose] public section
 
 /-!
 # Additive atoms of the uniform input law in a closed class

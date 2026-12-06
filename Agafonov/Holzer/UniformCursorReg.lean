@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UniformDescentReg
-import Agafonov.Holzer.UniformCursorInv
-import Agafonov.Holzer.UniformStreamCodes
+module
+public import Agafonov.Holzer.UniformDescentReg
+public import Agafonov.Holzer.UniformCursorInv
+public import Agafonov.Holzer.UniformStreamCodes
+@[expose] public section
 
 /-!
 # Register computability of the numerical cursor step

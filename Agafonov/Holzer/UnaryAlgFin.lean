@@ -1,9 +1,11 @@
-import Agafonov.Holzer.UnaryAlgFinSpec
-import Agafonov.Holzer.UnaryAlgFinWidth
-import Agafonov.Holzer.UnaryAlgInitGate
-import Agafonov.Holzer.UnaryAlgInitPower
-import Agafonov.Holzer.UnaryDiagLower
-import Agafonov.Holzer.UnaryOneHead
+module
+public import Agafonov.Holzer.UnaryAlgFinSpec
+public import Agafonov.Holzer.UnaryAlgFinWidth
+public import Agafonov.Holzer.UnaryAlgInitGate
+public import Agafonov.Holzer.UnaryAlgInitPower
+public import Agafonov.Holzer.UnaryDiagLower
+public import Agafonov.Holzer.UnaryOneHead
+@[expose] public section
 
 /-!
 # Assembly of the unary head hierarchy
@@ -70,10 +72,10 @@ private theorem largeWidth_spec {B : ℕ} (hB : 0 < B) (hBbig : 2 ≤ B)
   have hr : t.reg (rAccept n) ≤ 1 ∧
       (t.reg (rAccept n) = 1 ↔ u ∈ Dk (n + 1) B (paddedCutoff n B)) := by
     by_cases hg : initCutoff n B e ≤ d
-    · rw [if_pos hg] at hresult
+    · rw [ite_eq_left hg] at hresult
       refine ⟨hresult.1, hresult.2.trans ?_⟩
       rw [← hN, hdiag]
-    · rw [if_neg hg] at hresult
+    · rw [ite_eq_right hg] at hresult
       simp only [hresult, Nat.zero_le, Nat.zero_ne_one, false_iff, true_and]
       exact fun h => hg ((initCutoff_le_paddedCutoff n B e).trans (hdiag.mp h).1)
   refine ct_seq (rm_sound E hrun hi) ?_

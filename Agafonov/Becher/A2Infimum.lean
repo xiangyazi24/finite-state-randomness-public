@@ -1,12 +1,14 @@
-import Agafonov.Becher.A2Unary
-import Agafonov.Becher.A2Rates
-import Agafonov.Becher.A2Theorems
-import Agafonov.Becher.A2PrefixCodes
-import Agafonov.Becher.A2Grouping
-import Mathlib.Data.List.Induction
-import Mathlib.Data.ENNReal.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A2Unary
+public import Agafonov.Becher.A2Rates
+public import Agafonov.Becher.A2Theorems
+public import Agafonov.Becher.A2PrefixCodes
+public import Agafonov.Becher.A2Grouping
+public import Mathlib.Data.List.Induction
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Bounds and infima of finite information-lossless rates
@@ -31,14 +33,14 @@ noncomputable section
 /-- Number of states needed to retain a proper prefix of a block. -/
 abbrev BufferSize (a r : ℕ) := Fintype.card (ShortWords a r)
 
-private def bufferEquiv (a r : ℕ) : ShortWords a r ≃ Fin (BufferSize a r) :=
+def bufferEquiv (a r : ℕ) : ShortWords a r ≃ Fin (BufferSize a r) :=
   Fintype.equivFin _
 
-private def bufferEncode {a r : ℕ} (w : List (Fin a)) (hw : w.length < r) :
+def bufferEncode {a r : ℕ} (w : List (Fin a)) (hw : w.length < r) :
     Fin (BufferSize a r) :=
   bufferEquiv a r (encodeShortOutput ⟨w, hw⟩)
 
-private def bufferDecode (a r : ℕ) (p : Fin (BufferSize a r)) :
+def bufferDecode (a r : ℕ) (p : Fin (BufferSize a r)) :
     List (Fin a) :=
   decodeShortOutput ((bufferEquiv a r).symm p)
 
@@ -54,7 +56,7 @@ private theorem bufferDecode_lt (a r : ℕ) (p : Fin (BufferSize a r)) :
   rw [List.length_ofFn]
   exact ((bufferEquiv a r).symm p).1.isLt
 
-private def fullBlock {a r : ℕ} (w : List (Fin a)) (hw : w.length = r) :
+def fullBlock {a r : ℕ} (w : List (Fin a)) (hw : w.length = r) :
     Fin r → Fin a :=
   fun i => w[i.val]'(by rw [hw]; exact i.isLt)
 
@@ -63,7 +65,7 @@ private theorem fullBlock_word {a r : ℕ} (w : List (Fin a))
   subst r
   exact List.ofFn_getElem
 
-private theorem extendBuffer_length {a r : ℕ} (p : Fin (BufferSize a r))
+theorem extendBuffer_length {a r : ℕ} (p : Fin (BufferSize a r))
     (x : Fin a) (h : ¬ (bufferDecode a r p ++ [x]).length < r) :
     (bufferDecode a r p ++ [x]).length = r := by
   have hp := bufferDecode_lt a r p
@@ -88,7 +90,7 @@ private theorem blockTable_keep {a b r : ℕ} (hr : 0 < r)
     (hw : (bufferDecode a r p ++ [x]).length < r) :
     (blockTable hr code).step p x =
       (bufferEncode (bufferDecode a r p ++ [x]) hw, fun _ => []) := by
-  simp only [blockTable, dif_pos hw]
+  simp only [blockTable, dite_eq_left hw]
 
 private theorem blockTable_emit {a b r : ℕ} (hr : 0 < r)
     (code : (Fin r → Fin a) → List (Fin b))
@@ -98,7 +100,7 @@ private theorem blockTable_emit {a b r : ℕ} (hr : 0 < r)
       (bufferEncode [] hr,
         fun _ => code (fullBlock (bufferDecode a r p ++ [x]) hw)) := by
   have hn : ¬ (bufferDecode a r p ++ [x]).length < r := by omega
-  simp only [blockTable, dif_neg hn]
+  simp only [blockTable, dite_eq_right hn]
 
 private theorem record_snoc {a b d q : ℕ} (C : SequentialTable a b d q)
     (u : List (Fin a)) (x : Fin a) :
@@ -269,7 +271,7 @@ private theorem blockTable_rate_bound {a b r : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b
         apply (div_le_iff₀ (mul_pos hnR hI)).mpr
         rw [mul_comm s]
         exact htotal
-      rw [SequentialTable.prefixRatio, if_neg hn]
+      rw [SequentialTable.prefixRatio, ite_eq_right hn]
       have hh : ENNReal.ofReal ((C.totalLength (prefixList x n) : ℝ) /
           ((n : ℝ) * I)) ≤ ENNReal.ofReal s :=
         ENNReal.ofReal_le_ofReal hdiv
@@ -335,18 +337,18 @@ private theorem exists_distinguished_block_code (a b r : ℕ)
     by_cases hu : u = v
     · by_cases hw : w = v
       · exact huw (hu.trans hw.symm)
-      · rw [if_pos hu, if_neg hw] at hprefix
+      · rw [ite_eq_left hu, ite_eq_right hw] at hprefix
         exact hcd (List.cons_prefix_cons.mp hprefix).1
     · by_cases hw : w = v
-      · rw [if_neg hu, if_pos hw] at hprefix
+      · rw [ite_eq_right hu, ite_eq_left hw] at hprefix
         exact hcd (List.cons_prefix_cons.mp hprefix).1.symm
-      · rw [if_neg hu, if_neg hw] at hprefix
+      · rw [ite_eq_right hu, ite_eq_right hw] at hprefix
         exact hfree u w huw (List.cons_prefix_cons.mp hprefix).2
   · intro u
     change (if u = v then [c] else d :: code u) ≠ []
     split <;> exact List.cons_ne_nil _ _
   · change (if v = v then [c] else d :: code v).length = 1
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     rfl
 
 private theorem constant_block_of_factorization {a r : ℕ}

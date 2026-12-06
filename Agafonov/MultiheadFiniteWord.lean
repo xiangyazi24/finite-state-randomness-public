@@ -1,5 +1,7 @@
-import Agafonov.MultiheadGambler
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MultiheadGambler
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite-word capital for Multi-Head Finite-State Dimension

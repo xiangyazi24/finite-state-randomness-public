@@ -1,12 +1,14 @@
-import Agafonov.WeightedGambler
-import Agafonov.RationalWeightedGambler
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.WeightedGambler
+public import Agafonov.RationalWeightedGambler
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Restriction to the supported face of a boundary Bernoulli law

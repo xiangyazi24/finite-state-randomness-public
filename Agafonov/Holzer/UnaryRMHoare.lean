@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryRMCompile
+module
+public import Agafonov.Holzer.UnaryRMCompile
+@[expose] public section
 
 /-!
 # Program-logic layer over `RMExec`

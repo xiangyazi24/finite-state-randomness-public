@@ -1,12 +1,14 @@
-import Agafonov.Wall1949.WallDeBruijnMoment
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDeBruijnMoment
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Exponential moments of disjoint window counts
@@ -99,7 +101,7 @@ private theorem wallWindowInjectiveCoordinatesSum
   have hv (i : β) : v (e i) = w i := by
     dsimp [v]
     have hx : ∃ t : β, e t = e i := ⟨i, rfl⟩
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     have hh : Classical.choose hx = i :=
       he (Classical.choose_spec hx)
     rw [hh]
@@ -144,9 +146,9 @@ private theorem wall_sum_if_eq
       apply Finset.sum_congr rfl
       intro z hz
       by_cases h : z = a
-      · simp only [if_pos h]
+      · simp only [ite_eq_left h]
         ring
-      · simp only [if_neg h]
+      · simp only [ite_eq_right h]
         ring
     _ = (Fintype.card α : ℝ) * y + (x - y) := by
       rw [Finset.sum_add_distrib]
@@ -652,7 +654,7 @@ theorem wallUniform_disjoint_mgf
         (p * Real.exp (t * (1 - p)) +
           (1 - p) * Real.exp (-t * p))) ≤
         ∏ j ∈ s, Real.exp (t ^ 2 / 8) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro _j _hj
       exact add_nonneg
         (mul_nonneg hp₀ (Real.exp_nonneg _))

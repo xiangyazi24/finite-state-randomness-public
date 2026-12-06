@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgJumpSt
-import Agafonov.Holzer.UnaryDiag
-import Mathlib.Data.Finset.Max
+module
+public import Agafonov.Holzer.UnaryAlgJumpSt
+public import Agafonov.Holzer.UnaryDiag
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 /-!
 # One round of the upper-bound algorithm (Theorem 17)

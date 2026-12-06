@@ -1,8 +1,10 @@
-import Agafonov.Target
-import Mathlib.LinearAlgebra.Matrix.Stochastic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+public import Agafonov.Target
+public import Mathlib.LinearAlgebra.Matrix.Stochastic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+@[expose] public section
 
 /-!
 # Gibbs-generic hidden Markov likelihood ratios

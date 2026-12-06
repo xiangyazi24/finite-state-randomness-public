@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.BlindDrift
-import Agafonov.Closing.Heads.BlindProjection
+module
+public import Agafonov.Closing.Heads.BlindDrift
+public import Agafonov.Closing.Heads.BlindProjection
+@[expose] public section
 
 /-!
 # The erased blind feedback path and its relative increment
@@ -20,7 +22,7 @@ private theorem priorRecords_suffix (k : ℕ) (rs : List FeedbackRecord) :
   by_cases h : k ≤ rs.length
   · unfold priorRecords
     simp only [List.length_drop,show rs.length-(rs.length-k) = k by omega,
-      if_pos (Nat.le_add_right k i.val),if_pos (h.trans (Nat.le_add_right _ _)),Nat.add_sub_cancel_left]
+      ite_eq_left (Nat.le_add_right k i.val),ite_eq_left (h.trans (Nat.le_add_right _ _)),Nat.add_sub_cancel_left]
     rw [List.getElem?_drop]
     congr 1
     omega
@@ -84,6 +86,6 @@ theorem blindDriftIncrement_actual {k : ℕ} (F : FeedbackTable k) (hF : SourceB
       (((feedbackRun F x n).1 : ℝ)-(toggleRun x n).2) =
       blindDriftIncrement (blindDriftTable F) (blindDriftStateOf F x n) (x n) := by
   rw [blindDriftIncrement,blindDriftTable_actual F hF x n,feedbackRun,toggleRun]
-  by_cases h : x n = 1 <;> simp only [h,if_true,if_false,Nat.cast_add,blindDriftStateOf] <;> ring
+  by_cases h : x n = 1 <;> simp only [h,ite_true,ite_false,Nat.cast_add,blindDriftStateOf] <;> ring
 
 end Agafonov.Closing.Heads

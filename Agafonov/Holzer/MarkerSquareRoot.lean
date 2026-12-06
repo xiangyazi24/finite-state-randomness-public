@@ -1,6 +1,8 @@
-import Agafonov.Holzer.MarkerSquareRootRounds
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.MarkerSquareRootRounds
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Global odd-sum square-root contract
@@ -33,7 +35,7 @@ private theorem marker_square_precheck_path {n : ℕ} (hn : 2 ≤ n) :
       have hr : markerStatusAt n n ≠ .right := fun h => by
         have hz := (marker_status_right n n).mp h
         omega
-      rw [if_neg hr]
+      rw [ite_eq_right hr]
     · exact ⟨by omega,by simp only [HolzerOffset]; omega⟩
     · omega
     · omega
@@ -47,7 +49,7 @@ private theorem marker_square_precheck_path {n : ℕ} (hn : 2 ≤ n) :
       have hr : markerStatusAt n (n-1) ≠ .right := fun h => by
         have hz := (marker_status_right n (n-1)).mp h
         omega
-      rw [if_neg hr]
+      rw [ite_eq_right hr]
     · exact ⟨by omega,by simp only [HolzerOffset]; omega⟩
     · omega
     · omega

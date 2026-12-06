@@ -1,4 +1,6 @@
-import Agafonov.Closing.Heads.SelectorStageGoodProperties
+module
+public import Agafonov.Closing.Heads.SelectorStageGoodProperties
+@[expose] public section
 
 /-!
 # Retained supply in both active half-stages

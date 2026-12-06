@@ -1,7 +1,9 @@
-import Agafonov.Holzer.LogSpaceDefinitions
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.LogSpaceDefinitions
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Numerical uniformity on unary tuple inputs

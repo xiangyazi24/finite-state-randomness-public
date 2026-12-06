@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussBoundedAddress
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Closing.Holzer2.BussBoundedAddress
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The length ruler followed by the bounded address sweep
@@ -115,9 +117,8 @@ private theorem bussWorkTape_initial {g t c : ℕ} (F : BussRoutine g t c)
   · funext i
     refine Fin.lastCases ?_ (fun j => ?_) i
     · have h : t + 2 ≠ 1 := by omega
-      simp only [holzerLogtimeInitial, bussWorkTapeConfig, Fin.snoc_last, Fin.val_last, if_neg h]
+      simp only [holzerLogtimeInitial, bussWorkTapeConfig, Fin.snoc_last, Fin.val_last, ite_eq_right h]
     · simp only [holzerLogtimeInitial, bussWorkTapeConfig, Fin.snoc_castSucc, Fin.val_castSucc]
-      rfl
 
 /-- The initial extra tape is blank and stays at its origin throughout
 the widened run. The old evaluator uses the original absolute time. -/
@@ -177,8 +178,10 @@ theorem bussRulerAddressExit_accept (F C : ℕ) (candidate : Option Bool)
       (bussRulerAddressExit F C candidate address quotient e mirror r overflow).state =
       !overflow := by
   unfold bussRulerAddressExit bussRulerAddress
-  rw [bussComposeRight_accept]
-  exact bussCapExit_accept address quotient e mirror r overflow
+  let z : HolzerLogtimeConfig (bussBoundedAddressRoutine F C).toMachine :=
+    bussCapConfig address quotient e mirror (.exit r overflow)
+  exact (bussComposeRight_accept bussLengthRulerWide (bussBoundedAddressRoutine F C)
+    candidate z).trans (bussCapExit_accept address quotient e mirror r overflow)
 
 /-- The composed exit has the quotient head after the emitted digits,
 and the quotient tape holds exactly those digits. -/
@@ -201,8 +204,12 @@ theorem bussRulerAddressExit_flags (F C : ℕ) (candidate : Option Bool)
       (bussRulerAddressExit F C candidate address quotient e mirror r overflow).state =
       some (r, overflow) := by
   unfold bussRulerAddressFlags bussRulerAddressExit
-  rw [bussComposeRightState_config, Option.bind_some]
-  exact bussCapExitFlags_config F C address quotient e mirror r overflow
+  let z : HolzerLogtimeConfig (bussBoundedAddressRoutine F C).toMachine :=
+    bussCapConfig address quotient e mirror (.exit r overflow)
+  have hz := bussComposeRightState_config bussLengthRulerWide
+    (bussBoundedAddressRoutine F C) candidate z
+  exact (congrArg (fun o => o.bind (bussCapExitFlags F C)) hz).trans
+    (bussCapExitFlags_config F C address quotient e mirror r overflow)
 
 private theorem bussRulerAddress_time (F C n sweep : ℕ)
     (hs : sweep ≤ (F + 1) * bussRulerExponent n + C + 3) :

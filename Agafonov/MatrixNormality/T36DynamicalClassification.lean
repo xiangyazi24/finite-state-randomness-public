@@ -1,11 +1,13 @@
-import Agafonov.MatrixNormality.T36CaseClassification
-import Agafonov.MatrixNormality.T36PseudoMixerEigenrowRate
-import Agafonov.MatrixNormality.CaseZeroProbability
-import Agafonov.MatrixNormality.CaseOneConclusion
-import Agafonov.MatrixNormality.CaseOneSurvivingRow
-import Agafonov.MatrixNormality.CaseTwoPositiveLimit
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.Order.OrderClosed
+module
+public import Agafonov.MatrixNormality.T36CaseClassification
+public import Agafonov.MatrixNormality.T36PseudoMixerEigenrowRate
+public import Agafonov.MatrixNormality.CaseZeroProbability
+public import Agafonov.MatrixNormality.CaseOneConclusion
+public import Agafonov.MatrixNormality.CaseOneSurvivingRow
+public import Agafonov.MatrixNormality.CaseTwoPositiveLimit
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.Order.OrderClosed
+@[expose] public section
 
 /-!
 # Theorem 36: dynamical classification along normal inputs

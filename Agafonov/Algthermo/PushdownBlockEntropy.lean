@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.CounterBlockKernel
-import Agafonov.Algthermo.FiniteKernelEntropy
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Algthermo.CounterBlockKernel
+public import Agafonov.Algthermo.FiniteKernelEntropy
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Local pushdown block probability
@@ -434,7 +436,7 @@ theorem pushdownBlockKernel_sum (G : PushdownGambler)
     (∑ b : Fin k → Bit, pushdownBlockKernel G q σ b) ≤ 1 := by
   by_cases h : σ ≠ [] ∧ (G.timing = .late →
       G.toPushdown.control.silent (segmentStart G q σ) = false)
-  · simp only [pushdownBlockKernel,if_pos h]
+  · simp only [pushdownBlockKernel,ite_eq_left h]
     exact le_of_eq (causalWagerMass_sum (pushdownBlockWager G q σ) [] k)
   · simp [pushdownBlockKernel,h]
 
@@ -448,7 +450,7 @@ theorem pushdownMass_product (G : PushdownGambler) (w : Word)
     (hd : G.toPushdown.control.Defined G.timing w) :
     G.wordMass w = ∏ r : Fin w.length, pushdownReadWeight G w r.val := by
   unfold PushdownGambler.wordMass mass
-  rw [if_pos hd]
+  rw [ite_eq_left hd]
   apply Finset.prod_congr rfl
   intro r _
   rw [(pushdownRead_data G w hd r.val r.isLt.le).1]
@@ -558,7 +560,7 @@ theorem pushdownBlockKernel_agrees (G : PushdownGambler)
   change pushdownBlockKernel G z.state σ
     (fun j : Fin k => x (i*k+j.val)) = _
   unfold pushdownBlockKernel
-  rw [if_pos hgood]
+  rw [ite_eq_left hgood]
   change causalWagerMass (pushdownBlockWager G z.state σ) []
     (prefixList (fun u => x (i*k+u)) k) = _
   rw [causalWagerMass_prefix]

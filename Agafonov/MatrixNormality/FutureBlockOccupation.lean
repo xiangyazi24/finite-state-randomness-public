@@ -1,7 +1,9 @@
-import Agafonov.WeightedOccupationAlmostSure
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Fin.Tuple.Basic
+module
+public import Agafonov.WeightedOccupationAlmostSure
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 /-!
 # Occupation frequencies of state/future-window pairs
@@ -43,7 +45,7 @@ theorem futureWindowShift_ofFn {b ell : ℕ} (hell : 0 < ell)
       simp
 
 /-- Separate the last letter of a nonempty tuple from its preceding letters. -/
-private def futureWindowSplit {b n : ℕ} :
+def futureWindowSplit {b n : ℕ} :
     (Fin (n + 1) → Fin b) ≃ (Fin n → Fin b) × Fin b where
   toFun u := (fun i => u i.castSucc, u (Fin.last n))
   invFun p := Fin.snoc p.1 p.2
@@ -61,7 +63,7 @@ private def futureWindowSplit {b n : ℕ} :
     · simp
 
 /-- Relabel the state and the queued word by extracting its final letter. -/
-private def futureStateSplit {b n : ℕ} {S : Type*} :
+def futureStateSplit {b n : ℕ} {S : Type*} :
     (S × (Fin (n + 1) → Fin b)) ≃
       ((S × (Fin n → Fin b)) × Fin b) where
   toFun p := ((p.1, (futureWindowSplit (b := b) (n := n) p.2).1),
@@ -83,7 +85,7 @@ private def futureStateSplit {b n : ℕ} {S : Type*} :
     simp
 
 /-- Adjoin the current letter to the Markov state, and store the fresh letter. -/
-private def futureLetterLift {b : ℕ} {Q : Type*}
+def futureLetterLift {b : ℕ} {Q : Type*}
     (M : Selector (Fin b) Q) (a₀ : Fin b) :
     Selector (Fin b) (Q × Fin b) where
   step qa a := (M.step qa.1 qa.2, a)
@@ -484,7 +486,7 @@ private theorem futureLift_ae_shift {b ell : ℕ} (hb : 0 < b)
   let μ := (LetterDistribution.uniform b hb).bernoulli
   let σ : (ℕ → Fin b) → (ℕ → Fin b) := fun x i => x (ell + i)
   have hmeas : Measurable σ :=
-    measurable_pi_lambda _ (fun i => measurable_pi_apply (ell + i))
+    Measurable.of_eval (fun i => measurable_pi_apply (ell + i))
   have heq : Measure.map σ μ = μ := uniformBernoulli_tailShift hb
   have hmap : ∀ᵐ y ∂(Measure.map σ μ),
       ∀ q r, Tendsto

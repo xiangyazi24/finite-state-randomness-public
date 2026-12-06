@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.ObservationBettingRate
-import Mathlib.Algebra.Order.Archimedean.Basic
+module
+public import Agafonov.Algthermo.ObservationBettingRate
+public import Mathlib.Algebra.Order.Archimedean.Basic
+@[expose] public section
 
 namespace Agafonov.Algthermo
 

@@ -1,6 +1,8 @@
-import Agafonov.Holzer.AdviceTheoremTwentySix
-import Agafonov.Holzer.HeadsToLogspace
-import Agafonov.Holzer.UniformClosure
+module
+public import Agafonov.Holzer.AdviceTheoremTwentySix
+public import Agafonov.Holzer.HeadsToLogspace
+public import Agafonov.Holzer.UniformClosure
+@[expose] public section
 
 /-!
 # Advice with agreement at defined times

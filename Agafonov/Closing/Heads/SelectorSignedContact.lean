@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectorLagBands
+module
+public import Agafonov.Algthermo.SelectorLagBands
+@[expose] public section
 
 /-!
 # Contacts with a monotone lag over a centered physical range

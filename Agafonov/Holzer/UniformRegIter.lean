@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformRegCalc
+module
+public import Agafonov.Holzer.UniformRegCalc
+@[expose] public section
 
 /-!
 # Iteration of register programs

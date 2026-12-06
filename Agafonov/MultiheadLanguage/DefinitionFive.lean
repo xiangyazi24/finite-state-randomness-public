@@ -1,4 +1,6 @@
-import Agafonov.MultiheadLanguage.DataIndependent
+module
+public import Agafonov.MultiheadLanguage.DataIndependent
+@[expose] public section
 
 /-!
 # The witness languages of the data-independent head hierarchy

@@ -1,10 +1,12 @@
-import Agafonov.Kamae1973.FillExpectation
-import Agafonov.Kamae1973.SelectorCounts
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Kamae1973.FillExpectation
+public import Agafonov.Kamae1973.SelectorCounts
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Finite decomposition of expected fill counts
@@ -111,6 +113,10 @@ private theorem finsetProduct_mem_Icc
             mul_le_mul hiI.2 hsI.2 hsI.1 zero_le_one
           _ = 1 := one_mul 1
 
+local instance fillFactorRangeMembershipDecidable
+    (τ : ℕ → ℕ) (n : ℕ) : Decidable (n ∈ Set.range τ) :=
+  Classical.propDecidable _
+
 private theorem fillWindowFactor_mem_Icc
     {b q : ℕ} (P : LetterDistribution b)
     (τ : ℕ → ℕ) (y : ℕ → Fin b)
@@ -120,11 +126,11 @@ private theorem fillWindowFactor_mem_Icc
       else P.prob (w r)) ∈ Set.Icc (0 : ℝ) 1 := by
   classical
   by_cases hselected : i + r.val ∈ Set.range τ
-  · rw [dif_pos hselected]
+  · rw [dite_eq_left hselected]
     by_cases hletter : y (Classical.choose hselected) = w r
     · simp [hletter]
     · simp [hletter]
-  · rw [dif_neg hselected]
+  · rw [dite_eq_right hselected]
     exact ⟨P.nonneg _, P.prob_le_one _⟩
 
 private theorem fillWindowExpectation_mem_Icc

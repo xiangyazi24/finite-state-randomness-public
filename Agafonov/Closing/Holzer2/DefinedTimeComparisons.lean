@@ -1,6 +1,8 @@
-import Agafonov.Holzer.AdviceTheoremTwentyFour
-import Agafonov.Holzer.DefinedTimeAdvice
-import Agafonov.Holzer.UniformDefinedTime
+module
+public import Agafonov.Holzer.AdviceTheoremTwentyFour
+public import Agafonov.Holzer.DefinedTimeAdvice
+public import Agafonov.Holzer.UniformDefinedTime
+@[expose] public section
 
 /-!
 # Complexity comparisons for agreement at defined times

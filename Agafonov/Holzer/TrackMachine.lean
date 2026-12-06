@@ -1,7 +1,9 @@
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.DeriveFintype
-import Agafonov.Holzer.LogSpaceDefinitions
+module
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic.DeriveFintype
+public import Agafonov.Holzer.LogSpaceDefinitions
+@[expose] public section
 
 /-!
 # Numeric track machines and their compilation to logarithmic-space machines

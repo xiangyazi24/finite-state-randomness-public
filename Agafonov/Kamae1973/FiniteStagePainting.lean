@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteStagePairEstimate
-import Agafonov.Kamae1973.FiniteStagePrefixEstimate
+module
+public import Agafonov.Kamae1973.FiniteStagePairEstimate
+public import Agafonov.Kamae1973.FiniteStagePrefixEstimate
+@[expose] public section
 
 /-!
 # Finite stage painting

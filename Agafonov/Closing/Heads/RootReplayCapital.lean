@@ -1,7 +1,9 @@
-import Agafonov.Closing.Heads.BlockReplay
-import Agafonov.Closing.Heads.WindowCapitalLaw
-import Agafonov.Closing.Heads.RootReplayCylinders
-import Agafonov.Closing.Heads.WeightedReplayTree
+module
+public import Agafonov.Closing.Heads.BlockReplay
+public import Agafonov.Closing.Heads.WindowCapitalLaw
+public import Agafonov.Closing.Heads.RootReplayCylinders
+public import Agafonov.Closing.Heads.WeightedReplayTree
+@[expose] public section
 
 /-!
 # Fresh-root block capital in a fixed environment
@@ -43,13 +45,13 @@ private theorem rootReplay_row {I : Type*} [DecidableEq I] {q k : ℕ}
       ENNReal.ofReal (rootReplayFactor G address old V s p (List.ofFn w) b)) =
       fairRootLaw I (rootReplayCylinder address offset old v V.length w) := by
   by_cases h : freshReplayCell address old V.length n
-  · simp only [rootReplayFactor,List.length_ofFn,if_pos h]
+  · simp only [rootReplayFactor,List.length_ofFn,ite_eq_left h]
     simp_rw [rootReplayCylinder_fresh address offset old v V.length w _ h,mul_assoc]
     rw [← Finset.mul_sum,← Finset.mul_sum,
       ← ENNReal.ofReal_sum_of_nonneg (fun b _ => G.factor_nonneg _ b)]
     simp only [G.sum_factor,Fintype.card_fin,Nat.cast_ofNat,ENNReal.ofReal_ofNat]
     rw [ENNReal.inv_mul_cancel (by norm_num) (by norm_num),mul_one]
-  · simp only [rootReplayFactor,List.length_ofFn,if_neg h,ENNReal.ofReal_one,mul_one]
+  · simp only [rootReplayFactor,List.length_ofFn,ite_eq_right h,ENNReal.ofReal_one,mul_one]
     exact rootReplayCylinder_extension_sum address offset old v V.length w
 
 /-- In the actual old tape and new leader block, the masked replay
@@ -94,13 +96,13 @@ theorem rootReplayCapital_tail {I : Type*} [DecidableEq I] (address : ℕ → Op
       ⋃ v : old → Fin 2, ⋃ w : Fin L → Fin 2,
         if T ≤ causalWordMultiplier (f v) [] (List.ofFn w) then C v L w else ∅ := by
     ext z
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion]
     change (T ≤ causalWordMultiplier _ [] (List.ofFn (Y z))) ↔ _
     rw [heval z [] (List.ofFn (Y z)) (by simp)]
     constructor
     · intro h
       refine ⟨X z,Y z,?_⟩
-      rw [if_pos (show T ≤ causalWordMultiplier (f (X z)) [] (List.ofFn (Y z)) from h)]
+      rw [ite_eq_left (show T ≤ causalWordMultiplier (f (X z)) [] (List.ofFn (Y z)) from h)]
       exact ⟨fun _ => rfl,fun _ => rfl⟩
     · rintro ⟨v,w,h⟩
       split at h

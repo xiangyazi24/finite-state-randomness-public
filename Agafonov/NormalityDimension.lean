@@ -1,6 +1,8 @@
-import Agafonov.DimensionBaseline
-import Agafonov.WeightedSchnorrStimm
-import Agafonov.DivergenceCharacterization
+module
+public import Agafonov.DimensionBaseline
+public import Agafonov.WeightedSchnorrStimm
+public import Agafonov.DivergenceCharacterization
+@[expose] public section
 
 /-!
 # Weighted normality and finite-state dimension one

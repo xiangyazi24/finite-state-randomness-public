@@ -1,7 +1,9 @@
-import Agafonov.FSD.StatementsDLLM
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+public import Agafonov.FSD.StatementsDLLM
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 /-!
 # Counting words of an exact binary frequency
@@ -19,7 +21,7 @@ open scoped BigOperators Classical
 
 private theorem two_pos : (0 : ℝ) < 2 := by norm_num
 
-private def characteristic {n : ℕ} (t : Finset (Fin n)) (i : Fin n) : Bool :=
+def characteristic {n : ℕ} (t : Finset (Fin n)) (i : Fin n) : Bool :=
   decide (i ∈ t)
 
 private theorem characteristic_injective (n : ℕ) :

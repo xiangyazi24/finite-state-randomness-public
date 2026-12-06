@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgFinSpec
-import Agafonov.Holzer.UnaryAlgLoopTotal
-import Agafonov.Holzer.UnaryAlgRep
+module
+public import Agafonov.Holzer.UnaryAlgFinSpec
+public import Agafonov.Holzer.UnaryAlgLoopTotal
+public import Agafonov.Holzer.UnaryAlgRep
+@[expose] public section
 
 /-!
 # The register loop for a halting decoded table
@@ -80,12 +82,12 @@ theorem whileNZ_of_round {n B : ℕ} (hRound : RoundBlockSpec n B) :
   change s'.reg (rAccept n) ≤ 1 ∧ (s'.reg (rAccept n) = 1 ↔ BlocksNon (B * M) t)
   rw [hbit]
   by_cases hf : t.fin cb.1 = true
-  · rw [if_pos hf]
+  · rw [ite_eq_left hf]
     refine ⟨Nat.zero_le _, ?_, ?_⟩
     · exact fun h => (Nat.zero_ne_one h).elim
     · intro h
       exact (accTab_not_blocks (B * M) t ⟨⟨τ, cb, hblock, hstop, hf⟩, h⟩).elim
-  · rw [if_neg hf]
+  · rw [ite_eq_right hf]
     have hfalse : t.fin cb.1 = false := by
       cases hval : t.fin cb.1 with
       | false => rfl

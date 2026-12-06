@@ -1,6 +1,8 @@
-import Agafonov.Holzer.LayerGapConfigWord
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Holzer.LayerGapConfigWord
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! # Arithmetic literal projection of configuration words
 

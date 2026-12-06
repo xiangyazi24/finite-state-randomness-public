@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.ReadScores
-import Agafonov.Algthermo.MirrorStageGeometry
+module
+public import Agafonov.Closing.StorGibbs.ReadScores
+public import Agafonov.Algthermo.MirrorStageGeometry
+@[expose] public section
 
 /-!
 # Square-root cost from dyadic capture lengths

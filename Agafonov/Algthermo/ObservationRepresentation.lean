@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.ObservationSelection
-import Mathlib.Data.Set.Countable
-import Mathlib.Data.Set.Finite.Range
+module
+public import Agafonov.Algthermo.ObservationSelection
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Data.Set.Finite.Range
+@[expose] public section
 
 /-!
 # Observation-language and countable-controller representations
@@ -188,7 +190,7 @@ private theorem language_finiteFlags {b q k : ℕ}
   classical
   let A : Set (Set (List (View b k))) := residual L '' L
   have hA : A.Finite := hL
-  letI : Finite {S : Set (List (View b k)) // S ∈ A} := hA.to_subtype
+  let : Finite {S : Set (List (View b k)) // S ∈ A} := hA.to_subtype
   let liftAccept :
       Fin q × {S : Set (List (View b k)) // S ∈ A} →
         Fin q × ObservationMemory L :=
@@ -225,7 +227,7 @@ private theorem acceptance_quotient {b k : ℕ} {Q : Type}
       continuationLanguage R (R.virtualState w) := by
   ext v
   simp only [residual, acceptanceLanguage, continuationLanguage,
-    SelectionRule.virtualState, List.foldl_append, Set.mem_setOf_eq]
+    SelectionRule.virtualState, List.foldl_append, Set.mem_ofPred_eq]
 
 /-- Every accepted right language is represented by a reachable
 accepting state, of which there are finitely many. -/
@@ -236,7 +238,7 @@ private theorem acceptance_finite {b k : ℕ} {Q : Type}
   let F : Set Q :=
     {s | R.accepts s = true ∧ s ∈ Set.range R.virtualState}
   have hF : F.Finite := hR
-  letI : Finite {s : Q // s ∈ F} := hF.to_subtype
+  let : Finite {s : Q // s ∈ F} := hF.to_subtype
   let f : {s : Q // s ∈ F} → Set (List (View b k)) :=
     fun s => continuationLanguage R s.1
   change (residual (acceptanceLanguage R) '' acceptanceLanguage R).Finite
@@ -269,7 +271,7 @@ theorem observationRepresentation : ObservationRepresentationStatement := by
     · intro w a
       exact hmove w a
   · rintro ⟨Q, hcountable, R, hfinite, hselect, q, G, hmove⟩
-    letI : Countable Q := hcountable
+    let : Countable Q := hcountable
     let L : Set (List (View b k)) := acceptanceLanguage R
     refine ⟨q, G, L, ?_, ?_⟩
     · exact acceptance_finite R hfinite

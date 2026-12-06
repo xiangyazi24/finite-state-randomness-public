@@ -1,9 +1,11 @@
-import Agafonov.Wall1949.WallOVSquare
-import Mathlib.Data.Nat.Pairing
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.Order.Filter.Finite
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Tactic.Choose
+module
+public import Agafonov.Wall1949.WallOVSquare
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Tactic.Choose
+@[expose] public section
 
 /-!
 # Common sample points for Wall's class V
@@ -243,7 +245,7 @@ theorem exists_common_centered_sample
         (eventually_all_finset _).2 fun k _ => hmom p k
     obtain ⟨t, ht⟩ := hboth.exists
     let μ : Measure ℝ := ν t
-    letI : IsProbabilityMeasure μ := by dsimp [μ]; infer_instance
+    let : IsProbabilityMeasure μ := by dsimp [μ]; infer_instance
     have hbad p (hp : p ∈ Finset.range P) k (hk : k ∈ Finset.range Q) :
         μ.real (bad p k) ≤ weight p * (cap (L p) k - cap (L p) (k + 1)) := by
       by_cases hcut : L p ≤ k
@@ -253,7 +255,7 @@ theorem exists_common_centered_sample
           (hpε p) hi (ht p hp k hk)
         have hbc := cap_bound (L p) k (hpL p) hcut (ε p) (B p) (weight p)
           (hpε p) (weight_pos p) (hpCut p)
-        simpa [bad, T, hcut, Set.compl_setOf, not_le] using hmk.trans hbc
+        simpa [bad, T, hcut, Set.compl_ofPred, not_le] using hmk.trans hbc
       · have hh : 0 ≤ weight p * (cap (L p) k - cap (L p) (k + 1)) :=
           mul_nonneg (weight_pos p).le (cap_drop (L p) k)
         simpa [bad, T, hcut] using hh

@@ -1,12 +1,14 @@
-import Agafonov.Algthermo.EquilibriumDimension
-import Agafonov.Kamae1973.BlockEntropyRatios
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Topology.Order.Monotone
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Algthermo.EquilibriumDimension
+public import Agafonov.Kamae1973.BlockEntropyRatios
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Equilibria on the uniform pressure line

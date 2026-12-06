@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorCausalFootprint
-import Agafonov.Closing.Heads.StoppedReplayMass
+module
+public import Agafonov.Closing.Heads.SelectorCausalFootprint
+public import Agafonov.Closing.Heads.StoppedReplayMass
+@[expose] public section
 
 /-!
 # Fair causal words and finite tests of selection duration
@@ -56,7 +58,7 @@ theorem selectorCausalWord_event_mass {q : ℕ} {I : Type*} [DecidableEq I]
     exact List.ofFn_injective he
   have hE : {x | test (F x)} = ⋃ w ∈ W, C w := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion,C,W,Finset.mem_filter,Finset.mem_univ,true_and]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion,C,W,Finset.mem_filter,Finset.mem_univ,true_and]
     constructor
     · intro hx
       have hlen : (F x).length = n := selectorCausalWord_length S s _ _ _

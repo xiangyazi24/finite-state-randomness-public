@@ -1,9 +1,11 @@
-import Agafonov.Becher.A2Statements
-import Agafonov.Becher.Bch54AcceptedRecords
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Becher.A2Statements
+public import Agafonov.Becher.Bch54AcceptedRecords
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Grouped normality and finite record counting

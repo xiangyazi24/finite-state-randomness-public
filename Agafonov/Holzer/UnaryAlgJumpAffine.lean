@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryAlgUpdSlot
-import Agafonov.Holzer.UnaryAlgJumpSt
+module
+public import Agafonov.Holzer.UnaryAlgUpdSlot
+public import Agafonov.Holzer.UnaryAlgJumpSt
+@[expose] public section
 
 /-!
 # Affine numerators for a checkpoint jump (Holzer, Theorem 17)

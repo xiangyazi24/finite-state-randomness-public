@@ -1,4 +1,6 @@
-import Agafonov.FSD.AccountSimulation
+module
+public import Agafonov.FSD.AccountSimulation
+@[expose] public section
 
 /-!
 # Binary frequency and rational streams
@@ -19,9 +21,9 @@ private def losingBit (G : Gambler) (j : Fin G.accounts) (q : Fin G.states) : Bo
 private theorem losingBet_le (G : Gambler) (j : Fin G.accounts) (q : Fin G.states) :
     (if losingBit G j q then G.bet q j else 1 - G.bet q j) ≤ 1/2 := by
   by_cases h : G.bet q j ≤ (1/2 : ℚ)
-  · simpa only [losingBit, decide_eq_true h, if_true] using h
+  · simpa only [losingBit, decide_eq_true h, ite_true] using h
   · have hlo := le_of_not_ge h
-    simp only [losingBit, decide_eq_false h, Bool.false_eq_true, if_false]
+    simp only [losingBit, decide_eq_false h, Bool.false_eq_true, ite_false]
     linarith
 
 private def losingOrbit (G : Gambler) (j : Fin G.accounts) : ℕ → Fin G.states

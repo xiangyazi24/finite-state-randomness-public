@@ -1,4 +1,6 @@
-import Agafonov.Closing.Energy.PlantingPressure
+module
+public import Agafonov.Closing.Energy.PlantingPressure
+@[expose] public section
 
 /-!
 # Matrix and tropical pressure transitions

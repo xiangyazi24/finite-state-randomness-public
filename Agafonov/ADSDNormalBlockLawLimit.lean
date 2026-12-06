@@ -1,4 +1,6 @@
-import Agafonov.ADSDRelativeNormality
+module
+public import Agafonov.ADSDRelativeNormality
+@[expose] public section
 
 /-!
 # The aligned empirical block-law limit

@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.CompactRelativeBernoulliLift
-import Agafonov.Kamae1973.CompactNormalityDescends
-import Agafonov.Kamae1973.CollectiveImpliesCD
+module
+public import Agafonov.Kamae1973.CompactRelativeBernoulliLift
+public import Agafonov.Kamae1973.CompactNormalityDescends
+public import Agafonov.Kamae1973.CollectiveImpliesCD
+@[expose] public section
 
 /-!
 # Transfer from compact collectivity to finite collectivity

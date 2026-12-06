@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.BooleanStructure
-import Agafonov.Closing.Energy.ReturnCode
-import Agafonov.Closing.Energy.CompleteComponents
+module
+public import Agafonov.Closing.Energy.BooleanStructure
+public import Agafonov.Closing.Energy.ReturnCode
+public import Agafonov.Closing.Energy.CompleteComponents
+@[expose] public section
 
 /-!
 # The return action on column orbits

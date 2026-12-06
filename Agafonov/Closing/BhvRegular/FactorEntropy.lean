@@ -1,5 +1,7 @@
-import Agafonov.Closing.BhvRegular.BlockCovers
-import Agafonov.Closing.BhvRegular.FactorWords
+module
+public import Agafonov.Closing.BhvRegular.BlockCovers
+public import Agafonov.Closing.BhvRegular.FactorWords
+@[expose] public section
 
 /-!
 # Factor languages and regular entropy

@@ -1,13 +1,15 @@
-import Agafonov.MatrixNormality.CaseOneClaimOne
-import Agafonov.MatrixNormality.CaseOneClaimTwo
-import Agafonov.MatrixNormality.RiskContinuity
-import Agafonov.MatrixNormality.CaseOneEndpoint
-import Agafonov.MatrixNormality.WordProbBasics
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.CaseOneClaimOne
+public import Agafonov.MatrixNormality.CaseOneClaimTwo
+public import Agafonov.MatrixNormality.RiskContinuity
+public import Agafonov.MatrixNormality.CaseOneEndpoint
+public import Agafonov.MatrixNormality.WordProbBasics
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Case 1: positive risk gives exponential live-capital decay

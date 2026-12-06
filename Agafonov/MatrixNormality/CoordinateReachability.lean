@@ -1,4 +1,6 @@
-import Agafonov.Closing.Umbrella.CoordinatePredecessorSets
+module
+public import Agafonov.Closing.Umbrella.CoordinatePredecessorSets
+@[expose] public section
 
 /-!
 # Coordinate reachability and block restrictions
@@ -70,16 +72,16 @@ private theorem coordExtend_restrict_apply {m : ℕ}
       if i ∈ C then v i else 0 := by
   classical
   by_cases hi : i ∈ C
-  · simp only [coordExtendRow, dif_pos hi, coordRestrictRow, if_pos hi]
+  · simp only [coordExtendRow, dite_eq_left hi, coordRestrictRow, ite_eq_left hi]
     exact congrArg v (coordIndex_symm C ⟨i, hi⟩)
-  · simp only [coordExtendRow, dif_neg hi, if_neg hi]
+  · simp only [coordExtendRow, dite_eq_right hi, ite_eq_right hi]
 
 private theorem coordRestrict_extend {m : ℕ}
     (C : Finset (Fin m)) (v : Fin C.card → ℝ) :
     coordRestrictRow C (coordExtendRow C v) = v := by
   funext i
   change coordExtendRow C v (coordIndex C i) = v i
-  simp only [coordExtendRow, dif_pos (coordIndex_mem C i)]
+  simp only [coordExtendRow, dite_eq_left (coordIndex_mem C i)]
   change v
     ((C.orderIsoOfFin rfl).symm
       ((C.orderIsoOfFin rfl) i)) = v i
@@ -102,9 +104,9 @@ theorem coordExtendRow_nonneg {m : ℕ}
     NonnegRow (coordExtendRow C v) := by
   intro i
   by_cases hi : i ∈ C
-  · simp only [coordExtendRow, dif_pos hi]
+  · simp only [coordExtendRow, dite_eq_left hi]
     exact hv _
-  · simp only [coordExtendRow, dif_neg hi]
+  · simp only [coordExtendRow, dite_eq_right hi]
     exact le_rfl
 
 /-- Every row decomposes into the two zero-extended blocks.
@@ -163,7 +165,7 @@ private theorem coordExtend_mass {m : ℕ}
     have hi : coordIndex (coordComplement C) i ∉ C :=
       (Finset.mem_sdiff.mp
         (coordIndex_mem (coordComplement C) i)).2
-    simp only [coordExtendRow, dif_neg hi]
+    simp only [coordExtendRow, dite_eq_right hi]
   rw [hfirst, hsecond, add_zero]
 
 private theorem coord_restrict_vecMul_extend {m : ℕ}
@@ -187,7 +189,7 @@ private theorem coord_restrict_vecMul_extend {m : ℕ}
     have hi : coordIndex (coordComplement C) i ∉ C :=
       (Finset.mem_sdiff.mp
         (coordIndex_mem (coordComplement C) i)).2
-    simp only [coordExtendRow, dif_neg hi, zero_mul]
+    simp only [coordExtendRow, dite_eq_right hi, zero_mul]
   rw [hsecond, add_zero]
   apply Finset.sum_congr rfl
   intro i _

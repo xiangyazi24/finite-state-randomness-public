@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UniformMaskedFragment
+module
+public import Agafonov.Holzer.UniformMaskedFragment
+@[expose] public section
 
 /-!
 # Finite scheduler traces over masked fragments

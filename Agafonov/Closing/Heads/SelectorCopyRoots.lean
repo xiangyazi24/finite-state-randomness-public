@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.RankCopyRoots
-import Agafonov.Algthermo.SelectorCausalWords
+module
+public import Agafonov.Closing.Heads.RankCopyRoots
+public import Agafonov.Algthermo.SelectorCausalWords
+@[expose] public section
 
 /-!
 # Causal root addresses of the selector-copy source
@@ -40,13 +42,13 @@ theorem selectorCausalWord_root_read {q : ℕ}
   change u++[selectorCausalLetter S s y z u] = u++[x (selectorCopyRoot S s g u)]
   unfold selectorCausalLetter selectorCopyRoot
   by_cases h : S.keep (S.run s u) = true
-  · rw [if_pos h,if_pos h]
+  · rw [ite_eq_left h,ite_eq_left h]
     have he := rankCopyTape_at_root g (fun i => x (Sum.inl (Sum.inl i)))
       (fun i => x (Sum.inl (Sum.inr i))) (S.select s u).length
     change u++[y (S.select s u).length] = _
     rw [show y (S.select s u).length = _ from he]
     cases rankCopyRoot g (S.select s u).length <;> rfl
-  · rw [if_neg h,if_neg h]
+  · rw [ite_eq_right h,ite_eq_right h]
 
 private theorem prefixElement_take_succ (u : List (Fin 2)) (n : ℕ) (hn : n < u.length) :
     u.take (n+1) = u.take n ++ [u[n]] := by

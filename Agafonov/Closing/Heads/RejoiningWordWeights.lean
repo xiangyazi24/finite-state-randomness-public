@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.RejoiningWordPaths
-import Agafonov.Closing.Heads.RejoiningWordLaw
+module
+public import Agafonov.Closing.Heads.RejoiningWordPaths
+public import Agafonov.Closing.Heads.RejoiningWordLaw
+@[expose] public section
 
 /-!
 # Vector and word descriptions of the rejoining resampling

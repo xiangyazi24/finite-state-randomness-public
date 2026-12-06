@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.PackedScan
-import Agafonov.Holzer.LayerGapConfigSlots
+module
+public import Agafonov.Closing.Holzer2.PackedScan
+public import Agafonov.Holzer.LayerGapConfigSlots
+@[expose] public section
 
 /-!
 # Binary ripple updates in interleaved coordinates
@@ -13,7 +15,7 @@ namespace Agafonov.Closing.Holzer2
 
 open Agafonov.Holzer
 
-private def groupEquiv (b : ℕ) : (Fin b → Fin 2) ≃ Fin (2 ^ b) :=
+def groupEquiv (b : ℕ) : (Fin b → Fin 2) ≃ Fin (2 ^ b) :=
   layerGapDigitsEquiv 2 b (by decide)
 
 /-- A group's bit at the specified coordinate (Monien, Lemma 4). -/
@@ -33,7 +35,7 @@ theorem groupTrack_lt {b : ℕ} (i : Fin b) (ds : List (Fin (2 ^ b))) :
   simpa only [groupTrack, List.length_map] using
     (packedGroups_lt (ds.map fun d => groupBit d i))
 
-private def replaceBit {b : ℕ} (d : Fin (2 ^ b)) (i : Fin b) (bit : Fin 2) : Fin (2 ^ b) :=
+def replaceBit {b : ℕ} (d : Fin (2 ^ b)) (i : Fin b) (bit : Fin 2) : Fin (2 ^ b) :=
   groupEquiv b (Function.update ((groupEquiv b).symm d) i bit)
 
 private theorem replaceBit_read {b : ℕ} (d : Fin (2 ^ b)) (i j : Fin b) (bit : Fin 2) :
@@ -46,7 +48,7 @@ private theorem replaceBit_read {b : ℕ} (d : Fin (2 ^ b)) (i j : Fin b) (bit :
 def packedSeed {b : ℕ} (marker : Fin b) : Fin (2 ^ b) :=
   groupEquiv b (fun i => if i = marker then 1 else 0)
 
-private def zeroGroup (b : ℕ) : Fin (2 ^ b) :=
+def zeroGroup (b : ℕ) : Fin (2 ^ b) :=
   groupEquiv b (fun _ => 0)
 
 private theorem zeroGroup_value (b : ℕ) : (zeroGroup b).val = 0 := by
@@ -118,10 +120,10 @@ structure RippleState where
 /-- The carry or borrow starts pending and both output flags start true. -/
 def rippleStart : RippleState := ⟨true, true, true⟩
 
-private def rippleBit (s : RippleState) (old : Fin 2) : Fin 2 :=
+def rippleBit (s : RippleState) (old : Fin 2) : Fin 2 :=
   if s.pending then ⟨1 - old.val, by omega⟩ else old
 
-private def rippleNext (up : Bool) (s : RippleState) (old : Fin 2) : RippleState :=
+def rippleNext (up : Bool) (s : RippleState) (old : Fin 2) : RippleState :=
   let bit := rippleBit s old
   ⟨s.pending && (if up then decide (old.val = 1) else decide (old.val = 0)),
     s.zero && decide (bit.val = 0), s.full && decide (bit.val = 1)⟩
@@ -208,7 +210,7 @@ theorem rippleTrack_zero {b : ℕ} (up : Bool) (i : Fin b)
     let result := scanGroups (rippleGroup up i) s ds
     result.2.zero = (s.zero && decide (groupTrack i result.1 = 0)) := by
   induction ds generalizing s with
-  | nil => simp [scanGroups, groupTrack]
+  | nil => simp [scanGroups, groupTrack, packedGroups]
   | cons d rest ih =>
     have hr := ih (rippleNext up s (groupBit d i))
     simp only [scanGroups, track_cons, rippleGroup_bit]
@@ -232,7 +234,7 @@ theorem rippleTrack_full {b : ℕ} (up : Bool) (i : Fin b)
     let result := scanGroups (rippleGroup up i) s ds
     result.2.full = (s.full && decide (groupTrack i result.1 + 1 = 2 ^ ds.length)) := by
   induction ds generalizing s with
-  | nil => simp [scanGroups, groupTrack]
+  | nil => simp [scanGroups, groupTrack, packedGroups]
   | cons d rest ih =>
     have hr := ih (rippleNext up s (groupBit d i))
     simp only [scanGroups, track_cons, rippleGroup_bit, List.length_cons, pow_succ']
@@ -259,7 +261,7 @@ theorem rippleTrack_increment {b : ℕ} (i : Fin b) (ds : List (Fin (2 ^ b)))
   let result := scanGroups (rippleGroup true i) rippleStart ds
   have he : groupTrack i result.1 + 2 ^ ds.length * result.2.pending.toNat =
       groupTrack i ds + 1 := by
-    simpa only [result, rippleStart, Bool.toNat_true, if_true] using
+    simpa only [result, rippleStart, Bool.toNat_true, ite_true] using
       (rippleTrack_balance true i rippleStart ds)
   change groupTrack i result.1 = groupTrack i ds + 1
   cases hp : result.2.pending <;> simp only [hp, Bool.toNat_true,
@@ -274,7 +276,7 @@ theorem rippleTrack_decrement {b : ℕ} (i : Fin b) (ds : List (Fin (2 ^ b)))
   let result := scanGroups (rippleGroup false i) rippleStart ds
   have he : groupTrack i result.1 + 1 =
       groupTrack i ds + 2 ^ ds.length * result.2.pending.toNat := by
-    simpa only [result, rippleStart, Bool.toNat_true, Bool.false_eq_true, if_false] using
+    simpa only [result, rippleStart, Bool.toNat_true, Bool.false_eq_true, ite_false] using
       (rippleTrack_balance false i rippleStart ds)
   have hb := groupTrack_lt i result.1
   rw [show result.1.length = ds.length from scanGroups_length _ _ _] at hb

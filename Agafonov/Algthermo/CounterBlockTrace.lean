@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.CounterClipping
-import Agafonov.Algthermo.FiniteTurnSnapshots
+module
+public import Agafonov.Algthermo.CounterClipping
+public import Agafonov.Algthermo.FiniteTurnSnapshots
+@[expose] public section
 
 namespace Agafonov.Algthermo.Storage
 

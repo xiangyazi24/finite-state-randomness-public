@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.MacroPathMerge
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Prod
+module
+public import Agafonov.Closing.Heads.MacroPathMerge
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Uniform duration variation in a rigid macro graph

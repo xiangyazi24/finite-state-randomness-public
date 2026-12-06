@@ -1,5 +1,7 @@
-import Agafonov.OutputTimes
-import Mathlib.Order.Monotone.Basic
+module
+public import Agafonov.OutputTimes
+public import Mathlib.Order.Monotone.Basic
+@[expose] public section
 
 namespace Agafonov
 

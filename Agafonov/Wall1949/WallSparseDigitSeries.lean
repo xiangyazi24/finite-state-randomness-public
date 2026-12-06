@@ -1,11 +1,13 @@
-import Agafonov.Wall1949.WallDistributionAndDigits
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
-import Mathlib.Analysis.Real.OfDigits
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Data.Set.Countable
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDistributionAndDigits
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
+public import Mathlib.Analysis.Real.OfDigits
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Sparse factorial-digit series
@@ -425,7 +427,7 @@ private theorem sparseEncode_admissible (s : ℕ → Bool) :
     have heven : (2 * m) % 2 = 0 := by omega
     change (if 2 * m = 0 ∨ 2 * m = 1 then false
       else if 2 * m % 2 = 0 then true else s ((2 * m - 3) / 2)) = true
-    rw [if_neg hnot, if_pos heven]
+    rw [ite_eq_right hnot, ite_eq_left heven]
 
 private theorem sparseEncode_odd (s : ℕ → Bool) (n : ℕ) :
     sparseEncode s (2 * n + 3) = s n := by
@@ -435,7 +437,7 @@ private theorem sparseEncode_odd (s : ℕ → Bool) (n : ℕ) :
   change (if 2 * n + 3 = 0 ∨ 2 * n + 3 = 1 then false
     else if (2 * n + 3) % 2 = 0 then true
     else s ((2 * n + 3 - 3) / 2)) = s n
-  rw [if_neg hnot, if_neg hodd, hdiv]
+  rw [ite_eq_right hnot, ite_eq_right hodd, hdiv]
 
 private theorem sparseEncode_injective :
     Function.Injective (fun s : ℕ → Bool => sparseEncode s) := by
@@ -448,7 +450,7 @@ private theorem sparseEncode_injective :
 private theorem boolStreams_not_countable :
     ¬ Countable (ℕ → Bool) := by
   intro hc
-  letI : Countable (ℕ → Bool) := hc
+  let : Countable (ℕ → Bool) := hc
   have hset : (Set.univ : Set (ℕ → Bool)).Countable := Set.countable_univ
   have hnonempty : (Set.univ : Set (ℕ → Bool)).Nonempty :=
     ⟨fun _ => false, Set.mem_univ _⟩

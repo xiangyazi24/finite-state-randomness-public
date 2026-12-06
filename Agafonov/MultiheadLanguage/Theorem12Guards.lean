@@ -1,8 +1,10 @@
-import Agafonov.MultiheadLanguage.Theorem12Plan
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Int.DivMod
-import Mathlib.Algebra.Order.Ring.Int
+module
+public import Agafonov.MultiheadLanguage.Theorem12Plan
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Algebra.Order.Ring.Int
+@[expose] public section
 
 /-!
 # Unary recognition of affine certificate guards

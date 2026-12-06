@@ -1,5 +1,7 @@
-import Agafonov.RationalLogScore
-import Agafonov.BlockDivergence
+module
+public import Agafonov.RationalLogScore
+public import Agafonov.BlockDivergence
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

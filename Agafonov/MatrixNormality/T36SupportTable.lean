@@ -1,5 +1,7 @@
-import Agafonov.MatrixNormality.T36FiniteDecisionSpec
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.MatrixNormality.T36FiniteDecisionSpec
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Computable support tables for Theorem 36

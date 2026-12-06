@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UnaryDiagCodeEx
-import Agafonov.Holzer.UnaryAlgStepA
+module
+public import Agafonov.Holzer.UnaryDiagCodeEx
+public import Agafonov.Holzer.UnaryAlgStepA
+@[expose] public section
 
 /-!
 # Writing the fields of a table code
@@ -20,7 +22,7 @@ abbrev packAcc (n : ℕ) := rg n 69
 abbrev packDigit (n : ℕ) := rg n 53
 abbrev packBase (n : ℕ) := rg n 54
 
-private def appendField (n : ℕ) : Ex (Rn n) :=
+def appendField (n : ℕ) : Ex (Rn n) :=
   .add (.reg (packDigit n)) (.mul (.reg (packBase n)) (.reg (packAcc n)))
 
 /-- The field supplier reads the index after the decrement. -/

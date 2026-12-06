@@ -1,9 +1,11 @@
-import Agafonov.MatrixNormality.T36ETRSyntax
-import Agafonov.MatrixNormality.T36ETRFold
-import Agafonov.MatrixNormality.T36ETRPolynomials
-import Agafonov.MatrixNormality.T36SupportTable
-import Agafonov.MatrixNormality.T36PolynomialConditions
-import Agafonov.MatrixNormality.WordRiskCompensation
+module
+public import Agafonov.MatrixNormality.T36ETRSyntax
+public import Agafonov.MatrixNormality.T36ETRFold
+public import Agafonov.MatrixNormality.T36ETRPolynomials
+public import Agafonov.MatrixNormality.T36SupportTable
+public import Agafonov.MatrixNormality.T36PolynomialConditions
+public import Agafonov.MatrixNormality.WordRiskCompensation
+@[expose] public section
 
 /-!
 # Computable defect polynomials for Theorem 36

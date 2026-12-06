@@ -1,6 +1,8 @@
-import Agafonov.Closing.Energy.ReturnLaw
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+public import Agafonov.Closing.Energy.ReturnLaw
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 
 /-!
 # Length moments of the first-return law
@@ -80,7 +82,7 @@ theorem firstReturnWeight_length_pow_summable {b : ℕ} (hb : 2 ≤ b) {v : List
       intro y
       by_cases hmem : y ∈ S k
       · rw [Set.indicator_of_mem hmem, show tail k y = q y from
-          if_pos (bounds k ⟨y, hmem⟩).1]
+          ite_eq_left (bounds k ⟨y, hmem⟩).1]
       · rw [Set.indicator_of_notMem hmem]
         unfold tail
         split_ifs

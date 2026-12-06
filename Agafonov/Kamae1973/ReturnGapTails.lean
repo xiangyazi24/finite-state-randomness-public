@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.ReturnGapWords
-import Mathlib.Order.LiminfLimsup
+module
+public import Agafonov.Kamae1973.ReturnGapWords
+public import Mathlib.Order.LiminfLimsup
+@[expose] public section
 
 /-!
 # Zero strings and return-gap tails

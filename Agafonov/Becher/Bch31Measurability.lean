@@ -1,8 +1,10 @@
-import Agafonov.Becher.Transducer
-import Agafonov.Becher.Bch22Ratios
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.Tactic.FinCases
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.Becher.Bch22Ratios
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Countability and Borel measurability of finite-state compression
@@ -61,7 +63,7 @@ private theorem transducerCode_injective {b l : ℕ} :
 
 /-- Transducers over a fixed alphabet with a fixed number of tapes form a countable type. -/
 theorem countable_transducer (b l : ℕ) : Countable (Transducer b l) := by
-  letI : Countable (TransducerCode b l) := countable_transducerCode b l
+  let : Countable (TransducerCode b l) := countable_transducerCode b l
   exact (transducerCode_injective (b := b) (l := l)).countable
 
 private theorem countable_config {b l : ℕ} (M : Transducer b l) :
@@ -127,8 +129,8 @@ private def pairPrefix {b : ℕ} (t : ℕ) (p : StreamPair b) :
 
 private theorem measurable_pairPrefix {b : ℕ} (t : ℕ) :
     Measurable (pairPrefix (b := b) t) := by
-  refine (measurable_pi_lambda _ (fun i => ?_)).prodMk
-    (measurable_pi_lambda _ (fun i => ?_))
+  refine (Measurable.of_eval (fun i => ?_)).prodMk
+    (Measurable.of_eval (fun i => ?_))
   · exact (measurable_pi_apply (i : ℕ)).comp measurable_fst
   · exact (measurable_pi_apply (i : ℕ)).comp measurable_snd
 
@@ -171,7 +173,7 @@ private theorem measurableSet_config_some {b : ℕ} (M : Transducer b 2) (t : �
 private theorem measurable_config {b : ℕ} (M : Transducer b 2) (t : ℕ)
     [MeasurableSpace (Option (Config M))] :
     Measurable (fun p : StreamPair b => M.config (input2 p.1 p.2) t) := by
-  letI : Countable (Config M) := countable_config M
+  let : Countable (Config M) := countable_config M
   apply measurable_to_countable'
   intro z
   cases z with
@@ -183,7 +185,7 @@ private theorem measurable_config {b : ℕ} (M : Transducer b 2) (t : ℕ)
               {p : StreamPair b | M.config (input2 p.1 p.2) t = some c})ᶜ := by
         ext p
         simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_compl_iff,
-          Set.mem_iUnion, Set.mem_setOf_eq, not_exists]
+          Set.mem_iUnion, Set.mem_ofPred_eq, not_exists]
         cases h : M.config (input2 p.1 p.2) t with
         | none => exact ⟨(fun _ i h' => nomatch h'), (fun _ => rfl)⟩
         | some d => exact ⟨(fun h' => nomatch h'), (fun h' => absurd rfl (h' d))⟩
@@ -195,7 +197,7 @@ private theorem measurable_config {b : ℕ} (M : Transducer b 2) (t : ℕ)
 private theorem measurableSet_config_defined {b : ℕ} (M : Transducer b 2)
     (t : ℕ) :
     MeasurableSet {p : StreamPair b | (M.config (input2 p.1 p.2) t).isSome} := by
-  letI : Countable (Config M) := countable_config M
+  let : Countable (Config M) := countable_config M
   have hdefined :
       {p : StreamPair b | (M.config (input2 p.1 p.2) t).isSome} =
         ⋃ c : Config M,
@@ -210,7 +212,7 @@ private theorem measurableSet_exists_config {b : ℕ} (M : Transducer b 2)
     MeasurableSet
       {p : StreamPair b | ∃ t c, M.config (input2 p.1 p.2) t = some c ∧ P c} := by
   classical
-  letI : Countable (Config M) := countable_config M
+  let : Countable (Config M) := countable_config M
   have hset :
       {p : StreamPair b | ∃ t c, M.config (input2 p.1 p.2) t = some c ∧ P c} =
         ⋃ t, ⋃ c : Config M,
@@ -222,23 +224,23 @@ private theorem measurableSet_exists_config {b : ℕ} (M : Transducer b 2)
     · rintro ⟨t, c, hc, hP⟩
       apply Set.mem_iUnion.mpr
       refine ⟨t, Set.mem_iUnion.mpr ⟨c, ?_⟩⟩
-      rw [if_pos hP]
+      rw [ite_eq_left hP]
       exact hc
     · intro hp
       rcases Set.mem_iUnion.mp hp with ⟨t, ht⟩
       rcases Set.mem_iUnion.mp ht with ⟨c, hc⟩
       by_cases hP : P c
-      · rw [if_pos hP] at hc
+      · rw [ite_eq_left hP] at hc
         exact ⟨t, c, hc, hP⟩
-      · rw [if_neg hP] at hc
+      · rw [ite_eq_right hP] at hc
         simp at hc
   rw [hset]
   exact MeasurableSet.iUnion fun t =>
     MeasurableSet.iUnion fun c => by
       by_cases hP : P c
-      · rw [if_pos hP]
+      · rw [ite_eq_left hP]
         exact measurableSet_config_some M t c
-      · rw [if_neg hP]
+      · rw [ite_eq_right hP]
         exact MeasurableSet.empty
 
 private theorem measurableSet_accepts {b : ℕ} (M : Transducer b 2) :
@@ -250,21 +252,21 @@ private theorem measurableSet_accepts {b : ℕ} (M : Transducer b 2) :
         {p : StreamPair b | ∀ N,
           ∃ t c, M.config (input2 p.1 p.2) t = some c ∧ N ≤ c.out.length}))
   apply MeasurableSet.inter
-  · rw [Set.setOf_forall]
+  · rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun t => measurableSet_config_defined M t
   · apply MeasurableSet.inter
-    · rw [Set.setOf_forall]
+    · rw [Set.ofPred_forall]
       exact MeasurableSet.iInter fun j => by
-        rw [Set.setOf_forall]
+        rw [Set.ofPred_forall]
         exact MeasurableSet.iInter fun N =>
           measurableSet_exists_config M (fun c => N ≤ c.pos j)
-    · rw [Set.setOf_forall]
+    · rw [Set.ofPred_forall]
       exact MeasurableSet.iInter fun N =>
         measurableSet_exists_config M (fun c => N ≤ c.out.length)
 
 private theorem measurable_ratio {b : ℕ} (M : Transducer b 2) :
     Measurable (fun p : StreamPair b => M.ratio Nat.two_pos (input2 p.1 p.2)) := by
-  letI : MeasurableSpace (Option (Config M)) := ⊤
+  let : MeasurableSpace (Option (Config M)) := ⊤
   have hmap : Measurable (fun o : Option (Config M) =>
       Option.elim o (0 : ℝ≥0∞) (fun c => M.ratioAt c Nat.two_pos)) :=
     measurable_from_top
@@ -302,7 +304,7 @@ theorem measurableSet_rhoCond_lt_one {b : ℕ} :
     MeasurableSet
       {p : (ℕ → Fin b) × (ℕ → Fin b) | rhoCond p.1 p.2 < (1 : ℝ≥0∞)} := by
   classical
-  letI : Countable (Transducer b 2) := countable_transducer b 2
+  let : Countable (Transducer b 2) := countable_transducer b 2
   have hset :
       {p : StreamPair b | rhoCond p.1 p.2 < (1 : ℝ≥0∞)} =
         ⋃ M : {M : Transducer b 2 // Compressor M},
@@ -310,7 +312,7 @@ theorem measurableSet_rhoCond_lt_one {b : ℕ} :
             M.1.Accepts (input2 p.1 p.2) ∧
               M.1.ratio Nat.two_pos (input2 p.1 p.2) < (1 : ℝ≥0∞)} := by
     ext p
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · intro hp
       rcases (rhoCond_lt_one_iff p.1 p.2).mp hp with ⟨M, hM, hA, hR⟩

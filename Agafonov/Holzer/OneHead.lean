@@ -1,5 +1,7 @@
-import Agafonov.Holzer.OneHeadBoundary
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.Holzer.OneHeadBoundary
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Synchronized scans of regular languages
@@ -240,7 +242,7 @@ theorem holzerRegular_subset_di (α : Type) (hf : Finite α) (hn : Nonempty α)
   intro L hL
   change Language.IsRegular (show Language α from L) at hL
   obtain ⟨σ,hs,D,hD⟩ := hL
-  letI : Fintype σ := hs
+  let : Fintype σ := hs
   have hu := scan_U D
   have hd : HolzerUniformDI mode (scanMachine D) := by
     cases mode with
@@ -262,7 +264,7 @@ theorem holzerRegular_subset_uniform (α : Type) (hf : Finite α) (hn : Nonempty
 language classes are precisely the regular languages. -/
 theorem HolzerTheoremFiveRegularStatement_holds : HolzerTheoremFiveRegularStatement := by
   intro α hfin hne
-  letI : Fintype α := hfin
+  let : Fintype α := hfin
   have hf : Finite α := inferInstance
   constructor
   · intro det oneWay

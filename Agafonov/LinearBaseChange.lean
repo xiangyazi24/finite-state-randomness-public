@@ -1,5 +1,7 @@
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Data.Matrix.Mul
+module
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Data.Matrix.Mul
+@[expose] public section
 
 /-!
 # Linear consistency and field extensions for Theorem 36
@@ -64,7 +66,7 @@ theorem linear_consistent_map_iff
     (A : Matrix (Fin r) (Fin c) K) (b : Fin r → K) :
     (∃ x : Fin c → K, A.mulVec x = b) ↔
       ∃ y : Fin c → L, (A.map φ).mulVec y = φ ∘ b := by
-  letI : Algebra K L := φ.toAlgebra
+  let : Algebra K L := φ.toAlgebra
   constructor
   · rintro ⟨x, hx⟩
     refine ⟨φ ∘ x, ?_⟩
@@ -105,7 +107,7 @@ theorem linear_homogeneous_normalized_map_iff
       ∃ y : Fin c → L,
         (∀ i : Fin r, ((A.map φ).mulVec y) i = 0) ∧
           (∑ j : Fin c, y j) = 1 := by
-  letI : Algebra K L := φ.toAlgebra
+  let : Algebra K L := φ.toAlgebra
   constructor
   · rintro ⟨x, hx, hs⟩
     refine ⟨φ ∘ x, ?_, ?_⟩

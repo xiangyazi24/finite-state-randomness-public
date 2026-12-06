@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.ParityLikelihoodDiscrimination
-import Agafonov.Algthermo.ParityLikelihoodSplice
+module
+public import Agafonov.Algthermo.ParityLikelihoodDiscrimination
+public import Agafonov.Algthermo.ParityLikelihoodSplice
+@[expose] public section
 
 /-!
 # Alternating phase odds on one generic tape
@@ -74,7 +76,7 @@ theorem parityLikelihood_extension
       refine ⟨d,m,hd,le_max_right _ _,?_⟩
       change parityLikelihoodOdds p q ((u ++ d) ++ prefixList y m) ≤ 1/R
       rw [parityLikelihood_osc_odds_append p q (u ++ d) (prefixList y m),
-        hphase, if_pos rfl]
+        hphase, ite_eq_left rfl]
       change A * parityLikelihoodOdds p q (prefixList y m) ≤ 1/R
       have hh := (lt_div_iff₀ hA).mp hsmall
       exact (mul_comm A _).le.trans hh.le
@@ -91,7 +93,7 @@ theorem parityLikelihood_extension
       refine ⟨d,m,hd,le_max_right _ _,?_⟩
       change R ≤ parityLikelihoodOdds p q ((u ++ d) ++ prefixList y m)
       rw [parityLikelihood_osc_odds_append p q (u ++ d) (prefixList y m),
-        hphase, if_neg (by decide : (1 : Fin 2) ≠ 0)]
+        hphase, ite_eq_right (by decide : (1 : Fin 2) ≠ 0)]
       change R ≤ A * (parityLikelihoodOdds p q (prefixList y m))⁻¹
       rw [← div_eq_mul_inv]
       apply (le_div_iff₀ hpos).mpr
@@ -183,14 +185,14 @@ theorem parityLikelihood_endpoint_odds
     change _ ≤ parityLikelihoodOdds p q (prefixList x (U (2*n+1)).length)
     rw [hx (2*n+1)]
     have hm : (2*n) % 2 = 0 := by omega
-    simpa only [if_pos hm] using hodd (2*n)
+    simpa only [ite_eq_left hm] using hodd (2*n)
   have hsmall (n : ℕ) :
       parityLikelihoodOdds p q (prefixList x (v n)) ≤
         1/(((2*n+1 : ℕ) : ℝ)+1) := by
     change parityLikelihoodOdds p q (prefixList x (U ((2*n+1)+1)).length) ≤ _
     rw [hx ((2*n+1)+1)]
     have hm : (2*n+1) % 2 ≠ 0 := by omega
-    simpa only [if_neg hm] using hodd (2*n+1)
+    simpa only [ite_eq_right hm] using hodd (2*n+1)
   refine ⟨u,v,hu,hv,?_,?_⟩
   · apply tendsto_atTop_atTop.mpr
     intro b

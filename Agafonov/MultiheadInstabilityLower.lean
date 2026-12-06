@@ -1,5 +1,7 @@
-import Agafonov.MultiheadHierarchyBadFamily
-import Agafonov.MultiheadInstabilityStatement
+module
+public import Agafonov.MultiheadHierarchyBadFamily
+public import Agafonov.MultiheadInstabilityStatement
+@[expose] public section
 
 /-!
 # A common gambler on the two parity streams

@@ -1,6 +1,8 @@
-import Agafonov.FiniteStationary
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+public import Agafonov.FiniteStationary
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+@[expose] public section
 
 /-! The finite Poisson equation supplies bounded martingale differences for occupation counts. -/
 namespace Agafonov.FiniteMarkov

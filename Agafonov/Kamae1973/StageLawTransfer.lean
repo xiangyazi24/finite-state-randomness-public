@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.FiniteEmpiricalIntervals
-import Mathlib.Tactic.Linarith
+module
+public import Agafonov.Kamae1973.FiniteEmpiricalIntervals
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Transfer from prefix laws to a stage law

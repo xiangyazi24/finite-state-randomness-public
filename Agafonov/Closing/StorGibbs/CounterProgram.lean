@@ -1,6 +1,8 @@
-import Agafonov.Closing.StorGibbs.CounterMacros
-import Agafonov.Closing.StorGibbs.ReadScores
-import Mathlib.Tactic.DeriveFintype
+module
+public import Agafonov.Closing.StorGibbs.CounterMacros
+public import Agafonov.Closing.StorGibbs.ReadScores
+public import Mathlib.Tactic.DeriveFintype
+@[expose] public section
 
 /-!
 # Finite control for packed counter programs
@@ -45,7 +47,7 @@ structure PackedAction (Q : Type) (B : ℕ) where
 /-- The maximum prime bounds each elementary update, including setup. -/
 def packedBound (r : ℕ) : ℕ := max 1 (Finset.univ.sup (twoCounterLayout r).p)
 
-private theorem packedBound_pos (r : ℕ) : 0 < packedBound r :=
+theorem packedBound_pos (r : ℕ) : 0 < packedBound r :=
   zero_lt_one.trans_le (le_max_left _ _)
 
 /-- Every participating prime fits the common physical increment bound. -/
@@ -117,7 +119,7 @@ def packedAction {r : ℕ} {Q : Type} (entry : Q) (P : Q → RegisterInstruction
         by simpa using multiplier_bound i, le_max_left _ _⟩
       else some (actionNop (.instruction next))
 
-private theorem packedAction_exclusive {r : ℕ} {Q : Type} (entry : Q)
+theorem packedAction_exclusive {r : ℕ} {Q : Type} (entry : Q)
     (P : Q → RegisterInstruction r Q) (q : PackedLabel r (packedBound r) Q)
     (v : Fin 2 → Bool) (h : (packedAction entry P q v none).isSome = true) (b : Bit) :
     packedAction entry P q v (some b) = none := by

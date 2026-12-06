@@ -1,4 +1,6 @@
-import Agafonov.Holzer.LayerGapConfigWord
+module
+public import Agafonov.Holzer.LayerGapConfigWord
+@[expose] public section
 
 /-!
 # Dyadic serialization of layered accessibility
@@ -62,7 +64,7 @@ def dyadicLayerInstance {d B : ℕ} (edge : Fin d → Fin B → Fin B → Bool)
 
 private theorem dyadicOfFn_lookup {α : Type} {n : ℕ} (f : Fin n → α) (i : Fin n) :
     (List.ofFn f)[i.val]? = some (f i) := by
-  rw [List.getElem?_ofFn, dif_pos i.isLt]
+  rw [List.getElem?_ofFn, dite_eq_left i.isLt]
 
 /-- Zeros occupy exactly the leftover indicator positions. -/
 theorem dyadicLayerRow_length {B : ℕ} (hB : 2 ≤ B) (edge : Fin B → Bool) (i : ℕ) :
@@ -78,12 +80,12 @@ theorem dyadicLayerRow_lookup {B : ℕ} (hB : 2 ≤ B) (edge : Fin B → Bool)
     (dyadicLayerRow edge i)[j]? = some (dyadicEdgeAt edge j) := by
   by_cases h : j < B
   · have hlen : j < (List.ofFn edge).length := by simpa only [List.length_ofFn] using h
-    rw [dyadicLayerRow, List.getElem?_append_left hlen, dyadicEdgeAt, dif_pos h]
+    rw [dyadicLayerRow, List.getElem?_append_left hlen, dyadicEdgeAt, dite_eq_left h]
     exact dyadicOfFn_lookup edge ⟨j, h⟩
   · have hlen : (List.ofFn edge).length ≤ j := by
       simpa only [List.length_ofFn, not_lt] using h
     rw [dyadicLayerRow, List.getElem?_append_right hlen, List.length_ofFn,
-      dyadicEdgeAt, dif_neg h]
+      dyadicEdgeAt, dite_eq_right h]
     exact List.getElem?_replicate_of_lt (by have := dyadicRowCells_ge hB i; omega)
 
 private theorem dyadicFalse_filter (n : ℕ) : (List.replicate n false).filter id = [] := by
@@ -155,7 +157,7 @@ theorem dyadicLayerReach_iff {d B : ℕ} (hB : 2 ≤ B)
         refine ⟨dyadicLayerRow (edge l i) i.val, j.val, dyadicOfFn_lookup _ i, ?_,
           (ih j).mpr htrail⟩
         have hlt := j.isLt.trans_le (dyadicRowCells_ge hB i.val)
-        rw [dyadicLayerRow_lookup hB _ _ _ hlt, dyadicEdgeAt, dif_pos j.isLt, hj]
+        rw [dyadicLayerRow_lookup hB _ _ _ hlt, dyadicEdgeAt, dite_eq_left j.isLt, hj]
 
 /-- Injectivity of the frozen grammar turns graph accessibility into
 both directions of the binary language membership statement. -/
@@ -183,11 +185,11 @@ private theorem dyadicRowBlock_length {B : ℕ} (hB : 2 ≤ B)
     (edge : Fin B → Bool) (i : ℕ) :
     (dyadicRowBlock edge i).length = dyadicRowStride B := by
   by_cases hi : i = 0
-  · simp only [dyadicRowBlock, if_pos hi, List.length_cons, layerGapRowTokens,
+  · simp only [dyadicRowBlock, ite_eq_left hi, List.length_cons, layerGapRowTokens,
       List.length_append, List.length_map, List.length_nil, dyadicLayerRow_length hB,
       dyadicRowCells, dyadicRowStride]
     omega
-  · simp only [dyadicRowBlock, if_neg hi, layerGapRowTokens, List.length_append,
+  · simp only [dyadicRowBlock, ite_eq_right hi, layerGapRowTokens, List.length_append,
       List.length_map, List.length_singleton, dyadicLayerRow_length hB, dyadicRowCells,
       dyadicRowStride]
     omega
@@ -294,10 +296,10 @@ private theorem dyadicRowTokens_lookup {B : ℕ} (hB : 2 ≤ B) (edge : Fin B �
   have hlen : ((dyadicLayerRow edge i).map layerGapIndicator).length = dyadicRowCells B i := by
     rw [List.length_map, dyadicLayerRow_length hB]
   by_cases he : c = dyadicRowCells B i
-  · rw [layerGapRowTokens, List.getElem?_append_right (by omega), if_pos he]
+  · rw [layerGapRowTokens, List.getElem?_append_right (by omega), ite_eq_left he]
     rewrite [hlen, he, Nat.sub_self]
     rfl
-  · rewrite [layerGapRowTokens, List.getElem?_append_left (by omega), if_neg he,
+  · rewrite [layerGapRowTokens, List.getElem?_append_left (by omega), ite_eq_right he,
       List.getElem?_map, dyadicLayerRow_lookup hB _ _ _ (by omega)]
     rfl
 
@@ -305,19 +307,19 @@ private theorem dyadicRowBlock_lookup {B : ℕ} (hB : 2 ≤ B) (edge : Fin B →
     (i c : ℕ) (hc : c < dyadicRowStride B) :
     (dyadicRowBlock edge i)[c]? = some (dyadicRowTokenAt edge i c) := by
   by_cases hi : i = 0
-  · rw [dyadicRowBlock, if_pos hi]
+  · rw [dyadicRowBlock, ite_eq_left hi]
     cases c with
     | zero => simp [dyadicRowTokenAt, hi]
     | succ c =>
-        have hlen : dyadicRowCells B i = dyadicRowStride B - 2 := if_pos hi
+        have hlen : dyadicRowCells B i = dyadicRowStride B - 2 := ite_eq_left hi
         have hle : c ≤ dyadicRowCells B i := by omega
         have hclose : c = dyadicRowCells B i ↔ c + 1 = dyadicRowStride B - 1 := by omega
         rw [List.getElem?_cons_succ, dyadicRowTokens_lookup hB _ _ _ hle, dyadicRowTokenAt]
-        simp only [Nat.succ_ne_zero, and_false, if_false, if_pos hi, Nat.succ_sub_one, hclose]
-  · rw [dyadicRowBlock, if_neg hi]
-    have hlen : dyadicRowCells B i = dyadicRowStride B - 1 := if_neg hi
+        simp only [Nat.succ_ne_zero, and_false, ite_false, ite_eq_left hi, Nat.succ_sub_one, hclose]
+  · rw [dyadicRowBlock, ite_eq_right hi]
+    have hlen : dyadicRowCells B i = dyadicRowStride B - 1 := ite_eq_right hi
     rw [dyadicRowTokens_lookup hB _ _ _ (by omega), dyadicRowTokenAt, hlen]
-    simp only [hi, false_and, if_false]
+    simp only [hi, false_and, ite_false]
 
 /-- The index of a block and its slot are independent of the edge flags. -/
 theorem dyadicLayer_lookup {B : ℕ} (hB : 2 ≤ B) (edge : Fin B → Fin B → Bool)
@@ -348,16 +350,16 @@ private theorem dyadicTerminal_lookup {B : ℕ} (tag : Fin B → Bool) (a : ℕ)
       have hlen : ((List.ofFn tag).map layerGapTag).length = B := by
         rw [List.length_map, List.length_ofFn]
       rw [layerGapTerminalTokens, List.getElem?_cons_succ, dyadicTerminalTokenAt]
-      simp only [Nat.succ_ne_zero, if_false, Nat.succ_sub_one]
+      simp only [Nat.succ_ne_zero, ite_false, Nat.succ_sub_one]
       by_cases h : a < B
-      · rw [List.getElem?_append_left (by omega), List.getElem?_map, dif_pos h]
+      · rw [List.getElem?_append_left (by omega), List.getElem?_map, dite_eq_left h]
         rewrite [dyadicOfFn_lookup tag ⟨a, h⟩]
         rfl
-      · rw [List.getElem?_append_right (by omega), hlen, dif_neg h]
+      · rw [List.getElem?_append_right (by omega), hlen, dite_eq_right h]
         by_cases ha : a + 1 = B + 1
-        · rewrite [if_pos ha, show a - B = 0 by omega]
+        · rewrite [ite_eq_left ha, show a - B = 0 by omega]
           rfl
-        · rw [if_neg ha]
+        · rw [ite_eq_right ha]
           apply List.getElem?_eq_none_iff.mpr
           simp only [List.length_singleton]
           omega
@@ -411,12 +413,12 @@ theorem dyadicLayerTokenAt_correct {d B : ℕ} (hB : 2 ≤ B)
       l.val (z % dyadicLayerStride B) (dyadicLayerRows (edge l)) hlen (hblock l) ht
     rw [hsplit, ← hrow, dyadicLayer_lookup hB _ r c (Nat.mod_lt _ hR)] at hlookup
     rw [List.getElem?_append_left (by rw [hprefix]; exact hz), hlookup]
-    simp only [dyadicLayerTokenAt, dif_pos hl, dif_pos hr]
+    simp only [dyadicLayerTokenAt, dite_eq_left hl, dite_eq_left hr]
     rfl
   · have hz : d * dyadicLayerStride B ≤ z :=
       Nat.le_of_not_gt (fun h => hl ((Nat.div_lt_iff_lt_mul hS).mpr h))
     rw [List.getElem?_append_right (by rw [hprefix]; exact hz), hprefix, dyadicTerminal_lookup]
-    simp only [dyadicLayerTokenAt, dif_neg hl]
+    simp only [dyadicLayerTokenAt, dite_eq_right hl]
 
 /-- Divide a bit address by three to select the token, leaving a
 remainder that selects the bit in its existing code. -/

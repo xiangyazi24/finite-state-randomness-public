@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryDiagDfsSim
+module
+public import Agafonov.Holzer.UnaryDiagDfsSim
+@[expose] public section
 
 /-!
 # Totalization of a table (Holzer 2002, Theorem 17)

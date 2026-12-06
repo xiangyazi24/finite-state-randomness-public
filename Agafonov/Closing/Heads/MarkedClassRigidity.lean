@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.MarkedClassPaths
-import Agafonov.Closing.Heads.SelectorCrossTiming
+module
+public import Agafonov.Closing.Heads.MarkedClassPaths
+public import Agafonov.Closing.Heads.SelectorCrossTiming
+@[expose] public section
 
 /-!
 # From marked macro rigidity to physical duration bounds

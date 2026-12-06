@@ -1,5 +1,7 @@
-import Agafonov.Becher.A3TheoremTwo
-import Mathlib.Computability.Primrec.List
+module
+public import Agafonov.Becher.A3TheoremTwo
+public import Mathlib.Computability.Primrec.List
+@[expose] public section
 
 /-!
 # Primitive recursion for the rational greedy construction
@@ -108,17 +110,17 @@ private theorem codeAdvance_iterate (a f q i : ℕ) :
   | succ f ih =>
       rw [Function.iterate_succ_apply]
       by_cases h : i < codeGroupSize a q
-      · have hs : codeAdvance a (q,i) = (q,i) := if_pos h
+      · have hs : codeAdvance a (q,i) = (q,i) := ite_eq_left h
         have hfix : ∀ n : ℕ, (codeAdvance a)^[n] (q,i) = (q,i) := by
           intro n
           induction n with
           | zero => rfl
           | succ n ihn => rw [Function.iterate_succ_apply, hs]; exact ihn
         rw [hs, hfix f]
-        exact (if_pos h).symm
-      · have hs : codeAdvance a (q,i) = (q+1,i-codeGroupSize a q) := if_neg h
+        exact (ite_eq_left h).symm
+      · have hs : codeAdvance a (q,i) = (q+1,i-codeGroupSize a q) := ite_eq_right h
         rw [hs, ih]
-        exact (if_neg h).symm
+        exact (ite_eq_right h).symm
 
 /-- Algorithm 5.22: the enumeration's bounded group search, including its fuel,
 is primitive recursive. -/
@@ -253,11 +255,11 @@ private theorem codeStep_eq (a : ℕ) (ha : 0 < a) (q c x y : ℕ)
       cursorVal ((decodeDriver a q c).next (digit a ha x) (digit a ha y) s) := by
   by_cases h : (c / (q+1)^((q+1)*a) / 2^(q-s.state.val)) % 2 = 0
   · have hh : codeReadsLeft a ((q,c),(x,y)) (cursorVal s) := h
-    simp only [codeStep,codeLetter,if_pos hh]
-    simp only [codeTarget,cursorVal,CompleteDriver.next,decodeDriver,if_pos h,digit]
+    simp only [codeStep,codeLetter,ite_eq_left hh]
+    simp only [codeTarget,cursorVal,CompleteDriver.next,decodeDriver,ite_eq_left h,digit]
   · have hh : ¬ codeReadsLeft a ((q,c),(x,y)) (cursorVal s) := h
-    simp only [codeStep,codeLetter,if_neg hh]
-    simp only [codeTarget,cursorVal,CompleteDriver.next,decodeDriver,if_neg h,digit]
+    simp only [codeStep,codeLetter,ite_eq_right hh]
+    simp only [codeTarget,cursorVal,CompleteDriver.next,decodeDriver,ite_eq_right h,digit]
 
 private theorem codeRun_eq (a : ℕ) (ha : 0 < a) (q c x y t : ℕ) :
     codeRun a ha ((q,c),(x,y)) t =
@@ -277,11 +279,11 @@ private theorem codeLetter_eq (a : ℕ) (ha : 0 < a) (q c x y : ℕ)
       Sum.elim id id ((decodeDriver a q c).readLabel (digit a ha x) (digit a ha y) s) := by
   by_cases h : (c / (q+1)^((q+1)*a) / 2^(q-s.state.val)) % 2 = 0
   · have hh : codeReadsLeft a ((q,c),(x,y)) (cursorVal s) := h
-    simp only [codeLetter,if_pos hh]
-    simp only [cursorVal,CompleteDriver.readLabel,decodeDriver,if_pos h,Sum.elim_inl,id_eq]
+    simp only [codeLetter,ite_eq_left hh]
+    simp only [cursorVal,CompleteDriver.readLabel,decodeDriver,ite_eq_left h,Sum.elim_inl,id_eq]
   · have hh : ¬ codeReadsLeft a ((q,c),(x,y)) (cursorVal s) := h
-    simp only [codeLetter,if_neg hh]
-    simp only [cursorVal,CompleteDriver.readLabel,decodeDriver,if_neg h,Sum.elim_inr,id_eq]
+    simp only [codeLetter,ite_eq_right hh]
+    simp only [cursorVal,CompleteDriver.readLabel,decodeDriver,ite_eq_right h,Sum.elim_inr,id_eq]
 
 private theorem codeEmission_eq (a : ℕ) (ha : 0 < a) (i x y t : ℕ) :
     codeLetter a ha (enumCode a i,(x,y)) (codeRun a ha (enumCode a i,(x,y)) t) =

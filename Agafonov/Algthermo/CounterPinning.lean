@@ -1,5 +1,7 @@
-import Agafonov.Algthermo.EnergyPressure
-import Mathlib.Analysis.Calculus.ContDiff.Defs
+module
+public import Agafonov.Algthermo.EnergyPressure
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+@[expose] public section
 
 /-!
 # One-counter pinning and continuous loss of normality

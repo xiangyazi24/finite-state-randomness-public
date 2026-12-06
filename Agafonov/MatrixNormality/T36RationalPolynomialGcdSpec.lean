@@ -1,4 +1,6 @@
-import Agafonov.MatrixNormality.T36RationalPolynomialSpec
+module
+public import Agafonov.MatrixNormality.T36RationalPolynomialSpec
+@[expose] public section
 
 /-!
 # Extended Euclidean certificates for Theorem 36
@@ -25,17 +27,17 @@ private theorem gcd_trim_idempotent (p : RatPolyArray) :
       by_cases h : trim as = [] ∧ a = 0
       · have hzero : trim (a :: as) = [] := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) = []
-          rw [if_pos h]
+          rw [ite_eq_left h]
         rw [hzero]
         rfl
       · have hcons : trim (a :: as) = a :: trim as := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) =
             a :: trim as
-          rw [if_neg h]
+          rw [ite_eq_right h]
         rw [hcons]
         change (if trim (trim as) = [] ∧ a = 0 then []
           else a :: trim (trim as)) = a :: trim as
-        rw [ih, if_neg h]
+        rw [ih, ite_eq_right h]
 
 /-- Trimming detects precisely the zero polynomial. -/
 private theorem gcd_trim_nil_of_toPolynomial_zero :
@@ -131,12 +133,12 @@ private theorem gcd_lead_trim_ne_zero :
       by_cases h : trim as = [] ∧ a = 0
       · have hzero : trim (a :: as) = [] := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) = []
-          rw [if_pos h]
+          rw [ite_eq_left h]
         exact False.elim (hp hzero)
       · have hcons : trim (a :: as) = a :: trim as := by
           change (if trim as = [] ∧ a = 0 then [] else a :: trim as) =
             a :: trim as
-          rw [if_neg h]
+          rw [ite_eq_right h]
         rw [hcons]
         cases hs : trim as with
         | nil =>
@@ -181,9 +183,9 @@ private theorem gcd_trim_scaleRaw (c : ℚ) (hc : c ≠ 0)
         · rintro ⟨hs, ha⟩
           simp [hs, ha, scaleRaw]
       by_cases h : trim as = [] ∧ a = 0
-      · rw [if_pos (hiff.mpr h), if_pos h]
+      · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
         rfl
-      · rw [if_neg (fun h' => h (hiff.mp h')), if_neg h]
+      · rw [ite_eq_right (fun h' => h (hiff.mp h')), ite_eq_right h]
         rfl
 
 /-- Raw scaling multiplies the final coefficient by the scalar. -/
@@ -243,7 +245,7 @@ private theorem gcd_polySpec_aux (n : ℕ) :
     ∀ p q : RatPolyArray, (trim q).length = n →
       gcdPolySpec p q := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro p q hn
       by_cases hq : trim q = []
       · by_cases hp : trim p = []
@@ -321,7 +323,7 @@ private theorem gcd_polySpec_aux (n : ℕ) :
               quotientLeft := add (mul qr.1 z.quotientLeft) z.quotientRight
               quotientRight := z.quotientLeft } := by
           rw [extendedGcd]
-          simp only [if_neg hq]
+          simp only [ite_eq_right hq]
           rfl
         unfold gcdPolySpec
         rw [hstep]

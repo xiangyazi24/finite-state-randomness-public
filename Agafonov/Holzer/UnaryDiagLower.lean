@@ -1,7 +1,9 @@
-import Agafonov.Holzer.UnaryDiagTotal
-import Agafonov.Holzer.UnaryMachineRunEncoding
-import Agafonov.Holzer.UnaryDiagCodeEx
-import Agafonov.Holzer.Trajectory
+module
+public import Agafonov.Holzer.UnaryDiagTotal
+public import Agafonov.Holzer.UnaryMachineRunEncoding
+public import Agafonov.Holzer.UnaryDiagCodeEx
+public import Agafonov.Holzer.Trajectory
+@[expose] public section
 
 /-!
 # The diagonal language is not in `D2(k)` (Holzer 2002, Theorem 17, lower bound)

@@ -1,5 +1,7 @@
-import DoobSelection.Theorem
-import DoobSelection.CoreCompatibility
+module
+public import DoobSelection.Theorem
+public import DoobSelection.CoreCompatibility
+@[expose] public section
 
 /-! The measure theorem instantiated for the unchanged production selector. -/
 namespace Agafonov.Selector

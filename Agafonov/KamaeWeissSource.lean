@@ -1,5 +1,7 @@
-import Agafonov.ProperTimes
-import Agafonov.ResidualClasses
+module
+public import Agafonov.ProperTimes
+public import Agafonov.ResidualClasses
+@[expose] public section
 
 open scoped ENNReal
 

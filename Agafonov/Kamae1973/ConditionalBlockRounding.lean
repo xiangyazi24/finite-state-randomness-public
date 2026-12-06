@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.SupportPreservingRounding
-import Agafonov.Kamae1973.FiniteEntropy
-import Mathlib.Tactic.FieldSimp
+module
+public import Agafonov.Kamae1973.SupportPreservingRounding
+public import Agafonov.Kamae1973.FiniteEntropy
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Conditional laws and rounded joint tables
@@ -91,7 +93,7 @@ theorem conditionalFirstLaw_sum_eq_one {U V : Type*}
           ∑ u : U, π (u, v) / second v := by
         apply Finset.sum_congr rfl
         intro u _
-        simp only [conditionalFirstLaw, if_neg hv]
+        simp only [conditionalFirstLaw, ite_eq_right hv]
       _ = (∑ u : U, π (u, v)) * (second v)⁻¹ := by
         simp only [div_eq_mul_inv]
         rw [← Finset.sum_mul]
@@ -109,12 +111,12 @@ theorem conditionalFirstLaw_nonneg {U V : Type*}
   classical
   intro v u
   by_cases hv : second v = 0
-  · simp only [conditionalFirstLaw, hv, if_true]
+  · simp only [conditionalFirstLaw, hv, ite_true]
     split_ifs <;> norm_num
   · have hsecond : 0 ≤ second v := by
       rw [← sum_first_eq_second π second hsnd v]
       exact Finset.sum_nonneg fun a _ => hπ0 (a, v)
-    simp only [conditionalFirstLaw, if_neg hv]
+    simp only [conditionalFirstLaw, ite_eq_right hv]
     exact div_nonneg (hπ0 (u, v)) hsecond
 
 /-- If the original joint law is supported on good first-coordinate words, every
@@ -163,7 +165,7 @@ private theorem second_mul_conditionalFirstLaw {U V : Type*}
   by_cases hv : second v = 0
   · have hπ := joint_eq_zero_of_second_eq_zero π second hπ0 hsnd v hv u
     simp [conditionalFirstLaw, hv, hπ]
-  · rw [conditionalFirstLaw, if_neg hv, div_eq_mul_inv]
+  · rw [conditionalFirstLaw, ite_eq_right hv, div_eq_mul_inv]
     calc
       second v * (π (u, v) * (second v)⁻¹) =
           π (u, v) * (second v * (second v)⁻¹) := by

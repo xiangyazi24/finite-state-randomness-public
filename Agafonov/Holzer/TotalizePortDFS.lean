@@ -1,8 +1,10 @@
-import Agafonov.Holzer.Machine
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Sigma
+module
+public import Agafonov.Holzer.Machine
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Sigma
+@[expose] public section
 
 /-! Stackless reverse DFS. The bound counts calls of Phase.step (not states).
     The ghost predecessor is only used in proofs, never in the DFS machine. -/
@@ -494,9 +496,9 @@ theorem live_prefix_injective (r : V) (hr : G.succ r = none) (K : ℕ)
 theorem step_scan_ne_found (x : V) (j : ℕ) :
     step G goal (.scan x j) ≠ .found := by
   by_cases hj : j < b
-  · simp only [step, dif_pos hj]
+  · simp only [step, dite_eq_left hj]
     cases G.child x ⟨j, hj⟩ <;> simp
-  · simp only [step, dif_neg hj]
+  · simp only [step, dite_eq_right hj]
     cases G.up x with
     | none => simp
     | some p =>
@@ -607,7 +609,7 @@ theorem visit_of_basin {r : V} (hr : G.succ r = none) :
       x ∈ G.Basin r → Visit G goal x := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro x hn hx
       by_cases hg : goal x
       · exact Or.inl (reaches_step G goal (by simp [step, hg]))

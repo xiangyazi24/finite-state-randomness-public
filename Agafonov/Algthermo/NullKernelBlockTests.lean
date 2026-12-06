@@ -1,7 +1,9 @@
-import Agafonov.Algthermo.NullKernelProgressions
-import Agafonov.Algthermo.AffineTupleUniform
-import Agafonov.Algthermo.SelectedWindowNormality
-import Mathlib.Logic.Equiv.Prod
+module
+public import Agafonov.Algthermo.NullKernelProgressions
+public import Agafonov.Algthermo.AffineTupleUniform
+public import Agafonov.Algthermo.SelectedWindowNormality
+public import Mathlib.Logic.Equiv.Prod
+@[expose] public section
 
 /-!
 # Centered blocks on disjoint progressions
@@ -159,7 +161,7 @@ theorem nullKernel_spacedBlock {h : Option ℕ} {b k L : ℕ}
         exact ⟨S.card+1, hx (S.card+1) (Nat.succ_pos _), Nat.le_succ _⟩
     | some H =>
         exact ⟨H, hx, hs H (by simp)⟩
-  letI : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
+  let : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
   let y (t : ℕ) (a : A) : Fin b :=
     x (((slope a : ℤ) * (t : ℤ) + offset a).toNat)
   let F (a : A → Fin b) : ℝ :=

@@ -1,7 +1,9 @@
-import Agafonov.MultiheadRepairedMachine
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Order.OrderIsoNat
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+public import Agafonov.MultiheadRepairedMachine
+public import Mathlib.Data.Nat.PrimeFin
+public import Mathlib.Order.OrderIsoNat
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 /-! Explicit prime specialization and strong growth for the repaired machine.
 These are concrete machine/stream results. Predimension infima and the paper's
@@ -11,7 +13,7 @@ open scoped BigOperators
 open Filter
 noncomputable section
 
-local instance : Infinite {p : ℕ | Nat.Prime p} := Nat.infinite_setOf_prime.to_subtype
+local instance : Infinite {p : ℕ | Nat.Prime p} := Nat.infinite_setOfPred_prime.to_subtype
 
 /-- The increasing enumeration of all primes, indexed from zero.
 `prime i` is the paper's `p_(i+1)`. -/

@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussEdgePayloadPair
-import Agafonov.Closing.Holzer2.BussEdgePairs
+module
+public import Agafonov.Closing.Holzer2.BussEdgePayloadPair
+public import Agafonov.Closing.Holzer2.BussEdgePairs
+@[expose] public section
 
 /-!
 # Prepare the canonical Buss coordinate workspace
@@ -147,13 +149,13 @@ theorem bussCanonicalEdgeWorkspace_run {k q : ℕ} (w : List Bool) (e time : ℕ
   have hhframe (j : Fin (11 + 2 * k + 2)) (h₀ : j ≠ 0) (hr : j ≠ T.savedRuler) :
       after.heads j = before.heads j := by
     change (if j = 0 then 0 else if j = T.savedRuler then e + 1 else before.heads j) = _
-    rw [if_neg h₀, if_neg hr]
+    rw [ite_eq_right h₀, ite_eq_right hr]
   have hcframe (j : Fin (11 + 2 * k + 2)) (hr : j ≠ T.savedRuler)
       (hm : j ≠ T.copyMirror) (hn : j ≠ T.queryMirror) :
       after.cells j = before.cells j := by
     change (if j = T.savedRuler then bussRulerIndexTape e
       else if j = T.copyMirror ∨ j = T.queryMirror then bussRulerMirrorTape else before.cells j) = _
-    rw [if_neg hr, if_neg (not_or.mpr ⟨hm, hn⟩)]
+    rw [ite_eq_right hr, ite_eq_right (not_or.mpr ⟨hm, hn⟩)]
   refine ⟨after, bussEdgeSetupStages_run T e w time candidate before hs hc hq hcs hqs
     hhead hcell hsHead hsCells hcHead hcCells hqHead hqCells, rfl, ?_, hhframe, hcframe⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, (hhframe _ hc hcs).trans hcHead,
@@ -165,25 +167,25 @@ theorem bussCanonicalEdgeWorkspace_run {k q : ℕ} (w : List Bool) (e time : ℕ
     obtain ⟨_, hr, hm, hn⟩ := bussCanonicalEdgeWorkspace_position_ne side i
     exact (hcframe _ hr.symm hm.symm hn.symm).trans (hpositionCells side i)
   · change (if T.savedRuler = 0 then 0 else if T.savedRuler = T.savedRuler then e + 1 else before.heads T.savedRuler) = _
-    rw [if_neg hs, if_pos (rfl : T.savedRuler = T.savedRuler)]
+    rw [ite_eq_right hs, ite_eq_left (rfl : T.savedRuler = T.savedRuler)]
   · change (if T.savedRuler = T.savedRuler then bussRulerIndexTape e
       else if T.savedRuler = T.copyMirror ∨ T.savedRuler = T.queryMirror then bussRulerMirrorTape
       else before.cells T.savedRuler) = _
-    rw [if_pos (rfl : T.savedRuler = T.savedRuler)]
+    rw [ite_eq_left (rfl : T.savedRuler = T.savedRuler)]
   · change (if (0 : Fin (11 + 2 * k + 2)) = 0 then 0
       else if 0 = T.savedRuler then e + 1 else before.heads 0) = _
-    rw [if_pos (rfl : (0 : Fin (11 + 2 * k + 2)) = 0)]
+    rw [ite_eq_left (rfl : (0 : Fin (11 + 2 * k + 2)) = 0)]
   · change (if T.copyMirror = T.savedRuler then bussRulerIndexTape e
       else if T.copyMirror = T.copyMirror ∨ T.copyMirror = T.queryMirror then bussRulerMirrorTape
       else before.cells T.copyMirror) = _
-    rw [if_neg hcs, if_pos (Or.inl rfl)]
+    rw [ite_eq_right hcs, ite_eq_left (Or.inl rfl)]
   · change (if T.queryMirror = T.savedRuler then bussRulerIndexTape e
       else if T.queryMirror = T.copyMirror ∨ T.queryMirror = T.queryMirror then bussRulerMirrorTape
       else before.cells T.queryMirror) = _
-    rw [if_neg hqs, if_pos (Or.inr rfl)]
+    rw [ite_eq_right hqs, ite_eq_left (Or.inr rfl)]
   · intro p hp
     rw [hcframe 0 hs.symm hc.symm hq.symm, hcell, bussRulerIndexTape]
-    rw [if_neg (by omega : p ≠ 0), if_neg (by omega : ¬p ≤ e)]
+    rw [ite_eq_right (by omega : p ≠ 0), ite_eq_right (by omega : ¬p ≤ e)]
 
 
 end Agafonov.Closing.Holzer2

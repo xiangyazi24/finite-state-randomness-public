@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+@[expose] public section
 
 /-!
 # Stabilization of spans of matrix-word orbits

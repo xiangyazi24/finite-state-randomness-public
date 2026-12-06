@@ -1,6 +1,8 @@
-import Agafonov.Kamae1973.Theorem4
-import Agafonov.Kamae1973.SectionFiveSelectorGrowth
-import Agafonov.Kamae1973.SectionFiveNormalityAlgebra
+module
+public import Agafonov.Kamae1973.Theorem4
+public import Agafonov.Kamae1973.SectionFiveSelectorGrowth
+public import Agafonov.Kamae1973.SectionFiveNormalityAlgebra
+@[expose] public section
 
 /-!
 # Complete determinism under selector composition

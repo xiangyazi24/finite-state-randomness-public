@@ -1,5 +1,7 @@
-import Agafonov.Closing.StorGibbs.CylinderEvents
-import Agafonov.Closing.StorGibbs.GibbsTransfer
+module
+public import Agafonov.Closing.StorGibbs.CylinderEvents
+public import Agafonov.Closing.StorGibbs.GibbsTransfer
+@[expose] public section
 
 /-!
 # Continuity of Gibbs prepend weights and the eigenfunction
@@ -43,7 +45,7 @@ theorem continuous_of_prefixOscillation {b : ℕ} (f : (ℕ → Fin b) → ℝ) 
     (isClopen_wordCylinder _).2.mem_nhds (by simp [wordCylinder, prefix_length])
   filter_upwards [hm] with y hy
   have hy' : prefixList y n = prefixList x n := by
-    simpa only [wordCylinder, Set.mem_setOf_eq, prefix_length] using hy
+    simpa only [wordCylinder, Set.mem_ofPred_eq, prefix_length] using hy
   rw [Real.dist_eq]
   exact (h n hn y x hy').trans_lt hsmall
 

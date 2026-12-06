@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.QuotaClockLayout
-import Agafonov.Algthermo.QuotaObservedBlocks
-import Agafonov.Algthermo.UniformTransducerNormality
+module
+public import Agafonov.Algthermo.QuotaClockLayout
+public import Agafonov.Algthermo.QuotaObservedBlocks
+public import Agafonov.Algthermo.UniformTransducerNormality
+@[expose] public section
 
 /-!
 # Finite autonomous quota macros
@@ -50,15 +52,15 @@ private theorem quotaMacroRead_congr {b p k N : ℕ} (blank : Fin b)
   funext u seen cur i
   unfold quotaMacroRead
   by_cases hz : D i=0
-  · simp only [if_pos hz]
-  · simp only [if_neg hz]
+  · simp only [ite_eq_left hz]
+  · simp only [ite_eq_right hz]
     by_cases he : D i=L
-    · simp only [if_pos he]
-    · simp only [if_neg he]
+    · simp only [ite_eq_left he]
+    · simp only [ite_eq_right he]
       by_cases ht : ∃ l : Fin p,l.val < j.val ∧ stride l=scale*D i
-      · simp only [dif_pos ht]
+      · simp only [dite_eq_left ht]
         rw [h (Classical.choose ht) (Classical.choose_spec ht).1]
-      · simp only [dif_neg ht]
+      · simp only [dite_eq_right ht]
 
 /-- Every requested read of a leader macro is the actual tape read,
 using the common alignment geometry and the old/fresh stream split. -/
@@ -100,14 +102,14 @@ private theorem quotaMacroRead_realization {b p k : ℕ} {Q : Type}
   rw [hpos]
   unfold quotaMacroRead
   by_cases hz : D i=0
-  · rw [if_pos hz,hz,Nat.mul_zero,Nat.zero_mul,Nat.add_zero,hbnd.2 hz]
-  · rw [if_neg hz]
+  · rw [ite_eq_left hz,hz,Nat.mul_zero,Nat.zero_mul,Nat.add_zero,hbnd.2 hz]
+  · rw [ite_eq_right hz]
     by_cases he : D i=L
-    · rw [if_pos he,he,← hlead]
+    · rw [ite_eq_left he,he,← hlead]
       by_cases hq : q < N
-      · rw [dif_pos hq]
+      · rw [dite_eq_left hq]
         exact congrArg x (Nat.add_comm _ _)
-      · rw [dif_neg hq]
+      · rw [dite_eq_right hq]
         have hsmall : q ≤ N+u := quotaLayout_position_le R x i (N+u)
         have hlist : prefixList (fun v => x (n+v)) u++[x (n+u)] =
             prefixList (fun v => x (n+v)) (u+1) :=
@@ -122,15 +124,15 @@ private theorem quotaMacroRead_realization {b p k : ℕ} {Q : Type}
         apply congrArg x
         dsimp only [n]
         omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       have hlt : D i < L := lt_of_le_of_ne (hD i) he
       have ht := htracks i (Nat.pos_of_ne_zero hz) hlt
-      rw [dif_pos ht]
+      rw [dite_eq_left ht]
       let l := Classical.choose ht
       have hl : stride l=a*D i := (Classical.choose_spec ht).2
       have hq : q < N+stride l := by rw [hl]; exact hbnd.1
       unfold quotaMacroCell
-      rw [dif_pos hq]
+      rw [dite_eq_left hq]
       have H := affineCycleWindow_tape (C:=N) (D:=stride l) x (stride l*t)
         ⟨q,hq⟩
       rw [H]
@@ -199,17 +201,17 @@ theorem quotaClocked_macroNormal {b h s k : ℕ} (hb : 2 ≤ b)
   have hscale (i : Fin s) : scale (lead i)=a i := by
     have H : isLead (lead i) := ⟨i,rfl⟩
     unfold scale
-    rw [dif_pos H]
+    rw [dite_eq_left H]
     exact congrArg a (hinj (Classical.choose_spec H))
   have hwidth (i : Fin s) : width (lead i)=a i*K := by
     have H : isLead (lead i) := ⟨i,rfl⟩
-    simp only [width,if_pos H,hscale]
+    simp only [width,ite_eq_left H,hscale]
   have hwle (j : Fin p) : width j ≤ stride j := by
     by_cases H : isLead j
     · obtain ⟨i,hi⟩ := H
       rw [← hi,hwidth,hlead]
       exact Nat.mul_le_mul_left _ hKL
-    · simp only [width,if_neg H,le_rfl]
+    · simp only [width,ite_eq_right H,le_rfl]
   have htracks (i : Fin s) (d : Fin k) (hp : 0 < D d) (hlt : D d < L) :
       ∃ l : Fin p,l.val < (lead i).val ∧ stride l=a i*D d := by
     let l : Fin p := iso.symm ⟨a i*D d,
@@ -224,8 +226,8 @@ theorem quotaClocked_macroNormal {b h s k : ℕ} (hb : 2 ≤ b)
     exact (hstr.lt_iff_lt.mp hslt)
   let X (j : Fin p) := Fin (stride j) → Fin b
   let Y (j : Fin p) := Fin (width j) → Fin b
-  letI : ∀ j,Fintype (X j) := fun j => inferInstanceAs (Fintype (Fin (stride j) → Fin b))
-  letI : ∀ j,Fintype (Y j) := fun j => inferInstanceAs (Fintype (Fin (width j) → Fin b))
+  let : ∀ j,Fintype (X j) := fun j => inferInstanceAs (Fintype (Fin (stride j) → Fin b))
+  let : ∀ j,Fintype (Y j) := fun j => inferInstanceAs (Fintype (Fin (width j) → Fin b))
   let U := (j : Fin p) → X j
   let W := (j : Fin p) → Y j
   let T := QuotaMacroControl b p N Q
@@ -363,7 +365,7 @@ theorem quotaClocked_macroNormal {b h s k : ℕ} (hb : 2 ≤ b)
       have H : isLead j := ⟨i,rfl⟩
       unfold M M'
       change quotaObservedSelector R (if isLead j then (R.run x n).1 else R.start) side=_
-      rw [if_pos H]
+      rw [ite_eq_left H]
     have hword : List.ofFn (fresh t j)=prefixList (fun v => x (n+v)) (stride j) := rfl
     have H := (quotaObservedSelector_realization R x n (stride j) side hside
       (stride j) le_rfl).1
@@ -408,14 +410,14 @@ theorem quotaClocked_macroNormal {b h s k : ℕ} (hb : 2 ≤ b)
             ((M (stateAt t) (fresh t) (lead i)).run
               (M (stateAt t) (fresh t) (lead i)).start (List.ofFn (fresh t (lead i)))).1
             else (stateAt t).1 (lead i))
-        simp only [if_pos H]
+        simp only [ite_eq_left H]
         exact (hactual t i).1.symm
       · change (if isLead j then (R.run x (stride j*(t+1)+N)).1 else R.start) =
           (if isLead j then
             ((M (stateAt t) (fresh t) j).run
               (M (stateAt t) (fresh t) j).start (List.ofFn (fresh t j))).1
             else if isLead j then (R.run x (stride j*t+N)).1 else R.start)
-        simp only [if_neg H]
+        simp only [ite_eq_right H]
     · funext j v
       change x (stride j*(t+1)+v.val) =
         affineCycleShift (fun u => x (stride j*t+u.val))

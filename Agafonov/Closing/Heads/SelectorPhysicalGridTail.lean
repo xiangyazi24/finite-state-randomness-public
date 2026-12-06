@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorPhysicalClockTransfer
-import Agafonov.Closing.Heads.StrideRowOccupancy
+module
+public import Agafonov.Closing.Heads.SelectorPhysicalClockTransfer
+public import Agafonov.Closing.Heads.StrideRowOccupancy
+@[expose] public section
 
 /-!
 # Interval occupation of the matched physical copy phase

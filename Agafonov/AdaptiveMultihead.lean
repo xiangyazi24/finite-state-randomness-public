@@ -1,6 +1,8 @@
-import Agafonov.MultiheadFiniteWord
-import Agafonov.MultiheadGales
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.MultiheadFiniteWord
+public import Agafonov.MultiheadGales
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Adaptive multi-head finite-state gamblers
@@ -227,11 +229,11 @@ theorem wordTrace_prefix (G : AdaptiveMultiheadGambler α Q k) (S : ℕ → α)
       have hle : (G.run S n).2 i ≤ n := G.position_le S n i
       by_cases hlt : (G.run S n).2 i < n
       · have hlt' : (G.run S n).2 i < (prefixList S n).length := by simpa using hlt
-        rw [dif_pos hlt']
+        rw [dite_eq_left hlt']
         simp [prefixList]
       · have heq : (G.run S n).2 i = n := le_antisymm hle (not_lt.mp hlt)
         have hlt' : ¬ (G.run S n).2 i < (prefixList S n).length := by simpa using hlt
-        rw [dif_neg hlt', heq]
+        rw [dite_eq_right hlt', heq]
     rw [prefixList_snoc', wordTrace_snoc]
     simp only [traceStep, run]
     rw [hq, hp, hobs]

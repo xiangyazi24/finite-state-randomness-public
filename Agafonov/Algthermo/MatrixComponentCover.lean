@@ -1,6 +1,8 @@
-import Agafonov.Algthermo.MatrixEntryPressure
-import Agafonov.Algthermo.MatrixComponentContinuity
-import Agafonov.Algthermo.PressureTransitionCriteria
+module
+public import Agafonov.Algthermo.MatrixEntryPressure
+public import Agafonov.Algthermo.MatrixComponentContinuity
+public import Agafonov.Algthermo.PressureTransitionCriteria
+@[expose] public section
 
 /-!
 # Matrix component pressure and endpoint classification

@@ -1,6 +1,8 @@
-import Agafonov.MatrixNormality.SupportReachabilityBound
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Powerset
+module
+public import Agafonov.MatrixNormality.SupportReachabilityBound
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 /-!
 # A sharper finite support-reachability bound

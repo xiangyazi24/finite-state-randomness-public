@@ -1,6 +1,8 @@
-import Agafonov.Holzer.HeadRegisters
-import Agafonov.Holzer.UniformStatement
-import Mathlib.Tactic.DeriveFintype
+module
+public import Agafonov.Holzer.HeadRegisters
+public import Agafonov.Holzer.UniformStatement
+public import Mathlib.Tactic.DeriveFintype
+@[expose] public section
 
 /-!
 # The space-bounded simulation program
@@ -28,7 +30,14 @@ inductive HeadStackRegister where
   | leftStack
   | rightStack
   | temp
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- The finite set of all constructors of HeadStackRegister. -/
+instance : Fintype HeadStackRegister where
+  elems := {.work,.leftStack,.rightStack,.temp}
+  complete := by
+    intro x
+    cases x <;> simp
 
 /-- Disjoint arrays of physical head indices, with no unaccounted
 heads. This makes the boundary representation unique. -/

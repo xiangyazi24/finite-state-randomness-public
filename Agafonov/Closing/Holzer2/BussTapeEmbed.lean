@@ -1,4 +1,6 @@
-import Agafonov.Closing.Holzer2.BussComposition
+module
+public import Agafonov.Closing.Holzer2.BussComposition
+@[expose] public section
 
 /-! # Embedding a Buss routine's tapes -/
 
@@ -11,7 +13,7 @@ noncomputable section
 
 variable {g t u c : ℕ}
 
-private def tapeRoute {α : Type} (E : Fin (t + 2) ↪ Fin (u + 2))
+def tapeRoute {α : Type} (E : Fin (t + 2) ↪ Fin (u + 2))
     (f : Fin (t + 2) → α) (extra : Fin (u + 2) → α) (j : Fin (u + 2)) : α := by
   classical
   exact if h : ∃ i, E i = j then f (Classical.choose h) else extra j
@@ -21,12 +23,12 @@ private theorem tapeRoute_image {α : Type} (E : Fin (t + 2) ↪ Fin (u + 2))
     tapeRoute E f extra (E i) = f i := by
   have h : ∃ k, E k = E i := ⟨i, rfl⟩
   have hi : Classical.choose h = i := E.injective (Classical.choose_spec h)
-  rw [tapeRoute, dif_pos h, hi]
+  rw [tapeRoute, dite_eq_left h, hi]
 
 private theorem tapeRoute_outside {α : Type} (E : Fin (t + 2) ↪ Fin (u + 2))
     (f : Fin (t + 2) → α) (extra : Fin (u + 2) → α) (j : Fin (u + 2))
     (hj : ¬ ∃ i, E i = j) : tapeRoute E f extra j = extra j := by
-  rw [tapeRoute, dif_neg hj]
+  rw [tapeRoute, dite_eq_right hj]
 
 /-- Run a typed routine on selected tapes, leaving the other tapes unchanged. -/
 abbrev BussRoutine.embedTapes (F : BussRoutine g t c) (E : Fin (t + 2) ↪ Fin (u + 2)) :
@@ -91,7 +93,7 @@ private theorem tapeEmbed_action (F : BussRoutine g t c) (E : Fin (t + 2) ↪ Fi
       rw [hzero] at hc
       change v.cells 0 = z.cells 0 at hc
       rw [hc]
-    · simp only [hno, Bool.false_eq_true, if_false]
+    · simp only [hno, Bool.false_eq_true, ite_false]
   change (F.next z.state (fun i => v.cells (E i) (v.head (E i)))
     (if F.query z.state then some w[holzerLogtimeAddress time (v.cells 0)]? else none)).map
       (fun (s, a) => (s, tapeRoute E a (fun j => (v.cells j (v.head j), .stay)))) = _
@@ -270,7 +272,7 @@ private theorem tapeEmbed_initial (F : BussRoutine g t c) (E : Fin (t + 2) ↪ F
         intro h
         have hz : j = 1 := Fin.ext h
         exact hj ⟨1, hone.trans hz.symm⟩
-      simp only [tapeRoute_outside E _ _ j hj, if_neg hindex]
+      simp only [tapeRoute_outside E _ _ j hj, ite_eq_right hindex]
 
 /-- Fixing the query and supplied-address tapes preserves the complete
 run from the standard input configuration. -/

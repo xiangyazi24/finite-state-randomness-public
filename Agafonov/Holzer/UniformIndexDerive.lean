@@ -1,5 +1,7 @@
-import Agafonov.Holzer.UniformIndexEncoding
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import Agafonov.Holzer.UniformIndexEncoding
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 open scoped BigOperators
 
@@ -150,7 +152,7 @@ private theorem holzerIndexDispatch_sum_identity {r s : ℕ}
   classical
   unfold holzerIndexDispatch
   by_cases ht : tag a < s
-  · simp only [dif_pos ht]
+  · simp only [dite_eq_left ht]
     have hsum :
         (∑ i : Fin s, (if tag a = i.val then 1 else 0) * g i a) =
           (if tag a = (⟨tag a, ht⟩ : Fin s).val then 1 else 0) *
@@ -166,7 +168,7 @@ private theorem holzerIndexDispatch_sum_identity {r s : ℕ}
     rw [hsum]
     have hnotle : ¬ s ≤ tag a := by omega
     simp [hnotle]
-  · simp only [dif_neg ht]
+  · simp only [dite_eq_right ht]
     have hsum :
         (∑ i : Fin s, (if tag a = i.val then 1 else 0) * g i a) = 0 := by
       apply Finset.sum_eq_zero

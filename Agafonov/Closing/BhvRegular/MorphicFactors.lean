@@ -1,5 +1,7 @@
-import Agafonov.Closing.BhvRegular.FactorWords
-import Agafonov.Closing.BhvRegular.Saturation
+module
+public import Agafonov.Closing.BhvRegular.FactorWords
+public import Agafonov.Closing.BhvRegular.Saturation
+@[expose] public section
 
 /-!
 # Factor complexity of generated morphic words

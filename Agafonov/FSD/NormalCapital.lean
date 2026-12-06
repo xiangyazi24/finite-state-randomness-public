@@ -1,5 +1,7 @@
-import Agafonov.FSD.UniformGambler
-import Agafonov.SchnorrStimm
+module
+public import Agafonov.FSD.UniformGambler
+public import Agafonov.SchnorrStimm
+@[expose] public section
 
 /-!
 # Capital on a normal input

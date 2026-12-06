@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.AdaptiveRecurrence
+module
+public import Agafonov.Algthermo.AdaptiveRecurrence
+@[expose] public section
 
 /-! Local-feedback normality with trailer-blind movement and arbitrary record-window
 tests. The separating toggle has its own finite phase, and a guard ending in a hold

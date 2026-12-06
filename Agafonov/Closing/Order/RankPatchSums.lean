@@ -1,5 +1,7 @@
-import Agafonov.Closing.Order.RankPatchWeights
-import Agafonov.Algthermo.FiniteOrthogonality
+module
+public import Agafonov.Closing.Order.RankPatchWeights
+public import Agafonov.Algthermo.FiniteOrthogonality
+@[expose] public section
 
 /-!
 # Weighted sums over affine rank patches

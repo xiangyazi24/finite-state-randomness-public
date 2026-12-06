@@ -1,4 +1,6 @@
-import Agafonov.Holzer.UnaryAlgKit
+module
+public import Agafonov.Holzer.UnaryAlgKit
+@[expose] public section
 
 /-!
 # Chaining stages with their own ghost records (Theorem 17, register layer)

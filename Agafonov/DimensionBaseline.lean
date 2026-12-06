@@ -1,4 +1,6 @@
-import Agafonov.OrdinaryDimensionBound
+module
+public import Agafonov.OrdinaryDimensionBound
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology
@@ -7,7 +9,7 @@ noncomputable section
 
 theorem LetterDistribution.prob_lt_one_of_fullSupport {b : ℕ} (hb : 2 ≤ b)
     (α : LetterDistribution b) (hα : α.FullSupport) (a : Fin b) : α.prob a < 1 := by
-  letI : Nontrivial (Fin b) := Fin.nontrivial_iff_two_le.mpr hb
+  let : Nontrivial (Fin b) := Fin.nontrivial_iff_two_le.mpr hb
   obtain ⟨c, hc⟩ := exists_ne a
   have h := Finset.sum_lt_sum_of_subset (f := α.prob)
     (s := {a}) (t := Finset.univ) (Finset.subset_univ _) (Finset.mem_univ c)

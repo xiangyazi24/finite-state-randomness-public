@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.FairRootPredictable
-import Mathlib.Data.Fin.VecNotation
+module
+public import Agafonov.Closing.Heads.FairRootPredictable
+public import Mathlib.Data.Fin.VecNotation
+@[expose] public section
 
 /-!
 # Extension of a finite root replay cylinder
@@ -50,7 +52,7 @@ theorem rootReplayCylinder_measurable {I : Type*} (address : ℕ → Option I) (
       (⋂ i : old, {z | addressedCell address offset z i.val = v i}) ∩
         (⋂ i : Fin n, {z | addressedCell address offset z (N+i.val) = w i}) := by
     ext z
-    simp only [rootReplayCylinder,Set.mem_setOf_eq,Set.mem_inter_iff,Set.mem_iInter]
+    simp only [rootReplayCylinder,Set.mem_ofPred_eq,Set.mem_inter_iff,Set.mem_iInter]
   rw [he]
   exact (MeasurableSet.iInter (fun i : old => hm i.val (v i))).inter
     (MeasurableSet.iInter (fun i : Fin n => hm (N+i.val) (w i)))
@@ -63,11 +65,11 @@ private theorem rootReplayCylinder_snoc {I : Type*} (address : ℕ → Option I)
   constructor
   · rintro ⟨hv,hw⟩
     exact ⟨⟨hv,fun i => by simpa only [Fin.val_castSucc,Fin.snoc_castSucc] using hw i.castSucc⟩,
-      by simpa only [Fin.val_last,Fin.snoc_last,Set.mem_setOf_eq] using hw (Fin.last n)⟩
+      by simpa only [Fin.val_last,Fin.snoc_last,Set.mem_ofPred_eq] using hw (Fin.last n)⟩
   · rintro ⟨⟨hv,hw⟩,hb⟩
     refine ⟨hv,fun i => ?_⟩
     refine Fin.lastCases ?_ (fun j => ?_) i
-    · simpa only [Fin.val_last,Fin.snoc_last,Set.mem_setOf_eq] using hb
+    · simpa only [Fin.val_last,Fin.snoc_last,Set.mem_ofPred_eq] using hb
     · simpa only [Fin.val_castSucc,Fin.snoc_castSucc] using hw j
 
 /-- A new data root splits a local replay cylinder into two equal masses. -/
@@ -105,7 +107,7 @@ theorem rootReplayCylinder_fresh {I : Type*} [DecidableEq I]
   rw [rootReplayCylinder_snoc]
   have hb : {z | addressedCell address offset z (N+n) = b} = {z | z a = b-offset (N+n)} := by
     ext z
-    simp only [Set.mem_setOf_eq,addressedCell,ha,Option.elim_some]
+    simp only [Set.mem_ofPred_eq,addressedCell,ha,Option.elim_some]
     exact (eq_sub_iff_add_eq).symm
   rw [hb,fairRoot_finiteEvent_letter S _ hP a haf]
 
@@ -117,7 +119,7 @@ theorem rootReplayCylinder_extension_sum {I : Type*} (address : ℕ → Option I
   let C (b : Fin 2) := rootReplayCylinder address offset old v N (Fin.snoc w b)
   have hu : (⋃ b, C b) = rootReplayCylinder address offset old v N w := by
     ext z
-    simp only [C,rootReplayCylinder_snoc,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_setOf_eq]
+    simp only [C,rootReplayCylinder_snoc,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_ofPred_eq]
     exact ⟨fun ⟨_,h,_⟩ => h,fun h => ⟨_,h,rfl⟩⟩
   have hd : Pairwise (Disjoint on C) := by
     intro a b h

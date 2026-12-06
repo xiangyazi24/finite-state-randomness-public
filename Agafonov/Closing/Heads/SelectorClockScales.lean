@@ -1,5 +1,7 @@
-import Agafonov.Closing.Heads.SelectorGridLagGeometry
-import Agafonov.Closing.Heads.SelectorPhaseGrid
+module
+public import Agafonov.Closing.Heads.SelectorGridLagGeometry
+public import Agafonov.Closing.Heads.SelectorPhaseGrid
+@[expose] public section
 
 /-!
 # Dyadic horizon bounds for the selector clock

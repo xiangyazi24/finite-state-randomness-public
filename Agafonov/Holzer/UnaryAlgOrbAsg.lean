@@ -1,6 +1,8 @@
-import Agafonov.Holzer.UnaryAlgOrbLk
-import Agafonov.Holzer.UnaryAlgStage
-import Agafonov.Holzer.UnaryAlgOrbitPure
+module
+public import Agafonov.Holzer.UnaryAlgOrbLk
+public import Agafonov.Holzer.UnaryAlgStage
+public import Agafonov.Holzer.UnaryAlgOrbitPure
+@[expose] public section
 
 /-!
 # The assignment list of one orbit iteration (Theorem 17, orbit)

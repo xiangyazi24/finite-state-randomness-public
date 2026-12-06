@@ -1,4 +1,6 @@
-import Agafonov.Closing.Affine.IdentityWindowCoordinates
+module
+public import Agafonov.Closing.Affine.IdentityWindowCoordinates
+@[expose] public section
 
 /-!
 # Lower entropy bound for identity windows
@@ -12,7 +14,7 @@ namespace Agafonov.Closing.Affine
 open Agafonov.Algthermo Filter Topology
 open scoped BigOperators
 
-private noncomputable def windowCoordinateForm (D : Finset ℕ) (R : ℕ)
+noncomputable def windowCoordinateForm (D : Finset ℕ) (R : ℕ)
     (hD : ∀ a ∈ D, 0 < a) (i : Fin (identityWindowKeys D R).card) : AffineForm :=
   ⟨(identityWindowIndex D R i).1, hD _ (identityWindowIndex_mem D R i).1,
     (identityWindowIndex D R i).2⟩
@@ -164,8 +166,8 @@ theorem identityWindowCommonContext_refines {A : Type*} (z : ℕ → A) (D : Fin
   have hval : some (z (identityWindowAddress D R k s)) = some (z (identityWindowAddress D R k t)) := hread
   change identityWindowLetter z D R N s k = identityWindowLetter z D R N t k
   by_cases hactive : (identityWindowIndex D R k).1 * t ≤ N
-  · simpa only [identityWindowLetter, if_pos hactive, if_pos (hm.mpr hactive)] using hval
-  · simp only [identityWindowLetter, if_neg hactive, if_neg (mt hm.mp hactive)]
+  · simpa only [identityWindowLetter, ite_eq_left hactive, ite_eq_left (hm.mpr hactive)] using hval
+  · simp only [identityWindowLetter, ite_eq_right hactive, ite_eq_right (mt hm.mp hactive)]
 
 /-- The partition keeps the finitely many early starts in singleton cells,
 and uses the actual past observation at every later physical address. -/
@@ -194,14 +196,14 @@ theorem identityWindow_guarded_lower_bound {A : Type*} (z : ℕ → A) (D : Fins
   intro s t he
   unfold guardedIdentityWindowContext at he
   by_cases hs : M ≤ s <;> by_cases ht : M ≤ t
-  · simp only [if_pos hs, if_pos ht, Sum.inr.injEq] at he
+  · simp only [ite_eq_left hs, ite_eq_left ht, Sum.inr.injEq] at he
     obtain ⟨ha,hp⟩ := hM N s t hs ht i he
     exact Prod.ext ha (funext hp)
-  · simp only [if_pos hs, if_neg ht] at he
+  · simp only [ite_eq_left hs, ite_eq_right ht] at he
     cases he
-  · simp only [if_neg hs, if_pos ht] at he
+  · simp only [ite_eq_right hs, ite_eq_left ht] at he
     cases he
-  · simp only [if_neg hs, if_neg ht, Sum.inl.injEq] at he
+  · simp only [ite_eq_right hs, ite_eq_right ht, Sum.inl.injEq] at he
     subst t
     rfl
 
@@ -223,16 +225,16 @@ theorem identityWindow_guarded_coordinate_eq {A : Type*} (z : ℕ → A) (D : Fi
       s = t ∨ (M ≤ s ∧ M ≤ t ∧ (a * s ≤ N ↔ a * t ≤ N)) := by
     unfold fine guardedIdentityWindowContext at h
     by_cases hs : M ≤ s <;> by_cases ht : M ≤ t
-    · simp only [if_pos hs, if_pos ht, Sum.inr.injEq] at h
+    · simp only [ite_eq_left hs, ite_eq_left ht, Sum.inr.injEq] at h
       have hact := identityWindowCommonContext_activity z D R N s t hD i h
       have hm := Finset.ext_iff.mp hact a
       simp only [identityActivity, Finset.mem_filter, haD, true_and] at hm
       exact Or.inr ⟨hs,ht,hm⟩
-    · simp only [if_pos hs, if_neg ht] at h
+    · simp only [ite_eq_left hs, ite_eq_right ht] at h
       cases h
-    · simp only [if_neg hs, if_pos ht] at h
+    · simp only [ite_eq_right hs, ite_eq_left ht] at h
       cases h
-    · simp only [if_neg hs, if_neg ht, Sum.inl.injEq] at h
+    · simp only [ite_eq_right hs, ite_eq_right ht, Sum.inl.injEq] at h
       exact Or.inl h
   have hsat (s t : ℕ) (h : fine s = fine t) : good s ↔ good t := by
     rcases hfiber s t h with rfl | ⟨hs,ht,ha⟩
@@ -244,7 +246,7 @@ theorem identityWindow_guarded_coordinate_eq {A : Type*} (z : ℕ → A) (D : Fi
     · have ht' : ¬ a * t ≤ N := fun hz => ht ⟨hMt,hz⟩
       have hs' : ¬ a * s ≤ N := fun hz => ht' (ha.mp hz)
       change (if a * s ≤ N then _ else _) = (if a * t ≤ N then _ else _)
-      rw [if_neg hs', if_neg ht']
+      rw [ite_eq_right hs', ite_eq_right ht']
   have hS : (Finset.Icc 1 N).filter good =
       (Finset.Icc 1 (N / a)).filter (fun t => M ≤ t) := by
     rw [← activeSample_eq ha]
@@ -259,7 +261,7 @@ theorem identityWindow_guarded_coordinate_eq {A : Type*} (z : ℕ → A) (D : Fi
       v t = some (z (identityWindowAddress D R i t)) ∧ fine t =
         Sum.inr ((identityWindowCommonContext D R hD).observe z N (identityWindowAddress D R i t)) := by
     obtain ⟨hM,hN⟩ := (Finset.mem_filter.mp ht).2
-    exact ⟨if_pos hN, if_pos hM⟩
+    exact ⟨ite_eq_left hN, ite_eq_left hM⟩
   change sampleConditionalBitSum (Finset.Icc 1 N) v fine = _
   rw [sampleConditionalBitSum_filter_eq _ v fine good (fun s _ t _ => hsat s t)
     (fun s _ t _ => hdet s t)]

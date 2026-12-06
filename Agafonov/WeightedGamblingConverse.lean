@@ -1,7 +1,9 @@
-import Agafonov.WeightedContextExcess
-import Agafonov.WeightedContextGambler
-import Agafonov.PostnikovaContext
-import Agafonov.TiltedWeights
+module
+public import Agafonov.WeightedContextExcess
+public import Agafonov.WeightedContextGambler
+public import Agafonov.PostnikovaContext
+public import Agafonov.TiltedWeights
+@[expose] public section
 
 namespace Agafonov
 open Filter Topology

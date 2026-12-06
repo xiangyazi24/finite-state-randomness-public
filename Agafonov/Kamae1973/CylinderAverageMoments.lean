@@ -1,5 +1,7 @@
-import Agafonov.Kamae1973.CylinderErgodicity
-import Agafonov.Kamae1973.BlockWindowMarginal
+module
+public import Agafonov.Kamae1973.CylinderErgodicity
+public import Agafonov.Kamae1973.BlockWindowMarginal
+@[expose] public section
 
 /-!
 # Moments of finite cylinder averages
@@ -265,8 +267,8 @@ theorem cylinder_cross_moment {C : Type*} [Fintype C] [DecidableEq C]
       rw [hidx]
     unfold hitInd
     by_cases h : ∀ j : Fin s, w (Fin.castLE (Nat.le_add_right s (N + r)) j) = v j
-    · rw [if_pos h, if_pos (hiff.mp h)]
-    · rw [if_neg h, if_neg (fun h' => h (hiff.mpr h'))]
+    · rw [ite_eq_left h, ite_eq_left (hiff.mp h)]
+    · rw [ite_eq_right h, ite_eq_right (fun h' => h (hiff.mpr h'))]
   have hu : ∀ w : Fin (s + (N + r)) → C,
       cylinderAverageMass r u N
           (fun t => w (Fin.castLE (Nat.le_add_left (N + r) s) t)) =

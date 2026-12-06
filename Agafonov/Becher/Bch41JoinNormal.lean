@@ -1,6 +1,8 @@
-import Agafonov.Becher.Bch22PlainCompression
-import Agafonov.Becher.Bch42BlockDefect
-import Agafonov.Becher.Bch33NonnormalCode
+module
+public import Agafonov.Becher.Bch22PlainCompression
+public import Agafonov.Becher.Bch42BlockDefect
+public import Agafonov.Becher.Bch33NonnormalCode
+@[expose] public section
 
 /-!
 # Normality and finite-state independence

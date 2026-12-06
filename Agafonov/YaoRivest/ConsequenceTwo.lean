@@ -1,7 +1,9 @@
-import Agafonov.YaoRivest.ConsequenceUpper
-import Agafonov.YaoRivest.ConsequenceLower
-import Agafonov.YaoRivest.ClosureRegular
-import Agafonov.YaoRivest.ClosureComplement
+module
+public import Agafonov.YaoRivest.ConsequenceUpper
+public import Agafonov.YaoRivest.ConsequenceLower
+public import Agafonov.YaoRivest.ClosureRegular
+public import Agafonov.YaoRivest.ClosureComplement
+@[expose] public section
 
 /-!
 # Theorem 2 and Corollary C2 of Yao and Rivest, unconditionally

@@ -1,9 +1,11 @@
-import Agafonov.Becher.Transducer
-import Agafonov.NivenBlocking
-import Agafonov.FiniteStationary
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+public import Agafonov.Becher.Transducer
+public import Agafonov.NivenBlocking
+public import Agafonov.FiniteStationary
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-!
 # Aligned occurrences and typed serial machines
@@ -49,7 +51,7 @@ theorem containedCount_too_long {a : ℕ} (u w : List (Fin a))
     subst u
     simp at h
   have hz : w.length - (u.length - 1) = 0 := by omega
-  simp only [containedCount, if_neg hn, Agafonov.finiteSlidingCount,
+  simp only [containedCount, ite_eq_right hn, Agafonov.finiteSlidingCount,
     hz, Finset.range_zero, Finset.sum_empty]
 
 theorem alignedCount_too_long {a : ℕ} (u w : List (Fin a))
@@ -59,7 +61,7 @@ theorem alignedCount_too_long {a : ℕ} (u w : List (Fin a))
     subst u
     simp at h
   have hz : w.length - (u.length - 1) = 0 := by omega
-  simp only [alignedCount, if_neg hn, Agafonov.finiteResidueCount,
+  simp only [alignedCount, ite_eq_right hn, Agafonov.finiteResidueCount,
     hz, Finset.range_zero, Finset.sum_empty]
 
 /-- Definition 3/U1: the denominator is the number of aligned blocks,
@@ -425,6 +427,6 @@ theorem refill_last {k : ℕ} {α : Type} (u : Fin k → α) (fresh : α)
     (i : Fin k) (hi : i.val + 1 = k) : refill u fresh i = fresh := by
   have hn : ¬ i.val + 1 < k := by omega
   unfold refill
-  rw [dif_neg hn]
+  rw [dite_eq_right hn]
 
 end Agafonov.Becher.A3

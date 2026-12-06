@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.QuotaBlockLaw
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Logic.Function.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
+public import Agafonov.Algthermo.QuotaBlockLaw
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+@[expose] public section
 
 /-!
 # Ordered finite pushforward laws
@@ -32,9 +34,9 @@ theorem orderedQuotaLaw_sum :
   induction s with
   | zero =>
       intro X Y _ _ seed c emit _ _ f
-      letI : Unique (∀ i : Fin 0,X i) :=
+      let : Unique (∀ i : Fin 0,X i) :=
         ⟨⟨seed⟩,fun u => funext fun i => Fin.elim0 i⟩
-      letI : Unique (∀ i : Fin 0,Y i) :=
+      let : Unique (∀ i : Fin 0,Y i) :=
         ⟨⟨emit seed⟩,fun u => funext fun i => Fin.elim0 i⟩
       simp
       exact congrArg f (Subsingleton.elim _ _)

@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.AffineSelection
-import Agafonov.Kamae1973.SelectorCounting
-import Agafonov.RealNormality
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.Algthermo.AffineSelection
+public import Agafonov.Kamae1973.SelectorCounting
+public import Agafonov.RealNormality
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Affine mask tests and selected positions
@@ -290,9 +292,9 @@ theorem selectedLetter_centered_tendsto
       ((if y = word then (b : ℝ) ^ 1 else 0) - 1)
     by_cases hy : y 0 = a
     · have hword : y = word := heq.mp hy
-      simp only [if_pos hy, if_pos hword, pow_one]
+      simp only [ite_eq_left hy, ite_eq_left hword, pow_one]
     · have hword : y ≠ word := fun hw => hy (heq.mpr hw)
-      simp only [if_neg hy, if_neg hword]
+      simp only [ite_eq_right hy, ite_eq_right hword]
   have hmean : (∑ y : Fin 1 → Fin b, u y) = 0 := by
     rw [hsource]
     exact centeredSourceWord_sum word
@@ -446,7 +448,7 @@ theorem conditionalBits_nonnegative {A D : Type*}
 /-- The affine-past entropy of a Boolean mask cannot be negative. -/
 theorem boolPastEntropy_nonnegative (z : ℕ → Bool) :
     0 ≤ pastEntropy z := by
-  letI : Nonempty PastContext :=
+  let : Nonempty PastContext :=
     ⟨⟨[], 1, by decide, ∅, by simp⟩⟩
   have hlim (C : PastContext) :
       0 ≤ limsup (fun N => conditionalBits z (C.observe z N) N) atTop := by
@@ -465,7 +467,7 @@ theorem boolPastEntropy_nonnegative (z : ℕ → Bool) :
 
 
 /-- Relabel a finite past observation without changing its two clock coordinates. -/
-private def recodeContextObservation {A B : Type*} (e : A ≃ B)
+def recodeContextObservation {A B : Type*} (e : A ≃ B)
     (o : ℕ × ℕ × List (Option A)) : ℕ × ℕ × List (Option B) :=
   (o.1, o.2.1, o.2.2.map (Option.map e))
 
@@ -505,8 +507,8 @@ private theorem pastRead_recode {A B : Type*} (e : A ≃ B)
     Option.map e (if u.den = 1 ∧ 0 ≤ u ∧ u < (t : ℚ) then
       some (z u.num.toNat) else none)
   by_cases h : u.den = 1 ∧ 0 ≤ u ∧ u < (t : ℚ)
-  · simp only [if_pos h, Option.map_some]
-  · simp only [if_neg h, Option.map_none]
+  · simp only [ite_eq_left h, Option.map_some]
+  · simp only [ite_eq_right h, Option.map_none]
 
 /-- The complete observed past transforms by the same injective relabeling. -/
 theorem pastObservation_recode {A B : Type*} (e : A ≃ B)

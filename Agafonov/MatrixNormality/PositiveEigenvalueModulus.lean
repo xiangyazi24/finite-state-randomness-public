@@ -1,7 +1,9 @@
-import Agafonov.MatrixNormality.PositiveEigenrow
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.PositiveEigenrow
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Modulus bound for complex eigenvalues of positive matrices

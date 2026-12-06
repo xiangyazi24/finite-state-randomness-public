@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.SelectionRanks
+module
+public import Agafonov.Algthermo.SelectionRanks
+@[expose] public section
 
 /-!
 # A sparse mismatch clock on the selected stream
@@ -57,11 +59,11 @@ theorem sparseSelectorMisses_le_period (P : ℕ) (x : ℕ → Fin 2) (i : ℕ) :
     | succ i ih =>
         rw [sparseSelectorMisses,retained_succ]
         by_cases hi : tested i
-        · rw [if_pos hi]
+        · rw [ite_eq_left hi]
           split <;> omega
         · have H : ¬ (i%P = 0 ∧ x (2*i+1) ≠ x (2*(i-sparseSelectorMisses P x i))) :=
             fun h => hi h.1
-          rw [if_neg hi,if_neg H]
+          rw [ite_eq_right hi,ite_eq_right H]
           exact Nat.add_le_add_right ih _
   let T := (Finset.range i).filter tested
   have hT : retained tested i = T.card := by
@@ -162,7 +164,7 @@ theorem sparseSelectorSource_on_copy_interval (P : ℕ) (x : ℕ → Fin 2) (a l
         rw [Nat.add_succ,sparseSelectorMisses]
         have H := h l (Nat.lt_succ_self l)
         unfold sparseSelectorSource at H
-        rw [if_neg (fun hh => hh.2 H),Nat.add_zero]
+        rw [ite_eq_right (fun hh => hh.2 H),Nat.add_zero]
         exact ih (fun i hi => h i (Nat.lt_succ_of_lt hi))
   refine ⟨he,?_⟩
   unfold sparseSelectorSource

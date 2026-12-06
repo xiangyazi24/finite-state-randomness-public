@@ -1,9 +1,11 @@
-import Agafonov.Algthermo.FiniteWindowCapital
-import Agafonov.Algthermo.LanguageSelection
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.EquivFin
+module
+public import Agafonov.Algthermo.FiniteWindowCapital
+public import Agafonov.Algthermo.LanguageSelection
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Resetting observation windows on an autonomous clock
@@ -207,7 +209,7 @@ theorem exists_clockedWindowGambler {b t q k : ℕ} {Q : Type}
         have hlen : (clockedWindow G x a (d + 1)).length < m := by
           rw [clockedWindow_length]
           exact hd
-        rw [if_pos hlen]
+        rw [ite_eq_left hlen]
   have hreset (a : ℕ) (ha : decode (H.betState x a) = []) :
       decode (H.betState x (a + m)) = [] := by
     let d := m - 1
@@ -219,7 +221,7 @@ theorem exists_clockedWindowGambler {b t q k : ℕ} {Q : Type}
     have hlen : ¬ (clockedWindow G x a (d + 1)).length < m := by
       rw [clockedWindow_length]
       omega
-    rw [if_neg hlen]
+    rw [ite_eq_right hlen]
   have hcapital (a : ℕ) (ha : decode (H.betState x a) = []) :
       ∀ d, d ≤ m →
         H.normalizedCapital x (a + d) *

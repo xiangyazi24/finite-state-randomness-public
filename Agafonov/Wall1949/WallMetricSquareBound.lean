@@ -1,8 +1,10 @@
-import Agafonov.Wall1949.WallMetricSecondMoment
-import Agafonov.Wall1949.WallMetricExpansion
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallMetricSecondMoment
+public import Agafonov.Wall1949.WallMetricExpansion
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # The second-moment bound in Wall's metric theorem

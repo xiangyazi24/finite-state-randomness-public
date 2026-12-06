@@ -1,4 +1,6 @@
-import Agafonov.Algthermo.QuotaTiming
+module
+public import Agafonov.Algthermo.QuotaTiming
+@[expose] public section
 
 /-!
 # Output ranks at aligned affine block boundaries

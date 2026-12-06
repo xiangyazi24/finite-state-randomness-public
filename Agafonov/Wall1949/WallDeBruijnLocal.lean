@@ -1,12 +1,14 @@
-import Agafonov.Wall1949.WallDeBruijnMoment
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.Wall1949.WallDeBruijnMoment
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Local cyclic de Bruijn prefix estimates
@@ -156,9 +158,9 @@ private theorem wallLocal_bad_sum
       |F t - p| ≤
         δ + (if δ < |F t - p| then (1 : ℝ) else 0) := by
     by_cases ht : δ < |F t - p|
-    · rw [if_pos ht]
+    · rw [ite_eq_left ht]
       linarith [wallLocal_abs_sub_le_one (F t) p (hF t) hp]
-    · rw [if_neg ht]
+    · rw [ite_eq_right ht]
       simpa only [add_zero] using (le_of_not_gt ht)
   calc
     (∑ t ∈ Finset.range L, |F t - p|) ≤
@@ -199,10 +201,10 @@ private theorem wallLocal_chernoff_upper
       (if P ω then Real.exp (lamProfile * a) else 0) ≤
         Real.exp (lamProfile * X ω) := by
     by_cases hp : P ω
-    · simp only [if_pos hp]
+    · simp only [ite_eq_left hp]
       exact Real.exp_le_exp.mpr
         (mul_le_mul_of_nonneg_left hp.le hlamProfile)
-    · simp only [if_neg hp]
+    · simp only [ite_eq_right hp]
       exact (Real.exp_pos _).le
   have hcount :
       (((Finset.univ : Finset Ω).filter P).card : ℝ) *
@@ -552,7 +554,7 @@ private theorem wallLocal_uniform_mean_cyclic
     apply Finset.sum_congr rfl
     intro j hj
     have hjq : j < q := Finset.mem_range.mp hj
-    simp only [dif_pos hjq]
+    simp only [dite_eq_left hjq]
     exact (wallLocal_uniform_indicator_cyclic n k hkn c w t
       ⟨j, hjq⟩).symm
   change
@@ -623,7 +625,7 @@ theorem wallDeBruijn_exceptional_starts_of_uniform_tail
             rw [Finset.sum_fin_eq_sum_range]
             apply Finset.sum_congr rfl
             intro t ht
-            simp only [dif_pos (Finset.mem_range.mp ht)]
+            simp only [dite_eq_left (Finset.mem_range.mp ht)]
       _ = ∑ u : Fin n → Fin 2,
           if Q u then (1 : ℝ) else 0 := hsum
       _ = (((Finset.univ : Finset (Fin n → Fin 2)).filter Q).card : ℝ) :=

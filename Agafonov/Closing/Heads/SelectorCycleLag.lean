@@ -1,6 +1,8 @@
-import Agafonov.Closing.Heads.CopyLagSchedule
-import Agafonov.Closing.Heads.RankCopyPlateau
-import Agafonov.Closing.Heads.RankCopyRoots
+module
+public import Agafonov.Closing.Heads.CopyLagSchedule
+public import Agafonov.Closing.Heads.RankCopyPlateau
+public import Agafonov.Closing.Heads.RankCopyRoots
+@[expose] public section
 
 /-!
 # Rank lags for the unbalanced selector
@@ -58,11 +60,11 @@ theorem rankCopyRoot_plateau (g : ℕ → ℕ) (a i : ℕ)
     have hja : a+(j-a) = j := by omega
     have hpos : j-a ≠ 0 := by omega
     have H := rankCopyCount_plateau g a (j-a) (fun k hk => hflat _ (by omega) (by omega))
-    rw [hja,if_neg hpos,max_eq_right ((rankCopyCount_le g a).trans (by omega))] at H
+    rw [hja,ite_eq_right hpos,max_eq_right ((rankCopyCount_le g a).trans (by omega))] at H
     exact H
   unfold rankCopyRoot
-  rw [if_neg (by omega : (2*i+1)%2 ≠ 0),show (2*i+1)/2=i by omega,
+  rw [ite_eq_right (by omega : (2*i+1)%2 ≠ 0),show (2*i+1)/2=i by omega,
     hcount i hlate (by omega),hcount (i+1) (by omega) le_rfl,
-    if_neg (by omega : i+1-g a ≠ i-g a)]
+    ite_eq_right (by omega : i+1-g a ≠ i-g a)]
 
 end Agafonov.Closing.Heads

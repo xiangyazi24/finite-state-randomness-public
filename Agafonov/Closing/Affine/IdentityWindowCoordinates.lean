@@ -1,7 +1,9 @@
-import Agafonov.Closing.Affine.SampleEntropyStability
-import Agafonov.Closing.Affine.PullbackContexts
-import Agafonov.Algthermo.NormalOutput
-import Mathlib.Data.Finset.Sort
+module
+public import Agafonov.Closing.Affine.SampleEntropyStability
+public import Agafonov.Closing.Affine.PullbackContexts
+public import Agafonov.Algthermo.NormalOutput
+public import Mathlib.Data.Finset.Sort
+@[expose] public section
 
 /-!
 # Identity-window coordinates and finite residue samples
@@ -34,7 +36,7 @@ private theorem mem_identityWindowKeys (D : Finset ℕ) (R : ℕ) (p : ℕ × �
   · rintro ⟨ha,hc⟩
     exact Finset.mem_biUnion.mpr ⟨a,ha,Finset.mem_image.mpr ⟨c,Finset.mem_range.mpr hc,rfl⟩⟩
 
-private noncomputable def identityWindowOrder (D : Finset ℕ) (R : ℕ) :
+noncomputable def identityWindowOrder (D : Finset ℕ) (R : ℕ) :
     Fin (identityWindowKeys D R).card ≃o identityWindowKeys D R :=
   (identityWindowKeys D R).orderIsoOfFin rfl
 
@@ -155,7 +157,7 @@ theorem conditionalBits_antitone_of_refines {A B C : Type*} (x : ℕ → A)
     funext t
     have ht : ∃ s, fine s = fine t := ⟨t,rfl⟩
     unfold g
-    rw [dif_pos ht]
+    rw [dite_eq_left ht]
     exact h _ _ (Classical.choose_spec ht)
   have H := empiricalBits_factor x fine g N
   rw [hg] at H

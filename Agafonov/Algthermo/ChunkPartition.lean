@@ -1,6 +1,8 @@
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Nat.Init
-import Mathlib.Data.Fintype.Prod
+module
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Nat.Init
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 /-!
 # Covered sliding starts in complete chunks
@@ -63,7 +65,7 @@ theorem phaseBucket_covered {C K J m N : ℕ} (hK : 0<K) (hm : 0<m) (hJK : J≤K
   have hh : (coveredStart hJK hCN p).val / K < C ∧
       (coveredStart hJK hCN p).val % K < J ∧ 0 < m :=
     ⟨l.symm ▸ p.1.isLt,r.symm ▸ p.2.isLt,hm⟩
-  rw [dif_pos hh]
+  rw [dite_eq_left hh]
   exact congrArg some (Prod.ext (Fin.ext l) (Fin.ext (congrArg (· % m) r)))
 
 /-- Membership in a phase bucket implies membership in a covered chunk. -/

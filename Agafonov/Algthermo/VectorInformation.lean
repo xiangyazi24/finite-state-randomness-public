@@ -1,24 +1,26 @@
-import Agafonov.Algthermo.WindowOrder
-import Agafonov.Algthermo.PairProfileObservations
-import Agafonov.Algthermo.UniformProjection
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Indexed
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Real.Basic
-import Agafonov.Algthermo.ConditioningLaw
+module
+public import Agafonov.Algthermo.WindowOrder
+public import Agafonov.Algthermo.PairProfileObservations
+public import Agafonov.Algthermo.UniformProjection
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Basic.Real.Basic
+public import Agafonov.Algthermo.ConditioningLaw
+@[expose] public section
 
 /-!
 # Information budgets for uniform coordinate windows
@@ -54,7 +56,7 @@ private theorem ordered_subset_coordinate_score
   classical
   let e := earlier_inclusion hg i
   let P := fun j : Fin (g i).val => j ∈ Set.range e
-  letI : DecidablePred P := Classical.decPred _
+  let : DecidablePred P := Classical.decPred _
   let e' : Fin i.val ≃ {j // P j} :=
     Equiv.ofInjective e (earlier_inclusion_injective hg i)
   let f : {j // P j} → Fin i.val := e'.symm
@@ -161,8 +163,8 @@ private theorem projected_uniform_word
   apply Finset.sum_congr rfl
   intro x _
   by_cases hx : x ∘ g = w
-  · simpa only [hx, if_true, projected_law] using uniform x
-  · simp only [hx, if_false]
+  · simpa only [hx, ite_true, projected_law] using uniform x
+  · simp only [hx, ite_false]
 
 private theorem projected_uniform_coordinate
     {A Y : Type*} [Fintype A] [Nonempty A] [Fintype Y] {m : ℕ}
@@ -340,7 +342,7 @@ private theorem projected_law_injective_on_image {A B : Type*} [Fintype A]
     projected_law p f (f a) = p a := by
   classical
   unfold projected_law
-  simp only [hf.eq_iff, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [hf.eq_iff, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 private theorem projected_law_off_image {A B : Type*} [Fintype A]
     (p : A → ℝ) (f : A → B) (b : B) (hb : b ∉ Set.range f) :
@@ -349,7 +351,7 @@ private theorem projected_law_off_image {A B : Type*} [Fintype A]
   unfold projected_law
   apply Finset.sum_eq_zero
   intro a _
-  exact if_neg (fun e => hb ⟨a,e⟩)
+  exact ite_eq_right (fun e => hb ⟨a,e⟩)
 
 private theorem logarithmic_entropy_injective {A B : Type*} [Fintype A] [Fintype B]
     (p : A → ℝ) (f : A → B) (hf : Function.Injective f) :
@@ -408,7 +410,7 @@ private theorem conditional_log_score_map
   rw [conditional_log_score_eq Q hQ, conditional_log_score_eq p hn]
   exact h
 
-private noncomputable def vector_pair_information
+noncomputable def vector_pair_information
     {A B : Type*} [Fintype A] [Fintype B] (p : A × B → ℝ) : ℝ :=
   logarithmic_entropy (projected_law p Prod.fst) +
     logarithmic_entropy (projected_law p Prod.snd) - logarithmic_entropy p

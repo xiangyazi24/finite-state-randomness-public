@@ -1,7 +1,9 @@
-import Agafonov.Becher.A2Statements
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+public import Agafonov.Becher.A2Statements
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-!
 # Positive prefix codes and entropy in an arbitrary coding alphabet
@@ -195,7 +197,7 @@ theorem positiveSmoothingStatement_holds : positiveSmoothingStatement := by
   have hηone : η < 1 := by
     change 1 - Real.exp (-gap / 2) < 1
     exact sub_lt_self _ (Real.exp_pos _)
-  letI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
   obtain ⟨hr, hsum, hcross⟩ :=
     smoothing_bound p.prob p.nonneg p.sum_eq_one η hη hηone
   simp only [Fintype.card_fin] at hr hsum hcross

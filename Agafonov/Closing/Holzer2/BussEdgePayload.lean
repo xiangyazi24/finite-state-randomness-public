@@ -1,5 +1,7 @@
-import Agafonov.Closing.Holzer2.BussEdgeProgram
-import Agafonov.Closing.Holzer2.BussSlotWords
+module
+public import Agafonov.Closing.Holzer2.BussEdgeProgram
+public import Agafonov.Closing.Holzer2.BussSlotWords
+@[expose] public section
 
 /-!
 # Read one normalized slot on the edge workspace
@@ -118,8 +120,8 @@ theorem bussEdgePayload_run {k q t : ℕ} (T : BussEdgePlacement k t) (side : Fi
     rw [hc]
     funext p
     by_cases hp : p < f.2.length
-    · rw [bussRulerCopyOverlay, if_pos hp]
-    · rw [bussRulerCopyOverlay, if_neg hp, List.getElem?_eq_none_iff.mpr (Nat.le_of_not_gt hp)]
+    · rw [bussRulerCopyOverlay, ite_eq_left hp]
+    · rw [bussRulerCopyOverlay, ite_eq_right hp, List.getElem?_eq_none_iff.mpr (Nat.le_of_not_gt hp)]
       rfl
   · intro i hi hn
     apply hheads i hi

@@ -1,4 +1,6 @@
-import Agafonov.Holzer.HeadsTrackInit
+module
+public import Agafonov.Holzer.HeadsTrackInit
+@[expose] public section
 
 /-!
 # Heads to logspace: reading the buffered view
@@ -55,7 +57,7 @@ theorem heads_read_tick (M : HolzerMachine Bool k q) (w : List Bool)
       (if decide (Function.update r .temp (m + 1) .temp = 0) then
         .readSample s i v else .readDec s i v)
       W (Function.update r .temp (m + 1)) p) ↔ z = x
-    simp only [Function.update_self, Nat.succ_ne_zero, decide_false, Bool.false_eq_true, if_false, x]
+    simp only [Function.update_self, Nat.succ_ne_zero, decide_false, Bool.false_eq_true, ite_false, x]
   have hy : ∀ z, (headsTrackMachine M).Step w x z ↔ z = y := by
     intro z
     have hop : (headsTrackMachine M).op x.label =
@@ -99,7 +101,7 @@ theorem heads_read_countdown (M : HolzerMachine Bool k q) (w : List Bool)
       change (z = headsAt (if decide (Function.update r .temp 0 .temp = 0)
         then .readSample s i v else .readDec s i v) W
         (Function.update r .temp 0) p) ↔ _
-      simp only [Function.update_self, decide_true, if_true, Nat.add_zero]
+      simp only [Function.update_self, decide_true, ite_true, Nat.add_zero]
   | succ m ih =>
       intro p hm hp
       have hstep := heads_read_tick M w s i v W r p m hm (by omega)
@@ -147,7 +149,7 @@ theorem heads_read_one (M : HolzerMachine Bool k q) (w : List Bool)
     have hop : (headsTrackMachine M).op (headsAt (.readPos s j v) W r 0).label =
         .copy (.pos i) .temp (.readTest s i v) := by
       change headsTrackOp M (.readPos s j v) = _
-      simp only [headsTrackOp, dif_pos hj]
+      simp only [headsTrackOp, dite_eq_left hj]
       rfl
     rw [TrackMachine.Step, hop]
     rfl

@@ -1,7 +1,9 @@
-import Agafonov.MultiheadLanguage.SparsePolynomialLower
-import Agafonov.MultiheadLanguage.Corollary11Statement
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.OfFn
+module
+public import Agafonov.MultiheadLanguage.SparsePolynomialLower
+public import Agafonov.MultiheadLanguage.Corollary11Statement
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-!
 # Corollary 11: polynomially padded nested equality
@@ -108,7 +110,8 @@ private theorem cor_word_cell (m : ℕ) (d : ℕ → ℕ → ℕ) (n : ℕ)
     rw [List.length_ofFn]
     exact i.isLt
   have hget : B[i.val] = corChunk d n i.val (ws i) := by
-    change (List.ofFn (fun j : Fin (2*m) => corChunk d n j.val (ws j)))[i.val] = _
+    change (List.ofFn (fun j : Fin (2*m) => corChunk d n j.val (ws j)))[i.val]'(by
+      rw [List.length_ofFn]; exact i.isLt) = _
     rw [List.getElem_ofFn]
   have hsplit : B = B.take i.val ++ corChunk d n i.val (ws i)::B.drop (i.val+1) := by
     calc
@@ -195,7 +198,7 @@ private theorem cor_word_bit (m : ℕ) (d : ℕ → ℕ → ℕ) (n : ℕ)
     rw [List.length_replicate]
     exact Nat.le_add_right _ _
   rw [hoff,corChunk,List.getElem?_append_right hrep,List.length_replicate,
-    Nat.add_sub_cancel_left,List.getElem?_ofFn,dif_pos j.isLt]
+    Nat.add_sub_cancel_left,List.getElem?_ofFn,dite_eq_left j.isLt]
 
 private def corLeft {m : ℕ} (i : Fin m) : Fin (2*m) :=
   ⟨i.val,by have hi := i.isLt; omega⟩
@@ -237,13 +240,13 @@ private def corPayload {m n : ℕ} (zx zy : Fin m → Fin n → Bool)
 private theorem cor_payload_left {m n : ℕ} (zx zy : Fin m → Fin n → Bool)
     (i : Fin m) : corPayload zx zy (corLeft i) = zx i := by
   unfold corPayload
-  rw [dif_pos (show (corLeft i).val < m from i.isLt)]
+  rw [dite_eq_left (show (corLeft i).val < m from i.isLt)]
   rfl
 
 private theorem cor_payload_right {m n : ℕ} (zx zy : Fin m → Fin n → Bool)
     (i : Fin m) : corPayload zx zy (corRight i) = zy i := by
   unfold corPayload
-  rw [dif_neg (Nat.not_lt_of_ge (cor_right_ge i))]
+  rw [dite_eq_right (Nat.not_lt_of_ge (cor_right_ge i))]
   apply congrArg zy
   apply Fin.ext
   change (corLeft i).rev.rev.val = i.val

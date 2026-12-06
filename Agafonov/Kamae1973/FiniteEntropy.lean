@@ -1,4 +1,6 @@
-import Agafonov.Kamae1973.BlockFamilyDefs
+module
+public import Agafonov.Kamae1973.BlockFamilyDefs
+@[expose] public section
 
 /-!
 # Finite Shannon entropy

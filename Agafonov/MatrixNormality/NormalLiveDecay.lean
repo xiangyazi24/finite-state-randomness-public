@@ -1,13 +1,15 @@
-import Agafonov.MatrixNormality.NormalAlignedBlocks
-import Agafonov.MatrixNormality.StableCapitalGrowth
-import Agafonov.MatrixNormality.WordRiskCompensation
-import Agafonov.MatrixNormality.ComponentLiveInduction
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Agafonov.MatrixNormality.NormalAlignedBlocks
+public import Agafonov.MatrixNormality.StableCapitalGrowth
+public import Agafonov.MatrixNormality.WordRiskCompensation
+public import Agafonov.MatrixNormality.ComponentLiveInduction
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-!
 # Exponential decay of live capital along normal streams
@@ -149,8 +151,8 @@ theorem tSeven_live_aligned_product {q m : ℕ}
                 else (L : ℝ) * Real.log (q : ℝ)) *
               rowLive M u := by
         by_cases hgood : tSevenGoodList M β L (List.ofFn w)
-        · simpa only [if_pos hgood] using hgood u hu
-        · rw [if_neg hgood]
+        · simpa only [ite_eq_left hgood] using hgood u hu
+        · rw [ite_eq_right hgood]
           calc
             rowLive M (Matrix.vecMul u
                 (wordMatrixList M (List.ofFn w))) ≤

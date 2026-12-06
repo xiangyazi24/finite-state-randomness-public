@@ -1,8 +1,10 @@
-import Agafonov.Kamae1973.Statements
-import Mathlib.Probability.ProductMeasure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+module
+public import Agafonov.Kamae1973.Statements
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+@[expose] public section
 
 /-!
 # Bernoulli normality for compact metric alphabets
