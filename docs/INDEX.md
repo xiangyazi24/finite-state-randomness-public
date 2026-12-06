@@ -22,8 +22,6 @@
 | [Affine](../Agafonov/Closing/Affine), [Order](../Agafonov/Closing/Order) | Affine entropy and preservation across finite and infinite affine orders |
 | [Heads](../Agafonov/Closing/Heads) | Adaptive head separation, cycle and semantic selection criteria, blind movement |
 | [Storage and Gibbs](../Agafonov/Closing/StorGibbs) | Queue, two-stack and counter prediction; generic suppression and likelihood convergence |
-| [Holzer supporting modules](../Agafonov/Closing/Holzer), [Holzer machine routines and comparisons](../Agafonov/Closing/Holzer2) | Canonical-address reductions, packed registers, unary hierarchy, defined-time and shortest-distance comparisons |
 | [MOD3](../Agafonov/Closing/ModThree) | Modular counting lower bound and dilution counterexample; [third-party notice](THIRD-PARTY.md) |
-| [MultiheadLanguage](../Agafonov/MultiheadLanguage), [YaoRivest](../Agafonov/YaoRivest), [Holzer](../Agafonov/Holzer) | Multi-head automata for finite words, data-independent trajectories, and complexity classes with and without advice |
 | [Becher](../Agafonov/Becher) | Serial transducers, compression, fairness, and independent normal streams |
 | [DoobSelection](../doob-selection/DoobSelection) | Measure theory for selection with almost-surely infinite output |
