@@ -17,6 +17,7 @@ authors:
 repository-code: "https://github.com/xiangyazi24/finite-state-randomness-public"
 url: "https://github.com/xiangyazi24/finite-state-randomness-public"
 license: Apache-2.0
+doi: 10.5281/zenodo.24908197
 version: 0.1.0
 date-released: 2026-12-06
 keywords:

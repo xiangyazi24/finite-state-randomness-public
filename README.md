@@ -1,5 +1,7 @@
 # Normal Numbers and Finite-State Dimension in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24908197.svg)](https://doi.org/10.5281/zenodo.24908197)
+
 A Lean 4 formalization of normal numbers and finite-state dimension: selection rules that preserve normality, finite-state gambling and its compression and divergence characterizations, Wall's theory of normal numbers, normality and random matrix products, multi-head and pushdown dimension, and finite-state independence of normal sequences. The library is built on Mathlib and has about 430,000 lines of Lean in about 1,930 modules. Every declaration depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`; in particular the library contains no `sorry`.
 
 The paper catalogue gives each result's Lean declaration, module, and hypotheses. [Papers](docs/PAPERS.md) · [Errata](docs/ERRATA.md) · [Proof deviations](docs/DEVIATIONS.md) · [Library index](docs/INDEX.md)
@@ -25,7 +27,19 @@ lake build Agafonov DoobSelection
 
 ## Citation
 
-Cite this library with the metadata in [CITATION.cff](CITATION.cff); GitHub shows it under "Cite this repository".
+To cite the library, use the BibTeX entry below, or the "Cite this repository" button on the GitHub page (from [CITATION.cff](CITATION.cff)). The DOI is the concept DOI of the Zenodo archive: it always resolves to the latest release. Each release also has its own version DOI, listed on the [Zenodo page](https://doi.org/10.5281/zenodo.24908197); cite that one when a result must be tied to an exact version.
+
+```bibtex
+@software{huang2026finitestate,
+  author    = {Huang, Xiang},
+  title     = {Normal Numbers and Finite-State Dimension in {Lean}~4},
+  year      = {2026},
+  version   = {0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24908197},
+  url       = {https://github.com/xiangyazi24/finite-state-randomness-public}
+}
+```
 
 ## License
 
