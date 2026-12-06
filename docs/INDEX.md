@@ -25,3 +25,5 @@
 | [MOD3](../Agafonov/Closing/ModThree) | Modular counting lower bound and dilution counterexample; [third-party notice](THIRD-PARTY.md) |
 | [Becher](../Agafonov/Becher) | Serial transducers, compression, fairness, and independent normal streams |
 | [DoobSelection](../doob-selection/DoobSelection) | Measure theory for selection with almost-surely infinite output |
+| [Holzer](../Agafonov/Holzer), [Migrate](../Agafonov/Closing/Migrate) | Branching programs, head and register machines, and the deterministic machine model used by the dimension and classifier results |
+| [BhvRegular](../Agafonov/Closing/BhvRegular), [Umbrella](../Agafonov/Closing/Umbrella) | Regular-language entropy bounds for finite-state dimension; shared lemmas split out of longer modules |
