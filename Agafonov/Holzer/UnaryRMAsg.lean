@@ -37,8 +37,8 @@ def AsgGood (E : Env R) (l : List (Fin R × Ex R)) : Prop :=
 
 theorem asg_run (E : Env R) : ∀ (l : List (Fin R × Ex R)) (x : Fin R → ℕ),
     AsgGood E l → Ex.Clean E 0 x → asgOk W l x →
-    RunR B W M (asgCmd E l : RMCmd R S) x (asgRun l x)
-  | [], x, _, _, _ => RunR.skip x
+    registerRun B W M (asgCmd E l : RMCmd R S) x (asgRun l x)
+  | [], x, _, _, _ => registerRun.skip x
   | (d, e) :: l, x, hg, hc, hk => by
     have h1 := hg (d, e) (by simp)
     have hg' : AsgGood E l := fun p hp => hg p (by simp [hp])
@@ -46,7 +46,7 @@ theorem asg_run (E : Env R) : ∀ (l : List (Fin R × Ex R)) (x : Fin R → ℕ)
       h1.2.2.1
     have hc' : Ex.Clean E 0 (upd x d (Ex.eval x e)) :=
       Clean.upd_other hc h1.2.2.1 h1.2.2.2.1 h1.2.2.2.2 _
-    exact RunR.seq m1 (asg_run E l _ hg' hc' hk.2)
+    exact registerRun.seq m1 (asg_run E l _ hg' hc' hk.2)
 
 theorem asgRun_cons (d : Fin R) (e : Ex R) (l : List (Fin R × Ex R)) (x : Fin R → ℕ) :
     asgRun ((d, e) :: l) x = asgRun l (upd x d (Ex.eval x e)) := rfl

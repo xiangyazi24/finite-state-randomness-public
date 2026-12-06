@@ -347,13 +347,13 @@ private def Jumped (B W M : ℕ) (a : FarJumpInput n) (s : RMState (Rn n) n) : P
   Rep n W a.gh.Z a.gh.e (B * M) (a.gh.st.jump (B * M) a.tab a.winner) s
 
 private theorem jumpSwitch (B : ℕ) {P : ℕ → ℕ → FarJumpInput n → RMState (Rn n) n → Prop}
-    (sel : Fin (Rn n)) (K : ℕ) (p : (envR n).Plain sel) (hne : rFl n ≠ sel)
+    (sel : Fin (Rn n)) (K : ℕ) (p : (registerEnv n).Plain sel) (hne : rFl n ≠ sel)
     (hP : ∀ W M a s, P W M a s → SelectedJump B W M a s)
     (hW : ∀ W M a s, P W M a s → K ≤ W)
     (hk : ∀ W M a s, P W M a s → s.reg sel < K)
     (branches : ∀ i < K,
       RT B (fun W M a s => P W M a s ∧ s.reg sel = i) (Jumped B)) : RT B P (Jumped B) := by
-  refine RT.mono (RT.switch0 (envR n) (rFl n) sel K
+  refine RT.mono (RT.switch0 (registerEnv n) (rFl n) sel K
     (fun W M a s _ hp => hW W M a s hp) p (plain_fl n) hne (by change 5 ≤ 12; decide)
     ?_ ?_ branches) (fun W M a s _ hp => ⟨hp, hk W M a s hp⟩) (fun _ _ _ _ _ hq => hq)
   · intro W M a s hs hp
@@ -371,7 +371,7 @@ private theorem jumpDirection (B : ℕ) (hB : B.Prime) (hn : 0 < n)
       (Jumped B) := by
   have hh := head.isLt
   let e : Ex (Rn n) := .sub (.reg (rDp n head.val)) (.reg (rDn n head.val))
-  refine RT.ifE0 (envR n) (rFl n) e ?_ (by change 4 ≤ 12; decide) (by change 1 ≤ 12; decide)
+  refine RT.ifE0 (registerEnv n) (rFl n) e ?_ (by change 4 ≤ 12; decide) (by change 1 ≤ 12; decide)
     (plain_fl n) ?_ ?_ ?_ ?_ ?_
   · intro r hr
     simp [e, Ex.regs] at hr

@@ -20,10 +20,10 @@ variable {n : ℕ}
 
 /-- Clean temporaries and the bound `Z` on small registers. -/
 def Bd (n Z : ℕ) (ρ : Fin (Rn n) → ℕ) : Prop :=
-  Ex.Clean (envR n) 0 ρ ∧ ∀ r, SmallReg n r → ρ r ≤ Z
+  Ex.Clean (registerEnv n) 0 ρ ∧ ∀ r, SmallReg n r → ρ r ≤ Z
 
 theorem Bd.upd {Z : ℕ} {ρ : Fin (Rn n) → ℕ} (h : Bd n Z ρ) {d : Fin (Rn n)}
-    (hd : (envR n).Plain d) {v : ℕ} (hv : v ≤ Z) : Bd n Z (upd ρ d v) := by
+    (hd : (registerEnv n).Plain d) {v : ℕ} (hv : v ≤ Z) : Bd n Z (upd ρ d v) := by
   refine ⟨clean_updP h.1 hd v, fun r hr => ?_⟩
   by_cases hrd : r = d
   · subst hrd; simpa using hv

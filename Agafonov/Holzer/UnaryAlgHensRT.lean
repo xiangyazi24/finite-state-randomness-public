@@ -23,8 +23,8 @@ abbrev rDv (n : ℕ) : Fin (Rn n) := rg n 39
 /-- Its inverse modulo the radix. -/
 abbrev rYi (n : ℕ) : Fin (Rn n) := rg n 52
 
-theorem plain_rDv (n : ℕ) : (envR n).Plain (rDv n) := envR_plain (by omega) (Or.inr (by omega))
-theorem plain_rYi (n : ℕ) : (envR n).Plain (rYi n) := envR_plain (by omega) (Or.inr (by omega))
+theorem plain_rDv (n : ℕ) : (registerEnv n).Plain (rDv n) := envR_plain (by omega) (Or.inr (by omega))
+theorem plain_rYi (n : ℕ) : (registerEnv n).Plain (rYi n) := envR_plain (by omega) (Or.inr (by omega))
 
 theorem ne_Lr_rDv (n : ℕ) (i : Fin 12) : rDv n ≠ Lr n i := by
   have hi := i.isLt
@@ -37,7 +37,7 @@ theorem ne_Lr_rYi (n : ℕ) (i : Fin 12) : rYi n ≠ Lr n i := by
 def setHs (n : ℕ) : List (Fin (Rn n) × Ex (Rn n)) :=
   [(Lr n 0, .reg (rWd n)), (Lr n 7, .reg (rDv n)), (Lr n 8, .reg (rYi n)), (Lr n 5, .const 0)]
 
-theorem asgGood_setHs (n : ℕ) : AsgGood (envR n) (setHs n) := by
+theorem asgGood_setHs (n : ℕ) : AsgGood (registerEnv n) (setHs n) := by
   intro p hp
   simp only [setHs, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl <;>
@@ -77,11 +77,11 @@ theorem setHs_ok (W : ℕ) (ρ : Fin (Rn n) → ℕ) (hreg : ∀ i, ρ i ≤ W) 
 
 /-- The command of a Hensel pass on slot `j`. -/
 def hensCmd (n B : ℕ) (wr : Bool) (j : Fin n) : RMCmd (Rn n) n :=
-  .seq (asgCmd (envR n) (setHs n))
-    (pass1 j (Lr n 0) (Lr n 1) (Lr n 3) (asgCmd (envR n) (hCoreR (Lr n) B wr)))
+  .seq (asgCmd (registerEnv n) (setHs n))
+    (pass1 j (Lr n 0) (Lr n 1) (Lr n 3) (asgCmd (registerEnv n) (henselDigitAssignments (Lr n) B wr)))
 
 theorem hens_exec (B W M : ℕ) (wr : Bool) (j : Fin n) (s : RMState (Rn n) n) {w : ℕ}
-    (hcl : Ex.Clean (envR n) 0 s.reg) (hreg : ∀ i, s.reg i ≤ W) (hB : 2 ≤ B) (hw : 0 < w)
+    (hcl : Ex.Clean (registerEnv n) 0 s.reg) (hreg : ∀ i, s.reg i ≤ W) (hB : 2 ≤ B) (hw : 0 < w)
     (hwd : s.reg (rWd n) = w) (hM : M = B ^ (w - 1)) (hx : s.slot j < B ^ w)
     (hD0 : 0 < s.reg (rDv n))
     (hcap : B * s.reg (rDv n) + B * s.reg (rYi n) + s.reg (rDv n) * B + 2 * B +
@@ -93,16 +93,16 @@ theorem hens_exec (B W M : ℕ) (wr : Bool) (j : Fin n) (s : RMState (Rn n) n) {
       s'.slot j = (if wr then ∑ l ∈ range w,
         henq B (s.reg (rDv n)) (s.reg (rYi n)) (fun l => dg B (s.slot j) l) l * B ^ l
         else s.slot j) ∧
-      (∀ j', j' ≠ j → s'.slot j' = s.slot j') ∧ Ex.Clean (envR n) 0 s'.reg ∧
+      (∀ j', j' ≠ j → s'.slot j' = s.slot j') ∧ Ex.Clean (registerEnv n) 0 s'.reg ∧
       (∀ r, (∀ i, r ≠ Lr n i) → s'.reg r = s.reg r) := by
   obtain ⟨e0, e7, e8, e5, ef⟩ := setHs_eval n s.reg
   have hok := setHs_ok W s.reg hreg
-  have m1 := asg_run (B := B) (W := W) (M := M) (S := n) (envR n) (setHs n) s.reg
+  have m1 := asg_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) (setHs n) s.reg
     (asgGood_setHs n) hcl hok
-  have hcl0 : Ex.Clean (envR n) 0 (asgRun (setHs n) s.reg) :=
-    clean_of_frameR (plain_Lr n) hcl ef
+  have hcl0 : Ex.Clean (registerEnv n) 0 (asgRun (setHs n) s.reg) :=
+    clean_of_register_frame (plain_Lr n) hcl ef
   obtain ⟨ρf, hIf, hC, hc0, hfr, hex⟩ := hPass1_exec (S := n) (M := M) (W := W)
-    (envR n) (Lr n) (plain_Lr n) (by rw [envR_D]; omega) B (s.reg (rDv n)) (s.reg (rYi n)) wr hB
+    (registerEnv n) (Lr n) (plain_Lr n) (by rw [envR_D]; omega) B (s.reg (rDv n)) (s.reg (rYi n)) wr hB
     hcap (x := s.slot j) j hw hM hx (asgRun (setHs n) s.reg)
     ⟨hcl0, by rw [e5]; exact hD0, e7, e8⟩ e5 (by rw [e0, hwd]) s.slot rfl
   refine ⟨⟨ρf, upd s.slot j _⟩, RMExec.seq (m1 s.slot) hex, hC, hIf.2.1, ?_, ?_, hIf.1, ?_⟩

@@ -78,7 +78,7 @@ theorem farCheckpoint (B : ℕ) (hB : B.Prime) (hn : 0 < n) : FarSpec n B := by
   · obtain ⟨u, ⟨hu, hkeep⟩, hdu⟩ := hd W M a s₂ hi₂ hrep₂
     obtain ⟨v, ⟨hdef, hbit⟩, hav⟩ := ha W M a u (rm_exec_inv hdu hi₂) ⟨hu, hkeep⟩
     have hnflag : 0 < s₂.reg (rWinNone n) := by rw [hflag]; exact Nat.zero_lt_one
-    exact ⟨v, Or.inl ⟨hdef, hbit, ChkR.stuck he hnear hnone⟩,
+    exact ⟨v, Or.inl ⟨hdef, hbit, CheckpointOutcome.stuck he hnear hnone⟩,
       RMExec.seq he₁ (RMExec.seq he₂ (RMExec.ifZ_nz hnflag (RMExec.seq hdu hav)))⟩
   · let a' : FarJumpInput n := ⟨s₂, a, w⟩
     have hp : FarJumpPre B W M a' := ⟨hrep₂, hb.1, hb.radix_le, farScale hb, hphase, he, hnear,
@@ -86,7 +86,7 @@ theorem farCheckpoint (B : ℕ) (hB : B.Prime) (hn : 0 < n) : FarSpec n B := by
     obtain ⟨u, hr, he₃⟩ := hj W M a' s₂ hi₂ ⟨rfl, hp⟩
     let st := a.st.jump (B * M) t w
     obtain ⟨v, ⟨hrepv, hdef⟩, hev⟩ := hs W M ⟨st, a.e, a.Z⟩ u (rm_exec_inv he₃ hi₂) hr
-    exact ⟨v, Or.inr ⟨hdef, st, ChkR.jump he hnear w hwin, hrepv⟩,
+    exact ⟨v, Or.inr ⟨hdef, st, CheckpointOutcome.jump he hnear w hwin, hrepv⟩,
       RMExec.seq he₁ (RMExec.seq he₂ (RMExec.ifZ_z hflag (RMExec.seq he₃ hev)))⟩
 
 

@@ -17,13 +17,13 @@ open Agafonov.Holzer Agafonov.Holzer.Diag
 variable {n B W M : ℕ}
 
 def anchorCopy (d r : Fin (Rn n)) : RMCmd (Rn n) n :=
-  assign (envR n) d (.reg r)
+  assign (registerEnv n) d (.reg r)
 
 private theorem anchorCopy_run (s : RMState (Rn n) n) {d r : Fin (Rn n)}
-    (hd : (envR n).Plain d) (hr : (envR n).Plain r)
-    (hc : Ex.Clean (envR n) 0 s.reg) (hv : s.reg r ≤ W) :
+    (hd : (registerEnv n).Plain d) (hr : (registerEnv n).Plain r)
+    (hc : Ex.Clean (registerEnv n) 0 s.reg) (hv : s.reg r ≤ W) :
     RMExec B W M (anchorCopy d r) s (s.setReg d (s.reg r)) := by
-  exact (assign_run (B := B) (M := M) (S := n) (envR n) d (.reg r) s.reg
+  exact (assign_run (B := B) (M := M) (S := n) (registerEnv n) d (.reg r) s.reg
     (regsOk_reg _ hr) hv hc (by change 1 ≤ 12; omega) hd.1).exec s.slot
 
 private theorem anchorSet_run (s : RMState (Rn n) n) (r : Fin (Rn n)) (v : ℕ) (hv : v ≤ W) :
@@ -44,7 +44,7 @@ def storeOldAnchor (j : Fin n) : RMCmd (Rn n) n :=
 private theorem storeOldAnchor_run (s : RMState (Rn n) n) (j : Fin n) (right : Bool)
     (hal : s.reg (rAl n) = if right then 1 else 0)
     (he : s.reg (rE n) ≤ B * M) (heW : s.reg (rE n) ≤ W)
-    (hclean : Ex.Clean (envR n) 0 s.reg) :
+    (hclean : Ex.Clean (registerEnv n) 0 s.reg) :
     RMExec B W M (storeOldAnchor j) s
       ((s.setReg (rC n) 0).setSlot j (apos (B * M) right (s.reg (rE n)))) := by
   let k := s.reg (rE n)
@@ -98,7 +98,7 @@ def reanchorCmd (j : Fin n) (right : Bool) : RMCmd (Rn n) n :=
   .seq (anchorCopy (rHd n j.val) (rHd n n)) <|
   .seq (anchorCopy (rHd n n) (rV n)) <|
   .seq (anchorCopy (rE n) (rX n)) <|
-  .seq (setC (rAl n) (if right then 1 else 0)) (clrR (rM n))
+  .seq (setC (rAl n) (if right then 1 else 0)) (clearRegister (rM n))
 
 private theorem near_side {N q x : ℕ} (right : Bool) (hN : 10 * (q + 1) ≤ N)
     (hx : x ≤ N) (hd : markerDistance N right x ≤ 2 * q + 2) :
@@ -152,14 +152,14 @@ theorem reanchorCmd_run {Z e : ℕ} {st : St n} {s : RMState (Rn n) n}
     | true =>
       change 1 ≤ Z
       omega
-  have hc : (envR n).Plain (rC n) := plain_ge (by omega) (by omega)
-  have hp : (envR n).Plain (rV n) := plain_lt (by omega)
-  have pA : (envR n).Plain (rHd n j.val) := plain_arr hj.le (by omega)
-  have pB : (envR n).Plain (rHd n n) := plain_arr le_rfl (by omega)
-  have pE : (envR n).Plain (rE n) := plain_lt (by omega)
-  have pX : (envR n).Plain (rX n) := plain_ge (by omega) (by omega)
-  have pAl : (envR n).Plain (rAl n) := plain_lt (by omega)
-  have pM : (envR n).Plain (rM n) := plain_lt (by omega)
+  have hc : (registerEnv n).Plain (rC n) := plain_ge (by omega) (by omega)
+  have hp : (registerEnv n).Plain (rV n) := plain_lt (by omega)
+  have pA : (registerEnv n).Plain (rHd n j.val) := plain_arr hj.le (by omega)
+  have pB : (registerEnv n).Plain (rHd n n) := plain_arr le_rfl (by omega)
+  have pE : (registerEnv n).Plain (rE n) := plain_lt (by omega)
+  have pX : (registerEnv n).Plain (rX n) := plain_ge (by omega) (by omega)
+  have pAl : (registerEnv n).Plain (rAl n) := plain_lt (by omega)
+  have pM : (registerEnv n).Plain (rM n) := plain_lt (by omega)
   have hstore : RMExec B W M (storeOldAnchor j) s u := by
     have he := (rep_e_lt h).le
     have hr := storeOldAnchor_run (B := B) (W := W) (M := M) s j st.α h.ral
@@ -199,7 +199,7 @@ theorem reanchorCmd_run {Z e : ℕ} {st : St n} {s : RMState (Rn n) n}
     have hr := anchorCopy_run (B := B) (W := W) (M := M) u3 pE pX hu3.hc (by rw [hreadX]; exact hXs.trans hZ)
     rwa [hreadX] at hr
   have hrun5 : RMExec B W M (setC (rAl n) side) u4 u5 := anchorSet_run _ _ _ (hside.trans hZ)
-  have hrun6 : RMExec B W M (clrR (rM n)) u5 out := (clrR_run _ u5.reg).exec u5.slot
+  have hrun6 : RMExec B W M (clearRegister (rM n)) u5 out := (clrR_run _ u5.reg).exec u5.slot
   obtain ⟨hnear, hright, hdist⟩ := near_side right h.hN (h.hI.hx j) hd
   have hI : Inv N (codeTab (n + 1) e) (st.reanchor N j) := h.hI.reanchor h.hN j hnear
   have hframe {r : Fin (Rn n)} (hM : r ≠ rM n) (hAl : r ≠ rAl n) (hE : r ≠ rE n)

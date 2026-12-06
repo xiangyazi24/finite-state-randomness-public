@@ -88,7 +88,7 @@ namespace RT
 variable {S R : ℕ} {α : Type} {B : ℕ} {P Q : ℕ → ℕ → α → RMState R S → Prop}
 
 /-- Pop the lowest digit of slot `j` into register `r`. -/
-theorem popR (j : Fin S) (r : Fin R)
+theorem popLowDigit (j : Fin S) (r : Fin R)
     (hP : ∀ W M a s, RMInv B W M s → P W M a s → s.slot j % B ≤ W)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s →
       Q W M a ((s.setSlot j (s.slot j / B)).setReg r (s.slot j % B))) :
@@ -97,7 +97,7 @@ theorem popR (j : Fin S) (r : Fin R)
     (fun W M a s hs hp => RMExec.popLow (hP W M a s hs hp)) hQ
 
 /-- Add `M` (a digit one at the top) to slot `j`. -/
-theorem pushR (j : Fin S)
+theorem pushTopOne (j : Fin S)
     (hP : ∀ W M a s, RMInv B W M s → P W M a s → s.slot j + M ≤ B * M)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a (s.setSlot j (s.slot j + M))) :
     RT B P Q :=
@@ -105,14 +105,14 @@ theorem pushR (j : Fin S)
     (fun W M a s hs hp => RMExec.pushTop1 (hP W M a s hs hp)) hQ
 
 /-- Decrement a register. -/
-theorem decR (r : Fin R)
+theorem decrementRegister (r : Fin R)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a (s.setReg r (s.reg r - 1))) :
     RT B P Q :=
   RT.ofFun (.dec r) (fun _ _ _ s => s.setReg r (s.reg r - 1))
     (fun _ _ _ s _ _ => RMExec.dec r s) hQ
 
 /-- Increment a register. -/
-theorem incR (r : Fin R)
+theorem incrementRegister (r : Fin R)
     (hP : ∀ W M a s, RMInv B W M s → P W M a s → s.reg r < W)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a (s.setReg r (s.reg r + 1))) :
     RT B P Q :=

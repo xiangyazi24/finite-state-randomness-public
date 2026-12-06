@@ -24,9 +24,9 @@ def nonfinalE (n : ℕ) : Ex (Rn n) :=
 
 /-- Read the table's final bit at the current state and complement it. -/
 def blockBitCmd (n : ℕ) : RMCmd (Rn n) n :=
-  .seq (assign (envR n) (rPos n) (finPosE n)) <|
-    .seq (shrCmd (envR n) (rE0 n) (rPos n) (rX n) (rC n))
-      (assign (envR n) (rAccept n) (nonfinalE n))
+  .seq (assign (registerEnv n) (rPos n) (finPosE n)) <|
+    .seq (shrCmd (registerEnv n) (rE0 n) (rPos n) (rX n) (rC n))
+      (assign (registerEnv n) (rAccept n) (nonfinalE n))
 
 theorem blockBit_run {B W M : ℕ} (a : Gh n) (s : RMState (Rn n) n)
     (hrep : Rep n W a.Z a.e (B * M) a.st s) :
@@ -43,11 +43,11 @@ theorem blockBit_run {B W M : ℕ} (a : Gh n) (s : RMState (Rn n) n)
   rw [hrep.re0] at hcap
   have hE : a.e ≤ W := hcap.trans hZW
   have hc := hrep.good.hc
-  have pp : (envR n).Plain (rPos n) := plain_ge (by omega) (by omega)
-  have px : (envR n).Plain (rX n) := plain_ge (by omega) (by omega)
-  have pc : (envR n).Plain (rC n) := plain_ge (by omega) (by omega)
-  have hrun : RunR B W M (assign (envR n) (rPos n) (finPosE n) : RMCmd (Rn n) n) s.reg u := by
-    have hr : (envR n).RegsOk (finPosE n) := by
+  have pp : (registerEnv n).Plain (rPos n) := plain_ge (by omega) (by omega)
+  have px : (registerEnv n).Plain (rX n) := plain_ge (by omega) (by omega)
+  have pc : (registerEnv n).Plain (rC n) := plain_ge (by omega) (by omega)
+  have hrun : registerRun B W M (assign (registerEnv n) (rPos n) (finPosE n) : RMCmd (Rn n) n) s.reg u := by
+    have hr : (registerEnv n).RegsOk (finPosE n) := by
       intro r h
       simp [finPosE, Ex.regs] at h
       rcases h with rfl | rfl <;> exact plain_lt (by omega)
@@ -55,14 +55,14 @@ theorem blockBit_run {B W M : ℕ} (a : Gh n) (s : RMState (Rn n) n)
       simp only [finPosE, Ex.ok, Ex.eval, hrep.rq, hrep.rs]
       omega
     simpa only [finPosE, Ex.eval, hrep.rq, hrep.rs, idx, u] using
-      (assign_run (B := B) (M := M) (S := n) (envR n) (rPos n) (finPosE n) s.reg
+      (assign_run (B := B) (M := M) (S := n) (registerEnv n) (rPos n) (finPosE n) s.reg
         hr hok hc (by change 4 ≤ 12; omega) pp.1)
   have hu := clean_updP hc pp idx
   have hcode : u (rE0 n) = a.e := by
     simpa (disch := omega) [u, Function.update_apply, Agafonov.Holzer.rg_eq_iff] using hrep.re0
   have hpos : u (rPos n) = idx := Function.update_self ..
-  have hshift : RunR B W M (shrCmd (envR n) (rE0 n) (rPos n) (rX n) (rC n) : RMCmd (Rn n) n) u v := by
-    simpa only [v, hcode, hpos] using (shr_run (B := B) (W := W) (M := M) (S := n) (envR n)
+  have hshift : registerRun B W M (shrCmd (registerEnv n) (rE0 n) (rPos n) (rX n) (rC n) : RMCmd (Rn n) n) u v := by
+    simpa only [v, hcode, hpos] using (shr_run (B := B) (W := W) (M := M) (S := n) (registerEnv n)
       (rE0 n) (rPos n) (rX n) (rC n) (plain_lt (by omega)) pp px pc
       (rg_ne (by omega) (by omega) (by omega)) (rg_ne (by omega) (by omega) (by omega))
       (rg_ne (by omega) (by omega) (by omega)) (rg_ne (by omega) (by omega) (by omega))
@@ -70,14 +70,14 @@ theorem blockBit_run {B W M : ℕ} (a : Gh n) (s : RMState (Rn n) n)
   have hv := clean_updP (clean_updP hu px (a.e / 2 ^ idx)) pc 0
   have hx : v (rX n) = a.e / 2 ^ idx := by
     simp (disch := omega) [v, Function.update_apply, Agafonov.Holzer.rg_eq_iff]
-  have hr : (envR n).RegsOk (nonfinalE n) := by simpa [Env.RegsOk, nonfinalE, Ex.regs] using px
+  have hr : (registerEnv n).RegsOk (nonfinalE n) := by simpa [Env.RegsOk, nonfinalE, Ex.regs] using px
   have hok : Ex.ok W v (nonfinalE n) := by
     simp only [nonfinalE, Ex.ok, Ex.eval, hx]
     have := Nat.div_le_self a.e (2 ^ idx)
     omega
-  have hw := assign_run (B := B) (W := W) (M := M) (S := n) (envR n) (rAccept n) (nonfinalE n) v
+  have hw := assign_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) (rAccept n) (nonfinalE n) v
     hr hok hv (by change 5 ≤ 12; omega) (plain_ge (by omega) (by omega)).1
-  refine ⟨_, (RunR.seq hrun (RunR.seq hshift hw)).exec s.slot, ?_, ?_⟩
+  refine ⟨_, (registerRun.seq hrun (registerRun.seq hshift hw)).exec s.slot, ?_, ?_⟩
   · simp (disch := omega) [u, v, Function.update_apply, Agafonov.Holzer.rg_eq_iff]
   · change Function.update v (rAccept n) _ (rAccept n) = _
     rw [Function.update_self]

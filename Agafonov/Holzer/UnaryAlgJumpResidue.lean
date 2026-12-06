@@ -67,7 +67,7 @@ theorem jumpSlotResidues (B : ℕ) (j : Fin n) :
         s.reg (rJumpSlotMod n) = a.entry.slot j % a.entry.reg (rDv n) ∧
         s.reg (rJumpEndMod n) = B ^ W % a.entry.reg (rDv n)) := by
   have hRn : Rn n = 80 + 8 * (n + 1) := rfl
-  let E := envR n
+  let E := registerEnv n
   let fromCarry : Ex (Rn n) := .reg (Lr n 5)
   let fromDivisor : Ex (Rn n) := .reg (rDv n)
   have hrC := regsOk_reg E (plain_Lr n 5)

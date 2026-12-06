@@ -29,16 +29,16 @@ def paddedHalvingsE (n : ℕ) : Ex (Rn n) :=
     (.add (.add p (.const 2)) (.add p (.mul (.mul p (.const (3 ^ (n + 1)))) row)))
 
 def paddedQuotientCmd (n : ℕ) : RMCmd (Rn n) n :=
-  .seq (assign (envR n) (rP2 n) (paddedStatesE n)) <|
-  .seq (assign (envR n) (rP2 n) (paddedHalvingsE n)) <|
-  .seq (shrCmd (envR n) (rWd n) (rP2 n) (rX n) (rC n)) (clrR (rP2 n))
+  .seq (assign (registerEnv n) (rP2 n) (paddedStatesE n)) <|
+  .seq (assign (registerEnv n) (rP2 n) (paddedHalvingsE n)) <|
+  .seq (shrCmd (registerEnv n) (rWd n) (rP2 n) (rX n) (rC n)) (clearRegister (rP2 n))
 
 /-- On an original loop entry, check the extra cutoff for positive-state codes. -/
 def paddedGate (n B : ℕ) (c : RMCmd (Rn n) n) : RMCmd (Rn n) n :=
   .ifZ (rQ n) c <|
     .seq (paddedQuotientCmd n) <|
     .seq (cmpCScan (rX n) .skip (.inc (rAccept n)) (.inc (rAccept n)) (initScale n B ^ 12)) <|
-    .ifZ (rAccept n) .skip (.seq (clrR (rAccept n)) c)
+    .ifZ (rAccept n) .skip (.seq (clearRegister (rAccept n)) c)
 
 /-- Decode the input and run the continuation exactly at padded-eligible widths. -/
 def paddedInitCmd (n B : ℕ) (c : RMCmd (Rn n) n) : RMCmd (Rn n) n :=
@@ -70,7 +70,7 @@ theorem startScalar_zero (w e i : ℕ) (hi : i < 80)
       exact ih (by omega)
   exact hz (n + 1) le_rfl
 
-theorem startClean (n w e : ℕ) : Ex.Clean (envR n) 0 (startRM n w e).reg := by
+theorem startClean (n w e : ℕ) : Ex.Clean (registerEnv n) 0 (startRM n w e).reg := by
   refine ⟨?_, ?_, ?_⟩
   · exact startScalar_zero w e 22 (by omega) (by omega) (by omega) (by omega) (by omega)
   · exact startScalar_zero w e 23 (by omega) (by omega) (by omega) (by omega) (by omega)
@@ -132,31 +132,31 @@ private theorem paddedQuotient_run (e : ℕ) (hW : 2 ≤ W) (he : 0 < e)
   have hpPos : 0 < p := by
     dsimp [p, totalStateCount]
     omega
-  have hP : (envR n).Plain (rP2 n) := plain_ge (by omega) (by omega)
-  have hX : (envR n).Plain (rX n) := plain_ge (by omega) (by omega)
-  have hC : (envR n).Plain (rC n) := plain_ge (by omega) (by omega)
-  have hWP : (envR n).Plain (rWd n) := plain_lt (by omega)
-  have hclean : Ex.Clean (envR n) 0 ρ := startClean n W e
+  have hP : (registerEnv n).Plain (rP2 n) := plain_ge (by omega) (by omega)
+  have hX : (registerEnv n).Plain (rX n) := plain_ge (by omega) (by omega)
+  have hC : (registerEnv n).Plain (rC n) := plain_ge (by omega) (by omega)
+  have hWP : (registerEnv n).Plain (rWd n) := plain_lt (by omega)
+  have hclean : Ex.Clean (registerEnv n) 0 ρ := startClean n W e
   have hcount : ρ (rQ n) = codeQ e := startRM_count n W e
-  have hregStates : (envR n).RegsOk (paddedStatesE n) := by
+  have hregStates : (registerEnv n).RegsOk (paddedStatesE n) := by
     intro r hr
     have h : r = rQ n := by simpa [paddedStatesE, Ex.regs] using hr
     rw [h]
     exact plain_lt (by omega)
-  have hregHalvings : (envR n).RegsOk (paddedHalvingsE n) := by
+  have hregHalvings : (registerEnv n).RegsOk (paddedHalvingsE n) := by
     intro r hr
     have h : r = rP2 n := by simpa [paddedHalvingsE, Ex.regs] using hr
     rw [h]
     exact hP
   have hqp : ρp (rP2 n) = p := Function.update_self _ _ _
-  have ha : RunR B W M (assign (envR n) (rP2 n) (paddedStatesE n) : RMCmd (Rn n) n)
+  have ha : registerRun B W M (assign (registerEnv n) (rP2 n) (paddedStatesE n) : RMCmd (Rn n) n)
       ρ ρp := by
-    have h := assign_run (B := B) (M := M) (S := n) (envR n) (rP2 n) (paddedStatesE n) ρ
+    have h := assign_run (B := B) (M := M) (S := n) (registerEnv n) (rP2 n) (paddedStatesE n) ρ
       hregStates (paddedStates_ok hcount hp) hclean (by change 6 ≤ 12; omega) hP.1
     simpa only [ρp, paddedStatesE, Ex.eval, hcount, p, totalStateCount] using h
-  have hb : RunR B W M (assign (envR n) (rP2 n) (paddedHalvingsE n) : RMCmd (Rn n) n)
+  have hb : registerRun B W M (assign (registerEnv n) (rP2 n) (paddedHalvingsE n) : RMCmd (Rn n) n)
       ρp ρL := by
-    have h := assign_run (B := B) (M := M) (S := n) (envR n) (rP2 n) (paddedHalvingsE n) ρp
+    have h := assign_run (B := B) (M := M) (S := n) (registerEnv n) (rP2 n) (paddedHalvingsE n) ρp
       hregHalvings (paddedHalvings_ok hqp hpPos hL) (clean_updP hclean hP p)
       (by change 8 ≤ 12; omega) hP.1
     simpa only [ρp, ρL, Function.update_idem, Function.update_self, paddedHalvingsE, Ex.eval,
@@ -166,9 +166,9 @@ private theorem paddedQuotient_run (e : ℕ) (hW : 2 ≤ W) (he : 0 < e)
       Function.update_of_ne (rg_ne (by omega) (by omega) (by omega))]
     exact startRM_width n W e
   have hlength : ρL (rP2 n) = L := Function.update_self _ _ _
-  have hshift : RunR B W M (shrCmd (envR n) (rWd n) (rP2 n) (rX n) (rC n) : RMCmd (Rn n) n)
+  have hshift : registerRun B W M (shrCmd (registerEnv n) (rWd n) (rP2 n) (rX n) (rC n) : RMCmd (Rn n) n)
       ρL ρq := by
-    have h := shr_run (B := B) (M := M) (S := n) (envR n) (rWd n) (rP2 n) (rX n) (rC n)
+    have h := shr_run (B := B) (M := M) (S := n) (registerEnv n) (rWd n) (rP2 n) (rX n) (rC n)
       hWP hP hX hC
       (rg_ne (by omega) (by omega) (by omega)) (rg_ne (by omega) (by omega) (by omega))
       (rg_ne (by omega) (by omega) (by omega)) (rg_ne (by omega) (by omega) (by omega))
@@ -198,10 +198,10 @@ private theorem paddedQuotient_run (e : ℕ) (hW : 2 ≤ W) (he : 0 < e)
         · subst r
           simp only [Function.update_self]
         · simp only [ρL, Function.update_of_ne hp', Function.update_of_ne hx']
-  have hclear : RunR B W M (clrR (rP2 n) : RMCmd (Rn n) n) ρq
+  have hclear : registerRun B W M (clearRegister (rP2 n) : RMCmd (Rn n) n) ρq
       (Function.update ρ (rX n) (W / 2 ^ L)) :=
     Ex.RunR_of_eq (clrR_run (rP2 n) ρq) hrestore
-  exact (RunR.seq ha (RunR.seq hb (RunR.seq hshift hclear))).exec s.slot
+  exact (registerRun.seq ha (registerRun.seq hb (registerRun.seq hshift hclear))).exec s.slot
 
 /-- The padded gate tests the cutoff without changing the continuation's start state.
 On rejection it returns the original start state with its zero acceptance flag. -/
@@ -237,15 +237,15 @@ theorem paddedGate_run (c : RMCmd (Rn n) n) (e : ℕ) (hW : 2 ≤ W) (he : 0 < e
     have hfinish : ∃ t, (if paddedCutoff n B e ≤ W then Q t else t = s) ∧
         RMExec B W M
           (.seq (cmpCScan (rX n) .skip (.inc (rAccept n)) (.inc (rAccept n)) limit)
-            (.ifZ (rAccept n) .skip (.seq (clrR (rAccept n)) c))) shifted t := by
+            (.ifZ (rAccept n) .skip (.seq (clearRegister (rAccept n)) c))) shifted t := by
       by_cases hg : paddedCutoff n B e ≤ W
       · have hlt : ¬ shifted.reg (rX n) < limit := by
           rw [hx, not_lt]
           exact htest.mp hg
-        have hinc : RunR B W M (.inc (rAccept n) : RMCmd (Rn n) n) s.reg
+        have hinc : registerRun B W M (.inc (rAccept n) : RMCmd (Rn n) n) s.reg
             (s.setReg (rAccept n) 1).reg := by
           simpa only [RMState.setReg, hazero, Nat.zero_add] using
-            (RunR.inc (B := B) (W := W) (M := M) (S := n) (r := rAccept n) (x := s.reg)
+            (registerRun.inc (B := B) (W := W) (M := M) (S := n) (r := rAccept n) (x := s.reg)
               (by rw [hazero]; omega))
         have hcmp := cmpCScan_run (B := B) (W := W) (M := M) (S := n)
           (rX n) .skip (.inc (rAccept n)) (.inc (rAccept n))
@@ -269,7 +269,7 @@ theorem paddedGate_run (c : RMCmd (Rn n) n) (e : ℕ) (hW : 2 ≤ W) (he : 0 < e
         have hcmp := cmpCScan_run (B := B) (W := W) (M := M) (S := n)
           (rX n) .skip (.inc (rAccept n)) (.inc (rAccept n)) limit shifted.reg s.reg (by
             rw [ite_eq_left hlt, hrestore]
-            exact RunR.skip _)
+            exact registerRun.skip _)
         exact ⟨s, by simp only [ite_eq_right hg], RMExec.seq (hcmp.exec s.slot)
           (RMExec.ifZ_z hazero (RMExec.skip _))⟩
     obtain ⟨t, ht, htail⟩ := hfinish

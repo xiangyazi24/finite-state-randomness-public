@@ -125,7 +125,7 @@ theorem gStep (E : Env R) (L : Fin 7 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (hD
     (hcap : p1 * B + p2 * B + K * B + m1 * B + m2 * B + 2 * B + 2 * K ≤ W)
     (ρ' : Fin R → ℕ) (hcl : Ex.Clean E 0 ρ') (ha : ρ' (L 1) < B) (hb : ρ' (L 2) < B)
     (hc : ρ' (L 5) ≤ 2 * K) :
-    RunR B W M (asgCmd E (gCore L B K p1 m1 p2 m2 wr) : RMCmd R S) ρ'
+    registerRun B W M (asgCmd E (gCore L B K p1 m1 p2 m2 wr) : RMCmd R S) ρ'
       (asgRun (gCore L B K p1 m1 p2 m2 wr) ρ') ∧
     asgRun (gCore L B K p1 m1 p2 m2 wr) ρ' (L 5) =
       gE B K p1 m1 p2 m2 (ρ' (L 1)) (ρ' (L 2)) (ρ' (L 5)) / B ∧

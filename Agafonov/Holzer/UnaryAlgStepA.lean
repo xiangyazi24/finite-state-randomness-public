@@ -35,10 +35,10 @@ abbrev rDp (n h : ℕ) : Fin (Rn n) := rg n (80 + 8 * h + 5)
 /-- Negative part of the drift of head `h`. -/
 abbrev rDn (n h : ℕ) : Fin (Rn n) := rg n (80 + 8 * h + 6)
 
-theorem plain_arr {n h c : ℕ} (hh : h ≤ n) (hc : c < 8) : (envR n).Plain (rg n (80 + 8 * h + c)) :=
+theorem plain_arr {n h c : ℕ} (hh : h ≤ n) (hc : c < 8) : (registerEnv n).Plain (rg n (80 + 8 * h + c)) :=
   plain_ge (by omega) (by omega)
 
-theorem plain_fl (n : ℕ) : (envR n).Plain (rFl n) := plain_ge (by omega) (by omega)
+theorem plain_fl (n : ℕ) : (registerEnv n).Plain (rFl n) := plain_ge (by omega) (by omega)
 
 /-- The twelve scratch registers of the affine passes. -/
 def Lr (n : ℕ) : Fin 12 ↪ Fin (Rn n) :=
@@ -49,7 +49,7 @@ def Lr (n : ℕ) : Fin 12 ↪ Fin (Rn n) :=
 
 theorem Lr_def (n : ℕ) (i : Fin 12) : Lr n i = rg n (40 + i.val) := rfl
 
-theorem plain_Lr (n : ℕ) (i : Fin 12) : (envR n).Plain (Lr n i) := by
+theorem plain_Lr (n : ℕ) (i : Fin 12) : (registerEnv n).Plain (Lr n i) := by
   have hi := i.isLt
   exact plain_ge (by omega) (by omega)
 
@@ -74,7 +74,7 @@ theorem smallReg_rg {n i : ℕ} (hi : i < 80 + 8 * (n + 1)) (hWd : i ≠ 6) (hPo
 /-- The global register invariant: clean temporaries, a bound `Z` on small registers, and a zero
 flag register. -/
 structure Good (n W Z : ℕ) (ρ : Fin (Rn n) → ℕ) : Prop where
-  hc : Ex.Clean (envR n) 0 ρ
+  hc : Ex.Clean (registerEnv n) 0 ρ
   hZ : 4 ≤ Z
   hW : Z ^ 6 ≤ W
   hb : ∀ r, SmallReg n r → ρ r ≤ Z
@@ -91,7 +91,7 @@ theorem rPos_ne_Lr (n : ℕ) (i : Fin 12) : rPos n ≠ Lr n i := by
   exact rg_ne (by omega) (by omega) (by omega)
 
 theorem Good.upd {n W Z : ℕ} {ρ : Fin (Rn n) → ℕ} (h : Good n W Z ρ) {d : Fin (Rn n)}
-    (hd : (envR n).Plain d) (hdf : d ≠ rFl n) {v : ℕ} (hv : v ≤ Z) : Good n W Z (upd ρ d v) := by
+    (hd : (registerEnv n).Plain d) (hdf : d ≠ rFl n) {v : ℕ} (hv : v ≤ Z) : Good n W Z (upd ρ d v) := by
   refine ⟨clean_updP h.hc hd v, h.hZ, h.hW, fun r hr => ?_, ?_⟩
   · by_cases hrd : r = d
     · subst hrd; simpa using hv
@@ -115,14 +115,14 @@ namespace RT
 variable {S : ℕ} {α : Type} {B : ℕ} {P Q : ℕ → ℕ → α → RMState (Rn n) S → Prop}
 
 /-- Safe assignment of an arithmetic expression whose registers are bounded by `Z`. -/
-theorem asgG (Zf : α → ℕ) (d : Fin (Rn n)) (e : Ex (Rn n)) (hr : (envR n).RegsOk e)
-    (hD : Ex.dep e ≤ 12) (hd : (envR n).Plain d) (hpo : Ex.po e ≤ 6)
+theorem asgG (Zf : α → ℕ) (d : Fin (Rn n)) (e : Ex (Rn n)) (hr : (registerEnv n).RegsOk e)
+    (hD : Ex.dep e ≤ 12) (hd : (registerEnv n).Plain d) (hpo : Ex.po e ≤ 6)
     (hnp : ∀ r ∈ e.regs, SmallReg n r)
     (hP : ∀ W M a s, RMInv B W M s → P W M a s →
       Good n W (Zf a) s.reg ∧ Ex.cle (Zf a) e ∧ Ex.dpos s.reg e)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a (s.setReg d (Ex.eval s.reg e))) :
     RT B P Q := by
-  refine RT.assign (envR n) d e hr hD hd.1 (fun W M a s hs hp => ?_) hQ
+  refine RT.assign (registerEnv n) d e hr hD hd.1 (fun W M a s hs hp => ?_) hQ
   obtain ⟨hg, hc, hdp⟩ := hP W M a s hs hp
   refine ⟨hg.hc, Ex.ok_of_po (by have := hg.hZ; omega) (fun r hr' => hg.hb r (hnp r hr')) hc hdp
     (le_trans (Nat.pow_le_pow_right (by have := hg.hZ; omega) hpo) hg.hW)⟩
@@ -130,18 +130,18 @@ theorem asgG (Zf : α → ℕ) (d : Fin (Rn n)) (e : Ex (Rn n)) (hr : (envR n).R
 /-- `dst := arr[idx]` for an array of registers `src 0 .. src (K - 1)`. -/
 theorem gather (d idx dst : Fin (Rn n)) (src : ℕ → Fin (Rn n)) (K : ℕ)
     (hK : ∀ W M a s, RMInv B W M s → P W M a s → K ≤ W)
-    (pidx : (envR n).Plain idx) (pd : (envR n).Plain d) (pdst : (envR n).Plain dst)
-    (hdi : d ≠ idx) (psrc : ∀ i < K, (envR n).Plain (src i))
-    (hP : ∀ W M a s, RMInv B W M s → P W M a s → Ex.Clean (envR n) 0 s.reg)
+    (pidx : (registerEnv n).Plain idx) (pd : (registerEnv n).Plain d) (pdst : (registerEnv n).Plain dst)
+    (hdi : d ≠ idx) (psrc : ∀ i < K, (registerEnv n).Plain (src i))
+    (hP : ∀ W M a s, RMInv B W M s → P W M a s → Ex.Clean (registerEnv n) 0 s.reg)
     (hd0 : ∀ W M a s, RMInv B W M s → P W M a s → s.reg d = 0)
     (hidx : ∀ W M a s, RMInv B W M s → P W M a s → s.reg idx < K)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s →
       Q W M a (s.setReg dst (s.reg (src (s.reg idx))))) :
     RT B P Q := by
-  have hD : 5 ≤ (envR n).D := by show 5 ≤ 12; omega
-  have hsw := RT.switch0 (P := P) (Q := Q) (envR n) d idx K hK pidx pd hdi hD hP hd0
+  have hD : 5 ≤ (registerEnv n).D := by show 5 ≤ 12; omega
+  have hsw := RT.switch0 (P := P) (Q := Q) (registerEnv n) d idx K hK pidx pd hdi hD hP hd0
     (fun i hi => by
-      refine RT.assign (envR n) dst (.reg (src i)) ?_ (by simp [Ex.dep]; omega) pdst.1
+      refine RT.assign (registerEnv n) dst (.reg (src i)) ?_ (by simp [Ex.dep]; omega) pdst.1
         (fun W M a s hs hp => ⟨hP W M a s hs hp.1, hs.1 _⟩) (fun W M a s hs hp => ?_)
       · intro r hr
         simp [Ex.regs] at hr
@@ -156,18 +156,18 @@ theorem gather (d idx dst : Fin (Rn n)) (src : ℕ → Fin (Rn n)) (K : ℕ)
 /-- `arr[idx] := val` for an array of registers `arr 0 .. arr (K - 1)`. -/
 theorem scatter (d idx val : Fin (Rn n)) (arr : ℕ → Fin (Rn n)) (K : ℕ)
     (hK : ∀ W M a s, RMInv B W M s → P W M a s → K ≤ W)
-    (pidx : (envR n).Plain idx) (pd : (envR n).Plain d) (pval : (envR n).Plain val)
-    (hdi : d ≠ idx) (parr : ∀ i < K, (envR n).Plain (arr i))
-    (hP : ∀ W M a s, RMInv B W M s → P W M a s → Ex.Clean (envR n) 0 s.reg)
+    (pidx : (registerEnv n).Plain idx) (pd : (registerEnv n).Plain d) (pval : (registerEnv n).Plain val)
+    (hdi : d ≠ idx) (parr : ∀ i < K, (registerEnv n).Plain (arr i))
+    (hP : ∀ W M a s, RMInv B W M s → P W M a s → Ex.Clean (registerEnv n) 0 s.reg)
     (hd0 : ∀ W M a s, RMInv B W M s → P W M a s → s.reg d = 0)
     (hidx : ∀ W M a s, RMInv B W M s → P W M a s → s.reg idx < K)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s →
       Q W M a (s.setReg (arr (s.reg idx)) (s.reg val))) :
     RT B P Q := by
-  have hD : 5 ≤ (envR n).D := by show 5 ≤ 12; omega
-  have hsw := RT.switch0 (P := P) (Q := Q) (envR n) d idx K hK pidx pd hdi hD hP hd0
+  have hD : 5 ≤ (registerEnv n).D := by show 5 ≤ 12; omega
+  have hsw := RT.switch0 (P := P) (Q := Q) (registerEnv n) d idx K hK pidx pd hdi hD hP hd0
     (fun i hi => by
-      refine RT.assign (envR n) (arr i) (.reg val) ?_ (by simp [Ex.dep]; omega) (parr i hi).1
+      refine RT.assign (registerEnv n) (arr i) (.reg val) ?_ (by simp [Ex.dep]; omega) (parr i hi).1
         (fun W M a s hs hp => ⟨hP W M a s hs hp.1, hs.1 _⟩) (fun W M a s hs hp => ?_)
       · intro r hr
         simp [Ex.regs] at hr

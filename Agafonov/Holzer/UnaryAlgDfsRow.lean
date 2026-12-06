@@ -89,7 +89,7 @@ theorem lookup_preserves {a : LkG n} {r : Fin (Rn n)} (hr : ¬ LookupWrites n r)
   exact hG (n + 1) le_rfl
 
 private theorem lookup_writes_plain {r : Fin (Rn n)} (hr : LookupWrites n r) :
-    (envR n).Plain r := by
+    (registerEnv n).Plain r := by
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | ⟨h, hh, rfl⟩
   · exact plain_ge (by omega) (by omega)
   · exact plain_ge (by omega) (by omega)
@@ -100,8 +100,8 @@ private theorem lookup_writes_plain {r : Fin (Rn n)} (hr : LookupWrites n r) :
   · exact plain_lt (by omega)
   · exact plain_ge (by omega) (by omega)
 
-private theorem lookup_clean {a : LkG n} (ha : Ex.Clean (envR n) 0 a.1) :
-    Ex.Clean (envR n) 0 (lkF a) := by
+private theorem lookup_clean {a : LkG n} (ha : Ex.Clean (registerEnv n) 0 a.1) :
+    Ex.Clean (registerEnv n) 0 (lkF a) := by
   refine ⟨?_, ?_, fun i hi hiD => ?_⟩
   · rw [lookup_preserves (fun h => (lookup_writes_plain h).2.1 rfl)]
     exact ha.1
@@ -140,8 +140,8 @@ def eval (Z : ℕ) : RowCalc n → (Fin (Rn n) → ℕ) → (Fin (Rn n) → ℕ)
 def Safe (W Z : ℕ) : RowCalc n → (Fin (Rn n) → ℕ) → Prop
   | .skip, _ => True
   | .seq c d, ρ => Safe W Z c ρ ∧ Safe W Z d (eval Z c ρ)
-  | .set dst e, ρ => (envR n).Plain dst ∧ (envR n).RegsOk e ∧
-      Ex.dep e ≤ (envR n).D ∧ Ex.ok W ρ e
+  | .set dst e, ρ => (registerEnv n).Plain dst ∧ (registerEnv n).RegsOk e ∧
+      Ex.dep e ≤ (registerEnv n).D ∧ Ex.ok W ρ e
   | .ifZ test yes no, ρ => if ρ test = 0 then Safe W Z yes ρ else Safe W Z no ρ
   | .lookup, ρ => LkH n W (ρ, Z)
   | .shift, _ => 2 ≤ W
@@ -150,10 +150,10 @@ def Safe (W Z : ℕ) : RowCalc n → (Fin (Rn n) → ℕ) → Prop
 def compile (lookupCmd : RMCmd (Rn n) n) : RowCalc n → RMCmd (Rn n) n
   | .skip => .skip
   | .seq c d => .seq (compile lookupCmd c) (compile lookupCmd d)
-  | .set dst e => assign (envR n) dst e
+  | .set dst e => assign (registerEnv n) dst e
   | .ifZ test yes no => .ifZ test (compile lookupCmd yes) (compile lookupCmd no)
   | .lookup => lookupCmd
-  | .shift => shrCmd (envR n) (rE0 n) (rPos n) (rX n) (rC n)
+  | .shift => shrCmd (registerEnv n) (rE0 n) (rPos n) (rX n) (rC n)
 
 /-- Registers a row calculation may change. -/
 def Writes (r : Fin (Rn n)) : RowCalc n → Prop
@@ -185,8 +185,8 @@ theorem eval_preserves (Z : ℕ) (c : RowCalc n) (ρ : Fin (Rn n) → ℕ)
       simp only [eval, shiftRegs, Function.update_of_ne hx, Function.update_of_ne hc]
 
 theorem eval_clean {W Z : ℕ} (c : RowCalc n) (ρ : Fin (Rn n) → ℕ)
-    (hc : Ex.Clean (envR n) 0 ρ) (hs : Safe W Z c ρ) :
-    Ex.Clean (envR n) 0 (eval Z c ρ) := by
+    (hc : Ex.Clean (registerEnv n) 0 ρ) (hs : Safe W Z c ρ) :
+    Ex.Clean (registerEnv n) 0 (eval Z c ρ) := by
   induction c generalizing ρ with
   | skip => exact hc
   | seq c d hc' hd => exact hd _ (hc' _ hc hs.1) hs.2
@@ -208,7 +208,7 @@ theorem compile_exec {B : ℕ} {lookupCmd : RMCmd (Rn n) n}
       RMExec B W M lookupCmd ⟨a.1, sl⟩ ⟨lkF a, sl⟩)
     {W M Z : ℕ} (c : RowCalc n) (ρ : Fin (Rn n) → ℕ) (sl : Fin n → ℕ)
     (hi : RMInv B W M (⟨ρ, sl⟩ : RMState (Rn n) n))
-    (hc : Ex.Clean (envR n) 0 ρ) (hs : Safe W Z c ρ) :
+    (hc : Ex.Clean (registerEnv n) 0 ρ) (hs : Safe W Z c ρ) :
     RMExec B W M (compile lookupCmd c) ⟨ρ, sl⟩ ⟨eval Z c ρ, sl⟩ := by
   induction c generalizing ρ with
   | skip => exact RMExec.skip _
@@ -216,7 +216,7 @@ theorem compile_exec {B : ℕ} {lookupCmd : RMCmd (Rn n) n}
       have hr := hc' ρ hi hc hs.1
       exact RMExec.seq hr (hd _ (rm_exec_inv hr hi) (eval_clean c ρ hc hs.1) hs.2)
   | set dst e =>
-      exact (assign_run (B := B) (W := W) (M := M) (S := n) (envR n) dst e ρ
+      exact (assign_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) dst e ρ
         hs.2.1 hs.2.2.2 hc hs.2.2.1 hs.1.1) sl
   | ifZ test yes no hy hn =>
       by_cases hz : ρ test = 0
@@ -227,7 +227,7 @@ theorem compile_exec {B : ℕ} {lookupCmd : RMCmd (Rn n) n}
           (hn _ hi hc (by simpa only [Safe, ite_eq_right hz] using hs))
   | lookup => exact hlookup W M (ρ, Z) sl hi hs
   | shift =>
-      exact shr_run (B := B) (W := W) (M := M) (S := n) (envR n) (rE0 n) (rPos n)
+      exact shr_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) (rE0 n) (rPos n)
         (rX n) (rC n) (plain_lt (by omega)) (plain_ge (by omega) (by omega))
         (plain_ge (by omega) (by omega)) (plain_ge (by omega) (by omega))
         (rg_ne (by omega) (by omega) (by omega)) (rg_ne (by omega) (by omega) (by omega))
@@ -512,7 +512,7 @@ theorem dfsRow_preserves (Z : ℕ) (ρ : Fin (Rn n) → ℕ) {r : Fin (Rn n)}
 arithmetic and source lookups are bounded. -/
 theorem dfsRow_exec (n B : ℕ) : ∃ cmd : RMCmd (Rn n) n,
     ∀ W M Z (ρ : Fin (Rn n) → ℕ) (sl : Fin n → ℕ),
-    RMInv B W M (⟨ρ, sl⟩ : RMState (Rn n) n) → Ex.Clean (envR n) 0 ρ →
+    RMInv B W M (⟨ρ, sl⟩ : RMState (Rn n) n) → Ex.Clean (registerEnv n) 0 ρ →
     RowCalc.Safe W Z dfsRow ρ →
     RMExec B W M cmd ⟨ρ, sl⟩ ⟨RowCalc.eval Z dfsRow ρ, sl⟩ := by
   obtain ⟨lookupCmd, hlookup⟩ := sourceLookup_uniform n B

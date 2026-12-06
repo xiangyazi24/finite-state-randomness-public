@@ -61,7 +61,7 @@ theorem asgRun_clean {R : ℕ} (E : Env R) : ∀ (l : List (Fin R × Ex R)) (ρ 
       (Clean.upd_other hc h1.2.2.1 h1.2.2.2.1 h1.2.2.2.2 _)
 
 theorem Good.asgRun {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} (hg : Good n W Z ρ)
-    {l : List (Fin (Rn n) × Ex (Rn n))} (hG : AsgGood (envR n) l) (hI : AsgInd l)
+    {l : List (Fin (Rn n) × Ex (Rn n))} (hG : AsgGood (registerEnv n) l) (hI : AsgInd l)
     (hF : ∀ p ∈ l, p.1 ≠ rFl n)
     (hv : ∀ p ∈ l, SmallReg n p.1 → Ex.eval ρ p.2 ≤ Z) :
     Good n W Z (asgRun l ρ) := by
@@ -77,7 +77,7 @@ theorem Good.asgRun {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} (hg : Good n W Z ρ)
 
 theorem FrameT.asg {W Z : ℕ} {T : ℕ → Prop} {J : Fin n → Prop} {s0 s : RMState (Rn n) n}
     (h : FrameT n W Z T J s0 s) {l : List (Fin (Rn n) × Ex (Rn n))}
-    (hG : AsgGood (envR n) l) (hI : AsgInd l) (hF : ∀ p ∈ l, p.1 ≠ rFl n)
+    (hG : AsgGood (registerEnv n) l) (hI : AsgInd l) (hF : ∀ p ∈ l, p.1 ≠ rFl n)
     (hv : ∀ p ∈ l, SmallReg n p.1 → Ex.eval s.reg p.2 ≤ Z)
     (hT : ∀ p ∈ l, ∃ i, i < Rn n ∧ p.1 = rg n i ∧
       (T i ∨ Ex.eval s.reg p.2 = s0.reg (rg n i))) :
@@ -100,15 +100,15 @@ theorem FrameT.asg {W Z : ℕ} {T : ℕ → Prop} {J : Fin n → Prop} {s0 s : R
 /-- Run a list of independent assignments as one block. -/
 theorem RT.stage {S B : ℕ} {α : Type} {P Q : ℕ → ℕ → α → RMState (Rn n) S → Prop}
     (Zf : α → ℕ) (l : List (Fin (Rn n) × Ex (Rn n)))
-    (hG : AsgGood (envR n) l) (hI : AsgInd l)
+    (hG : AsgGood (registerEnv n) l) (hI : AsgInd l)
     (hP : ∀ W M a s, RMInv B W M s → P W M a s →
       Good n W (Zf a) s.reg ∧ (∀ p ∈ l, Ex.ok W s.reg p.2))
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a ⟨asgRun l s.reg, s.slot⟩) :
     RT B P Q :=
-  RT.ofRun (asgCmd (envR n) l) (fun _ _ _ ρ => asgRun l ρ)
+  RT.ofRun (asgCmd (registerEnv n) l) (fun _ _ _ ρ => asgRun l ρ)
     (fun W M a s hs hp => by
       obtain ⟨hg, hok⟩ := hP W M a s hs hp
-      exact asg_run (B := B) (W := W) (M := M) (envR n) l s.reg hG hg.hc
+      exact asg_run (B := B) (W := W) (M := M) (registerEnv n) l s.reg hG hg.hc
         (asgOk_of_ind W l _ hI hok)) hQ
 
 end Agafonov.Holzer.Alg

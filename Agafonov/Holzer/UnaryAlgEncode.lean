@@ -23,7 +23,7 @@ private theorem fieldFetch (n B : ℕ) : ∃ cmd : RMCmd (Rn n) n,
     ∀ W M Z e, DfsRows.RowBounds n W Z e →
     ∀ (s : RMState (Rn n) n) j, RMInv B W M s → PackEnv n W e s →
       j < (transformTable (n + 1) e).q * 3 ^ (n + 1) → s.reg (packIndex n) = j →
-      ∃ t, RMExec B W M cmd s t ∧ PackEnv n W e t ∧ Ex.Clean (envR n) 0 t.reg ∧
+      ∃ t, RMExec B W M cmd s t ∧ PackEnv n W e t ∧ Ex.Clean (registerEnv n) 0 t.reg ∧
         t.reg (packIndex n) = j ∧ t.reg (packAcc n) = s.reg (packAcc n) ∧
         t.reg (packBase n) = 2 ^ rowW (n + 1) (transformTable (n + 1) e).q ∧
         t.reg (packDigit n) = rowAt (transformTable (n + 1) e) j := by

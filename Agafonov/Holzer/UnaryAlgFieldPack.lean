@@ -28,7 +28,7 @@ def appendField (n : ℕ) : Ex (Rn n) :=
 /-- The field supplier reads the index after the decrement. -/
 def packFieldsCmd (n : ℕ) (fetch : RMCmd (Rn n) n) : RMCmd (Rn n) n :=
   .whileNZ (packIndex n) (.seq (.dec (packIndex n))
-    (.seq fetch (assign (envR n) (packAcc n) (appendField n))))
+    (.seq fetch (assign (registerEnv n) (packAcc n) (appendField n))))
 
 private def highFields (w m j : ℕ) (digit : ℕ → ℕ) : ℕ :=
   fieldPack w (m - j) (fun i => digit (j + i))
@@ -48,13 +48,13 @@ private theorem highFields_lt {w m : ℕ} {digit : ℕ → ℕ}
   exact hd (j + i) (by omega)
 
 private theorem appendField_run {B W M : ℕ} (s : RMState (Rn n) n)
-    (hc : Ex.Clean (envR n) 0 s.reg) (hs : RMInv B W M s)
+    (hc : Ex.Clean (registerEnv n) 0 s.reg) (hs : RMInv B W M s)
     (hz : s.reg (packDigit n) + s.reg (packBase n) * s.reg (packAcc n) ≤ W) :
-    RMExec B W M (assign (envR n) (packAcc n) (appendField n)) s
+    RMExec B W M (assign (registerEnv n) (packAcc n) (appendField n)) s
       (s.setReg (packAcc n) (s.reg (packDigit n) + s.reg (packBase n) * s.reg (packAcc n))) := by
-  have hp {i : ℕ} (h : i = 53 ∨ i = 54 ∨ i = 69) : (envR n).Plain (rg n i) :=
+  have hp {i : ℕ} (h : i = 53 ∨ i = 54 ∨ i = 69) : (registerEnv n).Plain (rg n i) :=
     plain_ge (by rcases h with h | h | h <;> omega) (by rcases h with h | h | h <;> omega)
-  have hr : (envR n).RegsOk (appendField n) := by
+  have hr : (registerEnv n).RegsOk (appendField n) := by
     intro r h
     simp only [appendField, Ex.regs, List.mem_append, List.mem_singleton] at h
     rcases h with rfl | rfl | rfl
@@ -64,7 +64,7 @@ private theorem appendField_run {B W M : ℕ} (s : RMState (Rn n) n)
   have hprod : s.reg (packBase n) * s.reg (packAcc n) ≤ W := by omega
   have hok : Ex.ok W s.reg (appendField n) :=
     ⟨hs.1 _, ⟨hs.1 _, hs.1 _, hprod⟩, hz⟩
-  exact (assign_run (envR n) _ _ _ hr hok hc (by simp [appendField, Ex.dep, envR]) (hp (Or.inr (Or.inr rfl))).1).exec _
+  exact (assign_run (registerEnv n) _ _ _ hr hok hc (by simp [appendField, Ex.dep, registerEnv]) (hp (Or.inr (Or.inr rfl))).1).exec _
 
 /-- Pack a dynamic number of fields with a single command. The predicate
 `P` carries the source table and register frame across field reads. -/
@@ -74,7 +74,7 @@ theorem packFields_run {B W M w m : ℕ} (fetch : RMCmd (Rn n) n)
     (hdec : ∀ s, P s → ∀ j, P (s.setReg (packIndex n) j))
     (hacc : ∀ s, P s → ∀ x, P (s.setReg (packAcc n) x))
     (hfetch : ∀ s j, RMInv B W M s → P s → j < m → s.reg (packIndex n) = j →
-      ∃ t, RMExec B W M fetch s t ∧ P t ∧ Ex.Clean (envR n) 0 t.reg ∧
+      ∃ t, RMExec B W M fetch s t ∧ P t ∧ Ex.Clean (registerEnv n) 0 t.reg ∧
         t.reg (packIndex n) = j ∧ t.reg (packAcc n) = s.reg (packAcc n) ∧
         t.reg (packBase n) = 2 ^ w ∧ t.reg (packDigit n) = digit j)
     (s : RMState (Rn n) n) (hs : RMInv B W M s) (hp : P s)

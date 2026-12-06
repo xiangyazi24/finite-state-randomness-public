@@ -20,7 +20,7 @@ noncomputable section
 /-- A finite register run that is valid for all sufficiently large
 capacities. The capacity does not enter the instruction code. -/
 def RunsLarge {r : ℕ} (c : RMCmd r 0) (x y : Fin r → ℕ) : Prop :=
-  ∃ W₀, ∀ W ≥ W₀, RunR 1 W 0 c x y
+  ∃ W₀, ∀ W ≥ W₀, registerRun 1 W 0 c x y
 
 /-- The thresholds for sequential commands can be combined by a maximum. -/
 theorem RunsLarge.seq {r : ℕ} {c d : RMCmd r 0} {x y z : Fin r → ℕ}
@@ -28,7 +28,7 @@ theorem RunsLarge.seq {r : ℕ} {c d : RMCmd r 0} {x y z : Fin r → ℕ}
   obtain ⟨N, hN⟩ := h
   obtain ⟨K, hK⟩ := h'
   exact ⟨max N K, fun W hW =>
-    RunR.seq (hN W ((le_max_left _ _).trans hW)) (hK W ((le_max_right _ _).trans hW))⟩
+    registerRun.seq (hN W ((le_max_left _ _).trans hW)) (hK W ((le_max_right _ _).trans hW))⟩
 
 /-- A counted trajectory of a while loop is valid at a common finite capacity. -/
 theorem RunsLarge.countedLoop {r : ℕ} {c : RMCmd r 0} {i : Fin r}
@@ -43,13 +43,13 @@ theorem RunsLarge.countedLoop {r : ℕ} {c : RMCmd r 0} {i : Fin r}
         intro j hj
         have he : j = n := by omega
         subst j
-        exact ⟨0, fun _ _ => RunR.while_done hzero⟩
+        exact ⟨0, fun _ _ => registerRun.while_done hzero⟩
     | succ m ih =>
         intro j hj
         have hj' : j < n := by omega
         obtain ⟨N, hN⟩ := hstep j hj'
         obtain ⟨K, hK⟩ := ih (j+1) (by omega)
-        exact ⟨max N K, fun W hW => RunR.while_step (hpos j hj')
+        exact ⟨max N K, fun W hW => registerRun.while_step (hpos j hj')
           (hN W ((le_max_left _ _).trans hW)) (hK W ((le_max_right _ _).trans hW))⟩
   exact hloop n 0 (by omega)
 
@@ -68,7 +68,7 @@ theorem registerEvaluates_const (n c : ℕ) : RegisterEvaluates (fun _ : List.Ve
 
 /-- Projection compiles to a register copy. -/
 theorem registerEvaluates_get {n : ℕ} (i : Fin n) : RegisterEvaluates (fun v => v.get i) := by
-  refine ⟨1, fun R arg dst work h₀ h₁ h₂ => ⟨copyR (arg i) dst (work 0), fun s hs => ?_⟩⟩
+  refine ⟨1, fun R arg dst work h₀ h₁ h₂ => ⟨copyRegister (arg i) dst (work 0), fun s hs => ?_⟩⟩
   refine ⟨s (arg i), fun W hW => ?_⟩
   simpa only [List.Vector.get_ofFn, Function.comp_apply] using
     (copyR_run (B := 1) (W := W) (M := 0) (S := 0)
@@ -76,7 +76,7 @@ theorem registerEvaluates_get {n : ℕ} (i : Fin n) : RegisterEvaluates (fun v =
 
 /-- Successor uses a copy and one unit update of the destination. -/
 theorem registerEvaluates_succ : RegisterEvaluates (fun v : List.Vector ℕ 1 => v.head+1) := by
-  refine ⟨1, fun R arg dst work h₀ h₁ h₂ => ⟨.seq (copyR (arg 0) dst (work 0)) (.inc dst),
+  refine ⟨1, fun R arg dst work h₀ h₁ h₂ => ⟨.seq (copyRegister (arg 0) dst (work 0)) (.inc dst),
     fun s hs => ?_⟩⟩
   refine ⟨s (arg 0)+1, fun W hW => ?_⟩
   have hcopy := copyR_run (B := 1) (W := W) (M := 0) (S := 0)
@@ -84,7 +84,7 @@ theorem registerEvaluates_succ : RegisterEvaluates (fun v : List.Vector ℕ 1 =>
   have hinc : (Function.update s dst (s (arg 0))) dst < W := by
     rw [Function.update_self]
     omega
-  simpa [List.Vector.head_ofFn, Function.update_idem] using RunR.seq hcopy (RunR.inc hinc)
+  simpa [List.Vector.head_ofFn, Function.update_idem] using registerRun.seq hcopy (registerRun.inc hinc)
 
 end
 

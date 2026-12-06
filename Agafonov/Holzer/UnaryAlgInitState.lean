@@ -29,13 +29,13 @@ theorem headerRegs_seed (n w : ℕ) : headerRegs n w 0 0 0 0 = (widthSeed n w).r
 
 /-- The header assignments leave the expression temporaries clear. -/
 theorem headerRegs_clean (n w e q x f : ℕ) :
-    Ex.Clean (envR n) 0 (headerRegs n w e q x f) := by
+    Ex.Clean (registerEnv n) 0 (headerRegs n w e q x f) := by
   refine ⟨?_, ?_, ?_⟩
-  · simp (disch := omega) [headerRegs, envR, rg_eq_iff]
-  · simp (disch := omega) [headerRegs, envR, rg_eq_iff]
+  · simp (disch := omega) [headerRegs, registerEnv, rg_eq_iff]
+  · simp (disch := omega) [headerRegs, registerEnv, rg_eq_iff]
   · intro i _ hi
     change i < 12 at hi
-    simp (disch := omega) [headerRegs, envR, rg_eq_iff]
+    simp (disch := omega) [headerRegs, registerEnv, rg_eq_iff]
     split_ifs <;> omega
 
 /-- The width coordinate of the header layout. -/

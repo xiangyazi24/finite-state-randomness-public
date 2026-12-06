@@ -93,7 +93,7 @@ theorem lkG_succ {n : ℕ} (m : ℕ) (a : LkG n) : lkG (m + 1) a = mvStep n (lkG
 def lkF {n : ℕ} (a : LkG n) : Fin (Rn n) → ℕ := lkG (n + 1) a
 
 structure LkH (n W : ℕ) (a : LkG n) (X : Prop := True) : Prop where
-  hc : Ex.Clean (envR n) 0 a.1
+  hc : Ex.Clean (registerEnv n) 0 a.1
   hZ : 4 ≤ a.2
   hq : 0 < a.1 (rQ n)
   hs : a.1 (rS n) ≤ a.2
@@ -114,11 +114,11 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
     (Sp : ℕ → ℕ → γ → (Fin S → ℕ) → Prop) :
     RT (S := S) B (fun W M a s => s.reg = (g a).1 ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lkF (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) := by
-  have hD : (envR n).D = 12 := rfl
+  have hD : (registerEnv n).D = 12 := rfl
   -- step 1: pos
   have s1 : RT (S := S) B (fun W M (a : γ) s => s.reg = (g a).1 ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lk1 (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) :=
-    RT.asgZ (envR n) (rPos n) (posE n)
+    RT.asgZ (registerEnv n) (rPos n) (posE n)
       (by simp (disch := omega) [Env.RegsOk, Ex.regs, posE, plain_lt])
       (by rw [hD]; simp [Ex.dep, posE])
       (plain_ge (by omega) (by omega)) (fun _ a => (g a).1) (fun W M a sl => LkH n W (g a) (Sp W M a sl)) (fun a => (g a).2)
@@ -145,21 +145,21 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
       simp [Ex.cle, posE]; omega
     have := Ex.eval_le_pow (by have := h.hZ; omega) hx hc
     exact le_trans this (Nat.pow_le_pow_right (by have := h.hZ; omega) (by simp [Ex.po, posE]))
-  have c1 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (envR n) 0 (lk1 a) := fun h =>
+  have c1 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (registerEnv n) 0 (lk1 a) := fun h =>
     clean_updP h.hc (plain_ge (by omega) (by omega)) _
-  have c2 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (envR n) 0 (lk2 a) := fun h =>
+  have c2 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (registerEnv n) 0 (lk2 a) := fun h =>
     clean_updP (c1 h) (plain_ge (by omega) (by omega)) _
-  have c3 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (envR n) 0 (lk3 a) := fun h =>
+  have c3 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (registerEnv n) 0 (lk3 a) := fun h =>
     clean_updP (clean_updP (c2 h) (plain_ge (by omega) (by omega)) _)
       (plain_ge (by omega) (by omega)) _
-  have c4 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (envR n) 0 (lk4 a) := fun h =>
+  have c4 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (registerEnv n) 0 (lk4 a) := fun h =>
     clean_updP (c3 h) (plain_lt (by omega)) _
-  have c5 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (envR n) 0 (lk5 a) := fun h =>
+  have c5 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (registerEnv n) 0 (lk5 a) := fun h =>
     clean_updP (c4 h) (plain_ge (by omega) (by omega)) _
-  have c6 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (envR n) 0 (lk6 a) := fun h =>
+  have c6 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (registerEnv n) 0 (lk6 a) := fun h =>
     clean_updP (clean_updP (c5 h) (plain_ge (by omega) (by omega)) _)
       (plain_ge (by omega) (by omega)) _
-  have c7 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (envR n) 0 (lk7 a) := fun h =>
+  have c7 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (registerEnv n) 0 (lk7 a) := fun h =>
     clean_updP (c6 h) (plain_lt (by omega)) _
   -- value lemmas
   have v3 : ∀ a : LkG n, lk3 a (rX n) = a.1 (rE0 n) / 2 ^ Ex.eval a.1 (posE n) := by
@@ -189,7 +189,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
   -- step 2: lt flag
   have s2 : RT (S := S) B (fun W M (a : γ) s => s.reg = lk1 (g a) ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lk2 (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) :=
-    RT.asgZ (envR n) (rLt n) (ltE n)
+    RT.asgZ (registerEnv n) (rLt n) (ltE n)
       (by simp (disch := omega) [Env.RegsOk, Ex.regs, ltE, plain_lt])
       (by rw [hD]; simp [Ex.dep, ltE])
       (plain_ge (by omega) (by omega)) (fun _ a => lk1 (g a)) (fun W M a sl => LkH n W (g a) (Sp W M a sl)) (fun a => (g a).2)
@@ -203,7 +203,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
   -- step 3: shift
   have s3 : RT (S := S) B (fun W M (a : γ) s => s.reg = lk2 (g a) ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lk3 (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) :=
-    RT.shrE (envR n) (rE0 n) (rPos n) (rX n) (rC n)
+    RT.shrE (registerEnv n) (rE0 n) (rPos n) (rX n) (rC n)
       (plain_lt (by omega)) (plain_ge (by omega) (by omega)) (plain_ge (by omega) (by omega))
       (plain_ge (by omega) (by omega))
       (fun h => by have := congrArg Fin.val h; simp [rg_val (by omega : 25 < 80 + 8 * (n + 1)), rg_val (by omega : 4 < 80 + 8 * (n + 1))] at this)
@@ -233,7 +233,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
   -- step 4: defined flag
   have s4 : RT (S := S) B (fun W M (a : γ) s => s.reg = lk3 (g a) ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lk4 (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) :=
-    RT.asgZ (envR n) (rDef n) (defE n)
+    RT.asgZ (registerEnv n) (rDef n) (defE n)
       (by simp (disch := omega) [Env.RegsOk, Ex.regs, defE, plain_ge])
       (by rw [hD]; simp [Ex.dep, defE])
       (plain_lt (by omega)) (fun _ a => lk3 (g a)) (fun W M a sl => LkH n W (g a) (Sp W M a sl)) (fun a => (g a).2)
@@ -251,7 +251,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
   -- step 5: halve
   have s5 : RT (S := S) B (fun W M (a : γ) s => s.reg = lk4 (g a) ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lk5 (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) :=
-    RT.asgZ (envR n) (rX n) (halfE n)
+    RT.asgZ (registerEnv n) (rX n) (halfE n)
       (by simp (disch := omega) [Env.RegsOk, Ex.regs, halfE, plain_ge])
       (by rw [hD]; simp [Ex.dep, halfE])
       (plain_ge (by omega) (by omega)) (fun _ a => lk4 (g a)) (fun W M a sl => LkH n W (g a) (Sp W M a sl)) (fun a => (g a).2)
@@ -269,7 +269,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
   -- step 6: 2^q
   have s6 : RT (S := S) B (fun W M (a : γ) s => s.reg = lk5 (g a) ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lk6 (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) :=
-    RT.pow2E (envR n) (rQ n) (rP2 n) (rC n)
+    RT.pow2E (registerEnv n) (rQ n) (rP2 n) (rC n)
       (plain_lt (by omega)) (plain_ge (by omega) (by omega)) (plain_ge (by omega) (by omega))
       (fun h => by have := congrArg Fin.val h; simp [rg_val (by omega : 27 < 80 + 8 * (n + 1)), rg_val (by omega : 5 < 80 + 8 * (n + 1))] at this)
       (fun h => by have := congrArg Fin.val h; simp [rg_val (by omega : 27 < 80 + 8 * (n + 1)), rg_val (by omega : 26 < 80 + 8 * (n + 1))] at this)
@@ -283,7 +283,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
   -- step 7: destination
   have s7 : RT (S := S) B (fun W M (a : γ) s => s.reg = lk6 (g a) ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lk7 (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) :=
-    RT.asgZ (envR n) (rDst n) (dstE n)
+    RT.asgZ (registerEnv n) (rDst n) (dstE n)
       (by simp (disch := omega) [Env.RegsOk, Ex.regs, dstE, plain_lt, plain_ge])
       (by rw [hD]; simp [Ex.dep, dstE])
       (plain_lt (by omega)) (fun _ a => lk6 (g a)) (fun W M a sl => LkH n W (g a) (Sp W M a sl)) (fun a => (g a).2)
@@ -303,7 +303,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
   -- step 8: divide
   have s8 : RT (S := S) B (fun W M (a : γ) s => s.reg = lk7 (g a) ∧ LkH n W (g a) (Sp W M a s.slot))
       (fun W M a s => s.reg = lk8 (g a) ∧ LkH n W (g a) (Sp W M a s.slot)) :=
-    RT.asgZ (envR n) (rX n) (divP2E n)
+    RT.asgZ (registerEnv n) (rX n) (divP2E n)
       (by simp (disch := omega) [Env.RegsOk, Ex.regs, divP2E, plain_ge])
       (by rw [hD]; simp [Ex.dep, divP2E])
       (plain_ge (by omega) (by omega)) (fun _ a => lk7 (g a)) (fun W M a sl => LkH n W (g a) (Sp W M a sl)) (fun a => (g a).2)
@@ -319,14 +319,14 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
         have := v7p (g a)
         simp [Ex.dpos, divP2E, Ex.eval, v7p])
       (fun W M a sl h => h.pow_le (by simp [Ex.po, divP2E]))
-  have c8 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (envR n) 0 (lk8 a) := fun h =>
+  have c8 : ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X → Ex.Clean (registerEnv n) 0 (lk8 a) := fun h =>
     clean_updP (c7 h) (plain_ge (by omega) (by omega)) _
   have v8 : ∀ a : LkG n, lk8 a (rX n) = lk5 a (rX n) / 2 ^ a.1 (rQ n) := by
     intro a; simp [lk8, Ex.eval, divP2E, v7, v7p]
   have b8 : ∀ a : LkG n, lk8 a (rX n) ≤ a.1 (rE0 n) := fun a => by
     rw [v8]; exact le_trans (Nat.div_le_self _ _) (b5 a)
   have gC : ∀ m, m ≤ n + 1 → ∀ {W : ℕ} {a : LkG n} {X : Prop}, LkH n W a X →
-      Ex.Clean (envR n) 0 (lkG m a) ∧ lkG m a (rX n) ≤ a.1 (rE0 n) := by
+      Ex.Clean (registerEnv n) 0 (lkG m a) ∧ lkG m a (rX n) ≤ a.1 (rE0 n) := by
     intro m
     induction m with
     | zero => intro _ W a X h; rw [lkG_zero]; exact ⟨c8 h, b8 a⟩
@@ -346,7 +346,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
     have t1 : RT (S := S) B (fun W M (a : γ) s => s.reg = lkG m (g a) ∧ LkH n W (g a) (Sp W M a s.slot))
         (fun W M a s => s.reg = upd (lkG m (g a)) (rMv n m) (Ex.eval (lkG m (g a)) (mvE n)) ∧
           LkH n W (g a) (Sp W M a s.slot)) :=
-      RT.asgZ (envR n) (rMv n m) (mvE n)
+      RT.asgZ (registerEnv n) (rMv n m) (mvE n)
         (by simp (disch := omega) [Env.RegsOk, Ex.regs, mvE, plain_ge])
         (by rw [hD]; simp [Ex.dep, mvE])
         (plain_ge (by omega) (by omega)) (fun _ a => lkG m (g a)) (fun W M a sl => LkH n W (g a) (Sp W M a sl))
@@ -368,7 +368,7 @@ theorem lookup_chain (n B : ℕ) {S : ℕ} {γ : Type} (g : γ → LkG n)
         (fun W M a s => s.reg = upd (upd (lkG m (g a)) (rMv n m) (Ex.eval (lkG m (g a)) (mvE n))) (rX n)
           (Ex.eval (upd (lkG m (g a)) (rMv n m) (Ex.eval (lkG m (g a)) (mvE n))) (div4E n)) ∧
           LkH n W (g a) (Sp W M a s.slot)) :=
-      RT.asgZ (envR n) (rX n) (div4E n)
+      RT.asgZ (registerEnv n) (rX n) (div4E n)
         (by simp (disch := omega) [Env.RegsOk, Ex.regs, div4E, plain_ge])
         (by rw [hD]; simp [Ex.dep, div4E])
         (plain_ge (by omega) (by omega))

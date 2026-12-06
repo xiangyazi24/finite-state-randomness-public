@@ -125,7 +125,7 @@ theorem jumpOffset (B : ℕ) (virtual reverse : Bool) :
       rw [show e.eval a.entry.reg = _ from jumpRemainderValue hp]
   refine RT.seq hrem ?_
   let addOffset : Ex (Rn n) := .add (.add (.reg (rQ n)) (.const 1)) (.reg (rJumpRem n))
-  refine RT.assign (envR n) (rJumpOffset n) addOffset ?_ (by change 4 ≤ 12; decide)
+  refine RT.assign (registerEnv n) (rJumpOffset n) addOffset ?_ (by change 4 ≤ 12; decide)
     (plain_ge (n := n) (i := 70) (by omega) (by omega)).1 ?_ ?_
   · intro r hr
     simp [addOffset, Ex.regs] at hr
@@ -139,7 +139,7 @@ theorem jumpOffset (B : ℕ) (virtual reverse : Bool) :
       exact hp.count
     have hT := (FrameT.refl (T := JumpOffsetWrites) (J := fun _ => False) hg).setReg
       (i := 69) (by omega) (by omega) (by omega) (Or.inl rfl) (hr.trans (by have := hp.scale; omega))
-    have hclean : Ex.Clean (envR n) 0 s.reg := by rw [hval]; exact hT.good.hc
+    have hclean : Ex.Clean (registerEnv n) 0 s.reg := by rw [hval]; exact hT.good.hc
     have hZ : a.count + 1 + rem ≤ a.Z := by have := hp.scale; omega
     have hfinal := hZ.trans hg.zle
     refine ⟨hclean, ⟨hs.1 _, (show 1 ≤ a.count + 1 + rem by omega).trans hfinal, ?_⟩,

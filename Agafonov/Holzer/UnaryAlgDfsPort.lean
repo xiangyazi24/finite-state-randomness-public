@@ -60,7 +60,7 @@ theorem drained_port (Z : ℕ) (ρ : Fin (Rn n) → ℕ) :
 theorem reverseMove_ok {W : ℕ} {ρ : Fin (Rn n) → ℕ}
     (m : Fin (n + 1) → Fin 3) (hW : 2 ≤ W)
     (hm : ∀ h : Fin (n + 1), ρ (rMv n h.val) = (m h).val) :
-    ∀ i : Fin (n + 1), (envR n).RegsOk (reverseMove (n := n) i.val) ∧
+    ∀ i : Fin (n + 1), (registerEnv n).RegsOk (reverseMove (n := n) i.val) ∧
       Ex.dep (reverseMove (n := n) i.val) ≤ 4 ∧ Ex.ok W ρ (reverseMove (n := n) i.val) ∧
       illegal n ∉ (reverseMove (n := n) i.val).regs ∧ Ex.eval ρ (reverseMove (n := n) i.val) = (negM m i).val := by
   intro i
@@ -129,7 +129,7 @@ theorem scanNext_terms {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceStat
     {j : SourcePort n e} {ρ : Fin (Rn n) → ℕ} (h : RowBounds n W Z e)
     (p : PortRegs n e v s j ρ) :
     let dst := scanIndex (.reg (vertex n)) (.add (.reg (port n)) (.const 1))
-    (envR n).RegsOk dst ∧ Ex.dep dst ≤ (envR n).D ∧
+    (registerEnv n).RegsOk dst ∧ Ex.dep dst ≤ (registerEnv n).D ∧
       Ex.ok W (upd ρ (rDef n) 1) dst ∧ Ex.eval (upd ρ (rDef n) 1) dst =
         (dfsStateNumber (DState.scan s (nextPort j))).val := by
   let σ := upd ρ (rDef n) 1
@@ -196,7 +196,7 @@ theorem emitProbe_reverse {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceS
 predecessor state and view. -/
 theorem port_drained_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState e}
     {j : SourcePort n e} {ρ : Fin (Rn n) → ℕ} (h : RowBounds n W Z e)
-    (p : PortRegs n e v s j ρ) (hc : Ex.Clean (envR n) 0 (portRegs n j.val ρ)) :
+    (p : PortRegs n e v s j ρ) (hc : Ex.Clean (registerEnv n) 0 (portRegs n j.val ρ)) :
     RowCorrect n W Z drainedRow (portRegs n j.val ρ)
       ((searchSource n e).act (j.val / viewCount n) (viewOfIdx (n + 1) (j.val % viewCount n))) := by
   let sv : SourceState e := ⟨j.val / viewCount n, portA_lt (T := searchSource n e) j⟩
@@ -239,15 +239,15 @@ def scanPortIndex {e : ℕ} (j : SourcePort n e) : Fin (portCount n e + 1) :=
 
 theorem scanPort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState e}
     {j : SourcePort n e} {ρ : Fin (Rn n) → ℕ}
-    (h : RowBounds n W Z e) (p : PortRegs n e v s j ρ) (hc : Ex.Clean (envR n) 0 ρ) :
+    (h : RowBounds n W Z e) (p : PortRegs n e v s j ρ) (hc : Ex.Clean (registerEnv n) 0 ρ) :
     RowCorrect n W Z scanPort ρ (searchAction e (.scan s (scanPortIndex j)) v) := by
   obtain ⟨hread, hreadEq⟩ := readPort_spec h ρ j p.port
   unfold scanPort
   apply RowCorrect.seq hread
   rw [hreadEq]
   let ρa := portRegs n j.val ρ
-  have hca : Ex.Clean (envR n) 0 ρa := by
-    change Ex.Clean (envR n) 0 (portRegs n j.val ρ)
+  have hca : Ex.Clean (registerEnv n) 0 ρa := by
+    change Ex.Clean (registerEnv n) 0 (portRegs n j.val ρ)
     rw [← hreadEq]
     exact RowCalc.eval_clean _ ρ hc hread
   obtain ⟨haSafe, haVal⟩ := port_drained_spec h p hca
@@ -318,7 +318,7 @@ theorem scanPort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState
 
 theorem probePort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState e}
     {j : SourcePort n e} {ρ : Fin (Rn n) → ℕ}
-    (h : RowBounds n W Z e) (p : PortRegs n e v s j ρ) (hc : Ex.Clean (envR n) 0 ρ) :
+    (h : RowBounds n W Z e) (p : PortRegs n e v s j ρ) (hc : Ex.Clean (registerEnv n) 0 ρ) :
     RowCorrect n W Z probePort ρ (searchAction e (.probe s j) v) := by
   obtain ⟨hread, hreadEq⟩ := readPort_spec h ρ j p.port
   unfold probePort
@@ -326,8 +326,8 @@ theorem probePort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceStat
   rw [hreadEq]
   let ρa := portRegs n j.val ρ
   have pa : PortRegs n e v s j ρa := p.read
-  have hca : Ex.Clean (envR n) 0 ρa := by
-    change Ex.Clean (envR n) 0 (portRegs n j.val ρ)
+  have hca : Ex.Clean (registerEnv n) 0 ρa := by
+    change Ex.Clean (registerEnv n) 0 (portRegs n j.val ρ)
     rw [← hreadEq]
     exact RowCalc.eval_clean _ ρ hc hread
   let va := viewOfIdx (n + 1) (j.val % viewCount n)
@@ -364,7 +364,7 @@ theorem probePort_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceStat
     apply RowCorrect.eqBranch_no hn htest
     let ρb := upd ρa (test n) (Ex.eval ρa (Ex.neq (.reg (rV n)) (.reg (rDfsView n))))
     have pb : PortRegs n e v s j ρb := pa.updateTest
-    have hcb : Ex.Clean (envR n) 0 ρb := clean_updP hca (plain_ge (by omega) (by omega)) _
+    have hcb : Ex.Clean (registerEnv n) 0 ρb := clean_updP hca (plain_ge (by omega) (by omega)) _
     have hsb : ρb (rS n) = sa.val := by
       simpa (disch := omega) [ρb, Function.update_apply, rg_eq_iff] using hsS
     have hvb : ρb (rV n) = viewIdx va := by
@@ -397,7 +397,7 @@ def scanEndIndex (n e : ℕ) : Fin (portCount n e + 1) :=
 
 theorem scanEnd_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState e}
     {ρ : Fin (Rn n) → ℕ} (h : RowBounds n W Z e) (f : PhaseRegs n e v ρ)
-    (hs : ρ (vertex n) = s.val) (hc : Ex.Clean (envR n) 0 ρ) :
+    (hs : ρ (vertex n) = s.val) (hc : Ex.Clean (registerEnv n) 0 ρ) :
     RowCorrect n W Z scanEnd ρ (searchAction e (.scan s (scanEndIndex n e)) v) := by
   have hQW := (Q_le_P n e).trans (h.count.trans h.zle)
   have hsW := s.isLt.le.trans hQW
@@ -414,7 +414,7 @@ theorem scanEnd_spec {W Z e : ℕ} {v : Fin (n + 1) → Fin 3} {s : SourceState 
     simp only [RowCalc.eval, Ex.eval, hs, ρa]
   have hsb : RowCalc.eval Z (.set (rV n) (.reg (rDfsView n))) ρa = ρb := by
     simp only [RowCalc.eval, Ex.eval, fa.view, ρb]
-  have hcb : Ex.Clean (envR n) 0 ρb :=
+  have hcb : Ex.Clean (registerEnv n) 0 ρb :=
     clean_updP (clean_updP hc (plain_lt (by omega)) _) (plain_lt (by omega)) _
   have hbS : ρb (rS n) = s.val := by simp (disch := omega) [ρb, ρa, Function.update_apply, rg_eq_iff]
   have hbV : ρb (rV n) = viewIdx v := Function.update_self ..

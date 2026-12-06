@@ -70,7 +70,7 @@ theorem registerEvaluates_computableTape (x : Tape) (h : Computable (fun n => (x
     (by intro i j; exact Fin.cases (hwork 0 _) (fun _ => hsep 0 _) i)
     (fun _ => hdst _)
   let step := RMCmd.seq (.inc fuel) test
-  refine ⟨.seq test (.seq (.whileNZ guard step) (.seq value (clrR fuel))), fun s hs => ?_⟩
+  refine ⟨.seq test (.seq (.whileNZ guard step) (.seq value (clearRegister fuel))), fun s hs => ?_⟩
   let n := s (arg 0)
   let a := (x n).val
   obtain ⟨K,_,hK,hbefore⟩ := leastDigitFuel c n a (hc n)
@@ -98,7 +98,7 @@ theorem registerEvaluates_computableTape (x : Tape) (h : Computable (fun n => (x
       have hinc : RunsLarge (.inc fuel) (S j) s' := by
         refine ⟨j+1, fun W hW => ?_⟩
         have hf : S j fuel = j := by simp [S,hfg]
-        have h := RunR.inc (B := 1) (W := W) (M := 0) (S := 0) (r := fuel) (x := S j)
+        have h := registerRun.inc (B := 1) (W := W) (M := 0) (S := 0) (r := fuel) (x := S j)
           (by rw [hf]; omega)
         simpa [s',hf] using h
       have hargs : List.Vector.ofFn (s' ∘ inputs) = digitEvalArgs n (j+1) := by
@@ -128,7 +128,7 @@ theorem registerEvaluates_computableTape (x : Tape) (h : Computable (fun n => (x
   have hresult : digitFuelValue c (digitEvalArgs n K) = a := by
     simp [digitFuelValue,digitEvalAt,digitEvalArgs,a,hK]
   rw [hargsAtFuel,hresult] at hVal
-  have hEnd : RunsLarge (clrR fuel) (Function.update (S K) dst a) (Function.update s dst a) := by
+  have hEnd : RunsLarge (clearRegister fuel) (Function.update (S K) dst a) (Function.update s dst a) := by
     have hf : Function.update s fuel K guard = 0 :=
       (Function.update_of_ne hfg.symm _ _).trans hsGuard
     have hg : S K = Function.update s fuel K := by

@@ -20,25 +20,25 @@ def keepHeader (n : ℕ) (r : Fin (Rn n)) : Bool :=
 
 def clearRest {R S : ℕ} (keep : Fin R → Bool) : List (Fin R) → RMCmd R S
   | [] => .skip
-  | r :: l => .seq (if keep r then .skip else clrR r) (clearRest keep l)
+  | r :: l => .seq (if keep r then .skip else clearRegister r) (clearRest keep l)
 
 private theorem clearRest_run {R S B W M : ℕ} (keep : Fin R → Bool)
     (l : List (Fin R)) (ρ : Fin R → ℕ) :
-    RunR B W M (clearRest (S := S) keep l) ρ
+    registerRun B W M (clearRest (S := S) keep l) ρ
       (fun r => if r ∈ l ∧ keep r = false then 0 else ρ r) := by
   induction l generalizing ρ with
-  | nil => simpa [clearRest] using (RunR.skip (B := B) (W := W) (M := M) (S := S) ρ)
+  | nil => simpa [clearRest] using (registerRun.skip (B := B) (W := W) (M := M) (S := S) ρ)
   | cons r l ih =>
     cases h : keep r with
     | true =>
       simp only [clearRest, h, ite_true]
-      refine Ex.RunR_of_eq (RunR.seq (RunR.skip ρ) (ih ρ)) ?_
+      refine Ex.RunR_of_eq (registerRun.seq (registerRun.skip ρ) (ih ρ)) ?_
       funext j
       by_cases he : j = r
       · subst j; simp [h]
       · simp only [List.mem_cons, he, false_or]
     | false =>
-      have hseq := RunR.seq (clrR_run (B := B) (M := M) (W := W) (S := S) r ρ)
+      have hseq := registerRun.seq (clrR_run (B := B) (M := M) (W := W) (S := S) r ρ)
         (ih (Function.update ρ r 0))
       simp only [clearRest, h, Bool.false_eq_true, ite_false]
       refine Ex.RunR_of_eq hseq ?_

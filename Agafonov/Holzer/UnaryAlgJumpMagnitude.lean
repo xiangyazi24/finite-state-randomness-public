@@ -70,10 +70,10 @@ theorem jumpWinnerMagnitude (B : ℕ) (h : Fin (n + 1)) :
     rcases jumpMagnitudeMem.mp hp with rfl | rfl
     · exact ⟨68, by omega, rfl, Or.inr rfl, by decide, by decide⟩
     · exact ⟨39, by omega, rfl, Or.inl rfl, by decide, by decide⟩
-  have hG : AsgGood (envR n) (jumpMagnitudeList h) := by
+  have hG : AsgGood (registerEnv n) (jumpMagnitudeList h) := by
     intro p hp
     obtain ⟨i, hi, hei, _, h24, _⟩ := indices hp
-    have hd : (envR n).Plain p.1 := by rw [hei]; exact plain_ge hi h24
+    have hd : (registerEnv n).Plain p.1 := by rw [hei]; exact plain_ge hi h24
     refine ⟨?_, ?_, hd.1, hd.2.1, hd.2.2⟩
     · intro r hr
       rcases reads hp hr with rfl | rfl <;> exact plain_arr (by omega) (by omega)

@@ -21,10 +21,10 @@ variable {n B W M Z e : ℕ}
 def markerLimitE (n : ℕ) (offset : ℕ) : Ex (Rn n) :=
   .add (.mul (.const 2) (.reg (rQ n))) (.const offset)
 
-private theorem markerLimit_regs (n offset : ℕ) : (envR n).RegsOk (markerLimitE n offset) := by
+private theorem markerLimit_regs (n offset : ℕ) : (registerEnv n).RegsOk (markerLimitE n offset) := by
   intro r hr
   simp only [markerLimitE, Ex.regs, List.nil_append, List.append_nil] at hr
-  exact regsOk_reg (envR n) (r := rQ n) (plain_lt (by omega)) r hr
+  exact regsOk_reg (registerEnv n) (r := rQ n) (plain_lt (by omega)) r hr
 
 private theorem markerLimit_ok (s : RMState (Rn n) n) (offset q : ℕ)
     (hq : s.reg (rQ n) = q) (hW : 2 ≤ W) (hv : 2 * q + offset ≤ W) :
@@ -41,17 +41,17 @@ private theorem nearSpace {st : St n} {s : RMState (Rn n) n}
 
 private theorem nearAssign_run {st : St n} {s : RMState (Rn n) n}
     (h : Rep n W Z e (B * M) st s) {d : Fin (Rn n)} (expr : Ex (Rn n))
-    (hd : (envR n).Plain d) (hr : (envR n).RegsOk expr)
-    (hdep : Ex.dep expr ≤ (envR n).D) (hok : Ex.ok W s.reg expr) :
-    RMExec B W M (assign (envR n) d expr) s (s.setReg d (Ex.eval s.reg expr)) :=
-  (assign_run (B := B) (M := M) (S := n) (envR n) d expr s.reg hr hok h.good.hc
+    (hd : (registerEnv n).Plain d) (hr : (registerEnv n).RegsOk expr)
+    (hdep : Ex.dep expr ≤ (registerEnv n).D) (hok : Ex.ok W s.reg expr) :
+    RMExec B W M (assign (registerEnv n) d expr) s (s.setReg d (Ex.eval s.reg expr)) :=
+  (assign_run (B := B) (M := M) (S := n) (registerEnv n) d expr s.reg hr hok h.good.hc
     hdep hd.1).exec s.slot
 
 def markerBranch (j : Fin n) (right : Bool) (hit miss : RMCmd (Rn n) n) :
     RMCmd (Rn n) n :=
-  .seq (assign (envR n) (rC n) (markerLimitE n 3)) <|
+  .seq (assign (registerEnv n) (rC n) (markerLimitE n 3)) <|
   .seq (markerScan j right) <|
-  .seq (assign (envR n) (rLt n) (.sub (markerLimitE n 3) (.reg (rX n)))) <|
+  .seq (assign (registerEnv n) (rLt n) (.sub (markerLimitE n 3) (.reg (rX n)))) <|
   .ifZ (rLt n) miss hit
 
 private theorem markerBranch_run {st : St n} {s : RMState (Rn n) n} (j : Fin n) (right : Bool)
@@ -76,7 +76,7 @@ private theorem markerBranch_run {st : St n} {s : RMState (Rn n) n} (j : Fin n) 
   have hC : Free n 26 := by unfold Free; omega
   have hX : Free n 25 := by unfold Free; omega
   have hLt : Free n 28 := by unfold Free; omega
-  have ha : RMExec B W M (assign (envR n) (rC n) (markerLimitE n 3)) s a := by
+  have ha : RMExec B W M (assign (registerEnv n) (rC n) (markerLimitE n 3)) s a := by
     have hr := nearAssign_run h (markerLimitE n 3) hC.plain (markerLimit_regs n 3)
       (by change 4 ≤ 12; omega) (markerLimit_ok s 3 _ h.rq hW (hkZ.trans hZW))
     simpa only [markerLimitE, Ex.eval, h.rq, a, k] using hr
@@ -90,8 +90,8 @@ private theorem markerBranch_run {st : St n} {s : RMState (Rn n) n} (j : Fin n) 
   have hbRep : Rep n W Z e (B * M) st b :=
     (haRep.upd hC (Nat.zero_le _)).upd hX ((min_le_left _ _).trans hkZ)
   have hbx : b.reg (rX n) = min k d := Function.update_self _ _ _
-  have hu : RMExec B W M (assign (envR n) (rLt n) (.sub (markerLimitE n 3) (.reg (rX n)))) b u := by
-    have hregs : (envR n).RegsOk (.sub (markerLimitE n 3) (.reg (rX n))) := by
+  have hu : RMExec B W M (assign (registerEnv n) (rLt n) (.sub (markerLimitE n 3) (.reg (rX n)))) b u := by
+    have hregs : (registerEnv n).RegsOk (.sub (markerLimitE n 3) (.reg (rX n))) := by
       intro r hr
       simp only [Ex.regs, List.mem_append] at hr
       exact hr.elim (markerLimit_regs n 3 r) (regsOk_reg _ hX.plain r)
@@ -166,8 +166,8 @@ private theorem markerSearch_run {st : St n} {s : RMState (Rn n) n}
 
 /-- Dispatch the small-anchor and near-slot branches of a checkpoint. -/
 def nearCheckpoint (n : ℕ) (done far : RMCmd (Rn n) n) : RMCmd (Rn n) n :=
-  .seq (assign (envR n) (rV n) (.sub (.reg (rE n)) (markerLimitE n 2))) <|
-  .ifZ (rV n) (.seq (clrR (rM n)) done) (markerSearch done far (List.ofFn id))
+  .seq (assign (registerEnv n) (rV n) (.sub (.reg (rE n)) (markerLimitE n 2))) <|
+  .ifZ (rV n) (.seq (clearRegister (rM n)) done) (markerSearch done far (List.ofFn id))
 
 /-- A successful checkpoint branch realizes a small or re-anchoring transition.
 The far continuation receives the original simulation representation and proof
@@ -176,7 +176,7 @@ theorem nearCheckpoint_run {st : St n} {s : RMState (Rn n) n}
     (hs : RMInv B W M s) (hr : Rep n W Z e (B * M) st s)
     (done far : RMCmd (Rn n) n) (P : RMState (Rn n) n → Prop)
     (hDone : ∀ st₂ u, RMInv B W M u → Rep n W Z e (B * M) st₂ u →
-      ChkR (B * M) (codeTab (n + 1) e) st (some st₂) →
+      CheckpointOutcome (B * M) (codeTab (n + 1) e) st (some st₂) →
       ∃ t, P t ∧ RMExec B W M done u t)
     (hFar : ∀ u, RMInv B W M u → Rep n W Z e (B * M) st u →
       2 * codeQ e + 2 < st.e → (∀ j, ¬ near (B * M) (codeQ e) (st.xs j)) →
@@ -188,13 +188,13 @@ theorem nearCheckpoint_run {st : St n} {s : RMState (Rn n) n}
   obtain ⟨hkZ, hZW⟩ := nearSpace hr
   have hW : 2 ≤ W := (show 2 ≤ Z by have := hr.good.hZ; omega).trans hZW
   have hV : Free n 7 := by unfold Free; omega
-  have hregs : (envR n).RegsOk (.sub (.reg (rE n)) (markerLimitE n 2)) := by
+  have hregs : (registerEnv n).RegsOk (.sub (.reg (rE n)) (markerLimitE n 2)) := by
     intro r h
     simp only [Ex.regs, List.mem_append, List.mem_singleton] at h
     rcases h with rfl | h
     · exact plain_lt (by omega)
     · exact markerLimit_regs n 2 r h
-  have ha : RMExec B W M (assign (envR n) (rV n) (.sub (.reg (rE n)) (markerLimitE n 2))) s u := by
+  have ha : RMExec B W M (assign (registerEnv n) (rV n) (.sub (.reg (rE n)) (markerLimitE n 2))) s u := by
     have hok : Ex.ok W s.reg (.sub (.reg (rE n)) (markerLimitE n 2)) :=
       ⟨hs.1 _, markerLimit_ok s 2 _ hr.rq hW ((show k ≤ Z by omega).trans hZW)⟩
     have h := nearAssign_run hr _ hV.plain hregs (by change 5 ≤ 12; omega) hok
@@ -208,19 +208,19 @@ theorem nearCheckpoint_run {st : St n} {s : RMState (Rn n) n}
     change Function.update s.reg (rV n) (st.e - k) (rV n) = st.e - k
     exact Function.update_self _ _ _
   have ht : ∃ t, P t ∧ RMExec B W M
-      (.ifZ (rV n) (.seq (clrR (rM n)) done) (markerSearch done far (List.ofFn id))) u t := by
+      (.ifZ (rV n) (.seq (clearRegister (rM n)) done) (markerSearch done far (List.ofFn id))) u t := by
     by_cases hsmall : st.e ≤ k
     · let v := u.setReg (rM n) 0
-      have hclear : RMExec B W M (clrR (rM n) : RMCmd (Rn n) n) u v :=
+      have hclear : RMExec B W M (clearRegister (rM n) : RMCmd (Rn n) n) u v :=
         (clrR_run _ u.reg).exec u.slot
       have hRep : Rep n W Z e (B * M) (st.setM 0) v :=
         (hu.toC.setM 0 (Nat.zero_le _)).toRep hu.sl (hu.hI.setM hsmall)
       obtain ⟨t, ht, hr⟩ := hDone (st.setM 0) v (rm_exec_inv hclear huInv) hRep
-        (ChkR.small hsmall)
+        (CheckpointOutcome.small hsmall)
       exact ⟨t, ht, RMExec.ifZ_z (by rw [huv]; omega) (RMExec.seq hclear hr)⟩
     · have hlarge : k < st.e := by omega
       obtain ⟨t, ht, hr⟩ := markerSearch_run (List.ofFn id) huInv hu done far P
-        (fun j v hj hv hRep => hDone _ v hv hRep (ChkR.anchor hlarge j hj))
+        (fun j v hj hv hRep => hDone _ v hv hRep (CheckpointOutcome.anchor hlarge j hj))
         (fun v hv hRep hnone => hFar v hv hRep hlarge
           (fun j => hnone j (List.mem_ofFn.mpr ⟨j, rfl⟩)))
       exact ⟨t, ht, RMExec.ifZ_nz (by rw [huv]; omega) hr⟩

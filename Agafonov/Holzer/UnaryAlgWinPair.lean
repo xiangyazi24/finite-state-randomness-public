@@ -64,7 +64,7 @@ private def pairReg (n : ℕ) (i : PairCoeff) : Fin (Rn n) :=
 private theorem pairReg_lt (i : PairCoeff) : i.index < Rn n := by
   cases i <;> exact rn_lt n (by decide)
 
-private theorem pairReg_plain (i : PairCoeff) : (envR n).Plain (pairReg n i) :=
+private theorem pairReg_plain (i : PairCoeff) : (registerEnv n).Plain (pairReg n i) :=
   plain_ge (pairReg_lt i) (by cases i <;> decide)
 
 private theorem pairReg_inj (i j : PairCoeff) (h : pairReg n i = pairReg n j) : i = j := by
@@ -117,7 +117,7 @@ private theorem pairExpr_mem {a b : Ex (Rn n)} {r : Fin (Rn n)} {u v ru rv : Boo
 
 private theorem pairExpr_dep (a b : Ex (Rn n)) (u v ru rv : Bool) (i : PairCoeff)
     (ha : a.dep ≤ 4) (hb : b.dep ≤ 4) :
-    (pairExpr n a b u v ru rv i).dep ≤ (envR n).D := by
+    (pairExpr n a b u v ru rv i).dep ≤ (registerEnv n).D := by
   cases i <;> cases u <;> cases v <;> cases ru <;> cases rv <;>
     simp [pairExpr, Ex.dep, envR_D] <;> omega
 
@@ -145,9 +145,9 @@ private theorem pairList_ind (a b : Ex (Rn n)) (u v ru rv : Bool)
   exact key _ (by simp [pairCoeffs])
 
 private theorem pairList_good (a b : Ex (Rn n)) (u v ru rv : Bool)
-    (ha : (envR n).RegsOk a) (hb : (envR n).RegsOk b)
+    (ha : (registerEnv n).RegsOk a) (hb : (registerEnv n).RegsOk b)
     (hda : a.dep ≤ 4) (hdb : b.dep ≤ 4) :
-    AsgGood (envR n) (pairList n a b u v ru rv) := by
+    AsgGood (registerEnv n) (pairList n a b u v ru rv) := by
   intro p hp
   obtain ⟨i, _, rfl⟩ := List.mem_map.mp hp
   have hd := pairReg_plain (n := n) i
@@ -162,7 +162,7 @@ private theorem pairList_good (a b : Ex (Rn n)) (u v ru rv : Bool)
 /-- Inputs and exact affine-pass capacity for one comparison. -/
 structure WinPairPre (B W M w : ℕ) (u v : Option (Fin n)) (ru rv : Bool)
     (a b : Ex (Rn n)) (s : RMState (Rn n) n) : Prop where
-  clean : Ex.Clean (envR n) 0 s.reg
+  clean : Ex.Clean (registerEnv n) 0 s.reg
   base : 2 ≤ B
   width : 0 < w
   widthReg : s.reg (rWd n) = w
@@ -240,7 +240,7 @@ private theorem pairAlgebra {B W M w : ℕ} {u v : Option (Fin n)} {ru rv : Bool
     (hjk : (u = some j ∧ v = k) ∨ (u = none ∧ v = some j ∧ k = none))
     (ρ : Fin (Rn n) → ℕ)
     (hr : ∀ i, ρ (pairReg n i) = (pairExpr n a b u.isSome v.isSome ru rv i).eval s.reg)
-    (hc : Ex.Clean (envR n) 0 ρ) (hw : ρ (rWd n) = w) :
+    (hc : Ex.Clean (registerEnv n) 0 ρ) (hw : ρ (rWd n) = w) :
     WinSignPre B W M w j k ⟨ρ, s.slot⟩ ∧
       (winSignForm B w j k ⟨ρ, s.slot⟩ < 0 ↔ WinPairLess B w u v ru rv a b s) := by
   let A := a.eval s.reg
@@ -343,13 +343,13 @@ private theorem pairAlgebra {B W M w : ℕ} {u v : Option (Fin n)} {ru rv : Bool
 /-- Compare two distinct locations and leave the slots and all registers outside the
 declared comparison scratch block unchanged. -/
 theorem winPair (B : ℕ) (u v : Option (Fin n)) (ru rv : Bool) (a b : Ex (Rn n))
-    (hne : u ≠ v) (pa : (envR n).RegsOk a) (pb : (envR n).RegsOk b)
+    (hne : u ≠ v) (pa : (registerEnv n).RegsOk a) (pb : (registerEnv n).RegsOk b)
     (da : a.dep ≤ 4) (db : b.dep ≤ 4)
     (ha : ∀ r ∈ a.regs, ¬ WinPairStage r) (hb : ∀ r ∈ b.regs, ¬ WinPairStage r) :
     RT B (fun W M (g : ℕ × RMState (Rn n) n) s =>
       s = g.2 ∧ WinPairPre B W M g.1 u v ru rv a b s)
       (fun _ _ g s => (0 < s.reg (rWinTest n) ↔ WinPairLess B g.1 u v ru rv a b g.2) ∧
-        Ex.Clean (envR n) 0 s.reg ∧ s.slot = g.2.slot ∧
+        Ex.Clean (registerEnv n) 0 s.reg ∧ s.slot = g.2.slot ∧
         ∀ r, ¬ WinPairWrites n r → s.reg r = g.2.reg r) := by
   obtain ⟨j, k, hjk, hj⟩ : ∃ (j : Fin n) (k : Option (Fin n)),
       ((u = some j ∧ v = k) ∨ (u = none ∧ v = some j ∧ k = none)) ∧ j ∉ k := by
@@ -370,9 +370,9 @@ theorem winPair (B : ℕ) (u v : Option (Fin n)) (ru rv : Bool) (a b : Ex (Rn n)
   have hs : RT B (fun W M (g : ℕ × RMState (Rn n) n) s =>
       s = g.2 ∧ WinPairPre B W M g.1 u v ru rv a b s)
       (fun W M g s => s = ⟨stage g.2.reg, g.2.slot⟩ ∧ WinPairPre B W M g.1 u v ru rv a b g.2) := by
-    refine RT.ofRun (asgCmd (envR n) l) (fun _ _ _ => stage) ?_ ?_
+    refine RT.ofRun (asgCmd (registerEnv n) l) (fun _ _ _ => stage) ?_ ?_
     · intro W M g s hI h
-      refine asg_run (envR n) l s.reg hg h.2.clean (asgOk_of_ind W l _ hi ?_)
+      refine asg_run (registerEnv n) l s.reg hg h.2.clean (asgOk_of_ind W l _ hi ?_)
       intro p hp
       obtain ⟨i, _, rfl⟩ := List.mem_map.mp hp
       exact pairExpr_ok h.2 hI.1 i

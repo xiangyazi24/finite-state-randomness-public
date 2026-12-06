@@ -29,7 +29,7 @@ def RoundBlockSpec (n B : ℕ) : Prop :=
   RT (α := Gh n) B
     (fun W M a s => LoopBounds n B W M a.e a.Z ∧
       Rep n W a.Z a.e (B * M) a.st s ∧ s.reg (rDef n) = 1)
-    (fun W M a s => ∃ r, RdR (B * M) (codeTab (n + 1) a.e) a.st r ∧
+    (fun W M a s => ∃ r, RoundOutcome (B * M) (codeTab (n + 1) a.e) a.st r ∧
       match r with
       | .cont st => Rep n W a.Z a.e (B * M) st s ∧ s.reg (rDef n) = 1
       | .acc => s.reg (rDef n) = 0 ∧ s.reg (rAccept n) = 1

@@ -33,7 +33,7 @@ theorem mδ_lt {B D : ℕ} (hD : 0 < D) (c a : ℕ) : (mδ B D c a).1 < D * D :=
   omega
 
 /-- The core command of the residue pass as an assignment list. -/
-def mCoreR (L : Fin 12 ↪ Fin R) (B : ℕ) : List (Fin R × Ex R) :=
+def residueDigitAssignments (L : Fin 12 ↪ Fin R) (B : ℕ) : List (Fin R × Ex R) :=
   [(L 6, .mod (.add (.div (.reg (L 5)) (.reg (L 7))) (.mul (.reg (L 1))
       (.mod (.reg (L 5)) (.reg (L 7))))) (.reg (L 7))),
     (L 3, .reg (L 1)),
@@ -42,24 +42,24 @@ def mCoreR (L : Fin 12 ↪ Fin R) (B : ℕ) : List (Fin R × Ex R) :=
 
 theorem mCoreR_eval (L : Fin 12 ↪ Fin R) (B D : ℕ) (X : Fin R → ℕ)
     (h7 : X (L 7) = D) :
-    asgRun (mCoreR L B) X (L 3) = X (L 1) ∧
-    asgRun (mCoreR L B) X (L 5) = (mδ B D (X (L 5)) (X (L 1))).1 ∧
-    asgRun (mCoreR L B) X (L 7) = D ∧
-    asgRun (mCoreR L B) X (L 1) = X (L 1) ∧
-    ∀ r, r ≠ L 3 → r ≠ L 5 → r ≠ L 6 → asgRun (mCoreR L B) X r = X r := by
+    asgRun (residueDigitAssignments L B) X (L 3) = X (L 1) ∧
+    asgRun (residueDigitAssignments L B) X (L 5) = (mδ B D (X (L 5)) (X (L 1))).1 ∧
+    asgRun (residueDigitAssignments L B) X (L 7) = D ∧
+    asgRun (residueDigitAssignments L B) X (L 1) = X (L 1) ∧
+    ∀ r, r ≠ L 3 → r ≠ L 5 → r ≠ L 6 → asgRun (residueDigitAssignments L B) X r = X r := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · simp [mCoreR, asgRun, Ex.eval, h7]
-  · simp [mCoreR, asgRun, Ex.eval, h7, mδ]
-  · simp [mCoreR, asgRun, Ex.eval, h7]
-  · simp [mCoreR, asgRun, Ex.eval]
+  · simp [residueDigitAssignments, asgRun, Ex.eval, h7]
+  · simp [residueDigitAssignments, asgRun, Ex.eval, h7, mδ]
+  · simp [residueDigitAssignments, asgRun, Ex.eval, h7]
+  · simp [residueDigitAssignments, asgRun, Ex.eval]
   · intro r h3 h5 h6
-    simp [mCoreR, asgRun, Ex.eval, h3, h5, h6]
+    simp [residueDigitAssignments, asgRun, Ex.eval, h3, h5, h6]
 
 theorem mCoreR_ok (L : Fin 12 ↪ Fin R) (B D W : ℕ) (X : Fin R → ℕ)
     (h7 : X (L 7) = D) (hD : 0 < D)
     (hcap : D * D + B * D + D + B ≤ W)
     (ha : X (L 1) < B) (hc : X (L 5) < D * D) :
-    asgOk W (mCoreR L B) X := by
+    asgOk W (residueDigitAssignments L B) X := by
   have f1 : X (L 5) / D < D := by
     rw [Nat.div_lt_iff_lt_mul hD]; exact hc
   have f2 : X (L 5) % D < D := Nat.mod_lt _ hD
@@ -76,7 +76,7 @@ theorem mCoreR_ok (L : Fin 12 ↪ Fin R) (B D W : ℕ) (X : Fin R → ℕ)
   have n53 : L 5 ≠ L 3 := fun h => absurd (L.injective h) (by decide)
   have n56 : L 5 ≠ L 6 := fun h => absurd (L.injective h) (by decide)
   have n16 : L 1 ≠ L 6 := fun h => absurd (L.injective h) (by decide)
-  simp only [mCoreR, asgOk, Ex.ok, Ex.eval, Function.update_self, Function.update_of_ne n73,
+  simp only [residueDigitAssignments, asgOk, Ex.ok, Ex.eval, Function.update_self, Function.update_of_ne n73,
     Function.update_of_ne n76, Function.update_of_ne n63, Function.update_of_ne n53,
     Function.update_of_ne n56, Function.update_of_ne n16, h7]
   have hDD : D ≤ D * D := Nat.le_mul_of_pos_left D hD
@@ -84,12 +84,12 @@ theorem mCoreR_ok (L : Fin 12 ↪ Fin R) (B D W : ℕ) (X : Fin R → ℕ)
   all_goals first | omega | trivial
 
 theorem mCoreR_good (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i))
-    (hD : 6 ≤ E.D) (B : ℕ) : AsgGood E (mCoreR L B) := by
+    (hD : 6 ≤ E.D) (B : ℕ) : AsgGood E (residueDigitAssignments L B) := by
   have hr : ∀ e : Ex R, (∀ r ∈ e.regs, ∃ i, r = L i) → E.RegsOk e := fun e h r hr => by
     obtain ⟨i, rfl⟩ := h r hr
     exact hpl i
   intro p hp
-  simp only [mCoreR, List.mem_cons, List.not_mem_nil, or_false] at hp
+  simp only [residueDigitAssignments, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl
   · refine ⟨hr _ ?_, ?_, (hpl 6).1, (hpl 6).2.1, (hpl 6).2.2⟩
     · intro r h
@@ -111,13 +111,13 @@ theorem mCoreR_good (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L 
     · simp [Ex.dep]; omega
 
 /-- Register invariant of the residue pass. -/
-def mInvR (E : Env R) (L : Fin 12 ↪ Fin R) (D : ℕ) (ρ : Fin R → ℕ) : Prop :=
+def ResidueRegisterInvariant (E : Env R) (L : Fin 12 ↪ Fin R) (D : ℕ) (ρ : Fin R → ℕ) : Prop :=
   Ex.Clean E 0 ρ ∧ ρ (L 5) < D * D ∧ ρ (L 7) = D
 
 theorem mCore1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (hD : 6 ≤ E.D)
     (B D : ℕ) (hD0 : 0 < D) (hcap : D * D + B * D + D + B ≤ W) :
-    Core1 B W M (asgCmd E (mCoreR L B) : RMCmd R S) (L 0) (L 1) (L 3) (L 5)
-      {L 3, L 5, L 6} (mδ B D) (mInvR E L D) := by
+    Core1 B W M (asgCmd E (residueDigitAssignments L B) : RMCmd R S) (L 0) (L 1) (L 3) (L 5)
+      {L 3, L 5, L 6} (mδ B D) (ResidueRegisterInvariant E L D) := by
   have hne : ∀ i j : Fin 12, i ≠ j → L i ≠ L j := fun i j h => L.injective.ne h
   intro ρ a hI ha
   obtain ⟨hcl, hc, i7⟩ := hI
@@ -129,10 +129,10 @@ theorem mCore1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (
     simp [hρ', hne 7 0 (by decide), hne 7 1 (by decide), i7]
   have hfr : ∀ r, (∀ i, r ≠ L i) → ρ' r = ρ r := fun r hr => by
     simp [hρ', hr 0, hr 1]
-  have hcl' : Ex.Clean E 0 ρ' := clean_of_frameR hpl hcl hfr
+  have hcl' : Ex.Clean E 0 ρ' := clean_of_register_frame hpl hcl hfr
   obtain ⟨e3, e5, e7, e1, ef⟩ := mCoreR_eval L B D ρ' h7
   have hok := mCoreR_ok L B D W ρ' h7 hD0 hcap (by rw [h1]; exact ha) (by rw [h5]; exact hc)
-  have hrun : RunR B W M (asgCmd E (mCoreR L B) : RMCmd R S) ρ' (asgRun (mCoreR L B) ρ') :=
+  have hrun : registerRun B W M (asgCmd E (residueDigitAssignments L B) : RMCmd R S) ρ' (asgRun (residueDigitAssignments L B) ρ') :=
     asg_run (B := B) (M := M) (S := S) E _ ρ' (mCoreR_good E L hpl hD B) hcl' hok
   simp only [h1, h5] at e3 e5
   refine ⟨_, hrun, ?_, ?_, ?_, ?_⟩
@@ -142,7 +142,7 @@ theorem mCore1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hr
     exact ef r hr.1 hr.2.1 hr.2.2
   · refine ⟨?_, ?_, ?_⟩
-    · refine clean_of_frameR hpl hcl ?_
+    · refine clean_of_register_frame hpl hcl ?_
       intro r hr
       rw [Function.update_of_ne (hr 3), ef r (hr 3) (hr 5) (hr 6), hfr r hr]
     · rw [Function.update_of_ne (hne 5 3 (by decide)), e5]
@@ -187,7 +187,7 @@ def setMs (n : ℕ) : List (Fin (Rn n) × Ex (Rn n)) :=
   [(Lr n 0, .reg (rWd n)), (Lr n 7, .reg (rDv n)),
     (Lr n 5, .mod (.const 1) (.reg (rDv n)))]
 
-theorem asgGood_setMs (n : ℕ) : AsgGood (envR n) (setMs n) := by
+theorem asgGood_setMs (n : ℕ) : AsgGood (registerEnv n) (setMs n) := by
   intro p hp
   simp only [setMs, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl <;>
@@ -229,27 +229,27 @@ theorem setMs_ok (W : ℕ) (ρ : Fin (Rn n) → ℕ) (hreg : ∀ i, ρ i ≤ W) 
 
 /-- The command of the residue pass on slot `j`. -/
 def modCmd (n B : ℕ) (j : Fin n) : RMCmd (Rn n) n :=
-  .seq (asgCmd (envR n) (setMs n))
-    (pass1 j (Lr n 0) (Lr n 1) (Lr n 3) (asgCmd (envR n) (mCoreR (Lr n) B)))
+  .seq (asgCmd (registerEnv n) (setMs n))
+    (pass1 j (Lr n 0) (Lr n 1) (Lr n 3) (asgCmd (registerEnv n) (residueDigitAssignments (Lr n) B)))
 
 theorem mod_exec (B W M : ℕ) (j : Fin n) (s : RMState (Rn n) n) {w : ℕ}
-    (hcl : Ex.Clean (envR n) 0 s.reg) (hreg : ∀ i, s.reg i ≤ W) (hB : 2 ≤ B) (hw : 0 < w)
+    (hcl : Ex.Clean (registerEnv n) 0 s.reg) (hreg : ∀ i, s.reg i ≤ W) (hB : 2 ≤ B) (hw : 0 < w)
     (hwd : s.reg (rWd n) = w) (hM : M = B ^ (w - 1)) (hx : s.slot j < B ^ w)
     (hD0 : 0 < s.reg (rDv n))
     (hcap : s.reg (rDv n) * s.reg (rDv n) + B * s.reg (rDv n) + s.reg (rDv n) + B ≤ W) :
     ∃ s', RMExec B W M (modCmd n B j) s s' ∧
       s'.reg (Lr n 5) = (s.slot j % s.reg (rDv n)) * s.reg (rDv n) + B ^ w % s.reg (rDv n) ∧
-      s'.slot = s.slot ∧ Ex.Clean (envR n) 0 s'.reg ∧
+      s'.slot = s.slot ∧ Ex.Clean (registerEnv n) 0 s'.reg ∧
       (∀ r, (∀ i, r ≠ Lr n i) → s'.reg r = s.reg r) := by
   obtain ⟨e0, e7, e5, ef⟩ := setMs_eval n s.reg
   have hok := setMs_ok W s.reg hreg (by omega) hD0
-  have m1 := asg_run (B := B) (W := W) (M := M) (S := n) (envR n) (setMs n) s.reg
+  have m1 := asg_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) (setMs n) s.reg
     (asgGood_setMs n) hcl hok
-  have hcl0 : Ex.Clean (envR n) 0 (asgRun (setMs n) s.reg) :=
-    clean_of_frameR (plain_Lr n) hcl ef
+  have hcl0 : Ex.Clean (registerEnv n) 0 (asgRun (setMs n) s.reg) :=
+    clean_of_register_frame (plain_Lr n) hcl ef
   set D := s.reg (rDv n) with hD
   have hDpos : 0 < D := hD0
-  have hI : mInvR (envR n) (Lr n) D (asgRun (setMs n) s.reg) := by
+  have hI : ResidueRegisterInvariant (registerEnv n) (Lr n) D (asgRun (setMs n) s.reg) := by
     refine ⟨hcl0, ?_, by rw [e7]⟩
     rw [e5]
     have h1 : 1 % D ≤ 1 := Nat.mod_le _ _
@@ -258,7 +258,7 @@ theorem mod_exec (B W M : ℕ) (j : Fin n) (s : RMState (Rn n) n) {w : ℕ}
     omega
   have hne : ∀ i j : Fin 12, i ≠ j → Lr n i ≠ Lr n j := fun i j h => (Lr n).injective.ne h
   obtain ⟨ρf, hIf, hcf, hc0', hfr, hex⟩ := pass1_trans (B := B) (W := W) (M := M) j
-    (mCore1 (M := M) (S := n) (W := W) (envR n) (Lr n) (plain_Lr n) (by rw [envR_D]; omega)
+    (mCore1 (M := M) (S := n) (W := W) (registerEnv n) (Lr n) (plain_Lr n) (by rw [envR_D]; omega)
       B D hDpos hcap)
     (fun s a ha => by simp only [mδ]; exact ha)
     (by simp) (by simp [hne 0 3 (by decide), hne 0 5 (by decide), hne 0 6 (by decide)])

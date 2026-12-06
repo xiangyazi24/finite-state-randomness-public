@@ -8,7 +8,7 @@ public import Agafonov.Holzer.UnaryDiagCodeEx
 # A periodic execution of the unary simulation
 
 For Holzer's Theorem 17, a one-state table whose heads all stay in place keeps
-the simulated anchor at distance one. The raw relation `RdR` then resets only
+the simulated anchor at distance one. The raw relation `RoundOutcome` then resets only
 the phase at each checkpoint, repeating phases one and two indefinitely.
 -/
 
@@ -92,7 +92,7 @@ private theorem stay_pre_iff {N m : ℕ} {t : Tab (n + 1)} {st : St n} (hq : t.q
 
 private theorem stay_rd_iff {N : ℕ} {t : Tab (n + 1)} (hq : t.q = 1)
     (ha : ∀ v, t.act 0 v = some (0, fun _ => 1)) (m : ℕ) (r : Res n) :
-    RdR N t (stayState n m) r ↔
+    RoundOutcome N t (stayState n m) r ↔
       r = Res.cont (stayState n ((if m = 2 then 0 else m) + 1)) := by
   let m' := if m = 2 then 0 else m
   have hstep : (stayState n m').step N t = some (stayState n (m' + 1)) := stay_step ha m'
@@ -118,7 +118,7 @@ private theorem stay_rd_iff {N : ℕ} {t : Tab (n + 1)} (hq : t.q = 1)
       cases hc with
       | stuck h _ _ => exact ((not_lt_of_ge (stay_offset_le t m)) h).elim
   · rintro rfl
-    exact RdR.step _ _ ((stay_pre_iff hq).mpr rfl) hstep
+    exact RoundOutcome.step _ _ ((stay_pre_iff hq).mpr rfl) hstep
 
 private theorem stay_cfg_step {N : ℕ} {t : Tab (n + 1)}
     (ha : ∀ v, t.act 0 v = some (0, fun _ => 1)) :
@@ -165,8 +165,8 @@ theorem stayTrace_reach (N : ℕ) {t : Tab (n + 1)}
 accepting, final-state, and stuck exits are all excluded (Holzer, 2002, Theorem 17). -/
 theorem stayTrace_step (N : ℕ) {t : Tab (n + 1)} (hq : t.q = 1)
     (ha : ∀ v, t.act 0 v = some (0, fun _ => 1)) (j : ℕ) (r : Res n) :
-    RdR N t (stayTrace n j) r ↔ r = Res.cont (stayTrace n (j + 1)) := by
-  change RdR N t (stayState n (stayPhase j)) r ↔
+    RoundOutcome N t (stayTrace n j) r ↔ r = Res.cont (stayTrace n (j + 1)) := by
+  change RoundOutcome N t (stayState n (stayPhase j)) r ↔
     r = Res.cont (stayState n (stayPhase (j + 1)))
   rw [← stayPhase_succ j]
   exact stay_rd_iff hq ha _ _
@@ -217,7 +217,7 @@ theorem exists_eligible_reject_cycle (n B : ℕ) (hB : 2 ≤ B) :
     ∃ W M e, RMInv B W M (startRM n W e) ∧ MainLoopEntry n B W M e (startRM n W e) ∧
       (¬ BlocksNon (B * M) (codeTab (n + 1) e)) ∧
       ∀ j, Reach (B * M) (codeTab (n + 1) e) (stayTrace n j) j ∧
-        ∀ r, RdR (B * M) (codeTab (n + 1) e) (stayTrace n j) r ↔
+        ∀ r, RoundOutcome (B * M) (codeTab (n + 1) e) (stayTrace n j) r ↔
           r = Res.cont (stayTrace n (j + 1)) := by
   obtain ⟨e, ho, hq, ha⟩ := exists_stay_code n
   obtain ⟨W, M, hi, he⟩ := mainLoop_entry_exists n B e hB ho

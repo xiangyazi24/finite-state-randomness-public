@@ -30,7 +30,7 @@ def Free (n i : ℕ) : Prop :=
   7 ≤ i ∧ i < Rn n ∧ ¬ (10 ≤ i ∧ i < 24) ∧ i ≠ 24 ∧ i ≠ 29 ∧ ¬ (40 ≤ i ∧ i < 52) ∧
     ¬ (80 ≤ i ∧ (i - 80) % 8 = 1)
 
-theorem Free.plain {n i : ℕ} (h : Free n i) : (envR n).Plain (rg n i) := by
+theorem Free.plain {n i : ℕ} (h : Free n i) : (registerEnv n).Plain (rg n i) := by
   obtain ⟨h1, h2, h3, _⟩ := h
   by_cases hi : i < 10
   · exact plain_lt hi
@@ -118,7 +118,7 @@ theorem loopRange {R : ℕ} (K : ℕ)
   exact key K le_rfl
 
 /-- Assign a constant. -/
-theorem setC {Zf : α → ℕ} (d : Fin (Rn n)) (v : ℕ) (hd : (envR n).Plain d)
+theorem setC {Zf : α → ℕ} (d : Fin (Rn n)) (v : ℕ) (hd : (registerEnv n).Plain d)
     (hP : ∀ W M a s, RMInv B W M s → P W M a s → Good n W (Zf a) s.reg ∧ v ≤ Zf a)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a (s.setReg d v)) : RT B P Q := by
   refine RT.asgG Zf d (.const v) (fun r hr => by simp [Ex.regs] at hr) (by simp [Ex.dep]) hd
@@ -180,7 +180,7 @@ theorem free_vl {n k : ℕ} (hk : k ≤ n) : Free n (80 + 8 * k + 3) := by
   have : Rn n = 80 + 8 * (n + 1) := rfl
   omega
 
-theorem plain_vl {n k : ℕ} (hk : k ≤ n) : (envR n).Plain (rVl n k) := (free_vl hk).plain
+theorem plain_vl {n k : ℕ} (hk : k ≤ n) : (registerEnv n).Plain (rVl n k) := (free_vl hk).plain
 
 theorem ne_vl {n j k : ℕ} (hj : j ≤ n) (hk : k ≤ n) (h : j ≠ k) : rVl n j ≠ rVl n k :=
   rg_ne (by have : Rn n = 80 + 8 * (n + 1) := rfl; omega)
@@ -259,7 +259,7 @@ theorem views (B : ℕ) :
         (∀ j : Fin n, s.reg (rVl n j.val) = (vw (B * M) (a.st.xs j)).val) ∧
         s.reg (rVl n n) = (vw (B * M) (apos (B * M) a.st.α a.st.e)).val) := by
     have hRn : Rn n = 80 + 8 * (n + 1) := rfl
-    refine RT.ifE0 (envR n) (rFl n) (.reg (rE n)) (regsOk_reg _ (plain_lt (by omega)))
+    refine RT.ifE0 (registerEnv n) (rFl n) (.reg (rE n)) (regsOk_reg _ (plain_lt (by omega)))
       (by show Ex.dep (Ex.reg (rE n)) ≤ 12; simp [Ex.dep]) (by show 1 ≤ 12; omega)
       (plain_fl n) ?_ ?_ ?_ ?_ ?_
     · simp only [Ex.regs, List.mem_singleton]

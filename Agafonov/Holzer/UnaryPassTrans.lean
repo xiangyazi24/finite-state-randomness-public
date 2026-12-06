@@ -43,7 +43,7 @@ def trO (δ : ℕ → ℕ → ℕ × ℕ) (B x c0 l : ℕ) : ℕ :=
 def Core2 (B W M : ℕ) (core : RMCmd R S) (cnt d1 d2 e1 e2 c : Fin R) (T : Finset (Fin R))
     (δ : ℕ → ℕ → ℕ → ℕ × ℕ × ℕ) (Inv : (Fin R → ℕ) → Prop) : Prop :=
   ∀ (ρ : Fin R → ℕ) (a b : ℕ), Inv ρ → a < B → b < B →
-    ∃ y, RunR B W M core (upd (upd (upd ρ cnt (ρ cnt - 1)) d1 a) d2 b) y ∧
+    ∃ y, registerRun B W M core (upd (upd (upd ρ cnt (ρ cnt - 1)) d1 a) d2 b) y ∧
       y c = (δ (ρ c) a b).1 ∧ y e1 = (δ (ρ c) a b).2.1 ∧ y e2 = (δ (ρ c) a b).2.2 ∧
       (∀ r, r ∉ T → y r = (upd (upd (upd ρ cnt (ρ cnt - 1)) d1 a) d2 b) r) ∧
       Inv (upd (upd y e1 0) e2 0)
@@ -51,7 +51,7 @@ def Core2 (B W M : ℕ) (core : RMCmd R S) (cnt d1 d2 e1 e2 c : Fin R) (T : Fins
 def Core1 (B W M : ℕ) (core : RMCmd R S) (cnt d e c : Fin R) (T : Finset (Fin R))
     (δ : ℕ → ℕ → ℕ × ℕ) (Inv : (Fin R → ℕ) → Prop) : Prop :=
   ∀ (ρ : Fin R → ℕ) (a : ℕ), Inv ρ → a < B →
-    ∃ y, RunR B W M core (upd (upd ρ cnt (ρ cnt - 1)) d a) y ∧
+    ∃ y, registerRun B W M core (upd (upd ρ cnt (ρ cnt - 1)) d a) y ∧
       y c = (δ (ρ c) a).1 ∧ y e = (δ (ρ c) a).2 ∧
       (∀ r, r ∉ T → y r = (upd (upd ρ cnt (ρ cnt - 1)) d a) r) ∧
       Inv (upd y e 0)
@@ -73,7 +73,7 @@ noncomputable def trRho2 (hcore : Core2 B W M core cnt d1 d2 e1 e2 c T δ Inv)
 
 theorem trRho2_step (hcore : Core2 B W M core cnt d1 d2 e1 e2 c T δ Inv)
     (hB : 0 < B) (x1 x2 : ℕ) (ρ0 : Fin R → ℕ) (l : ℕ) (hI : Inv (trRho2 hcore hB x1 x2 ρ0 l)) :
-    ∃ y, RunR B W M core (upd (upd (upd (trRho2 hcore hB x1 x2 ρ0 l) cnt
+    ∃ y, registerRun B W M core (upd (upd (upd (trRho2 hcore hB x1 x2 ρ0 l) cnt
         (trRho2 hcore hB x1 x2 ρ0 l cnt - 1)) d1 (dg B x1 l)) d2 (dg B x2 l)) y ∧
       y c = (δ (trRho2 hcore hB x1 x2 ρ0 l c) (dg B x1 l) (dg B x2 l)).1 ∧
       y e1 = (δ (trRho2 hcore hB x1 x2 ρ0 l c) (dg B x1 l) (dg B x2 l)).2.1 ∧
@@ -172,7 +172,7 @@ noncomputable def trRho1 (hcore : Core1 B W M core cnt d e c T δ Inv)
 
 theorem trRho1_step (hcore : Core1 B W M core cnt d e c T δ Inv)
     (hB : 0 < B) (x : ℕ) (ρ0 : Fin R → ℕ) (l : ℕ) (hI : Inv (trRho1 hcore hB x ρ0 l)) :
-    ∃ y, RunR B W M core (upd (upd (trRho1 hcore hB x ρ0 l) cnt
+    ∃ y, registerRun B W M core (upd (upd (trRho1 hcore hB x ρ0 l) cnt
         (trRho1 hcore hB x ρ0 l cnt - 1)) d (dg B x l)) y ∧
       y c = (δ (trRho1 hcore hB x ρ0 l c) (dg B x l)).1 ∧
       y e = (δ (trRho1 hcore hB x ρ0 l c) (dg B x l)).2 ∧

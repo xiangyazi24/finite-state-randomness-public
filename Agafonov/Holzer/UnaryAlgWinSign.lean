@@ -32,7 +32,7 @@ private def winCarry (n : ℕ) : Ex (Rn n) :=
   .sub (.add (.reg (Lr n 11)) (.reg (rWinShiftNeg n)))
     (.add (.reg (Lr n 5)) (.reg (rWinShiftPos n)))
 
-private theorem winCarry_plain (n : ℕ) : (envR n).RegsOk (winCarry n) := by
+private theorem winCarry_plain (n : ℕ) : (registerEnv n).RegsOk (winCarry n) := by
   intro r hr
   simp only [winCarry, Ex.regs, List.mem_append, List.mem_singleton] at hr
   rcases hr with (rfl | rfl) | (rfl | rfl)
@@ -44,7 +44,7 @@ private theorem winCarry_plain (n : ℕ) : (envR n).RegsOk (winCarry n) := by
 /-- Input sizes and staged coefficients for the read-only sign pass. -/
 structure WinSignPre (B W M w : ℕ) (j : Fin n) (k : Option (Fin n))
     (s : RMState (Rn n) n) : Prop where
-  clean : Ex.Clean (envR n) 0 s.reg
+  clean : Ex.Clean (registerEnv n) 0 s.reg
   base : 2 ≤ B
   width : 0 < w
   widthReg : s.reg (rWd n) = w
@@ -92,7 +92,7 @@ theorem winSign (B : ℕ) (j : Fin n) (k : Option (Fin n)) (hne : j ∉ k) :
       s = a.2 ∧ WinSignPre B W M a.1 j k s)
       (fun _ _ a s =>
         (0 < s.reg (rWinTest n) ↔ winSignForm B a.1 j k a.2 < 0) ∧
-        Ex.Clean (envR n) 0 s.reg ∧ s.slot = a.2.slot ∧
+        Ex.Clean (registerEnv n) 0 s.reg ∧ s.slot = a.2.slot ∧
         ∀ r, r ≠ rWinTest n → (∀ i, r ≠ Lr n i) → s.reg r = a.2.reg r) := by
   let mid := fun W M (a : ℕ × RMState (Rn n) n) s =>
     WinSignPre B W M a.1 j k a.2 ∧
@@ -105,12 +105,12 @@ theorem winSign (B : ℕ) (j : Fin n) (k : Option (Fin n)) (hne : j ∉ k) :
     obtain ⟨s', ho, he⟩ := hc W M a s hs hp
     exact ⟨s', ⟨hp.1 ▸ hp.2, ho⟩, he⟩
   refine RT.seq hm ?_
-  have hp : (envR n).Plain (rWinTest n) := plain_ge (by omega) (by omega)
+  have hp : (registerEnv n).Plain (rWinTest n) := plain_ge (by omega) (by omega)
   have hP : ∀ i, rWinShiftPos n ≠ Lr n i := fun i =>
     (rg_eq_Lr n i 62 (by omega)).not.mpr (by have := i.isLt; omega)
   have hM : ∀ i, rWinShiftNeg n ≠ Lr n i := fun i =>
     (rg_eq_Lr n i 63 (by omega)).not.mpr (by have := i.isLt; omega)
-  refine RT.assign (envR n) (rWinTest n) (winCarry n) (winCarry_plain n)
+  refine RT.assign (registerEnv n) (rWinTest n) (winCarry n) (winCarry_plain n)
     (by simp [winCarry, Ex.dep, envR_D]) hp.1 ?_ ?_
   · intro W M a s _ ha
     obtain ⟨h, X, C, _, _, hc, hk, hcK, hf, hcl, _, _⟩ := ha

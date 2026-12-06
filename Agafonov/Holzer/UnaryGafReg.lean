@@ -26,7 +26,7 @@ def gTR (L : Fin 12 ↪ Fin R) (B : ℕ) : Ex R :=
     (.add (.add (.reg (L 11)) (.mul (.reg (L 8)) (.reg (L 1)))) (.mul (.reg (L 10)) (.reg (L 2))))
 
 /-- The core command of the pass as an assignment list. -/
-def gCoreR (L : Fin 12 ↪ Fin R) (B : ℕ) (wr : Bool) : List (Fin R × Ex R) :=
+def affineDigitAssignments (L : Fin 12 ↪ Fin R) (B : ℕ) (wr : Bool) : List (Fin R × Ex R) :=
   [(L 6, gTR L B),
     (L 3, if wr then .mod (.reg (L 6)) (.const B) else .reg (L 1)),
     (L 5, .div (.reg (L 6)) (.const B)), (L 4, .reg (L 2))]
@@ -34,36 +34,36 @@ def gCoreR (L : Fin 12 ↪ Fin R) (B : ℕ) (wr : Bool) : List (Fin R × Ex R) :
 theorem gCoreR_eval (L : Fin 12 ↪ Fin R) (B K p1 m1 p2 m2 : ℕ) (wr : Bool) (X : Fin R → ℕ)
     (h7 : X (L 7) = p1) (h8 : X (L 8) = m1) (h9 : X (L 9) = p2) (h10 : X (L 10) = m2)
     (h11 : X (L 11) = K) :
-    asgRun (gCoreR L B wr) X (L 3) =
+    asgRun (affineDigitAssignments L B wr) X (L 3) =
       (if wr then gE B K p1 m1 p2 m2 (X (L 1)) (X (L 2)) (X (L 5)) % B else X (L 1)) ∧
-    asgRun (gCoreR L B wr) X (L 5) =
+    asgRun (affineDigitAssignments L B wr) X (L 5) =
       gE B K p1 m1 p2 m2 (X (L 1)) (X (L 2)) (X (L 5)) / B ∧
-    asgRun (gCoreR L B wr) X (L 4) = X (L 2) ∧
-    asgRun (gCoreR L B wr) X (L 2) = X (L 2) ∧
-    asgRun (gCoreR L B wr) X (L 7) = p1 ∧ asgRun (gCoreR L B wr) X (L 8) = m1 ∧
-    asgRun (gCoreR L B wr) X (L 9) = p2 ∧ asgRun (gCoreR L B wr) X (L 10) = m2 ∧
-    asgRun (gCoreR L B wr) X (L 11) = K ∧
+    asgRun (affineDigitAssignments L B wr) X (L 4) = X (L 2) ∧
+    asgRun (affineDigitAssignments L B wr) X (L 2) = X (L 2) ∧
+    asgRun (affineDigitAssignments L B wr) X (L 7) = p1 ∧ asgRun (affineDigitAssignments L B wr) X (L 8) = m1 ∧
+    asgRun (affineDigitAssignments L B wr) X (L 9) = p2 ∧ asgRun (affineDigitAssignments L B wr) X (L 10) = m2 ∧
+    asgRun (affineDigitAssignments L B wr) X (L 11) = K ∧
     ∀ r, r ≠ L 3 → r ≠ L 4 → r ≠ L 5 → r ≠ L 6 →
-      asgRun (gCoreR L B wr) X r = X r := by
+      asgRun (affineDigitAssignments L B wr) X r = X r := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, h7, h8, h9, h10, h11]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, gE, Ex.eval, h7, h8, h9, h10, h11]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h7]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h8]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h9]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h10]
-  · cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h11]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, gE, Ex.eval, h7, h8, h9, h10, h11]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, gE, Ex.eval, h7, h8, h9, h10, h11]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, Ex.eval]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, Ex.eval]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, Ex.eval, h7]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, Ex.eval, h8]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, Ex.eval, h9]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, Ex.eval, h10]
+  · cases wr <;> simp [affineDigitAssignments, asgRun, gTR, Ex.eval, h11]
   · intro r h3 h4 h5 h6
-    cases wr <;> simp [gCoreR, asgRun, gTR, Ex.eval, h3, h4, h5, h6]
+    cases wr <;> simp [affineDigitAssignments, asgRun, gTR, Ex.eval, h3, h4, h5, h6]
 
 theorem gCoreR_ok (L : Fin 12 ↪ Fin R) (B K p1 m1 p2 m2 : ℕ) (wr : Bool) (X : Fin R → ℕ)
     (h7 : X (L 7) = p1) (h8 : X (L 8) = m1) (h9 : X (L 9) = p2) (h10 : X (L 10) = m2)
     (h11 : X (L 11) = K) (hB : 0 < B)
     (hcap : p1 * B + p2 * B + K * B + m1 * B + m2 * B + 2 * B + 2 * K ≤ W)
     (ha : X (L 1) < B) (hb : X (L 2) < B) (hc : X (L 5) ≤ 2 * K) (hm : m1 + m2 ≤ K) :
-    asgOk W (gCoreR L B wr) X := by
+    asgOk W (affineDigitAssignments L B wr) X := by
   have h1 : p1 * X (L 1) ≤ p1 * B := Nat.mul_le_mul_left _ ha.le
   have h2 : p2 * X (L 2) ≤ p2 * B := Nat.mul_le_mul_left _ hb.le
   have h3 : m1 * X (L 1) ≤ m1 * B := Nat.mul_le_mul_left _ ha.le
@@ -74,16 +74,16 @@ theorem gCoreR_ok (L : Fin 12 ↪ Fin R) (B K p1 m1 p2 m2 : ℕ) (wr : Bool) (X 
   have h8' : m2 ≤ m2 * B := Nat.le_mul_of_pos_right m2 hB
   have h9' : K ≤ K * B := Nat.le_mul_of_pos_right K hB
   cases wr <;>
-  simp [gCoreR, asgOk, Ex.ok, Ex.eval, gTR, h7, h8, h9, h10, h11] <;> omega
+  simp [affineDigitAssignments, asgOk, Ex.ok, Ex.eval, gTR, h7, h8, h9, h10, h11] <;> omega
 
 theorem gCoreR_good (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i))
     (hD : 6 ≤ E.D) (B : ℕ) (wr : Bool) :
-    AsgGood E (gCoreR L B wr) := by
+    AsgGood E (affineDigitAssignments L B wr) := by
   have hr : ∀ e : Ex R, (∀ r ∈ e.regs, ∃ i, r = L i) → E.RegsOk e := fun e h r hr => by
     obtain ⟨i, rfl⟩ := h r hr
     exact hpl i
   intro p hp
-  simp only [gCoreR, List.mem_cons, List.not_mem_nil, or_false] at hp
+  simp only [affineDigitAssignments, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl
   · refine ⟨hr _ ?_, ?_, (hpl 6).1, (hpl 6).2.1, (hpl 6).2.2⟩
     · intro r h
@@ -118,7 +118,7 @@ theorem gCoreR_good (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L 
       exact ⟨_, h⟩
     · simp [Ex.dep]; omega
 
-theorem clean_of_frameR {E : Env R} {L : Fin 12 ↪ Fin R} (hpl : ∀ i, E.Plain (L i))
+theorem clean_of_register_frame {E : Env R} {L : Fin 12 ↪ Fin R} (hpl : ∀ i, E.Plain (L i))
     {x y : Fin R → ℕ} (hx : Ex.Clean E 0 x) (hf : ∀ r, (∀ i, r ≠ L i) → y r = x r) :
     Ex.Clean E 0 y := by
   refine ⟨?_, ?_, ?_⟩
@@ -128,33 +128,33 @@ theorem clean_of_frameR {E : Env R} {L : Fin 12 ↪ Fin R} (hpl : ∀ i, E.Plain
     rw [hf _ (fun i => (hpl i).1 j hj)]; exact hx.2.2 j (Nat.zero_le j) hj
 
 /-- Register invariant of the pass. -/
-def gInvR (E : Env R) (L : Fin 12 ↪ Fin R) (K p1 m1 p2 m2 W : ℕ) (ρ : Fin R → ℕ) : Prop :=
+def AffineRegisterInvariant (E : Env R) (L : Fin 12 ↪ Fin R) (K p1 m1 p2 m2 W : ℕ) (ρ : Fin R → ℕ) : Prop :=
   Ex.Clean E 0 ρ ∧ ρ (L 5) ≤ 2 * K ∧ ρ (L 2) ≤ W ∧ ρ (L 7) = p1 ∧ ρ (L 8) = m1 ∧
     ρ (L 9) = p2 ∧ ρ (L 10) = m2 ∧ ρ (L 11) = K
 
-theorem gStepR (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (hD : 6 ≤ E.D)
+theorem affineRegisterStep (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (hD : 6 ≤ E.D)
     (B K p1 m1 p2 m2 : ℕ) (wr : Bool) (hB : 0 < B) (hp : p1 + p2 ≤ K) (hm : m1 + m2 ≤ K)
     (hcap : p1 * B + p2 * B + K * B + m1 * B + m2 * B + 2 * B + 2 * K ≤ W)
     (ρ' : Fin R → ℕ) (hcl : Ex.Clean E 0 ρ') (ha : ρ' (L 1) < B) (hb : ρ' (L 2) < B)
     (hc : ρ' (L 5) ≤ 2 * K) (h7 : ρ' (L 7) = p1) (h8 : ρ' (L 8) = m1) (h9 : ρ' (L 9) = p2)
     (h10 : ρ' (L 10) = m2) (h11 : ρ' (L 11) = K) :
-    RunR B W M (asgCmd E (gCoreR L B wr) : RMCmd R S) ρ'
-      (asgRun (gCoreR L B wr) ρ') ∧
-    asgRun (gCoreR L B wr) ρ' (L 5) =
+    registerRun B W M (asgCmd E (affineDigitAssignments L B wr) : RMCmd R S) ρ'
+      (asgRun (affineDigitAssignments L B wr) ρ') ∧
+    asgRun (affineDigitAssignments L B wr) ρ' (L 5) =
       gE B K p1 m1 p2 m2 (ρ' (L 1)) (ρ' (L 2)) (ρ' (L 5)) / B ∧
-    asgRun (gCoreR L B wr) ρ' (L 3) =
+    asgRun (affineDigitAssignments L B wr) ρ' (L 3) =
       (if wr then gE B K p1 m1 p2 m2 (ρ' (L 1)) (ρ' (L 2)) (ρ' (L 5)) % B else ρ' (L 1)) ∧
-    asgRun (gCoreR L B wr) ρ' (L 4) = ρ' (L 2) ∧
+    asgRun (affineDigitAssignments L B wr) ρ' (L 4) = ρ' (L 2) ∧
     (∀ r, r ≠ L 3 → r ≠ L 4 → r ≠ L 5 → r ≠ L 6 →
-      asgRun (gCoreR L B wr) ρ' r = ρ' r) ∧
-    gInvR E L K p1 m1 p2 m2 W (upd (upd (asgRun (gCoreR L B wr) ρ') (L 3) 0) (L 4) 0) := by
+      asgRun (affineDigitAssignments L B wr) ρ' r = ρ' r) ∧
+    AffineRegisterInvariant E L K p1 m1 p2 m2 W (upd (upd (asgRun (affineDigitAssignments L B wr) ρ') (L 3) 0) (L 4) 0) := by
   obtain ⟨e3, e5, e4, e2, e7, e8, e9, e10, e11, ef⟩ :=
     gCoreR_eval L B K p1 m1 p2 m2 wr ρ' h7 h8 h9 h10 h11
   have hok := gCoreR_ok (W := W) L B K p1 m1 p2 m2 wr ρ' h7 h8 h9 h10 h11 hB hcap ha hb hc hm
   have hBW : B ≤ W := by omega
   refine ⟨asg_run (B := B) (M := M) (S := S) E _ ρ' (gCoreR_good E L hpl hD B wr)
     hcl hok, e5, e3, e4, ef, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · refine clean_of_frameR hpl hcl ?_
+  · refine clean_of_register_frame hpl hcl ?_
     intro r hr
     have h3 := hr 3
     have h4 := hr 4

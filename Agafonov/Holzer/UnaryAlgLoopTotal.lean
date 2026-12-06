@@ -157,7 +157,7 @@ theorem rd_descent_of_halt {n N : ℕ} {t : Tab (n + 1)} (hv : t.Valid)
     (hN : 10 * (t.q + 1) ≤ N) {τ : ℕ} {cb : Cfg (n + 1)}
     (hb : runS N t (0, fun _ => 1) τ = some cb) (hstop : stepS N t cb = none)
     {st : St n} {j : ℕ} (hI : Inv N t st) (hr : Reach N t st j)
-    {r : Res n} (h : RdR N t st r) :
+    {r : Res n} (h : RoundOutcome N t st r) :
     r = (if t.fin cb.1 then Res.rej else Res.acc) ∨
       ∃ st' j', r = Res.cont st' ∧ Inv N t st' ∧ Reach N t st' j' ∧ j < j' ∧ j' ≤ τ := by
   have extend_run (c : Cfg (n + 1)) (d : ℕ) (hd : runS N t (st.cfg N) d = some c) :

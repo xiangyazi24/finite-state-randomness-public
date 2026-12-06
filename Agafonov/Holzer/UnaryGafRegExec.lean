@@ -7,7 +7,7 @@ public import Agafonov.Holzer.UnaryGafExec
 # Affine passes with register coefficients: slot-level specifications (Theorem 17)
 
 `gPass2R_exec` (two slots) and `gPass1R_exec` (one slot) specify the passes built from
-`gCoreR`; the coefficients and the offset sit in registers `L 7 .. L 11` and are unchanged.
+`affineDigitAssignments`; the coefficients and the offset sit in registers `L 7 .. L 11` and are unchanged.
 -/
 
 
@@ -22,8 +22,8 @@ local notation "upd" => Function.update
 theorem gCoreR2 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (hD : 6 ≤ E.D)
     (B K p1 m1 p2 m2 : ℕ) (wr : Bool) (hB : 0 < B) (hp : p1 + p2 ≤ K) (hm : m1 + m2 ≤ K)
     (hcap : p1 * B + p2 * B + K * B + m1 * B + m2 * B + 2 * B + 2 * K ≤ W) :
-    Core2 B W M (asgCmd E (gCoreR L B wr) : RMCmd R S) (L 0) (L 1) (L 2) (L 3)
-      (L 4) (L 5) {L 3, L 4, L 5, L 6} (gδ B K p1 m1 p2 m2 wr) (gInvR E L K p1 m1 p2 m2 W) := by
+    Core2 B W M (asgCmd E (affineDigitAssignments L B wr) : RMCmd R S) (L 0) (L 1) (L 2) (L 3)
+      (L 4) (L 5) {L 3, L 4, L 5, L 6} (gδ B K p1 m1 p2 m2 wr) (AffineRegisterInvariant E L K p1 m1 p2 m2 W) := by
   intro ρ a b hI ha hb
   obtain ⟨hcl, hc, hW, i7, i8, i9, i10, i11⟩ := hI
   set ρ' := upd (upd (upd ρ (L 0) (ρ (L 0) - 1)) (L 1) a) (L 2) b with hρ'
@@ -41,10 +41,10 @@ theorem gCoreR2 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) 
   have h11 : ρ' (L 11) = K := by
     simp [hρ', L.injective.eq_iff, i11]
   have hcl' : Ex.Clean E 0 ρ' := by
-    refine clean_of_frameR hpl hcl ?_
+    refine clean_of_register_frame hpl hcl ?_
     intro r hr
     simp [hρ', hr 0, hr 1, hr 2]
-  obtain ⟨hrun, e5, e3, e4, ef, hinv⟩ := gStepR (M := M) (S := S) E L hpl hD B K p1 m1 p2 m2 wr
+  obtain ⟨hrun, e5, e3, e4, ef, hinv⟩ := affineRegisterStep (M := M) (S := S) E L hpl hD B K p1 m1 p2 m2 wr
     hB hp hm hcap ρ' hcl' (by rw [h1]; exact ha) (by rw [h2]; exact hb) (by rw [h5]; exact hc)
     h7 h8 h9 h10 h11
   simp only [h1, h2, h5] at e5 e3 e4
@@ -59,9 +59,9 @@ theorem gCoreR2 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) 
 theorem gCoreR1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) (hD : 6 ≤ E.D)
     (B K p1 m1 : ℕ) (wr : Bool) (hB : 0 < B) (hp : p1 ≤ K) (hm : m1 ≤ K)
     (hcap : p1 * B + 0 * B + K * B + m1 * B + 0 * B + 2 * B + 2 * K ≤ W) :
-    Core1 B W M (asgCmd E (gCoreR L B wr) : RMCmd R S) (L 0) (L 1) (L 3)
+    Core1 B W M (asgCmd E (affineDigitAssignments L B wr) : RMCmd R S) (L 0) (L 1) (L 3)
       (L 5) {L 3, L 4, L 5, L 6} (gδ1 B K p1 m1 wr)
-      (fun ρ => gInvR E L K p1 m1 0 0 W ρ ∧ ρ (L 2) = 0) := by
+      (fun ρ => AffineRegisterInvariant E L K p1 m1 0 0 W ρ ∧ ρ (L 2) = 0) := by
   intro ρ a hI ha
   obtain ⟨⟨hcl, hc, hW, i7, i8, i9, i10, i11⟩, h20⟩ := hI
   set ρ' := upd (upd ρ (L 0) (ρ (L 0) - 1)) (L 1) a with hρ'
@@ -80,19 +80,19 @@ theorem gCoreR1 (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L i)) 
   have h11 : ρ' (L 11) = K := by
     simp [hρ', L.injective.eq_iff, i11]
   have hcl' : Ex.Clean E 0 ρ' := by
-    refine clean_of_frameR hpl hcl ?_
+    refine clean_of_register_frame hpl hcl ?_
     intro r hr
     simp [hρ', hr 0, hr 1]
-  obtain ⟨hrun, e5, e3, e4, ef, hinv⟩ := gStepR (M := M) (S := S) E L hpl hD B K p1 m1 0 0 wr hB
+  obtain ⟨hrun, e5, e3, e4, ef, hinv⟩ := affineRegisterStep (M := M) (S := S) E L hpl hD B K p1 m1 0 0 wr hB
     (by omega) (by omega) hcap ρ' hcl' (by rw [h1]; exact ha) (by rw [h2]; exact hB)
     (by rw [h5]; exact hc) h7 h8 h9 h10 h11
   simp only [h1, h2, h5] at e5 e3 e4
-  have hy4 : asgRun (gCoreR L B wr) ρ' (L 4) = 0 := by rw [e4]
-  have hy2 : asgRun (gCoreR L B wr) ρ' (L 2) = 0 := by
+  have hy4 : asgRun (affineDigitAssignments L B wr) ρ' (L 4) = 0 := by rw [e4]
+  have hy2 : asgRun (affineDigitAssignments L B wr) ρ' (L 2) = 0 := by
     obtain ⟨_, _, _, e2, _⟩ := gCoreR_eval L B K p1 m1 0 0 wr ρ' h7 h8 h9 h10 h11
     rw [e2, h2]
-  have heq : upd (upd (asgRun (gCoreR L B wr) ρ') (L 3) 0) (L 4) 0 =
-      upd (asgRun (gCoreR L B wr) ρ') (L 3) 0 := by
+  have heq : upd (upd (asgRun (affineDigitAssignments L B wr) ρ') (L 3) 0) (L 4) 0 =
+      upd (asgRun (affineDigitAssignments L B wr) ρ') (L 3) 0 := by
     funext r
     by_cases hr : r = L 4
     · subst hr; simp [hy4, L.injective.eq_iff]
@@ -113,15 +113,15 @@ theorem gPass2R_exec (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L
     (hcap : p1 * B + p2 * B + K * B + m1 * B + m2 * B + 2 * B + 2 * K ≤ W)
     {w x1 x2 : ℕ} (j1 j2 : Fin S) (hj : j1 ≠ j2) (hw : 0 < w) (hM : M = B ^ (w - 1))
     (hx1 : x1 < B ^ w) (hx2 : x2 < B ^ w) (ρ0 : Fin R → ℕ)
-    (hI : gInvR E L K p1 m1 p2 m2 W ρ0)
+    (hI : AffineRegisterInvariant E L K p1 m1 p2 m2 W ρ0)
     (hcnt : ρ0 (L 0) = w) (slot : Fin S → ℕ) (hs1 : slot j1 = x1) (hs2 : slot j2 = x2) :
-    ∃ ρf : Fin R → ℕ, gInvR E L K p1 m1 p2 m2 W ρf ∧
+    ∃ ρf : Fin R → ℕ, AffineRegisterInvariant E L K p1 m1 p2 m2 W ρf ∧
       ρf (L 5) = gC B K p1 m1 p2 m2 (ρ0 (L 5)) x1 x2 w ∧
       ρf (L 0) = 0 ∧
       (∀ r, r ∉ ({L 3, L 4, L 5, L 6} : Finset (Fin R)) → r ≠ L 0 → r ≠ L 1 → r ≠ L 2 →
         ρf r = ρ0 r) ∧
       RMExec B W M (pass2 j1 j2 (L 0) (L 1) (L 2) (L 3) (L 4)
-          (asgCmd E (gCoreR L B wr) : RMCmd R S)) ⟨ρ0, slot⟩
+          (asgCmd E (affineDigitAssignments L B wr) : RMCmd R S)) ⟨ρ0, slot⟩
         ⟨ρf, upd (upd slot j1 (if wr then ∑ l ∈ range w, gD B K p1 m1 p2 m2 (ρ0 (L 5)) x1 x2 l *
             B ^ l else x1)) j2 x2⟩ := by
   have hB0 : 0 < B := by omega
@@ -161,14 +161,14 @@ theorem gPass1R_exec (E : Env R) (L : Fin 12 ↪ Fin R) (hpl : ∀ i, E.Plain (L
     (hD : 6 ≤ E.D) (B K p1 m1 : ℕ) (wr : Bool) (hB : 2 ≤ B) (hp : p1 ≤ K) (hm : m1 ≤ K)
     (hcap : p1 * B + 0 * B + K * B + m1 * B + 0 * B + 2 * B + 2 * K ≤ W)
     {w x : ℕ} (j : Fin S) (hw : 0 < w) (hM : M = B ^ (w - 1)) (hx : x < B ^ w)
-    (ρ0 : Fin R → ℕ) (hI : gInvR E L K p1 m1 0 0 W ρ0 ∧ ρ0 (L 2) = 0)
+    (ρ0 : Fin R → ℕ) (hI : AffineRegisterInvariant E L K p1 m1 0 0 W ρ0 ∧ ρ0 (L 2) = 0)
     (hcnt : ρ0 (L 0) = w) (slot : Fin S → ℕ) (hs : slot j = x) :
-    ∃ ρf : Fin R → ℕ, (gInvR E L K p1 m1 0 0 W ρf ∧ ρf (L 2) = 0) ∧
+    ∃ ρf : Fin R → ℕ, (AffineRegisterInvariant E L K p1 m1 0 0 W ρf ∧ ρf (L 2) = 0) ∧
       ρf (L 5) = gC B K p1 m1 0 0 (ρ0 (L 5)) x 0 w ∧ ρf (L 0) = 0 ∧
       (∀ r, r ∉ ({L 3, L 4, L 5, L 6} : Finset (Fin R)) → r ≠ L 0 → r ≠ L 1 →
         ρf r = ρ0 r) ∧
       RMExec B W M (pass1 j (L 0) (L 1) (L 3)
-          (asgCmd E (gCoreR L B wr) : RMCmd R S)) ⟨ρ0, slot⟩
+          (asgCmd E (affineDigitAssignments L B wr) : RMCmd R S)) ⟨ρ0, slot⟩
         ⟨ρf, upd slot j (if wr then ∑ l ∈ range w, gD B K p1 m1 0 0 (ρ0 (L 5)) x 0 l *
             B ^ l else x)⟩ := by
   have hB0 : 0 < B := by omega

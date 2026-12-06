@@ -179,7 +179,7 @@ theorem enterRow_spec {W Z e : ℕ} (h : RowBounds n W Z e) (ρ : Fin (Rn n) →
   rw [hcalc]
   by_cases hz : s.val = 0
   · apply RowCorrect.ifZ_yes (ha.trans hz)
-    have hm (i : Fin (n + 1)) : (envR n).RegsOk (.const 0) ∧
+    have hm (i : Fin (n + 1)) : (registerEnv n).RegsOk (.const 0) ∧
         Ex.dep (.const 0 : Ex (Rn n)) ≤ 4 ∧ Ex.ok W ρa (.const 0) ∧
         illegal n ∉ (.const 0 : Ex (Rn n)).regs ∧ Ex.eval ρa (.const 0) = ((fun _ => (0 : Fin 3)) i).val := by
       simp [Env.RegsOk, Ex.regs, Ex.dep, Ex.eval, Ex.ok]
@@ -266,7 +266,7 @@ theorem testLeftRow_spec {W Z e : ℕ} (h : RowBounds n W Z e) (ρ : Fin (Rn n) 
     exact emitScanZero h fa s hsa (2 : Fin 3)
 
 theorem RowBounds.lookupFields {W Z e : ℕ} (h : RowBounds n W Z e) (ρ : Fin (Rn n) → ℕ)
-    (hc : Ex.Clean (envR n) 0 ρ) (s : SourceState e) (v : Fin (n + 1) → Fin 3)
+    (hc : Ex.Clean (registerEnv n) 0 ρ) (s : SourceState e) (v : Fin (n + 1) → Fin 3)
     (he : ρ (rE0 n) = e) (hq : ρ (rQ n) = codeQ e) (hs : ρ (rS n) = s.val)
     (hv : ρ (rV n) = viewIdx v) :
     LkH n W (ρ, Z) := by

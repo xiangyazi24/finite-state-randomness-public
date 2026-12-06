@@ -27,11 +27,11 @@ def tableWordE (n : ℕ) : Ex (Rn n) :=
 
 /-- Complete the numeric code, copy its state count, and reset the layout. -/
 def finishTable (n : ℕ) : RMCmd (Rn n) n :=
-  .seq (assign (envR n) (rE0 n) (tableWordE n))
-    (.seq (assign (envR n) (rQ n) (.reg (packStates n))) (reseedCode n))
+  .seq (assign (registerEnv n) (rE0 n) (tableWordE n))
+    (.seq (assign (registerEnv n) (rQ n) (.reg (packStates n))) (reseedCode n))
 
 theorem finishTable_run {n B W M e : ℕ} (s : RMState (Rn n) n)
-    (hcap : RMInv B W M s) (hc : Ex.Clean (envR n) 0 s.reg)
+    (hcap : RMInv B W M s) (hc : Ex.Clean (registerEnv n) 0 s.reg)
     (hq : 0 < codeQ e) (hpad : paddedCutoff n B e ≤ W) (he : Odd e)
     (hwidth : s.reg (rWd n) = W) (hslot : s.slot = fun _ => 1)
     (hstates : s.reg (packStates n) = (transformTable (n + 1) e).q)
@@ -70,14 +70,14 @@ theorem finishTable_run {n B W M e : ℕ} (s : RMState (Rn n) n)
     have hR : R ≤ U * R := Nat.le_mul_of_pos_left _ (by omega)
     repeat' apply And.intro
     all_goals omega
-  have hr : (envR n).RegsOk (tableWordE n) := by
+  have hr : (registerEnv n).RegsOk (tableWordE n) := by
     intro r hi
     simp [tableWordE, Ex.regs] at hi
     rcases hi with rfl | rfl <;> exact plain_ge (by omega) (by omega)
   have hval : Ex.eval s.reg (tableWordE n) = E := by
     simpa only [tableWordE, Ex.eval, hunit, hrows] using hword.symm
-  have hfirst := assign_run (B := B) (W := W) (M := M) (S := n) (envR n) (rE0 n)
-    (tableWordE n) s.reg hr hmuls hc (by simp [tableWordE, Ex.dep, envR])
+  have hfirst := assign_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) (rE0 n)
+    (tableWordE n) s.reg hr hmuls hc (by simp [tableWordE, Ex.dep, registerEnv])
     (plain_lt (n := n) (i := 4) (by omega)).1
   rw [hval] at hfirst
   let x := s.setReg (rE0 n) E
@@ -85,12 +85,12 @@ theorem finishTable_run {n B W M e : ℕ} (s : RMState (Rn n) n)
     rw [hhead, ← hcount, ← hstates]
     exact Function.update_of_ne (rg_ne (by omega) (by omega) (by omega)) _ _
   have hfirst' := hfirst.exec s.slot
-  have hsecond := assign_run (B := B) (W := W) (M := M) (S := n) (envR n) (rQ n)
+  have hsecond := assign_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) (rQ n)
     (.reg (packStates n)) x.reg (regsOk_reg _ (plain_ge (by omega) (by omega)))
     (show x.reg (packStates n) ≤ W from (rm_exec_inv hfirst' hcap).1 _)
     (clean_updP hc (plain_lt (n := n) (i := 4) (by omega)) E) (by change 1 ≤ 12; omega)
     (plain_lt (n := n) (i := 5) (by omega)).1
-  change RunR B W M _ x.reg (Function.update x.reg (rQ n) (x.reg (packStates n))) at hsecond
+  change registerRun B W M _ x.reg (Function.update x.reg (rQ n) (x.reg (packStates n))) at hsecond
   rw [hx] at hsecond
   have hW := (initCutoff_ge he).trans ((initCutoff_le_paddedCutoff n B e).trans hpad)
   have hn := (initCutoff_heads (n := n) (B := B) he).trans ((initCutoff_le_paddedCutoff n B e).trans hpad)

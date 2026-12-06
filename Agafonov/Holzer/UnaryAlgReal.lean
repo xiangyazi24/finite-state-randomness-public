@@ -52,7 +52,7 @@ theorem ofFun (c : RMCmd R S) (f : ℕ → ℕ → α → RMState R S → RMStat
 
 /-- A register-only run with a function describing the result. -/
 theorem ofRun (c : RMCmd R S) (f : ℕ → ℕ → α → (Fin R → ℕ) → (Fin R → ℕ))
-    (h : ∀ W M a s, RMInv B W M s → P W M a s → RunR B W M c s.reg (f W M a s.reg))
+    (h : ∀ W M a s, RMInv B W M s → P W M a s → registerRun B W M c s.reg (f W M a s.reg))
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a ⟨f W M a s.reg, s.slot⟩) :
     RT B P Q :=
   ofFun c (fun W M a s => ⟨f W M a s.reg, s.slot⟩)

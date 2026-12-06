@@ -250,14 +250,14 @@ private theorem markerScanLoop_run (j : Fin n) (right : Bool) (s : RMState (Rn n
 /-- Inspect a slot from one marker, with the travel limit in `rC`.
 It writes the measured distance into `rX` and restores the slot. -/
 def markerScan (j : Fin n) (right : Bool) : RMCmd (Rn n) n :=
-  .seq (clrR (rX n)) <|
+  .seq (clearRegister (rX n)) <|
   .seq (.whileNZ (rC n) (markerScanBody j right)) <|
-  .seq (assign (envR n) (rC n) (.reg (rX n))) (markerTravel j (!right))
+  .seq (assign (registerEnv n) (rC n) (.reg (rX n))) (markerTravel j (!right))
 
 /-- Inspection consumes the travel limit and preserves the original slot array. -/
 theorem markerScan_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
     (hinv : RMInv B W M s)
-    (hc : Ex.Clean (envR n) 0 s.reg) :
+    (hc : Ex.Clean (registerEnv n) 0 s.reg) :
     let m := min (s.reg (rC n)) (markerDistance (B * M) right (s.slot j))
     RMExec B W M (markerScan j right) s ((s.setReg (rC n) 0).setReg (rX n) m) := by
   let m := min (s.reg (rC n)) (markerDistance (B * M) right (s.slot j))
@@ -268,9 +268,9 @@ theorem markerScan_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
   have hCX : rC n ≠ rX n := rg_ne (by omega) (by omega) (by omega)
   have ka : a.reg (rC n) = s.reg (rC n) := Function.update_of_ne hCX _ _
   have za : a.reg (rX n) = 0 := Function.update_self _ _ _
-  have hC : (envR n).Plain (rC n) := plain_ge (by omega) (by omega)
-  have hX : (envR n).Plain (rX n) := plain_ge (by omega) (by omega)
-  have hclear : RMExec B W M (clrR (rX n) : RMCmd (Rn n) n) s a := by
+  have hC : (registerEnv n).Plain (rC n) := plain_ge (by omega) (by omega)
+  have hX : (registerEnv n).Plain (rX n) := plain_ge (by omega) (by omega)
+  have hclear : RMExec B W M (clearRegister (rX n) : RMCmd (Rn n) n) s a := by
     cases s with
     | mk reg slot => exact clrR_run (rX n) reg slot
   have hloop : RMExec B W M (.whileNZ (rC n) (markerScanBody j right)) a u := by
@@ -296,8 +296,8 @@ theorem markerScan_run (j : Fin n) (right : Bool) (s : RMState (Rn n) n)
     simpa only [ka, haslot, heq, m, u, b] using h
   have hux : u.reg (rX n) = m := Function.update_self _ _ _
   have hm : m ≤ W := (min_le_left _ _).trans (hinv.1 _)
-  have hcopy : RMExec B W M (assign (envR n) (rC n) (.reg (rX n))) u v := by
-    have h := assign_run (B := B) (M := M) (S := n) (envR n) (rC n) (.reg (rX n)) u.reg
+  have hcopy : RMExec B W M (assign (registerEnv n) (rC n) (.reg (rX n))) u v := by
+    have h := assign_run (B := B) (M := M) (S := n) (registerEnv n) (rC n) (.reg (rX n)) u.reg
       (regsOk_reg _ hX) (by change u.reg (rX n) ≤ W; rwa [hux])
       (clean_updP (clean_updP hc hC 0) hX m) (by change 1 ≤ 12; omega) hC.1
     simpa only [v, Ex.eval, hux, RMState.setReg] using h.exec u.slot

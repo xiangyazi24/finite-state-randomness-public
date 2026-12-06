@@ -18,14 +18,14 @@ open Agafonov.Holzer Agafonov.Holzer.Diag
 variable {n B W M : ℕ}
 
 def divideCode (n : ℕ) : RMCmd (Rn n) n :=
-  assign (envR n) (rX n) (.div (.reg (rX n)) (.reg (rE0 n)))
+  assign (registerEnv n) (rX n) (.div (.reg (rX n)) (.reg (rE0 n)))
 
 private theorem divideCode_run (w e x : ℕ) (he : 0 < e) (hcap : e ≤ W) (hx : x ≤ W) :
-    RunR B W M (divideCode n) (headerRegs n w e (codeQ e) x 0)
+    registerRun B W M (divideCode n) (headerRegs n w e (codeQ e) x 0)
       (headerRegs n w e (codeQ e) (x / e) 0) := by
   let ρ := headerRegs n w e (codeQ e) x 0
   let a : Ex (Rn n) := .div (.reg (rX n)) (.reg (rE0 n))
-  have hr : (envR n).RegsOk a := by
+  have hr : (registerEnv n).RegsOk a := by
     intro r h
     simp only [a, Ex.regs, List.cons_append, List.nil_append, List.mem_cons,
       List.not_mem_nil, or_false] at h
@@ -35,27 +35,27 @@ private theorem divideCode_run (w e x : ℕ) (he : 0 < e) (hcap : e ≤ W) (hx :
   have hok : Ex.ok W ρ a := by
     simp only [a, ρ, Ex.ok, Ex.eval, headerRegs_bits, headerRegs_code]
     exact ⟨hx, hcap, he⟩
-  have h := assign_run (B := B) (W := W) (M := M) (S := n) (envR n) (rX n) a ρ hr hok
+  have h := assign_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) (rX n) a ρ hr hok
     (headerRegs_clean ..) (by change 4 ≤ 12; omega) (plain_ge (n := n) (i := 25) (by omega) (by omega)).1
   simpa only [divideCode, ρ, a, Ex.eval, headerRegs_bits, headerRegs_code,
     headerRegs_update_bits] using h
 
 private theorem cutoffDigits_run (w e x d : ℕ) (he : 0 < e) (hcap : e ≤ W) (hx : x ≤ W) :
-    RunR B W M (repeatC d (divideCode n)) (headerRegs n w e (codeQ e) x 0)
+    registerRun B W M (repeatC d (divideCode n)) (headerRegs n w e (codeQ e) x 0)
       (headerRegs n w e (codeQ e) (x / e ^ d) 0) := by
   induction d generalizing x with
   | zero => simpa [repeatC] using
-      (RunR.skip (B := B) (W := W) (M := M) (S := n) (headerRegs n w e (codeQ e) x 0))
+      (registerRun.skip (B := B) (W := W) (M := M) (S := n) (headerRegs n w e (codeQ e) x 0))
   | succ d ih =>
     rw [pow_succ, ← Nat.div_div_eq_div_mul]
-    exact RunR.seq (ih x hx)
+    exact registerRun.seq (ih x hx)
       (divideCode_run w e (x / e ^ d) he hcap ((Nat.div_le_self _ _).trans hx))
 
 private theorem cutoffLoad_run (w e : ℕ) (hc : w ≤ W) :
-    RunR B W M (assign (envR n) (rX n) (.reg (rWd n)) : RMCmd (Rn n) n)
+    registerRun B W M (assign (registerEnv n) (rX n) (.reg (rWd n)) : RMCmd (Rn n) n)
       (headerRegs n w e (codeQ e) 0 0) (headerRegs n w e (codeQ e) w 0) := by
   have hh := assign_run (B := B) (W := W) (M := M) (S := n)
-    (envR n) (rX n) (.reg (rWd n)) (headerRegs n w e (codeQ e) 0 0)
+    (registerEnv n) (rX n) (.reg (rWd n)) (headerRegs n w e (codeQ e) 0 0)
     (regsOk_reg _ (plain_lt (by omega)))
     (by simpa only [Ex.ok, headerRegs_width] using hc) (headerRegs_clean ..)
     (by change 1 ≤ 12; omega) (plain_ge (n := n) (i := 25) (by omega) (by omega)).1
@@ -71,7 +71,7 @@ private theorem cutoffScan_exec {R S : ℕ} (r : Fin R) (c d : RMCmd R S)
     by_cases hz : s.reg r = 0
     · rw [s.setReg_self r 0 hz] at hh
       exact RMExec.ifZ_z hz hh
-    · have hc : RMExec B W M (clrR r) s (s.setReg r 0) := by
+    · have hc : RMExec B W M (clearRegister r) s (s.setReg r 0) := by
         cases s with
         | mk reg slot => exact clrR_run r reg slot
       exact RMExec.ifZ_nz (Nat.pos_of_ne_zero hz) (RMExec.seq hc hh)
@@ -90,11 +90,11 @@ def seedHeadsCmd (n : ℕ) : ℕ → RMCmd (Rn n) n
   | j + 1 => .seq (seedHeadsCmd n j) (setC (rHd n j) j)
 
 private theorem seedHeadsCmd_run (k : ℕ) (ρ : Fin (Rn n) → ℕ) (h : k ≤ W + 1) :
-    RunR B W M (seedHeadsCmd n k) ρ (seedHeads n k ρ) := by
+    registerRun B W M (seedHeadsCmd n k) ρ (seedHeads n k ρ) := by
   induction k with
-  | zero => exact RunR.skip _
+  | zero => exact registerRun.skip _
   | succ k ih =>
-    exact RunR.seq (ih (by omega)) (setC_run _ _ _ (by omega))
+    exact registerRun.seq (ih (by omega)) (setC_run _ _ _ (by omega))
 
 def prepareCmd (n : ℕ) : RMCmd (Rn n) n :=
   .seq (.inc (rE n)) (seedHeadsCmd n (n + 1))
@@ -104,17 +104,17 @@ theorem prepareCmd_run (w e : ℕ) (hW : 2 ≤ W) (hn : n ≤ W) :
       (startRM n w e) := by
   have hz : headerRegs n w e (codeQ e) 0 0 (rE n) = 0 := by
     simp (disch := omega) [headerRegs, rg_eq_iff]
-  have hi : RunR B W M (.inc (rE n) : RMCmd (Rn n) n)
+  have hi : registerRun B W M (.inc (rE n) : RMCmd (Rn n) n)
       (headerRegs n w e (codeQ e) 0 0) (Function.update (headerRegs n w e (codeQ e) 0 0) (rE n) 1) := by
     simpa only [hz, Nat.zero_add] using
-      (RunR.inc (B := B) (W := W) (M := M) (S := n) (r := rE n)
+      (registerRun.inc (B := B) (W := W) (M := M) (S := n) (r := rE n)
         (x := headerRegs n w e (codeQ e) 0 0) (by omega))
-  exact (RunR.seq hi (seedHeadsCmd_run (n + 1) _ (by omega))).exec _
+  exact (registerRun.seq hi (seedHeadsCmd_run (n + 1) _ (by omega))).exec _
 
 /-- Parse the length code and enter the continuation only after the cutoff test succeeds. -/
 def initCmd (n B : ℕ) (c : RMCmd (Rn n) n) : RMCmd (Rn n) n :=
   .seq (headerCmd n) <|
-    .seq (assign (envR n) (rX n) (.reg (rWd n))) <|
+    .seq (assign (registerEnv n) (rX n) (.reg (rWd n))) <|
     .seq (repeatC 12 (divideCode n)) <|
     cmpCScan (rX n) .skip (.seq (prepareCmd n) c) (.seq (prepareCmd n) c) (initScale n B ^ 12)
 

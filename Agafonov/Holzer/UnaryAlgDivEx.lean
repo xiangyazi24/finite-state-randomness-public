@@ -145,7 +145,7 @@ theorem dv_pop (B : ℕ) (j : Fin n) :
     RT (α := DvA n × ℕ) B (fun W M p s => DvI B j p.2 W M p.1 s ∧
       s.reg (rPos n) = p.1.sh - p.2 ∧ p.2 < p.1.sh)
       (fun W M p s => DvK1 B j W M p.1 p.2 s) := by
-  refine RT.popR j (rSk n) ?_ ?_
+  refine RT.popLowDigit j (rSk n) ?_ ?_
   · intro W M p s _ hp
     obtain ⟨⟨hH, hf, _, _⟩, _⟩ := hp
     have h1 := Nat.mod_lt (s.slot j) (by have := hH.hB; omega : 0 < B)
@@ -247,7 +247,7 @@ theorem dv_push (B : ℕ) (j : Fin n) :
     RT (α := (DvA n × ℕ) × ℕ) B
       (fun W M p s => DvLJ B j W M p.1.1 p.1.2 s ∧ 0 < s.reg (rUd n) ∧ s.reg (rUd n) = p.2)
       (fun W M p s => DvQm B j W M p.1.1 p.1.2 s ∧ s.reg (rUd n) = p.2) := by
-  refine RT.pushR j ?_ ?_
+  refine RT.pushTopOne j ?_ ?_
   · intro W M p s _ hp
     obtain ⟨⟨hC, hu, hsl⟩, hpos, _⟩ := hp
     obtain ⟨hH, hf, h3, h4, h5⟩ := hC
@@ -277,7 +277,7 @@ theorem dv_dec (B : ℕ) (j : Fin n) :
     RT (α := (DvA n × ℕ) × ℕ) B
       (fun W M p s => DvQm B j W M p.1.1 p.1.2 s ∧ s.reg (rUd n) = p.2)
       (fun W M p s => DvLJ B j W M p.1.1 p.1.2 s ∧ s.reg (rUd n) < p.2) := by
-  refine RT.decR (rUd n) ?_
+  refine RT.decrementRegister (rUd n) ?_
   intro W M p s _ hp
   obtain ⟨⟨hC, hpos, hu, hsl⟩, hm⟩ := hp
   obtain ⟨hH, hf, h3, h4, h5⟩ := hC

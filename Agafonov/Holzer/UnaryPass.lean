@@ -107,7 +107,7 @@ theorem pass1_exec (j : Fin S) (cnt d e : Fin R) (core : RMCmd R S)
     (hBW : B ≤ W)
     (ρ : ℕ → Fin R → ℕ) (outs : ℕ → ℕ) (ho : ∀ l, outs l < B)
     (hcnt : ∀ l ≤ w, ρ l cnt = w - l)
-    (hstep : ∀ l < w, ∃ y, RunR B W M core
+    (hstep : ∀ l < w, ∃ y, registerRun B W M core
         (upd (upd (ρ l) cnt (w - (l + 1))) d (dg B x l)) y ∧ y e = outs l ∧
         ρ (l + 1) = upd y e 0)
     (slot : Fin S → ℕ) (hs : slot j = x) :
@@ -198,7 +198,7 @@ theorem round2_exec (j1 j2 : Fin S) (cnt d1 d2 e1 e2 : Fin R) (core : RMCmd R S)
     (hj : j1 ≠ j2) (he : e1 ≠ e2) (hBW : B ≤ W) (hB0 : 0 < B)
     (ρl y : Fin R → ℕ) (slot : Fin S → ℕ) (a1 a2 o1 o2 : ℕ)
     (ha1 : a1 < B * M) (ha2 : a2 < B * M) (ho1 : o1 < B) (ho2 : o2 < B)
-    (hy : RunR B W M core
+    (hy : registerRun B W M core
       (upd (upd (upd ρl cnt (ρl cnt - 1)) d1 (a1 % B)) d2 (a2 % B)) y)
     (hy1 : y e1 = o1) (hy2 : y e2 = o2) :
     RMExec B W M (.seq (.dec cnt) (.seq (.popLow j1 d1) (.seq (.popLow j2 d2)
@@ -272,7 +272,7 @@ theorem pass2_exec (j1 j2 : Fin S) (cnt d1 d2 e1 e2 : Fin R) (core : RMCmd R S)
     (hM : M = B ^ (w - 1)) (hx1 : x1 < B ^ w) (hx2 : x2 < B ^ w) (hBW : B ≤ W)
     (ρ : ℕ → Fin R → ℕ) (o1 o2 : ℕ → ℕ) (ho1 : ∀ l, o1 l < B) (ho2 : ∀ l, o2 l < B)
     (hcnt : ∀ l ≤ w, ρ l cnt = w - l)
-    (hstep : ∀ l < w, ∃ y, RunR B W M core
+    (hstep : ∀ l < w, ∃ y, registerRun B W M core
         (upd (upd (upd (ρ l) cnt (w - (l + 1))) d1 (dg B x1 l)) d2 (dg B x2 l)) y ∧
         y e1 = o1 l ∧ y e2 = o2 l ∧ ρ (l + 1) = upd (upd y e1 0) e2 0)
     (slot : Fin S → ℕ) (hs1 : slot j1 = x1) (hs2 : slot j2 = x2) :
@@ -314,7 +314,7 @@ theorem pass2_exec (j1 j2 : Fin S) (cnt d1 d2 e1 e2 : Fin R) (core : RMCmd R S)
     have hdig1 : slotAt B M x1 o1 l % B = dg B x1 l := slotAt_dig hB0 hw hM o1 hl
     have hdig2 : slotAt B M x2 o2 l % B = dg B x2 l := slotAt_dig hB0 hw hM o2 hl
     have hcn : ρ l cnt - 1 = w - (l + 1) := by rw [hcnt l hl.le]; omega
-    have hy' : RunR B W M core
+    have hy' : registerRun B W M core
         (upd (upd (upd (ρ l) cnt (ρ l cnt - 1)) d1 (slotAt B M x1 o1 l % B)) d2
           (slotAt B M x2 o2 l % B)) y := by
       rw [hcn, hdig1, hdig2]; exact hy

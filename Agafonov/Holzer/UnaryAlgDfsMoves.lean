@@ -35,7 +35,7 @@ theorem setMoves_prefix_agree (Z : ℕ) (value : ℕ → Ex (Rn n)) (m : ℕ)
 
 theorem setMoves_spec {W Z : ℕ} (value : ℕ → Ex (Rn n)) (ρ : Fin (Rn n) → ℕ)
     (hfree : ∀ j < n + 1, ∀ r ∈ (value j).regs, ∀ i < j, r ≠ rMv n i)
-    (hW : ∀ j < n + 1, (envR n).RegsOk (value j) ∧ Ex.dep (value j) ≤ (envR n).D ∧
+    (hW : ∀ j < n + 1, (registerEnv n).RegsOk (value j) ∧ Ex.dep (value j) ≤ (registerEnv n).D ∧
       Ex.ok W ρ (value j)) :
     RowCalc.Safe W Z (setMoves value) ρ ∧
       ∀ h : Fin (n + 1), RowCalc.eval Z (setMoves value) ρ (rMv n h.val) = Ex.eval ρ (value h.val) := by
@@ -130,9 +130,9 @@ theorem moveViolations_zero (v m : Fin (n + 1) → Fin 3) :
 
 theorem checkMoves_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (vReg : Fin (Rn n))
     (move : ℕ → Ex (Rn n)) (v m : Fin (n + 1) → Fin 3)
-    (hvc : (envR n).Plain vReg) (hvn : vReg ≠ illegal n) (hv : ρ vReg = viewIdx v)
+    (hvc : (registerEnv n).Plain vReg) (hvn : vReg ≠ illegal n) (hv : ρ vReg = viewIdx v)
     (hConst : viewCount n ≤ W) (hk : n + 1 ≤ W) (hW2 : 2 ≤ W)
-    (hMove : ∀ i : Fin (n + 1), (envR n).RegsOk (move i.val) ∧
+    (hMove : ∀ i : Fin (n + 1), (registerEnv n).RegsOk (move i.val) ∧
       Ex.dep (move i.val) ≤ 4 ∧ Ex.ok W ρ (move i.val) ∧
       illegal n ∉ (move i.val).regs ∧ Ex.eval ρ (move i.val) = (m i).val) :
     RowCalc.Safe W Z (checkMoves vReg move) ρ ∧
@@ -141,7 +141,7 @@ theorem checkMoves_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (vReg : Fin (Rn n)
   let body (i : ℕ) := RowCalc.set (illegal n)
     (.add (.reg (illegal n)) (atBoundary (trit i (.reg vReg)) (move i)))
   let run (j : ℕ) := RowCalc.eval Z (RowCalc.forRange body j) ρ₀
-  have hplain : (envR n).Plain (illegal n) := plain_ge (by omega) (by omega)
+  have hplain : (registerEnv n).Plain (illegal n) := plain_ge (by omega) (by omega)
   have hframe (j : ℕ) {r : Fin (Rn n)} (hr : r ≠ illegal n) : run j r = ρ r := by
     have hc : RowCalc.Within (fun r' => r' = illegal n) (RowCalc.forRange body j) :=
       RowCalc.within_forRange body j (fun _ _ => rfl)
@@ -207,7 +207,7 @@ theorem checkMoves_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (vReg : Fin (Rn n)
             = moveViolations v m (j + 1) := by
           rw [hnum, hboundary]
           rfl
-        have hRegs : (envR n).RegsOk (.add (.reg (illegal n))
+        have hRegs : (registerEnv n).RegsOk (.add (.reg (illegal n))
             (atBoundary (trit j (.reg vReg)) (move j))) := by
           intro r hr
           simp only [Ex.regs, atBoundary, trit, List.nil_append, List.append_nil,
@@ -220,8 +220,8 @@ theorem checkMoves_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (vReg : Fin (Rn n)
             · exact hv''.symm ▸ hvc
             · exact hregs r hm'
         have hDepth : Ex.dep (.add (.reg (illegal n))
-            (atBoundary (trit j (.reg vReg)) (move j))) ≤ (envR n).D := by
-          simp only [atBoundary, trit, Ex.dep, envR, max_le_iff]
+            (atBoundary (trit j (.reg vReg)) (move j))) ≤ (registerEnv n).D := by
+          simp only [atBoundary, trit, Ex.dep, registerEnv, max_le_iff]
           omega
         have hsafe : RowCalc.Safe W Z (body j) (run j) := by
           refine ⟨hplain, hRegs, hDepth, ?_, hboundaryOk, ?_⟩
@@ -237,7 +237,7 @@ theorem checkMoves_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (vReg : Fin (Rn n)
           (run j (illegal n) + Ex.eval (run j) (atBoundary (trit j (.reg vReg)) (move j))) (illegal n) = _
         rw [Function.update_self, hsum]
   obtain ⟨hcmd, hnum⟩ := key (n + 1) le_rfl
-  have hzeroRegs : (envR n).RegsOk (.const 0) := fun _ hr => (List.not_mem_nil hr).elim
+  have hzeroRegs : (registerEnv n).RegsOk (.const 0) := fun _ hr => (List.not_mem_nil hr).elim
   have hzero : RowCalc.Safe W Z (.set (illegal n) (.const 0)) ρ :=
     ⟨hplain, hzeroRegs, by change 1 ≤ 12; omega, Nat.zero_le _⟩
   refine ⟨⟨hzero, hcmd⟩, ?_⟩
@@ -258,7 +258,7 @@ def emittedRegs (ρ : Fin (Rn n) → ℕ) (d : ℕ) : Fin (Rn n) → ℕ :=
 
 theorem emit_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (dst : Ex (Rn n))
     (d : ℕ) (m : Fin (n + 1) → Fin 3) (moves : RowCalc n)
-    (hW : 1 ≤ W) (hregs : (envR n).RegsOk dst) (hdep : Ex.dep dst ≤ (envR n).D)
+    (hW : 1 ≤ W) (hregs : (registerEnv n).RegsOk dst) (hdep : Ex.dep dst ≤ (registerEnv n).D)
     (hbound : Ex.ok W (upd ρ (rDef n) 1) dst)
     (hd : Ex.eval (upd ρ (rDef n) 1) dst = d)
     (hkeepD : ¬ RowCalc.Writes (rDef n) moves) (hkeepS : ¬ RowCalc.Writes (rDst n) moves)
@@ -293,7 +293,7 @@ theorem constMoves_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (d : Fin 3) (hW : 
   · intro _ _ _ h
     cases h
   · intro _ _
-    have hregs : (envR n).RegsOk (.const d.val) := fun _ hr => (List.not_mem_nil hr).elim
+    have hregs : (registerEnv n).RegsOk (.const d.val) := fun _ hr => (List.not_mem_nil hr).elim
     exact ⟨hregs, by change 1 ≤ 12; omega, (Nat.le_of_lt_succ d.isLt).trans hW⟩
 
 theorem setMoves_not_writes {value : ℕ → Ex (Rn n)} {i : ℕ} (hi : i < 80) :
@@ -305,8 +305,8 @@ theorem setMoves_not_writes {value : ℕ → Ex (Rn n)} {i : ℕ} (hi : i < 80) 
   exact outputMove_ne hj hi he.symm
 
 theorem emitConst_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (dst : Ex (Rn n))
-    (d : ℕ) (m : Fin 3) (hW : 2 ≤ W) (hregs : (envR n).RegsOk dst)
-    (hdep : Ex.dep dst ≤ (envR n).D) (hbound : Ex.ok W (upd ρ (rDef n) 1) dst)
+    (d : ℕ) (m : Fin 3) (hW : 2 ≤ W) (hregs : (registerEnv n).RegsOk dst)
+    (hdep : Ex.dep dst ≤ (registerEnv n).D) (hbound : Ex.ok W (upd ρ (rDef n) 1) dst)
     (hd : Ex.eval (upd ρ (rDef n) 1) dst = d) :
     RowCalc.Safe W Z (emitRow dst (constMoves m.val)) ρ ∧
       RowResult n (some (d, fun _ => m)) (RowCalc.eval Z (emitRow dst (constMoves m.val)) ρ) := by
@@ -315,8 +315,8 @@ theorem emitConst_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (dst : Ex (Rn n))
     (setMoves_not_writes (by omega)) hc hm
 
 theorem keepMoves_spec {W Z : ℕ} (ρ : Fin (Rn n) → ℕ) (dst : Ex (Rn n))
-    (d : ℕ) (m : Fin (n + 1) → Fin 3) (hW : 1 ≤ W) (hregs : (envR n).RegsOk dst)
-    (hdep : Ex.dep dst ≤ (envR n).D) (hbound : Ex.ok W (upd ρ (rDef n) 1) dst)
+    (d : ℕ) (m : Fin (n + 1) → Fin 3) (hW : 1 ≤ W) (hregs : (registerEnv n).RegsOk dst)
+    (hdep : Ex.dep dst ≤ (registerEnv n).D) (hbound : Ex.ok W (upd ρ (rDef n) 1) dst)
     (hd : Ex.eval (upd ρ (rDef n) 1) dst = d)
     (hm : ∀ h : Fin (n + 1), ρ (rMv n h.val) = (m h).val) :
     RowCalc.Safe W Z (emitRow dst .skip) ρ ∧

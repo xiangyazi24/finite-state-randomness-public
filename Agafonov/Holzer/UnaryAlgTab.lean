@@ -44,7 +44,7 @@ theorem shr_run (E : Env R) (rE rP rX rC : Fin R)
     (hXE : rX ≠ rE) (hXP : rX ≠ rP) (hXC : rX ≠ rC) (_hCE : rC ≠ rE) (_hCP : rC ≠ rP)
     (hD : 4 ≤ E.D) (x : Fin R → ℕ) (hc : Ex.Clean E 0 x) (hE : x rE ≤ W) (hP : x rP ≤ W)
     (hW2 : 2 ≤ W) :
-    RunR B W M (shrCmd E rE rP rX rC : RMCmd R S) x (upd (upd x rX (x rE / 2 ^ x rP)) rC 0) := by
+    registerRun B W M (shrCmd E rE rP rX rC : RMCmd R S) x (upd (upd x rX (x rE / 2 ^ x rP)) rC 0) := by
   let f : ℕ → Fin R → ℕ := fun i => upd (upd x rX (x rE / 2 ^ i)) rC (x rP - i)
   have hg := asgGood_two E rX rC (.reg rE) (.reg rP) (regsOk_reg E pE) (regsOk_reg E pP) pX pC
     (by simp [Ex.dep]; omega) (by simp [Ex.dep]; omega)
@@ -62,7 +62,7 @@ theorem shr_run (E : Env R) (rE rP rX rC : Fin R)
     simp only [f, Function.update_apply]
     split_ifs <;> simp_all
   have hfC : ∀ i, f i rC = x rP - i := fun i => by simp [f]
-  have hs : ∀ i < x rP, RunR B W M (.seq (assign E rX (.div (.reg rX) (.const 2))) (.dec rC) :
+  have hs : ∀ i < x rP, registerRun B W M (.seq (assign E rX (.div (.reg rX) (.const 2))) (.dec rC) :
       RMCmd R S) (f i) (f (i + 1)) := by
     intro i hi
     have hok : Ex.ok W (f i) (.div (.reg rX) (.const 2)) := by
@@ -80,12 +80,12 @@ theorem shr_run (E : Env R) (rE rP rX rC : Fin R)
         simp [Ex.regs] at hr'
         subst hr'
         exact pX) hok (hcl i) (by simp [Ex.dep]; omega) pX.1
-    have hd := RunR.dec (B := B) (W := W) (M := M) (S := S) rC (upd (f i) rX (Ex.eval (f i)
+    have hd := registerRun.dec (B := B) (W := W) (M := M) (S := S) rC (upd (f i) rX (Ex.eval (f i)
       (.div (.reg rX) (.const 2))))
     have hev : Ex.eval (f i) (.div (.reg rX) (.const 2)) = x rE / 2 ^ (i + 1) := by
       simp only [Ex.eval]
       rw [hfX, pow_succ, Nat.div_div_eq_div_mul]
-    refine RunR.seq ha (Ex.RunR_of_eq hd ?_)
+    refine registerRun.seq ha (Ex.RunR_of_eq hd ?_)
     funext j
     rw [hev]
     simp only [f, Function.update_apply]
@@ -93,7 +93,7 @@ theorem shr_run (E : Env R) (rE rP rX rC : Fin R)
     omega
   have hw := countedWhile_run (B := B) (W := W) (M := M) (S := S) (r := rC) (x rP) f
     (by simp [f]) (fun i hi => by rw [hfC]; omega) hs
-  refine RunR.seq h1 (Ex.RunR_of_eq hw ?_)
+  refine registerRun.seq h1 (Ex.RunR_of_eq hw ?_)
   funext j
   simp only [f, Function.update_apply]
   split_ifs <;> simp_all
@@ -107,7 +107,7 @@ theorem pow2_run (E : Env R) (rP rY rC : Fin R)
     (pP : E.Plain rP) (pY : E.Plain rY) (pC : E.Plain rC)
     (hYP : rY ≠ rP) (hYC : rY ≠ rC) (_hCP : rC ≠ rP)
     (hD : 4 ≤ E.D) (x : Fin R → ℕ) (hc : Ex.Clean E 0 x) (hW : 2 ^ x rP ≤ W) :
-    RunR B W M (pow2Cmd E rP rY rC : RMCmd R S) x (upd (upd x rY (2 ^ x rP)) rC 0) := by
+    registerRun B W M (pow2Cmd E rP rY rC : RMCmd R S) x (upd (upd x rY (2 ^ x rP)) rC 0) := by
   let f : ℕ → Fin R → ℕ := fun i => upd (upd x rY (2 ^ i)) rC (x rP - i)
   have hPW : x rP < 2 ^ x rP := Nat.lt_two_pow_self
   have hg := asgGood_two E rY rC (.const 1) (.reg rP) (fun r hr => by simp [Ex.regs] at hr)
@@ -128,7 +128,7 @@ theorem pow2_run (E : Env R) (rP rY rC : Fin R)
     simp only [f, Function.update_apply]
     split_ifs <;> simp_all
   have hfC : ∀ i, f i rC = x rP - i := fun i => by simp [f]
-  have hs : ∀ i < x rP, RunR B W M (.seq (assign E rY (.mul (.reg rY) (.const 2))) (.dec rC) :
+  have hs : ∀ i < x rP, registerRun B W M (.seq (assign E rY (.mul (.reg rY) (.const 2))) (.dec rC) :
       RMCmd R S) (f i) (f (i + 1)) := by
     intro i hi
     have hle : 2 ^ (i + 1) ≤ W := le_trans (Nat.pow_le_pow_right (by omega) (by omega)) hW
@@ -150,12 +150,12 @@ theorem pow2_run (E : Env R) (rP rY rC : Fin R)
         simp [Ex.regs] at hr'
         subst hr'
         exact pY) hok (hcl i) (by simp [Ex.dep]; omega) pY.1
-    have hd := RunR.dec (B := B) (W := W) (M := M) (S := S) rC (upd (f i) rY (Ex.eval (f i)
+    have hd := registerRun.dec (B := B) (W := W) (M := M) (S := S) rC (upd (f i) rY (Ex.eval (f i)
       (.mul (.reg rY) (.const 2))))
     have hev : Ex.eval (f i) (.mul (.reg rY) (.const 2)) = 2 ^ (i + 1) := by
       simp only [Ex.eval]
       rw [hfY, pow_succ]
-    refine RunR.seq ha (Ex.RunR_of_eq hd ?_)
+    refine registerRun.seq ha (Ex.RunR_of_eq hd ?_)
     funext j
     rw [hev]
     simp only [f, Function.update_apply]
@@ -163,7 +163,7 @@ theorem pow2_run (E : Env R) (rP rY rC : Fin R)
     omega
   have hw := countedWhile_run (B := B) (W := W) (M := M) (S := S) (r := rC) (x rP) f
     (by simp [f]) (fun i hi => by rw [hfC]; omega) hs
-  refine RunR.seq h1 (Ex.RunR_of_eq hw ?_)
+  refine registerRun.seq h1 (Ex.RunR_of_eq hw ?_)
   funext j
   simp only [f, Function.update_apply]
   split_ifs <;> simp_all

@@ -165,7 +165,7 @@ theorem sgPass_exec (E : Env R) (L : Fin 7 ↪ Fin R) (hpl : ∀ i, E.Plain (L i
     · rw [fr _ (fun i => (hpl i).2.2.symm)]; exact hc.2.1
     · intro j _ hj
       rw [fr _ (fun i => (hpl i).1 j hj)]; exact hc.2.2 j (Nat.zero_le j) hj
-  have hstep : ∀ l < w, ∃ y, RunR B W M (asgCmd E (sgCore L B K ap am) : RMCmd R S)
+  have hstep : ∀ l < w, ∃ y, registerRun B W M (asgCmd E (sgCore L B K ap am) : RMCmd R S)
       (upd (upd (upd (sgRho L B K ap am w x1 x2 ρ0 l) (L 0) (w - (l + 1))) (L 1) (dg B x1 l))
         (L 2) (dg B x2 l)) y ∧
       y (L 3) = sgD B K ap am c0 x1 x2 l ∧ y (L 4) = dg B x2 l ∧

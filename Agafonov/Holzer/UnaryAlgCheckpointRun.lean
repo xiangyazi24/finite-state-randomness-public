@@ -19,7 +19,7 @@ variable {n : ℕ}
 
 /-- The result of a register round, including loop and acceptance flags. -/
 def RoundOutput (n B W M : ℕ) (a : Gh n) (s : RMState (Rn n) n) : Prop :=
-  ∃ r, RdR (B * M) (codeTab (n + 1) a.e) a.st r ∧
+  ∃ r, RoundOutcome (B * M) (codeTab (n + 1) a.e) a.st r ∧
     match r with
     | .cont st => Rep n W a.Z a.e (B * M) st s ∧ s.reg (rDef n) = 1
     | .acc => s.reg (rDef n) = 0 ∧ s.reg (rAccept n) = 1
@@ -32,8 +32,8 @@ def FarSpec (n B : ℕ) : Prop :=
     2 * codeQ a.e + 2 < a.st.e ∧ ∀ j, ¬ near (B * M) (codeQ a.e) (a.st.xs j))
     (fun W M a s =>
       (s.reg (rDef n) = 0 ∧ s.reg (rAccept n) = 0 ∧
-        ChkR (B * M) (codeTab (n + 1) a.e) a.st none) ∨
-      (s.reg (rDef n) = 1 ∧ ∃ st, ChkR (B * M) (codeTab (n + 1) a.e) a.st (some st) ∧
+        CheckpointOutcome (B * M) (codeTab (n + 1) a.e) a.st none) ∨
+      (s.reg (rDef n) = 1 ∧ ∃ st, CheckpointOutcome (B * M) (codeTab (n + 1) a.e) a.st (some st) ∧
         Rep n W a.Z a.e (B * M) st s))
 
 private theorem ordinary_command (n B : ℕ) :
@@ -56,7 +56,7 @@ private theorem ordinary_command (n B : ℕ) :
       RMExec.seq hrun (RMExec.ifZ_nz (hnext ▸ Nat.zero_lt_one) (RMExec.skip _))⟩
 
 private theorem checkpoint_zero {N : ℕ} {t : Tab (n + 1)} {st st' : St n}
-    (h : ChkR N t st (some st')) : st'.m = 0 := by cases h <;> rfl
+    (h : CheckpointOutcome N t st (some st')) : st'.m = 0 := by cases h <;> rfl
 
 /-- A far checkpoint implementation completes the uniform register round. -/
 theorem round_of_far {B : ℕ} (hfar : FarSpec n B) : RoundBlockSpec n B := by
@@ -65,19 +65,19 @@ theorem round_of_far {B : ℕ} (hfar : FarSpec n B) : RoundBlockSpec n B := by
   let expr : Ex (Rn n) := .sub (.reg (rM n)) (.reg (rQ n))
   let fc : RMCmd (Rn n) n := .seq far (.ifZ (rDef n) .skip ord)
   let chk := nearCheckpoint n ord fc
-  refine ⟨.seq (assign (envR n) (rV n) expr) (.ifZ (rV n) ord chk), ?_⟩
+  refine ⟨.seq (assign (registerEnv n) (rV n) expr) (.ifZ (rV n) ord chk), ?_⟩
   rintro W M a s hs ⟨hbound, hrep, _⟩
   let d := a.st.m - codeQ a.e
   let u := s.setReg (rV n) d
   have hRn : Rn n = 80 + 8 * (n + 1) := rfl
   have hm : a.st.m ≤ codeQ a.e + 1 := hrep.hI.hm
   have hfree : Free n 7 := by unfold Free; omega
-  have hregs : (envR n).RegsOk expr := by
+  have hregs : (registerEnv n).RegsOk expr := by
     intro r hr
     simp [expr, Ex.regs] at hr
     rcases hr with rfl | rfl <;> exact plain_lt (by omega)
-  have hl : RMExec B W M (assign (envR n) (rV n) expr) s u := by
-    have he := assign_run (B := B) (M := M) (S := n) (envR n) (rV n) expr s.reg hregs
+  have hl : RMExec B W M (assign (registerEnv n) (rV n) expr) s u := by
+    have he := assign_run (B := B) (M := M) (S := n) (registerEnv n) (rV n) expr s.reg hregs
       (show Ex.ok W s.reg expr from ⟨hs.1 _, hs.1 _⟩) hrep.good.hc (by change 4 ≤ 12; omega)
       hfree.plain.1
     change RMExec B W M _ ⟨s.reg, s.slot⟩ ⟨Function.update s.reg (rV n) d, s.slot⟩
@@ -92,7 +92,7 @@ theorem round_of_far {B : ℕ} (hfar : FarSpec n B) : RoundBlockSpec n B := by
   · have hd : 0 < u.reg (rV n) := by rw [hdu]; dsimp [d]; omega
     have done (st : St n) (v : RMState (Rn n) n) (hv : RMInv B W M v)
         (hr : Rep n W a.Z a.e (B * M) st v)
-        (hc : ChkR (B * M) (codeTab (n + 1) a.e) a.st (some st)) :=
+        (hc : CheckpointOutcome (B * M) (codeTab (n + 1) a.e) a.st (some st)) :=
       ho W M a st v hv hr (Or.inl ⟨hck, hc⟩) ((checkpoint_zero hc) ▸ Nat.zero_le _)
     obtain ⟨v, hv, hr⟩ := nearCheckpoint_run hu hrep' ord fc (RoundOutput n B W M a) done (by
       intro x hx hre hxoff hnear

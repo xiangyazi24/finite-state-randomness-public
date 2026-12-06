@@ -60,12 +60,12 @@ private theorem orbitSmall {i : ℕ} (hi : i < Rn n) (h6 : i ≠ 6) (h24 : i ≠
   smallReg_rg hi h6 h24 (by omega)
 
 private theorem orbitPlain {i : ℕ} (hi : i < Rn n) (hp : i < 10 ∨ 24 ≤ i) :
-    (envR n).Plain (rg n i) := envR_plain hi hp
+    (registerEnv n).Plain (rg n i) := envR_plain hi hp
 
 private theorem orbitExpr {d : Fin (Rn n)} {e : Ex (Rn n)}
-    (hd : (envR n).Plain d) (hr : (envR n).RegsOk e) (hp : e.dep ≤ (envR n).D) :
-    (envR n).RegsOk e ∧ e.dep ≤ (envR n).D ∧
-      (∀ j, j < (envR n).D → (envR n).tmp j ≠ d) ∧ d ≠ (envR n).z1 ∧ d ≠ (envR n).z2 :=
+    (hd : (registerEnv n).Plain d) (hr : (registerEnv n).RegsOk e) (hp : e.dep ≤ (registerEnv n).D) :
+    (registerEnv n).RegsOk e ∧ e.dep ≤ (registerEnv n).D ∧
+      (∀ j, j < (registerEnv n).D → (registerEnv n).tmp j ≠ d) ∧ d ≠ (registerEnv n).z1 ∧ d ≠ (registerEnv n).z2 :=
   ⟨hr, hp, hd.1, hd.2.1, hd.2.2⟩
 
 private def orbitSeed (n : ℕ) : List (Fin (Rn n) × Ex (Rn n)) :=
@@ -100,7 +100,7 @@ private theorem orbitSeedIndependent : AsgInd (orbitSeed n) := by
     rcases hp with rfl | rfl <;> rcases hq with rfl | rfl | rfl | rfl <;>
       simp (disch := omega) [Ex.regs, rg_eq_iff] <;> omega
 
-private theorem orbitSeedGood : AsgGood (envR n) (orbitSeed n) := by
+private theorem orbitSeedGood : AsgGood (registerEnv n) (orbitSeed n) := by
   have hRn : Rn n = 80 + 8 * (n + 1) := rfl
   intro p hp
   rcases orbitSeedMem.mp hp with ⟨h, hh, rfl | rfl⟩ | rfl | rfl | rfl | rfl
@@ -187,7 +187,7 @@ private theorem orbitInit (B : ℕ) :
 
 private theorem orbitIterRead {p : Fin (Rn n) × Ex (Rn n)} (hp : p ∈ orbLst n)
     {r : Fin (Rn n)} (hr : r ∈ p.2.regs) :
-    (envR n).Plain r ∧ SmallReg n r := by
+    (registerEnv n).Plain r ∧ SmallReg n r := by
   have hRn : Rn n = 80 + 8 * (n + 1) := rfl
   rcases orbLst_mem.mp hp with ⟨h, hh, rfl | rfl⟩ | rfl | rfl
   · simp only [dpE, Ex.regs, List.mem_append, List.mem_singleton, List.not_mem_nil, or_false] at hr
@@ -204,9 +204,9 @@ private theorem orbitIterRead {p : Fin (Rn n) × Ex (Rn n)} (hp : p ∈ orbLst n
     rcases hr with rfl | rfl | rfl | rfl | rfl
     all_goals exact ⟨orbitPlain (by omega) (by omega), orbitSmall (by omega) (by omega) (by omega) (by omega)⟩
 
-private theorem orbitIterGood : AsgGood (envR n) (orbLst n) := by
+private theorem orbitIterGood : AsgGood (registerEnv n) (orbLst n) := by
   have hRn : Rn n = 80 + 8 * (n + 1) := rfl
-  have hplain : ∀ p ∈ orbLst n, (envR n).Plain p.1 := by
+  have hplain : ∀ p ∈ orbLst n, (registerEnv n).Plain p.1 := by
     intro p hp
     rcases orbLst_mem.mp hp with ⟨h, hh, rfl | rfl⟩ | rfl | rfl <;> exact orbitPlain (by omega) (by omega)
   intro p hp
@@ -446,7 +446,7 @@ private theorem orbitRestore (B : ℕ) :
       (fun W _ a s => FrameT n W a.Z OrbitWrites (fun _ => False) a.entry s ∧
         ∀ j : Fin (n + 1), (s.reg (rDp n j.val) : ℤ) - s.reg (rDn n j.val) = hdr a.tab a.start j) := by
   have hRn : Rn n = 80 + 8 * (n + 1) := rfl
-  refine RT.assign (envR n) (rS n) (.reg (rOS n))
+  refine RT.assign (registerEnv n) (rS n) (.reg (rOS n))
     (regsOk_reg _ (orbitPlain (by omega) (by omega))) (by change 1 ≤ 12; decide)
     (orbitPlain (i := 0) (by omega) (by omega)).1 ?_ ?_
   · intro W M a s hs h

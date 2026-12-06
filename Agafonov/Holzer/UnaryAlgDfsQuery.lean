@@ -21,12 +21,12 @@ variable {n : ℕ}
 
 /-- The operands of one arithmetic test, including intermediate bounds. -/
 structure ScalarTerm (n W : ℕ) (ρ : Fin (Rn n) → ℕ) (expr : Ex (Rn n)) : Prop where
-  regs : (envR n).RegsOk expr
+  regs : (registerEnv n).RegsOk expr
   depth : Ex.dep expr ≤ 10
   cap : Ex.ok W ρ expr
 
 theorem ScalarTerm.reg {W : ℕ} {ρ : Fin (Rn n) → ℕ} {d : Fin (Rn n)}
-    (hd : (envR n).Plain d) (hW : ρ d ≤ W) : ScalarTerm n W ρ (.reg d) :=
+    (hd : (registerEnv n).Plain d) (hW : ρ d ≤ W) : ScalarTerm n W ρ (.reg d) :=
   ⟨regsOk_reg _ hd, by change 1 ≤ 10; omega, hW⟩
 
 theorem ScalarTerm.const {W : ℕ} {ρ : Fin (Rn n) → ℕ} {d : ℕ}
@@ -42,7 +42,7 @@ theorem ltGuard_safe {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} {a b : Ex (Rn n)}
     exact hr.elim (hb.regs r) (ha.regs r)
   · have hda := ha.depth
     have hdb := hb.depth
-    simp only [Ex.dep, envR, max_le_iff]
+    simp only [Ex.dep, registerEnv, max_le_iff]
     omega
 
 theorem RowCorrect.ltYes {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} {a b : Ex (Rn n)}
@@ -71,7 +71,7 @@ def splitRegs (n : ℕ) (delta width : ℕ) (ρ : Fin (Rn n) → ℕ) : Fin (Rn 
 
 theorem splitRow_spec {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} {base : Fin (Rn n)}
     {divisor : Ex (Rn n)}
-    (hb : (envR n).Plain base) (hbase : ρ base ≤ W) (hstate : ρ (rDfsState n) ≤ W)
+    (hb : (registerEnv n).Plain base) (hbase : ρ base ≤ W) (hstate : ρ (rDfsState n) ≤ W)
     (hd : ScalarTerm n W ρ divisor) (hdpos : 0 < Ex.eval ρ divisor)
     (hdeps : ∀ r ∈ divisor.regs, r ≠ offset n ∧ r ≠ vertex n) :
     RowCalc.Safe W Z (splitRow base divisor) ρ ∧
@@ -108,7 +108,7 @@ theorem splitRow_spec {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} {base : Fin (Rn n)}
       rcases hr with rfl | h
       · exact plain_ge (by omega) (by omega)
       · exact hd.regs r h
-    · simp only [Ex.dep, envR, max_le_iff]
+    · simp only [Ex.dep, registerEnv, max_le_iff]
       omega
   have h3 : RowCalc.Safe W Z (.set (port n) (.mod (.reg (offset n)) divisor)) ρb := by
     refine ⟨plain_ge (by omega) (by omega), ?_, ?_,
@@ -118,7 +118,7 @@ theorem splitRow_spec {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} {base : Fin (Rn n)}
       rcases hr with rfl | h
       · exact plain_ge (by omega) (by omega)
       · exact hd.regs r h
-    · simp only [Ex.dep, envR, max_le_iff]
+    · simp only [Ex.dep, registerEnv, max_le_iff]
       omega
   constructor
   · unfold splitRow
@@ -151,7 +151,7 @@ structure QueryRegs (n e : ℕ) (i : Fin (rowCount n e)) (v : Fin (n + 1) → Fi
     (ρ : Fin (Rn n) → ℕ) : Prop where
   phase : PhaseRegs n e v ρ
   state : ρ (rDfsState n) = i.val
-  clean : Ex.Clean (envR n) 0 ρ
+  clean : Ex.Clean (registerEnv n) 0 ρ
 
 theorem QueryRegs.test {e x : ℕ} {i : Fin (rowCount n e)} {v : Fin (n + 1) → Fin 3}
     {ρ : Fin (Rn n) → ℕ} (h : QueryRegs n e i v ρ) : QueryRegs n e i v (upd ρ (test n) x) := by
@@ -226,7 +226,7 @@ theorem dispatchScan_spec {W Z e : ℕ} {i : Fin (rowCount n e)} {v : Fin (n + 1
   have qa : PhaseRegs n e v ρa := p.phase.split
   have ha : ρa (vertex n) = a.val := split_vertex ..
   have hj : ρa (port n) = j.val := split_port ..
-  have hca : Ex.Clean (envR n) 0 ρa := by
+  have hca : Ex.Clean (registerEnv n) 0 ρa := by
     rw [← hSplit]
     exact RowCalc.eval_clean _ ρ p.clean hSafe
   apply RowCorrect.seq hSafe
@@ -245,7 +245,7 @@ theorem dispatchScan_spec {W Z e : ℕ} {i : Fin (rowCount n e)} {v : Fin (n + 1
       refine ⟨qa.update (by omega) (by simp), ?_, ?_⟩
       · simpa (disch := omega) [ρb, Function.update_apply, rg_eq_iff] using ha
       · simpa (disch := omega) [ρb, Function.update_apply, rg_eq_iff] using hj
-    have hcb : Ex.Clean (envR n) 0 ρb := clean_updP hca (plain_ge (by omega) (by omega)) _
+    have hcb : Ex.Clean (registerEnv n) 0 ρb := clean_updP hca (plain_ge (by omega) (by omega)) _
     have hsame : scanPortIndex j' = j := Fin.ext rfl
     simpa only [hsame] using scanPort_spec h hqb hcb
   · have ht : Ex.eval ρa (.reg (ports n)) ≤ Ex.eval ρa (.reg (port n)) := by
@@ -256,7 +256,7 @@ theorem dispatchScan_spec {W Z e : ℕ} {i : Fin (rowCount n e)} {v : Fin (n + 1
     have hb : PhaseRegs n e v ρb := qa.update (by omega) (by simp)
     have hv : ρb (vertex n) = a.val := by
       simpa (disch := omega) [ρb, Function.update_apply, rg_eq_iff] using ha
-    have hcb : Ex.Clean (envR n) 0 ρb := clean_updP hca (plain_ge (by omega) (by omega)) _
+    have hcb : Ex.Clean (registerEnv n) 0 ρb := clean_updP hca (plain_ge (by omega) (by omega)) _
     have hsame : scanEndIndex n e = j := by
       apply Fin.ext
       have jlt := j.isLt
@@ -303,7 +303,7 @@ theorem dispatchProbe_spec {W Z e : ℕ} {i : Fin (rowCount n e)} {v : Fin (n + 
   have qa : PhaseRegs n e v ρa := p.phase.split
   have ha : ρa (vertex n) = a.val := split_vertex ..
   have hj : ρa (port n) = j.val := split_port ..
-  have hca : Ex.Clean (envR n) 0 ρa := by
+  have hca : Ex.Clean (registerEnv n) 0 ρa := by
     rw [← hSplit]
     exact RowCalc.eval_clean _ ρ p.clean hSafe
   apply RowCorrect.seq hSafe
@@ -332,7 +332,7 @@ theorem smallStates_spec {W Z e : ℕ} {i : Fin (rowCount n e)} {v : Fin (n + 1)
 /-- The row calculation computes one action of the transformed table. -/
 theorem dfsRow_spec {W Z e : ℕ} (h : RowBounds n W Z e)
     (i : Fin (rowCount n e)) (v : Fin (n + 1) → Fin 3) (ρ : Fin (Rn n) → ℕ)
-    (hc : Ex.Clean (envR n) 0 ρ) (he : ρ (rE0 n) = e) (hq : ρ (rQ n) = codeQ e)
+    (hc : Ex.Clean (registerEnv n) 0 ρ) (he : ρ (rE0 n) = e) (hq : ρ (rQ n) = codeQ e)
     (hs : ρ (rDfsState n) = i.val) (hv : ρ (rDfsView n) = viewIdx v) :
     RowCorrect n W Z dfsRow ρ ((transformTable (n + 1) e).act i.val v) := by
   obtain ⟨hBounds, hEq⟩ := phaseBounds_spec h ρ hq
@@ -349,7 +349,7 @@ theorem dfsRow_spec {W Z e : ℕ} (h : RowBounds n W Z e)
     · simp (disch := omega) [ρa, phaseRegs, Function.update_apply, rg_eq_iff]
     · exact Function.update_self ..
     · simpa (disch := omega) [ρa, phaseRegs, Function.update_apply, rg_eq_iff] using hs
-    · change Ex.Clean (envR n) 0 (phaseRegs n e ρ)
+    · change Ex.Clean (registerEnv n) 0 (phaseRegs n e ρ)
       rw [← hEq]
       exact RowCalc.eval_clean _ ρ hc hBounds
   have h3 : 3 ≤ W := by have := h.small; have := h.zle; omega
@@ -428,11 +428,11 @@ theorem rowCount_eq_totalStateCount (n e : ℕ) :
 leaves the position slots and the encoder's counters intact. -/
 theorem dfsRow_uniform (n B : ℕ) : ∃ cmd : RMCmd (Rn n) n,
     ∀ W M Z e (i : Fin (rowCount n e)) (v : Fin (n + 1) → Fin 3) (s : RMState (Rn n) n),
-    RMInv B W M s → RowBounds n W Z e → Ex.Clean (envR n) 0 s.reg →
+    RMInv B W M s → RowBounds n W Z e → Ex.Clean (registerEnv n) 0 s.reg →
     s.reg (rE0 n) = e → s.reg (rQ n) = codeQ e →
     s.reg (rDfsState n) = i.val → s.reg (rDfsView n) = viewIdx v →
     ∃ t, RMExec B W M cmd s t ∧ RowResult n ((transformTable (n + 1) e).act i.val v) t.reg ∧
-      Ex.Clean (envR n) 0 t.reg ∧ t.slot = s.slot ∧ ∀ r, ¬ DfsRowWrites n r → t.reg r = s.reg r := by
+      Ex.Clean (registerEnv n) 0 t.reg ∧ t.slot = s.slot ∧ ∀ r, ¬ DfsRowWrites n r → t.reg r = s.reg r := by
   obtain ⟨cmd, hexec⟩ := dfsRow_exec n B
   refine ⟨cmd, fun W M Z e i v s hi hb hc he hq hs hv => ?_⟩
   obtain ⟨harith, hresult⟩ := dfsRow_spec hb i v s.reg hc he hq hs hv

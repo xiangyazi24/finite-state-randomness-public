@@ -16,7 +16,7 @@ open Agafonov.Holzer Agafonov.Holzer.Diag Agafonov.Holzer.Sim
 
 /-- Data needed throughout the register loop that emits the rows. -/
 structure PackEnv (n W e : ℕ) (s : RMState (Rn n) n) : Prop where
-  clean : Ex.Clean (envR n) 0 s.reg
+  clean : Ex.Clean (registerEnv n) 0 s.reg
   wd : s.reg (rWd n) = W
   code : s.reg (rE0 n) = e
   sourceCount : s.reg (rQ n) = codeQ e
@@ -33,10 +33,10 @@ def rowsCountE (n : ℕ) : Ex (Rn n) :=
 
 /-- Initialize the field width, row count, and power used for the final bits. -/
 def startTable (n : ℕ) : RMCmd (Rn n) n :=
-  .seq (assign (envR n) (packStates n) (paddedStatesE n)) <|
-  .seq (pow2Cmd (envR n) (packStates n) (packUnit n) (rC n)) <|
-  .seq (assign (envR n) (packBase n) (rowBaseE n))
-    (assign (envR n) (packIndex n) (rowsCountE n))
+  .seq (assign (registerEnv n) (packStates n) (paddedStatesE n)) <|
+  .seq (pow2Cmd (registerEnv n) (packStates n) (packUnit n) (rC n)) <|
+  .seq (assign (registerEnv n) (packBase n) (rowBaseE n))
+    (assign (registerEnv n) (packIndex n) (rowsCountE n))
 
 theorem encoder_capacity {n B e W : ℕ} (hq : 0 < codeQ e) (hg : paddedCutoff n B e ≤ W) :
     2 ^ codeBits (n + 1) (transformTable (n + 1) e).q ≤ W := by
@@ -79,55 +79,55 @@ theorem startTable_run {n B W M e : ℕ} (hq : 0 < codeQ e) (hg : paddedCutoff n
     rw [← pow_add]; congr 1; dsimp [j, rowW]; omega
   have hcn := startRM_count n W e
   have hc := startClean n W e
-  have hreg : (envR n).RegsOk (paddedStatesE n) := by
+  have hreg : (registerEnv n).RegsOk (paddedStatesE n) := by
     simpa [Env.RegsOk, paddedStatesE, Ex.regs] using (plain_lt (n := n) (i := 5) (by omega))
   let x := Function.update s.reg (packStates n) P
-  have hfirst : RunR B W M (assign (envR n) (packStates n) (paddedStatesE n) : RMCmd (Rn n) n)
+  have hfirst : registerRun B W M (assign (registerEnv n) (packStates n) (paddedStatesE n) : RMCmd (Rn n) n)
       s.reg x := by
     simpa only [x, s, paddedStatesE, Ex.eval, hcn, hP, totalStateCount] using
-      (assign_run (B := B) (M := M) (S := n) (envR n) (packStates n) (paddedStatesE n)
+      (assign_run (B := B) (M := M) (S := n) (registerEnv n) (packStates n) (paddedStatesE n)
         s.reg hreg (paddedStates_ok (show s.reg (rQ n) = codeQ e from hcn) (hP ▸ hpW))
-        hc (by simp [paddedStatesE, Ex.dep, envR]) (plain_ge (by omega) (by omega)).1)
+        hc (by simp [paddedStatesE, Ex.dep, registerEnv]) (plain_ge (by omega) (by omega)).1)
   have hx : x (packStates n) = P := Function.update_self ..
   have hxc := clean_updP hc (plain_ge (n := n) (i := 56) (by omega) (by omega)) P
   let y := Function.update (Function.update x (packUnit n) (2 ^ P)) (rC n) 0
-  have hpow : RunR B W M (pow2Cmd (envR n) (packStates n) (packUnit n) (rC n) : RMCmd (Rn n) n)
+  have hpow : registerRun B W M (pow2Cmd (registerEnv n) (packStates n) (packUnit n) (rC n) : RMCmd (Rn n) n)
       x y := by
-    simpa only [y, hx] using (pow2_run (B := B) (W := W) (M := M) (S := n) (envR n)
+    simpa only [y, hx] using (pow2_run (B := B) (W := W) (M := M) (S := n) (registerEnv n)
       (packStates n) (packUnit n) (rC n) (plain_ge (by omega) (by omega))
       (plain_ge (by omega) (by omega)) (plain_ge (by omega) (by omega))
       (rg_ne (by omega) (by omega) (by omega)) (rg_ne (by omega) (by omega) (by omega))
       (rg_ne (by omega) (by omega) (by omega)) (by change 4 ≤ 12; decide) x hxc (hx ▸ hunit))
-  have hyc : Ex.Clean (envR n) 0 y :=
+  have hyc : Ex.Clean (registerEnv n) 0 y :=
     clean_updP (clean_updP hxc (plain_ge (by omega) (by omega)) _) (plain_ge (by omega) (by omega)) _
   let z := Function.update y (packBase n) (2 ^ j)
   have hy : y (packUnit n) = 2 ^ P := by
     simp (disch := omega) [y, Function.update_apply, Agafonov.Holzer.rg_eq_iff]
-  have hbaseRun : RunR B W M (assign (envR n) (packBase n) (rowBaseE n) : RMCmd (Rn n) n)
+  have hbaseRun : registerRun B W M (assign (registerEnv n) (packBase n) (rowBaseE n) : RMCmd (Rn n) n)
       y z := by
-    have hr : (envR n).RegsOk (rowBaseE n) := by
+    have hr : (registerEnv n).RegsOk (rowBaseE n) := by
       simpa [rowBaseE, Env.RegsOk, Ex.regs] using (plain_ge (n := n) (i := 55) (by omega) (by omega))
     have hok : Ex.ok W y (rowBaseE n) := by
       simp only [rowBaseE, Ex.ok, Ex.eval, hy, hbaseEq]
       exact ⟨hunit, (Nat.le_mul_of_pos_left _ (Nat.two_pow_pos P)).trans (hbaseEq.le.trans hbase), hbase⟩
     simpa only [rowBaseE, Ex.eval, hy, hbaseEq, z] using
-      (assign_run (B := B) (M := M) (S := n) (envR n) (packBase n) (rowBaseE n) y hr hok hyc
+      (assign_run (B := B) (M := M) (S := n) (registerEnv n) (packBase n) (rowBaseE n) y hr hok hyc
         (by change 4 ≤ 12; omega) (plain_ge (by omega) (by omega)).1)
   have hzc := clean_updP hyc (plain_ge (n := n) (i := 54) (by omega) (by omega)) (2 ^ j)
   have hzp : z (packStates n) = P := by
     simp (disch := omega) [z, y, x, Function.update_apply, Agafonov.Holzer.rg_eq_iff]
-  have hr : (envR n).RegsOk (rowsCountE n) := by
+  have hr : (registerEnv n).RegsOk (rowsCountE n) := by
     simpa [rowsCountE, Env.RegsOk, Ex.regs] using (plain_ge (n := n) (i := 56) (by omega) (by omega))
   have hok : Ex.ok W z (rowsCountE n) := by
     have h := Nat.le_mul_of_pos_left H hpos
     simp only [rowsCountE, Ex.ok, Ex.eval, hzp]
     change P ≤ W ∧ H ≤ W ∧ P * H ≤ W
     omega
-  have hlast := assign_run (B := B) (M := M) (S := n) (envR n) (packIndex n) (rowsCountE n) z
+  have hlast := assign_run (B := B) (M := M) (S := n) (registerEnv n) (packIndex n) (rowsCountE n) z
     hr hok hzc (by change 4 ≤ 12; omega) (plain_ge (by omega) (by omega)).1
-  change RunR B W M _ z (Function.update z (packIndex n) (z (packStates n) * H)) at hlast
+  change registerRun B W M _ z (Function.update z (packIndex n) (z (packStates n) * H)) at hlast
   rw [hzp] at hlast
-  refine ⟨_, (RunR.seq hfirst (RunR.seq hpow (RunR.seq hbaseRun hlast))).exec s.slot, ?_, Function.update_self .., ?_⟩
+  refine ⟨_, (registerRun.seq hfirst (registerRun.seq hpow (registerRun.seq hbaseRun hlast))).exec s.slot, ?_, Function.update_self .., ?_⟩
   · constructor
     · exact clean_updP hzc (plain_ge (by omega) (by omega)) _
     all_goals first

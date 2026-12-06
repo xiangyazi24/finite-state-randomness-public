@@ -122,7 +122,7 @@ theorem us_hi (B : ℕ) (j : Fin n) :
     RT (α := UsA n) B (fun W M a s => UsT n B M j a ∧ s = a.s0 ∧ Good n W a.Z s.reg)
       (fun W _ a s => FrameT n W a.Z DvT (fun j' => j' = j) a.s0 s ∧
         s.reg (rHi n) = a.hi ∧ s.slot = a.s0.slot) := by
-  refine RT.assign (envR n) (rHi n)
+  refine RT.assign (registerEnv n) (rHi n)
     (.sub (.add (.reg (Lr n 5)) (.reg (rNP n))) (.add (.reg (Lr n 11)) (.reg (rNM n))))
     ?_ (by simp [Ex.dep]; show 5 ≤ 12; omega) (plain_ge (i := 54) (by omega) (by omega)).1 ?_ ?_
   · intro r hr

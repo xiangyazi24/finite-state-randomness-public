@@ -78,7 +78,7 @@ private theorem jumpAtHead (B : ℕ) (hB : 2 ≤ B) (loc : Fin (n + 1)) (l : Jum
         (a.geometry.slotInput B W (a.geometry.old.f.symm loc) s)
   let Q := fun W (_ : ℕ) (a : JumpScheduleInput n) (s : RMState (Rn n) n) =>
     FrameT n W a.geometry.Z JumpSlotWrites (fun i => i = j) a.entry s ∧ s.slot j = a.target B W loc
-  refine RT.mono (RT.switch0 (P := P) (Q := Q) (envR n) (rFl n) (rHd n loc.val) (n + 1)
+  refine RT.mono (RT.switch0 (P := P) (Q := Q) (registerEnv n) (rFl n) (rHd n loc.val) (n + 1)
     (fun _ _ _ _ _ h => h.2.2.1) (plain_arr (h := loc.val) (c := 1) (by omega) (by omega))
     (plain_fl n) (rg_ne (by omega) (by omega) (by omega)) (by change 5 ≤ 12; decide)
     (fun _ _ _ _ _ h => h.2.1.hc) (fun _ _ _ _ _ h => h.2.1.hf) ?_) ?_

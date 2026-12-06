@@ -27,7 +27,7 @@ private theorem regSequence_runs {R : ℕ} (command : ℕ → RMCmd R 0) (n : �
     (h : ∀ i < n, RunsLarge (command i) (s i) (s (i+1))) :
     RunsLarge (regSequence command n) (s 0) (s n) := by
   induction n with
-  | zero => exact ⟨0, fun _ _ => RunR.skip _⟩
+  | zero => exact ⟨0, fun _ _ => registerRun.skip _⟩
   | succ n ih => exact (ih (fun i hi => h i (by omega))).seq (h n (by omega))
 
 private def registerBank {R m : ℕ} (bank : Fin m ↪ Fin R) (s : Fin R → ℕ)
@@ -108,7 +108,7 @@ theorem registerEvaluates_comp {n m : ℕ} {f : List.Vector ℕ m → ℕ}
     (fun j => hwork j _) (fun j l => hwork j _) (fun j => hdisj i _)
   let child (i : ℕ) := if hi : i < m then callG ⟨i,hi⟩ else RMCmd.skip
   let clear (i : ℕ) : RMCmd R 0 :=
-    if hi : i < m then clrR (bank ⟨m-1-i,by omega⟩) else RMCmd.skip
+    if hi : i < m then clearRegister (bank ⟨m-1-i,by omega⟩) else RMCmd.skip
   refine ⟨.seq (regSequence child m) (.seq callF (regSequence clear m)), fun x hx => ?_⟩
   let v (i : Fin m) := g i (List.Vector.ofFn (x ∘ arg))
   let y := registerBank bank x v m

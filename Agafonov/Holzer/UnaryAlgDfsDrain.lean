@@ -50,7 +50,7 @@ theorem branchLt_safe_false {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} {a b : Ex (Rn 
   simpa [RowCalc.Safe, RowCalc.eval, Ex.eval, Nat.sub_eq_zero_of_le h] using hz
 
 theorem branchEq_test {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} {a b : Ex (Rn n)}
-    (ha : (envR n).RegsOk a) (hb : (envR n).RegsOk b)
+    (ha : (registerEnv n).RegsOk a) (hb : (registerEnv n).RegsOk b)
     (hda : Ex.dep a ≤ 10) (hdb : Ex.dep b ≤ 10)
     (hka : Ex.ok W ρ a) (hkb : Ex.ok W ρ b) :
     RowCalc.Safe W Z (.set (test n) (Ex.neq a b)) ρ := by
@@ -62,7 +62,7 @@ theorem branchEq_test {W Z : ℕ} {ρ : Fin (Rn n) → ℕ} {a b : Ex (Rn n)}
     · exact hb r hr
     · exact hb r hr
     · exact ha r hr
-  · simp only [Ex.neq, Ex.dep, envR, max_le_iff]
+  · simp only [Ex.neq, Ex.dep, registerEnv, max_le_iff]
     omega
   · simp only [Ex.neq, Ex.ok, Ex.eval]
     have hA := Ex.eval_le hka
@@ -231,7 +231,7 @@ theorem flipEnterDrain {e s : ℕ} (hs : s < codeQ e) :
 theorem ordinaryMoves_ok {W : ℕ} {ρ : Fin (Rn n) → ℕ}
     (m : Fin (n + 1) → Fin 3) (hW : 2 ≤ W)
     (hm : ∀ h : Fin (n + 1), ρ (rMv n h.val) = (m h).val) :
-    ∀ i : Fin (n + 1), (envR n).RegsOk (ordinaryMoves (n := n) i.val) ∧
+    ∀ i : Fin (n + 1), (registerEnv n).RegsOk (ordinaryMoves (n := n) i.val) ∧
       Ex.dep (ordinaryMoves (n := n) i.val) ≤ 4 ∧ Ex.ok W ρ (ordinaryMoves (n := n) i.val) ∧
       illegal n ∉ (ordinaryMoves (n := n) i.val).regs ∧ Ex.eval ρ (ordinaryMoves (n := n) i.val) = (m i).val := by
   intro i

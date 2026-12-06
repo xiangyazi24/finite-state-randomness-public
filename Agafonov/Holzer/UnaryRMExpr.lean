@@ -174,27 +174,27 @@ namespace Ex
 
 /-- Compile `e` so that its value ends in `E.tmp k`. -/
 def comp (E : Env R) : Ex R → ℕ → RMCmd R S
-  | reg r, k => copyR r (E.tmp k) E.z1
+  | reg r, k => copyRegister r (E.tmp k) E.z1
   | const n, k => setC (E.tmp k) n
   | add a b, k => .seq (comp E a k) (.seq (comp E b (k + 1))
-      (.seq (addR (E.tmp (k + 1)) (E.tmp k) E.z1) (clrR (E.tmp (k + 1)))))
+      (.seq (addRegisters (E.tmp (k + 1)) (E.tmp k) E.z1) (clearRegister (E.tmp (k + 1)))))
   | sub a b, k => .seq (comp E a k) (.seq (comp E b (k + 1))
-      (.seq (subR (E.tmp (k + 1)) (E.tmp k) E.z1) (clrR (E.tmp (k + 1)))))
+      (.seq (subtractRegisters (E.tmp (k + 1)) (E.tmp k) E.z1) (clearRegister (E.tmp (k + 1)))))
   | mul a b, k => .seq (comp E a k) (.seq (comp E b (k + 1))
-      (.seq (mulR (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) E.z1 E.z2)
-        (.seq (clrR (E.tmp k)) (.seq (clrR (E.tmp (k + 1)))
-          (moveR (E.tmp (k + 2)) (E.tmp k))))))
+      (.seq (multiplyRegisters (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) E.z1 E.z2)
+        (.seq (clearRegister (E.tmp k)) (.seq (clearRegister (E.tmp (k + 1)))
+          (moveRegister (E.tmp (k + 2)) (E.tmp k))))))
   | div a b, k => .seq (comp E a k) (.seq (comp E b (k + 1))
-      (.seq (divModR (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) (E.tmp (k + 3)) E.z1 E.z2)
-        (.seq (clrR (E.tmp k)) (.seq (clrR (E.tmp (k + 1))) (.seq (clrR (E.tmp (k + 3)))
-          (moveR (E.tmp (k + 2)) (E.tmp k)))))))
+      (.seq (divModRegisters (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) (E.tmp (k + 3)) E.z1 E.z2)
+        (.seq (clearRegister (E.tmp k)) (.seq (clearRegister (E.tmp (k + 1))) (.seq (clearRegister (E.tmp (k + 3)))
+          (moveRegister (E.tmp (k + 2)) (E.tmp k)))))))
   | mod a b, k => .seq (comp E a k) (.seq (comp E b (k + 1))
-      (.seq (divModR (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) (E.tmp (k + 3)) E.z1 E.z2)
-        (.seq (clrR (E.tmp k)) (.seq (clrR (E.tmp (k + 1))) (.seq (clrR (E.tmp (k + 2)))
-          (moveR (E.tmp (k + 3)) (E.tmp k)))))))
+      (.seq (divModRegisters (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) (E.tmp (k + 3)) E.z1 E.z2)
+        (.seq (clearRegister (E.tmp k)) (.seq (clearRegister (E.tmp (k + 1))) (.seq (clearRegister (E.tmp (k + 2)))
+          (moveRegister (E.tmp (k + 3)) (E.tmp k)))))))
 
-theorem RunR_of_eq {c : RMCmd R S} {x y y' : Fin R → ℕ} (h : RunR B W M c x y)
-    (e : y = y') : RunR B W M c x y' := e ▸ h
+theorem RunR_of_eq {c : RMCmd R S} {x y y' : Fin R → ℕ} (h : registerRun B W M c x y)
+    (e : y = y') : registerRun B W M c x y' := e ▸ h
 
 /-- Scratch registers are zero and temporaries from `k` on are zero. -/
 def Clean (E : Env R) (k : ℕ) (x : Fin R → ℕ) : Prop :=
@@ -230,7 +230,7 @@ theorem eqS2 {x : Fin R → ℕ} {p q : Fin R} (hpq : p ≠ q) (hq : x q = 0) (a
 theorem fin_add (E : Env R) (k : ℕ) (x2 : Fin R → ℕ) (va vb : ℕ) (hD : k + 4 ≤ E.D)
     (hc : Clean E (k + 2) x2) (h0 : x2 (E.tmp k) = va) (h1 : x2 (E.tmp (k + 1)) = vb)
     (hcap : va + vb ≤ W) :
-    RunR B W M (.seq (addR (E.tmp (k + 1)) (E.tmp k) E.z1) (clrR (E.tmp (k + 1))) : RMCmd R S)
+    registerRun B W M (.seq (addRegisters (E.tmp (k + 1)) (E.tmp k) E.z1) (clearRegister (E.tmp (k + 1))) : RMCmd R S)
       x2 (upd (upd x2 (E.tmp k) (va + vb)) (E.tmp (k + 1)) 0) := by
   have n01 := E.ne_tmp (show k ≠ k + 1 by omega)
   have h3 := addR_run (B := B) (W := W) (M := M) (S := S) (E.tmp (k + 1)) (E.tmp k) E.z1
@@ -239,12 +239,12 @@ theorem fin_add (E : Env R) (k : ℕ) (x2 : Fin R → ℕ) (va vb : ℕ) (hD : k
     (upd x2 (E.tmp k) (x2 (E.tmp k) + x2 (E.tmp (k + 1))))
   rw [h0, h1] at h4
   rw [h0, h1] at h3
-  exact RunR.seq h3 h4
+  exact registerRun.seq h3 h4
 
 theorem fin_sub (E : Env R) (k : ℕ) (x2 : Fin R → ℕ) (va vb : ℕ) (hD : k + 4 ≤ E.D)
     (hc : Clean E (k + 2) x2) (h0 : x2 (E.tmp k) = va) (h1 : x2 (E.tmp (k + 1)) = vb)
     (hva : va ≤ W) (hvb : vb ≤ W) :
-    RunR B W M (.seq (subR (E.tmp (k + 1)) (E.tmp k) E.z1) (clrR (E.tmp (k + 1))) : RMCmd R S)
+    registerRun B W M (.seq (subtractRegisters (E.tmp (k + 1)) (E.tmp k) E.z1) (clearRegister (E.tmp (k + 1))) : RMCmd R S)
       x2 (upd (upd x2 (E.tmp k) (va - vb)) (E.tmp (k + 1)) 0) := by
   have n01 := E.ne_tmp (show k ≠ k + 1 by omega)
   have h3 := subR_run (B := B) (W := W) (M := M) (S := S) (E.tmp (k + 1)) (E.tmp k) E.z1
@@ -253,14 +253,14 @@ theorem fin_sub (E : Env R) (k : ℕ) (x2 : Fin R → ℕ) (va vb : ℕ) (hD : k
     (upd x2 (E.tmp k) (x2 (E.tmp k) - x2 (E.tmp (k + 1))))
   rw [h0, h1] at h4
   rw [h0, h1] at h3
-  exact RunR.seq h3 h4
+  exact registerRun.seq h3 h4
 
 theorem fin_mul (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k + 4 ≤ E.D)
     (hc : Clean E (k + 2) X) (h0 : X (E.tmp k) = va) (h1 : X (E.tmp (k + 1)) = vb)
     (hva : va ≤ W) (hvb : vb ≤ W) (hcap : va * vb ≤ W) :
-    RunR B W M (.seq (mulR (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) E.z1 E.z2)
-      (.seq (clrR (E.tmp k)) (.seq (clrR (E.tmp (k + 1)))
-        (moveR (E.tmp (k + 2)) (E.tmp k)))) : RMCmd R S)
+    registerRun B W M (.seq (multiplyRegisters (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) E.z1 E.z2)
+      (.seq (clearRegister (E.tmp k)) (.seq (clearRegister (E.tmp (k + 1)))
+        (moveRegister (E.tmp (k + 2)) (E.tmp k)))) : RMCmd R S)
       X (upd (upd X (E.tmp k) (va * vb)) (E.tmp (k + 1)) 0) := by
   have hz2 : X (E.tmp (k + 2)) = 0 := hc.tz
   have n01 := E.ne_tmp (show k ≠ k + 1 by omega)
@@ -278,7 +278,7 @@ theorem fin_mul (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k 
     (upd X (E.tmp (k + 2)) (va * vb))
   have m3 := clrR_run (B := B) (W := W) (M := M) (S := S) (E.tmp (k + 1))
     (upd (upd X (E.tmp (k + 2)) (va * vb)) (E.tmp k) 0)
-  refine RunR_of_eq (RunR.seq m1 (RunR.seq m2 (RunR.seq m3
+  refine RunR_of_eq (registerRun.seq m1 (registerRun.seq m2 (registerRun.seq m3
     (moveR_run (B := B) (W := W) (M := M) (S := S) (E.tmp (k + 2)) (E.tmp k) _ n02.symm ?_)))) ?_
   · simp [n01, s02, s12, hcap]
   · funext i
@@ -293,10 +293,10 @@ theorem fin_mul (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k 
 theorem fin_div (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k + 4 ≤ E.D)
     (hc : Clean E (k + 2) X) (h0 : X (E.tmp k) = va) (h1 : X (E.tmp (k + 1)) = vb)
     (hva : va ≤ W) (hvb : vb ≤ W) (hb0 : 0 < vb) :
-    RunR B W M (.seq (divModR (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) (E.tmp (k + 3))
+    registerRun B W M (.seq (divModRegisters (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) (E.tmp (k + 3))
         E.z1 E.z2)
-      (.seq (clrR (E.tmp k)) (.seq (clrR (E.tmp (k + 1))) (.seq (clrR (E.tmp (k + 3)))
-        (moveR (E.tmp (k + 2)) (E.tmp k))))) : RMCmd R S)
+      (.seq (clearRegister (E.tmp k)) (.seq (clearRegister (E.tmp (k + 1))) (.seq (clearRegister (E.tmp (k + 3)))
+        (moveRegister (E.tmp (k + 2)) (E.tmp k))))) : RMCmd R S)
       X (upd (upd X (E.tmp k) (va / vb)) (E.tmp (k + 1)) 0) := by
   have hz2 : X (E.tmp (k + 2)) = 0 := hc.tz
   have hz3 : X (E.tmp (k + 3)) = 0 := hc.tz
@@ -325,7 +325,7 @@ theorem fin_div (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k 
   have m4 := clrR_run (B := B) (W := W) (M := M) (S := S) (E.tmp (k + 3))
     (upd (upd (upd (upd X (E.tmp (k + 2)) (va / vb)) (E.tmp (k + 3)) (va % vb)) (E.tmp k) 0)
       (E.tmp (k + 1)) 0)
-  refine RunR_of_eq (RunR.seq m1 (RunR.seq m2 (RunR.seq m3 (RunR.seq m4
+  refine RunR_of_eq (registerRun.seq m1 (registerRun.seq m2 (registerRun.seq m3 (registerRun.seq m4
     (moveR_run (B := B) (W := W) (M := M) (S := S) (E.tmp (k + 2)) (E.tmp k) _ n02.symm ?_))))) ?_
   · have := Nat.div_le_self va vb
     simp [n01, n03, n23, s02, s12]
@@ -348,10 +348,10 @@ theorem fin_div (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k 
 theorem fin_mod (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k + 4 ≤ E.D)
     (hc : Clean E (k + 2) X) (h0 : X (E.tmp k) = va) (h1 : X (E.tmp (k + 1)) = vb)
     (hva : va ≤ W) (hvb : vb ≤ W) (hb0 : 0 < vb) :
-    RunR B W M (.seq (divModR (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) (E.tmp (k + 3))
+    registerRun B W M (.seq (divModRegisters (E.tmp k) (E.tmp (k + 1)) (E.tmp (k + 2)) (E.tmp (k + 3))
         E.z1 E.z2)
-      (.seq (clrR (E.tmp k)) (.seq (clrR (E.tmp (k + 1))) (.seq (clrR (E.tmp (k + 2)))
-        (moveR (E.tmp (k + 3)) (E.tmp k))))) : RMCmd R S)
+      (.seq (clearRegister (E.tmp k)) (.seq (clearRegister (E.tmp (k + 1))) (.seq (clearRegister (E.tmp (k + 2)))
+        (moveRegister (E.tmp (k + 3)) (E.tmp k))))) : RMCmd R S)
       X (upd (upd X (E.tmp k) (va % vb)) (E.tmp (k + 1)) 0) := by
   have hz2 : X (E.tmp (k + 2)) = 0 := hc.tz
   have hz3 : X (E.tmp (k + 3)) = 0 := hc.tz
@@ -380,7 +380,7 @@ theorem fin_mod (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k 
   have m4 := clrR_run (B := B) (W := W) (M := M) (S := S) (E.tmp (k + 2))
     (upd (upd (upd (upd X (E.tmp (k + 2)) (va / vb)) (E.tmp (k + 3)) (va % vb)) (E.tmp k) 0)
       (E.tmp (k + 1)) 0)
-  refine RunR_of_eq (RunR.seq m1 (RunR.seq m2 (RunR.seq m3 (RunR.seq m4
+  refine RunR_of_eq (registerRun.seq m1 (registerRun.seq m2 (registerRun.seq m3 (registerRun.seq m4
     (moveR_run (B := B) (W := W) (M := M) (S := S) (E.tmp (k + 3)) (E.tmp k) _ n03.symm ?_))))) ?_
   · have := Nat.mod_le va vb
     simp [n01, n02, s03, s13, s23]
@@ -402,19 +402,19 @@ theorem fin_mod (E : Env R) (k : ℕ) (X : Fin R → ℕ) (va vb : ℕ) (hD : k 
 
 theorem two_run (E : Env R) (a b : Ex R) (k : ℕ) (x : Fin R → ℕ) (hD : k + 2 ≤ E.D)
     (hrb : E.RegsOk b) (hkb : ok W x b) (hc : Clean E k x)
-    (iha : RunR B W M (comp E a k : RMCmd R S) x (upd x (E.tmp k) (eval x a)))
+    (iha : registerRun B W M (comp E a k : RMCmd R S) x (upd x (E.tmp k) (eval x a)))
     (ihb : ∀ y, ok W y b → Clean E (k + 1) y →
-      RunR B W M (comp E b (k + 1) : RMCmd R S) y (upd y (E.tmp (k + 1)) (eval y b)))
+      registerRun B W M (comp E b (k + 1) : RMCmd R S) y (upd y (E.tmp (k + 1)) (eval y b)))
     (c3 : RMCmd R S) (z : Fin R → ℕ)
     (h3 : ∀ X, X = upd (upd x (E.tmp k) (eval x a)) (E.tmp (k + 1)) (eval x b) →
-      RunR B W M c3 X z) :
-    RunR B W M (.seq (comp E a k) (.seq (comp E b (k + 1)) c3)) x z := by
+      registerRun B W M c3 X z) :
+    registerRun B W M (.seq (comp E a k) (.seq (comp E b (k + 1)) c3)) x z := by
   have hc1 := hc.upd_tmp (eval x a)
   have hkb' : ok W (upd x (E.tmp k) (eval x a)) b := ok_congr (agree_tmp hrb k x _) hkb
   have h2 := ihb _ hkb' hc1
   have e := eval_congr (agree_tmp hrb k x (eval x a))
   rw [← e] at h2
-  exact RunR.seq iha (RunR.seq h2 (h3 _ rfl))
+  exact registerRun.seq iha (registerRun.seq h2 (h3 _ rfl))
 
 theorem facts (E : Env R) {k : ℕ} {x X : Fin R → ℕ} {va vb : ℕ} (hD : k + 2 ≤ E.D)
     (hc : Clean E k x) (hX : X = upd (upd x (E.tmp k) va) (E.tmp (k + 1)) vb) :
@@ -427,7 +427,7 @@ theorem facts (E : Env R) {k : ℕ} {x X : Fin R → ℕ} {va vb : ℕ} (hD : k 
 
 theorem comp_run (E : Env R) : ∀ (e : Ex R) (k : ℕ) (x : Fin R → ℕ),
     E.RegsOk e → ok W x e → Clean E k x → k + dep e ≤ E.D →
-    RunR B W M (comp E e k : RMCmd R S) x (upd x (E.tmp k) (eval x e))
+    registerRun B W M (comp E e k : RMCmd R S) x (upd x (E.tmp k) (eval x e))
   | reg r, k, x, hr, hk, hc, hD => by
     have hr' := hr r (by simp [regs])
     have hkD : k < E.D := by simp only [dep] at hD; omega
@@ -505,7 +505,7 @@ open Ex
 
 /-- Assign the value of `e` to the (non-temporary) register `d`. -/
 def assign (E : Env R) (d : Fin R) (e : Ex R) : RMCmd R S :=
-  .seq (Ex.comp E e 0) (.seq (clrR d) (moveR (E.tmp 0) d))
+  .seq (Ex.comp E e 0) (.seq (clearRegister d) (moveRegister (E.tmp 0) d))
 
 theorem Clean.upd_other {E : Env R} {k : ℕ} {x : Fin R → ℕ} (h : Clean E k x) {d : Fin R}
     (hd : ∀ i, i < E.D → E.tmp i ≠ d) (h1 : d ≠ E.z1) (h2 : d ≠ E.z2) (v : ℕ) :
@@ -519,7 +519,7 @@ theorem Clean.upd_other {E : Env R} {k : ℕ} {x : Fin R → ℕ} (h : Clean E k
 theorem assign_run (E : Env R) (d : Fin R) (e : Ex R) (x : Fin R → ℕ)
     (hr : E.RegsOk e) (hk : Ex.ok W x e) (hc : Clean E 0 x) (hD : Ex.dep e ≤ E.D)
     (hd : ∀ i, i < E.D → E.tmp i ≠ d) :
-    RunR B W M (assign E d e : RMCmd R S) x (upd x d (Ex.eval x e)) := by
+    registerRun B W M (assign E d e : RMCmd R S) x (upd x d (Ex.eval x e)) := by
   have hD0 : 0 < E.D := lt_of_lt_of_le (Ex.dep_pos e) hD
   have hd0 := hd 0 hD0
   have hz : x (E.tmp 0) = 0 := hc.2.2 0 le_rfl hD0
@@ -527,7 +527,7 @@ theorem assign_run (E : Env R) (d : Fin R) (e : Ex R) (x : Fin R → ℕ)
   have m1 := Ex.comp_run (B := B) (M := M) (S := S) E e 0 x hr hk hc (by omega)
   have m2 := clrR_run (B := B) (W := W) (M := M) (S := S) d
     (upd x (E.tmp 0) (Ex.eval x e))
-  refine RunR_of_eq (RunR.seq m1 (RunR.seq m2
+  refine RunR_of_eq (registerRun.seq m1 (registerRun.seq m2
     (moveR_run (B := B) (W := W) (M := M) (S := S) (E.tmp 0) d _ hd0 ?_))) ?_
   · simp [hd0, hv]
   · funext i

@@ -43,8 +43,8 @@ private theorem factorGuard (B : ℕ) :
       (fun W _ a s => s = a.entry ∧ Good n W a.Z s.reg ∧ B ≤ a.Z ∧ 0 < B)
       (fun _ _ a s => s = a.entry.setReg (rJumpFactor n) (keepFactor B a.entry)) := by
   let e : Ex (Rn n) := .sub (.const 1) (.mod (.reg (rDv n)) (.const B))
-  have hd : (envR n).Plain (rJumpFactor n) := plain_ge (by omega) (by omega)
-  refine RT.assign (envR n) (rJumpFactor n) e ?_ (by change 5 ≤ 12; decide) hd.1 ?_ ?_
+  have hd : (registerEnv n).Plain (rJumpFactor n) := plain_ge (by omega) (by omega)
+  refine RT.assign (registerEnv n) (rJumpFactor n) e ?_ (by change 5 ≤ 12; decide) hd.1 ?_ ?_
   · intro r hr
     simp [e, Ex.regs] at hr
     subst r
@@ -59,8 +59,8 @@ private theorem factorQuotient (B : ℕ) :
       (fun W _ a s => s = a.entry ∧ Good n W a.Z s.reg ∧ B ≤ a.Z ∧ 0 < B)
       (fun _ _ a s => s = a.entry.setReg (rDv n) (a.entry.reg (rDv n) / B)) := by
   let e : Ex (Rn n) := .div (.reg (rDv n)) (.const B)
-  have hd : (envR n).Plain (rDv n) := plain_ge (by omega) (by omega)
-  refine RT.assign (envR n) (rDv n) e ?_ (by change 4 ≤ 12; decide) hd.1 ?_ ?_
+  have hd : (registerEnv n).Plain (rDv n) := plain_ge (by omega) (by omega)
+  refine RT.assign (registerEnv n) (rDv n) e ?_ (by change 4 ≤ 12; decide) hd.1 ?_ ?_
   · intro r hr
     simp [e, Ex.regs] at hr
     subst r

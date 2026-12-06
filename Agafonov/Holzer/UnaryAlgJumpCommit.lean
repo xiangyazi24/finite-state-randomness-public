@@ -64,20 +64,20 @@ private theorem jumpCommitInd (right : Bool) (w : Option (Fin n)) : AsgInd (jump
     omega
 
 private theorem jumpCommitGood (right : Bool) (w : Option (Fin n)) :
-    AsgGood (envR n) (jumpCommitList n right w) := by
+    AsgGood (registerEnv n) (jumpCommitList n right w) := by
   have mainPl (i : ℕ) (hi : i < 80) (hp : i < 10 ∨ 24 ≤ i) :
-      (envR n).Plain (rg n i) := envR_plain (by omega) hp
-  have cPl (i : ℕ) (hi : i ≤ n) : (envR n).Plain (rHd n i) :=
+      (registerEnv n).Plain (rg n i) := envR_plain (by omega) hp
+  have cPl (i : ℕ) (hi : i ≤ n) : (registerEnv n).Plain (rHd n i) :=
     plain_arr (h := i) (c := 1) hi (by omega)
-  have step {r : Fin (Rn n)} {e : Ex (Rn n)} (hr : (envR n).Plain r) (he : (envR n).RegsOk e)
+  have step {r : Fin (Rn n)} {e : Ex (Rn n)} (hr : (registerEnv n).Plain r) (he : (registerEnv n).RegsOk e)
       (hd : 1 = e.dep) :
-      (envR n).RegsOk e ∧ e.dep ≤ (envR n).D ∧
-        (∀ j, j < (envR n).D → (envR n).tmp j ≠ r) ∧ r ≠ (envR n).z1 ∧ r ≠ (envR n).z2 := by
+      (registerEnv n).RegsOk e ∧ e.dep ≤ (registerEnv n).D ∧
+        (∀ j, j < (registerEnv n).D → (registerEnv n).tmp j ≠ r) ∧ r ≠ (registerEnv n).z1 ∧ r ≠ (registerEnv n).z2 := by
     refine ⟨he, ?_, hr.1, hr.2.1, hr.2.2⟩
     rw [← hd]
     change 1 ≤ 12
     decide
-  have constOk (v : ℕ) : (envR n).RegsOk (.const v) := by
+  have constOk (v : ℕ) : (registerEnv n).RegsOk (.const v) := by
     intro r hr
     exact (List.not_mem_nil hr).elim
   intro p hp

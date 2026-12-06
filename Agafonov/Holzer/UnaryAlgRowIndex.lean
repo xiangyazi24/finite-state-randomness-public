@@ -21,7 +21,7 @@ variable {n : ℕ}
 def packKeep (i : ℕ) : Prop := i ∈ [4, 5, 6, 54, 55, 56, 68, 69]
 
 theorem PackEnv.frame {W e : ℕ} {s t : RMState (Rn n) n} (h : PackEnv n W e s)
-    (hc : Ex.Clean (envR n) 0 t.reg) (hslot : t.slot = s.slot)
+    (hc : Ex.Clean (registerEnv n) 0 t.reg) (hslot : t.slot = s.slot)
     (hf : ∀ i ∈ [4, 5, 6, 54, 55, 56], t.reg (rg n i) = s.reg (rg n i)) :
     PackEnv n W e t :=
   ⟨hc, (hf 6 (by decide)).trans h.wd, (hf 4 (by decide)).trans h.code,
@@ -55,8 +55,8 @@ def accessE (n : ℕ) (c : Ex (Rn n) → Ex (Rn n) → Ex (Rn n)) : Ex (Rn n) :=
   c (.reg (packIndex n)) (.const (3 ^ (n + 1)))
 
 def splitIndex (n : ℕ) : RMCmd (Rn n) n :=
-  .seq (assign (envR n) (rDfsState n) (accessE n .div))
-    (assign (envR n) (rDfsView n) (accessE n .mod))
+  .seq (assign (registerEnv n) (rDfsState n) (accessE n .div))
+    (assign (registerEnv n) (rDfsView n) (accessE n .mod))
 
 def splitState (n i : ℕ) (s : RMState (Rn n) n) : RMState (Rn n) n :=
   (s.setReg (rDfsState n) (i / 3 ^ (n + 1))).setReg (rDfsView n) (i % 3 ^ (n + 1))
@@ -67,28 +67,28 @@ theorem splitIndex_run {B W M e : ℕ} {s : RMState (Rn n) n} (hs : RMInv B W M 
   let A := 3 ^ (n + 1)
   have hpos : 0 < A := Nat.pow_pos (by decide)
   let x := Function.update s.reg (rDfsState n) (i / A)
-  have hpi : (envR n).Plain (packIndex n) := plain_ge (by omega) (by omega)
-  have ps : (envR n).Plain (rDfsState n) := plain_ge (by omega) (by omega)
-  have pv : (envR n).Plain (rDfsView n) := plain_ge (by omega) (by omega)
-  have h₁ := assign_run (B := B) (M := M) (S := n) (envR n) (rDfsState n) (accessE n .div)
+  have hpi : (registerEnv n).Plain (packIndex n) := plain_ge (by omega) (by omega)
+  have ps : (registerEnv n).Plain (rDfsState n) := plain_ge (by omega) (by omega)
+  have pv : (registerEnv n).Plain (rDfsView n) := plain_ge (by omega) (by omega)
+  have h₁ := assign_run (B := B) (M := M) (S := n) (registerEnv n) (rDfsState n) (accessE n .div)
     s.reg (by simpa [Env.RegsOk, accessE, Ex.regs] using hpi)
     (show Ex.ok W s.reg (accessE n .div) from ⟨hs.1 _, hA, hpos⟩) hp.clean
     (by change 4 ≤ 12; omega) ps.1
   have hx : x (packIndex n) = i := by
     simpa only [x, Function.update_of_ne (rg_ne (by omega) (by omega) (by omega) : packIndex n ≠ rDfsState n)] using hi
   have hiW : i ≤ W := hi ▸ hs.1 (packIndex n)
-  have h₂ := assign_run (B := B) (M := M) (S := n) (envR n) (rDfsView n) (accessE n .mod)
+  have h₂ := assign_run (B := B) (M := M) (S := n) (registerEnv n) (rDfsView n) (accessE n .mod)
     x (by simpa [Env.RegsOk, accessE, Ex.regs] using hpi)
     (show Ex.ok W x (accessE n .mod) from ⟨hx.le.trans hiW, hA, hpos⟩)
     (clean_updP hp.clean ps _) (by change 4 ≤ 12; omega) pv.1
-  have hx' : RunR B W M (assign (envR n) (rDfsState n) (accessE n .div) : RMCmd (Rn n) n)
+  have hx' : registerRun B W M (assign (registerEnv n) (rDfsState n) (accessE n .div) : RMCmd (Rn n) n)
       s.reg x := by simpa only [accessE, Ex.eval, hi, x, A] using h₁
-  have hy : RunR B W M (assign (envR n) (rDfsView n) (accessE n .mod) : RMCmd (Rn n) n)
+  have hy : registerRun B W M (assign (registerEnv n) (rDfsView n) (accessE n .mod) : RMCmd (Rn n) n)
       x (Function.update x (rDfsView n) (i % A)) := by
     simpa only [accessE, Ex.eval, hx, A] using h₂
   change RMExec B W M (splitIndex n) ⟨s.reg, s.slot⟩
     ⟨Function.update x (rDfsView n) (i % A), s.slot⟩
-  exact (RunR.seq hx' hy).exec s.slot
+  exact (registerRun.seq hx' hy).exec s.slot
 
 theorem splitState_frame (s : RMState (Rn n) n) (i j : ℕ) (hj : packKeep j) :
     (splitState n i s).reg (rg n j) = s.reg (rg n j) := by

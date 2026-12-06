@@ -41,7 +41,7 @@ theorem rg_inj {n i j : ℕ} (hi : i < 80 + 8 * (n + 1)) (hj : j < 80 + 8 * (n +
   exact rg_ne hi hj hne h
 
 /-- The expression environment: temporaries are registers `10 .. 21`, scratch zeros `22, 23`. -/
-def envR (n : ℕ) : Env (Rn n) where
+def registerEnv (n : ℕ) : Env (Rn n) where
   D := 12
   tmp := fun i => rg n (10 + i)
   z1 := rg n 22
@@ -55,7 +55,7 @@ def envR (n : ℕ) : Env (Rn n) where
 
 /-- Registers outside the temporaries and the zero registers are plain. -/
 theorem envR_plain {n i : ℕ} (hi : i < 80 + 8 * (n + 1)) (h : i < 10 ∨ 24 ≤ i) :
-    (envR n).Plain (rg n i) := by
+    (registerEnv n).Plain (rg n i) := by
   refine ⟨fun j hj => ?_, ?_, ?_⟩
   · have hj' : j < 12 := hj
     exact rg_ne (by omega) hi (by show 10 + j ≠ i; omega)

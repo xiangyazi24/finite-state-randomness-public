@@ -247,13 +247,13 @@ private theorem jumpCoeffIndependent (h : Fin (n + 1)) (l : JumpLayout) : AsgInd
   all_goals exact rg_ne (by omega) (by omega) (by omega) he
 
 private theorem jumpCoeffGood (h : Fin (n + 1)) (l : JumpLayout) :
-    AsgGood (envR n) (jumpCoeffList h l) := by
+    AsgGood (registerEnv n) (jumpCoeffList h l) := by
   have hRn : Rn n = 80 + 8 * (n + 1) := rfl
   intro p hp
   obtain ⟨i, rfl⟩ := jumpCoeffMember.mp hp
   have hi := jumpCoeffIndex_range i
   have hh := h.isLt
-  have hd : (envR n).Plain (rg n (jumpCoeffIndex i)) := plain_ge (by omega) (by omega)
+  have hd : (registerEnv n).Plain (rg n (jumpCoeffIndex i)) := plain_ge (by omega) (by omega)
   refine ⟨?_, (jumpCoeffSyntax h l i (Z := 0) (fun _ => 0)).1, hd.1, hd.2.1, hd.2.2⟩
   intro r hr
   rcases jumpCoeffReads h l i hr with rfl | rfl | rfl | rfl | rfl

@@ -67,9 +67,9 @@ theorem registerEvaluates_prec {n : ℕ} {f : List.Vector ℕ n → ℕ}
     (by intro i j; refine Fin.cases (hsep 1 _) (fun i => ?_) i
         exact Fin.cases (hdst _) (fun l => hwork l.succ _) i)
     (fun _ => hsep 2 _)
-  let init := RMCmd.seq (copyR (arg 0) cnt tmp) callF
-  let body := RMCmd.seq callG (.seq (clrR dst) (.seq (moveR tmp dst) (.seq (.inc idx) (.dec cnt))))
-  refine ⟨.seq init (.seq (.whileNZ cnt body) (clrR idx)), fun s hs => ?_⟩
+  let init := RMCmd.seq (copyRegister (arg 0) cnt tmp) callF
+  let body := RMCmd.seq callG (.seq (clearRegister dst) (.seq (moveRegister tmp dst) (.seq (.inc idx) (.dec cnt))))
+  refine ⟨.seq init (.seq (.whileNZ cnt body) (clearRegister idx)), fun s hs => ?_⟩
   let A := s (arg 0)
   let v := List.Vector.ofFn (s ∘ tailArg)
   let recur (j : ℕ) : ℕ :=
@@ -85,7 +85,7 @@ theorem registerEvaluates_prec {n : ℕ} {f : List.Vector ℕ n → ℕ}
   have Stmp (j : ℕ) : S j tmp = 0 := by simp [S,hct.symm,hit.symm,hdt.symm,sTmp]
   have Sdst (j : ℕ) : S j dst = recur j := by simp [S]
   have hInit : RunsLarge init s (S 0) := by
-    have hcopy : RunsLarge (copyR (arg 0) cnt tmp) s (Function.update s cnt A) :=
+    have hcopy : RunsLarge (copyRegister (arg 0) cnt tmp) s (Function.update s cnt A) :=
       ⟨A, fun _ hW => copyR_run _ _ _ _ (hwork 0 _) (hwork 0 _) hct sTmp hW⟩
     let s' := Function.update s cnt A
     have hf0 (l : Fin kF) : s' (wF l) = 0 := by
@@ -133,8 +133,8 @@ theorem registerEvaluates_prec {n : ℕ} {f : List.Vector ℕ n → ℕ}
         rw [he, vectorOfFn_cons, vectorOfFn_cons]
       have hg' := hG (S j) hz
       rw [hargsG] at hg'
-      have hc : RunsLarge (clrR dst) t u := ⟨0, fun _ _ => clrR_run _ _⟩
-      have hm : RunsLarge (moveR tmp dst) u v' := by
+      have hc : RunsLarge (clearRegister dst) t u := ⟨0, fun _ _ => clrR_run _ _⟩
+      have hm : RunsLarge (moveRegister tmp dst) u v' := by
         refine ⟨b, fun W hW => ?_⟩
         have hu : u tmp + u dst ≤ W := by simpa [u,t,hdt.symm] using hW
         have h := moveR_run (B := 1) (W := W) (M := 0) (S := 0) tmp dst u hdt.symm hu
@@ -142,7 +142,7 @@ theorem registerEvaluates_prec {n : ℕ} {f : List.Vector ℕ n → ℕ}
       have hi : RunsLarge (.inc idx) v' v'' := by
         have hv : v' idx = j := by simp [v',u,t,hdi.symm,hit,Sidx]
         exact ⟨j+1, fun W hW => by
-          have h := RunR.inc (B := 1) (W := W) (M := 0) (S := 0) (r := idx) (x := v')
+          have h := registerRun.inc (B := 1) (W := W) (M := 0) (S := 0) (r := idx) (x := v')
             (by rw [hv]; omega)
           simpa [v'',hv] using h⟩
       have hd : RunsLarge (.dec cnt) v'' (S (j+1)) := by
@@ -169,9 +169,9 @@ theorem registerEvaluates_prec {n : ℕ} {f : List.Vector ℕ n → ℕ}
               Function.update_of_ne hid, Stmp, v'', v', Function.update_self]
           · simp only [S, v'', v', u, t, Function.update_of_ne hic, Function.update_of_ne hii,
               Function.update_of_ne hid, Function.update_of_ne hitmp]
-        exact ⟨0, fun _ _ => by rw [← he]; exact RunR.dec _ _⟩
+        exact ⟨0, fun _ _ => by rw [← he]; exact registerRun.dec _ _⟩
       exact hg'.seq (hc.seq (hm.seq (hi.seq hd)))
-  have hEnd : RunsLarge (clrR idx) (S A) (Function.update s dst (recur A)) := by
+  have hEnd : RunsLarge (clearRegister idx) (S A) (Function.update s dst (recur A)) := by
     refine ⟨0, fun _ _ => ?_⟩
     have he : Function.update (S A) idx 0 = Function.update s dst (recur A) := by
       have hc0 : Function.update s cnt 0 = s := by rw [← sCnt, Function.update_eq_self]

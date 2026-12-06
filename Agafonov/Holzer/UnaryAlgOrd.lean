@@ -22,7 +22,7 @@ namespace RT
 variable {S : ℕ} {α : Type} {B : ℕ} {R : ℕ} {P Q : ℕ → ℕ → α → RMState R S → Prop}
 
 /-- Increment a slot. -/
-theorem slotIncR (j : Fin S)
+theorem incrementSlot (j : Fin S)
     (hP : ∀ W M a s, RMInv B W M s → P W M a s → s.slot j < B * M)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a (s.setSlot j (s.slot j + 1))) :
     RT B P Q :=
@@ -30,7 +30,7 @@ theorem slotIncR (j : Fin S)
     (fun W M a s hs hp => RMExec.slotInc (hP W M a s hs hp)) hQ
 
 /-- Decrement a slot. -/
-theorem slotDecR (j : Fin S)
+theorem decrementSlot (j : Fin S)
     (hP : ∀ W M a s, RMInv B W M s → P W M a s → 0 < s.slot j)
     (hQ : ∀ W M a s, RMInv B W M s → P W M a s → Q W M a (s.setSlot j (s.slot j - 1))) :
     RT B P Q :=
@@ -218,7 +218,7 @@ theorem slotStep (B : ℕ) (k : ℕ) (hk : k < n) :
   have sw := RT.switch0 (B := B) (α := Gp n)
     (P := fun W M (p : Gp n) s => SlI n B W M p k s ∧
       s.reg (rMl n k) = (p.2.1 (p.1.st.f.symm (Fin.castSucc ⟨k, hk⟩))).val)
-    (Q := fun W M p s => SlI n B W M p (k + 1) s) (envR n) (rFl n) (rMl n k) 3 ?_
+    (Q := fun W M p s => SlI n B W M p (k + 1) s) (registerEnv n) (rFl n) (rMl n k) 3 ?_
     (plain_arr (by omega) (by omega)) (plain_fl n) (rg_ne (by omega) (by omega) (by omega))
     (by show 5 ≤ 12; omega) ?_ ?_ ?_
   · refine RT.seq g (RT.mono sw (fun W M p s _ hp => ⟨hp, ?_⟩) (fun _ _ _ _ _ hq => hq))
@@ -232,7 +232,7 @@ theorem slotStep (B : ℕ) (k : ℕ) (hk : k < n) :
   · intro W M p s _ hp; exact hp.1.1.good.hf
   · intro i hi
     obtain rfl | rfl | rfl : i = 0 ∨ i = 1 ∨ i = 2 := by omega
-    · refine RT.slotDecR ⟨k, hk⟩ ?_ ?_
+    · refine RT.decrementSlot ⟨k, hk⟩ ?_ ?_
       · intro W M p s _ hp
         have := hp.1.1.slot_k hk
         have h0 := hp.1.1.leg0 hk (by rw [← hp.1.2]; exact hp.2)
@@ -255,7 +255,7 @@ theorem slotStep (B : ℕ) (k : ℕ) (hk : k < n) :
       refine hp.1.1.set hk rfl ?_ (fun j _ => rfl)
       simp only [newx, hsl, h0]
       omega
-    · refine RT.slotIncR ⟨k, hk⟩ ?_ ?_
+    · refine RT.incrementSlot ⟨k, hk⟩ ?_ ?_
       · intro W M p s hs hp
         have h1 := hp.1.1.slot_k hk
         have h0 := hp.1.1.leg2 hk (by rw [← hp.1.2]; exact hp.2)
@@ -708,7 +708,7 @@ theorem stepCore (B : ℕ) :
         rw [hp.1.1.2] at h2
         omega
   refine RT.seq hbad ?_
-  refine RT.ifE0 (envR n) (rFl n) (.reg (rBad n)) (regsOk_reg _ (plain_ge (by omega) (by omega)))
+  refine RT.ifE0 (registerEnv n) (rFl n) (.reg (rBad n)) (regsOk_reg _ (plain_ge (by omega) (by omega)))
     (by show Ex.dep (Ex.reg (rBad n)) ≤ 12; simp [Ex.dep]) (by show 1 ≤ 12; omega)
     (plain_fl n) ?_ ?_ ?_ okB badB
   · simp only [Ex.regs, List.mem_singleton]
@@ -747,7 +747,7 @@ theorem ordStep (B : ℕ) :
       omega
     · exact ⟨(mv, s'), ⟨hlk.1, hmv, hd, hdst, hact⟩, hm⟩
   refine RT.seq c1 ?_
-  refine RT.ifE0 (envR n) (rFl n) (.reg (rDef n)) (regsOk_reg _ (plain_lt (by omega)))
+  refine RT.ifE0 (registerEnv n) (rFl n) (.reg (rDef n)) (regsOk_reg _ (plain_lt (by omega)))
     (by show Ex.dep (Ex.reg (rDef n)) ≤ 12; simp [Ex.dep]) (by show 1 ≤ 12; omega)
     (plain_fl n) ?_ ?_ ?_ h1 h2
   · simp only [Ex.regs, List.mem_singleton]

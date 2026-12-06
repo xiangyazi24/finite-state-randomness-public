@@ -8,7 +8,7 @@ public import Mathlib.Data.Finset.Max
 # One round of the upper-bound algorithm (Theorem 17)
 
 A round is an optional checkpoint (every `q + 1` steps) followed by one ordinary step.  The
-relation `RdR` lists the admissible outcomes (the choice of the near slot and of the winning
+relation `RoundOutcome` lists the admissible outcomes (the choice of the near slot and of the winning
 head is left free); the register program of the upper bound realises one of them.
 -/
 
@@ -25,35 +25,35 @@ inductive Res (n : ℕ)
   | cont (st : St n) : Res n
 
 /-- The admissible outcomes of a checkpoint (`none`: the run never stops). -/
-inductive ChkR (N : ℕ) (t : Tab (n + 1)) (st : St n) : Option (St n) → Prop
-  | small (h : st.e ≤ 2 * t.q + 2) : ChkR N t st (some (st.setM 0))
+inductive CheckpointOutcome (N : ℕ) (t : Tab (n + 1)) (st : St n) : Option (St n) → Prop
+  | small (h : st.e ≤ 2 * t.q + 2) : CheckpointOutcome N t st (some (st.setM 0))
   | anchor (h : 2 * t.q + 2 < st.e) (j : Fin n) (hj : near N t.q (st.xs j)) :
-      ChkR N t st (some (st.reanchor N j))
+      CheckpointOutcome N t st (some (st.reanchor N j))
   | jump (h : 2 * t.q + 2 < st.e) (hn : ∀ j, ¬ near N t.q (st.xs j)) (hw : Fin (n + 1))
-      (hW : IsWin N t st hw) : ChkR N t st (some (st.jump N t hw))
+      (hW : IsWin N t st hw) : CheckpointOutcome N t st (some (st.jump N t hw))
   | stuck (h : 2 * t.q + 2 < st.e) (hn : ∀ j, ¬ near N t.q (st.xs j))
-      (hz : ∀ h, hdr t st.s h = 0) : ChkR N t st none
+      (hz : ∀ h, hdr t st.s h = 0) : CheckpointOutcome N t st none
 
 /-- The state before the ordinary step of a round. -/
 def Pre (N : ℕ) (t : Tab (n + 1)) (st st1 : St n) : Prop :=
-  (st.m = t.q + 1 ∧ ChkR N t st (some st1)) ∨ (st.m ≠ t.q + 1 ∧ st1 = st)
+  (st.m = t.q + 1 ∧ CheckpointOutcome N t st (some st1)) ∨ (st.m ≠ t.q + 1 ∧ st1 = st)
 
 /-- The admissible outcomes of a round. -/
-inductive RdR (N : ℕ) (t : Tab (n + 1)) (st : St n) : Res n → Prop
+inductive RoundOutcome (N : ℕ) (t : Tab (n + 1)) (st : St n) : Res n → Prop
   | step (st1 st2 : St n) (h1 : Pre N t st st1) (h2 : st1.step N t = some st2) :
-      RdR N t st (Res.cont st2)
+      RoundOutcome N t st (Res.cont st2)
   | accept (st1 : St n) (h1 : Pre N t st st1) (h2 : st1.step N t = none)
-      (hf : t.fin st1.s = false) : RdR N t st Res.acc
+      (hf : t.fin st1.s = false) : RoundOutcome N t st Res.acc
   | final (st1 : St n) (h1 : Pre N t st st1) (h2 : st1.step N t = none)
-      (hf : t.fin st1.s = true) : RdR N t st Res.rej
-  | stuck (hm : st.m = t.q + 1) (hc : ChkR N t st none) : RdR N t st Res.rej
+      (hf : t.fin st1.s = true) : RoundOutcome N t st Res.rej
+  | stuck (hm : st.m = t.q + 1) (hc : CheckpointOutcome N t st none) : RoundOutcome N t st Res.rej
 
 /-- The state `st` represents the configuration reached after `j` steps from the start. -/
 def Reach (N : ℕ) (t : Tab (n + 1)) (st : St n) (j : ℕ) : Prop :=
   runS N t (0, fun _ => 1) j = some (st.cfg N)
 
 theorem chk_some {N : ℕ} {t : Tab (n + 1)} (hv : t.Valid) (hN : 10 * (t.q + 1) ≤ N)
-    {st st1 : St n} (hI : Inv N t st) (hm : st.m = t.q + 1) (h : ChkR N t st (some st1)) :
+    {st st1 : St n} (hI : Inv N t st) (hm : st.m = t.q + 1) (h : CheckpointOutcome N t st (some st1)) :
     Inv N t st1 ∧ ∃ d, runS N t (st.cfg N) d = some (st1.cfg N) := by
   cases h with
   | small h => exact ⟨hI.setM h, 0, rfl⟩
@@ -64,7 +64,7 @@ theorem chk_some {N : ℕ} {t : Tab (n + 1)} (hv : t.Valid) (hN : 10 * (t.q + 1)
   | jump h hn hw hW => exact jump_spec hv hN hI hm h hn hW
 
 theorem chk_none {N : ℕ} {t : Tab (n + 1)} (hv : t.Valid) (hN : 10 * (t.q + 1) ≤ N)
-    {st : St n} (hI : Inv N t st) (hm : st.m = t.q + 1) (h : ChkR N t st none) :
+    {st : St n} (hI : Inv N t st) (hm : st.m = t.q + 1) (h : CheckpointOutcome N t st none) :
     ∀ d, ∃ c, runS N t (st.cfg N) d = some c := by
   cases h with
   | stuck h hn hz =>
@@ -97,7 +97,7 @@ theorem reach_le {N : ℕ} {t : Tab (n + 1)} {τ j : ℕ} {cb c : Cfg (n + 1)}
   exact absurd hc' (by simp)
 
 theorem rd_sound {N : ℕ} {t : Tab (n + 1)} (hv : t.Valid) (hN : 10 * (t.q + 1) ≤ N)
-    {st : St n} {j : ℕ} (hI : Inv N t st) (hr : Reach N t st j) (h : RdR N t st Res.acc) :
+    {st : St n} {j : ℕ} (hI : Inv N t st) (hr : Reach N t st j) (h : RoundOutcome N t st Res.acc) :
     BlocksNon N t := by
   cases h with
   | accept st1 h1 h2 hf =>
@@ -110,7 +110,7 @@ theorem rd_sound {N : ℕ} {t : Tab (n + 1)} (hv : t.Valid) (hN : 10 * (t.q + 1)
 
 theorem rd_complete {N : ℕ} {t : Tab (n + 1)} (hv : t.Valid) (hN : 10 * (t.q + 1) ≤ N)
     (hB : BlocksNon N t) {st : St n} {j : ℕ} (hI : Inv N t st) (hr : Reach N t st j)
-    {r : Res n} (h : RdR N t st r) :
+    {r : Res n} (h : RoundOutcome N t st r) :
     r = Res.acc ∨ ∃ st' j', r = Res.cont st' ∧ Inv N t st' ∧ Reach N t st' j' ∧ j < j' := by
   obtain ⟨τ, cb, hb, hstop, hfin⟩ := hB
   have hrun : ∀ st1 : St n, (∃ d', runS N t (st.cfg N) d' = some (st1.cfg N)) →
@@ -177,35 +177,35 @@ theorem exists_win {N : ℕ} {t : Tab (n + 1)} {st : St n} (h : ∃ h, hdr t st.
   exact_mod_cast h1
 
 theorem chk_exists {N : ℕ} {t : Tab (n + 1)} {st : St n} :
-    ∃ o, ChkR N t st o := by
+    ∃ o, CheckpointOutcome N t st o := by
   by_cases he : st.e ≤ 2 * t.q + 2
-  · exact ⟨_, ChkR.small he⟩
+  · exact ⟨_, CheckpointOutcome.small he⟩
   · have he' : 2 * t.q + 2 < st.e := by omega
     by_cases hn : ∃ j, near N t.q (st.xs j)
     · obtain ⟨j, hj⟩ := hn
-      exact ⟨_, ChkR.anchor he' j hj⟩
+      exact ⟨_, CheckpointOutcome.anchor he' j hj⟩
     · have hn' : ∀ j, ¬ near N t.q (st.xs j) := fun j hj => hn ⟨j, hj⟩
       by_cases hz : ∀ h, hdr t st.s h = 0
-      · exact ⟨_, ChkR.stuck he' hn' hz⟩
+      · exact ⟨_, CheckpointOutcome.stuck he' hn' hz⟩
       · have hz' : ∃ h, hdr t st.s h ≠ 0 := by
           by_contra hcon
           exact hz fun h => by_contra fun hh => hcon ⟨h, hh⟩
         obtain ⟨hw, hW⟩ := exists_win (N := N) hz'
-        exact ⟨_, ChkR.jump he' hn' hw hW⟩
+        exact ⟨_, CheckpointOutcome.jump he' hn' hw hW⟩
 
-theorem rd_exists {N : ℕ} {t : Tab (n + 1)} {st : St n} : ∃ r, RdR N t st r := by
-  have key : ∀ st1, Pre N t st st1 → ∃ r, RdR N t st r := by
+theorem rd_exists {N : ℕ} {t : Tab (n + 1)} {st : St n} : ∃ r, RoundOutcome N t st r := by
+  have key : ∀ st1, Pre N t st st1 → ∃ r, RoundOutcome N t st r := by
     intro st1 h1
     cases hs : st1.step N t with
-    | some st2 => exact ⟨_, RdR.step st1 st2 h1 hs⟩
+    | some st2 => exact ⟨_, RoundOutcome.step st1 st2 h1 hs⟩
     | none =>
       cases hf : t.fin st1.s
-      · exact ⟨_, RdR.accept st1 h1 hs hf⟩
-      · exact ⟨_, RdR.final st1 h1 hs hf⟩
+      · exact ⟨_, RoundOutcome.accept st1 h1 hs hf⟩
+      · exact ⟨_, RoundOutcome.final st1 h1 hs hf⟩
   by_cases hm : st.m = t.q + 1
   · obtain ⟨o, ho⟩ := chk_exists (N := N) (t := t) (st := st)
     cases o with
-    | none => exact ⟨_, RdR.stuck hm ho⟩
+    | none => exact ⟨_, RoundOutcome.stuck hm ho⟩
     | some st1 => exact key st1 (Or.inl ⟨hm, ho⟩)
   · exact key st (Or.inr ⟨hm, rfl⟩)
 

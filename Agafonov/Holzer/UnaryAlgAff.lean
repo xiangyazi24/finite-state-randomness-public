@@ -37,13 +37,13 @@ theorem rg_eq_Lr (n : ℕ) (i : Fin 12) (k : ℕ) (hk : k < 80 + 8 * (n + 1)) :
   rw [eq_comm, Lr_eq_rg n i k hk]
   omega
 
-theorem plain_rWd (n : ℕ) : (envR n).Plain (rWd n) := envR_plain (by omega) (Or.inl (by omega))
-theorem plain_rA1P (n : ℕ) : (envR n).Plain (rA1P n) := envR_plain (by omega) (Or.inr (by omega))
-theorem plain_rA1M (n : ℕ) : (envR n).Plain (rA1M n) := envR_plain (by omega) (Or.inr (by omega))
-theorem plain_rA2P (n : ℕ) : (envR n).Plain (rA2P n) := envR_plain (by omega) (Or.inr (by omega))
-theorem plain_rA2M (n : ℕ) : (envR n).Plain (rA2M n) := envR_plain (by omega) (Or.inr (by omega))
-theorem plain_rC0P (n : ℕ) : (envR n).Plain (rC0P n) := envR_plain (by omega) (Or.inr (by omega))
-theorem plain_rC0M (n : ℕ) : (envR n).Plain (rC0M n) := envR_plain (by omega) (Or.inr (by omega))
+theorem plain_rWd (n : ℕ) : (registerEnv n).Plain (rWd n) := envR_plain (by omega) (Or.inl (by omega))
+theorem plain_rA1P (n : ℕ) : (registerEnv n).Plain (rA1P n) := envR_plain (by omega) (Or.inr (by omega))
+theorem plain_rA1M (n : ℕ) : (registerEnv n).Plain (rA1M n) := envR_plain (by omega) (Or.inr (by omega))
+theorem plain_rA2P (n : ℕ) : (registerEnv n).Plain (rA2P n) := envR_plain (by omega) (Or.inr (by omega))
+theorem plain_rA2M (n : ℕ) : (registerEnv n).Plain (rA2M n) := envR_plain (by omega) (Or.inr (by omega))
+theorem plain_rC0P (n : ℕ) : (registerEnv n).Plain (rC0P n) := envR_plain (by omega) (Or.inr (by omega))
+theorem plain_rC0M (n : ℕ) : (registerEnv n).Plain (rC0M n) := envR_plain (by omega) (Or.inr (by omega))
 
 theorem ne_Lr_rWd (n : ℕ) (i : Fin 12) : rWd n ≠ Lr n i := by
   have hi := i.isLt
@@ -75,7 +75,7 @@ theorem ne_pos_rA2M (n : ℕ) : rA2M n ≠ rPos n := rg_ne (by omega) (by omega)
 theorem ne_pos_rC0P (n : ℕ) : rC0P n ≠ rPos n := rg_ne (by omega) (by omega) (by omega)
 theorem ne_pos_rC0M (n : ℕ) : rC0M n ≠ rPos n := rg_ne (by omega) (by omega) (by omega)
 
-theorem envR_D (n : ℕ) : (envR n).D = 12 := rfl
+theorem envR_D (n : ℕ) : (registerEnv n).D = 12 := rfl
 
 /-- The sum of the staged coefficients, the constant `K` of the pass. -/
 def Ksum2 (n : ℕ) : Ex (Rn n) :=
@@ -90,7 +90,7 @@ def setL2 (n : ℕ) : List (Fin (Rn n) × Ex (Rn n)) :=
     (Lr n 5, .add (.reg (Lr n 5)) (.reg (rC0P n))),
     (Lr n 5, .sub (.reg (Lr n 5)) (.reg (rC0M n)))]
 
-theorem asgGood_setL2 (n : ℕ) : AsgGood (envR n) (setL2 n) := by
+theorem asgGood_setL2 (n : ℕ) : AsgGood (registerEnv n) (setL2 n) := by
   intro p hp
   simp only [setL2, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>

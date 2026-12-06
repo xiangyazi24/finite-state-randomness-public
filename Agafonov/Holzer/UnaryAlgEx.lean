@@ -24,10 +24,10 @@ theorem rg_eq_iff {n i j : ℕ} (hi : i < 80 + 8 * (n + 1)) (hj : j < 80 + 8 * (
     rg n i = rg n j ↔ i = j :=
   ⟨rg_inj hi hj, fun h => by rw [h]⟩
 
-theorem plain_lt {n i : ℕ} (hi : i < 10) : (envR n).Plain (rg n i) :=
+theorem plain_lt {n i : ℕ} (hi : i < 10) : (registerEnv n).Plain (rg n i) :=
   envR_plain (by omega) (Or.inl hi)
 
-theorem plain_ge {n i : ℕ} (hi : i < 80 + 8 * (n + 1)) (h : 24 ≤ i) : (envR n).Plain (rg n i) :=
+theorem plain_ge {n i : ℕ} (hi : i < 80 + 8 * (n + 1)) (h : 24 ≤ i) : (registerEnv n).Plain (rg n i) :=
   envR_plain hi (Or.inr h)
 
 namespace RT

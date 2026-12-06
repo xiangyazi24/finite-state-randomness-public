@@ -37,7 +37,7 @@ def setLs (n : ℕ) : List (Fin (Rn n) × Ex (Rn n)) :=
     (Lr n 8, .reg (rA1M n)), (Lr n 9, .reg (rA2P n)), (Lr n 10, .reg (rA2M n)),
     (Lr n 11, Ksum2 n), (Lr n 5, .sub (.add (Ksum2 n) (.reg (rC0P n))) (.reg (rC0M n)))]
 
-theorem asgGood_setLs (n : ℕ) : AsgGood (envR n) (setLs n) := by
+theorem asgGood_setLs (n : ℕ) : AsgGood (registerEnv n) (setLs n) := by
   intro p hp
   simp only [setLs, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
@@ -110,7 +110,7 @@ theorem setLs_ok (W : ℕ) (ρ : Fin (Rn n) → ℕ) (hreg : ∀ i, ρ i ≤ W)
     simp [Ex.ok, Ex.eval, Ksum2] <;> omega
 
 theorem Good.of_frame {W Z : ℕ} {ρ ρ' : Fin (Rn n) → ℕ} (h : Good n W Z ρ)
-    (hc : Ex.Clean (envR n) 0 ρ') (hf : ∀ r, (∀ i, r ≠ Lr n i) → ρ' r = ρ r) :
+    (hc : Ex.Clean (registerEnv n) 0 ρ') (hf : ∀ r, (∀ i, r ≠ Lr n i) → ρ' r = ρ r) :
     Good n W Z ρ' := by
   refine ⟨hc, h.hZ, h.hW, fun r hr => ?_, ?_⟩
   · rw [hf r hr.2.2]; exact h.hb r hr
@@ -121,7 +121,7 @@ def AffOut (n B w : ℕ) (wr : Bool) (j1 : Fin n) (s s' : RMState (Rn n) n) (F :
     Prop :=
   ∃ X C : ℕ, X < B ^ w ∧ (X : ℤ) + ((C : ℤ) - K) * (B : ℤ) ^ w = F ∧
     s'.reg (Lr n 5) = C ∧ s'.reg (Lr n 11) = K ∧ C ≤ 2 * K ∧
-    (∀ r, (∀ i, r ≠ Lr n i) → s'.reg r = s.reg r) ∧ Ex.Clean (envR n) 0 s'.reg ∧
+    (∀ r, (∀ i, r ≠ Lr n i) → s'.reg r = s.reg r) ∧ Ex.Clean (registerEnv n) 0 s'.reg ∧
     (∀ j, j ≠ j1 → s'.slot j = s.slot j) ∧ s'.slot j1 = (if wr then X else s.slot j1)
 
 theorem AffOut.good {n B w : ℕ} {wr : Bool} {j1 : Fin n} {s s' : RMState (Rn n) n} {F : ℤ}
@@ -153,20 +153,20 @@ theorem affCap_of_good {B W Z : ℕ} {ρ : Fin (Rn n) → ℕ} (hg : Good n W Z 
 
 /-- The command of a two-slot affine pass. -/
 def aff2Cmd (n B : ℕ) (wr : Bool) (j1 j2 : Fin n) : RMCmd (Rn n) n :=
-  .seq (asgCmd (envR n) (setLs n))
+  .seq (asgCmd (registerEnv n) (setLs n))
     (pass2 j1 j2 (Lr n 0) (Lr n 1) (Lr n 2) (Lr n 3) (Lr n 4)
-      (asgCmd (envR n) (gCoreR (Lr n) B wr)))
+      (asgCmd (registerEnv n) (affineDigitAssignments (Lr n) B wr)))
 
 /-- The command of a one-slot affine pass. -/
 def aff1Cmd (n B : ℕ) (wr : Bool) (j : Fin n) : RMCmd (Rn n) n :=
-  .seq (asgCmd (envR n) (setLs n))
-    (pass1 j (Lr n 0) (Lr n 1) (Lr n 3) (asgCmd (envR n) (gCoreR (Lr n) B wr)))
+  .seq (asgCmd (registerEnv n) (setLs n))
+    (pass1 j (Lr n 0) (Lr n 1) (Lr n 3) (asgCmd (registerEnv n) (affineDigitAssignments (Lr n) B wr)))
 
-theorem staged_inv (B W : ℕ) (s : RMState (Rn n) n) (hcl : Ex.Clean (envR n) 0 s.reg)
+theorem staged_inv (B W : ℕ) (s : RMState (Rn n) n) (hcl : Ex.Clean (registerEnv n) 0 s.reg)
     (hreg : ∀ i, s.reg i ≤ W) (hcap : AffCap n B W s.reg) (hB : 2 ≤ B) :
-    RunR B W M (asgCmd (envR n) (setLs n) : RMCmd (Rn n) n) s.reg
+    registerRun B W M (asgCmd (registerEnv n) (setLs n) : RMCmd (Rn n) n) s.reg
         (asgRun (setLs n) s.reg) ∧
-      Ex.Clean (envR n) 0 (asgRun (setLs n) s.reg) ∧
+      Ex.Clean (registerEnv n) 0 (asgRun (setLs n) s.reg) ∧
       asgRun (setLs n) s.reg (Lr n 0) = s.reg (rWd n) ∧
       asgRun (setLs n) s.reg (Lr n 2) = 0 ∧
       asgRun (setLs n) s.reg (Lr n 7) = s.reg (rA1P n) ∧
@@ -179,12 +179,12 @@ theorem staged_inv (B W : ℕ) (s : RMState (Rn n) n) (hcl : Ex.Clean (envR n) 0
   obtain ⟨e0, e2, e7, e8, e9, e10, e11, e5, ef⟩ := setLs_eval n s.reg
   have hK2 : 2 * Kv n s.reg ≤ W := by unfold AffCap at hcap; omega
   have hok := setLs_ok W s.reg hreg hK2
-  have m1 := asg_run (B := B) (W := W) (M := M) (S := n) (envR n) (setLs n) s.reg
+  have m1 := asg_run (B := B) (W := W) (M := M) (S := n) (registerEnv n) (setLs n) s.reg
     (asgGood_setLs n) hcl hok
-  exact ⟨m1, clean_of_frameR (plain_Lr n) hcl ef, e0, e2, e7, e8, e9, e10, e11, e5, ef⟩
+  exact ⟨m1, clean_of_register_frame (plain_Lr n) hcl ef, e0, e2, e7, e8, e9, e10, e11, e5, ef⟩
 
 theorem aff2_exec (B W M : ℕ) (wr : Bool) (j1 j2 : Fin n) (hj : j1 ≠ j2)
-    (s : RMState (Rn n) n) {w : ℕ} (hcl : Ex.Clean (envR n) 0 s.reg)
+    (s : RMState (Rn n) n) {w : ℕ} (hcl : Ex.Clean (registerEnv n) 0 s.reg)
     (hreg : ∀ i, s.reg i ≤ W) (hB : 2 ≤ B) (hw : 0 < w) (hwd : s.reg (rWd n) = w)
     (hM : M = B ^ (w - 1)) (hx1 : s.slot j1 < B ^ w) (hx2 : s.slot j2 < B ^ w)
     (hcap : AffCap n B W s.reg) :
@@ -199,7 +199,7 @@ theorem aff2_exec (B W M : ℕ) (wr : Bool) (j1 j2 : Fin n) (hj : j1 ≠ j2)
   have hcap' : s.reg (rA1P n) * B + s.reg (rA2P n) * B + Kv n s.reg * B + s.reg (rA1M n) * B +
       s.reg (rA2M n) * B + 2 * B + 2 * Kv n s.reg ≤ W := hcap
   obtain ⟨ρf, hIf, hC, hc0, hfr, hex⟩ := gPass2R_exec (S := n) (M := M)
-    (envR n) (Lr n) (plain_Lr n) (by rw [envR_D]; omega) B (Kv n s.reg) (s.reg (rA1P n))
+    (registerEnv n) (Lr n) (plain_Lr n) (by rw [envR_D]; omega) B (Kv n s.reg) (s.reg (rA1P n))
     (s.reg (rA1M n)) (s.reg (rA2P n)) (s.reg (rA2M n)) wr hB (by omega) (by omega) hcap'
     (x1 := s.slot j1) (x2 := s.slot j2) j1 j2 hj hw hM hx1 hx2 (asgRun (setLs n) s.reg)
     ⟨hcl0, by rw [e5]; omega, by rw [e2]; exact Nat.zero_le _, e7, e8, e9, e10, e11⟩
@@ -262,7 +262,7 @@ theorem aff2_exec (B W M : ℕ) (wr : Bool) (j1 j2 : Fin n) (hj : j1 ≠ j2)
     rw [Function.update_of_ne hj, Function.update_self]
 
 theorem aff1_exec (B W M : ℕ) (wr : Bool) (j : Fin n)
-    (s : RMState (Rn n) n) {w : ℕ} (hcl : Ex.Clean (envR n) 0 s.reg)
+    (s : RMState (Rn n) n) {w : ℕ} (hcl : Ex.Clean (registerEnv n) 0 s.reg)
     (hreg : ∀ i, s.reg i ≤ W) (hB : 2 ≤ B) (hw : 0 < w) (hwd : s.reg (rWd n) = w)
     (hM : M = B ^ (w - 1)) (hx1 : s.slot j < B ^ w)
     (hcap : AffCap n B W s.reg) (h2P : s.reg (rA2P n) = 0) (h2M : s.reg (rA2M n) = 0) :
@@ -282,7 +282,7 @@ theorem aff1_exec (B W M : ℕ) (wr : Bool) (j : Fin n)
   have e9' : asgRun (setLs n) s.reg (Lr n 9) = 0 := by rw [e9, h2P]
   have e10' : asgRun (setLs n) s.reg (Lr n 10) = 0 := by rw [e10, h2M]
   obtain ⟨ρf, hIf, hC, hc0, hfr, hex⟩ := gPass1R_exec (S := n) (M := M)
-    (envR n) (Lr n) (plain_Lr n) (by rw [envR_D]; omega) B (Kv n s.reg) (s.reg (rA1P n))
+    (registerEnv n) (Lr n) (plain_Lr n) (by rw [envR_D]; omega) B (Kv n s.reg) (s.reg (rA1P n))
     (s.reg (rA1M n)) wr hB (by omega) (by omega) hcap'
     (x := s.slot j) j hw hM hx1 (asgRun (setLs n) s.reg)
     ⟨⟨hcl0, by rw [e5]; omega, by rw [e2]; exact Nat.zero_le _, e7, e8, e9', e10', e11⟩, e2⟩

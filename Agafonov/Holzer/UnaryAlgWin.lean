@@ -70,7 +70,7 @@ private theorem winSite_inj : Function.Injective (winSite (n := n)) := by
 /-- Entry contents and bounds. The far-from-both-markers condition gives the exact,
 untruncated affine distance. The cap applies only to comparisons of distinct drifting heads. -/
 structure WinPre (B W M : ℕ) (a : WinInput n) : Prop where
-  clean : Ex.Clean (envR n) 0 a.entry.reg
+  clean : Ex.Clean (registerEnv n) 0 a.entry.reg
   flag : a.entry.reg (rFl n) = 0
   base : 2 ≤ B
   width : 0 < a.width
@@ -93,7 +93,7 @@ structure WinPre (B W M : ℕ) (a : WinInput n) : Prop where
 
 /-- The winner block preserves the source positions, inputs and all other framed registers. -/
 structure WinFrame (a : WinInput n) (s : RMState (Rn n) n) : Prop where
-  clean : Ex.Clean (envR n) 0 s.reg
+  clean : Ex.Clean (registerEnv n) 0 s.reg
   slots : s.slot = a.entry.slot
   regs : ∀ r, ¬ WinClobber r → s.reg r = a.entry.reg r
 
@@ -134,7 +134,7 @@ private theorem clobberPair {r : Fin (Rn n)} (h : WinPairWrites n r) : WinClobbe
   · exact Or.inr (Or.inl (by rw [Lr_def, rg_val (by have := i.isLt; omega)]; have := i.isLt; omega))
 
 private theorem frameWrite {a : WinInput n} {s : RMState (Rn n) n} (h : WinFrame a s)
-    {r : Fin (Rn n)} (hp : (envR n).Plain r) (hc : WinClobber r) (v : ℕ) :
+    {r : Fin (Rn n)} (hp : (registerEnv n).Plain r) (hc : WinClobber r) (v : ℕ) :
     WinFrame a (s.setReg r v) := by
   refine ⟨clean_updP h.clean hp v, h.slots, fun i hi => ?_⟩
   have hne : i ≠ r := fun he => hi (by rw [he]; exact hc)
@@ -155,18 +155,18 @@ private theorem setWin {B : ℕ} {P Q : ℕ → ℕ → WinInput n → RMState (
     (h : ∀ W M a s, P W M a s → Ready B W M a s)
     (hv : ∀ W M a s, P W M a s → v ≤ W)
     (hq : ∀ W M a s, P W M a s → Q W M a (s.setReg (rg n i) v)) : RT B P Q := by
-  have hd : (envR n).Plain (rg n i) := plain_ge (by omega) (by omega)
-  refine RT.assign (envR n) (rg n i) (.const v)
+  have hd : (registerEnv n).Plain (rg n i) := plain_ge (by omega) (by omega)
+  refine RT.assign (registerEnv n) (rg n i) (.const v)
     (by intro r hr; simp [Ex.regs] at hr) (by simp [Ex.dep, envR_D]) hd.1
     (fun W M a s _ hp => ⟨(h W M a s hp).2.clean, hv W M a s hp⟩) ?_
   exact fun W M a s _ hp => hq W M a s hp
 
 private theorem winSwitch {B : ℕ} {P Q : ℕ → ℕ → WinInput n → RMState (Rn n) n → Prop}
-    (r : Fin (Rn n)) (K : ℕ) (hk : K ≤ n + 2) (hp : (envR n).Plain r) (hn : rFl n ≠ r)
+    (r : Fin (Rn n)) (K : ℕ) (hk : K ≤ n + 2) (hp : (registerEnv n).Plain r) (hn : rFl n ≠ r)
     (h : ∀ W M a s, P W M a s → Ready B W M a s)
     (branches : ∀ i < K, RT B (fun W M a s => P W M a s ∧ s.reg r = i) Q) :
     RT B (fun W M a s => P W M a s ∧ s.reg r < K) Q :=
-  RT.switch0 (envR n) (rFl n) r K
+  RT.switch0 (registerEnv n) (rFl n) r K
     (fun W M a s _ hP => hk.trans (h W M a s hP).1.switchCap)
     hp (plain_fl n) hn (by rw [envR_D]; omega)
     (fun W M a s _ hP => (h W M a s hP).2.clean)
@@ -208,7 +208,7 @@ private theorem magExpr_reads {h : Fin (n + 1)} {p : Bool} {r : Fin (Rn n)}
   cases p <;> simp only [magExpr, Bool.false_eq_true, ite_false, ite_true, Ex.regs,
     List.mem_append, List.mem_singleton] at hr <;> tauto
 
-private theorem magExpr_plain (h : Fin (n + 1)) (p : Bool) : (envR n).RegsOk (magExpr h p) := by
+private theorem magExpr_plain (h : Fin (n + 1)) (p : Bool) : (registerEnv n).RegsOk (magExpr h p) := by
   intro r hr
   have := h.isLt
   rcases magExpr_reads hr with rfl | rfl <;> exact plain_arr (by omega) (by omega)
@@ -276,7 +276,7 @@ private theorem magIf {B : ℕ} {P Q : ℕ → ℕ → WinInput n → RMState (R
     (i : Fin (n + 1)) (p : Bool) (h : ∀ W M a s, P W M a s → Ready B W M a s)
     (z : RT B (fun W M a s => P W M a s ∧ (magExpr i p).eval s.reg = 0) Q)
     (nz : RT B (fun W M a s => P W M a s ∧ 0 < (magExpr i p).eval s.reg) Q) : RT B P Q := by
-  refine RT.ifE0 (envR n) (rFl n) (magExpr i p) (magExpr_plain i p)
+  refine RT.ifE0 (registerEnv n) (rFl n) (magExpr i p) (magExpr_plain i p)
     (by rw [envR_D]; exact (magExpr_dep i p).trans (by omega)) (by rw [envR_D]; omega)
     (plain_fl n) ?_ ?_ ?_ z nz
   · intro hr
@@ -741,12 +741,12 @@ private theorem clearWork (B : ℕ) :
   have hi : i ∈ l := by rw [eqList]; exact List.mem_append_right _ (List.mem_cons_self ..)
   have hrange := (mem i).mp hi
   have hb : i < 80 := by omega
-  have hd : (envR n).Plain (rg n i) := plain_ge (by omega) (by omega)
+  have hd : (registerEnv n).Plain (rg n i) := plain_ge (by omega) (by omega)
   have hw : WinClobber (rg n i) := by
     unfold WinClobber
     rw [rg_val (by omega)]
     omega
-  refine RT.assign (envR n) (rg n i) (.const 0)
+  refine RT.assign (registerEnv n) (rg n i) (.const 0)
     (by intro r hr; simp [Ex.regs] at hr) (by simp [Ex.dep, envR_D]) hd.1
     (fun W M a s _ hp => ⟨hp.1.1.clean, Nat.zero_le W⟩) ?_
   intro W M a s _ h
