@@ -1,4 +1,4 @@
-# Finite-state randomness and automata in Lean 4
+# Finite-State Randomness in Lean 4
 
 This library formalizes results on normal numbers, finite-state selection and gambling, finite-state dimension, multi-head finite-state dimension, and algorithmic thermodynamics. It has about 430,000 lines of Lean 4 in about 1,930 modules. Every declaration depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`; the library contains no `sorry`.
 
@@ -22,6 +22,10 @@ The repository pins the [Lean toolchain](lean-toolchain) and the Mathlib, CSLib 
 lake exe cache get
 lake build Agafonov DoobSelection
 ```
+
+## Citation
+
+Cite this library with the metadata in [CITATION.cff](CITATION.cff); GitHub shows it under "Cite this repository".
 
 ## License
 

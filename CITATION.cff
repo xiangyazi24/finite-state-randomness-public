@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this library, please cite it as below."
+type: software
+title: "Finite-State Randomness in Lean 4"
+abstract: >-
+  A Lean 4 formalization of finite-state randomness: Agafonov's selection theorem,
+  the Schnorr-Stimm dichotomy, the Kamae-Weiss and Kamae selection theorems,
+  finite-state dimension and its compression and divergence characterizations,
+  Wall's theory of normal numbers, normality and random matrix products,
+  multi-head finite-state dimension, algorithmic thermodynamics of gamblers and
+  selection, and finite-state independence of normal sequences. Every declaration
+  depends only on the axioms propext, Classical.choice and Quot.sound.
+authors:
+  - family-names: Huang
+    given-names: Xiang
+    affiliation: "University of Illinois Springfield"
+repository-code: "https://github.com/xiangyazi24/lean-finite-state-randomness"
+url: "https://github.com/xiangyazi24/lean-finite-state-randomness"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-06
+keywords:
+  - Lean 4
+  - formal verification
+  - normal numbers
+  - finite-state dimension
+  - finite-state gambling
+  - selection rules
+  - automata
