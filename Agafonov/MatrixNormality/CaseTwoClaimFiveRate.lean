@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.UniformProjectiveRate
+public import Agafonov.MatrixNormality.UniformProjectiveRate
 @[expose] public section
 
 /-!

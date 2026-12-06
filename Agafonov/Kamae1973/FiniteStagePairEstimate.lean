@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.PaintedInternalPairLaw
+public import Agafonov.Kamae1973.PaintedInternalPairLaw
 @[expose] public section
 
 /-!

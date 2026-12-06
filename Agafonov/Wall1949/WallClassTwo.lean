@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.WallRadixCylinderCounts
+public import Agafonov.Wall1949.WallRadixCylinderCounts
 @[expose] public section
 
 /-!

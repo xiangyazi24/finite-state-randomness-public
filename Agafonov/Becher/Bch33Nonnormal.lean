@@ -129,7 +129,7 @@ theorem exists_aligned_block_limit_subsequence {b k : ℕ} [NeZero b]
   let f : ℕ → (Fin k → Fin b) → ℝ :=
     fun n w =>
       (stepBlockCount x (List.ofFn w) k 0 (m n) : ℝ) / m n
-  have hf (n : ℕ) : f n ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin k → Fin b) := by
+  have hf (n : ℕ) : f n ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex (Fin k → Fin b) := by
     constructor
     · intro w
       dsimp [f]
@@ -152,7 +152,7 @@ theorem exists_aligned_block_limit_subsequence {b k : ℕ} [NeZero b]
             (lt_of_lt_of_le (by decide : 0 < 1) (hmpos n)))
       simp [hmR]
   obtain ⟨π, hπ, φ, hφ, hlim⟩ :=
-    (Agafonov.Closing.Migrate.isCompact_probabilitySimplex (Fin k → Fin b)).tendsto_subseq hf
+    (Agafonov.MatrixNormality.ClassifierMachine.isCompact_probabilitySimplex (Fin k → Fin b)).tendsto_subseq hf
   refine ⟨φ, hφ, π, hπ.1, hπ.2, ?_⟩
   intro w
   exact hlim.apply_nhds w

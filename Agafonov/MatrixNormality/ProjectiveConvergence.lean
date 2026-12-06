@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.ProjectiveFixedDirection
+public import Agafonov.MatrixNormality.ProjectiveFixedDirection
 @[expose] public section
 
 /-!

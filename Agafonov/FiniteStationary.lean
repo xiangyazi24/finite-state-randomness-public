@@ -17,7 +17,7 @@ namespace Agafonov
 open scoped BigOperators Matrix
 open Filter Topology
 
-namespace Closing.Migrate
+namespace MatrixNormality.ClassifierMachine
 
 /-- Finite real probability vectors, with membership expressed directly in terms
 of their coordinates. -/
@@ -44,7 +44,7 @@ theorem isCompact_probabilitySimplex (Q : Type*) [Fintype Q] :
   exact isCompact_range
     (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ Q).continuous
 
-end Closing.Migrate
+end MatrixNormality.ClassifierMachine
 
 namespace FiniteMarkov
 variable {Q : Type*} [Fintype Q] [DecidableEq Q]
@@ -52,7 +52,7 @@ variable {P : Matrix Q Q ℝ}
 
 /-- A stationary probability vector, in Mathlib's standard simplex. -/
 def IsStationary (P : Matrix Q Q ℝ) (π : Q → ℝ) : Prop :=
-  π ∈ Agafonov.Closing.Migrate.probabilitySimplex Q ∧ π ᵥ* P = π
+  π ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex Q ∧ π ᵥ* P = π
 
 theorem stationary_pow {v : Q → ℝ} (hv : v ᵥ* P = v) (n : ℕ) :
     v ᵥ* P ^ n = v := by
@@ -115,7 +115,7 @@ noncomputable def cesaroRow (P : Matrix Q Q ℝ) (q : Q) (n : ℕ) : Q → ℝ :
   fun r => (∑ k ∈ Finset.range (n + 1), (P ^ k) q r) / (n + 1)
 
 theorem cesaroRow_mem (hP : P ∈ Matrix.rowStochastic ℝ Q) (q : Q) (n : ℕ) :
-    cesaroRow P q n ∈ Agafonov.Closing.Migrate.probabilitySimplex Q := by
+    cesaroRow P q n ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex Q := by
   constructor
   · intro r
     exact div_nonneg (Finset.sum_nonneg fun k _ =>
@@ -161,7 +161,7 @@ theorem stationary_of_cesaroRow_tendsto (hP : P ∈ Matrix.rowStochastic ℝ Q)
     (q : Q) {f : ℕ → ℕ} (hf : Tendsto f atTop atTop) {π : Q → ℝ}
     (hπ : Tendsto (fun n => cesaroRow P q (f n)) atTop (𝓝 π)) :
     IsStationary P π := by
-  refine ⟨(Agafonov.Closing.Migrate.isClosed_probabilitySimplex Q).mem_of_tendsto hπ
+  refine ⟨(Agafonov.MatrixNormality.ClassifierMachine.isClosed_probabilitySimplex Q).mem_of_tendsto hπ
     (Filter.Eventually.of_forall fun n => cesaroRow_mem hP q (f n)), ?_⟩
   funext r
   have hv : Tendsto (fun n => (cesaroRow P q (f n) ᵥ* P) r)
@@ -175,7 +175,7 @@ theorem stationary_of_cesaroRow_tendsto (hP : P ∈ Matrix.rowStochastic ℝ Q)
 theorem exists_stationary [Nonempty Q] (hP : P ∈ Matrix.rowStochastic ℝ Q) :
     ∃ π, IsStationary P π := by
   let q : Q := Classical.arbitrary Q
-  obtain ⟨π, _, f, hf, hπ⟩ := (Agafonov.Closing.Migrate.isCompact_probabilitySimplex Q).tendsto_subseq
+  obtain ⟨π, _, f, hf, hπ⟩ := (Agafonov.MatrixNormality.ClassifierMachine.isCompact_probabilitySimplex Q).tendsto_subseq
     (fun n => cesaroRow_mem hP q n)
   exact ⟨π, stationary_of_cesaroRow_tendsto hP q hf.tendsto_atTop hπ⟩
 
@@ -192,7 +192,7 @@ theorem cesaroRow_tendsto (hP : P ∈ Matrix.rowStochastic ℝ Q)
     Tendsto (cesaroRow P q) atTop (𝓝 π) := by
   apply Filter.tendsto_of_subseq_tendsto
   intro ns hns
-  obtain ⟨ρ, _, ms, hms, hρ⟩ := (Agafonov.Closing.Migrate.isCompact_probabilitySimplex Q).tendsto_subseq
+  obtain ⟨ρ, _, ms, hms, hρ⟩ := (Agafonov.MatrixNormality.ClassifierMachine.isCompact_probabilitySimplex Q).tendsto_subseq
     (fun n => cesaroRow_mem hP q (ns n))
   have hstat := stationary_of_cesaroRow_tendsto hP q (hns.comp hms.tendsto_atTop) hρ
   have heq := hstat.unique hirr hπ

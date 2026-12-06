@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.FirstHitSupportAlignment
+public import Agafonov.MatrixNormality.FirstHitSupportAlignment
 @[expose] public section
 
 /-!

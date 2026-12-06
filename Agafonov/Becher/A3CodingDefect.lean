@@ -166,7 +166,7 @@ private theorem row_tag_frequency {a q : ℕ} (M : CompleteDriver a a (Fin q))
 
 private theorem observation_simplex {a q : ℕ} (obs : ℕ → Fin q × Fin a) (n : ℕ) (hn : 0 < n) :
     (fun e : Fin q × Fin a => Algthermo.frequency
-      (fun t => obs t = e) n) ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin q × Fin a) := by
+      (fun t => obs t = e) n) ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex (Fin q × Fin a) := by
   constructor
   · intro e
     exact (Algthermo.frequency_mem_unitInterval _ _).1
@@ -198,7 +198,7 @@ private theorem gain_of_observation {a q : ℕ} (ha : 2 ≤ a)
     (∑ j : Fin a, Algthermo.frequency (fun t => obs t = (p,j)) n)/(a : ℝ)
   have hsimplex (n : ℕ) (hn : 0 < n) :
       (fun e : Fin q × Fin a => Algthermo.frequency (fun t => obs t = e) n) ∈
-        Agafonov.Closing.Migrate.probabilitySimplex (Fin q × Fin a) := observation_simplex obs n hn
+        Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex (Fin q × Fin a) := observation_simplex obs n hn
   have hex : ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ, ∃ n ≥ N, ε ≤ dist (D n) 0 := by
     by_contra hn
     apply hnot
@@ -215,7 +215,7 @@ private theorem gain_of_observation {a q : ℕ} (ha : 2 ≤ a)
   have hcut (n : ℕ) : n+1 ≤ cut n := (Classical.choose_spec (hcutexists (n+1))).1
   have hdist (n : ℕ) : ε ≤ dist (D (cut n)) 0 :=
     (Classical.choose_spec (hcutexists (n+1))).2
-  obtain ⟨v,hv,φ,hφ,hlim⟩ := (Agafonov.Closing.Migrate.isCompact_probabilitySimplex (Fin q × Fin a)).tendsto_subseq
+  obtain ⟨v,hv,φ,hφ,hlim⟩ := (Agafonov.MatrixNormality.ClassifierMachine.isCompact_probabilitySimplex (Fin q × Fin a)).tendsto_subseq
     (fun n => hsimplex (cut n) ((Nat.succ_pos n).trans_le (hcut n)))
   let f := cut ∘ φ
   have hcutlim : Tendsto cut atTop atTop := by

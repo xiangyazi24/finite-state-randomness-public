@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.CappedReturnDecoder
+public import Agafonov.Kamae1973.CappedReturnDecoder
 @[expose] public section
 
 /-!

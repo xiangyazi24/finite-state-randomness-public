@@ -74,7 +74,7 @@ noncomputable def markovInitialMeasure (μ : S → ℝ) : Measure S :=
 omit [DecidableEq S] [MeasurableSingletonClass S] in
 /-- A probability vector gives a probability initial measure. -/
 theorem markovInitialMeasure_isProbabilityMeasure (μ : S → ℝ)
-    (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
+    (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S) :
     IsProbabilityMeasure (markovInitialMeasure μ) :=
   finiteWeightedDiracMeasure_isProbabilityMeasure μ hμ.1 hμ.2
 
@@ -154,7 +154,7 @@ the history kernels induced by P. The construction is exactly
 Mathlib's Ionescu--Tulcea trajectory measure at time zero. -/
 noncomputable def markovPathMeasure (P : Matrix S S ℝ)
     (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) : Measure (ℕ → S) :=
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S) : Measure (ℕ → S) :=
   letI : IsProbabilityMeasure (markovInitialMeasure μ) :=
     markovInitialMeasure_isProbabilityMeasure μ hμ
   Kernel.trajMeasure (markovInitialMeasure μ)
@@ -164,7 +164,7 @@ noncomputable def markovPathMeasure (P : Matrix S S ℝ)
 vector is a probability measure. -/
 theorem markovPathMeasure_isProbabilityMeasure (P : Matrix S S ℝ)
     (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S) :
     IsProbabilityMeasure (markovPathMeasure P hP μ hμ) := by
   dsimp [markovPathMeasure]
   let : IsProbabilityMeasure (markovInitialMeasure μ) :=

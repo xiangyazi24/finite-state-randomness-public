@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.WallAlignedSuperblocks
+public import Agafonov.Wall1949.WallAlignedSuperblocks
 @[expose] public section
 
 /-!

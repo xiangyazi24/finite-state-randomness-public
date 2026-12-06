@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.WallRetainedPhaseCounts
+public import Agafonov.Wall1949.WallRetainedPhaseCounts
 @[expose] public section
 
 /-!

@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.StationaryConditionalEntropy
+public import Agafonov.Kamae1973.StationaryConditionalEntropy
 @[expose] public section
 
 /-!

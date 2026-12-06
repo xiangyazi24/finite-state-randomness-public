@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.BackwardReturnAges
+public import Agafonov.Kamae1973.BackwardReturnAges
 @[expose] public section
 
 /-!

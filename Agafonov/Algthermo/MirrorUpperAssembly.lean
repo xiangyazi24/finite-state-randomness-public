@@ -61,7 +61,7 @@ private theorem cost_of_nat_power (G : PushdownGambler) (x : Tape) (n b : ℕ)
 
 /-- Uniform endpoint cost for any positive stage schedule with
 sufficiently late dyadically aligned half-words. -/
-theorem _root_.Agafonov.Closing.Pushdown.mirrorEndpointCost_realtime (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
+theorem _root_.Agafonov.Algthermo.Pushdown.mirrorEndpointCost_realtime (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
     (t J₀ : ℕ) (hd : ∀ J≥J₀, (2^t:ℕ) ∣ (u (J+1)).length) (τ : Timing) :
     let st := fun j => mirror (u j)
     let x := concatenate st
@@ -134,7 +134,7 @@ theorem mirrorEndpointCost (u : ℕ → Word) (hu : ∀ j,0<(u (j+1)).length)
       ∀ J≥J₀, cutReadCost G x (H J)≤mirrorEndpointRate t*(H J:ℝ)+(t+1:ℝ)*H J₀ := by
   intro st x H
   obtain ⟨G,hG,hd,hbet,_,_,_,hb⟩ :=
-    Agafonov.Closing.Pushdown.mirrorEndpointCost_realtime u hu t J₀ hd τ
+    Agafonov.Algthermo.Pushdown.mirrorEndpointCost_realtime u hu t J₀ hd τ
   exact ⟨G,hG,hd,hbet,hb⟩
 
 theorem mirrorEndpointSuccess (G : PushdownGambler) (x : Tape)

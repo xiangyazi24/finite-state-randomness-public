@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.PaintedPrefixCounts
+public import Agafonov.Kamae1973.PaintedPrefixCounts
 @[expose] public section
 
 /-!

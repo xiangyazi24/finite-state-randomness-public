@@ -52,7 +52,7 @@ def parityLikelihoodHistory (i : Fin 2) (w : ParityLikelihoodWord) :
 /-- Map the finite Markov trajectory law to its emissions. -/
 def parityLikelihoodOutputMeasure
     (p q : ℝ) (hP : phaseTransition p q ∈ Matrix.rowStochastic ℝ (Fin 2))
-    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin 2)) :
+    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex (Fin 2)) :
     Measure ParityLikelihoodTape :=
   Measure.map parityLikelihoodEmission
     (markovPathMeasure (phaseTransition p q) hP α hα)
@@ -84,7 +84,7 @@ theorem parityLikelihood_transition_stochastic
     fin_cases i <;> simp [phaseTransition]
 
 theorem parityLikelihood_initial_simplex (i : Fin 2) :
-    parityLikelihoodInitial i ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin 2) := by
+    parityLikelihoodInitial i ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex (Fin 2) := by
   constructor
   · intro j
     unfold parityLikelihoodInitial
@@ -311,7 +311,7 @@ theorem parityLikelihood_history_product
 -- Apply markovPathMeasure_isProbabilityMeasure and measurable mapping.
 theorem parityLikelihood_output_probability
     (p q : ℝ) (hP : phaseTransition p q ∈ Matrix.rowStochastic ℝ (Fin 2))
-    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin 2)) :
+    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex (Fin 2)) :
     IsProbabilityMeasure (parityLikelihoodOutputMeasure p q hP α hα) := by
   unfold parityLikelihoodOutputMeasure
   let : IsProbabilityMeasure (markovPathMeasure (phaseTransition p q) hP α hα) :=
@@ -323,7 +323,7 @@ theorem parityLikelihood_output_probability
 theorem parityLikelihood_output_cylinder
     (p q : ℝ) (hp : p ∈ Set.Ioo 0 1) (hq : q ∈ Set.Ioo 0 1)
     (hP : phaseTransition p q ∈ Matrix.rowStochastic ℝ (Fin 2))
-    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.Closing.Migrate.probabilitySimplex (Fin 2))
+    (α : Fin 2 → ℝ) (hα : α ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex (Fin 2))
     (w : ParityLikelihoodWord) :
     cylinderProbability (parityLikelihoodOutputMeasure p q hP α hα) w =
       ∑ i : Fin 2, α i * parityWeight p q i w := by

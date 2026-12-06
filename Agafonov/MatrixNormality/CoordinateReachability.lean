@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.CoordinatePredecessorSets
+public import Agafonov.MatrixNormality.CoordinatePredecessorSets
 @[expose] public section
 
 /-!

@@ -15,15 +15,15 @@
 | [FSD](../Agafonov/FSD) | Gales, accounts, compression, and aligned block entropy |
 | [Wall1949](../Agafonov/Wall1949) | Radix expansions, uniform distribution, and de Bruijn cycles |
 | [MatrixNormality](../Agafonov/MatrixNormality) | Probabilistic betting automata and random matrix products |
-| [Algebraic classifier](../Agafonov/Closing/Bcg), [Encoded queries](../Agafonov/Closing/Bcg2) | Support scans and bounded existential-real query encodings for the algebraic classifier |
+| [Algebraic classifier](../Agafonov/MatrixNormality/Classifier), [Encoded queries](../Agafonov/MatrixNormality/ClassifierQueries) | Support scans and bounded existential-real query encodings for the algebraic classifier |
 | [Algthermo](../Agafonov/Algthermo) | Entropy, coding, pushdown and adaptive automata definitions and lemmas |
-| [AlgthermoLeaves](../Agafonov/AlgthermoLeaves), [Pushdown](../Agafonov/Closing/Pushdown) | Visible storage optimality, wordwise mass comparisons and positive-density pushdown selection |
-| [Energy](../Agafonov/Closing/Energy) | Matrix and tropical pressure, pinning equilibria and channel variance |
-| [Affine](../Agafonov/Closing/Affine), [Order](../Agafonov/Closing/Order) | Affine entropy and preservation across finite and infinite affine orders |
-| [Heads](../Agafonov/Closing/Heads) | Adaptive head separation, cycle and semantic selection criteria, blind movement |
-| [Storage and Gibbs](../Agafonov/Closing/StorGibbs) | Queue, two-stack and counter prediction; generic suppression and likelihood convergence |
-| [MOD3](../Agafonov/Closing/ModThree) | Modular counting lower bound and dilution counterexample; [third-party notice](THIRD-PARTY.md) |
+| [AlgthermoLeaves](../Agafonov/AlgthermoLeaves), [Pushdown](../Agafonov/Algthermo/Pushdown) | Visible storage optimality, wordwise mass comparisons and positive-density pushdown selection |
+| [Energy](../Agafonov/Algthermo/Energy) | Matrix and tropical pressure, pinning equilibria and channel variance |
+| [Affine](../Agafonov/Algthermo/Affine), [Order](../Agafonov/Algthermo/Order) | Affine entropy and preservation across finite and infinite affine orders |
+| [Heads](../Agafonov/Algthermo/Heads) | Adaptive head separation, cycle and semantic selection criteria, blind movement |
+| [Storage and Gibbs](../Agafonov/Algthermo/StorageGibbs) | Queue, two-stack and counter prediction; generic suppression and likelihood convergence |
+| [MOD3](../Agafonov/FSD/ModThree) | Modular counting lower bound and dilution counterexample; [third-party notice](THIRD-PARTY.md) |
 | [Becher](../Agafonov/Becher) | Serial transducers, compression, fairness, and independent normal streams |
 | [DoobSelection](../doob-selection/DoobSelection) | Measure theory for selection with almost-surely infinite output |
-| [Holzer](../Agafonov/Holzer), [Migrate](../Agafonov/Closing/Migrate) | Branching programs, head and register machines, and the deterministic machine model used by the dimension and classifier results |
-| [BhvRegular](../Agafonov/Closing/BhvRegular), [Umbrella](../Agafonov/Closing/Umbrella) | Regular-language entropy bounds for finite-state dimension; shared lemmas split out of longer modules |
+| [Holzer](../Agafonov/Holzer), [Classifier machine](../Agafonov/MatrixNormality/ClassifierMachine) | Branching programs, head and register machines, and the deterministic machine model used by the dimension and classifier results |
+| [Regular entropy](../Agafonov/FSD/RegularEntropy) | Regular-language entropy bounds for finite-state dimension |

@@ -205,7 +205,7 @@ theorem successor_sub_state_tendsto (M : CompleteDriver a b Q)
 
 private theorem state_simplex [Fintype Q] (M : CompleteDriver a b Q)
     (x : ℕ → Fin a) (y : ℕ → Fin b) (t : ℕ) (ht : 0 < t) :
-    (fun p => M.stateFrequency x y p t) ∈ Agafonov.Closing.Migrate.probabilitySimplex Q := by
+    (fun p => M.stateFrequency x y p t) ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex Q := by
   classical
   constructor
   · intro p
@@ -225,8 +225,8 @@ theorem stationary_of_localBalanced_limit [Fintype Q] (M : CompleteDriver a b Q)
     (hπ : Tendsto (fun n p => M.stateFrequency x y p (f n)) atTop (𝓝 π)) :
     FiniteMarkov.IsStationary M.kernel π := by
   classical
-  have hsimplex : π ∈ Agafonov.Closing.Migrate.probabilitySimplex Q := by
-    apply (Agafonov.Closing.Migrate.isClosed_probabilitySimplex Q).mem_of_tendsto hπ
+  have hsimplex : π ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex Q := by
+    apply (Agafonov.MatrixNormality.ClassifierMachine.isClosed_probabilitySimplex Q).mem_of_tendsto hπ
     filter_upwards [hf.eventually (eventually_ge_atTop (1 : ℕ))] with n hn
     exact state_simplex M x y (f n) (by omega)
   refine ⟨hsimplex, ?_⟩
@@ -341,7 +341,7 @@ theorem localBalanced_enters_class [Fintype Q] (M : CompleteDriver a b Q)
     (hB : M.LocalBalanced x y) :
     ∃ C : Set Q, M.ClosedClass C ∧ ∃ T, ∀ t ≥ T, (M.run x y t).state ∈ C := by
   classical
-  obtain ⟨π, _, f, hf, hπ⟩ := (Agafonov.Closing.Migrate.isCompact_probabilitySimplex Q).tendsto_subseq
+  obtain ⟨π, _, f, hf, hπ⟩ := (Agafonov.MatrixNormality.ClassifierMachine.isCompact_probabilitySimplex Q).tendsto_subseq
     (fun n => state_simplex M x y (n+1) (Nat.succ_pos n))
   let g : ℕ → ℕ := fun n => f n + 1
   have hg : Tendsto g atTop atTop := (tendsto_add_atTop_nat 1).comp hf.tendsto_atTop
@@ -384,7 +384,7 @@ theorem localBalanced_class_tendsto [Fintype Q] (M : CompleteDriver a b Q)
   apply (tendsto_add_atTop_iff_nat 1).mp
   apply Filter.tendsto_of_subseq_tendsto
   intro ns hns
-  obtain ⟨ρ, _, ms, hms, hρ⟩ := (Agafonov.Closing.Migrate.isCompact_probabilitySimplex Q).tendsto_subseq
+  obtain ⟨ρ, _, ms, hms, hρ⟩ := (Agafonov.MatrixNormality.ClassifierMachine.isCompact_probabilitySimplex Q).tendsto_subseq
     (fun n => state_simplex M x y (ns n+1) (Nat.succ_pos (ns n)))
   let f : ℕ → ℕ := fun n => ns (ms n) + 1
   have hf : Tendsto f atTop atTop :=

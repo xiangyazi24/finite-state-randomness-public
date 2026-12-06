@@ -86,7 +86,7 @@ private theorem markovHistoryKernel_integral
 is the same as integrating the one-step matrix average over that event. -/
 theorem markovPathMeasure_setIntegral_next
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S)
     (n : ℕ) (g : S → ℝ)
     (A : Set (Finset.Iic n → S)) (hA : MeasurableSet A) :
     ∫ w in (Preorder.frestrictLe n) ⁻¹' A, g (w (n + 1))
@@ -172,7 +172,7 @@ theorem markovPathMeasure_setIntegral_next
 filtration through time n, is the one-step matrix average at the current state. -/
 theorem markovPathMeasure_condExp_next
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S)
     (n : ℕ) (g : S → ℝ) :
     MeasureTheory.condExp
       (markovPathFiltration (S := S) n)

@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.WallFloorResidueCounts
+public import Agafonov.Wall1949.WallFloorResidueCounts
 @[expose] public section
 
 /-!

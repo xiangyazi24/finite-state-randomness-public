@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.PalmAgeHistoryLaw
+public import Agafonov.Kamae1973.PalmAgeHistoryLaw
 @[expose] public section
 
 /-!

@@ -44,7 +44,7 @@ structure RawTables (k t q : ℕ) where
   startBet : Fin q
   eta : ℚ
 
-namespace Closing.Migrate.RawTablesCodec
+namespace MatrixNormality.ClassifierMachine.RawTablesCodec
 
 /-- A natural leaf and a cons with a natural leaf as its left child,
 in the s-expression encoding of the finite record. -/
@@ -169,12 +169,12 @@ theorem wireDecode_encode {k t q : ℕ} (r : RawTables k t q) :
     simp only [Option.bind_some, xs, wireDecodeFields, Encodable.encodek]
     rfl
 
-end Closing.Migrate.RawTablesCodec
+end MatrixNormality.ClassifierMachine.RawTablesCodec
 
 instance instEncodableRawTables {k t q : ℕ} : Encodable (RawTables k t q) where
-  encode := Closing.Migrate.RawTablesCodec.wireEncode
-  decode := Closing.Migrate.RawTablesCodec.wireDecode
-  encodek := Closing.Migrate.RawTablesCodec.wireDecode_encode
+  encode := MatrixNormality.ClassifierMachine.RawTablesCodec.wireEncode
+  decode := MatrixNormality.ClassifierMachine.RawTablesCodec.wireDecode
+  encodek := MatrixNormality.ClassifierMachine.RawTablesCodec.wireDecode_encode
 
 
 /-- Raw rational data, with the state-space sizes included in the code. -/

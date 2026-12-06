@@ -32,7 +32,7 @@ private theorem markovPoissonSum_square_integrable
     {S : Type*} [Fintype S] [DecidableEq S]
     [MeasurableSpace S] [MeasurableSingletonClass S]
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S)
     (g : S → ℝ) (n : ℕ) :
     Integrable
       (fun w : ℕ → S => (markovPoissonSum P g n w) ^ 2)
@@ -84,7 +84,7 @@ private theorem markovPoisson_deviation_bound
     {S : Type*} [Fintype S] [DecidableEq S]
     [MeasurableSpace S] [MeasurableSingletonClass S]
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S)
     (g : S → ℝ) (n : ℕ) (hn : 0 < n)
     (ε : ℝ) (hε : 0 < ε) :
     (markovPathMeasure P hP μ hμ)
@@ -161,7 +161,7 @@ theorem markovPoissonSum_div_tendsto_zero
     {S : Type*} [Fintype S] [DecidableEq S]
     [MeasurableSpace S] [MeasurableSingletonClass S]
     (P : Matrix S S ℝ) (hP : P ∈ Matrix.rowStochastic ℝ S)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S)
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S)
     (g : S → ℝ) :
     ∀ᵐ w ∂(markovPathMeasure P hP μ hμ),
       Tendsto
@@ -335,7 +335,7 @@ private theorem exists_occupation_limit
     (P : Matrix S S ℝ)
     (hP : P ∈ Matrix.rowStochastic ℝ S)
     (hirr : P.IsIrreducible)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S) :
     ∃ π : S → ℝ,
       FiniteMarkov.IsStationary P π ∧
       ∀ᵐ w ∂(markovPathMeasure P hP μ hμ), ∀ s : S,
@@ -428,7 +428,7 @@ theorem finiteMarkov_occupation_ae
     (hP : P ∈ Matrix.rowStochastic ℝ S)
     (hirr : P.IsIrreducible)
     (π : S → ℝ) (hπ : FiniteMarkov.IsStationary P π)
-    (μ : S → ℝ) (hμ : μ ∈ Agafonov.Closing.Migrate.probabilitySimplex S) :
+    (μ : S → ℝ) (hμ : μ ∈ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex S) :
     ∀ᵐ w ∂(markovPathMeasure P hP μ hμ), ∀ s : S,
       Tendsto
         (fun n : ℕ =>

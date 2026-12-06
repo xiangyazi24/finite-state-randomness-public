@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.CoupledMarkovPathLaw
+public import Agafonov.Kamae1973.CoupledMarkovPathLaw
 @[expose] public section
 
 /-!

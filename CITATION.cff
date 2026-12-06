@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this library, please cite it as below."
 type: software
-title: "Finite-State Randomness in Lean 4"
+title: "Normal Numbers and Finite-State Dimension in Lean 4"
 abstract: >-
   A Lean 4 formalization of finite-state randomness: Agafonov's selection theorem,
   the Schnorr-Stimm dichotomy, the Kamae-Weiss and Kamae selection theorems,
@@ -14,8 +14,8 @@ authors:
   - family-names: Huang
     given-names: Xiang
     affiliation: "University of Illinois Springfield"
-repository-code: "https://github.com/xiangyazi24/lean-finite-state-randomness"
-url: "https://github.com/xiangyazi24/lean-finite-state-randomness"
+repository-code: "https://github.com/xiangyazi24/finite-state-randomness-public"
+url: "https://github.com/xiangyazi24/finite-state-randomness-public"
 license: Apache-2.0
 version: 0.1.0
 date-released: 2026-12-06

@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.HilbertDistanceOnRows
+public import Agafonov.MatrixNormality.HilbertDistanceOnRows
 @[expose] public section
 
 /-!

@@ -1,5 +1,5 @@
 module
-public import Agafonov.Closing.Umbrella.BasisRiskEstimates
+public import Agafonov.MatrixNormality.BasisRiskEstimates
 @[expose] public section
 
 /-!

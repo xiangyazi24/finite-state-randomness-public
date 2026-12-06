@@ -376,12 +376,12 @@ theorem t36_exists_stationary_of_stable {q m : ℕ}
   have hClosed : IsClosed K := by
     change IsClosed {s : Fin m → ℝ | StableRow M s ∧ RowMass s = 1}
     exact t36_stationary_closed_stable_unit M
-  have hSubset : K ⊆ Agafonov.Closing.Migrate.probabilitySimplex (Fin m) := by
+  have hSubset : K ⊆ Agafonov.MatrixNormality.ClassifierMachine.probabilitySimplex (Fin m) := by
     intro s hs
     change StableRow M s ∧ RowMass s = 1 at hs
     exact ⟨hs.1.1, hs.2⟩
   have hCompact : IsCompact K :=
-    (Agafonov.Closing.Migrate.isCompact_probabilitySimplex (Fin m)).of_isClosed_subset hClosed hSubset
+    (Agafonov.MatrixNormality.ClassifierMachine.isCompact_probabilitySimplex (Fin m)).of_isClosed_subset hClosed hSubset
   have hCesaro (n : ℕ) : t36_stationary_cesaro P x n ∈ K := by
     change StableRow M (t36_stationary_cesaro P x n) ∧
       RowMass (t36_stationary_cesaro P x n) = 1
