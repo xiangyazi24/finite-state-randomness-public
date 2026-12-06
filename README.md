@@ -6,7 +6,7 @@ The paper catalogue gives each result's Lean declaration, module, and hypotheses
 
 | Area | Main results | Library |
 |---|---|---|
-| Normality, selection, and gambling | Agafonov's selection theorem, the Schnorr–Stimm dichotomy, the Kamae–Weiss theorem, and Kamae's characterization of normality-preserving selections on finite and compact metric alphabets | [Agafonov](Agafonov), [Kamae1973](Agafonov/Kamae1973) |
+| Normality, selection, and gambling | Agafonov's selection theorem (1968), the Schnorr–Stimm dichotomy (1972), the Kamae–Weiss selection theorem (1975), and Kamae's characterization of normality-preserving selections on finite and compact metric alphabets (1973) | [Agafonov](Agafonov), [Kamae1973](Agafonov/Kamae1973) |
 | Finite-state dimension | The lossless compression characterization, ordinary and strong dimension via aligned block entropy, and dimension bounds from asymptotic divergence | [FSD](Agafonov/FSD), [Agafonov](Agafonov) |
 | Wall's theory of normal numbers | Class II and digit normality, the countable-base metric theorem for Class V, and the greedy de Bruijn construction | [Wall1949](Agafonov/Wall1949) |
 | Normality and random matrix products | Exponential convergence along normal inputs, the probabilistic betting characterization of normality, exact classification of strongly connected superfair families with algebraic entries, and a deterministic exponential-space machine for the classifier | [MatrixNormality](Agafonov/MatrixNormality), [Bcg2](Agafonov/Closing/Bcg2) |
