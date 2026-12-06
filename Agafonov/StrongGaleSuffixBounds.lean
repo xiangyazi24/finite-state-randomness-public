@@ -1,4 +1,4 @@
-import Agafonov.OrdinaryDimensionBridge
+import Agafonov.OrdinaryDimensionUpperBound
 
 namespace Agafonov
 open Filter Topology

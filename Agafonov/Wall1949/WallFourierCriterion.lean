@@ -1,4 +1,4 @@
-import Agafonov.Wall1949.WallRealBridges
+import Agafonov.Wall1949.WallDistributionAndDigits
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic

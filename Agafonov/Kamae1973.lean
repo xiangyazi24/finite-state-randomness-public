@@ -44,10 +44,10 @@ import Agafonov.Kamae1973.CompactProductMarginal
 import Agafonov.Kamae1973.CompactQuantizationAlgebra
 import Agafonov.Kamae1973.CompactQuantizationFamily
 import Agafonov.Kamae1973.CompactQuantizationLaw
+import Agafonov.Kamae1973.CompactQuantizationMeasure
 import Agafonov.Kamae1973.CompactRandomFillAssembly
 import Agafonov.Kamae1973.CompactRandomFillDefs
 import Agafonov.Kamae1973.CompactRandomFillLevel
-import Agafonov.Kamae1973.CompactRandomFillMeasureBridge
 import Agafonov.Kamae1973.CompactRelativeBernoulliLift
 import Agafonov.Kamae1973.CompactRelativeExpectedLaw
 import Agafonov.Kamae1973.CompactRelativeProduct

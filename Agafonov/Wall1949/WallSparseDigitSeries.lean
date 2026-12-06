@@ -1,4 +1,4 @@
-import Agafonov.Wall1949.WallRealBridges
+import Agafonov.Wall1949.WallDistributionAndDigits
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 import Mathlib.Analysis.Real.OfDigits

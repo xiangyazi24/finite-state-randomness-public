@@ -1,4 +1,4 @@
-import Agafonov.Wall1949.WallRealBridges
+import Agafonov.Wall1949.WallDistributionAndDigits
 import Agafonov.UniformFrequency
 import Agafonov.NivenBoundary
 import Mathlib.Data.Nat.Count

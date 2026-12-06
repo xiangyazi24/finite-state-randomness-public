@@ -1,4 +1,4 @@
-import Agafonov.WordCountBridge
+import Agafonov.StreamBlockCounts
 import Agafonov.KamaeWeissTarget
 
 namespace Agafonov.Selector

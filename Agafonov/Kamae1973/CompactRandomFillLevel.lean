@@ -1,4 +1,4 @@
-import Agafonov.Kamae1973.CompactRandomFillMeasureBridge
+import Agafonov.Kamae1973.CompactQuantizationMeasure
 import Agafonov.Kamae1973.CompactNormalityDescends
 
 /-!

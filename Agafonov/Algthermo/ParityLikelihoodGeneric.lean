@@ -1,6 +1,6 @@
 import Agafonov.Algthermo.ParityLikelihoodContraction
 import Agafonov.AlmostSureConcentration
-import Agafonov.WordCountBridge
+import Agafonov.StreamBlockCounts
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Algebra.BigOperators.Intervals
 

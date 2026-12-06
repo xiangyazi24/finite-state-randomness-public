@@ -1,5 +1,5 @@
 import Agafonov.Holzer.UnaryDiagTotal
-import Agafonov.Holzer.UnaryDiagBridgeRun
+import Agafonov.Holzer.UnaryMachineRunEncoding
 import Agafonov.Holzer.UnaryDiagCodeEx
 import Agafonov.Holzer.Trajectory
 

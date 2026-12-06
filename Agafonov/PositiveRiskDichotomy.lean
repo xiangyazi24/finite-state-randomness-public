@@ -63,7 +63,7 @@ theorem eventual_strict_risk_bound_of_rates (G : WeightedGambler α Q) (hG : G.P
 /-- Corrected quantitative positive-wager endpoint. The rate is produced from the
 recurrent component. Zero rate retains both transient constants instead of asserting
 a false universal strict risk inequality. -/
-theorem corrected_positive_risk_dichotomy [Fintype Q] (G : WeightedGambler α Q)
+theorem positive_risk_dichotomy [Fintype Q] (G : WeightedGambler α Q)
     (hG : G.Positive) (hα : α.FullSupport) {x : ℕ → Fin b} (hx : IsWeightedNormal α x) :
     ∃ R : ℝ, 0 ≤ R ∧
       Tendsto (fun n : ℕ => G.logCapitalBits hG G.start (prefixList x n) / n) atTop (𝓝 (-R)) ∧

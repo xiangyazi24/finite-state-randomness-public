@@ -1,4 +1,4 @@
-import Agafonov.StrongSuffixBridge
+import Agafonov.StrongGaleSuffixBounds
 import Agafonov.DimensionBaseline
 import Agafonov.LowerDivergenceScoreCover
 import Agafonov.ResetMixtureRealization

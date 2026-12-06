@@ -1371,6 +1371,7 @@ import Agafonov.Holzer.AdviceDagEncoding
 import Agafonov.Holzer.AdviceDagInterpreter
 import Agafonov.Holzer.AdviceDagSearch
 import Agafonov.Holzer.AdviceDiUpper
+import Agafonov.Holzer.AdviceHeadCharacterization
 import Agafonov.Holzer.AdviceLayerCommands
 import Agafonov.Holzer.AdviceLayerReplay
 import Agafonov.Holzer.AdviceLayerReplayCorrect
@@ -1482,6 +1483,7 @@ import Agafonov.Holzer.MarkerCounterArithmetic
 import Agafonov.Holzer.MarkerPhaseTables
 import Agafonov.Holzer.MarkerSquareRoot
 import Agafonov.Holzer.MarkerSquareRootRounds
+import Agafonov.Holzer.NCLogspaceCollapse
 import Agafonov.Holzer.NondeterministicHierarchy
 import Agafonov.Holzer.NonuniformSubset
 import Agafonov.Holzer.OneHead
@@ -1493,7 +1495,6 @@ import Agafonov.Holzer.PetersenCorollaryOne
 import Agafonov.Holzer.ProgramComparisons
 import Agafonov.Holzer.SubsetKernel
 import Agafonov.Holzer.SubsetSimulation
-import Agafonov.Holzer.TheoremNineteenFinal
 import Agafonov.Holzer.TotalizePortDFS
 import Agafonov.Holzer.TrackCompile
 import Agafonov.Holzer.TrackCompileBits
@@ -1585,7 +1586,6 @@ import Agafonov.Holzer.UniformClosure
 import Agafonov.Holzer.UniformCorollaries
 import Agafonov.Holzer.UniformCursorMachine
 import Agafonov.Holzer.UniformDefinedTime
-import Agafonov.Holzer.UniformFinal
 import Agafonov.Holzer.UniformFormulaLabels
 import Agafonov.Holzer.UniformHeadsDecide
 import Agafonov.Holzer.UniformIndexDerive
@@ -1847,8 +1847,9 @@ import Agafonov.Selector
 import Agafonov.StateDecay
 import Agafonov.StateVisits
 import Agafonov.Stream
+import Agafonov.StreamBlockCounts
 import Agafonov.StreamExistence
-import Agafonov.StrongDimensionBridge
+import Agafonov.StrongDimensionUpperBound
 import Agafonov.StrongPositive
 import Agafonov.SupportBoundaryDivergence
 import Agafonov.SupportBoundaryExample
@@ -1911,7 +1912,6 @@ import Agafonov.WeightedStateFrequencies
 import Agafonov.WeightedStationary
 import Agafonov.WeightedTypicalWordMass
 import Agafonov.WindowAverages
-import Agafonov.WordCountBridge
 import Agafonov.YaoRivest.ClosureComplement
 import Agafonov.YaoRivest.ClosureRegular
 import Agafonov.YaoRivest.ConsequenceLower

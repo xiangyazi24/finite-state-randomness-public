@@ -1,5 +1,5 @@
 import Agafonov.RealNormality
-import Agafonov.WordCountBridge
+import Agafonov.StreamBlockCounts
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.List.OfFn
 import Mathlib.Algebra.BigOperators.Ring.Finset

@@ -1,5 +1,5 @@
 import Agafonov.PositiveGambler
-import Agafonov.WordCountBridge
+import Agafonov.StreamBlockCounts
 import Mathlib.Data.Fintype.Pi
 
 namespace Agafonov

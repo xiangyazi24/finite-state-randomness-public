@@ -1,4 +1,4 @@
-import Agafonov.Holzer.UnaryDiagBridge
+import Agafonov.Holzer.UnaryMachineEncoding
 
 namespace Agafonov.Holzer.Diag
 

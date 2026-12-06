@@ -1,6 +1,6 @@
 import Agafonov.Holzer.ComplexityCorollaries
 import Agafonov.Holzer.AdviceClosure
-import Agafonov.Holzer.UniformFinal
+import Agafonov.Holzer.AdviceHeadCharacterization
 
 /-!
 # Corollary 16, third part, without the matrix-encoded premise

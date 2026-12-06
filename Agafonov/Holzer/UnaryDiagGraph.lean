@@ -1,5 +1,5 @@
 import Agafonov.Holzer.UnaryDiagTbarRun
-import Agafonov.Holzer.UnaryDiagBridgeRun
+import Agafonov.Holzer.UnaryMachineRunEncoding
 import Agafonov.Holzer.UnaryDiagCode
 import Agafonov.Holzer.TotalizePortDFS
 

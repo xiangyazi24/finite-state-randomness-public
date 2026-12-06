@@ -22,6 +22,7 @@ import Agafonov.Wall1949.WallDeBruijnSubexponential
 import Agafonov.Wall1949.WallDensePowers
 import Agafonov.Wall1949.WallDigitExtraction
 import Agafonov.Wall1949.WallDigitGrouping
+import Agafonov.Wall1949.WallDistributionAndDigits
 import Agafonov.Wall1949.WallFloorResidueCriterion
 import Agafonov.Wall1949.WallFloorResidues
 import Agafonov.Wall1949.WallFourierConverse
@@ -69,7 +70,6 @@ import Agafonov.Wall1949.WallPeriodicRamps
 import Agafonov.Wall1949.WallPrescribedIntervals
 import Agafonov.Wall1949.WallRadicalTranslation
 import Agafonov.Wall1949.WallRationalOperations
-import Agafonov.Wall1949.WallRealBridges
 import Agafonov.Wall1949.WallRealFoundations
 import Agafonov.Wall1949.WallRetainedBlocks
 import Agafonov.Wall1949.WallSparseDigitSeries

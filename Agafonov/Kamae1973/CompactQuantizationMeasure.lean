@@ -1,6 +1,6 @@
 import Agafonov.Kamae1973.CompactRandomFillDefs
 import Agafonov.Kamae1973.RandomFill
-import Agafonov.WordCountBridge
+import Agafonov.StreamBlockCounts
 import Mathlib.Probability.ProductMeasure
 import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 import Mathlib.MeasureTheory.Group.Arithmetic

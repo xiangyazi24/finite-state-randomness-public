@@ -2,7 +2,7 @@ import Agafonov.Holzer.UniformCursorIter
 import Agafonov.Holzer.UniformNCForward
 import Agafonov.Holzer.UniformStreamTheorem
 import Agafonov.Holzer.UniformRefStream
-import Agafonov.Holzer.UniformFinal
+import Agafonov.Holzer.AdviceHeadCharacterization
 
 /-!
 # Holzer, Theorem 8 and Corollary 9, unconditionally
