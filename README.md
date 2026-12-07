@@ -16,6 +16,10 @@ The paper catalogue gives each result's Lean declaration, module, and hypotheses
 | Pushdown and adaptive gamblers (algorithmic thermodynamics) | The pushdown half-barrier and sharpness, affine selection criteria, adaptive multi-head selection and separation, matrix and tropical pressure transitions, and Gibbs likelihood convergence | [Algthermo](Agafonov/Algthermo) |
 | Finite-state independence and transducers | Normality via incompressibility, independence via selection across alphabet sizes and shuffling on a common alphabet, and computable pairs of independent normal streams for alphabets of size at least two | [Becher](Agafonov/Becher) |
 
+## Verification
+
+`verification/LibraryAxiomScan.lean` walks every declaration of the library and every constant that their types and proofs use, and prints the axioms it meets. On this tree it scans 44,794 declarations and visits 145,945 constants (including those from Mathlib and Lean core) and meets only `propext`, `Classical.choice` and `Quot.sound`. To rerun it, build the library and run `lake env lean verification/LibraryAxiomScan.lean`.
+
 ## Build
 
 The repository pins the [Lean toolchain](lean-toolchain) and the Mathlib, CSLib and lean-canny revisions in [lake-manifest.json](lake-manifest.json). Run the following commands from the repository root. A cold build of the whole library takes an hour or more.
