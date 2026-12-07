@@ -38,7 +38,7 @@ To cite the library, use the BibTeX entry below, or the "Cite this repository" b
   author    = {Huang, Xiang},
   title     = {Normal Numbers and Finite-State Dimension in {Lean}~4},
   year      = {2026},
-  version   = {0.1.0},
+  version   = {0.2.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24908197},
   url       = {https://github.com/xiangyazi24/finite-state-randomness-public}

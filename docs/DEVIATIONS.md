@@ -13,7 +13,6 @@ These tables describe alternative proofs and state the scope of their conclusion
 | Kamae, Theorem 3 | A direct construction paints successive stages using correlated joining marginals and finite rounding. This supplies the failure of the collective condition without using the joining-realization theorems as an intermediate. | Equivalent conclusion with fewer proof dependencies. |
 | Kamae, Lemmas 4.2–4.3 and (4.24) | The induced entropy calculation uses the supremum over finite capped return-gap partitions. The normal preimage construction uses capped gaps, finite entropy transfer, and independent random filling of skipped positions. | Equivalent entropy-rate identity in the finite-partition formulation. Restricted to capped gaps in the entropy-zero clause of Lemma 4.2. |
 | Kamae, Theorem 4, compact metric alphabet | Finite partitions approximate continuous tests. Relative random filling lifts the binary selector characterization to the compact metric formulation. | Equivalent in the stated continuous-test formulation. |
-| Selection and Agafonov's theorem, §7 | Finite moments and a common all-phase frequency observable give the needed normality equivalences and almost-sure statements. | Equivalent for the qualitative implications. |
 
 ## Finite-state dimension
 
