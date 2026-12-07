@@ -81,6 +81,8 @@ public import Agafonov.Becher.Bch42Proposition
 public import Agafonov.Becher.Bch43JoinWitness
 public import Agafonov.Becher.Bch5Theorems
 public import Agafonov.Becher.EvenSelfSimilarGambler
+public import Agafonov.BinomialTail
+public import Agafonov.CountableStateSelection
 public import Agafonov.FSD.AccountSeparation
 public import Agafonov.FSD.BHVPrefixInvariance
 public import Agafonov.FSD.CompressionCharacterization

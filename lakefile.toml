@@ -6,14 +6,14 @@ defaultTargets = ["Agafonov"]
 name = "Agafonov"
 roots = ["Agafonov", "AgafonovAE", "AgafonovAENormality"]
 
-moreLeanArgs = ["-j", "1", "-M", "3072"]
+moreLeanArgs = ["-j", "1", "-M", "4096"]
 
 # The isolated Doob selection measure theory (doob-selection/), used by the
 # almost-sure normality modules of the Agafonov library.
 [[lean_lib]]
 name = "DoobSelection"
 srcDir = "doob-selection"
-moreLeanArgs = ["-j", "1", "-M", "3072"]
+moreLeanArgs = ["-j", "1", "-M", "4096"]
 
 [[require]]
 name = "mathlib"

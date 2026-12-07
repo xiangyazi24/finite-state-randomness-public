@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24908197.svg)](https://doi.org/10.5281/zenodo.24908197)
 
-A Lean 4 formalization of normal numbers and finite-state dimension: selection rules that preserve normality, finite-state gambling and its compression and divergence characterizations, Wall's theory of normal numbers, normality and random matrix products, multi-head and pushdown dimension, and finite-state independence of normal sequences. The library is built on Mathlib and has about 430,000 lines of Lean in about 1,930 modules. Every declaration depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`; in particular the library contains no `sorry`.
+A Lean 4 formalization of normal numbers and finite-state dimension: selection rules that preserve normality, finite-state gambling and its compression and divergence characterizations, Wall's theory of normal numbers, normality and random matrix products, multi-head and pushdown dimension, and finite-state independence of normal sequences. The library is built on Mathlib and has about 433,000 lines of Lean in about 1,940 modules. Every declaration depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`; in particular the library contains no `sorry`.
 
 The paper catalogue gives each result's Lean declaration, module, and hypotheses. [Papers](docs/PAPERS.md) · [Errata](docs/ERRATA.md) · [Proof deviations](docs/DEVIATIONS.md) · [Library index](docs/INDEX.md)
 
@@ -18,7 +18,7 @@ The paper catalogue gives each result's Lean declaration, module, and hypotheses
 
 ## Verification
 
-`verification/LibraryAxiomScan.lean` walks every declaration of the library and every constant that their types and proofs use, and prints the axioms it meets. On this tree it scans 44,794 declarations and visits 145,945 constants (including those from Mathlib and Lean core) and meets only `propext`, `Classical.choice` and `Quot.sound`. To rerun it, build the library and run `lake env lean verification/LibraryAxiomScan.lean`.
+`verification/LibraryAxiomScan.lean` walks every declaration of the library and every constant that their types and proofs use, and prints the axioms it meets. On this tree it scans 45,601 declarations and visits 146,825 constants (including those from Mathlib and Lean core) and meets only `propext`, `Classical.choice` and `Quot.sound`. To rerun it, build the library and run `lake env lean -M 6144 verification/LibraryAxiomScan.lean`; the scan loads the whole library and needs a memory limit above the 4096 MB used for building a single module.
 
 ## Build
 
