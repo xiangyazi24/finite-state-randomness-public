@@ -61,9 +61,9 @@ Teturo Kamae, *Subsequences of Normal Sequences*, Israel Journal of Mathematics 
 
 The compact metric theorem uses continuous finite-window tests for a non-point-mass Borel letter law and strictly increasing selections with linear growth. The induced entropy is expressed as a supremum over finite partitions. [Proof deviations](DEVIATIONS.md#normality-and-selection)
 
-### Huang, Lutz, Mayordomo and Stull, Selection and Agafonov's theorem
+### Huang and Mayordomo, Selection and Agafonov's theorem
 
-Xiang Huang, Jack H. Lutz, Elvira Mayordomo, and Donald M. Stull, *Selection and Agafonov's theorem*, expository paper. [PDF](https://xianghuang.org/mypages/notes/files/afgonov.pdf).
+Xiang Huang and Elvira Mayordomo, *Selection and Agafonov's theorem*, expository paper. [PDF](https://xianghuang.org/mypages/notes/files/afgonov.pdf).
 
 | Result | Lean declaration and module |
 |---|---|
